@@ -1,0 +1,10 @@
+[build]
+  base = "frontend"
+  publish = "public"
+  command = "npm run build"
+
+[[redirects]]
+  from = "/app/*"
+  to = "/app"
+  status = 200
+  

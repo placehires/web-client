@@ -1,0 +1,28 @@
+import React from "react";
+import ScaleLoader from "react-spinners/ScaleLoader";
+import styled from "styled-components";
+
+type LoadingComponentProps = {
+  size?: number;
+  css?: string;
+  color?: string;
+};
+
+const LoadingComponent: React.FC<LoadingComponentProps> = ({
+  css = "",
+  color = "#4a148c"
+}) => {
+  return (
+    <LoaderWrapper>
+      <ScaleLoader css={css} color={color} />
+    </LoaderWrapper>
+  );
+};
+
+const LoaderWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  width: 100%;
+`;
+
+export default LoadingComponent;
