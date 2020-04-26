@@ -1,0 +1,112 @@
+import React, { useState } from "react";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ExecutionResult } from "graphql";
+import Dialog from "@material-ui/core/Dialog";
+import DialogTitle from "@material-ui/core/DialogTitle";
+import ModalActions from "./ModalActions";
+import TextField from "@material-ui/core/TextField";
+import DialogContent from "@material-ui/core/DialogContent";
+import Box from "@material-ui/core/Box";
+
+type SkillsAddModalProps = {
+  existingSkills: string[];
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  onSave: (skills: string[]) => Promise<ExecutionResult<any>>;
+  loading;
+};
+
+const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
+  existingSkills,
+  open,
+  setOpen,
+  onSave,
+  loading
+}) => {
+  const [skill, setSkill] = useState("");
+  const [addedSkills, setAddedSkills] = useState([]);
+  const classes = useStyles();
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleAddSkill = e => {
+    if (e.keyCode === 13) {
+      e.preventDefault();
+      if (skill && !addedSkills.includes(skill)) {
+        setAddedSkills([...addedSkills, skill]);
+      }
+      setSkill("");
+    }
+  };
+
+  const handleUpdate = e => {
+    e.preventDefault();
+    onSave([...existingSkills, ...addedSkills]).then(() => {
+      setAddedSkills([]);
+      handleClose();
+    });
+  };
+
+  const handleDelete = index => {
+    setAddedSkills(addedSkills.filter((v, i) => index !== i));
+  };
+
+  return (
+    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+      <form onSubmit={handleUpdate}>
+        <DialogTitle>Add Skills</DialogTitle>
+        <DialogContent>
+          <TextField
+            value={skill}
+            onChange={e => setSkill(e.target.value)}
+            variant="outlined"
+            fullWidth
+            label="Skill"
+            onKeyDown={handleAddSkill}
+          />
+          <Box display="flex" flexWrap="wrap" className={classes.skills}>
+            {addedSkills.map((skill, index) => (
+              <Box
+                className={classes.skill}
+                onClick={() => handleDelete(index)}
+                key={index}
+              >
+                {skill}
+              </Box>
+            ))}
+          </Box>
+        </DialogContent>
+        <ModalActions
+          customClass={classes.modalActions}
+          handleClose={handleClose}
+          loading={loading}
+        />
+      </form>
+    </Dialog>
+  );
+};
+
+const useStyles = makeStyles((theme: Theme) => ({
+  skills: {
+    margin: "10px 0 2px"
+  },
+  skill: {
+    backgroundColor: theme.palette.secondary.main,
+    padding: "5px 10px",
+    margin: "5px 10px 5px 0",
+    borderRadius: "0.5rem",
+    color: "#fff",
+    cursor: "pointer"
+  },
+  title: {
+    flexGrow: 1
+  },
+  modalActions: {
+    borderTop: "1px solid #a6a6a6",
+    padding: theme.spacing(2, 3, 2)
+  }
+}));
+
+export default SkillsAddModal;

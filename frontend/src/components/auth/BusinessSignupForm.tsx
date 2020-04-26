@@ -1,0 +1,159 @@
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import Grid from "@material-ui/core/Grid";
+import TextField from "@material-ui/core/TextField";
+import React, { useState } from "react";
+import EmailPasswordForm from "./EmailPasswordForm";
+import { COMPANY_SIZE_OPTIONS } from "../../utils/constants";
+import { isValidEmail, isValidPassword } from "../../utils/utils";
+import { recruiterSignUp, login } from "../../services/authService";
+import LoadingButton from "../LoadingButton";
+
+const BusinessSignupForm = () => {
+  const classes = useStyles();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [companySize, setCompanySize] = useState("");
+  const [errorEmail, setErrorEmail] = useState(false);
+  const [errorPassword, setErrorPassword] = useState(false);
+  const [errorEmailText, setErrorEmailText] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const validateInput = () => {
+    let result = true;
+    if (!isValidEmail(email)) {
+      setErrorEmailText(null);
+      setErrorEmail(true);
+      result = false;
+    } else setErrorEmail(false);
+    if (!isValidPassword(password)) {
+      setErrorPassword(true);
+      result = false;
+    } else setErrorPassword(false);
+    return result;
+  };
+
+  const handleSubmit = async e => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      if (validateInput()) {
+        await recruiterSignUp(
+          email,
+          password,
+          firstName,
+          lastName,
+          companyName,
+          companySize
+        );
+        login(email, password);
+      }
+    } catch ({ response }) {
+      if (response.status == 409) {
+        setErrorEmailText("Email is already in use by another account");
+        setErrorEmail(true);
+      }
+    }
+    setLoading(false);
+  };
+
+  return (
+    <form className={classes.form} onSubmit={handleSubmit}>
+      <Grid container spacing={2}>
+        <EmailPasswordForm
+          newPassword
+          autofocus
+          business
+          email={email}
+          password={password}
+          setEmail={setEmail}
+          setPassword={setPassword}
+          errorEmail={errorEmail}
+          errorPassword={errorPassword}
+          errorEmailText={errorEmailText}
+        />
+        <Grid item xs={12} sm={6}>
+          <TextField
+            value={firstName}
+            onChange={e => setFirstName(e.target.value)}
+            autoComplete="given-name"
+            name="firstName"
+            variant="outlined"
+            required
+            fullWidth
+            label="First Name"
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <TextField
+            value={lastName}
+            onChange={e => setLastName(e.target.value)}
+            variant="outlined"
+            required
+            fullWidth
+            label="Last Name"
+            name="lastName"
+            autoComplete="family-name"
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <TextField
+            value={companyName}
+            onChange={e => setCompanyName(e.target.value)}
+            name="companyName"
+            variant="outlined"
+            required
+            fullWidth
+            label="Company Name"
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <TextField
+            value={companySize}
+            onChange={e => setCompanySize(e.target.value)}
+            select
+            required
+            fullWidth
+            name="companySize"
+            label="Company Size"
+            SelectProps={{
+              native: true
+            }}
+            variant="outlined"
+          >
+            {COMPANY_SIZE_OPTIONS.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </TextField>
+        </Grid>
+      </Grid>
+      <LoadingButton
+        loaderSize={25}
+        type="submit"
+        fullWidth
+        variant="contained"
+        color="primary"
+        className={classes.submit}
+        loading={loading}
+      >
+        Sign Up
+      </LoadingButton>
+    </form>
+  );
+};
+
+const useStyles = makeStyles((theme: Theme) => ({
+  form: {
+    width: "100%",
+    marginTop: theme.spacing(3)
+  },
+  submit: {
+    margin: theme.spacing(3, 0, 2)
+  }
+}));
+
+export default BusinessSignupForm;

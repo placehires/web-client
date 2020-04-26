@@ -1,0 +1,74 @@
+import axios from "axios";
+import { navigate } from "gatsby";
+import { auth, storageRef } from "./firebaseService";
+import { getProfileImageURL } from "../utils/constants";
+import { closeWebsocket } from "../apollo/client";
+
+const AUTH_URL = process.env.GATSBY_BACKEND_URL + "auth/";
+
+// sign up an applicant
+export const applicantSignUp = (email, password, firstName, lastName) => {
+  return axios.post(`${AUTH_URL}applicants/signup`, {
+    email,
+    password,
+    firstName,
+    lastName
+  });
+};
+
+// sign up a recruiter
+export const recruiterSignUp = (
+  email,
+  password,
+  firstName,
+  lastName,
+  companyName,
+  companySize
+) => {
+  return axios.post(`${AUTH_URL}recruiters/signup`, {
+    email,
+    password,
+    firstName,
+    lastName,
+    companyName,
+    companySize
+  });
+};
+
+// login to app
+export const login = (email, password) => {
+  return auth.signInWithEmailAndPassword(email, password);
+};
+
+// logout, closing websocket connection and clearing cache
+export const logout = () => {
+  auth.signOut().then(() => {
+    navigate("/login");
+    closeWebsocket();
+  });
+};
+
+// get the token of current user as a promise
+export const getUserToken: () => Promise<string> = () => {
+  return new Promise((resolve, reject) => {
+    const unsubscribe = auth.onAuthStateChanged(user => {
+      unsubscribe();
+      if (user) resolve(user.getIdToken());
+      else resolve(null);
+    }, reject);
+  });
+};
+
+// updates profile image (user must be signed in)
+export const updateProfileImage: (File) => Promise<void> = profileImage => {
+  return new Promise((resolve, reject) => {
+    const user = auth.currentUser;
+    storageRef
+      .child(getProfileImageURL(user.uid))
+      .put(profileImage)
+      .then(snapshot => snapshot.ref.getDownloadURL())
+      .then(url => auth.currentUser.updateProfile({ photoURL: url }))
+      .then(() => resolve(auth.updateCurrentUser(user)))
+      .catch(reject);
+  });
+};
