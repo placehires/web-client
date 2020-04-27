@@ -6,11 +6,11 @@ import { ApolloLink, Observable, split } from "apollo-link";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
-import { getUserToken, logout } from "../services/authService";
-import { alertError } from "../services/notificationService";
 import { WebSocketLink } from "apollo-link-ws";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { getMainDefinition } from "apollo-utilities";
+import { getUserToken, logout } from "../services/authService";
+import { alertError } from "../services/notificationService";
 import { inBrowser } from "../utils/utils";
 
 // setting token in the header on each request
