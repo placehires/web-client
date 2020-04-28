@@ -1,0 +1,186 @@
+# This file was generated based on ".graphqlconfig". Do not edit manually.
+
+schema {
+    query: Query
+    mutation: Mutation
+    subscription: Subscription
+}
+
+"An applicant user on the platform"
+type Applicant {
+    avatarURL: String
+    backgroundURL: String
+    education: [Education]
+    experience: [Experience]
+    firstName: String
+    id: ID
+    jobCategories: [String]
+    lastName: String
+    projects: [Project]
+    seeking: Boolean
+    skills: [String]
+    summary: String
+}
+
+"A job application sent on the platform"
+type Application {
+    applicant: Applicant
+    id: ID
+    job: Job
+    status: String
+}
+
+"A company on the platform"
+type Company {
+    avatarURL: String
+    backgroundURL: String
+    companySize: Int
+    headquarters: String
+    id: ID
+    industry: String
+    locations: [String]
+    name: String
+    overview: String
+    website: URL
+}
+
+"Education details"
+type Education {
+    degree: String!
+    endYear: Int!
+    institution: String!
+    startYear: Int!
+}
+
+"Work experience details"
+type Experience {
+    companyName: String!
+    description: String!
+    endDate: Date
+    startDate: Date!
+}
+
+"A job posting on the platform"
+type Job {
+    company: Company
+    description: String
+    id: ID
+    location: String
+    position: String
+    qualifications: [String]
+    skills: [String]
+}
+
+type Mutation {
+    "Create a new job"
+    createJob(description: StringType, location: StringType, position: StringType, qualifications: [StringType], skills: [StringType]): Job
+    "Update the read status of a notification to true"
+    readNotification(id: ID!): Notification
+    "Remove application, used when applicant decides not to send the application"
+    removeApplication(id: ID!): Application
+    "Send application, change application status to under review"
+    sendApplication(id: ID!): Application
+    "Update a specific applicant user profile details"
+    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: StringType, id: ID!, jobCategories: [StringType], lastName: StringType, projects: [ProjectInput], skills: [StringType], summary: StringType): Applicant
+    "Update application status accordingly"
+    updateApplicationStatus(id: ID!, status: String): Application
+    "Update a company's profile details"
+    updateCompany(avatarFile: Upload, backgroundFile: Upload, companySize: Int, headquarters: StringType, id: ID!, industry: StringType, locations: [StringType], name: StringType, overview: StringType, website: URL): Company
+    "Update the details of a specific job posting"
+    updateJob(description: StringType, id: ID!, location: StringType, position: StringType, qualifications: [StringType], skills: [StringType]): Job
+    "Update the profile details of a specific recruiter user"
+    updateRecruiter(backgroundFile: Upload, firstName: StringType, id: ID!, lastName: StringType, summary: StringType): Recruiter
+    "Update a seeking status of an applicant"
+    updateSeeking: Applicant
+}
+
+"A notification sent on the platform"
+type Notification {
+    createdAt: Date
+    id: ID
+    message: String
+    read: Boolean
+    receiver: String
+    redirectLink: URL
+    sender: ID
+}
+
+"Project details"
+type Project {
+    description: String
+    link: URL
+    name: String
+}
+
+type Query {
+    "Get a specific applicant user of the platform"
+    applicant(id: ID!): Applicant
+    "Get applications of the applicant"
+    applicantApplications: [Application]
+    "Get a specific job application"
+    application(id: ID!): Application
+    "Get a specific company on the platform"
+    company(id: ID!): Company
+    "Get a specific job posting"
+    job(id: ID!): Job
+    "Get all notifications of the current user (limited at 20)"
+    notifications(receiver: ID!): [Notification]
+    "Get a specific recruiter user on the platform"
+    recruiter(id: ID!): Recruiter
+    "Get all job applications of a job posted by this current recruiter user"
+    recruiterApplications(jobId: ID!): [Application]
+    recruiterJobs: [Job]
+}
+
+"Recruiter user of the platform"
+type Recruiter {
+    avatarURL: String
+    backgroundURL: String
+    company: Company
+    companyId: String
+    firstName: String
+    id: ID
+    lastName: String
+    summary: String
+}
+
+type Subscription {
+    "Add a new notification for a specific user."
+    notificationAdded(receiver: ID!): Notification
+}
+
+"User's education details"
+input EducationInput {
+    degree: StringType!
+    endYear: Int!
+    institution: StringType!
+    startYear: Int!
+}
+
+"User's work experience details"
+input ExperienceInput {
+    companyName: StringType!
+    description: StringType!
+    endDate: Date
+    startDate: Date!
+}
+
+"User's project details"
+input ProjectInput {
+    description: StringType!
+    link: URL
+    name: StringType!
+}
+
+
+"Date custom scalar type"
+scalar Date
+
+"Valid URL"
+scalar URL
+
+"The `Upload` scalar type represents a file upload."
+scalar Upload
+
+"A normal String type"
+scalar StringType
