@@ -1,13 +1,14 @@
-const { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt } = require("graphql");
+const { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean } = require("graphql");
 const { GraphQLUpload } = require("graphql-upload");
 const uniq = require("lodash/uniq");
 const Applicant = require("../../models/applicant");
 const ApplicantType = require("../types/applicant-type");
 const { DateType, SanitizedStringInput } = require("../types/custom-scalars");
 const userService = require("../../services/user-service");
-const { checkCorrectUser } = require("../errors");
+const {APPLICANT_ROLE} = require("../../utils/constants");
 const { URLType } = require("../types/custom-scalars");
 const { uploadGraphqlFile, getUserBackgroundPath } = require("../../services/storage-service");
+const { checkCorrectUser, checkUserEmailVerified, checkHasOneOfRoles } = require("../errors");
 
 const ExperienceInputType = new GraphQLInputObjectType({
   description: "User's work experience details",
@@ -63,7 +64,7 @@ const applicantMutations = {
       const backgroundURL = await uploadGraphqlFile(backgroundFile, getUserBackgroundPath(id));
       if (backgroundURL) rest.backgroundURL = backgroundURL;
       if (skills) rest.skills = uniq(skills);
-      const updated = await Applicant.findByIdAndUpdate(id, { $set: rest }, { new: true });
+      const updated = await Applicant.findByIdAndUpdate(id, rest, { new: true });
       if (updated) {
         const { _id, firstName, lastName } = updated;
         if ("firstName" in rest || "lastName" in rest) {
@@ -74,11 +75,16 @@ const applicantMutations = {
     }
   },
 
-  updateSeeking: {
-    description: "Update a seeking status of an applicant",
+  updateSeekingStatus: {
+    description: "Update seeking status of an applicant",
     type: ApplicantType,
-    resolve:  async (parent, args, { user }) => {
-
+    args: {
+      seeking: { type: GraphQLNonNull(GraphQLBoolean) }
+    },
+    resolve: (parent, { seeking }, { user }) => {
+      checkHasOneOfRoles(user,[APPLICANT_ROLE]);
+      checkUserEmailVerified(user);
+      return Applicant.findByIdAndUpdate(user.uid, { seeking }, { new: true });
     }
   }
 };

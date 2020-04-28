@@ -90,8 +90,8 @@ type Mutation {
     updateJob(description: StringType, id: ID!, location: StringType, position: StringType, qualifications: [StringType], skills: [StringType]): Job
     "Update the profile details of a specific recruiter user"
     updateRecruiter(backgroundFile: Upload, firstName: StringType, id: ID!, lastName: StringType, summary: StringType): Recruiter
-    "Update a seeking status of an applicant"
-    updateSeeking: Applicant
+    "Update seeking status of an applicant"
+    updateSeekingStatus(seeking: Boolean!): Applicant
 }
 
 "A notification sent on the platform"
