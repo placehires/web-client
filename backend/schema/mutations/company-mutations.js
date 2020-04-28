@@ -37,7 +37,7 @@ const companyMutations = {
       ]);
       if (avatarURL) rest.avatarURL = avatarURL;
       if (backgroundURL) rest.backgroundURL = backgroundURL;
-      return Company.findByIdAndUpdate(id, { $set: rest }, { new: true });
+      return Company.findByIdAndUpdate(id, rest, { new: true });
     }
   }
 };

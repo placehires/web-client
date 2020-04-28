@@ -23,7 +23,7 @@ const recruiterMutations = {
       checkCorrectUser(user, id);
       const backgroundURL = await uploadGraphqlFile(backgroundFile, getUserBackgroundPath(id));
       if (backgroundURL) rest.backgroundURL = backgroundURL;
-      const updated = await Recruiter.findByIdAndUpdate(id, { $set: rest }, { new: true });
+      const updated = await Recruiter.findByIdAndUpdate(id, rest, { new: true });
       if (updated) {
         const { _id, firstName, lastName } = updated;
         if ("firstName" in rest || "lastName" in rest) {
