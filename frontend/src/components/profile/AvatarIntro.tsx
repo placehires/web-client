@@ -10,6 +10,7 @@ import { handleImagePreview } from "../../utils/utils";
 import EditIcon from "@material-ui/icons/Edit";
 import { useMutation } from "@apollo/react-hooks";
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
+import { alertSuccess } from "../../services/notificationService";
 
 type AvatarIntroProps = {
   avatarURL: string;
@@ -36,7 +37,12 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const handleClick = () => setAvatar && avatarInput.current.click();
 
   const handleSeekingClick = e => {
-    updateSeeking({ variables: { seeking: e.target.checked } });
+    const checked = e.target.checked;
+    updateSeeking({ variables: { seeking: checked } }).then(() =>
+      checked
+        ? alertSuccess("You are now seeking for jobs!")
+        : alertSuccess("You are no longer seeking for jobs")
+    );
   };
 
   return (
