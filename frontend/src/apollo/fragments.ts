@@ -7,6 +7,7 @@ export const APPLICANT_FIELDS = gql`
     backgroundURL
     firstName
     lastName
+    seeking
     summary
     skills
     jobCategories
