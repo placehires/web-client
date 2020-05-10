@@ -37,7 +37,7 @@ const apolloServer = new ApolloServer({
   },
   uploads: false,
   formatError: err => {
-    if (!(err instanceof ApolloError)) {
+    if (!(err.originalError instanceof ApolloError)) {
       console.error(err);
       return new Error("Internal Server Error");
     }

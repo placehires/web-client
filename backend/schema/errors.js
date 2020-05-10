@@ -24,5 +24,5 @@ exports.checkRecruiterHasAccessToApplication = async (user, application) => {
 
 // check if user is has email verified
 exports.checkUserEmailVerified = user => {
-  if (!user.email_verified) throw ForbiddenError("Email not verified");
+  if (!user.email_verified) throw new ForbiddenError("Email not verified");
 };

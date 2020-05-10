@@ -10,7 +10,7 @@ const withAuthenticationProvider = (WrappedComponent: any) => {
     useEffect(() => {
       const unsubscribe = auth.onIdTokenChanged(user => {
         if (user) {
-          user.getIdTokenResult().then(({ claims }) => {
+          user.getIdTokenResult(true).then(({ claims }) => {
             const { email, uid, emailVerified, displayName, photoURL } = user;
             setAuthUser({
               email,
