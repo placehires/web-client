@@ -1,4 +1,4 @@
-const { GraphQLObjectType, GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString, GraphQLInt } = require("graphql");
+const { GraphQLObjectType, GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString, GraphQLInt, GraphQLBoolean } = require("graphql");
 const { DateType, URLType } = require("./custom-scalars");
 const { getUser } = require("../../services/user-service");
 
@@ -49,6 +49,7 @@ const ApplicantType = new GraphQLObjectType({
     backgroundURL: { type: GraphQLString },
     firstName: { type: GraphQLString },
     lastName: { type: GraphQLString },
+    seeking: { type: GraphQLBoolean },
     summary: { type: GraphQLString },
     experience: {
       type: GraphQLList(ExperienceType),

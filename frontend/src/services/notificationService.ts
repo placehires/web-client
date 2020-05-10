@@ -73,3 +73,12 @@ export const alertError = (message = "Oops, something went wrong :(") => {
 export const alertSuccess = message => {
   createNotification({ type: "info", message, title: null });
 };
+
+export const alertAction = message => {
+  createNotification({
+    container: "top-center",
+    type: "info",
+    message,
+    title: "Action required"
+  });
+};

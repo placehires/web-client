@@ -6,12 +6,13 @@ import { ApolloLink, Observable, split } from "apollo-link";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
-import { getUserToken, logout } from "../services/authService";
-import { alertError } from "../services/notificationService";
 import { WebSocketLink } from "apollo-link-ws";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { getMainDefinition } from "apollo-utilities";
+import { getUserToken, logout } from "../services/authService";
+import { alertError, alertAction } from "../services/notificationService";
 import { inBrowser } from "../utils/utils";
+import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
 
 // setting token in the header on each request
 const request = async operation => {
@@ -91,10 +92,14 @@ const client = new ApolloClient({
           if (extensions) {
             const { code } = extensions;
             if (code == "UNAUTHENTICATED") logout();
-            else if (code == "FORBIDDEN")
-              alertError("You are not authorized to perform that operation");
-            else console.log(`[GraphQL error]: Message: ${message}`);
+            else if (code == "FORBIDDEN") {
+              if (message === EMAIL_NOT_VERIFIED)
+                alertAction("Please verify your email first! ");
+              else
+                alertError("You are not authorized to perform that operation");
+            } else console.log(`[GraphQL error]: Message: ${message}`);
           } else {
+            alertError();
             console.log(`[GraphQL error]: Message: ${message}`);
           }
         });

@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 import { APPLICANT_FIELDS } from "../fragments";
 
 export const APPLICANT = gql`
-  query applicant($id: ID!) {
+  query Applicant($id: ID!) {
     applicant(id: $id) {
       ...applicantFields
     }
@@ -11,7 +11,7 @@ export const APPLICANT = gql`
 `;
 
 export const UPDATE_INTRO = gql`
-  mutation updateApplicant(
+  mutation UpdateApplicant(
     $id: ID!
     $firstName: StringType
     $lastName: StringType
@@ -36,7 +36,7 @@ export const UPDATE_INTRO = gql`
 `;
 
 export const UPDATE_SKILLS = gql`
-  mutation updateApplicant($id: ID!, $skills: [StringType]) {
+  mutation UpdateApplicantSkills($id: ID!, $skills: [StringType]) {
     updateApplicant(id: $id, skills: $skills) {
       id
       skills
@@ -45,7 +45,10 @@ export const UPDATE_SKILLS = gql`
 `;
 
 export const UPDATE_EXPERIENCES = gql`
-  mutation updateApplicant($id: ID!, $experience: [ExperienceInput]) {
+  mutation UpdateApplicantExperiences(
+    $id: ID!
+    $experience: [ExperienceInput]
+  ) {
     updateApplicant(id: $id, experience: $experience) {
       id
       experience {
@@ -59,7 +62,7 @@ export const UPDATE_EXPERIENCES = gql`
 `;
 
 export const UPDATE_PROJECTS = gql`
-  mutation updateApplicant($id: ID!, $projects: [ProjectInput]) {
+  mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
     updateApplicant(id: $id, projects: $projects) {
       id
       projects {
@@ -72,7 +75,7 @@ export const UPDATE_PROJECTS = gql`
 `;
 
 export const UPDATE_EDUCATION = gql`
-  mutation updateApplicant($id: ID!, $education: [EducationInput]) {
+  mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
     updateApplicant(id: $id, education: $education) {
       id
       education {
@@ -81,6 +84,15 @@ export const UPDATE_EDUCATION = gql`
         startYear
         endYear
       }
+    }
+  }
+`;
+
+export const UPDATE_SEEKING_STATUS = gql`
+  mutation UpdateSeekingStatus($seeking: Boolean!) {
+    updateSeekingStatus(seeking: $seeking) {
+      id
+      seeking
     }
   }
 `;

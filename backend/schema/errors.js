@@ -21,3 +21,8 @@ exports.checkRecruiterHasAccessToApplication = async (user, application) => {
   ]);
   if (recruiter.companyId !== job.companyId) throw new ForbiddenError("Unauthorized");
 };
+
+// check if user is has email verified
+exports.checkUserEmailVerified = user => {
+  if (!user.email_verified) throw new ForbiddenError("Email not verified");
+};

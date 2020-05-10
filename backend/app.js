@@ -5,7 +5,7 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 const boom = require("express-boom");
 const authRouter = require("./routes/auth");
-const schema = require("./schemas");
+const schema = require("./schema");
 const { graphqlUploadExpress } = require("graphql-upload");
 const { auth } = require("./services/firebase-service");
 const { createServer } = require("http");
@@ -26,8 +26,8 @@ const apolloServer = new ApolloServer({
       if (authorization) authToken = authorization.split("Bearer ")[1];
     }
     try {
-      const { uid, email, role } = await auth.verifyIdToken(authToken);
-      return { user: { uid, role, email } };
+      const { uid, email, role, email_verified } = await auth.verifyIdToken(authToken);
+      return { user: { uid, role, email, email_verified } };
     } catch (err) {
       throw new AuthenticationError("No valid token provided");
     }
@@ -37,7 +37,7 @@ const apolloServer = new ApolloServer({
   },
   uploads: false,
   formatError: err => {
-    if (!(err instanceof ApolloError)) {
+    if (!(err.originalError instanceof ApolloError)) {
       console.error(err);
       return new Error("Internal Server Error");
     }

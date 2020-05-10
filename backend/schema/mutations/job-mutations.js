@@ -47,7 +47,7 @@ const jobMutations = {
       const recruiter = await Recruiter.findById(user.uid);
       const job = Job.findById(id);
       if (recruiter.companyId !== job.companyId) throw new ForbiddenError("Unauthorized");
-      return Job.findByIdAndUpdate(id, { $set: rest }, { new: true });
+      return Job.findByIdAndUpdate(id, rest, { new: true });
     }
   }
 };
