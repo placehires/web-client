@@ -47,7 +47,9 @@ const NotSignedInOptions = () => (
 
 const useStyles = makeStyles((theme: Theme) => ({
   appBar: {
-    marginBottom: theme.spacing(6)
+    [theme.breakpoints.up("md")]: {
+      marginBottom: theme.spacing(6)
+    }
   },
   titleWrapper: {
     flexGrow: 1

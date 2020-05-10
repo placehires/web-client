@@ -10,7 +10,7 @@ const recruiterMutations = {
       id: { type: GraphQLNonNull(GraphQLID) }
     },
     resolve: (parent, { id }) => {
-      return Notification.findByIdAndUpdate(id, { $set: { read: true } }, { new: true });
+      return Notification.findByIdAndUpdate(id, { read: true }, { new: true });
     }
   }
 };

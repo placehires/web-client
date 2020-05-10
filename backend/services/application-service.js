@@ -24,13 +24,13 @@ const getFullJobApplicationsLink = jobId =>
 const applicantMatched = (jobPosting, applicant) => {
   const requiredSkills = jobPosting.skills;
   const similarSkills = intersectionBy(requiredSkills, applicant.skills, str => str.toLowerCase());
-  return (similarSkills.length >= Math.floor(requiredSkills.length / 2));
+  return similarSkills.length > requiredSkills.length / 2;
 };
 
 // match applicants, send out notification and emails to matched applicants
 // used inside a worker
 exports.matchApplicants = async jobPosting => {
-  const seekingApplicants = await Applicant.find({}, "_id skills firstName");
+  const seekingApplicants = await Applicant.find({ seeking: true }, "_id skills firstName");
   seekingApplicants.forEach(applicant => {
     if (applicantMatched(jobPosting, applicant)) {
       const { _id: uid, firstName } = applicant;

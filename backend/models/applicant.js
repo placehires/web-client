@@ -35,6 +35,10 @@ const applicantSchema = new Schema({
   backgroundURL: String,
   firstName: String,
   lastName: String,
+  seeking: {
+    type: Boolean,
+    default: false,
+  },
   summary: String,
   experience: {
     type: [experienceSchema],
