@@ -45,7 +45,10 @@ export const UPDATE_SKILLS = gql`
 `;
 
 export const UPDATE_EXPERIENCES = gql`
-  mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
+  mutation UpdateApplicantExperiences(
+    $id: ID!
+    $experience: [ExperienceInput]
+  ) {
     updateApplicant(id: $id, experience: $experience) {
       id
       experience {
@@ -87,9 +90,9 @@ export const UPDATE_EDUCATION = gql`
 
 export const UPDATE_SEEKING_STATUS = gql`
   mutation UpdateSeekingStatus($seeking: Boolean!) {
-      updateSeekingStatus(seeking: $seeking) {
-          id
-          seeking
-      }
+    updateSeekingStatus(seeking: $seeking) {
+      id
+      seeking
+    }
   }
 `;

@@ -1,26 +1,43 @@
 import React, { useRef, useState } from "react";
-import { Avatar, IconButton, makeStyles, Theme } from "@material-ui/core";
+import {
+  Avatar,
+  IconButton,
+  makeStyles,
+  Switch,
+  Theme
+} from "@material-ui/core";
 import { handleImagePreview } from "../../utils/utils";
 import EditIcon from "@material-ui/icons/Edit";
+import { useMutation } from "@apollo/react-hooks";
+import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
 
 type AvatarIntroProps = {
   avatarURL: string;
   setAvatar?: (image: File) => void;
   variant?: "rounded" | "square"; // defaults to circle
   setEditModal?: (open: boolean) => void;
+  seekingSwitch?: boolean;
+  seeking?: boolean;
 };
 
 const AvatarIntro: React.FC<AvatarIntroProps> = ({
   avatarURL,
   setAvatar,
   variant,
-  setEditModal
+  setEditModal,
+  seeking,
+  seekingSwitch
 }) => {
   const classes = useStyles({ setAvatar, avatarURL });
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
+  const [updateSeeking] = useMutation(UPDATE_SEEKING_STATUS);
 
   const handleClick = () => setAvatar && avatarInput.current.click();
+
+  const handleSeekingClick = e => {
+    updateSeeking({ variables: { seeking: e.target.checked } });
+  };
 
   return (
     <div className={classes.header}>
@@ -40,14 +57,23 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)
         }
       />
-      {setEditModal && (
-        <IconButton
-          className={classes.editIcon}
-          onClick={() => setEditModal(true)}
-        >
-          <EditIcon color="primary" />{" "}
-        </IconButton>
-      )}
+      <div className={classes.actionArea}>
+        {seekingSwitch && (
+          <Switch
+            className={classes.seekingSwitch}
+            checked={seeking}
+            onChange={handleSeekingClick}
+          />
+        )}
+        {setEditModal && (
+          <IconButton
+            className={classes.editIcon}
+            onClick={() => setEditModal(true)}
+          >
+            <EditIcon color="primary" />{" "}
+          </IconButton>
+        )}
+      </div>
     </div>
   );
 };
@@ -72,7 +98,10 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
     width: 200,
     height: 200
   },
-  editIcon: {
+  seekingSwitch: {
+    position: "relative"
+  },
+  actionArea: {
     position: "absolute",
     right: 15,
     top: theme.spacing(1)

@@ -1,15 +1,18 @@
 import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
-import { Grid, TextField } from "@material-ui/core";
-import Dialog from "@material-ui/core/Dialog";
-import DialogContent from "@material-ui/core/DialogContent";
-import DialogTitle from "@material-ui/core/DialogTitle";
+import {
+  Grid,
+  TextField,
+  Dialog,
+  DialogContent,
+  DialogTitle
+} from "@material-ui/core";
 import { updateProfileImage } from "../../services/authService";
 import ThemeImage from "../ThemeImage";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import { UPDATE_INTRO } from "../../apollo/operations/applicantOperations";
 import withAuthentication from "../../hocs/withAuthentication";
-import { RECRUITER_ROLE } from "../../utils/constants";
+import { APPLICANT_ROLE } from "../../utils/constants";
 import ModalActions from "../ModalActions";
 import AvatarIntro from "./AvatarIntro";
 
@@ -33,6 +36,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({
   const [loading, setLoading] = useState(false);
   const [updateRecruiter] = useMutation(UPDATE_RECRUITER);
   const [updateApplicant] = useMutation(UPDATE_INTRO);
+  const isApplicant = user.role == APPLICANT_ROLE;
 
   const handleClose = () => setOpen(false);
 
@@ -46,8 +50,8 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({
       lastName,
       backgroundFile: background
     };
-    if (user.role == RECRUITER_ROLE) await updateRecruiter({ variables });
-    else await updateApplicant({ variables });
+    if (isApplicant) await updateApplicant({ variables });
+    else await updateRecruiter({ variables });
     setLoading(false);
     handleClose();
   };
