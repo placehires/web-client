@@ -37,7 +37,7 @@ const applicantSchema = new Schema({
   lastName: String,
   seeking: {
     type: Boolean,
-    default: false,
+    default: false
   },
   summary: String,
   experience: {

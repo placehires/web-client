@@ -5,7 +5,7 @@ const Applicant = require("../../models/applicant");
 const ApplicantType = require("../types/applicant-type");
 const { DateType, SanitizedStringInput } = require("../types/custom-scalars");
 const userService = require("../../services/user-service");
-const {APPLICANT_ROLE} = require("../../utils/constants");
+const { APPLICANT_ROLE } = require("../../utils/constants");
 const { URLType } = require("../types/custom-scalars");
 const { uploadGraphqlFile, getUserBackgroundPath } = require("../../services/storage-service");
 const { checkCorrectUser, checkUserEmailVerified, checkHasOneOfRoles } = require("../errors");
@@ -82,7 +82,7 @@ const applicantMutations = {
       seeking: { type: GraphQLNonNull(GraphQLBoolean) }
     },
     resolve: (parent, { seeking }, { user }) => {
-      checkHasOneOfRoles(user,[APPLICANT_ROLE]);
+      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
       checkUserEmailVerified(user);
       return Applicant.findByIdAndUpdate(user.uid, { seeking }, { new: true });
     }
