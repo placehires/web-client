@@ -10,7 +10,7 @@ const { graphqlUploadExpress } = require("graphql-upload");
 const { auth } = require("./services/firebase-service");
 const { createServer } = require("http");
 const { ApolloServer, AuthenticationError, ApolloError } = require("apollo-server-express");
-const { requireHTTPS } = require("./middlewares/https");
+const { requireHTTPS } = require("./middlewares/auth-middlewares");
 
 const { PORT, ATLAS_URI, FRONT_END_ORIGIN } = process.env;
 
