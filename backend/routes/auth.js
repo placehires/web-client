@@ -1,11 +1,14 @@
 const express = require("express");
-const router = express.Router();
+const AsyncRouter = require("express-async-router").AsyncRouter;
 const userService = require("../services/user-service");
 const Applicant = require("../models/applicant");
 const Recruiter = require("../models/recruiter");
 const Company = require("../models/company");
+const { isAuthenticated } = require("../middlewares/auth-middlewares");
 const { sanitizedCheck } = require("../middlewares/validation-middlewares");
 const { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } = require("../utils/constants");
+
+const router = AsyncRouter();
 
 // applicant sign up
 router.post("/applicants/signup",
@@ -26,7 +29,8 @@ router.post("/applicants/signup",
         userService.deleteUser(createdUser.uid);
       }
     }
-  });
+  }
+);
 
 // recruiter sign up
 router.post("/recruiters/signup",
@@ -49,6 +53,15 @@ router.post("/recruiters/signup",
         userService.deleteUser(createdUser.uid);
       }
     }
-  });
+  }
+);
+
+router.use(isAuthenticated);
+
+router.post("/sendEmailVerification", async (req, res) => {
+  const { email } = req.user;
+  await userService.sendEmailVerification(email, "user");
+  res.end();
+});
 
 module.exports = router;

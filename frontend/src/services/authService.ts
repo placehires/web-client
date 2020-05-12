@@ -49,7 +49,7 @@ export const logout = () => {
 };
 
 // get the token of current user as a promise
-export const getUserToken: () => Promise<string> = () => {
+export const getUserToken = (): Promise<string> => {
   return new Promise((resolve, reject) => {
     const unsubscribe = auth.onAuthStateChanged(user => {
       unsubscribe();
@@ -60,7 +60,7 @@ export const getUserToken: () => Promise<string> = () => {
 };
 
 // updates profile image (user must be signed in)
-export const updateProfileImage: (File) => Promise<void> = profileImage => {
+export const updateProfileImage = (profileImage: File): Promise<void> => {
   return new Promise((resolve, reject) => {
     const user = auth.currentUser;
     storageRef
@@ -71,4 +71,18 @@ export const updateProfileImage: (File) => Promise<void> = profileImage => {
       .then(() => resolve(auth.updateCurrentUser(user)))
       .catch(reject);
   });
+};
+
+// send email verification
+export const sendEmailVerification = async () => {
+  const token = await getUserToken();
+  return axios.post(
+    `${AUTH_URL}/sendEmailVerification`,
+    {},
+    {
+      headers: {
+        authorization: token ? `Bearer ${token}` : ""
+      }
+    }
+  );
 };
