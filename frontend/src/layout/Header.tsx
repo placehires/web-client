@@ -1,36 +1,37 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "gatsby";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import Typography from "@material-ui/core/Typography";
-import Button from "@material-ui/core/Button";
+import { AppBar, Toolbar, Typography, Button } from "@material-ui/core";
 import SignedInOptions from "../components/SignedInOptions";
+import EmailVerificationBar from "../components/EmailVerificationBar";
 
 type HeaderProps = {
   siteTitle: string;
   signedIn?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
+const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, user }) => {
   const classes = useStyles();
 
   return (
-    <AppBar position="static" className={classes.appBar}>
-      <Toolbar>
-        <div className={classes.titleWrapper}>
-          <Typography
-            variant="h6"
-            className={classes.title}
-            component={Link}
-            to="/app"
-          >
-            {siteTitle}
-          </Typography>
-        </div>
-        {signedIn ? <SignedInOptions /> : <NotSignedInOptions />}
-      </Toolbar>
-    </AppBar>
+    <>
+      {signedIn && <EmailVerificationBar />}
+      <AppBar position="static" className={classes.appBar}>
+        <Toolbar>
+          <div className={classes.titleWrapper}>
+            <Typography
+              variant="h6"
+              className={classes.title}
+              component={Link}
+              to="/app"
+            >
+              {siteTitle}
+            </Typography>
+          </div>
+          {signedIn ? <SignedInOptions /> : <NotSignedInOptions />}
+        </Toolbar>
+      </AppBar>
+    </>
   );
 };
 
