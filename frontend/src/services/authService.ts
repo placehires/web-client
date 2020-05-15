@@ -17,14 +17,7 @@ export const applicantSignUp = (email, password, firstName, lastName) => {
 };
 
 // sign up a recruiter
-export const recruiterSignUp = (
-  email,
-  password,
-  firstName,
-  lastName,
-  companyName,
-  companySize
-) => {
+export const recruiterSignUp = (email, password, firstName, lastName, companyName, companySize) => {
   return axios.post(`${AUTH_URL}recruiters/signup`, {
     email,
     password,
@@ -43,7 +36,7 @@ export const login = (email, password) => {
 // logout, closing websocket connection and clearing cache
 export const logout = () => {
   auth.signOut().then(() => {
-    navigate("/login");
+    navigate("/");
     closeWebsocket();
   });
 };
@@ -85,4 +78,9 @@ export const sendEmailVerification = async () => {
       }
     }
   );
+};
+
+// send password reset email
+export const sendPasswordResetLink = email => {
+  return axios.post(`${AUTH_URL}/sendResetPassword`, { email });
 };
