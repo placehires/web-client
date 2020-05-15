@@ -10,14 +10,15 @@ import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
+import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
 import { auth } from "../../services/firebaseService";
 import { navigate } from "gatsby";
 
 const BusinessAuth = ({ location }: any) => {
   const classes = useStyles();
-  const login = location.state ? location.state.login : false;
-  const [tab, setTab] = React.useState(login ? 1 : 0);
+  const personal = location.state ? location.state.business : false;
+  const [tab, setTab] = React.useState(personal ? 1 : 0);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(user => {
@@ -44,14 +45,14 @@ const BusinessAuth = ({ location }: any) => {
               variant="fullWidth"
               centered
             >
-              <Tab className={classes.tab} label="Sign Up" />
-              <Tab className={classes.tab} label="Login" />
+              <Tab className={classes.tab} label="Business" />
+              <Tab className={classes.tab} label="Personal" />
             </Tabs>
             <TabPanel value={tab} index={0}>
               <BusinessSignupForm />
             </TabPanel>
             <TabPanel value={tab} index={1}>
-              <LoginForm />
+              <ApplicantSignupForm />
             </TabPanel>
           </Container>
         </Grid>
