@@ -30,7 +30,7 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
   newPassword
 }) => {
   return (
-    <React.Fragment>
+    <>
       <Grid item xs={12}>
         <TextField
           autoFocus={autofocus}
@@ -43,9 +43,7 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
           name="email"
           autoComplete="email"
           error={errorEmail}
-          helperText={
-            errorEmail && (errorEmailText || "Please provide a valid email")
-          }
+          helperText={errorEmail && (errorEmailText || "Please provide a valid email")}
         />
       </Grid>
       <Grid item xs={12}>
@@ -62,12 +60,11 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
           error={errorPassword}
           helperText={
             errorPassword &&
-            (errorPasswordText ||
-              "Please provide a password with at least 6 characters")
+            (errorPasswordText || "Please provide a password with at least 6 characters")
           }
         />
       </Grid>
-    </React.Fragment>
+    </>
   );
 };
 

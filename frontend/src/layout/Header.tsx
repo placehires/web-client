@@ -10,7 +10,7 @@ type HeaderProps = {
   signedIn?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, user }) => {
+const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
   const classes = useStyles();
 
   return (
@@ -19,12 +19,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, user }) => {
       <AppBar position="static" className={classes.appBar}>
         <Toolbar>
           <div className={classes.titleWrapper}>
-            <Typography
-              variant="h6"
-              className={classes.title}
-              component={Link}
-              to="/app"
-            >
+            <Typography variant="h6" className={classes.title} component={Link} to="/app">
               {siteTitle}
             </Typography>
           </div>
@@ -36,14 +31,14 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, user }) => {
 };
 
 const NotSignedInOptions = () => (
-  <React.Fragment>
+  <>
     <Button hidden color="inherit" component={Link} to="/signup">
       Signup
     </Button>
     <Button hidden color="inherit" component={Link} to="/login">
       Login
     </Button>
-  </React.Fragment>
+  </>
 );
 
 const useStyles = makeStyles((theme: Theme) => ({

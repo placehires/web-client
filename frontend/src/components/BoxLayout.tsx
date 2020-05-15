@@ -8,10 +8,7 @@ type ProfileLayoutProps = {
   withoutPadding?: boolean;
 };
 
-const BoxLayout: React.FC<ProfileLayoutProps> = ({
-  children,
-  withoutPadding
-}) => {
+const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding }) => {
   const classes = useStyles({ withoutPadding });
   return (
     <Container className={classes.container} maxWidth="md">

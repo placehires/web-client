@@ -1,24 +1,18 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Helmet from "react-helmet";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { navigate, Link as GLink } from "gatsby";
+import { Link as GLink } from "gatsby";
 import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
-import LoginForm from "../../components/auth/LoginForm";
-import { auth } from "../../services/firebaseService";
+import LoginForm from "../components/auth/LoginForm";
+import { useNoAuth } from "../hooks/authHooks";
 
 const PersonalAuth = () => {
   const classes = useStyles();
-
-  useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(user => {
-      if (user) navigate(`/app/${user.uid}`);
-    });
-    return () => unsubscribe();
-  }, []);
+  useNoAuth();
 
   return (
-    <React.Fragment>
+    <>
       <Helmet>
         <style>{"body { background-color: #e1e5ea; }"}</style>
       </Helmet>
@@ -45,7 +39,7 @@ const PersonalAuth = () => {
           </Grid>
         </div>
       </Container>
-    </React.Fragment>
+    </>
   );
 };
 
@@ -64,12 +58,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main
-  },
-  tabBar: {
-    width: "100%"
-  },
-  tab: {
-    fontSize: "1.125rem"
   }
 }));
 

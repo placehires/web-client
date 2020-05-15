@@ -15,11 +15,7 @@ type CompanyIntroModalProps = {
   setOpen: (open: boolean) => void;
 };
 
-const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({
-  defaultValues,
-  open,
-  setOpen
-}) => {
+const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, open, setOpen }) => {
   const [name, setName] = useState(defaultValues.name);
   const [avatar, setAvatar] = useState(undefined);
   const [background, setBackground] = useState(undefined);
@@ -43,15 +39,8 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitle>Edit Company Intro</DialogTitle>
-        <ThemeImage
-          imageLink={defaultValues.backgroundURL}
-          setImage={setBackground}
-        />
-        <AvatarIntro
-          avatarURL={defaultValues.avatarURL}
-          setAvatar={setAvatar}
-          variant="rounded"
-        />
+        <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
+        <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} variant="rounded" />
         <DialogContent>
           <TextField
             value={name}

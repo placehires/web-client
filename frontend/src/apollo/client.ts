@@ -74,10 +74,7 @@ const operationBasedLink = split(
   // split based on operation type
   ({ query }) => {
     const definition = getMainDefinition(query);
-    return (
-      definition.kind === "OperationDefinition" &&
-      definition.operation === "subscription"
-    );
+    return definition.kind === "OperationDefinition" && definition.operation === "subscription";
   },
   wsLink,
   httpLinkWithUpload
@@ -93,10 +90,8 @@ const client = new ApolloClient({
             const { code } = extensions;
             if (code == "UNAUTHENTICATED") logout();
             else if (code == "FORBIDDEN") {
-              if (message === EMAIL_NOT_VERIFIED)
-                alertAction("Please verify your email first! ");
-              else
-                alertError("You are not authorized to perform that operation");
+              if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
+              else alertError("You are not authorized to perform that operation");
             } else console.log(`[GraphQL error]: Message: ${message}`);
           } else {
             alertError();

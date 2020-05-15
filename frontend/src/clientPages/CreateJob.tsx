@@ -10,11 +10,7 @@ interface CreateJobProps extends RouteComponentProps {
 }
 
 const CreateJob: React.FC<CreateJobProps> = ({ user }) => {
-  return user.role === RECRUITER_ROLE ? (
-    <CreateJobForm />
-  ) : (
-    <NotFoundComponent />
-  );
+  return user.role === RECRUITER_ROLE ? <CreateJobForm /> : <NotFoundComponent />;
 };
 
 export default withAuthentication(CreateJob);

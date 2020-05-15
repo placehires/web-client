@@ -11,11 +11,7 @@ type ModalActionsProps = {
   customClass?: any;
 };
 
-const ModalActions: React.FC<ModalActionsProps> = ({
-  handleClose,
-  loading,
-  customClass
-}) => {
+const ModalActions: React.FC<ModalActionsProps> = ({ handleClose, loading, customClass }) => {
   const classes = useStyles();
 
   return (

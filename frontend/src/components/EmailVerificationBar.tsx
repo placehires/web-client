@@ -1,28 +1,33 @@
-import React from "react";
+import React, { useState } from "react";
 import { AppBar, Button, Theme, Typography } from "@material-ui/core";
 import withAuthentication from "../hocs/withAuthentication";
 import { makeStyles } from "@material-ui/core/styles";
-import {sendEmailVerification} from "../services/authService";
+import { sendEmailVerification } from "../services/authService";
+import { alertError, alertSuccess } from "../services/notificationService";
 
 type EmailVerificationBarProps = {
   user: any;
 };
 
-const EmailVerificationBar: React.FC<EmailVerificationBarProps> = ({
-  user
-}) => {
+const EmailVerificationBar: React.FC<EmailVerificationBarProps> = ({ user }) => {
   const classes = useStyles();
+  const [recentlySent, setRecentlySent] = useState(false);
 
   const handleResend = () => {
-    sendEmailVerification().then(console.log)
+    if (recentlySent) return alertSuccess("Email was recently sent. Please check your mail");
+    sendEmailVerification()
+      .then(() => {
+        alertSuccess("Verification email sent!");
+        setRecentlySent(true);
+        setTimeout(() => setRecentlySent(false), 10000);
+      })
+      .catch(_ => alertError("Oops, something went wrong"));
   };
 
   return (
     user.emailVerified || (
       <AppBar position="static" className={classes.emailBar}>
-        <Typography variant="subtitle1">
-          Please verify your email address
-        </Typography>
+        <Typography variant="subtitle1">Please verify your email address</Typography>
         <Button
           variant="contained"
           color="primary"

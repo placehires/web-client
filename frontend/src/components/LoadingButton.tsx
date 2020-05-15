@@ -17,11 +17,7 @@ const LoadingButton: React.FC<LoadingButtonProps> = ({
   ...props
 }) => {
   return (
-    <Button
-      disabled={loading}
-      {...props}
-      style={hidden ? { display: "none" } : {}}
-    >
+    <Button disabled={loading} {...props} style={hidden ? { display: "none" } : {}}>
       {loading && <CircularProgress size={loaderSize} />}
       {!loading && children}
     </Button>
