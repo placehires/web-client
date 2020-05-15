@@ -68,11 +68,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
           />
           <Box display="flex" flexWrap="wrap" className={classes.skills}>
             {addedSkills.map((skill, index) => (
-              <Box
-                className={classes.skill}
-                onClick={() => handleDelete(index)}
-                key={index}
-              >
+              <Box className={classes.skill} onClick={() => handleDelete(index)} key={index}>
                 {skill}
               </Box>
             ))}

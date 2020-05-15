@@ -51,11 +51,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
         <DialogTitle>Edit Skills</DialogTitle>
         <div className={classes.skills}>
           {skills.map((skill, index) => (
-            <SkillRow
-              skill={skill}
-              key={index}
-              onDelete={() => handleDelete(index)}
-            />
+            <SkillRow skill={skill} key={index} onDelete={() => handleDelete(index)} />
           ))}
         </div>
         <ModalActions

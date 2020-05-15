@@ -51,11 +51,7 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
         <DialogTitle>Edit Projects</DialogTitle>
         <div className={classes.projects}>
           {projects.map((project, index) => (
-            <ProjectRow
-              project={project}
-              key={index}
-              onDelete={() => handleDelete(index)}
-            />
+            <ProjectRow project={project} key={index} onDelete={() => handleDelete(index)} />
           ))}
         </div>
         <ModalActions

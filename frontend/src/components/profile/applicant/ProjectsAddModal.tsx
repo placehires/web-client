@@ -122,11 +122,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
           <Box className={classes.projects}>{error}</Box>
           <Box display="flex" flexWrap="wrap" className={classes.projects}>
             {addedProjects.map((project, index) => (
-              <Box
-                className={classes.project}
-                onClick={() => handleDelete(index)}
-                key={index}
-              >
+              <Box className={classes.project} onClick={() => handleDelete(index)} key={index}>
                 {project.name},{" " + project.link},{" " + project.description}
               </Box>
             ))}

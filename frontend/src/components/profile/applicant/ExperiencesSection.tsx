@@ -42,16 +42,13 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
               <Grid item xs={12} sm={5}>
                 <Typography variant="subtitle1" color="primary">
                   <strong>
-                    {new Date(experience.startDate).toISOString().split("T")[0]}{" "}
-                    to{" "}
+                    {new Date(experience.startDate).toISOString().split("T")[0]} to{" "}
                     {new Date(experience.endDate).toISOString().split("T")[0]}
                   </strong>
                 </Typography>
               </Grid>
               <Grid item xs={12} sm={12} flex-wrap="wrap">
-                <Typography variant="subtitle1">
-                  {experience.description}
-                </Typography>
+                <Typography variant="subtitle1">{experience.description}</Typography>
               </Grid>
             </Grid>
           ))}

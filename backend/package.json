@@ -20,6 +20,7 @@
     "dotenv": "^8.2.0",
     "easygraphql-format-error": "0.0.3",
     "express": "^4.17.1",
+    "express-async-router": "^0.1.15",
     "express-boom": "^3.0.0",
     "file-type": "^14.1.4",
     "firebase-admin": "^8.9.2",

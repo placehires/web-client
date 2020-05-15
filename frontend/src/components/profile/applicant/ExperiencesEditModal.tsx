@@ -76,8 +76,7 @@ const ExperienceRow = ({ experience, onDelete }) => {
       <Typography variant="subtitle1" className={classes.title} color="primary">
         <strong>
           {experience.companyName + " "}
-          from{" "}
-          {new Date(experience.startDate).toISOString().split("T")[0] + " "}
+          from {new Date(experience.startDate).toISOString().split("T")[0] + " "}
           to {new Date(experience.endDate).toISOString().split("T")[0]}
         </strong>
       </Typography>

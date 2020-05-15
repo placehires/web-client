@@ -117,12 +117,7 @@ const CreateJobForm = () => {
           </Grid>
         </Grid>
         <div className={classes.buttonArea}>
-          <LoadingButton
-            variant="contained"
-            color="primary"
-            type="submit"
-            loading={loading}
-          >
+          <LoadingButton variant="contained" color="primary" type="submit" loading={loading}>
             Publish
           </LoadingButton>
         </div>

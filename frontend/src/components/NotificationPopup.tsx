@@ -11,11 +11,7 @@ type NotificationPopupProps = {
   onClick?: () => void;
 };
 
-const NotificationPopup: React.FC<NotificationPopupProps> = ({
-  message,
-  photoURL,
-  onClick
-}) => {
+const NotificationPopup: React.FC<NotificationPopupProps> = ({ message, photoURL, onClick }) => {
   return (
     <PaperWrapper variant="outlined" onClick={onClick}>
       <Title>New Notification</Title>

@@ -98,5 +98,4 @@ export const APPLICANT_APPLICATION_STATUS_OPTIONS = [
   }
 ];
 
-export const getProfileImageURL = (uid: string) =>
-  `users/${uid}/profile-image.jpg`;
+export const getProfileImageURL = (uid: string) => `users/${uid}/profile-image.jpg`;
