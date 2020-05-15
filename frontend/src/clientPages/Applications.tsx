@@ -10,11 +10,7 @@ interface ApplicationProps extends RouteComponentProps {
 }
 
 const Applications: React.FC<ApplicationProps> = ({ user }) => {
-  return user.role !== APPLICANT_ROLE ? (
-    <NotFoundComponent />
-  ) : (
-    <ApplicantApplications />
-  );
+  return user.role !== APPLICANT_ROLE ? <NotFoundComponent /> : <ApplicantApplications />;
 };
 
 export default withAuthentication(Applications);

@@ -8,10 +8,7 @@ type LoadingComponentProps = {
   color?: string;
 };
 
-const LoadingComponent: React.FC<LoadingComponentProps> = ({
-  css = "",
-  color = "#4a148c"
-}) => {
+const LoadingComponent: React.FC<LoadingComponentProps> = ({ css = "", color = "#4a148c" }) => {
   return (
     <LoaderWrapper>
       <ScaleLoader css={css} color={color} />

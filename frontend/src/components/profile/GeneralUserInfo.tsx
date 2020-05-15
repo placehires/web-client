@@ -16,19 +16,8 @@ type GeneralUserInfoProps = {
   isCurrentUser?: boolean;
 };
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({
-  user,
-  info,
-  isCurrentUser
-}) => {
-  const {
-    firstName,
-    lastName,
-    summary,
-    avatarURL,
-    backgroundURL,
-    seeking
-  } = info;
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, info, isCurrentUser }) => {
+  const { firstName, lastName, summary, avatarURL, backgroundURL, seeking } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
@@ -47,11 +36,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({
           {firstName + " " + lastName}
         </Typography>
       </BoxLayout>
-      <UserIntroModal
-        defaultValues={info}
-        open={openIntro}
-        setOpen={setOpenIntro}
-      />
+      <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <BoxLayout>
         <HeaderWithActions
           title="About"
@@ -60,11 +45,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({
         />
         <Typography variant="subtitle1">{summary}</Typography>
       </BoxLayout>
-      <UserAboutModal
-        defaultValues={info}
-        open={openAbout}
-        setOpen={setOpenAbout}
-      />
+      <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
     </>
   );
 };

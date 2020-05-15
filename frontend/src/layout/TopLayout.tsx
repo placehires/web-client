@@ -15,18 +15,15 @@ type TopLayoutProps = {
 
 const TopLayout: React.FC<TopLayoutProps> = ({ children }) => {
   return (
-    <React.Fragment>
+    <>
       <Helmet>
-        <meta
-          name="viewport"
-          content="minimum-scale=1, initial-scale=1, width=device-width"
-        />
+        <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
       </Helmet>
       <ThemeProvider theme={theme}>
         <ReactNotification />
         <ApolloProvider client={client}>{children}</ApolloProvider>
       </ThemeProvider>
-    </React.Fragment>
+    </>
   );
 };
 

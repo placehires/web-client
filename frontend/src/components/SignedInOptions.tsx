@@ -24,7 +24,7 @@ import {
   READ_NOTIFICATION,
   SUBSCRIBE_NOTIFICATIONS
 } from "../apollo/operations/notificationOperations";
-import { useForceUpdate } from "../utils/hooks";
+import useForceUpdate from "../hooks/useForceUpdate";
 import { RECRUITER_ROLE } from "../utils/constants";
 
 const computeBadgeCount = data => {
@@ -46,6 +46,10 @@ const SignedInOptions = ({ user }) => {
     variables: { receiver: user.uid }
   });
   const forceUpdate = useForceUpdate();
+  const [readNotification] = useMutation(READ_NOTIFICATION);
+  const notificationBadgeCount = computeBadgeCount(data);
+  const classes = useStyles();
+
   useSubscription(SUBSCRIBE_NOTIFICATIONS, {
     variables: { receiver: user.uid },
     onSubscriptionData: ({ subscriptionData }) => {
@@ -53,9 +57,6 @@ const SignedInOptions = ({ user }) => {
       forceUpdate(); // needed because of bug when updating apollo cache
     }
   });
-  const [readNotification, _] = useMutation(READ_NOTIFICATION);
-  const notificationBadgeCount = computeBadgeCount(data);
-  const classes = useStyles();
 
   const handleAnchorClose = () => setAnchorEl(null);
 
@@ -85,34 +86,32 @@ const SignedInOptions = ({ user }) => {
         You have no notifications
       </MenuItem>
     ) : (
-      data.notifications.map(
-        ({ id, createdAt, read, message, redirectLink }) => (
-          <MenuItem
-            key={id}
-            className={classes.notificationItem}
-            onClick={() => {
-              redirectLink && navigate(redirectLink);
-              readNotification({ variables: { id } }).then(handleAnchorClose);
-            }}
-          >
-            <Avatar className={classes.menuImage}>
-              <NotificationsIcon />
-            </Avatar>
-            <div className={classes.notificationContent}>
-              <Typography className={classes.notificationText} variant="body2">
-                {message}
-              </Typography>
-              <Typography
-                variant="body2"
-                color={read ? "inherit" : "primary"}
-                className={read ? classes.readNotification : ""}
-              >
-                {moment.duration(moment(createdAt).diff(now)).humanize(true)}
-              </Typography>
-            </div>
-          </MenuItem>
-        )
-      )
+      data.notifications.map(({ id, createdAt, read, message, redirectLink }) => (
+        <MenuItem
+          key={id}
+          className={classes.notificationItem}
+          onClick={() => {
+            redirectLink && navigate(redirectLink);
+            readNotification({ variables: { id } }).then(handleAnchorClose);
+          }}
+        >
+          <Avatar className={classes.menuImage}>
+            <NotificationsIcon />
+          </Avatar>
+          <div className={classes.notificationContent}>
+            <Typography className={classes.notificationText} variant="body2">
+              {message}
+            </Typography>
+            <Typography
+              variant="body2"
+              color={read ? "inherit" : "primary"}
+              className={read ? classes.readNotification : ""}
+            >
+              {moment.duration(moment(createdAt).diff(now)).humanize(true)}
+            </Typography>
+          </div>
+        </MenuItem>
+      ))
     );
   };
 
@@ -126,24 +125,12 @@ const SignedInOptions = ({ user }) => {
       >
         <WorkIcon />
       </IconButton>
-      <IconButton
-        color="inherit"
-        edge="end"
-        onClick={e => handleOpenOptions(e, "notifications")}
-      >
-        <Badge
-          badgeContent={notificationBadgeCount}
-          color="secondary"
-          className={classes.badge}
-        >
+      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "notifications")}>
+        <Badge badgeContent={notificationBadgeCount} color="secondary" className={classes.badge}>
           <NotificationsIcon />
         </Badge>
       </IconButton>
-      <IconButton
-        color="inherit"
-        edge="end"
-        onClick={e => handleOpenOptions(e, "profile")}
-      >
+      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "profile")}>
         <Avatar src={user.photoURL} className={classes.avatar} />
       </IconButton>
       <Menu

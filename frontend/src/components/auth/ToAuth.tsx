@@ -9,16 +9,10 @@ type ToAuthProps = {
   description: string;
   buttonText: string;
   to: string;
-  login?: boolean;
+  personal?: boolean;
 };
 
-const ToAuth: React.FC<ToAuthProps> = ({
-  title,
-  description,
-  buttonText,
-  to,
-  login
-}) => {
+const ToAuth: React.FC<ToAuthProps> = ({ title, description, buttonText, to, personal }) => {
   return (
     <Grid item xs={12} sm={6}>
       <Typography component="h2" variant="h4">
@@ -27,13 +21,7 @@ const ToAuth: React.FC<ToAuthProps> = ({
       <Typography variant="subtitle1" paragraph>
         {description}
       </Typography>
-      <Button
-        component={Link}
-        to={to}
-        state={{ login }}
-        variant="contained"
-        color="secondary"
-      >
+      <Button component={Link} to={to} state={{ personal }} variant="contained" color="secondary">
         {buttonText}
       </Button>
     </Grid>

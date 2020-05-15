@@ -8,11 +8,7 @@ type RecruiterProfileProps = {
   recruiter: any;
 };
 
-const RecruiterProfile: React.FC<RecruiterProfileProps> = ({
-  uid,
-  user,
-  recruiter
-}) => {
+const RecruiterProfile: React.FC<RecruiterProfileProps> = ({ uid, user, recruiter }) => {
   const isCurrentUser = user.uid == uid;
 
   return (

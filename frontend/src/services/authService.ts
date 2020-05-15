@@ -17,14 +17,7 @@ export const applicantSignUp = (email, password, firstName, lastName) => {
 };
 
 // sign up a recruiter
-export const recruiterSignUp = (
-  email,
-  password,
-  firstName,
-  lastName,
-  companyName,
-  companySize
-) => {
+export const recruiterSignUp = (email, password, firstName, lastName, companyName, companySize) => {
   return axios.post(`${AUTH_URL}recruiters/signup`, {
     email,
     password,
@@ -43,13 +36,13 @@ export const login = (email, password) => {
 // logout, closing websocket connection and clearing cache
 export const logout = () => {
   auth.signOut().then(() => {
-    navigate("/login");
+    navigate("/");
     closeWebsocket();
   });
 };
 
 // get the token of current user as a promise
-export const getUserToken: () => Promise<string> = () => {
+export const getUserToken = (): Promise<string> => {
   return new Promise((resolve, reject) => {
     const unsubscribe = auth.onAuthStateChanged(user => {
       unsubscribe();
@@ -60,7 +53,7 @@ export const getUserToken: () => Promise<string> = () => {
 };
 
 // updates profile image (user must be signed in)
-export const updateProfileImage: (File) => Promise<void> = profileImage => {
+export const updateProfileImage = (profileImage: File): Promise<void> => {
   return new Promise((resolve, reject) => {
     const user = auth.currentUser;
     storageRef
@@ -71,4 +64,23 @@ export const updateProfileImage: (File) => Promise<void> = profileImage => {
       .then(() => resolve(auth.updateCurrentUser(user)))
       .catch(reject);
   });
+};
+
+// send email verification
+export const sendEmailVerification = async () => {
+  const token = await getUserToken();
+  return axios.post(
+    `${AUTH_URL}/sendEmailVerification`,
+    {},
+    {
+      headers: {
+        authorization: token ? `Bearer ${token}` : ""
+      }
+    }
+  );
+};
+
+// send password reset email
+export const sendPasswordResetLink = email => {
+  return axios.post(`${AUTH_URL}/sendResetPassword`, { email });
 };

@@ -22,9 +22,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 }) => {
   const classes = useStyles();
   const [formStatus, setFormStatus] = useState(status);
-  const [updateApplicationStatus, { loading }] = useMutation(
-    UPDATE_APPLICATION_STATUS
-  );
+  const [updateApplicationStatus, { loading }] = useMutation(UPDATE_APPLICATION_STATUS);
 
   const handleSave = () => {
     updateApplicationStatus({
@@ -72,12 +70,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           ))}
         </TextField>
         <div className={classes.action}>
-          <LoadingButton
-            variant="contained"
-            color="primary"
-            loading={loading}
-            onClick={handleSave}
-          >
+          <LoadingButton variant="contained" color="primary" loading={loading} onClick={handleSave}>
             Save
           </LoadingButton>
         </div>

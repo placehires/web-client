@@ -1,11 +1,14 @@
-const express = require("express");
-const router = express.Router();
+const AsyncRouter = require("express-async-router").AsyncRouter;
 const userService = require("../services/user-service");
 const Applicant = require("../models/applicant");
 const Recruiter = require("../models/recruiter");
 const Company = require("../models/company");
+const { isAuthenticated } = require("../middlewares/auth-middlewares");
 const { sanitizedCheck } = require("../middlewares/validation-middlewares");
 const { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } = require("../utils/constants");
+const { getFirstName } = require("../utils/utils");
+
+const router = AsyncRouter();
 
 // applicant sign up
 router.post("/applicants/signup",
@@ -26,7 +29,8 @@ router.post("/applicants/signup",
         userService.deleteUser(createdUser.uid);
       }
     }
-  });
+  }
+);
 
 // recruiter sign up
 router.post("/recruiters/signup",
@@ -49,6 +53,26 @@ router.post("/recruiters/signup",
         userService.deleteUser(createdUser.uid);
       }
     }
-  });
+  }
+);
+
+router.post("/sendResetPassword", async (req, res) => {
+  const { email } = req.body;
+  try {
+    const user = await userService.getUserByEmail(email);
+    await userService.sendPasswordResetEmail(email, getFirstName(user.displayName));
+    res.end();
+  } catch (err) {
+    if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
+    else res.boom.internal();
+  }
+});
+
+router.use(isAuthenticated);
+
+router.post("/sendEmailVerification", (req, res) => {
+  const { email, firstName } = req.user;
+  userService.sendEmailVerification(email, firstName).then(() => res.end());
+});
 
 module.exports = router;
