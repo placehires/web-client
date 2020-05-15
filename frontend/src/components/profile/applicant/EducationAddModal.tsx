@@ -130,13 +130,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
           <Box className={classes.education}>{error}</Box>
           <Box display="flex" flexWrap="wrap" className={classes.education}>
             {addedEducation.map((edu, index) => (
-              <Box
-                className={classes.edu}
-                onClick={() => handleDelete(index)}
-                key={index}
-              >
-                {edu.institution},{" " + edu.degree},
-                {" " + edu.startYear + " to " + edu.endYear}
+              <Box className={classes.edu} onClick={() => handleDelete(index)} key={index}>
+                {edu.institution},{" " + edu.degree},{" " + edu.startYear + " to " + edu.endYear}
               </Box>
             ))}
           </Box>

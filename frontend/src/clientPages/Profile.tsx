@@ -20,20 +20,18 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     navigate(`/app/${user.uid}`);
     return <div />;
   }
-  const {
-    data: applicantData,
-    loading: applicantLoading,
-    error: applicantError
-  } = useQuery(APPLICANT, {
-    variables: { id: uid }
-  });
-  const {
-    data: recruiterData,
-    loading: recruiterLoading,
-    error: recruiterError
-  } = useQuery(RECRUITER_WITHOUT_COMPANY, {
-    variables: { id: uid }
-  });
+  const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery(
+    APPLICANT,
+    {
+      variables: { id: uid }
+    }
+  );
+  const { data: recruiterData, loading: recruiterLoading, error: recruiterError } = useQuery(
+    RECRUITER_WITHOUT_COMPANY,
+    {
+      variables: { id: uid }
+    }
+  );
   const loading = applicantLoading || recruiterLoading;
   const error = applicantError || recruiterError;
 
@@ -42,17 +40,9 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   ) : error ? (
     <h1>Oops, something went wrong</h1>
   ) : applicantData.applicant ? (
-    <ApplicantProfile
-      uid={uid}
-      user={user}
-      applicant={applicantData.applicant}
-    />
+    <ApplicantProfile uid={uid} user={user} applicant={applicantData.applicant} />
   ) : recruiterData.recruiter ? (
-    <RecruiterProfile
-      uid={uid}
-      user={user}
-      recruiter={recruiterData.recruiter}
-    />
+    <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
   ) : (
     <NotFoundComponent />
   );

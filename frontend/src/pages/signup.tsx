@@ -20,16 +20,17 @@ const SignupPage = () => {
       </Grid>
       <Grid container className={classes.root}>
         <ToAuth
-          to="/auth/business"
+          to="/auth/signup"
           title="For Recruiters"
           description="Find top applicants that match your style"
           buttonText="Sign Up"
         />
         <ToAuth
-          to="/auth/personal"
+          to="/auth/signup"
           title="For Applicants"
           description="Apply to all companies simultaneously"
           buttonText="Sign Up"
+          personal
         />
       </Grid>
     </Layout>

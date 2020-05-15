@@ -12,10 +12,7 @@ type CompanyTopInfoProps = {
   canModify?: boolean;
 };
 
-const CompanyIntro: React.FC<CompanyTopInfoProps> = ({
-  companyInfo,
-  canModify
-}) => {
+const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify }) => {
   const classes = useStyles();
   const { name, avatarURL, backgroundURL } = companyInfo;
   const [openIntro, setOpenIntro] = useState(false);
@@ -33,11 +30,7 @@ const CompanyIntro: React.FC<CompanyTopInfoProps> = ({
           {name}
         </Typography>
       </BoxLayout>
-      <CompanyIntroModal
-        open={openIntro}
-        setOpen={setOpenIntro}
-        defaultValues={companyInfo}
-      />
+      <CompanyIntroModal open={openIntro} setOpen={setOpenIntro} defaultValues={companyInfo} />
     </>
   );
 };

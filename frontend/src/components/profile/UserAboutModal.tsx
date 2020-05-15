@@ -17,17 +17,10 @@ type UserAboutModalProps = {
   user: any;
 };
 
-const UserAboutModal: React.FC<UserAboutModalProps> = ({
-  defaultValues,
-  open,
-  setOpen,
-  user
-}) => {
+const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [summary, setSummary] = useState(defaultValues.summary || "");
   const [updateApplicant, { loading: aLoading }] = useMutation(UPDATE_INTRO);
-  const [updateRecruiter, { loading: rLoading }] = useMutation(
-    UPDATE_RECRUITER
-  );
+  const [updateRecruiter, { loading: rLoading }] = useMutation(UPDATE_RECRUITER);
   const loading = aLoading || rLoading;
   const handleClose = () => setOpen(false);
 

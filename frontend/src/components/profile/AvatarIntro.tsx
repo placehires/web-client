@@ -1,11 +1,5 @@
 import React, { useRef, useState } from "react";
-import {
-  Avatar,
-  IconButton,
-  makeStyles,
-  Switch,
-  Theme
-} from "@material-ui/core";
+import { Avatar, IconButton, makeStyles, Switch, Theme } from "@material-ui/core";
 import { handleImagePreview } from "../../utils/utils";
 import EditIcon from "@material-ui/icons/Edit";
 import { useMutation } from "@apollo/react-hooks";
@@ -59,9 +53,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         ref={avatarInput}
         type="file"
         accept="image/*"
-        onChange={e =>
-          handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)
-        }
+        onChange={e => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
       <div className={classes.actionArea}>
         {seekingSwitch && (
@@ -72,10 +64,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           />
         )}
         {setEditModal && (
-          <IconButton
-            className={classes.editIcon}
-            onClick={() => setEditModal(true)}
-          >
+          <IconButton className={classes.editIcon} onClick={() => setEditModal(true)}>
             <EditIcon color="primary" />{" "}
           </IconButton>
         )}

@@ -22,11 +22,9 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
   } = useQuery(RECRUITER_APPLICATIONS, {
     variables: { jobId }
   });
-  const {
-    data: jobData,
-    loading: jobLoading,
-    error: jobError
-  } = useQuery(JOB_BASIC, { variables: { id: jobId } });
+  const { data: jobData, loading: jobLoading, error: jobError } = useQuery(JOB_BASIC, {
+    variables: { id: jobId }
+  });
   const loading = applicationsLoading || jobLoading;
   const error = applicationsError || jobError;
 

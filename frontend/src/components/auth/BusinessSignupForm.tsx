@@ -40,14 +40,7 @@ const BusinessSignupForm = () => {
     setLoading(true);
     try {
       if (validateInput()) {
-        await recruiterSignUp(
-          email,
-          password,
-          firstName,
-          lastName,
-          companyName,
-          companySize
-        );
+        await recruiterSignUp(email, password, firstName, lastName, companyName, companySize);
         login(email, password);
       }
     } catch ({ response }) {

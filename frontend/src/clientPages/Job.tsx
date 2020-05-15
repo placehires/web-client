@@ -42,11 +42,7 @@ const CreateJob: React.FC<JobPostProps> = ({ jobId }) => {
             <strong>Description</strong>
           </Typography>
           <Typography variant="body1">{description}</Typography>
-          <Typography
-            variant="subtitle1"
-            className={classes.qualifications}
-            gutterBottom
-          >
+          <Typography variant="subtitle1" className={classes.qualifications} gutterBottom>
             <strong>Qualifications</strong>
           </Typography>
           <ul className={classes.qualificationsList}>

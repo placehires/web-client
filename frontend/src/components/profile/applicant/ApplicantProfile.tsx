@@ -3,10 +3,7 @@ import { useMutation } from "@apollo/react-hooks";
 import GeneralUserInfo from "../GeneralUserInfo";
 import SkillsSection from "../../SkillsSection";
 import ExperiencesSection from "./ExperiencesSection";
-import {
-  UPDATE_SKILLS,
-  UPDATE_EXPERIENCES
-} from "../../../apollo/operations/applicantOperations";
+import { UPDATE_SKILLS, UPDATE_EXPERIENCES } from "../../../apollo/operations/applicantOperations";
 
 type ApplicantProfileProps = {
   uid: string;
@@ -14,16 +11,10 @@ type ApplicantProfileProps = {
   applicant: any;
 };
 
-const ApplicantProfile: React.FC<ApplicantProfileProps> = ({
-  uid,
-  user,
-  applicant
-}) => {
+const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const isCurrentUser = user.uid == uid;
   const [updateSkills, { loading: loadingSkills }] = useMutation(UPDATE_SKILLS);
-  const [updateExperiences, { loading: loadingExperiences }] = useMutation(
-    UPDATE_EXPERIENCES
-  );
+  const [updateExperiences, { loading: loadingExperiences }] = useMutation(UPDATE_EXPERIENCES);
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({

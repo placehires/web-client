@@ -12,21 +12,10 @@ type CompanyOverviewProps = {
   canModify?: boolean;
 };
 
-const CompanyOverview: React.FC<CompanyOverviewProps> = ({
-  overviewInfo,
-  canModify
-}) => {
-  const {
-    overview,
-    headquarters,
-    industry,
-    website,
-    companySize
-  } = overviewInfo;
+const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModify }) => {
+  const { overview, headquarters, industry, website, companySize } = overviewInfo;
   const [openOverview, setOpenOverview] = useState(false);
-  const companySizeValue = COMPANY_SIZE_OPTIONS.find(
-    entry => entry.value === companySize
-  ).label;
+  const companySizeValue = COMPANY_SIZE_OPTIONS.find(entry => entry.value === companySize).label;
 
   return (
     <>
@@ -62,9 +51,7 @@ const SmallSection = ({ title, body, link = false }) => {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={8}>
-        <Typography variant="subtitle1">
-          {link ? <a href={body}>{body}</a> : body}
-        </Typography>
+        <Typography variant="subtitle1">{link ? <a href={body}>{body}</a> : body}</Typography>
       </Grid>
     </Grid>
   );

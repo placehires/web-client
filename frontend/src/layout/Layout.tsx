@@ -25,14 +25,14 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
   `);
 
   return (
-    <React.Fragment>
+    <>
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
       <Container component="div" maxWidth="lg" className={classes.body}>
         <main>{children}</main>
         {/*<Footer />*/}
       </Container>
-    </React.Fragment>
+    </>
   );
 };
 

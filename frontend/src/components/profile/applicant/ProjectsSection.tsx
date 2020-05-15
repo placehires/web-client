@@ -42,9 +42,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 </Typography>
               </Grid>
               <Grid item xs={12} sm={12}>
-                <Typography variant="subtitle1">
-                  {project.description}
-                </Typography>
+                <Typography variant="subtitle1">{project.description}</Typography>
               </Grid>
             </Grid>
           ))}

@@ -5,7 +5,6 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Tabs from "@material-ui/core/Tabs";
 import Tab from "@material-ui/core/Tab";
 import TabPanel from "../../components/TabPanel";
-import LoginForm from "../../components/auth/LoginForm";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
@@ -17,7 +16,7 @@ import { navigate } from "gatsby";
 
 const BusinessAuth = ({ location }: any) => {
   const classes = useStyles();
-  const personal = location.state ? location.state.business : false;
+  const personal = location.state ? location.state.personal : false;
   const [tab, setTab] = React.useState(personal ? 1 : 0);
 
   useEffect(() => {
@@ -28,36 +27,34 @@ const BusinessAuth = ({ location }: any) => {
   }, []);
 
   return (
-    <React.Fragment>
-      <Grid container component="main" className={classes.root}>
-        <Grid item xs={false} sm={4} md={7} className={classes.image} />
-        <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
-          <Container className={classes.paper} maxWidth="xs">
-            <Avatar className={classes.avatar}>
-              <LockOutlinedIcon />
-            </Avatar>
-            <Tabs
-              className={classes.tabBar}
-              value={tab}
-              onChange={(e, val) => setTab(val)}
-              indicatorColor="primary"
-              textColor="primary"
-              variant="fullWidth"
-              centered
-            >
-              <Tab className={classes.tab} label="Business" />
-              <Tab className={classes.tab} label="Personal" />
-            </Tabs>
-            <TabPanel value={tab} index={0}>
-              <BusinessSignupForm />
-            </TabPanel>
-            <TabPanel value={tab} index={1}>
-              <ApplicantSignupForm />
-            </TabPanel>
-          </Container>
-        </Grid>
+    <Grid container component="main" className={classes.root}>
+      <Grid item xs={false} sm={4} md={7} className={classes.image} />
+      <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
+        <Container className={classes.paper} maxWidth="xs">
+          <Avatar className={classes.avatar}>
+            <LockOutlinedIcon />
+          </Avatar>
+          <Tabs
+            className={classes.tabBar}
+            value={tab}
+            onChange={(e, val) => setTab(val)}
+            indicatorColor="primary"
+            textColor="primary"
+            variant="fullWidth"
+            centered
+          >
+            <Tab className={classes.tab} label="Business" />
+            <Tab className={classes.tab} label="Personal" />
+          </Tabs>
+          <TabPanel value={tab} index={0}>
+            <BusinessSignupForm />
+          </TabPanel>
+          <TabPanel value={tab} index={1}>
+            <ApplicantSignupForm />
+          </TabPanel>
+        </Container>
       </Grid>
-    </React.Fragment>
+    </Grid>
   );
 };
 
@@ -69,9 +66,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     backgroundImage: `url(${BUSINESS_LOGIN_IMAGE})`,
     backgroundRepeat: "no-repeat",
     backgroundColor:
-      theme.palette.type === "dark"
-        ? theme.palette.grey[900]
-        : theme.palette.grey[50],
+      theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
     backgroundSize: "cover",
     backgroundPosition: "center"
   },

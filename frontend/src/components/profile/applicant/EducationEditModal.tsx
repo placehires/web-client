@@ -51,11 +51,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
         <DialogTitle>Edit Education</DialogTitle>
         <div className={classes.education}>
           {education.map((edu, index) => (
-            <EducationRow
-              education={edu}
-              key={index}
-              onDelete={() => handleDelete(index)}
-            />
+            <EducationRow education={edu} key={index} onDelete={() => handleDelete(index)} />
           ))}
         </div>
         <ModalActions

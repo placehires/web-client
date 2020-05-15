@@ -1,12 +1,6 @@
 import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
-import {
-  Grid,
-  TextField,
-  Dialog,
-  DialogContent,
-  DialogTitle
-} from "@material-ui/core";
+import { Grid, TextField, Dialog, DialogContent, DialogTitle } from "@material-ui/core";
 import { updateProfileImage } from "../../services/authService";
 import ThemeImage from "../ThemeImage";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
@@ -23,12 +17,7 @@ type UserIntroModalProps = {
   user: any;
 };
 
-const UserIntroModal: React.FC<UserIntroModalProps> = ({
-  defaultValues,
-  open,
-  setOpen,
-  user
-}) => {
+const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);
   const [lastName, setLastName] = useState(defaultValues.lastName);
   const [avatar, setAvatar] = useState(null);
@@ -60,14 +49,8 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitle>Edit Intro</DialogTitle>
-        <ThemeImage
-          imageLink={defaultValues.backgroundURL}
-          setImage={setBackground}
-        />
-        <AvatarIntro
-          avatarURL={defaultValues.avatarURL}
-          setAvatar={setAvatar}
-        />
+        <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
+        <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
         <DialogContent>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
