@@ -8,10 +8,11 @@ import EmailVerificationBar from "../components/EmailVerificationBar";
 type HeaderProps = {
   siteTitle: string;
   signedIn?: boolean;
+  noMobileMargin?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
-  const classes = useStyles();
+const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, noMobileMargin }) => {
+  const classes = useStyles({ noMobileMargin });
 
   return (
     <>
@@ -41,12 +42,21 @@ const NotSignedInOptions = () => (
   </>
 );
 
-const useStyles = makeStyles((theme: Theme) => ({
-  appBar: {
-    [theme.breakpoints.up("md")]: {
-      marginBottom: theme.spacing(6)
-    }
-  },
+type StyleProps = {
+  noMobileMargin?: boolean;
+};
+
+const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
+  appBar: props =>
+    props.noMobileMargin
+      ? {
+          [theme.breakpoints.up("md")]: {
+            marginBottom: props.noMobileMargin ? 0 : theme.spacing(6)
+          }
+        }
+      : {
+          marginBottom: props.noMobileMargin ? 0 : theme.spacing(6)
+        },
   titleWrapper: {
     flexGrow: 1
   },
