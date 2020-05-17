@@ -17,7 +17,7 @@ interface ProfileProps extends RouteComponentProps {
 
 const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   if (!uid) {
-    navigate(`/app/${user.uid}`);
+    navigate(`/app/${user.uid}`, { replace: true });
     return <div />;
   }
   const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery(
