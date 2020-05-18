@@ -1,6 +1,6 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
-import withAuthentication from "../hocs/withAuthentication";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
 import { navigate } from "gatsby";
@@ -9,10 +9,11 @@ import { RECRUITER_WITHOUT_COMPANY } from "../apollo/operations/recruiterOperati
 import { APPLICANT } from "../apollo/operations/applicantOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
+import LayoutStyle from "../components/LayoutStyle";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 
-interface ProfileProps extends RouteComponentProps {
+interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
   uid?: string;
-  user: any;
 }
 
 const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
@@ -20,6 +21,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     navigate(`/app/${user.uid}`, { replace: true });
     return <div />;
   }
+  const classes = useStyles();
   const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery(
     APPLICANT,
     {
@@ -34,18 +36,29 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   );
   const loading = applicantLoading || recruiterLoading;
   const error = applicantError || recruiterError;
+  if (loading) return <LoadingComponent />;
+  if (error) return <h1>Oops, something went wrong</h1>;
 
-  return loading ? (
-    <LoadingComponent />
-  ) : error ? (
-    <h1>Oops, something went wrong</h1>
-  ) : applicantData.applicant ? (
-    <ApplicantProfile uid={uid} user={user} applicant={applicantData.applicant} />
-  ) : recruiterData.recruiter ? (
-    <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
-  ) : (
-    <NotFoundComponent />
+  return (
+    <>
+      <LayoutStyle bodyClassName={classes.layout} />
+      {applicantData.applicant ? (
+        <ApplicantProfile uid={uid} user={user} applicant={applicantData.applicant} />
+      ) : recruiterData.recruiter ? (
+        <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
+      ) : (
+        <NotFoundComponent />
+      )}
+    </>
   );
 };
+
+const useStyles = makeStyles((theme: Theme) => ({
+  layout: {
+    [theme.breakpoints.down("sm")]: {
+      padding: 0
+    }
+  }
+}));
 
 export default withAuthentication(Profile);
