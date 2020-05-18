@@ -4,11 +4,11 @@ import Grid from "@material-ui/core/Grid";
 import EmailPasswordForm from "./EmailPasswordForm";
 import { login } from "../../services/authService";
 import LoadingButton from "../LoadingButton";
-import {useNoAuth} from "../../hooks/authHooks";
+import { useNoAuth } from "../../hooks/authHooks";
 
 type LoginFormProps = {
-  redirectPath?: string
-}
+  redirectPath?: string;
+};
 
 const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
   const classes = useStyles();
@@ -19,7 +19,6 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [errorPasswordText, setErrorPasswordText] = useState(null);
   const [loading, setLoading] = useState(false);
-  console.log(redirectPath);
   useNoAuth(redirectPath);
 
   const onSubmit = async e => {

@@ -3,7 +3,7 @@ import { auth } from "../services/firebaseService";
 import AuthUserContext from "../contexts/AuthUserContext";
 import { navigate } from "gatsby";
 
-const withAuthenticationProvider = (WrappedComponent: any) => {
+const withAuthenticationProvider = (WrappedComponent: React.ComponentType) => {
   return props => {
     const [authUser, setAuthUser] = useState(null);
 

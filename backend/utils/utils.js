@@ -1,3 +1,1 @@
-exports.getFirstName = fullName => {
-  return fullName.split(" ")[0];
-}
+exports.getFirstName = fullName => fullName.split(" ")[0];

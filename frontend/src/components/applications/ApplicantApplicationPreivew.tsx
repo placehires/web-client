@@ -1,7 +1,8 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import { useMutation } from "@apollo/react-hooks";
-import { Avatar, makeStyles, Theme, Box, IconButton } from "@material-ui/core";
+import { Avatar, Box, IconButton } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import CloseIcon from "@material-ui/icons/Close";
 import BoxLayout from "../BoxLayout";
 import {
