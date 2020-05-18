@@ -36,7 +36,6 @@ export const login = (email, password) => {
 // logout, closing websocket connection and clearing cache
 export const logout = () => {
   auth.signOut().then(() => {
-    navigate("/");
     closeWebsocket();
   });
 };

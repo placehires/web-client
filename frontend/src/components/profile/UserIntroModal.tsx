@@ -5,17 +5,16 @@ import { updateProfileImage } from "../../services/authService";
 import ThemeImage from "../ThemeImage";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import { UPDATE_INTRO } from "../../apollo/operations/applicantOperations";
-import withAuthentication from "../../hocs/withAuthentication";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import ModalActions from "../ModalActions";
 import AvatarIntro from "./AvatarIntro";
 
-type UserIntroModalProps = {
+interface UserIntroModalProps extends AuthInjectedProps {
   defaultValues: any;
   open: boolean;
   setOpen: (open: boolean) => void;
-  user: any;
-};
+}
 
 const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);

@@ -14,7 +14,7 @@ import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
 import { auth } from "../../services/firebaseService";
 import { navigate } from "gatsby";
 
-const BusinessAuth = ({ location }: any) => {
+const SignupAuth = ({ location }: any) => {
   const classes = useStyles();
   const personal = location.state ? location.state.personal : false;
   const [tab, setTab] = React.useState(personal ? 1 : 0);
@@ -95,4 +95,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default BusinessAuth;
+export default SignupAuth;

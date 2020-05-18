@@ -5,11 +5,9 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
 import LoginForm from "../components/auth/LoginForm";
-import { useNoAuth } from "../hooks/authHooks";
 
-const PersonalAuth = () => {
+const LoginPage = ({ location }) => {
   const classes = useStyles();
-  useNoAuth();
 
   return (
     <>
@@ -24,7 +22,7 @@ const PersonalAuth = () => {
           <Typography component="h1" variant="h5">
             Sign in
           </Typography>
-          <LoginForm />
+          <LoginForm redirectPath={location.state?.redirectPath} />
           <Grid container>
             <Grid item xs>
               <Link component={GLink} to="/auth/forgot-password" variant="body2">
@@ -61,4 +59,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default PersonalAuth;
+export default LoginPage;

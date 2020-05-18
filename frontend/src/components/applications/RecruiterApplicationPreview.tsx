@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import Typography from "@material-ui/core/Typography";
 import { useMutation } from "@apollo/react-hooks";
-import { Avatar, makeStyles, Theme, Box, TextField } from "@material-ui/core";
+import { Avatar, Box, TextField } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import BoxLayout from "../BoxLayout";
 import { UPDATE_APPLICATION_STATUS } from "../../apollo/operations/applicationOperations";
 import { RECRUITER_APPLICATION_STATUS_OPTIONS } from "../../utils/constants";

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import { AppBar, Toolbar, Typography, Button } from "@material-ui/core";
 import SignedInOptions from "../components/SignedInOptions";
 import EmailVerificationBar from "../components/EmailVerificationBar";
@@ -16,7 +16,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
   return (
     <>
       {signedIn && <EmailVerificationBar />}
-      <AppBar position="static" className={classes.appBar}>
+      <AppBar position="static">
         <Toolbar>
           <div className={classes.titleWrapper}>
             <Typography variant="h6" className={classes.title} component={Link} to="/app">
@@ -41,12 +41,7 @@ const NotSignedInOptions = () => (
   </>
 );
 
-const useStyles = makeStyles((theme: Theme) => ({
-  appBar: {
-    [theme.breakpoints.up("md")]: {
-      marginBottom: theme.spacing(6)
-    }
-  },
+const useStyles = makeStyles(() => ({
   titleWrapper: {
     flexGrow: 1
   },
