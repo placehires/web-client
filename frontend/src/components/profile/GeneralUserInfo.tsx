@@ -7,14 +7,13 @@ import HeaderWithActions from "../HeaderWithActions";
 import UserIntroModal from "./UserIntroModal";
 import UserAboutModal from "./UserAboutModal";
 import AvatarIntro from "./AvatarIntro";
-import withAuthentication from "../../hocs/withAuthentication";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
 
-type GeneralUserInfoProps = {
-  user: any;
+interface GeneralUserInfoProps extends AuthInjectedProps {
   info: any;
   isCurrentUser?: boolean;
-};
+}
 
 const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, info, isCurrentUser }) => {
   const { firstName, lastName, summary, avatarURL, backgroundURL, seeking } = info;
