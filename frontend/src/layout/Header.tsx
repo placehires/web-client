@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import { AppBar, Toolbar, Typography, Button } from "@material-ui/core";
 import SignedInOptions from "../components/SignedInOptions";
 import EmailVerificationBar from "../components/EmailVerificationBar";
@@ -8,16 +8,15 @@ import EmailVerificationBar from "../components/EmailVerificationBar";
 type HeaderProps = {
   siteTitle: string;
   signedIn?: boolean;
-  noMobileMargin?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn, noMobileMargin }) => {
-  const classes = useStyles({ noMobileMargin });
+const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
+  const classes = useStyles();
 
   return (
     <>
       {signedIn && <EmailVerificationBar />}
-      <AppBar position="static" className={classes.appBar}>
+      <AppBar position="static">
         <Toolbar>
           <div className={classes.titleWrapper}>
             <Typography variant="h6" className={classes.title} component={Link} to="/app">
@@ -42,21 +41,7 @@ const NotSignedInOptions = () => (
   </>
 );
 
-type StyleProps = {
-  noMobileMargin?: boolean;
-};
-
-const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
-  appBar: props =>
-    props.noMobileMargin
-      ? {
-          [theme.breakpoints.up("md")]: {
-            marginBottom: props.noMobileMargin ? 0 : theme.spacing(6)
-          }
-        }
-      : {
-          marginBottom: props.noMobileMargin ? 0 : theme.spacing(6)
-        },
+const useStyles = makeStyles(() => ({
   titleWrapper: {
     flexGrow: 1
   },

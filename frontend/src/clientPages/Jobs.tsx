@@ -1,20 +1,16 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
-import withAuthentication from "../hocs/withAuthentication";
-import { RECRUITER_ROLE } from "../utils/constants";
-import NotFoundComponent from "../components/NotFoundComponent";
-import Box from "@material-ui/core/Box";
-import Typography from "@material-ui/core/Typography";
+import { Typography, Button, Container } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import BoxLayout from "../components/BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
 import LoadingComponent from "../components/LoadingComponent";
 import { RECRUITER_JOBS } from "../apollo/operations/jobOperations";
 import JobPreview from "../components/jobs/JobPreview";
-import Button from "@material-ui/core/Button";
-import Container from "@material-ui/core/Container";
-import { makeStyles } from "@material-ui/core/styles";
-import { Theme } from "@material-ui/core";
-import { Link } from "gatsby";
+import withAuthentication from "../hocs/withAuthentication";
+import { RECRUITER_ROLE } from "../utils/constants";
+import NotFoundComponent from "../components/NotFoundComponent";
 
 interface JobsProps extends RouteComponentProps {
   user: any;

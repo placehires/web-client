@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
-import { Avatar, IconButton, makeStyles, Switch, Theme } from "@material-ui/core";
-import { handleImagePreview } from "../../utils/utils";
+import { Avatar, IconButton, Switch } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";
+import { handleImagePreview } from "../../utils/utils";
 import { useMutation } from "@apollo/react-hooks";
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
 import { alertSuccess } from "../../services/notificationService";

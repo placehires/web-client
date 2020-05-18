@@ -1,22 +1,25 @@
 import React, { useState } from "react";
-import withAuthentication from "../hocs/withAuthentication";
 import { useQuery, useMutation, useSubscription } from "@apollo/react-hooks";
 import moment from "moment";
-import IconButton from "@material-ui/core/IconButton";
-import Badge from "@material-ui/core/Badge";
-import NotificationsIcon from "@material-ui/icons/Notifications";
-import ExitToAppIcon from "@material-ui/icons/ExitToApp";
-import AccountBoxIcon from "@material-ui/icons/AccountBox";
-import ListItemIcon from "@material-ui/core/ListItemIcon";
-import WorkIcon from "@material-ui/icons/Work";
-import NotificationsPausedIcon from "@material-ui/icons/NotificationsPaused";
-import Avatar from "@material-ui/core/Avatar";
-import Menu from "@material-ui/core/Menu";
-import MenuItem from "@material-ui/core/MenuItem";
+import {
+  IconButton,
+  Badge,
+  ListItemIcon,
+  Avatar,
+  Menu,
+  MenuItem,
+  Typography
+} from "@material-ui/core";
+import {
+  Notifications,
+  ExitToApp,
+  AccountBox,
+  Work,
+  NotificationsPaused
+} from "@material-ui/icons";
 import { makeStyles } from "@material-ui/core/styles";
 import { Link, navigate } from "gatsby";
 import { logout } from "../services/authService";
-import Typography from "@material-ui/core/Typography";
 import LoadingComponent from "./LoadingComponent";
 import { addNotification } from "../services/notificationService";
 import {
@@ -26,6 +29,7 @@ import {
 } from "../apollo/operations/notificationOperations";
 import useForceUpdate from "../hooks/useForceUpdate";
 import { RECRUITER_ROLE } from "../utils/constants";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
 const computeBadgeCount = data => {
   let count = 0;
@@ -39,7 +43,7 @@ const computeBadgeCount = data => {
 
 type MenuOptions = "profile" | "notifications";
 
-const SignedInOptions = ({ user }) => {
+const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const { data, loading } = useQuery(NOTIFICATIONS, {
@@ -81,7 +85,7 @@ const SignedInOptions = ({ user }) => {
     return data && !data.notifications.length ? (
       <MenuItem className={classes.notificationItem}>
         <ListItemIcon>
-          <NotificationsPausedIcon fontSize="large" />
+          <NotificationsPaused fontSize="large" />
         </ListItemIcon>
         You have no notifications
       </MenuItem>
@@ -96,7 +100,7 @@ const SignedInOptions = ({ user }) => {
           }}
         >
           <Avatar className={classes.menuImage}>
-            <NotificationsIcon />
+            <Notifications />
           </Avatar>
           <div className={classes.notificationContent}>
             <Typography className={classes.notificationText} variant="body2">
@@ -123,11 +127,11 @@ const SignedInOptions = ({ user }) => {
         component={Link}
         to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
       >
-        <WorkIcon />
+        <Work />
       </IconButton>
       <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "notifications")}>
         <Badge badgeContent={notificationBadgeCount} color="secondary" className={classes.badge}>
-          <NotificationsIcon />
+          <Notifications />
         </Badge>
       </IconButton>
       <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "profile")}>
@@ -146,13 +150,13 @@ const SignedInOptions = ({ user }) => {
           ? [
               <MenuItem key="profile" onClick={handleProfileClick}>
                 <ListItemIcon>
-                  <AccountBoxIcon />
+                  <AccountBox />
                 </ListItemIcon>
                 {user.displayName}
               </MenuItem>,
               <MenuItem key="logout" onClick={() => logout()}>
                 <ListItemIcon>
-                  <ExitToAppIcon />
+                  <ExitToApp />
                 </ListItemIcon>
                 Log Out
               </MenuItem>

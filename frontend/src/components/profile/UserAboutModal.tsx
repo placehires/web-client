@@ -8,14 +8,13 @@ import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import ModalActions from "../ModalActions";
 import { UPDATE_INTRO } from "../../apollo/operations/applicantOperations";
 import { RECRUITER_ROLE } from "../../utils/constants";
-import withAuthentication from "../../hocs/withAuthentication";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 
-type UserAboutModalProps = {
+interface UserAboutModalProps extends AuthInjectedProps {
   defaultValues: any;
   open: boolean;
   setOpen: (open: boolean) => void;
-  user: any;
-};
+}
 
 const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [summary, setSummary] = useState(defaultValues.summary || "");
