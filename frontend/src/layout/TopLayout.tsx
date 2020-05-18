@@ -5,6 +5,7 @@ import theme from "../theme";
 import client from "../apollo/client";
 import { ApolloProvider } from "@apollo/react-hooks";
 import ReactNotification from "react-notifications-component";
+import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
 import "react-notifications-component/dist/theme.css";
 import "../services/firebaseService";
 import "../styles/global.css";
@@ -27,4 +28,4 @@ const TopLayout: React.FC<TopLayoutProps> = ({ children }) => {
   );
 };
 
-export default TopLayout;
+export default withGlobalContextProvider(TopLayout);
