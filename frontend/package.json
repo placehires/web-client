@@ -24,7 +24,7 @@
     "babel-plugin-styled-components": "^1.10.7",
     "firebase": "^7.14.2",
     "fs-capacitor": "^6.1.0",
-    "gatsby": "^2.19.24",
+    "gatsby": "^2.21.35",
     "gatsby-image": "^2.2.42",
     "gatsby-plugin-create-client-paths": "^2.1.24",
     "gatsby-plugin-manifest": "^2.2.42",
@@ -49,12 +49,16 @@
     "react-spinners": "^0.8.1",
     "styled-components": "^5.0.1",
     "subscriptions-transport-ws": "^0.9.16",
-    "typerscript": "^0.2.3",
+    "typescript": "^3.9.2",
     "typestyle": "^1.5.1",
+    "utility-types": "^3.10.0",
     "validator": "^13.0.0",
     "ws": "^7.2.3"
   },
   "devDependencies": {
+    "@babel/plugin-proposal-optional-chaining": "^7.9.0",
+    "babel-plugin-import": "^1.13.0",
+    "babel-preset-gatsby": "^0.4.2",
     "prettier": "^1.19.1"
   },
   "scripts": {
