@@ -18,7 +18,7 @@ const SignupPage = () => {
           Sign Up
         </Typography>
       </Grid>
-      <Grid container className={classes.root}>
+      <Grid container className={classes.root} spacing={5}>
         <ToAuth
           to="/auth/signup"
           title="For Recruiters"
@@ -39,7 +39,7 @@ const SignupPage = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
-    marginTop: theme.spacing(10)
+    marginTop: theme.spacing(5)
   }
 }));
 
