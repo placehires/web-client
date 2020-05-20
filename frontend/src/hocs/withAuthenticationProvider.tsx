@@ -23,8 +23,9 @@ const withAuthenticationProvider = (WrappedComponent: React.ComponentType) => {
               });
             });
             return prev;
-          } else if (prev) navigate("/login");
-          else navigate("/login", { state: { redirectPath: props.location.pathname } });
+          } else if (prev) navigate("/login", { replace: true });
+          else
+            navigate("/login", { state: { redirectPath: props.location.pathname }, replace: true });
         });
       });
       return () => unsubscribe();
