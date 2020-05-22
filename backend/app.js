@@ -67,12 +67,12 @@ app.use(bodyParser.json());
 // route with sign ups
 app.use("/auth", authRouter);
 
-// set up graphql
-// disabled apollo uploads, using graphqlUploadExpress instead due to bugs
-app.use(graphqlUploadExpress({ maxFileSize: 10000000, maxFiles: 10 }));
+// set up graphql, disable apollo uploads (using graphqlUploadExpress instead due to bugs)
+// set maxFileSize inside google cloud storage instead due to bug
+app.use(graphqlUploadExpress({ maxFiles: 10 }));
 apolloServer.applyMiddleware({ app, cors: corsOptions });
 
-// Create listener server by wrapping express app
+// create listener server by wrapping express app
 const httpServer = createServer(app);
 apolloServer.installSubscriptionHandlers(httpServer);
 
