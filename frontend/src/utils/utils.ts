@@ -1,5 +1,6 @@
 import { DataProxy } from "apollo-cache";
 import { DocumentNode } from "graphql";
+import { alertError } from "../services/notificationService";
 
 export const updateCacheAfterDelete = (
   cache: DataProxy,
@@ -46,8 +47,12 @@ export const inBrowser = () => typeof window !== "undefined";
 export const handleImagePreview = (
   file: File,
   setImage: (image: any) => void,
-  setPreview: (preview: any) => void
+  setPreview: (preview: any) => void,
+  maxSize = 5242880
 ) => {
+  if (file.size > maxSize) {
+    return alertError("Please choose an image smaller than 5MB");
+  }
   setImage(file);
   const reader = new FileReader();
   reader.onloadend = () => {

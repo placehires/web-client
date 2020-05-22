@@ -22,15 +22,13 @@ const uploadFile = (readStream, destinationPath) => {
         metadata: {
           firebaseStorageDownloadTokens: uuid
         }
-      }
+      },
+      public: true
     };
     const file = bucket.file(destinationPath);
     readStream.pipe(file.createWriteStream(uploadOptions))
       .on("error", reject)
-      .on("finish", async () => {
-        await file.makePublic();
-        resolve(getStoredImageURL(destinationPath, uuid));
-      });
+      .on("finish", () => resolve(getStoredImageURL(destinationPath, uuid)));
   });
 };
 
