@@ -5,6 +5,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
 import LoginForm from "../components/auth/LoginForm";
+import OAuthOptions from "../components/auth/OAuthOptions";
 
 const LoginPage = ({ location }) => {
   const classes = useStyles();
@@ -35,6 +36,7 @@ const LoginPage = ({ location }) => {
               </Link>
             </Grid>
           </Grid>
+          <OAuthOptions />
         </div>
       </Container>
     </>
