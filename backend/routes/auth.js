@@ -4,9 +4,9 @@ const Applicant = require("../models/applicant");
 const Recruiter = require("../models/recruiter");
 const Company = require("../models/company");
 const { isAuthenticated } = require("../middlewares/auth-middlewares");
-const { sanitizedCheck } = require("../middlewares/validation-middlewares");
+const { sanitizedCheck, bodyCheck } = require("../middlewares/validation-middlewares");
 const { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } = require("../utils/constants");
-const { getFirstName } = require("../utils/utils");
+const { getFirstName, getLastName } = require("../utils/utils");
 
 const router = AsyncRouter();
 
@@ -28,6 +28,28 @@ router.post("/applicants/signup",
         const createdUser = await userService.getUserByEmail(email);
         userService.deleteUser(createdUser.uid);
       }
+    }
+  }
+);
+
+// create profile for applicant (used with third party sign up)
+router.post("/applicants/profile",
+  bodyCheck(["uid"]),
+  async (req, res) => {
+    const { uid } = req.body;
+    try {
+      const { email, displayName, emailVerified } = await userService.getUser(uid);
+      const firstName = getFirstName(displayName);
+      const [_, profile] = await Promise.all([
+        userService.setRole(uid, APPLICANT_ROLE),
+        Applicant.create({ _id: uid, firstName, lastName: getLastName(displayName) }
+        )]);
+      if (!emailVerified) userService.sendEmailVerification(email, firstName);
+      res.send(profile);
+    } catch (err) {
+      if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
+      else if (err.code === 11000) res.boom.conflict();
+      else res.boom.internal();
     }
   }
 );
