@@ -1,6 +1,5 @@
 import axios from "axios";
-import { navigate } from "gatsby";
-import { auth, storageRef } from "./firebaseService";
+import firebase, { auth, storageRef } from "./firebaseService";
 import { getProfileImageURL } from "../utils/constants";
 import { closeWebsocket } from "../apollo/client";
 
@@ -82,4 +81,13 @@ export const sendEmailVerification = async () => {
 // send password reset email
 export const sendPasswordResetLink = email => {
   return axios.post(`${AUTH_URL}/sendResetPassword`, { email });
+};
+
+// create applicant profile (used with third-party signup/login)
+// only if it hasn't been created before
+export const createApplicantProfile = async (user: firebase.User) => {
+  const { claims } = await user.getIdTokenResult();
+  if (claims.role) return;
+  await axios.post(`${AUTH_URL}/applicants/profile`, { uid: user.uid });
+  await user.getIdToken(true);
 };
