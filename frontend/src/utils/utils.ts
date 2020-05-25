@@ -7,7 +7,7 @@ export const updateCacheAfterDelete = (
   query: DocumentNode,
   queryName: string,
   id: string,
-  variables?: any
+  variables?: object
 ) => {
   const current = cache.readQuery({ query, variables });
   const updated = current[queryName].filter(a => a.id !== id);
