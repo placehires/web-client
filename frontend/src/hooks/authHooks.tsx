@@ -4,8 +4,12 @@ import { navigate } from "gatsby";
 
 export const useNoAuth = (redirectPath?: string) => {
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(user => {
-      if (user) navigate(redirectPath || `/app/${user.uid}`, { replace: true });
+    const unsubscribe = auth.onIdTokenChanged(user => {
+      if (user) {
+        user.getIdTokenResult().then(({ claims }) => {
+          if (claims.role) navigate(redirectPath || `/app/${user.uid}`, { replace: true });
+        });
+      }
     });
     return () => unsubscribe();
   }, []);
