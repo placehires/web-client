@@ -48,7 +48,6 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
     <form className={classes.form} onSubmit={onSubmit}>
       <Grid container spacing={2}>
         <EmailPasswordForm
-          autofocus
           email={email}
           password={password}
           setEmail={setEmail}

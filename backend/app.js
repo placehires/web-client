@@ -26,8 +26,7 @@ const apolloServer = new ApolloServer({
       if (authorization) authToken = authorization.split("Bearer ")[1];
     }
     try {
-      const { uid, email, role, email_verified } = await auth.verifyIdToken(authToken);
-      return { user: { uid, role, email, email_verified } };
+      return { user: await auth.verifyIdToken(authToken) };
     } catch (err) {
       throw new AuthenticationError("No valid token provided");
     }

@@ -11,7 +11,6 @@ type EmailPasswordFormProps = {
   errorPassword?: boolean;
   errorEmailText?: string;
   errorPasswordText?: string;
-  autofocus?: boolean;
   business?: boolean;
   newPassword?: boolean;
 };
@@ -25,7 +24,6 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
   errorPassword,
   errorEmailText,
   errorPasswordText,
-  autofocus,
   business,
   newPassword
 }) => {
@@ -33,7 +31,6 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
     <>
       <Grid item xs={12}>
         <TextField
-          autoFocus={autofocus}
           value={email}
           onChange={e => setEmail(e.target.value)}
           variant="outlined"

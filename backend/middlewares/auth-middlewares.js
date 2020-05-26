@@ -1,5 +1,4 @@
-const { auth } = require("../services/firebase-service");
-const { getFirstName } = require("../utils/utils");
+const { verifyToken } = require("../services/user-service");
 
 // force https, and force all traffic to go through custom domain as opposed to
 // one hosted on heroku
@@ -18,9 +17,7 @@ exports.isAuthenticated = async (req, res, next) => {
   let authToken;
   if (authorization) authToken = authorization.split("Bearer ")[1];
   try {
-    const { uid, email, role, email_verified, name } = await auth.verifyIdToken(authToken);
-    const firstName = getFirstName(name);
-    req.user = { uid, role, email, email_verified, firstName };
+    req.user = await verifyToken(authToken);
     next();
   } catch (_) {
     res.boom.unauthorized();

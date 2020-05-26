@@ -57,7 +57,6 @@ const BusinessSignupForm = () => {
       <Grid container spacing={2}>
         <EmailPasswordForm
           newPassword
-          autofocus
           business
           email={email}
           password={password}

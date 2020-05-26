@@ -1,14 +1,27 @@
 const { auth } = require("./firebase-service");
 const { sendEmail } = require("./email-service");
 const emailTemplate = require("../templates/email");
+const { getFirstName } = require("../utils/utils");
 
 const VERIFICATION_REDIRECT_URL = `${process.env.FRONT_END_ORIGIN}/app`;
 const PASSWORD_REDIRECT_URL = `${process.env.FRONT_END_ORIGIN}/login`;
 
+// verity token
+exports.verifyToken = async token => {
+  const { uid, email, role, email_verified, name } = await auth.verifyIdToken(token);
+  const firstName = getFirstName(name);
+  return { uid, role, email, email_verified, firstName };
+};
+
+// set user role
+exports.setRole = (uid, role) => {
+  return auth.setCustomUserClaims(uid, { role });
+};
+
 // create a user with a role
 exports.createUser = async (email, password, displayName, role) => {
   const user = await auth.createUser({ email, password, displayName });
-  await auth.setCustomUserClaims(user.uid, { role });
+  await exports.setRole(user.uid, { role });
   return user;
 };
 
