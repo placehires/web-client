@@ -2,7 +2,6 @@ import React from "react";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
 import { createApplicantProfile } from "../../services/authService";
 import firebase, { auth } from "../../services/firebaseService";
-import "../../styles/firebaseui-styling.global.css";
 
 const uiConfig = {
   signInOptions: [
