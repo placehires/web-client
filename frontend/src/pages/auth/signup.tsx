@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { navigate } from "gatsby";
 import Avatar from "@material-ui/core/Avatar";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import { makeStyles, Theme } from "@material-ui/core/styles";
@@ -12,7 +13,6 @@ import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
 import { auth } from "../../services/firebaseService";
-import { navigate } from "gatsby";
 
 const SignupAuth = ({ location }: any) => {
   const classes = useStyles();

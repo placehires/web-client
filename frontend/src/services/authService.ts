@@ -91,3 +91,25 @@ export const createApplicantProfile = async (user: firebase.User) => {
   await axios.post(`${AUTH_URL}/applicants/profile`, { uid: user.uid });
   await user.getIdToken(true);
 };
+
+export const loginWithFacebook = () => {
+  var provider = new firebase.auth.FacebookAuthProvider();
+  provider.addScope('email');
+  auth.signInWithRedirect().then(function(result) {
+    // This gives you a Facebook Access Token. You can use it to access the Facebook API.
+    var token = result.credential.accessToken;
+    // The signed-in user info.
+    var user = result.user;
+    // ...
+  }).catch(function(error) {
+    // Handle Errors here.
+    var errorCode = error.code;
+    var errorMessage = error.message;
+    // The email of the user's account used.
+    var email = error.email;
+    // The firebase.auth.AuthCredential type that was used.
+    var credential = error.credential;
+    // ...
+  });
+
+}
