@@ -1,21 +1,44 @@
-import React from "react";
-import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
-import { createApplicantProfile } from "../../services/authService";
-import firebase, { auth } from "../../services/firebaseService";
+import React, { useState } from "react";
+import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
+import OauthButton from "./OauthButton";
+import { Box } from "@material-ui/core";
+import { alertError } from "../../services/notificationService";
 
-const uiConfig = {
-  signInOptions: [
-    firebase.auth.FacebookAuthProvider.PROVIDER_ID,
-    firebase.auth.GoogleAuthProvider.PROVIDER_ID
-  ],
-  callbacks: {
-    signInSuccessWithAuthResult: ({ user }) => {
-      createApplicantProfile(user);
-      return false;
+const OAuthOptions: React.FC = () => {
+  const [credential, setCredential] = useState();
+
+  const onFacebookClick = async () => {
+    try {
+      await loginWithFacebook();
+    } catch ({ code }) {
+      if (code === "auth/account-exists-with-different-credential") {
+        alertError("You have an existing account with different credentials");
+      }
     }
-  }
-};
+  };
 
-const OAuthOptions: React.FC = () => <StyledFirebaseAuth uiConfig={uiConfig} firebaseAuth={auth} />;
+  const onGoogleClick = async () => {
+    return loginWithGoogle();
+  };
+
+  return (
+    <Box mt={2} width="100%">
+      <OauthButton
+        backgroundColor="#3b5998"
+        providerName="Facebook"
+        iconSrc="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/facebook.svg"
+        color="#fff"
+        onClick={onFacebookClick}
+      />
+      <OauthButton
+        backgroundColor="#ffffff"
+        providerName="Google"
+        iconSrc="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        color="#757575"
+        onClick={onGoogleClick}
+      />
+    </Box>
+  );
+};
 
 export default OAuthOptions;
