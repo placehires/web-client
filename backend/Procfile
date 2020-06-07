@@ -1,2 +1,2 @@
-web: npm start
-worker: npm run worker
+web: npm run prod
+worker: npm run prod-worker
