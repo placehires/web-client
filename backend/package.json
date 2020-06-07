@@ -11,7 +11,7 @@
     "lint": "eslint . & echo 'lint complete'",
     "dev": "ts-node-dev --respawn --transpileOnly ./src/app.ts",
     "worker": "ts-node-dev --respawn --transpileOnly ./src/worker.ts",
-    "prod": "tsc && node ./built/src/app.js",
+    "prod": "node ./built/src/app.js",
     "prod-worker": "node ./built/src/worker.js",
     "debug": "tsc && node --inspect ./built/src/app.js"
   },
