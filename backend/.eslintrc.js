@@ -1,18 +1,22 @@
 module.exports = {
     "env": {
-        "browser": true,
         "node": true,
         "es6": true
     },
     "extends": [
-        "standard"
+        "airbnb-typescript/base",
+        "plugin:@typescript-eslint/recommended",
+        "prettier/@typescript-eslint",
+        "plugin:prettier/recommended",
     ],
     "globals": {
         "Atomics": "readonly",
         "SharedArrayBuffer": "readonly"
     },
+    "parser": "@typescript-eslint/parser",
     "parserOptions": {
-        "ecmaVersion": 2019
+        "ecmaVersion": 2020,
+        "sourceType": "module"
     },
     "ignorePatterns": ["node_modules/"],
     "rules": {
