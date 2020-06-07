@@ -38,7 +38,7 @@ const OauthButton: React.FC<OauthButtonProps> = ({
           startIcon: classes.startIcon
         }}
         startIcon={<img className={classes.icon} src={iconSrc} alt="" />}
-        loaderSize={25}
+        loaderSize={26}
         type="submit"
         fullWidth
         color="primary"
@@ -57,7 +57,7 @@ const useStyles = makeStyles<Theme, Partial<OauthButtonProps>>((theme: Theme) =>
     marginBottom: theme.spacing(2),
     color: props.color,
     textTransform: "none",
-    padding: "7px calc((100% - 194px)/2)",
+    padding: "7px calc((100% - 195px)/2)",
     justifyContent: "flex-start"
   }),
   icon: {
