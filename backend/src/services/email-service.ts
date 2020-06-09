@@ -16,12 +16,11 @@ transporter.verify((err) => {
 });
 
 // sends an email given email, subject, and text/html
-export const sendEmail = (to, subject, text, html) => {
-  return transporter.sendMail({
+export const sendEmail = (to: string, subject: string, text: string, html: string) =>
+  transporter.sendMail({
     from: `Matchii <${process.env.CUSTOM_EMAIL}>`,
     to,
     subject,
     text,
     html
   });
-};

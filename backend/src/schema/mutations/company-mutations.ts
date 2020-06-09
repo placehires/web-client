@@ -30,7 +30,7 @@ const companyMutations = {
     resolve: async (root, args, { user }) => {
       const { id, avatarFile, backgroundFile, ...rest } = args;
       const recruiter = await Recruiter.findById(user.uid);
-      if (recruiter.companyId !== id) throw new ForbiddenError("Unauthorized");
+      if (!recruiter.companyId.equals(id)) throw new ForbiddenError("Unauthorized");
       const [avatarURL, backgroundURL] = await Promise.all([
         uploadGraphqlFile(avatarFile, getCompanyProfilePath(id)),
         uploadGraphqlFile(backgroundFile, getCompanyBackgroundPath(id))

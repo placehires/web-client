@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Typography, Switch, Theme } from "@material-ui/core";
+import { Typography, Theme } from "@material-ui/core";
 import BoxLayout from "../BoxLayout";
 import { makeStyles } from "@material-ui/core/styles";
 import ThemeImage from "../ThemeImage";
