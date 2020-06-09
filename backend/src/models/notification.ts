@@ -1,16 +1,16 @@
-import mongoose from "mongoose";
+import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
+import { jobSchema } from "./job";
 
-const Schema = mongoose.Schema;
-
-const notificationSchema = new Schema({
-  receiver: { type: String, required: true },
-  sender: String,
-  message: { type: String, required: true },
-  redirectLink: String,
-  createdAt: { type: Date, default: Date.now },
-  read: { type: Boolean, default: false }
+const notificationSchema = createSchema({
+  receiver: Type.string({ required: true }),
+  sender: Type.string(),
+  message: Type.string({ required: true }),
+  redirectLink: Type.string(),
+  createdAt: Type.date({ default: Date.now }),
+  read: Type.boolean({ default: false })
 });
 
 notificationSchema.index({ receiver: 1, createdAt: -1 });
 
-export default mongoose.model("Notification", notificationSchema);
+export type NotificationProps = ExtractProps<typeof notificationSchema>;
+export default typedModel("Notification", notificationSchema);

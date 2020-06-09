@@ -1,16 +1,14 @@
-import mongoose from "mongoose";
+import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
 import { APPLICATION_STATUS_DIC } from "../utils/constants";
 
-const Schema = mongoose.Schema;
-
-const applicationSchema = new Schema({
-  jobId: { type: String, ref: "Job", required: true },
-  applicantId: { type: String, ref: "Applicant", required: true },
-  status: {
-    type: String,
+const applicationSchema = createSchema({
+  jobId: Type.objectId({ ref: "Job", required: true }),
+  applicantId: Type.string({ ref: "Applicant", required: true }),
+  status: Type.string({
     enum: Object.values(APPLICATION_STATUS_DIC),
     default: APPLICATION_STATUS_DIC.CREATED
-  }
+  })
 });
 
-export default mongoose.model("Application", applicationSchema);
+export type ApplicationProps = ExtractProps<typeof applicationSchema>;
+export default typedModel("Application", applicationSchema);
