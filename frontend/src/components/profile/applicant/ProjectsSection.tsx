@@ -6,6 +6,7 @@ import HeaderWithActions from "../../HeaderWithActions";
 import Grid from "@material-ui/core/Grid";
 import ProjectsEditModal from "./ProjectsEditModal";
 import ProjectsAddModal from "./ProjectsAddModal";
+import { validatedLink } from "../../../utils/utils";
 
 type ProjectsSectionProps = {
   projects: any[];
@@ -37,7 +38,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <Grid item xs={12} sm={12}>
                 <Typography variant="subtitle1" color="primary">
                   <strong>
-                    <a href={project.link}> {project.name} </a>
+                    <a href={validatedLink(project.link)}> {project.name}</a>
                   </strong>
                 </Typography>
               </Grid>

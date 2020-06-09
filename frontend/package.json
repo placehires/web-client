@@ -52,7 +52,6 @@
     "typescript": "^3.9.2",
     "typestyle": "^1.5.1",
     "utility-types": "^3.10.0",
-    "validator": "^13.0.0",
     "ws": "^7.2.3"
   },
   "devDependencies": {

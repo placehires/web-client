@@ -42,6 +42,11 @@ export const isValidPassword = (password: string) => {
   return password.length >= 6;
 };
 
+// returns the link if it is a valid url, else return false
+export const validatedLink = (link: string) => {
+  return isValidURL(link) && link;
+};
+
 export const inBrowser = () => typeof window !== "undefined";
 
 export const handleImagePreview = (

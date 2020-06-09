@@ -4,7 +4,7 @@ import Applicant from "../models/applicant";
 import Recruiter from "../models/recruiter";
 import Company from "../models/company";
 import { isAuthenticated } from "../middleware/auth-middleware";
-import { sanitizedCheck, bodyCheck } from "../middleware/validation-middleware";
+import { bodyCheck } from "../middleware/validation-middleware";
 import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
 import { getFirstName, getLastName } from "../utils/utils";
 
@@ -13,7 +13,7 @@ const router = AsyncRouter();
 // applicant sign up
 router.post(
   "/applicants/signup",
-  sanitizedCheck(["email", "password"], ["firstName", "lastName"]),
+  bodyCheck(["email", "password", "firstName", "lastName"]),
   async (req, res) => {
     const { email, password, firstName, lastName } = req.body;
     try {
@@ -60,7 +60,7 @@ router.post("/applicants/profile", bodyCheck(["uid"]), async (req, res) => {
 // recruiter sign up
 router.post(
   "/recruiters/signup",
-  sanitizedCheck(["email", "password", "companySize"], ["firstName", "lastName", "companyName"]),
+  bodyCheck(["email", "password", "companySize", "firstName", "lastName", "companyName"]),
   async (req, res) => {
     const { email, password, firstName, lastName, companyName, companySize } = req.body;
     try {
