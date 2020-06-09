@@ -15,12 +15,15 @@ module.exports = {
     },
     "parser": "@typescript-eslint/parser",
     "parserOptions": {
+        "project": "./tsconfig.json",
         "ecmaVersion": 2020,
         "sourceType": "module"
     },
-    "ignorePatterns": ["node_modules/"],
+    "ignorePatterns": [],
     "rules": {
-        semi: [1, "always"],
-        quotes: [1, "double"]
+        "consistent-return": [1, { "treatUndefinedAsUnspecified": true }],
+        "prefer-destructuring": [1, {"object": true, "array": false}],
+        "no-underscore-dangle": [1, { "allow": ["_id"] }],
+        "import/prefer-default-export": "off",
     }
 };
