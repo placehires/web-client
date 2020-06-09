@@ -1,14 +1,13 @@
-import mongoose from "mongoose";
+import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
 
-const Schema = mongoose.Schema;
-
-const recruiterSchema = new Schema({
-  _id: String,
-  backgroundURL: String,
-  firstName: String,
-  lastName: String,
-  summary: String,
-  companyId: { type: String, ref: "Company", required: true }
+const recruiterSchema = createSchema({
+  _id: Type.string(),
+  backgroundURL: Type.string(),
+  firstName: Type.string(),
+  lastName: Type.string(),
+  summary: Type.string(),
+  companyId: Type.objectId({ ref: "Company", required: true })
 });
 
-export default mongoose.model("Recruiter", recruiterSchema);
+export type RecruiterProps = ExtractProps<typeof recruiterSchema>;
+export default typedModel("Recruiter", recruiterSchema);
