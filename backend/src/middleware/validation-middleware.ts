@@ -1,27 +1,28 @@
 import validator from "validator";
+import { NextFunction, Request, Response } from "express";
 
 // checks if body contains parameters in given list
-export const bodyCheck = checkList => {
-  return (req, res, next) => {
+export const bodyCheck = (checkList: string[]) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     const { body } = req;
-    for (const param of checkList) {
+    checkList.forEach((param) => {
       if (!(param in body)) return res.boom.badRequest(`Body is missing ${param} parameter`);
-    }
+    });
     next();
   };
 };
 
 // checks if body contains parameters in both lists, sanitizing the second one
-export const sanitizedCheck = (checkList, sanitizedCheckList) => {
-  return (req, res, next) => {
+export const sanitizedCheck = (checkList: string[], sanitizedCheckList: string[]) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     const { body } = req;
-    for (const param of checkList) {
+    checkList.forEach((param) => {
       if (!(param in body)) return res.boom.badRequest(`Body is missing ${param} parameter`);
-    }
-    for (const param of sanitizedCheckList) {
+    });
+    sanitizedCheckList.forEach((param) => {
       if (!(param in body)) return res.boom.badRequest(`Body is missing ${param} parameter`);
-      req.body[param] = validator.escape(validator.trim((body[param])));
-    }
+      req.body[param] = validator.escape(validator.trim(body[param]));
+    });
     next();
   };
 };

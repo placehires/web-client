@@ -45,8 +45,8 @@ const jobMutations = {
       const { id, ...rest } = args;
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
-      const job = Job.findById(id);
-      if (recruiter.companyId !== job.companyId) throw new ForbiddenError("Unauthorized");
+      const job = await Job.findById(id);
+      if (!recruiter.companyId.equals(job.companyId)) throw new ForbiddenError("Unauthorized");
       return Job.findByIdAndUpdate(id, rest, { new: true });
     }
   }
