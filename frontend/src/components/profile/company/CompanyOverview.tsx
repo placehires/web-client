@@ -6,6 +6,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import HeaderWithActions from "../../HeaderWithActions";
 import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import CompanyOverviewModal from "./CompanyOverviewModal";
+import { validatedLink } from "../../../utils/utils";
 
 type CompanyOverviewProps = {
   overviewInfo: any;
@@ -51,7 +52,9 @@ const SmallSection = ({ title, body, link = false }) => {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={8}>
-        <Typography variant="subtitle1">{link ? <a href={body}>{body}</a> : body}</Typography>
+        <Typography variant="subtitle1">
+          {link ? <a href={validatedLink(body)}>{body}</a> : body}
+        </Typography>
       </Grid>
     </Grid>
   );
