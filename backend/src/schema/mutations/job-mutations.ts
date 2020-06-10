@@ -1,20 +1,19 @@
-import { GraphQLNonNull, GraphQLID, GraphQLList } from "graphql";
+import { GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString } from "graphql";
 import { ForbiddenError } from "apollo-server-express";
 import uniq from "lodash/uniqWith";
 import Recruiter from "../../models/recruiter";
 import Job from "../../models/job";
 import JobType from "../types/job-type";
-import { SanitizedStringInput } from "../types/custom-scalars";
 import { RECRUITER_ROLE } from "../../utils/constants";
 import { checkHasOneOfRoles } from "../errors";
 import { addMatchApplicantsJob } from "../../services/queue-service";
 
 const jobArgs = {
-  position: { type: SanitizedStringInput },
-  description: { type: SanitizedStringInput },
-  location: { type: SanitizedStringInput },
-  qualifications: { type: GraphQLList(SanitizedStringInput) },
-  skills: { type: GraphQLList(SanitizedStringInput) }
+  position: { type: GraphQLString },
+  description: { type: GraphQLString },
+  location: { type: GraphQLString },
+  qualifications: { type: GraphQLList(GraphQLString) },
+  skills: { type: GraphQLList(GraphQLString) }
 };
 
 const jobMutations = {
@@ -29,7 +28,7 @@ const jobMutations = {
       args.recruiterId = recruiter._id;
       args.skills = uniq(args.skills);
       const job = await Job.create(args);
-      addMatchApplicantsJob(job);
+      await addMatchApplicantsJob(job);
       return job;
     }
   },

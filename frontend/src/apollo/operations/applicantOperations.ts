@@ -13,9 +13,9 @@ export const APPLICANT = gql`
 export const UPDATE_INTRO = gql`
   mutation UpdateApplicant(
     $id: ID!
-    $firstName: StringType
-    $lastName: StringType
-    $summary: StringType
+    $firstName: String
+    $lastName: String
+    $summary: String
     $backgroundFile: Upload
   ) {
     updateApplicant(
@@ -36,7 +36,7 @@ export const UPDATE_INTRO = gql`
 `;
 
 export const UPDATE_SKILLS = gql`
-  mutation UpdateApplicantSkills($id: ID!, $skills: [StringType]) {
+  mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
     updateApplicant(id: $id, skills: $skills) {
       id
       skills

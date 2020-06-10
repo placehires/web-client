@@ -28,11 +28,11 @@ export const JOB_WITH_COMPANY = gql`
 
 export const CREATE_JOB = gql`
   mutation createJob(
-    $position: StringType
-    $description: StringType
-    $location: StringType
-    $qualifications: [StringType]
-    $skills: [StringType]
+    $position: String
+    $description: String
+    $location: String
+    $qualifications: [String]
+    $skills: [String]
   ) {
     createJob(
       position: $position

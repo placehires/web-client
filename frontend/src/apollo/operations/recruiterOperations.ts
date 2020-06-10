@@ -27,9 +27,9 @@ export const UPDATE_RECRUITER = gql`
   mutation updateRecruiter(
     $id: ID!
     $backgroundFile: Upload
-    $firstName: StringType
-    $lastName: StringType
-    $summary: StringType
+    $firstName: String
+    $lastName: String
+    $summary: String
   ) {
     updateRecruiter(
       id: $id
