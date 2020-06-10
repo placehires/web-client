@@ -11,6 +11,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import LayoutStyle from "../components/LayoutStyle";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ApplicantQuery } from "../generated/graphqlTypes";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
   uid?: string;
@@ -22,12 +23,11 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     return <div />;
   }
   const classes = useStyles();
-  const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery(
-    APPLICANT,
-    {
-      variables: { id: uid }
-    }
-  );
+  const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery<
+    ApplicantQuery
+  >(APPLICANT, {
+    variables: { id: uid }
+  });
   const { data: recruiterData, loading: recruiterLoading, error: recruiterError } = useQuery(
     RECRUITER_WITHOUT_COMPANY,
     {

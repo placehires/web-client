@@ -30,6 +30,14 @@ import {
 import useForceUpdate from "../hooks/useForceUpdate";
 import { RECRUITER_ROLE } from "../utils/constants";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import {
+  NotificationsQuery,
+  NotificationsQueryVariables,
+  ReadNotificationsMutation,
+  ReadNotificationsMutationVariables,
+  SubscribeNotificationsSubscription,
+  SubscribeNotificationsSubscriptionVariables
+} from "../generated/graphqlTypes";
 
 const computeBadgeCount = data => {
   let count = 0;
@@ -46,21 +54,30 @@ type MenuOptions = "profile" | "notifications";
 const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
-  const { data, loading } = useQuery(NOTIFICATIONS, {
-    variables: { receiver: user.uid }
-  });
+  const { data, loading } = useQuery<NotificationsQuery, NotificationsQueryVariables>(
+    NOTIFICATIONS,
+    {
+      variables: { receiver: user.uid }
+    }
+  );
   const forceUpdate = useForceUpdate();
-  const [readNotification] = useMutation(READ_NOTIFICATION);
+  const [readNotification] = useMutation<
+    ReadNotificationsMutation,
+    ReadNotificationsMutationVariables
+  >(READ_NOTIFICATION);
   const notificationBadgeCount = computeBadgeCount(data);
   const classes = useStyles();
 
-  useSubscription(SUBSCRIBE_NOTIFICATIONS, {
-    variables: { receiver: user.uid },
-    onSubscriptionData: ({ subscriptionData }) => {
-      addNotification(user.uid, subscriptionData.data.notificationAdded);
-      forceUpdate(); // needed because of bug when updating apollo cache
+  useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(
+    SUBSCRIBE_NOTIFICATIONS,
+    {
+      variables: { receiver: user.uid },
+      onSubscriptionData: ({ subscriptionData }) => {
+        addNotification(user.uid, subscriptionData.data.notificationAdded);
+        forceUpdate(); // needed because of bug when updating apollo cache
+      }
     }
-  });
+  );
 
   const handleAnchorClose = () => setAnchorEl(null);
 

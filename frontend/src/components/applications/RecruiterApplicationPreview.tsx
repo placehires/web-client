@@ -9,6 +9,10 @@ import { RECRUITER_APPLICATION_STATUS_OPTIONS } from "../../utils/constants";
 import LoadingButton from "../LoadingButton";
 import { alertSuccess } from "../../services/notificationService";
 import { Link } from "gatsby";
+import {
+  UpdateApplicationStatusMutation,
+  UpdateApplicationStatusMutationVariables
+} from "../../generated/graphqlTypes";
 
 type ApplicationPreviewProps = {
   application: any;
@@ -23,7 +27,10 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 }) => {
   const classes = useStyles();
   const [formStatus, setFormStatus] = useState(status);
-  const [updateApplicationStatus, { loading }] = useMutation(UPDATE_APPLICATION_STATUS);
+  const [updateApplicationStatus, { loading }] = useMutation<
+    UpdateApplicationStatusMutation,
+    UpdateApplicationStatusMutationVariables
+  >(UPDATE_APPLICATION_STATUS);
 
   const handleSave = () => {
     updateApplicationStatus({

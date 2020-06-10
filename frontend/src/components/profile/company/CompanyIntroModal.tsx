@@ -8,6 +8,10 @@ import ThemeImage from "../../ThemeImage";
 import ModalActions from "../../ModalActions";
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
 import AvatarIntro from "../AvatarIntro";
+import {
+  UpdateCompanyMutation,
+  UpdateCompanyMutationVariables
+} from "../../../generated/graphqlTypes";
 
 type CompanyIntroModalProps = {
   defaultValues: any;
@@ -19,7 +23,10 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
   const [name, setName] = useState(defaultValues.name);
   const [avatar, setAvatar] = useState(undefined);
   const [background, setBackground] = useState(undefined);
-  const [updateCompany, { loading }] = useMutation(UPDATE_COMPANY);
+  const [updateCompany, { loading }] = useMutation<
+    UpdateCompanyMutation,
+    UpdateCompanyMutationVariables
+  >(UPDATE_COMPANY);
 
   const handleClose = () => setOpen(false);
 

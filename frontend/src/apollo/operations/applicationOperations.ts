@@ -1,7 +1,7 @@
 import gql from "graphql-tag";
 
 export const APPLICANT_APPLICATIONS = gql`
-  query applications {
+  query ApplicantApplications {
     applicantApplications {
       id
       status
@@ -20,7 +20,7 @@ export const APPLICANT_APPLICATIONS = gql`
 `;
 
 export const RECRUITER_APPLICATIONS = gql`
-  query recruiterApplications($jobId: ID!) {
+  query RecruiterApplications($jobId: ID!) {
     recruiterApplications(jobId: $jobId) {
       id
       status
@@ -35,7 +35,7 @@ export const RECRUITER_APPLICATIONS = gql`
 `;
 
 export const SEND_APPLICATION = gql`
-  mutation sendApplication($id: ID!) {
+  mutation SendApplication($id: ID!) {
     sendApplication(id: $id) {
       id
       status
@@ -44,7 +44,7 @@ export const SEND_APPLICATION = gql`
 `;
 
 export const REMOVE_APPLICATION = gql`
-  mutation removeApplication($id: ID!) {
+  mutation RemoveApplication($id: ID!) {
     removeApplication(id: $id) {
       id
     }
@@ -52,7 +52,7 @@ export const REMOVE_APPLICATION = gql`
 `;
 
 export const UPDATE_APPLICATION_STATUS = gql`
-  mutation updateApplicationStatus($id: ID!, $status: String!) {
+  mutation UpdateApplicationStatus($id: ID!, $status: String!) {
     updateApplicationStatus(id: $id, status: $status) {
       id
     }

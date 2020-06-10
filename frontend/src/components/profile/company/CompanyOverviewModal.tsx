@@ -9,6 +9,10 @@ import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
 import Grid from "@material-ui/core/Grid";
 import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import { isValidURL } from "../../../utils/utils";
+import {
+  UpdateCompanyMutation,
+  UpdateRecruiterMutationVariables
+} from "../../../generated/graphqlTypes";
 
 type CompanyOverviewModalProps = {
   defaultValues: any;
@@ -23,7 +27,10 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
 }) => {
   const [formValues, setFormValues] = useState(defaultValues);
   const [errorURL, setErrorURL] = useState("");
-  const [updateCompany, { loading }] = useMutation(UPDATE_COMPANY);
+  const [updateCompany, { loading }] = useMutation<
+    UpdateCompanyMutation,
+    UpdateRecruiterMutationVariables
+  >(UPDATE_COMPANY);
 
   const handleFormChange = e => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
