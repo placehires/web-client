@@ -1,0 +1,18 @@
+overwrite: true
+schema: ./backend-schema.graphql
+generates:
+  ./src/generated/graphqlTypes.tsx:
+    documents: ./src/apollo/**/*.ts
+    plugins:
+      - add: /* eslint-disable */
+      - add: /* This file was generated based on "codegen.yml". Do not edit manually. */
+      - typescript
+      - typescript-operations
+      - typescript-react-apollo
+    config:
+      withHooks: true
+      withHOC: false
+      withComponent: false
+      scalars:
+        Date: Date
+        Upload: File
