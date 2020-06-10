@@ -1,0 +1,2054 @@
+/* eslint-disable */
+/* This file was generated based on "codegen.yml". Do not edit manually. */
+import gql from "graphql-tag";
+import * as ApolloReactCommon from "@apollo/react-common";
+import * as ApolloReactHooks from "@apollo/react-hooks";
+export type Maybe<T> = T | null;
+
+/** All built-in and custom scalars, mapped to their actual values */
+export type Scalars = {
+  ID: string;
+  String: string;
+  Boolean: boolean;
+  Int: number;
+  Float: number;
+  /** Date custom scalar type */
+  Date: Date;
+  /** Valid URL */
+  URL: any;
+  /** The `Upload` scalar type represents a file upload. */
+  Upload: File;
+};
+
+/** An applicant user on the platform */
+export type Applicant = {
+  __typename?: "Applicant";
+  avatarURL?: Maybe<Scalars["String"]>;
+  backgroundURL?: Maybe<Scalars["String"]>;
+  education?: Maybe<Array<Maybe<Education>>>;
+  experience?: Maybe<Array<Maybe<Experience>>>;
+  firstName?: Maybe<Scalars["String"]>;
+  id?: Maybe<Scalars["ID"]>;
+  jobCategories?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  lastName?: Maybe<Scalars["String"]>;
+  projects?: Maybe<Array<Maybe<Project>>>;
+  seeking?: Maybe<Scalars["Boolean"]>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  summary?: Maybe<Scalars["String"]>;
+};
+
+/** A job application sent on the platform */
+export type Application = {
+  __typename?: "Application";
+  applicant?: Maybe<Applicant>;
+  id?: Maybe<Scalars["ID"]>;
+  job?: Maybe<Job>;
+  status?: Maybe<Scalars["String"]>;
+};
+
+/** A company on the platform */
+export type Company = {
+  __typename?: "Company";
+  avatarURL?: Maybe<Scalars["String"]>;
+  backgroundURL?: Maybe<Scalars["String"]>;
+  companySize?: Maybe<Scalars["Int"]>;
+  headquarters?: Maybe<Scalars["String"]>;
+  id?: Maybe<Scalars["ID"]>;
+  industry?: Maybe<Scalars["String"]>;
+  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  name?: Maybe<Scalars["String"]>;
+  overview?: Maybe<Scalars["String"]>;
+  website?: Maybe<Scalars["URL"]>;
+};
+
+/** Education details */
+export type Education = {
+  __typename?: "Education";
+  degree: Scalars["String"];
+  endYear: Scalars["Int"];
+  institution: Scalars["String"];
+  startYear: Scalars["Int"];
+};
+
+/** User's education details */
+export type EducationInput = {
+  degree: Scalars["String"];
+  endYear: Scalars["Int"];
+  institution: Scalars["String"];
+  startYear: Scalars["Int"];
+};
+
+/** Work experience details */
+export type Experience = {
+  __typename?: "Experience";
+  companyName: Scalars["String"];
+  description: Scalars["String"];
+  endDate?: Maybe<Scalars["Date"]>;
+  startDate: Scalars["Date"];
+};
+
+/** User's work experience details */
+export type ExperienceInput = {
+  companyName: Scalars["String"];
+  description: Scalars["String"];
+  endDate?: Maybe<Scalars["Date"]>;
+  startDate: Scalars["Date"];
+};
+
+/** A job posting on the platform */
+export type Job = {
+  __typename?: "Job";
+  company?: Maybe<Company>;
+  description?: Maybe<Scalars["String"]>;
+  id?: Maybe<Scalars["ID"]>;
+  location?: Maybe<Scalars["String"]>;
+  position?: Maybe<Scalars["String"]>;
+  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+};
+
+export type Mutation = {
+  __typename?: "Mutation";
+  /** Create a new job */
+  createJob?: Maybe<Job>;
+  /** Update the read status of a notification to true */
+  readNotification?: Maybe<Notification>;
+  /** Remove application, used when applicant decides not to send the application */
+  removeApplication?: Maybe<Application>;
+  /** Send application, change application status to under review */
+  sendApplication?: Maybe<Application>;
+  /** Update a specific applicant user profile details */
+  updateApplicant?: Maybe<Applicant>;
+  /** Update application status accordingly */
+  updateApplicationStatus?: Maybe<Application>;
+  /** Update a company's profile details */
+  updateCompany?: Maybe<Company>;
+  /** Update the details of a specific job posting */
+  updateJob?: Maybe<Job>;
+  /** Update the profile details of a specific recruiter user */
+  updateRecruiter?: Maybe<Recruiter>;
+  /** Update seeking status of an applicant */
+  updateSeekingStatus?: Maybe<Applicant>;
+};
+
+export type MutationCreateJobArgs = {
+  description?: Maybe<Scalars["String"]>;
+  location?: Maybe<Scalars["String"]>;
+  position?: Maybe<Scalars["String"]>;
+  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+};
+
+export type MutationReadNotificationArgs = {
+  id: Scalars["ID"];
+};
+
+export type MutationRemoveApplicationArgs = {
+  id: Scalars["ID"];
+};
+
+export type MutationSendApplicationArgs = {
+  id: Scalars["ID"];
+};
+
+export type MutationUpdateApplicantArgs = {
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+  education?: Maybe<Array<Maybe<EducationInput>>>;
+  experience?: Maybe<Array<Maybe<ExperienceInput>>>;
+  firstName?: Maybe<Scalars["String"]>;
+  id: Scalars["ID"];
+  jobCategories?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  lastName?: Maybe<Scalars["String"]>;
+  projects?: Maybe<Array<Maybe<ProjectInput>>>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  summary?: Maybe<Scalars["String"]>;
+};
+
+export type MutationUpdateApplicationStatusArgs = {
+  id: Scalars["ID"];
+  status?: Maybe<Scalars["String"]>;
+};
+
+export type MutationUpdateCompanyArgs = {
+  avatarFile?: Maybe<Scalars["Upload"]>;
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+  companySize?: Maybe<Scalars["Int"]>;
+  headquarters?: Maybe<Scalars["String"]>;
+  id: Scalars["ID"];
+  industry?: Maybe<Scalars["String"]>;
+  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  name?: Maybe<Scalars["String"]>;
+  overview?: Maybe<Scalars["String"]>;
+  website?: Maybe<Scalars["URL"]>;
+};
+
+export type MutationUpdateJobArgs = {
+  description?: Maybe<Scalars["String"]>;
+  id: Scalars["ID"];
+  location?: Maybe<Scalars["String"]>;
+  position?: Maybe<Scalars["String"]>;
+  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+};
+
+export type MutationUpdateRecruiterArgs = {
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+  firstName?: Maybe<Scalars["String"]>;
+  id: Scalars["ID"];
+  lastName?: Maybe<Scalars["String"]>;
+  summary?: Maybe<Scalars["String"]>;
+};
+
+export type MutationUpdateSeekingStatusArgs = {
+  seeking: Scalars["Boolean"];
+};
+
+/** A notification sent on the platform */
+export type Notification = {
+  __typename?: "Notification";
+  createdAt?: Maybe<Scalars["Date"]>;
+  id?: Maybe<Scalars["ID"]>;
+  message?: Maybe<Scalars["String"]>;
+  read?: Maybe<Scalars["Boolean"]>;
+  receiver?: Maybe<Scalars["String"]>;
+  redirectLink?: Maybe<Scalars["URL"]>;
+  sender?: Maybe<Scalars["ID"]>;
+};
+
+/** Project details */
+export type Project = {
+  __typename?: "Project";
+  description?: Maybe<Scalars["String"]>;
+  link?: Maybe<Scalars["URL"]>;
+  name?: Maybe<Scalars["String"]>;
+};
+
+/** User's project details */
+export type ProjectInput = {
+  description: Scalars["String"];
+  link?: Maybe<Scalars["URL"]>;
+  name: Scalars["String"];
+};
+
+export type Query = {
+  __typename?: "Query";
+  /** Get a specific applicant user of the platform */
+  applicant?: Maybe<Applicant>;
+  /** Get applications of the applicant */
+  applicantApplications?: Maybe<Array<Maybe<Application>>>;
+  /** Get a specific job application */
+  application?: Maybe<Application>;
+  /** Get a specific company on the platform */
+  company?: Maybe<Company>;
+  /** Get a specific job posting */
+  job?: Maybe<Job>;
+  /** Get all notifications of the current user (limited at 20) */
+  notifications?: Maybe<Array<Maybe<Notification>>>;
+  /** Get a specific recruiter user on the platform */
+  recruiter?: Maybe<Recruiter>;
+  /** Get all job applications of a job posted by this current recruiter user */
+  recruiterApplications?: Maybe<Array<Maybe<Application>>>;
+  recruiterJobs?: Maybe<Array<Maybe<Job>>>;
+};
+
+export type QueryApplicantArgs = {
+  id: Scalars["ID"];
+};
+
+export type QueryApplicationArgs = {
+  id: Scalars["ID"];
+};
+
+export type QueryCompanyArgs = {
+  id: Scalars["ID"];
+};
+
+export type QueryJobArgs = {
+  id: Scalars["ID"];
+};
+
+export type QueryNotificationsArgs = {
+  receiver: Scalars["ID"];
+};
+
+export type QueryRecruiterArgs = {
+  id: Scalars["ID"];
+};
+
+export type QueryRecruiterApplicationsArgs = {
+  jobId: Scalars["ID"];
+};
+
+/** Recruiter user of the platform */
+export type Recruiter = {
+  __typename?: "Recruiter";
+  avatarURL?: Maybe<Scalars["String"]>;
+  backgroundURL?: Maybe<Scalars["String"]>;
+  company?: Maybe<Company>;
+  companyId?: Maybe<Scalars["String"]>;
+  firstName?: Maybe<Scalars["String"]>;
+  id?: Maybe<Scalars["ID"]>;
+  lastName?: Maybe<Scalars["String"]>;
+  summary?: Maybe<Scalars["String"]>;
+};
+
+export type Subscription = {
+  __typename?: "Subscription";
+  /** Add a new notification for a specific user. */
+  notificationAdded?: Maybe<Notification>;
+};
+
+export type SubscriptionNotificationAddedArgs = {
+  receiver: Scalars["ID"];
+};
+
+export type ApplicantFieldsFragment = { __typename?: "Applicant" } & Pick<
+  Applicant,
+  | "id"
+  | "avatarURL"
+  | "backgroundURL"
+  | "firstName"
+  | "lastName"
+  | "seeking"
+  | "summary"
+  | "skills"
+  | "jobCategories"
+> & {
+    education?: Maybe<
+      Array<
+        Maybe<
+          { __typename?: "Education" } & Pick<
+            Education,
+            "institution" | "degree" | "startYear" | "endYear"
+          >
+        >
+      >
+    >;
+    projects?: Maybe<
+      Array<Maybe<{ __typename?: "Project" } & Pick<Project, "name" | "description" | "link">>>
+    >;
+    experience?: Maybe<
+      Array<
+        Maybe<
+          { __typename?: "Experience" } & Pick<
+            Experience,
+            "companyName" | "description" | "startDate" | "endDate"
+          >
+        >
+      >
+    >;
+  };
+
+export type CompanyFieldsFragment = { __typename?: "Company" } & Pick<
+  Company,
+  | "id"
+  | "avatarURL"
+  | "backgroundURL"
+  | "name"
+  | "overview"
+  | "headquarters"
+  | "locations"
+  | "industry"
+  | "website"
+  | "companySize"
+>;
+
+export type RecruiterFieldsFragment = { __typename?: "Recruiter" } & Pick<
+  Recruiter,
+  "id" | "avatarURL" | "backgroundURL" | "firstName" | "lastName" | "summary" | "companyId"
+>;
+
+export type NotificationFieldsFragment = { __typename?: "Notification" } & Pick<
+  Notification,
+  "id" | "message" | "read" | "sender" | "createdAt" | "redirectLink"
+>;
+
+export type JobFieldsFragment = { __typename?: "Job" } & Pick<
+  Job,
+  "id" | "position" | "description" | "location" | "qualifications" | "skills"
+>;
+
+export type ApplicantQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type ApplicantQuery = { __typename?: "Query" } & {
+  applicant?: Maybe<{ __typename?: "Applicant" } & ApplicantFieldsFragment>;
+};
+
+export type UpdateApplicantIntroMutationVariables = {
+  id: Scalars["ID"];
+  firstName?: Maybe<Scalars["String"]>;
+  lastName?: Maybe<Scalars["String"]>;
+  summary?: Maybe<Scalars["String"]>;
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+};
+
+export type UpdateApplicantIntroMutation = { __typename?: "Mutation" } & {
+  updateApplicant?: Maybe<
+    { __typename?: "Applicant" } & Pick<
+      Applicant,
+      "id" | "firstName" | "lastName" | "summary" | "avatarURL" | "backgroundURL"
+    >
+  >;
+};
+
+export type UpdateApplicantSkillsMutationVariables = {
+  id: Scalars["ID"];
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+};
+
+export type UpdateApplicantSkillsMutation = { __typename?: "Mutation" } & {
+  updateApplicant?: Maybe<{ __typename?: "Applicant" } & Pick<Applicant, "id" | "skills">>;
+};
+
+export type UpdateApplicantExperiencesMutationVariables = {
+  id: Scalars["ID"];
+  experience?: Maybe<Array<Maybe<ExperienceInput>>>;
+};
+
+export type UpdateApplicantExperiencesMutation = { __typename?: "Mutation" } & {
+  updateApplicant?: Maybe<
+    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
+        experience?: Maybe<
+          Array<
+            Maybe<
+              { __typename?: "Experience" } & Pick<
+                Experience,
+                "companyName" | "startDate" | "endDate" | "description"
+              >
+            >
+          >
+        >;
+      }
+  >;
+};
+
+export type UpdateApplicantProjectsMutationVariables = {
+  id: Scalars["ID"];
+  projects?: Maybe<Array<Maybe<ProjectInput>>>;
+};
+
+export type UpdateApplicantProjectsMutation = { __typename?: "Mutation" } & {
+  updateApplicant?: Maybe<
+    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
+        projects?: Maybe<
+          Array<Maybe<{ __typename?: "Project" } & Pick<Project, "name" | "link" | "description">>>
+        >;
+      }
+  >;
+};
+
+export type UpdateApplicantEducationMutationVariables = {
+  id: Scalars["ID"];
+  education?: Maybe<Array<Maybe<EducationInput>>>;
+};
+
+export type UpdateApplicantEducationMutation = { __typename?: "Mutation" } & {
+  updateApplicant?: Maybe<
+    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
+        education?: Maybe<
+          Array<
+            Maybe<
+              { __typename?: "Education" } & Pick<
+                Education,
+                "institution" | "degree" | "startYear" | "endYear"
+              >
+            >
+          >
+        >;
+      }
+  >;
+};
+
+export type UpdateSeekingStatusMutationVariables = {
+  seeking: Scalars["Boolean"];
+};
+
+export type UpdateSeekingStatusMutation = { __typename?: "Mutation" } & {
+  updateSeekingStatus?: Maybe<{ __typename?: "Applicant" } & Pick<Applicant, "id" | "seeking">>;
+};
+
+export type ApplicantApplicationsQueryVariables = {};
+
+export type ApplicantApplicationsQuery = { __typename?: "Query" } & {
+  applicantApplications?: Maybe<
+    Array<
+      Maybe<
+        { __typename?: "Application" } & Pick<Application, "id" | "status"> & {
+            job?: Maybe<
+              { __typename?: "Job" } & Pick<Job, "id" | "position" | "location"> & {
+                  company?: Maybe<
+                    { __typename?: "Company" } & Pick<Company, "id" | "name" | "avatarURL">
+                  >;
+                }
+            >;
+          }
+      >
+    >
+  >;
+};
+
+export type RecruiterApplicationsQueryVariables = {
+  jobId: Scalars["ID"];
+};
+
+export type RecruiterApplicationsQuery = { __typename?: "Query" } & {
+  recruiterApplications?: Maybe<
+    Array<
+      Maybe<
+        { __typename?: "Application" } & Pick<Application, "id" | "status"> & {
+            applicant?: Maybe<
+              { __typename?: "Applicant" } & Pick<
+                Applicant,
+                "id" | "avatarURL" | "firstName" | "lastName"
+              >
+            >;
+          }
+      >
+    >
+  >;
+};
+
+export type SendApplicationMutationVariables = {
+  id: Scalars["ID"];
+};
+
+export type SendApplicationMutation = { __typename?: "Mutation" } & {
+  sendApplication?: Maybe<{ __typename?: "Application" } & Pick<Application, "id" | "status">>;
+};
+
+export type RemoveApplicationMutationVariables = {
+  id: Scalars["ID"];
+};
+
+export type RemoveApplicationMutation = { __typename?: "Mutation" } & {
+  removeApplication?: Maybe<{ __typename?: "Application" } & Pick<Application, "id">>;
+};
+
+export type UpdateApplicationStatusMutationVariables = {
+  id: Scalars["ID"];
+  status: Scalars["String"];
+};
+
+export type UpdateApplicationStatusMutation = { __typename?: "Mutation" } & {
+  updateApplicationStatus?: Maybe<{ __typename?: "Application" } & Pick<Application, "id">>;
+};
+
+export type CompanyQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type CompanyQuery = { __typename?: "Query" } & {
+  company?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
+};
+
+export type UpdateCompanyMutationVariables = {
+  id: Scalars["ID"];
+  name?: Maybe<Scalars["String"]>;
+  avatarFile?: Maybe<Scalars["Upload"]>;
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+  overview?: Maybe<Scalars["String"]>;
+  headquarters?: Maybe<Scalars["String"]>;
+  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  industry?: Maybe<Scalars["String"]>;
+  companySize?: Maybe<Scalars["Int"]>;
+  website?: Maybe<Scalars["URL"]>;
+};
+
+export type UpdateCompanyMutation = { __typename?: "Mutation" } & {
+  updateCompany?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
+};
+
+export type JobBasicQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type JobBasicQuery = { __typename?: "Query" } & {
+  job?: Maybe<{ __typename?: "Job" } & Pick<Job, "id" | "position" | "location">>;
+};
+
+export type JobWithCompanyQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type JobWithCompanyQuery = { __typename?: "Query" } & {
+  job?: Maybe<
+    { __typename?: "Job" } & {
+      company?: Maybe<
+        { __typename?: "Company" } & Pick<Company, "id" | "avatarURL" | "backgroundURL" | "name">
+      >;
+    } & JobFieldsFragment
+  >;
+};
+
+export type CreateJobMutationVariables = {
+  position?: Maybe<Scalars["String"]>;
+  description?: Maybe<Scalars["String"]>;
+  location?: Maybe<Scalars["String"]>;
+  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+};
+
+export type CreateJobMutation = { __typename?: "Mutation" } & {
+  createJob?: Maybe<{ __typename?: "Job" } & JobFieldsFragment>;
+};
+
+export type RecruiterJobsQueryVariables = {};
+
+export type RecruiterJobsQuery = { __typename?: "Query" } & {
+  recruiterJobs?: Maybe<Array<Maybe<{ __typename?: "Job" } & JobFieldsFragment>>>;
+};
+
+export type NotificationsQueryVariables = {
+  receiver: Scalars["ID"];
+};
+
+export type NotificationsQuery = { __typename?: "Query" } & {
+  notifications?: Maybe<Array<Maybe<{ __typename?: "Notification" } & NotificationFieldsFragment>>>;
+};
+
+export type ReadNotificationsMutationVariables = {
+  id: Scalars["ID"];
+};
+
+export type ReadNotificationsMutation = { __typename?: "Mutation" } & {
+  readNotification?: Maybe<{ __typename?: "Notification" } & Pick<Notification, "id" | "read">>;
+};
+
+export type SubscribeNotificationsSubscriptionVariables = {
+  receiver: Scalars["ID"];
+};
+
+export type SubscribeNotificationsSubscription = { __typename?: "Subscription" } & {
+  notificationAdded?: Maybe<{ __typename?: "Notification" } & NotificationFieldsFragment>;
+};
+
+export type RecruiterWithCompanyQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type RecruiterWithCompanyQuery = { __typename?: "Query" } & {
+  recruiter?: Maybe<
+    { __typename?: "Recruiter" } & {
+      company?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
+    } & RecruiterFieldsFragment
+  >;
+};
+
+export type RecruiterWithoutCompanyQueryVariables = {
+  id: Scalars["ID"];
+};
+
+export type RecruiterWithoutCompanyQuery = { __typename?: "Query" } & {
+  recruiter?: Maybe<{ __typename?: "Recruiter" } & RecruiterFieldsFragment>;
+};
+
+export type UpdateRecruiterMutationVariables = {
+  id: Scalars["ID"];
+  backgroundFile?: Maybe<Scalars["Upload"]>;
+  firstName?: Maybe<Scalars["String"]>;
+  lastName?: Maybe<Scalars["String"]>;
+  summary?: Maybe<Scalars["String"]>;
+};
+
+export type UpdateRecruiterMutation = { __typename?: "Mutation" } & {
+  updateRecruiter?: Maybe<{ __typename?: "Recruiter" } & RecruiterFieldsFragment>;
+};
+
+export const ApplicantFieldsFragmentDoc = gql`
+  fragment applicantFields on Applicant {
+    id
+    avatarURL
+    backgroundURL
+    firstName
+    lastName
+    seeking
+    summary
+    skills
+    jobCategories
+    education {
+      institution
+      degree
+      startYear
+      endYear
+    }
+    projects {
+      name
+      description
+      link
+    }
+    experience {
+      companyName
+      description
+      startDate
+      endDate
+    }
+  }
+`;
+export const CompanyFieldsFragmentDoc = gql`
+  fragment companyFields on Company {
+    id
+    avatarURL
+    backgroundURL
+    name
+    overview
+    headquarters
+    locations
+    industry
+    website
+    companySize
+  }
+`;
+export const RecruiterFieldsFragmentDoc = gql`
+  fragment recruiterFields on Recruiter {
+    id
+    avatarURL
+    backgroundURL
+    firstName
+    lastName
+    summary
+    companyId
+  }
+`;
+export const NotificationFieldsFragmentDoc = gql`
+  fragment notificationFields on Notification {
+    id
+    message
+    read
+    sender
+    createdAt
+    redirectLink
+  }
+`;
+export const JobFieldsFragmentDoc = gql`
+  fragment jobFields on Job {
+    id
+    position
+    description
+    location
+    qualifications
+    skills
+  }
+`;
+export const ApplicantDocument = gql`
+  query Applicant($id: ID!) {
+    applicant(id: $id) {
+      ...applicantFields
+    }
+  }
+  ${ApplicantFieldsFragmentDoc}
+`;
+
+/**
+ * __useApplicantQuery__
+ *
+ * To run a query within a React component, call `useApplicantQuery` and pass it any options that fit your needs.
+ * When your component renders, `useApplicantQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useApplicantQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useApplicantQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<ApplicantQuery, ApplicantQueryVariables>(
+    ApplicantDocument,
+    baseOptions
+  );
+}
+export function useApplicantLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>
+) {
+  return ApolloReactHooks.useLazyQuery<ApplicantQuery, ApplicantQueryVariables>(
+    ApplicantDocument,
+    baseOptions
+  );
+}
+export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
+export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
+export type ApplicantQueryResult = ApolloReactCommon.QueryResult<
+  ApplicantQuery,
+  ApplicantQueryVariables
+>;
+export const UpdateApplicantIntroDocument = gql`
+  mutation UpdateApplicantIntro(
+    $id: ID!
+    $firstName: String
+    $lastName: String
+    $summary: String
+    $backgroundFile: Upload
+  ) {
+    updateApplicant(
+      id: $id
+      firstName: $firstName
+      lastName: $lastName
+      summary: $summary
+      backgroundFile: $backgroundFile
+    ) {
+      id
+      firstName
+      lastName
+      summary
+      avatarURL
+      backgroundURL
+    }
+  }
+`;
+export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicantIntroMutation,
+  UpdateApplicantIntroMutationVariables
+>;
+
+/**
+ * __useUpdateApplicantIntroMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantIntroMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantIntroMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantIntroMutation, { data, loading, error }] = useUpdateApplicantIntroMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      firstName: // value for 'firstName'
+ *      lastName: // value for 'lastName'
+ *      summary: // value for 'summary'
+ *      backgroundFile: // value for 'backgroundFile'
+ *   },
+ * });
+ */
+export function useUpdateApplicantIntroMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicantIntroMutation,
+    UpdateApplicantIntroMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicantIntroMutation,
+    UpdateApplicantIntroMutationVariables
+  >(UpdateApplicantIntroDocument, baseOptions);
+}
+export type UpdateApplicantIntroMutationHookResult = ReturnType<
+  typeof useUpdateApplicantIntroMutation
+>;
+export type UpdateApplicantIntroMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicantIntroMutation
+>;
+export type UpdateApplicantIntroMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicantIntroMutation,
+  UpdateApplicantIntroMutationVariables
+>;
+export const UpdateApplicantSkillsDocument = gql`
+  mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
+    updateApplicant(id: $id, skills: $skills) {
+      id
+      skills
+    }
+  }
+`;
+export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicantSkillsMutation,
+  UpdateApplicantSkillsMutationVariables
+>;
+
+/**
+ * __useUpdateApplicantSkillsMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantSkillsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantSkillsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantSkillsMutation, { data, loading, error }] = useUpdateApplicantSkillsMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      skills: // value for 'skills'
+ *   },
+ * });
+ */
+export function useUpdateApplicantSkillsMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicantSkillsMutation,
+    UpdateApplicantSkillsMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicantSkillsMutation,
+    UpdateApplicantSkillsMutationVariables
+  >(UpdateApplicantSkillsDocument, baseOptions);
+}
+export type UpdateApplicantSkillsMutationHookResult = ReturnType<
+  typeof useUpdateApplicantSkillsMutation
+>;
+export type UpdateApplicantSkillsMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicantSkillsMutation
+>;
+export type UpdateApplicantSkillsMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicantSkillsMutation,
+  UpdateApplicantSkillsMutationVariables
+>;
+export const UpdateApplicantExperiencesDocument = gql`
+  mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
+    updateApplicant(id: $id, experience: $experience) {
+      id
+      experience {
+        companyName
+        startDate
+        endDate
+        description
+      }
+    }
+  }
+`;
+export type UpdateApplicantExperiencesMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicantExperiencesMutation,
+  UpdateApplicantExperiencesMutationVariables
+>;
+
+/**
+ * __useUpdateApplicantExperiencesMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantExperiencesMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantExperiencesMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantExperiencesMutation, { data, loading, error }] = useUpdateApplicantExperiencesMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      experience: // value for 'experience'
+ *   },
+ * });
+ */
+export function useUpdateApplicantExperiencesMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicantExperiencesMutation,
+    UpdateApplicantExperiencesMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicantExperiencesMutation,
+    UpdateApplicantExperiencesMutationVariables
+  >(UpdateApplicantExperiencesDocument, baseOptions);
+}
+export type UpdateApplicantExperiencesMutationHookResult = ReturnType<
+  typeof useUpdateApplicantExperiencesMutation
+>;
+export type UpdateApplicantExperiencesMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicantExperiencesMutation
+>;
+export type UpdateApplicantExperiencesMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicantExperiencesMutation,
+  UpdateApplicantExperiencesMutationVariables
+>;
+export const UpdateApplicantProjectsDocument = gql`
+  mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
+    updateApplicant(id: $id, projects: $projects) {
+      id
+      projects {
+        name
+        link
+        description
+      }
+    }
+  }
+`;
+export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicantProjectsMutation,
+  UpdateApplicantProjectsMutationVariables
+>;
+
+/**
+ * __useUpdateApplicantProjectsMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantProjectsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantProjectsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantProjectsMutation, { data, loading, error }] = useUpdateApplicantProjectsMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      projects: // value for 'projects'
+ *   },
+ * });
+ */
+export function useUpdateApplicantProjectsMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicantProjectsMutation,
+    UpdateApplicantProjectsMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicantProjectsMutation,
+    UpdateApplicantProjectsMutationVariables
+  >(UpdateApplicantProjectsDocument, baseOptions);
+}
+export type UpdateApplicantProjectsMutationHookResult = ReturnType<
+  typeof useUpdateApplicantProjectsMutation
+>;
+export type UpdateApplicantProjectsMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicantProjectsMutation
+>;
+export type UpdateApplicantProjectsMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicantProjectsMutation,
+  UpdateApplicantProjectsMutationVariables
+>;
+export const UpdateApplicantEducationDocument = gql`
+  mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
+    updateApplicant(id: $id, education: $education) {
+      id
+      education {
+        institution
+        degree
+        startYear
+        endYear
+      }
+    }
+  }
+`;
+export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicantEducationMutation,
+  UpdateApplicantEducationMutationVariables
+>;
+
+/**
+ * __useUpdateApplicantEducationMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantEducationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantEducationMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantEducationMutation, { data, loading, error }] = useUpdateApplicantEducationMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      education: // value for 'education'
+ *   },
+ * });
+ */
+export function useUpdateApplicantEducationMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicantEducationMutation,
+    UpdateApplicantEducationMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicantEducationMutation,
+    UpdateApplicantEducationMutationVariables
+  >(UpdateApplicantEducationDocument, baseOptions);
+}
+export type UpdateApplicantEducationMutationHookResult = ReturnType<
+  typeof useUpdateApplicantEducationMutation
+>;
+export type UpdateApplicantEducationMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicantEducationMutation
+>;
+export type UpdateApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicantEducationMutation,
+  UpdateApplicantEducationMutationVariables
+>;
+export const UpdateSeekingStatusDocument = gql`
+  mutation UpdateSeekingStatus($seeking: Boolean!) {
+    updateSeekingStatus(seeking: $seeking) {
+      id
+      seeking
+    }
+  }
+`;
+export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateSeekingStatusMutation,
+  UpdateSeekingStatusMutationVariables
+>;
+
+/**
+ * __useUpdateSeekingStatusMutation__
+ *
+ * To run a mutation, you first call `useUpdateSeekingStatusMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateSeekingStatusMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateSeekingStatusMutation, { data, loading, error }] = useUpdateSeekingStatusMutation({
+ *   variables: {
+ *      seeking: // value for 'seeking'
+ *   },
+ * });
+ */
+export function useUpdateSeekingStatusMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateSeekingStatusMutation,
+    UpdateSeekingStatusMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateSeekingStatusMutation,
+    UpdateSeekingStatusMutationVariables
+  >(UpdateSeekingStatusDocument, baseOptions);
+}
+export type UpdateSeekingStatusMutationHookResult = ReturnType<
+  typeof useUpdateSeekingStatusMutation
+>;
+export type UpdateSeekingStatusMutationResult = ApolloReactCommon.MutationResult<
+  UpdateSeekingStatusMutation
+>;
+export type UpdateSeekingStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateSeekingStatusMutation,
+  UpdateSeekingStatusMutationVariables
+>;
+export const ApplicantApplicationsDocument = gql`
+  query ApplicantApplications {
+    applicantApplications {
+      id
+      status
+      job {
+        id
+        position
+        location
+        company {
+          id
+          name
+          avatarURL
+        }
+      }
+    }
+  }
+`;
+
+/**
+ * __useApplicantApplicationsQuery__
+ *
+ * To run a query within a React component, call `useApplicantApplicationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useApplicantApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useApplicantApplicationsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useApplicantApplicationsQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<
+    ApplicantApplicationsQuery,
+    ApplicantApplicationsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(
+    ApplicantApplicationsDocument,
+    baseOptions
+  );
+}
+export function useApplicantApplicationsLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    ApplicantApplicationsQuery,
+    ApplicantApplicationsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<
+    ApplicantApplicationsQuery,
+    ApplicantApplicationsQueryVariables
+  >(ApplicantApplicationsDocument, baseOptions);
+}
+export type ApplicantApplicationsQueryHookResult = ReturnType<typeof useApplicantApplicationsQuery>;
+export type ApplicantApplicationsLazyQueryHookResult = ReturnType<
+  typeof useApplicantApplicationsLazyQuery
+>;
+export type ApplicantApplicationsQueryResult = ApolloReactCommon.QueryResult<
+  ApplicantApplicationsQuery,
+  ApplicantApplicationsQueryVariables
+>;
+export const RecruiterApplicationsDocument = gql`
+  query RecruiterApplications($jobId: ID!) {
+    recruiterApplications(jobId: $jobId) {
+      id
+      status
+      applicant {
+        id
+        avatarURL
+        firstName
+        lastName
+      }
+    }
+  }
+`;
+
+/**
+ * __useRecruiterApplicationsQuery__
+ *
+ * To run a query within a React component, call `useRecruiterApplicationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterApplicationsQuery({
+ *   variables: {
+ *      jobId: // value for 'jobId'
+ *   },
+ * });
+ */
+export function useRecruiterApplicationsQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<
+    RecruiterApplicationsQuery,
+    RecruiterApplicationsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(
+    RecruiterApplicationsDocument,
+    baseOptions
+  );
+}
+export function useRecruiterApplicationsLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    RecruiterApplicationsQuery,
+    RecruiterApplicationsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<
+    RecruiterApplicationsQuery,
+    RecruiterApplicationsQueryVariables
+  >(RecruiterApplicationsDocument, baseOptions);
+}
+export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruiterApplicationsQuery>;
+export type RecruiterApplicationsLazyQueryHookResult = ReturnType<
+  typeof useRecruiterApplicationsLazyQuery
+>;
+export type RecruiterApplicationsQueryResult = ApolloReactCommon.QueryResult<
+  RecruiterApplicationsQuery,
+  RecruiterApplicationsQueryVariables
+>;
+export const SendApplicationDocument = gql`
+  mutation SendApplication($id: ID!) {
+    sendApplication(id: $id) {
+      id
+      status
+    }
+  }
+`;
+export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<
+  SendApplicationMutation,
+  SendApplicationMutationVariables
+>;
+
+/**
+ * __useSendApplicationMutation__
+ *
+ * To run a mutation, you first call `useSendApplicationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSendApplicationMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [sendApplicationMutation, { data, loading, error }] = useSendApplicationMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useSendApplicationMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    SendApplicationMutation,
+    SendApplicationMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<SendApplicationMutation, SendApplicationMutationVariables>(
+    SendApplicationDocument,
+    baseOptions
+  );
+}
+export type SendApplicationMutationHookResult = ReturnType<typeof useSendApplicationMutation>;
+export type SendApplicationMutationResult = ApolloReactCommon.MutationResult<
+  SendApplicationMutation
+>;
+export type SendApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  SendApplicationMutation,
+  SendApplicationMutationVariables
+>;
+export const RemoveApplicationDocument = gql`
+  mutation RemoveApplication($id: ID!) {
+    removeApplication(id: $id) {
+      id
+    }
+  }
+`;
+export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<
+  RemoveApplicationMutation,
+  RemoveApplicationMutationVariables
+>;
+
+/**
+ * __useRemoveApplicationMutation__
+ *
+ * To run a mutation, you first call `useRemoveApplicationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRemoveApplicationMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [removeApplicationMutation, { data, loading, error }] = useRemoveApplicationMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useRemoveApplicationMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    RemoveApplicationMutation,
+    RemoveApplicationMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    RemoveApplicationMutation,
+    RemoveApplicationMutationVariables
+  >(RemoveApplicationDocument, baseOptions);
+}
+export type RemoveApplicationMutationHookResult = ReturnType<typeof useRemoveApplicationMutation>;
+export type RemoveApplicationMutationResult = ApolloReactCommon.MutationResult<
+  RemoveApplicationMutation
+>;
+export type RemoveApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  RemoveApplicationMutation,
+  RemoveApplicationMutationVariables
+>;
+export const UpdateApplicationStatusDocument = gql`
+  mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+    updateApplicationStatus(id: $id, status: $status) {
+      id
+    }
+  }
+`;
+export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateApplicationStatusMutation,
+  UpdateApplicationStatusMutationVariables
+>;
+
+/**
+ * __useUpdateApplicationStatusMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicationStatusMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicationStatusMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicationStatusMutation, { data, loading, error }] = useUpdateApplicationStatusMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      status: // value for 'status'
+ *   },
+ * });
+ */
+export function useUpdateApplicationStatusMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateApplicationStatusMutation,
+    UpdateApplicationStatusMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    UpdateApplicationStatusMutation,
+    UpdateApplicationStatusMutationVariables
+  >(UpdateApplicationStatusDocument, baseOptions);
+}
+export type UpdateApplicationStatusMutationHookResult = ReturnType<
+  typeof useUpdateApplicationStatusMutation
+>;
+export type UpdateApplicationStatusMutationResult = ApolloReactCommon.MutationResult<
+  UpdateApplicationStatusMutation
+>;
+export type UpdateApplicationStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateApplicationStatusMutation,
+  UpdateApplicationStatusMutationVariables
+>;
+export const CompanyDocument = gql`
+  query Company($id: ID!) {
+    company(id: $id) {
+      ...companyFields
+    }
+  }
+  ${CompanyFieldsFragmentDoc}
+`;
+
+/**
+ * __useCompanyQuery__
+ *
+ * To run a query within a React component, call `useCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCompanyQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useCompanyQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<CompanyQuery, CompanyQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<CompanyQuery, CompanyQueryVariables>(
+    CompanyDocument,
+    baseOptions
+  );
+}
+export function useCompanyLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>
+) {
+  return ApolloReactHooks.useLazyQuery<CompanyQuery, CompanyQueryVariables>(
+    CompanyDocument,
+    baseOptions
+  );
+}
+export type CompanyQueryHookResult = ReturnType<typeof useCompanyQuery>;
+export type CompanyLazyQueryHookResult = ReturnType<typeof useCompanyLazyQuery>;
+export type CompanyQueryResult = ApolloReactCommon.QueryResult<CompanyQuery, CompanyQueryVariables>;
+export const UpdateCompanyDocument = gql`
+  mutation UpdateCompany(
+    $id: ID!
+    $name: String
+    $avatarFile: Upload
+    $backgroundFile: Upload
+    $overview: String
+    $headquarters: String
+    $locations: [String]
+    $industry: String
+    $companySize: Int
+    $website: URL
+  ) {
+    updateCompany(
+      id: $id
+      name: $name
+      avatarFile: $avatarFile
+      backgroundFile: $backgroundFile
+      overview: $overview
+      headquarters: $headquarters
+      locations: $locations
+      industry: $industry
+      website: $website
+      companySize: $companySize
+    ) {
+      ...companyFields
+    }
+  }
+  ${CompanyFieldsFragmentDoc}
+`;
+export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateCompanyMutation,
+  UpdateCompanyMutationVariables
+>;
+
+/**
+ * __useUpdateCompanyMutation__
+ *
+ * To run a mutation, you first call `useUpdateCompanyMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateCompanyMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateCompanyMutation, { data, loading, error }] = useUpdateCompanyMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      name: // value for 'name'
+ *      avatarFile: // value for 'avatarFile'
+ *      backgroundFile: // value for 'backgroundFile'
+ *      overview: // value for 'overview'
+ *      headquarters: // value for 'headquarters'
+ *      locations: // value for 'locations'
+ *      industry: // value for 'industry'
+ *      companySize: // value for 'companySize'
+ *      website: // value for 'website'
+ *   },
+ * });
+ */
+export function useUpdateCompanyMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateCompanyMutation,
+    UpdateCompanyMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<UpdateCompanyMutation, UpdateCompanyMutationVariables>(
+    UpdateCompanyDocument,
+    baseOptions
+  );
+}
+export type UpdateCompanyMutationHookResult = ReturnType<typeof useUpdateCompanyMutation>;
+export type UpdateCompanyMutationResult = ApolloReactCommon.MutationResult<UpdateCompanyMutation>;
+export type UpdateCompanyMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateCompanyMutation,
+  UpdateCompanyMutationVariables
+>;
+export const JobBasicDocument = gql`
+  query JobBasic($id: ID!) {
+    job(id: $id) {
+      id
+      position
+      location
+    }
+  }
+`;
+
+/**
+ * __useJobBasicQuery__
+ *
+ * To run a query within a React component, call `useJobBasicQuery` and pass it any options that fit your needs.
+ * When your component renders, `useJobBasicQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useJobBasicQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useJobBasicQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<JobBasicQuery, JobBasicQueryVariables>(
+    JobBasicDocument,
+    baseOptions
+  );
+}
+export function useJobBasicLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>
+) {
+  return ApolloReactHooks.useLazyQuery<JobBasicQuery, JobBasicQueryVariables>(
+    JobBasicDocument,
+    baseOptions
+  );
+}
+export type JobBasicQueryHookResult = ReturnType<typeof useJobBasicQuery>;
+export type JobBasicLazyQueryHookResult = ReturnType<typeof useJobBasicLazyQuery>;
+export type JobBasicQueryResult = ApolloReactCommon.QueryResult<
+  JobBasicQuery,
+  JobBasicQueryVariables
+>;
+export const JobWithCompanyDocument = gql`
+  query JobWithCompany($id: ID!) {
+    job(id: $id) {
+      ...jobFields
+      company {
+        id
+        avatarURL
+        backgroundURL
+        name
+      }
+    }
+  }
+  ${JobFieldsFragmentDoc}
+`;
+
+/**
+ * __useJobWithCompanyQuery__
+ *
+ * To run a query within a React component, call `useJobWithCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useJobWithCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useJobWithCompanyQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useJobWithCompanyQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(
+    JobWithCompanyDocument,
+    baseOptions
+  );
+}
+export function useJobWithCompanyLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    JobWithCompanyQuery,
+    JobWithCompanyQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(
+    JobWithCompanyDocument,
+    baseOptions
+  );
+}
+export type JobWithCompanyQueryHookResult = ReturnType<typeof useJobWithCompanyQuery>;
+export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithCompanyLazyQuery>;
+export type JobWithCompanyQueryResult = ApolloReactCommon.QueryResult<
+  JobWithCompanyQuery,
+  JobWithCompanyQueryVariables
+>;
+export const CreateJobDocument = gql`
+  mutation CreateJob(
+    $position: String
+    $description: String
+    $location: String
+    $qualifications: [String]
+    $skills: [String]
+  ) {
+    createJob(
+      position: $position
+      description: $description
+      location: $location
+      qualifications: $qualifications
+      skills: $skills
+    ) {
+      ...jobFields
+    }
+  }
+  ${JobFieldsFragmentDoc}
+`;
+export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<
+  CreateJobMutation,
+  CreateJobMutationVariables
+>;
+
+/**
+ * __useCreateJobMutation__
+ *
+ * To run a mutation, you first call `useCreateJobMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateJobMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createJobMutation, { data, loading, error }] = useCreateJobMutation({
+ *   variables: {
+ *      position: // value for 'position'
+ *      description: // value for 'description'
+ *      location: // value for 'location'
+ *      qualifications: // value for 'qualifications'
+ *      skills: // value for 'skills'
+ *   },
+ * });
+ */
+export function useCreateJobMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<CreateJobMutation, CreateJobMutationVariables>
+) {
+  return ApolloReactHooks.useMutation<CreateJobMutation, CreateJobMutationVariables>(
+    CreateJobDocument,
+    baseOptions
+  );
+}
+export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
+export type CreateJobMutationResult = ApolloReactCommon.MutationResult<CreateJobMutation>;
+export type CreateJobMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  CreateJobMutation,
+  CreateJobMutationVariables
+>;
+export const RecruiterJobsDocument = gql`
+  query RecruiterJobs {
+    recruiterJobs {
+      ...jobFields
+    }
+  }
+  ${JobFieldsFragmentDoc}
+`;
+
+/**
+ * __useRecruiterJobsQuery__
+ *
+ * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterJobsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterJobsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useRecruiterJobsQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(
+    RecruiterJobsDocument,
+    baseOptions
+  );
+}
+export function useRecruiterJobsLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    RecruiterJobsQuery,
+    RecruiterJobsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(
+    RecruiterJobsDocument,
+    baseOptions
+  );
+}
+export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
+export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
+export type RecruiterJobsQueryResult = ApolloReactCommon.QueryResult<
+  RecruiterJobsQuery,
+  RecruiterJobsQueryVariables
+>;
+export const NotificationsDocument = gql`
+  query Notifications($receiver: ID!) {
+    notifications(receiver: $receiver) {
+      ...notificationFields
+    }
+  }
+  ${NotificationFieldsFragmentDoc}
+`;
+
+/**
+ * __useNotificationsQuery__
+ *
+ * To run a query within a React component, call `useNotificationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useNotificationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useNotificationsQuery({
+ *   variables: {
+ *      receiver: // value for 'receiver'
+ *   },
+ * });
+ */
+export function useNotificationsQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>
+) {
+  return ApolloReactHooks.useQuery<NotificationsQuery, NotificationsQueryVariables>(
+    NotificationsDocument,
+    baseOptions
+  );
+}
+export function useNotificationsLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    NotificationsQuery,
+    NotificationsQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(
+    NotificationsDocument,
+    baseOptions
+  );
+}
+export type NotificationsQueryHookResult = ReturnType<typeof useNotificationsQuery>;
+export type NotificationsLazyQueryHookResult = ReturnType<typeof useNotificationsLazyQuery>;
+export type NotificationsQueryResult = ApolloReactCommon.QueryResult<
+  NotificationsQuery,
+  NotificationsQueryVariables
+>;
+export const ReadNotificationsDocument = gql`
+  mutation ReadNotifications($id: ID!) {
+    readNotification(id: $id) {
+      id
+      read
+    }
+  }
+`;
+export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<
+  ReadNotificationsMutation,
+  ReadNotificationsMutationVariables
+>;
+
+/**
+ * __useReadNotificationsMutation__
+ *
+ * To run a mutation, you first call `useReadNotificationsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useReadNotificationsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [readNotificationsMutation, { data, loading, error }] = useReadNotificationsMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useReadNotificationsMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    ReadNotificationsMutation,
+    ReadNotificationsMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<
+    ReadNotificationsMutation,
+    ReadNotificationsMutationVariables
+  >(ReadNotificationsDocument, baseOptions);
+}
+export type ReadNotificationsMutationHookResult = ReturnType<typeof useReadNotificationsMutation>;
+export type ReadNotificationsMutationResult = ApolloReactCommon.MutationResult<
+  ReadNotificationsMutation
+>;
+export type ReadNotificationsMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  ReadNotificationsMutation,
+  ReadNotificationsMutationVariables
+>;
+export const SubscribeNotificationsDocument = gql`
+  subscription SubscribeNotifications($receiver: ID!) {
+    notificationAdded(receiver: $receiver) {
+      ...notificationFields
+    }
+  }
+  ${NotificationFieldsFragmentDoc}
+`;
+
+/**
+ * __useSubscribeNotificationsSubscription__
+ *
+ * To run a query within a React component, call `useSubscribeNotificationsSubscription` and pass it any options that fit your needs.
+ * When your component renders, `useSubscribeNotificationsSubscription` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the subscription, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useSubscribeNotificationsSubscription({
+ *   variables: {
+ *      receiver: // value for 'receiver'
+ *   },
+ * });
+ */
+export function useSubscribeNotificationsSubscription(
+  baseOptions?: ApolloReactHooks.SubscriptionHookOptions<
+    SubscribeNotificationsSubscription,
+    SubscribeNotificationsSubscriptionVariables
+  >
+) {
+  return ApolloReactHooks.useSubscription<
+    SubscribeNotificationsSubscription,
+    SubscribeNotificationsSubscriptionVariables
+  >(SubscribeNotificationsDocument, baseOptions);
+}
+export type SubscribeNotificationsSubscriptionHookResult = ReturnType<
+  typeof useSubscribeNotificationsSubscription
+>;
+export type SubscribeNotificationsSubscriptionResult = ApolloReactCommon.SubscriptionResult<
+  SubscribeNotificationsSubscription
+>;
+export const RecruiterWithCompanyDocument = gql`
+  query RecruiterWithCompany($id: ID!) {
+    recruiter(id: $id) {
+      ...recruiterFields
+      company {
+        ...companyFields
+      }
+    }
+  }
+  ${RecruiterFieldsFragmentDoc}
+  ${CompanyFieldsFragmentDoc}
+`;
+
+/**
+ * __useRecruiterWithCompanyQuery__
+ *
+ * To run a query within a React component, call `useRecruiterWithCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterWithCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterWithCompanyQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useRecruiterWithCompanyQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<
+    RecruiterWithCompanyQuery,
+    RecruiterWithCompanyQueryVariables
+  >
+) {
+  return ApolloReactHooks.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(
+    RecruiterWithCompanyDocument,
+    baseOptions
+  );
+}
+export function useRecruiterWithCompanyLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    RecruiterWithCompanyQuery,
+    RecruiterWithCompanyQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<
+    RecruiterWithCompanyQuery,
+    RecruiterWithCompanyQueryVariables
+  >(RecruiterWithCompanyDocument, baseOptions);
+}
+export type RecruiterWithCompanyQueryHookResult = ReturnType<typeof useRecruiterWithCompanyQuery>;
+export type RecruiterWithCompanyLazyQueryHookResult = ReturnType<
+  typeof useRecruiterWithCompanyLazyQuery
+>;
+export type RecruiterWithCompanyQueryResult = ApolloReactCommon.QueryResult<
+  RecruiterWithCompanyQuery,
+  RecruiterWithCompanyQueryVariables
+>;
+export const RecruiterWithoutCompanyDocument = gql`
+  query RecruiterWithoutCompany($id: ID!) {
+    recruiter(id: $id) {
+      ...recruiterFields
+    }
+  }
+  ${RecruiterFieldsFragmentDoc}
+`;
+
+/**
+ * __useRecruiterWithoutCompanyQuery__
+ *
+ * To run a query within a React component, call `useRecruiterWithoutCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterWithoutCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterWithoutCompanyQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useRecruiterWithoutCompanyQuery(
+  baseOptions?: ApolloReactHooks.QueryHookOptions<
+    RecruiterWithoutCompanyQuery,
+    RecruiterWithoutCompanyQueryVariables
+  >
+) {
+  return ApolloReactHooks.useQuery<
+    RecruiterWithoutCompanyQuery,
+    RecruiterWithoutCompanyQueryVariables
+  >(RecruiterWithoutCompanyDocument, baseOptions);
+}
+export function useRecruiterWithoutCompanyLazyQuery(
+  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
+    RecruiterWithoutCompanyQuery,
+    RecruiterWithoutCompanyQueryVariables
+  >
+) {
+  return ApolloReactHooks.useLazyQuery<
+    RecruiterWithoutCompanyQuery,
+    RecruiterWithoutCompanyQueryVariables
+  >(RecruiterWithoutCompanyDocument, baseOptions);
+}
+export type RecruiterWithoutCompanyQueryHookResult = ReturnType<
+  typeof useRecruiterWithoutCompanyQuery
+>;
+export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<
+  typeof useRecruiterWithoutCompanyLazyQuery
+>;
+export type RecruiterWithoutCompanyQueryResult = ApolloReactCommon.QueryResult<
+  RecruiterWithoutCompanyQuery,
+  RecruiterWithoutCompanyQueryVariables
+>;
+export const UpdateRecruiterDocument = gql`
+  mutation UpdateRecruiter(
+    $id: ID!
+    $backgroundFile: Upload
+    $firstName: String
+    $lastName: String
+    $summary: String
+  ) {
+    updateRecruiter(
+      id: $id
+      backgroundFile: $backgroundFile
+      firstName: $firstName
+      lastName: $lastName
+      summary: $summary
+    ) {
+      ...recruiterFields
+    }
+  }
+  ${RecruiterFieldsFragmentDoc}
+`;
+export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<
+  UpdateRecruiterMutation,
+  UpdateRecruiterMutationVariables
+>;
+
+/**
+ * __useUpdateRecruiterMutation__
+ *
+ * To run a mutation, you first call `useUpdateRecruiterMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateRecruiterMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateRecruiterMutation, { data, loading, error }] = useUpdateRecruiterMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      backgroundFile: // value for 'backgroundFile'
+ *      firstName: // value for 'firstName'
+ *      lastName: // value for 'lastName'
+ *      summary: // value for 'summary'
+ *   },
+ * });
+ */
+export function useUpdateRecruiterMutation(
+  baseOptions?: ApolloReactHooks.MutationHookOptions<
+    UpdateRecruiterMutation,
+    UpdateRecruiterMutationVariables
+  >
+) {
+  return ApolloReactHooks.useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(
+    UpdateRecruiterDocument,
+    baseOptions
+  );
+}
+export type UpdateRecruiterMutationHookResult = ReturnType<typeof useUpdateRecruiterMutation>;
+export type UpdateRecruiterMutationResult = ApolloReactCommon.MutationResult<
+  UpdateRecruiterMutation
+>;
+export type UpdateRecruiterMutationOptions = ApolloReactCommon.BaseMutationOptions<
+  UpdateRecruiterMutation,
+  UpdateRecruiterMutationVariables
+>;
