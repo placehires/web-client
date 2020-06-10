@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 import { COMPANY_FIELDS, RECRUITER_FIELDS } from "../fragments";
 
 export const RECRUITER_WITH_COMPANY = gql`
-  query recruiter($id: ID!) {
+  query RecruiterWithCompany($id: ID!) {
     recruiter(id: $id) {
       ...recruiterFields
       company {
@@ -15,7 +15,7 @@ export const RECRUITER_WITH_COMPANY = gql`
 `;
 
 export const RECRUITER_WITHOUT_COMPANY = gql`
-  query recruiter($id: ID!) {
+  query RecruiterWithoutCompany($id: ID!) {
     recruiter(id: $id) {
       ...recruiterFields
     }
@@ -24,7 +24,7 @@ export const RECRUITER_WITHOUT_COMPANY = gql`
 `;
 
 export const UPDATE_RECRUITER = gql`
-  mutation updateRecruiter(
+  mutation UpdateRecruiter(
     $id: ID!
     $backgroundFile: Upload
     $firstName: String

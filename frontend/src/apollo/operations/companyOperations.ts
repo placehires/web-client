@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 import { COMPANY_FIELDS } from "../fragments";
 
 export const COMPANY = gql`
-  query company($id: ID!) {
+  query Company($id: ID!) {
     company(id: $id) {
       ...companyFields
     }
@@ -11,7 +11,7 @@ export const COMPANY = gql`
 `;
 
 export const UPDATE_COMPANY = gql`
-  mutation updateCompany(
+  mutation UpdateCompany(
     $id: ID!
     $name: String
     $avatarFile: Upload

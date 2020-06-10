@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 import { JOB_FIELDS } from "../fragments";
 
 export const JOB_BASIC = gql`
-  query job($id: ID!) {
+  query JobBasic($id: ID!) {
     job(id: $id) {
       id
       position
@@ -12,7 +12,7 @@ export const JOB_BASIC = gql`
 `;
 
 export const JOB_WITH_COMPANY = gql`
-  query job($id: ID!) {
+  query JobWithCompany($id: ID!) {
     job(id: $id) {
       ...jobFields
       company {
@@ -27,7 +27,7 @@ export const JOB_WITH_COMPANY = gql`
 `;
 
 export const CREATE_JOB = gql`
-  mutation createJob(
+  mutation CreateJob(
     $position: String
     $description: String
     $location: String
@@ -48,7 +48,7 @@ export const CREATE_JOB = gql`
 `;
 
 export const RECRUITER_JOBS = gql`
-  query recruiterJobs {
+  query RecruiterJobs {
     recruiterJobs {
       ...jobFields
     }

@@ -6,6 +6,10 @@ import { handleImagePreview } from "../../utils/utils";
 import { useMutation } from "@apollo/react-hooks";
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
 import { alertSuccess } from "../../services/notificationService";
+import {
+  UpdateSeekingStatusMutation,
+  UpdateSeekingStatusMutationVariables
+} from "../../generated/graphqlTypes";
 
 type AvatarIntroProps = {
   avatarURL: string;
@@ -27,7 +31,10 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const classes = useStyles({ setAvatar, avatarURL });
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
-  const [updateSeeking] = useMutation(UPDATE_SEEKING_STATUS);
+  const [updateSeeking] = useMutation<
+    UpdateSeekingStatusMutation,
+    UpdateSeekingStatusMutationVariables
+  >(UPDATE_SEEKING_STATUS);
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 

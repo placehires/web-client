@@ -8,6 +8,7 @@ import { CREATE_JOB } from "../../apollo/operations/jobOperations";
 import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";
 import { separateString } from "../../utils/utils";
+import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
 
 const CreateJobForm = () => {
   const classes = useStyles();
@@ -15,7 +16,9 @@ const CreateJobForm = () => {
   const [qualificationsError, setQualificationsError] = useState("");
   const [skillsError, setSkillsError] = useState("");
 
-  const [createJob, { loading }] = useMutation(CREATE_JOB);
+  const [createJob, { loading }] = useMutation<CreateJobMutation, CreateJobMutationVariables>(
+    CREATE_JOB
+  );
 
   const handleFormChange = e => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });

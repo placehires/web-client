@@ -18,6 +18,12 @@ import { findLabel, updateCacheAfterDelete } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { alertSuccess } from "../../services/notificationService";
 import { Link } from "gatsby";
+import {
+  RemoveApplicationMutation,
+  RemoveApplicationMutationVariables,
+  SendApplicationMutation,
+  SendApplicationMutationVariables
+} from "../../generated/graphqlTypes";
 
 type ApplicationPreviewProps = {
   application: any;
@@ -32,8 +38,14 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 }) => {
   const applied = status != APPLICATION_STATUS_VALUES.CREATED;
   const classes = useStyles({ applied });
-  const [applyToJob, { loading }] = useMutation(SEND_APPLICATION);
-  const [removeApplication] = useMutation(REMOVE_APPLICATION);
+  const [applyToJob, { loading }] = useMutation<
+    SendApplicationMutation,
+    SendApplicationMutationVariables
+  >(SEND_APPLICATION);
+  const [removeApplication] = useMutation<
+    RemoveApplicationMutation,
+    RemoveApplicationMutationVariables
+  >(REMOVE_APPLICATION);
 
   const handleApply = async () => {
     await applyToJob({ variables: { id } });
