@@ -1,16 +1,16 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
+import { navigate } from "gatsby";
+import { useQuery } from "@apollo/react-hooks";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import { navigate } from "gatsby";
-import { useQuery } from "@apollo/react-hooks";
 import { RECRUITER_WITHOUT_COMPANY } from "../apollo/operations/recruiterOperations";
 import { APPLICANT } from "../apollo/operations/applicantOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import LayoutStyle from "../components/LayoutStyle";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ApplicantQuery } from "../generated/graphqlTypes";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {

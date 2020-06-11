@@ -1,11 +1,10 @@
 import React from "react";
-import CompanyProfile from "../components/profile/company/CompanyProfile";
 import { RouteComponentProps } from "@reach/router";
+import CompanyProfile from "../components/profile/company/CompanyProfile";
 
-interface CompanyProps
-  extends RouteComponentProps<{
-    cid: string;
-  }> {}
+type CompanyProps = RouteComponentProps<{
+  cid: string;
+}>;
 
 const Company: React.FC<CompanyProps> = ({ cid }) => {
   return <CompanyProfile cid={cid} />;

@@ -3,10 +3,10 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
-import ModalActions from "./ModalActions";
 import TextField from "@material-ui/core/TextField";
 import DialogContent from "@material-ui/core/DialogContent";
 import Box from "@material-ui/core/Box";
+import ModalActions from "./ModalActions";
 
 type SkillsAddModalProps = {
   existingSkills: string[];
@@ -31,7 +31,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     setOpen(false);
   };
 
-  const handleAddSkill = e => {
+  const handleAddSkill = (e) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (skill && !addedSkills.includes(skill)) {
@@ -41,7 +41,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     }
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave([...existingSkills, ...addedSkills]).then(() => {
       setAddedSkills([]);
@@ -49,7 +49,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     });
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setAddedSkills(addedSkills.filter((v, i) => index !== i));
   };
 
@@ -60,7 +60,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
         <DialogContent>
           <TextField
             value={skill}
-            onChange={e => setSkill(e.target.value)}
+            onChange={(e) => setSkill(e.target.value)}
             variant="outlined"
             fullWidth
             label="Skill"

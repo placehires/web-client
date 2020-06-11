@@ -53,7 +53,7 @@ const OauthButton: React.FC<OauthButtonProps> = ({
 };
 
 const useStyles = makeStyles<Theme, Partial<OauthButtonProps>>((theme: Theme) => ({
-  button: props => ({
+  button: (props) => ({
     marginBottom: theme.spacing(2),
     color: props.color,
     textTransform: "none",

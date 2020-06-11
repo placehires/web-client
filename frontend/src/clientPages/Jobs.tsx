@@ -3,18 +3,16 @@ import { RouteComponentProps } from "@reach/router";
 import { Typography, Button, Container } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
-import BoxLayout from "../components/BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
+import BoxLayout from "../components/BoxLayout";
 import LoadingComponent from "../components/LoadingComponent";
 import { RECRUITER_JOBS } from "../apollo/operations/jobOperations";
 import JobPreview from "../components/jobs/JobPreview";
-import withAuthentication from "../hocs/withAuthentication";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { RECRUITER_ROLE } from "../utils/constants";
 import NotFoundComponent from "../components/NotFoundComponent";
 
-interface JobsProps extends RouteComponentProps {
-  user: any;
-}
+interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 
 const Jobs: React.FC<JobsProps> = ({ user }) => {
   if (user.role != RECRUITER_ROLE) return <NotFoundComponent />;
@@ -49,7 +47,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
           </Typography>
         </BoxLayout>
       ) : (
-        data.recruiterJobs.map(job => {
+        data.recruiterJobs.map((job) => {
           return <JobPreview job={job} key={job.id} />;
         })
       )}

@@ -15,7 +15,7 @@ import { inBrowser } from "../utils/utils";
 import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
 
 // setting token in the header on each request
-const request = async operation => {
+const request = async (operation) => {
   const token = await getUserToken();
   operation.setContext({
     headers: {
@@ -29,10 +29,10 @@ const request = async operation => {
 // creating a request link - attaching token and removing __typename from requests
 const requestLink = new ApolloLink(
   (operation, forward) =>
-    new Observable(observer => {
+    new Observable((observer) => {
       let handle;
       Promise.resolve(operation)
-        .then(op => request(op))
+        .then((op) => request(op))
         .then(() => {
           handle = forward(operation).subscribe({
             next: observer.next.bind(observer),
@@ -99,8 +99,7 @@ const client = new ApolloClient({
           }
         });
       }
-      // @ts-ignore
-      if (networkError && networkError.statusCode >= 500) {
+      if ("statusCode" in networkError && networkError?.statusCode >= 500) {
         alertError();
         console.log(`[Network error]: ${networkError}`);
       }

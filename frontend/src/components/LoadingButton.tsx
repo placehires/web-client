@@ -31,7 +31,7 @@ const LoadingButton: React.FC<LoadingButtonProps> = ({
 };
 
 const useStyles = makeStyles<Theme, Partial<LoadingButtonProps>>(() => ({
-  button: props => ({
+  button: (props) => ({
     display: props.hidden && "none !important",
     justifyContent: props.loading && "center !important"
   })

@@ -8,16 +8,19 @@ import {
   UPDATE_APPLICANT_EXPERIENCES
 } from "../../../apollo/operations/applicantOperations";
 import {
+  Applicant,
+  Experience,
   UpdateApplicantExperiencesMutation,
   UpdateApplicantExperiencesMutationVariables,
   UpdateApplicantSkillsMutation,
   UpdateApplicantSkillsMutationVariables
 } from "../../../generated/graphqlTypes";
+import { AuthUser } from "../../../contexts/AuthUserContext";
 
 type ApplicantProfileProps = {
   uid: string;
-  user: any;
-  applicant: any;
+  user: AuthUser;
+  applicant: Applicant;
 };
 
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
@@ -40,7 +43,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     });
   };
 
-  const handleExperienceUpdate = (experience: any[]) => {
+  const handleExperienceUpdate = (experience: Experience[]) => {
     return updateExperiences({
       variables: {
         id: uid,

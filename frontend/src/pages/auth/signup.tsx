@@ -5,10 +5,10 @@ import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Tabs from "@material-ui/core/Tabs";
 import Tab from "@material-ui/core/Tab";
-import TabPanel from "../../components/TabPanel";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
+import TabPanel from "../../components/TabPanel";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
@@ -20,7 +20,7 @@ const SignupAuth = ({ location }: any) => {
   const [tab, setTab] = React.useState(personal ? 1 : 0);
 
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(user => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) navigate(`/app/${user.uid}`);
     });
     return () => unsubscribe();

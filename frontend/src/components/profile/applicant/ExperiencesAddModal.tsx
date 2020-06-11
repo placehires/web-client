@@ -3,19 +3,22 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
-import ModalActions from "../../ModalActions";
-import { Grid, TextField } from "@material-ui/core";
+import { Grid, TextField, Typography } from "@material-ui/core";
 import DialogContent from "@material-ui/core/DialogContent";
 import DeleteIcon from "@material-ui/icons/Delete";
-import { Typography } from "@material-ui/core";
+
 import IconButton from "@material-ui/core/IconButton";
 import Box from "@material-ui/core/Box";
+import ModalActions from "../../ModalActions";
+import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
 
 type ExperiencesAddModalProps = {
-  existingExperiences: any[];
+  existingExperiences: Experience[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  onSave: (experiences: any[]) => Promise<ExecutionResult<any>>;
+  onSave: (
+    experiences: Experience[]
+  ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
   loading;
 };
 
@@ -42,8 +45,8 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
       setError("*All fields have to be filled out*");
       return true;
     }
-    let start = new Date(startDate).getTime();
-    let end = new Date(endDate).getTime();
+    const start = new Date(startDate).getTime();
+    const end = new Date(endDate).getTime();
 
     if (!start || startDate.length != 10 || !end || endDate.length != 10) {
       setError("*Date format is wrong*");
@@ -53,14 +56,14 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     if (!inputErrors()) {
-      const newExperience = {
+      const newExperience: Experience = {
         companyName,
-        startDate: new Date(startDate).getTime(),
-        endDate: new Date(endDate).getTime(),
-        description: description
+        startDate: new Date(startDate),
+        endDate: new Date(endDate),
+        description
       };
       onSave([...existingExperiences, newExperience]).then(() => {
         handleClose();
@@ -81,7 +84,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={companyName}
-                onChange={e => setCompanyName(e.target.value)}
+                onChange={(e) => setCompanyName(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Company Name"
@@ -90,7 +93,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
             <Grid item xs={12} sm={6}>
               <TextField
                 value={startDate}
-                onChange={e => setStartDate(e.target.value)}
+                onChange={(e) => setStartDate(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Start Date (yyyy-mm-dd)"
@@ -99,7 +102,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
             <Grid item xs={12} sm={6}>
               <TextField
                 value={endDate}
-                onChange={e => setEndDate(e.target.value)}
+                onChange={(e) => setEndDate(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="End Date (yyyy-mm-dd)"
@@ -108,7 +111,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={description}
-                onChange={e => setDescription(e.target.value)}
+                onChange={(e) => setDescription(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Description"

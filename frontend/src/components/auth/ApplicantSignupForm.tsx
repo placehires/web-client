@@ -32,7 +32,7 @@ const ApplicantSignupForm = () => {
     return result;
   };
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
@@ -55,7 +55,7 @@ const ApplicantSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={firstName}
-            onChange={e => setFirstName(e.target.value)}
+            onChange={(e) => setFirstName(e.target.value)}
             autoComplete="given-name"
             name="firstName"
             variant="outlined"
@@ -68,7 +68,7 @@ const ApplicantSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={lastName}
-            onChange={e => setLastName(e.target.value)}
+            onChange={(e) => setLastName(e.target.value)}
             variant="outlined"
             required
             fullWidth

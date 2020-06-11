@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Typography, Theme } from "@material-ui/core";
-import BoxLayout from "../BoxLayout";
 import { makeStyles } from "@material-ui/core/styles";
+import BoxLayout from "../BoxLayout";
 import ThemeImage from "../ThemeImage";
 import HeaderWithActions from "../HeaderWithActions";
 import UserIntroModal from "./UserIntroModal";
@@ -9,13 +9,14 @@ import UserAboutModal from "./UserAboutModal";
 import AvatarIntro from "./AvatarIntro";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
+import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
-  info: any;
+  info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
   isCurrentUser?: boolean;
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, info, isCurrentUser }) => {
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, info }) => {
   const { firstName, lastName, summary, avatarURL, backgroundURL, seeking } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
@@ -32,7 +33,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, info, isCurrent
           seeking={seeking}
         />
         <Typography variant="h4" className={classes.title} align="center">
-          {firstName + " " + lastName}
+          {`${firstName} ${lastName}`}
         </Typography>
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />

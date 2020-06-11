@@ -1,7 +1,7 @@
 import React, { useState } from "react";
+import { Box } from "@material-ui/core";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
-import { Box } from "@material-ui/core";
 import { alertError } from "../../services/notificationService";
 
 const OAuthOptions: React.FC = () => {

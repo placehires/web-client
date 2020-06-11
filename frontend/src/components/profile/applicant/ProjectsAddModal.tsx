@@ -1,18 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
-import ModalActions from "../../ModalActions";
 import { Grid, TextField } from "@material-ui/core";
 import DialogContent from "@material-ui/core/DialogContent";
 import Box from "@material-ui/core/Box";
+import ModalActions from "../../ModalActions";
+import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 
 type ProjectsAddModalProps = {
-  existingProjects: any[];
+  existingProjects: Project[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  onSave: (projects: any[]) => Promise<ExecutionResult<any>>;
+  onSave: (projects: Project[]) => Promise<ExecutionResult<UpdateApplicantProjectsMutation>>;
   loading;
 };
 
@@ -27,23 +28,23 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [link, setLink] = useState("");
-  const [addedProjects, setAddedProjects] = useState([]);
+  const [addedProjects, setAddedProjects] = useState<Project[]>([]);
   const classes = useStyles();
 
   const handleClose = () => {
     setOpen(false);
   };
 
-  const handleAddProjects = e => {
+  const handleAddProjects = (e) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (!inputErrors()) {
         setAddedProjects([
           ...addedProjects,
           {
-            name: name,
-            description: description,
-            link: link
+            name,
+            description,
+            link
           }
         ]);
         setName("");
@@ -68,7 +69,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave([...existingProjects, ...addedProjects]).then(() => {
       setAddedProjects([]);
@@ -76,7 +77,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
     });
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setAddedProjects(addedProjects.filter((v, i) => index !== i));
   };
 
@@ -89,7 +90,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={name}
-                onChange={e => setName(e.target.value)}
+                onChange={(e) => setName(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Project Name"
@@ -99,7 +100,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={link}
-                onChange={e => setLink(e.target.value)}
+                onChange={(e) => setLink(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Project Link"
@@ -109,7 +110,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={description}
-                onChange={e => setDescription(e.target.value)}
+                onChange={(e) => setDescription(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Description"
@@ -123,7 +124,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
           <Box display="flex" flexWrap="wrap" className={classes.projects}>
             {addedProjects.map((project, index) => (
               <Box className={classes.project} onClick={() => handleDelete(index)} key={index}>
-                {project.name},{" " + project.link},{" " + project.description}
+                {project.name},{` ${project.link}`},{` ${project.description}`}
               </Box>
             ))}
           </Box>
@@ -138,7 +139,6 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
   );
 };
 
-// @ts-ignore
 const useStyles = makeStyles((theme: Theme) => ({
   projects: {
     margin: "10px 0 2px"

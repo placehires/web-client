@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
+import Grid from "@material-ui/core/Grid";
 import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
-import Grid from "@material-ui/core/Grid";
 import SkillsEditModal from "./SkillsEditModal";
 import SkillsAddModal from "./SkillsAddModal";
 

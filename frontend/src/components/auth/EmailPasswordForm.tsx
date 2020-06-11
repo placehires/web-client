@@ -32,7 +32,7 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
       <Grid item xs={12}>
         <TextField
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
           variant="outlined"
           required
           fullWidth
@@ -46,7 +46,7 @@ const EmailPasswordForm: React.FC<EmailPasswordFormProps> = ({
       <Grid item xs={12}>
         <TextField
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={(e) => setPassword(e.target.value)}
           variant="outlined"
           required
           fullWidth

@@ -5,7 +5,6 @@ import EmailPasswordForm from "./EmailPasswordForm";
 import { login } from "../../services/authService";
 import LoadingButton from "../LoadingButton";
 import { useNoAuth } from "../../hooks/authHooks";
-import { alertAction, alertSuccess } from "../../services/notificationService";
 
 type LoginFormProps = {
   redirectPath?: string;
@@ -22,7 +21,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
   const [loading, setLoading] = useState(false);
   useNoAuth(redirectPath);
 
-  const onSubmit = async e => {
+  const onSubmit = async (e) => {
     setLoading(true);
     e.preventDefault();
     try {

@@ -4,18 +4,19 @@ import { TextField } from "@material-ui/core";
 import Dialog from "@material-ui/core/Dialog";
 import DialogContent from "@material-ui/core/DialogContent";
 import DialogTitle from "@material-ui/core/DialogTitle";
+import Grid from "@material-ui/core/Grid";
 import ModalActions from "../../ModalActions";
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
-import Grid from "@material-ui/core/Grid";
 import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import { isValidURL } from "../../../utils/utils";
 import {
+  Company,
   UpdateCompanyMutation,
   UpdateRecruiterMutationVariables
 } from "../../../generated/graphqlTypes";
 
 type CompanyOverviewModalProps = {
-  defaultValues: any;
+  defaultValues: Company;
   open: boolean;
   setOpen: (open: boolean) => void;
 };
@@ -32,20 +33,20 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
     UpdateRecruiterMutationVariables
   >(UPDATE_COMPANY);
 
-  const handleFormChange = e => {
+  const handleFormChange = (e) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
   };
 
-  const handleCompanySizeChange = e => {
+  const handleCompanySizeChange = (e) => {
     const value = e.target.value;
-    let size: string | number = "";
+    let size = defaultValues.companySize;
     if (value) size = parseInt(value);
     setFormValues({ ...formValues, companySize: size });
   };
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     if (formValues.website && !isValidURL(formValues.website)) {
       return setErrorURL("Please provide a valid URL");
@@ -123,7 +124,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
                 }}
                 variant="outlined"
               >
-                {COMPANY_SIZE_OPTIONS.map(option => (
+                {COMPANY_SIZE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>
