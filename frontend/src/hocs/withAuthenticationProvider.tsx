@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { navigate } from "gatsby";
 import { auth } from "../services/firebaseService";
-import AuthUserContext, {AuthUser} from "../contexts/AuthUserContext";
-import {RouteComponentProps} from "@reach/router";
+import AuthUserContext, { AuthUser } from "../contexts/AuthUserContext";
+import { RouteComponentProps } from "@reach/router";
 
-const withAuthenticationProvider = <P extends RouteComponentProps>(WrappedComponent: React.ComponentType<P>) => {
+const withAuthenticationProvider = <P extends RouteComponentProps>(
+  WrappedComponent: React.ComponentType<P>
+) => {
   return (props: P) => {
     const [authUser, setAuthUser] = useState<AuthUser>(null);
 

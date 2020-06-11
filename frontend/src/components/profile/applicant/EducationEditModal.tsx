@@ -7,10 +7,10 @@ import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
 import ModalActions from "../../ModalActions";
-import { UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
+import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
 type EducationEditModalProps = {
-  defaultEducation: any[];
+  defaultEducation: Education[];
   open: boolean;
   setOpen: (open: boolean) => void;
   onSave: (education: any[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
@@ -37,12 +37,12 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
     setEducation(defaultEducation);
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave(education).then(handleClose);
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setEducation(education.filter((v, i) => index !== i));
   };
 
@@ -51,8 +51,15 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
       <form onSubmit={handleUpdate}>
         <DialogTitle>Edit Education</DialogTitle>
         <div className={classes.education}>
-          {education.map((edu, index) => (
-            <EducationRow education={edu} key={index} onDelete={() => handleDelete(index)} />
+          {education.map((education, index) => (
+            <div key={index} className={classes.edu}>
+              <Typography variant="subtitle1" className={classes.title} color="primary">
+                <strong>{`${education.degree} from${education.institution}`}</strong>
+              </Typography>
+              <IconButton onClick={() => handleDelete(index)}>
+                <DeleteIcon />
+              </IconButton>
+            </div>
           ))}
         </div>
         <ModalActions
@@ -65,21 +72,6 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   );
 };
 
-const EducationRow = ({ education, onDelete }) => {
-  const classes = useStyles();
-
-  return (
-    <div className={classes.edu}>
-      <Typography variant="subtitle1" className={classes.title} color="primary">
-        <strong>{`${education.degree} from${education.institution}`}</strong>
-      </Typography>
-      <IconButton onClick={onDelete}>
-        <DeleteIcon />
-      </IconButton>
-    </div>
-  );
-};
-
 const useStyles = makeStyles((theme: Theme) => ({
   edu: {
     position: "relative",
@@ -89,8 +81,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     borderTop: "1px solid rgba(0, 0, 0, 0.18)"
   },
   education: {
-    maxHeight: 550,
-    overflowY: "overlay"
+    maxHeight: 550
   },
   title: {
     flexGrow: 1

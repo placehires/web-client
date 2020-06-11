@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
-import { Grid, TextField, Typography } from "@material-ui/core";
+import { Grid, TextField } from "@material-ui/core";
 import DialogContent from "@material-ui/core/DialogContent";
-import DeleteIcon from "@material-ui/icons/Delete";
-
-import IconButton from "@material-ui/core/IconButton";
 import Box from "@material-ui/core/Box";
 import ModalActions from "../../ModalActions";
 import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
@@ -19,7 +16,7 @@ type ExperiencesAddModalProps = {
   onSave: (
     experiences: Experience[]
   ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
-  loading;
+  loading: boolean;
 };
 
 const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
@@ -56,7 +53,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!inputErrors()) {
       const newExperience: Experience = {

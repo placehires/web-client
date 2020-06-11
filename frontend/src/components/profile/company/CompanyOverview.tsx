@@ -42,7 +42,11 @@ const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModi
   );
 };
 
-const SmallSection = ({ title, body, link = false }) => {
+const SmallSection: React.FC<{
+  title: string;
+  body: string;
+  link?: boolean;
+}> = ({ title, body, link = false }) => {
   const classes = useStyles();
 
   return (

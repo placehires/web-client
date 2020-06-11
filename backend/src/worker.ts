@@ -26,6 +26,7 @@ const start = () => {
 };
 
 throng({
+  start,
   workers: NUM_WORKERS || 1,
   lifetime: Infinity
-}, start);
+});
