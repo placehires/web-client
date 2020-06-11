@@ -13,7 +13,7 @@ type SkillsAddModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
   onSave: (skills: string[]) => Promise<ExecutionResult<any>>;
-  loading;
+  loading: boolean;
 };
 
 const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
@@ -31,7 +31,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     setOpen(false);
   };
 
-  const handleAddSkill = (e) => {
+  const handleAddSkill = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (skill && !addedSkills.includes(skill)) {
@@ -41,7 +41,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     }
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave([...existingSkills, ...addedSkills]).then(() => {
       setAddedSkills([]);
@@ -49,7 +49,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     });
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setAddedSkills(addedSkills.filter((v, i) => index !== i));
   };
 

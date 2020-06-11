@@ -20,11 +20,11 @@ const CreateJobForm = () => {
     CREATE_JOB
   );
 
-  const handleFormChange = (e) => {
+  const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { position, location, description } = formValues;
     const qualifications = separateString(formValues.qualifications, "\n");

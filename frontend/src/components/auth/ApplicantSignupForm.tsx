@@ -32,13 +32,13 @@ const ApplicantSignupForm = () => {
     return result;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     try {
       if (validateInput()) {
         await applicantSignUp(email, password, firstName, lastName);
-        login(email, password);
+        await login(email, password);
       }
     } catch ({ response }) {
       if (response.status == 409) {

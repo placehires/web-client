@@ -2,7 +2,7 @@ import ws from "ws";
 import { ApolloClient } from "apollo-client";
 import { InMemoryCache } from "apollo-cache-inmemory";
 import { onError } from "apollo-link-error";
-import { ApolloLink, Observable, split } from "apollo-link";
+import { ApolloLink, Observable, split, Operation } from "apollo-link";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
@@ -13,9 +13,10 @@ import { getUserToken, logout } from "../services/authService";
 import { alertError, alertAction } from "../services/notificationService";
 import { inBrowser } from "../utils/utils";
 import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
+import { ZenObservable } from "zen-observable-ts";
 
 // setting token in the header on each request
-const request = async (operation) => {
+const request = async (operation: Operation) => {
   const token = await getUserToken();
   operation.setContext({
     headers: {
@@ -30,7 +31,7 @@ const request = async (operation) => {
 const requestLink = new ApolloLink(
   (operation, forward) =>
     new Observable((observer) => {
-      let handle;
+      let handle: ZenObservable.Subscription;
       Promise.resolve(operation)
         .then((op) => request(op))
         .then(() => {

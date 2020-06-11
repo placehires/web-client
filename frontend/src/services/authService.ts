@@ -6,7 +6,12 @@ import { closeWebsocket } from "../apollo/client";
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 
 // sign up an applicant
-export const applicantSignUp = (email: string, password: string, firstName: string, lastName: string) => {
+export const applicantSignUp = (
+  email: string,
+  password: string,
+  firstName: string,
+  lastName: string
+) => {
   return axios.post(`${AUTH_URL}applicants/signup`, {
     email,
     password,
@@ -16,7 +21,14 @@ export const applicantSignUp = (email: string, password: string, firstName: stri
 };
 
 // sign up a recruiter
-export const recruiterSignUp = (email: string, password: string, firstName: string, lastName: string, companyName: string, companySize: number) => {
+export const recruiterSignUp = (
+  email: string,
+  password: string,
+  firstName: string,
+  lastName: string,
+  companyName: string,
+  companySize: string | number
+) => {
   return axios.post(`${AUTH_URL}recruiters/signup`, {
     email,
     password,

@@ -39,7 +39,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async (e) => {
+  const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     if (avatar) await updateProfileImage(avatar);

@@ -33,11 +33,13 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
     UpdateRecruiterMutationVariables
   >(UPDATE_COMPANY);
 
-  const handleFormChange = (e) => {
+  const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
   };
 
-  const handleCompanySizeChange = (e) => {
+  const handleCompanySizeChange = (
+    e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
+  ) => {
     const value = e.target.value;
     let size = defaultValues.companySize;
     if (value) size = parseInt(value);
@@ -46,7 +48,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formValues.website && !isValidURL(formValues.website)) {
       return setErrorURL("Please provide a valid URL");

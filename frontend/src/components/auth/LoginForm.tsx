@@ -21,7 +21,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
   const [loading, setLoading] = useState(false);
   useNoAuth(redirectPath);
 
-  const onSubmit = async (e) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     setLoading(true);
     e.preventDefault();
     try {
