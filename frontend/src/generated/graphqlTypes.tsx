@@ -1,9 +1,10 @@
 /* eslint-disable */
 /* This file was generated based on "codegen.yml". Do not edit manually. */
-import gql from "graphql-tag";
-import * as ApolloReactCommon from "@apollo/react-common";
-import * as ApolloReactHooks from "@apollo/react-hooks";
+import gql from 'graphql-tag';
+import * as ApolloReactCommon from '@apollo/react-common';
+import * as ApolloReactHooks from '@apollo/react-hooks';
 export type Maybe<T> = T | null;
+
 
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -22,93 +23,94 @@ export type Scalars = {
 
 /** An applicant user on the platform */
 export type Applicant = {
-  __typename?: "Applicant";
-  avatarURL?: Maybe<Scalars["String"]>;
-  backgroundURL?: Maybe<Scalars["String"]>;
+  __typename?: 'Applicant';
+  avatarURL?: Maybe<Scalars['String']>;
+  backgroundURL?: Maybe<Scalars['String']>;
   education?: Maybe<Array<Maybe<Education>>>;
   experience?: Maybe<Array<Maybe<Experience>>>;
-  firstName?: Maybe<Scalars["String"]>;
-  id?: Maybe<Scalars["ID"]>;
-  jobCategories?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  lastName?: Maybe<Scalars["String"]>;
+  firstName?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  jobCategories?: Maybe<Array<Maybe<Scalars['String']>>>;
+  lastName?: Maybe<Scalars['String']>;
   projects?: Maybe<Array<Maybe<Project>>>;
-  seeking?: Maybe<Scalars["Boolean"]>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  summary?: Maybe<Scalars["String"]>;
+  seeking?: Maybe<Scalars['Boolean']>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  summary?: Maybe<Scalars['String']>;
 };
 
 /** A job application sent on the platform */
 export type Application = {
-  __typename?: "Application";
+  __typename?: 'Application';
   applicant?: Maybe<Applicant>;
-  id?: Maybe<Scalars["ID"]>;
+  id: Scalars['ID'];
   job?: Maybe<Job>;
-  status?: Maybe<Scalars["String"]>;
+  status?: Maybe<Scalars['String']>;
 };
 
 /** A company on the platform */
 export type Company = {
-  __typename?: "Company";
-  avatarURL?: Maybe<Scalars["String"]>;
-  backgroundURL?: Maybe<Scalars["String"]>;
-  companySize?: Maybe<Scalars["Int"]>;
-  headquarters?: Maybe<Scalars["String"]>;
-  id?: Maybe<Scalars["ID"]>;
-  industry?: Maybe<Scalars["String"]>;
-  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  name?: Maybe<Scalars["String"]>;
-  overview?: Maybe<Scalars["String"]>;
-  website?: Maybe<Scalars["URL"]>;
+  __typename?: 'Company';
+  avatarURL?: Maybe<Scalars['String']>;
+  backgroundURL?: Maybe<Scalars['String']>;
+  companySize?: Maybe<Scalars['Int']>;
+  headquarters?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  industry?: Maybe<Scalars['String']>;
+  locations?: Maybe<Array<Maybe<Scalars['String']>>>;
+  name?: Maybe<Scalars['String']>;
+  overview?: Maybe<Scalars['String']>;
+  website?: Maybe<Scalars['URL']>;
 };
+
 
 /** Education details */
 export type Education = {
-  __typename?: "Education";
-  degree: Scalars["String"];
-  endYear: Scalars["Int"];
-  institution: Scalars["String"];
-  startYear: Scalars["Int"];
+  __typename?: 'Education';
+  degree: Scalars['String'];
+  endYear: Scalars['Int'];
+  institution: Scalars['String'];
+  startYear: Scalars['Int'];
 };
 
 /** User's education details */
 export type EducationInput = {
-  degree: Scalars["String"];
-  endYear: Scalars["Int"];
-  institution: Scalars["String"];
-  startYear: Scalars["Int"];
+  degree: Scalars['String'];
+  endYear: Scalars['Int'];
+  institution: Scalars['String'];
+  startYear: Scalars['Int'];
 };
 
 /** Work experience details */
 export type Experience = {
-  __typename?: "Experience";
-  companyName: Scalars["String"];
-  description: Scalars["String"];
-  endDate?: Maybe<Scalars["Date"]>;
-  startDate: Scalars["Date"];
+  __typename?: 'Experience';
+  companyName: Scalars['String'];
+  description: Scalars['String'];
+  endDate?: Maybe<Scalars['Date']>;
+  startDate: Scalars['Date'];
 };
 
 /** User's work experience details */
 export type ExperienceInput = {
-  companyName: Scalars["String"];
-  description: Scalars["String"];
-  endDate?: Maybe<Scalars["Date"]>;
-  startDate: Scalars["Date"];
+  companyName: Scalars['String'];
+  description: Scalars['String'];
+  endDate?: Maybe<Scalars['Date']>;
+  startDate: Scalars['Date'];
 };
 
 /** A job posting on the platform */
 export type Job = {
-  __typename?: "Job";
+  __typename?: 'Job';
   company?: Maybe<Company>;
-  description?: Maybe<Scalars["String"]>;
-  id?: Maybe<Scalars["ID"]>;
-  location?: Maybe<Scalars["String"]>;
-  position?: Maybe<Scalars["String"]>;
-  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  description?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  location?: Maybe<Scalars['String']>;
+  position?: Maybe<Scalars['String']>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
 
 export type Mutation = {
-  __typename?: "Mutation";
+  __typename?: 'Mutation';
   /** Create a new job */
   createJob?: Maybe<Job>;
   /** Update the read status of a notification to true */
@@ -131,107 +133,117 @@ export type Mutation = {
   updateSeekingStatus?: Maybe<Applicant>;
 };
 
+
 export type MutationCreateJobArgs = {
-  description?: Maybe<Scalars["String"]>;
-  location?: Maybe<Scalars["String"]>;
-  position?: Maybe<Scalars["String"]>;
-  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  description?: Maybe<Scalars['String']>;
+  location?: Maybe<Scalars['String']>;
+  position?: Maybe<Scalars['String']>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
+
 
 export type MutationReadNotificationArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type MutationRemoveApplicationArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type MutationSendApplicationArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type MutationUpdateApplicantArgs = {
-  backgroundFile?: Maybe<Scalars["Upload"]>;
+  backgroundFile?: Maybe<Scalars['Upload']>;
   education?: Maybe<Array<Maybe<EducationInput>>>;
   experience?: Maybe<Array<Maybe<ExperienceInput>>>;
-  firstName?: Maybe<Scalars["String"]>;
-  id: Scalars["ID"];
-  jobCategories?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  lastName?: Maybe<Scalars["String"]>;
+  firstName?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  jobCategories?: Maybe<Array<Maybe<Scalars['String']>>>;
+  lastName?: Maybe<Scalars['String']>;
   projects?: Maybe<Array<Maybe<ProjectInput>>>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  summary?: Maybe<Scalars["String"]>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  summary?: Maybe<Scalars['String']>;
 };
+
 
 export type MutationUpdateApplicationStatusArgs = {
-  id: Scalars["ID"];
-  status?: Maybe<Scalars["String"]>;
+  id: Scalars['ID'];
+  status?: Maybe<Scalars['String']>;
 };
+
 
 export type MutationUpdateCompanyArgs = {
-  avatarFile?: Maybe<Scalars["Upload"]>;
-  backgroundFile?: Maybe<Scalars["Upload"]>;
-  companySize?: Maybe<Scalars["Int"]>;
-  headquarters?: Maybe<Scalars["String"]>;
-  id: Scalars["ID"];
-  industry?: Maybe<Scalars["String"]>;
-  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  name?: Maybe<Scalars["String"]>;
-  overview?: Maybe<Scalars["String"]>;
-  website?: Maybe<Scalars["URL"]>;
+  avatarFile?: Maybe<Scalars['Upload']>;
+  backgroundFile?: Maybe<Scalars['Upload']>;
+  companySize?: Maybe<Scalars['Int']>;
+  headquarters?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  industry?: Maybe<Scalars['String']>;
+  locations?: Maybe<Array<Maybe<Scalars['String']>>>;
+  name?: Maybe<Scalars['String']>;
+  overview?: Maybe<Scalars['String']>;
+  website?: Maybe<Scalars['URL']>;
 };
+
 
 export type MutationUpdateJobArgs = {
-  description?: Maybe<Scalars["String"]>;
-  id: Scalars["ID"];
-  location?: Maybe<Scalars["String"]>;
-  position?: Maybe<Scalars["String"]>;
-  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  description?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  location?: Maybe<Scalars['String']>;
+  position?: Maybe<Scalars['String']>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
+
 
 export type MutationUpdateRecruiterArgs = {
-  backgroundFile?: Maybe<Scalars["Upload"]>;
-  firstName?: Maybe<Scalars["String"]>;
-  id: Scalars["ID"];
-  lastName?: Maybe<Scalars["String"]>;
-  summary?: Maybe<Scalars["String"]>;
+  backgroundFile?: Maybe<Scalars['Upload']>;
+  firstName?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  lastName?: Maybe<Scalars['String']>;
+  summary?: Maybe<Scalars['String']>;
 };
 
+
 export type MutationUpdateSeekingStatusArgs = {
-  seeking: Scalars["Boolean"];
+  seeking: Scalars['Boolean'];
 };
 
 /** A notification sent on the platform */
 export type Notification = {
-  __typename?: "Notification";
-  createdAt?: Maybe<Scalars["Date"]>;
-  id?: Maybe<Scalars["ID"]>;
-  message?: Maybe<Scalars["String"]>;
-  read?: Maybe<Scalars["Boolean"]>;
-  receiver?: Maybe<Scalars["String"]>;
-  redirectLink?: Maybe<Scalars["URL"]>;
-  sender?: Maybe<Scalars["ID"]>;
+  __typename?: 'Notification';
+  createdAt?: Maybe<Scalars['Date']>;
+  id: Scalars['ID'];
+  message?: Maybe<Scalars['String']>;
+  read?: Maybe<Scalars['Boolean']>;
+  receiver?: Maybe<Scalars['String']>;
+  redirectLink?: Maybe<Scalars['URL']>;
+  sender?: Maybe<Scalars['ID']>;
 };
 
 /** Project details */
 export type Project = {
-  __typename?: "Project";
-  description?: Maybe<Scalars["String"]>;
-  link?: Maybe<Scalars["URL"]>;
-  name?: Maybe<Scalars["String"]>;
+  __typename?: 'Project';
+  description?: Maybe<Scalars['String']>;
+  link?: Maybe<Scalars['URL']>;
+  name?: Maybe<Scalars['String']>;
 };
 
 /** User's project details */
 export type ProjectInput = {
-  description: Scalars["String"];
-  link?: Maybe<Scalars["URL"]>;
-  name: Scalars["String"];
+  description: Scalars['String'];
+  link?: Maybe<Scalars['URL']>;
+  name: Scalars['String'];
 };
 
 export type Query = {
-  __typename?: "Query";
+  __typename?: 'Query';
   /** Get a specific applicant user of the platform */
   applicant?: Maybe<Applicant>;
   /** Get applications of the applicant */
@@ -251,494 +263,550 @@ export type Query = {
   recruiterJobs?: Maybe<Array<Maybe<Job>>>;
 };
 
+
 export type QueryApplicantArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type QueryApplicationArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type QueryCompanyArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type QueryJobArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
+
 
 export type QueryNotificationsArgs = {
-  receiver: Scalars["ID"];
+  receiver: Scalars['ID'];
 };
+
 
 export type QueryRecruiterArgs = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
+
 export type QueryRecruiterApplicationsArgs = {
-  jobId: Scalars["ID"];
+  jobId: Scalars['ID'];
 };
 
 /** Recruiter user of the platform */
 export type Recruiter = {
-  __typename?: "Recruiter";
-  avatarURL?: Maybe<Scalars["String"]>;
-  backgroundURL?: Maybe<Scalars["String"]>;
+  __typename?: 'Recruiter';
+  avatarURL?: Maybe<Scalars['String']>;
+  backgroundURL?: Maybe<Scalars['String']>;
   company?: Maybe<Company>;
-  companyId?: Maybe<Scalars["String"]>;
-  firstName?: Maybe<Scalars["String"]>;
-  id?: Maybe<Scalars["ID"]>;
-  lastName?: Maybe<Scalars["String"]>;
-  summary?: Maybe<Scalars["String"]>;
+  companyId?: Maybe<Scalars['String']>;
+  firstName?: Maybe<Scalars['String']>;
+  id: Scalars['ID'];
+  lastName?: Maybe<Scalars['String']>;
+  summary?: Maybe<Scalars['String']>;
 };
 
 export type Subscription = {
-  __typename?: "Subscription";
+  __typename?: 'Subscription';
   /** Add a new notification for a specific user. */
   notificationAdded?: Maybe<Notification>;
 };
 
+
 export type SubscriptionNotificationAddedArgs = {
-  receiver: Scalars["ID"];
+  receiver: Scalars['ID'];
 };
 
-export type ApplicantFieldsFragment = { __typename?: "Applicant" } & Pick<
-  Applicant,
-  | "id"
-  | "avatarURL"
-  | "backgroundURL"
-  | "firstName"
-  | "lastName"
-  | "seeking"
-  | "summary"
-  | "skills"
-  | "jobCategories"
-> & {
-    education?: Maybe<
-      Array<
-        Maybe<
-          { __typename?: "Education" } & Pick<
-            Education,
-            "institution" | "degree" | "startYear" | "endYear"
-          >
-        >
-      >
-    >;
-    projects?: Maybe<
-      Array<Maybe<{ __typename?: "Project" } & Pick<Project, "name" | "description" | "link">>>
-    >;
-    experience?: Maybe<
-      Array<
-        Maybe<
-          { __typename?: "Experience" } & Pick<
-            Experience,
-            "companyName" | "description" | "startDate" | "endDate"
-          >
-        >
-      >
-    >;
-  };
 
-export type CompanyFieldsFragment = { __typename?: "Company" } & Pick<
-  Company,
-  | "id"
-  | "avatarURL"
-  | "backgroundURL"
-  | "name"
-  | "overview"
-  | "headquarters"
-  | "locations"
-  | "industry"
-  | "website"
-  | "companySize"
->;
 
-export type RecruiterFieldsFragment = { __typename?: "Recruiter" } & Pick<
-  Recruiter,
-  "id" | "avatarURL" | "backgroundURL" | "firstName" | "lastName" | "summary" | "companyId"
->;
+export type ApplicantFieldsFragment = (
+  { __typename?: 'Applicant' }
+  & Pick<Applicant, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'seeking' | 'summary' | 'skills' | 'jobCategories'>
+  & { education?: Maybe<Array<Maybe<(
+    { __typename?: 'Education' }
+    & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear'>
+  )>>>, projects?: Maybe<Array<Maybe<(
+    { __typename?: 'Project' }
+    & Pick<Project, 'name' | 'description' | 'link'>
+  )>>>, experience?: Maybe<Array<Maybe<(
+    { __typename?: 'Experience' }
+    & Pick<Experience, 'companyName' | 'description' | 'startDate' | 'endDate'>
+  )>>> }
+);
 
-export type NotificationFieldsFragment = { __typename?: "Notification" } & Pick<
-  Notification,
-  "id" | "message" | "read" | "sender" | "createdAt" | "redirectLink"
->;
+export type CompanyFieldsFragment = (
+  { __typename?: 'Company' }
+  & Pick<Company, 'id' | 'avatarURL' | 'backgroundURL' | 'name' | 'overview' | 'headquarters' | 'locations' | 'industry' | 'website' | 'companySize'>
+);
 
-export type JobFieldsFragment = { __typename?: "Job" } & Pick<
-  Job,
-  "id" | "position" | "description" | "location" | "qualifications" | "skills"
->;
+export type RecruiterFieldsFragment = (
+  { __typename?: 'Recruiter' }
+  & Pick<Recruiter, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'summary' | 'companyId'>
+);
+
+export type NotificationFieldsFragment = (
+  { __typename?: 'Notification' }
+  & Pick<Notification, 'id' | 'message' | 'read' | 'sender' | 'createdAt' | 'redirectLink'>
+);
+
+export type JobFieldsFragment = (
+  { __typename?: 'Job' }
+  & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills'>
+);
 
 export type ApplicantQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type ApplicantQuery = { __typename?: "Query" } & {
-  applicant?: Maybe<{ __typename?: "Applicant" } & ApplicantFieldsFragment>;
-};
+
+export type ApplicantQuery = (
+  { __typename?: 'Query' }
+  & { applicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & ApplicantFieldsFragment
+  )> }
+);
 
 export type UpdateApplicantIntroMutationVariables = {
-  id: Scalars["ID"];
-  firstName?: Maybe<Scalars["String"]>;
-  lastName?: Maybe<Scalars["String"]>;
-  summary?: Maybe<Scalars["String"]>;
-  backgroundFile?: Maybe<Scalars["Upload"]>;
+  id: Scalars['ID'];
+  firstName?: Maybe<Scalars['String']>;
+  lastName?: Maybe<Scalars['String']>;
+  summary?: Maybe<Scalars['String']>;
+  backgroundFile?: Maybe<Scalars['Upload']>;
 };
 
-export type UpdateApplicantIntroMutation = { __typename?: "Mutation" } & {
-  updateApplicant?: Maybe<
-    { __typename?: "Applicant" } & Pick<
-      Applicant,
-      "id" | "firstName" | "lastName" | "summary" | "avatarURL" | "backgroundURL"
-    >
-  >;
-};
+
+export type UpdateApplicantIntroMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id' | 'firstName' | 'lastName' | 'summary' | 'avatarURL' | 'backgroundURL'>
+  )> }
+);
 
 export type UpdateApplicantSkillsMutationVariables = {
-  id: Scalars["ID"];
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  id: Scalars['ID'];
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
 
-export type UpdateApplicantSkillsMutation = { __typename?: "Mutation" } & {
-  updateApplicant?: Maybe<{ __typename?: "Applicant" } & Pick<Applicant, "id" | "skills">>;
-};
+
+export type UpdateApplicantSkillsMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id' | 'skills'>
+  )> }
+);
 
 export type UpdateApplicantExperiencesMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
   experience?: Maybe<Array<Maybe<ExperienceInput>>>;
 };
 
-export type UpdateApplicantExperiencesMutation = { __typename?: "Mutation" } & {
-  updateApplicant?: Maybe<
-    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
-        experience?: Maybe<
-          Array<
-            Maybe<
-              { __typename?: "Experience" } & Pick<
-                Experience,
-                "companyName" | "startDate" | "endDate" | "description"
-              >
-            >
-          >
-        >;
-      }
-  >;
-};
+
+export type UpdateApplicantExperiencesMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id'>
+    & { experience?: Maybe<Array<Maybe<(
+      { __typename?: 'Experience' }
+      & Pick<Experience, 'companyName' | 'startDate' | 'endDate' | 'description'>
+    )>>> }
+  )> }
+);
 
 export type UpdateApplicantProjectsMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
   projects?: Maybe<Array<Maybe<ProjectInput>>>;
 };
 
-export type UpdateApplicantProjectsMutation = { __typename?: "Mutation" } & {
-  updateApplicant?: Maybe<
-    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
-        projects?: Maybe<
-          Array<Maybe<{ __typename?: "Project" } & Pick<Project, "name" | "link" | "description">>>
-        >;
-      }
-  >;
-};
+
+export type UpdateApplicantProjectsMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id'>
+    & { projects?: Maybe<Array<Maybe<(
+      { __typename?: 'Project' }
+      & Pick<Project, 'name' | 'link' | 'description'>
+    )>>> }
+  )> }
+);
 
 export type UpdateApplicantEducationMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
   education?: Maybe<Array<Maybe<EducationInput>>>;
 };
 
-export type UpdateApplicantEducationMutation = { __typename?: "Mutation" } & {
-  updateApplicant?: Maybe<
-    { __typename?: "Applicant" } & Pick<Applicant, "id"> & {
-        education?: Maybe<
-          Array<
-            Maybe<
-              { __typename?: "Education" } & Pick<
-                Education,
-                "institution" | "degree" | "startYear" | "endYear"
-              >
-            >
-          >
-        >;
-      }
-  >;
-};
+
+export type UpdateApplicantEducationMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id'>
+    & { education?: Maybe<Array<Maybe<(
+      { __typename?: 'Education' }
+      & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear'>
+    )>>> }
+  )> }
+);
 
 export type UpdateSeekingStatusMutationVariables = {
-  seeking: Scalars["Boolean"];
+  seeking: Scalars['Boolean'];
 };
 
-export type UpdateSeekingStatusMutation = { __typename?: "Mutation" } & {
-  updateSeekingStatus?: Maybe<{ __typename?: "Applicant" } & Pick<Applicant, "id" | "seeking">>;
-};
+
+export type UpdateSeekingStatusMutation = (
+  { __typename?: 'Mutation' }
+  & { updateSeekingStatus?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id' | 'seeking'>
+  )> }
+);
 
 export type ApplicantApplicationsQueryVariables = {};
 
-export type ApplicantApplicationsQuery = { __typename?: "Query" } & {
-  applicantApplications?: Maybe<
-    Array<
-      Maybe<
-        { __typename?: "Application" } & Pick<Application, "id" | "status"> & {
-            job?: Maybe<
-              { __typename?: "Job" } & Pick<Job, "id" | "position" | "location"> & {
-                  company?: Maybe<
-                    { __typename?: "Company" } & Pick<Company, "id" | "name" | "avatarURL">
-                  >;
-                }
-            >;
-          }
-      >
-    >
-  >;
-};
+
+export type ApplicantApplicationsQuery = (
+  { __typename?: 'Query' }
+  & { applicantApplications?: Maybe<Array<Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id' | 'status'>
+    & { job?: Maybe<(
+      { __typename?: 'Job' }
+      & Pick<Job, 'id' | 'position' | 'location'>
+      & { company?: Maybe<(
+        { __typename?: 'Company' }
+        & Pick<Company, 'id' | 'name' | 'avatarURL'>
+      )> }
+    )> }
+  )>>> }
+);
 
 export type RecruiterApplicationsQueryVariables = {
-  jobId: Scalars["ID"];
+  jobId: Scalars['ID'];
 };
 
-export type RecruiterApplicationsQuery = { __typename?: "Query" } & {
-  recruiterApplications?: Maybe<
-    Array<
-      Maybe<
-        { __typename?: "Application" } & Pick<Application, "id" | "status"> & {
-            applicant?: Maybe<
-              { __typename?: "Applicant" } & Pick<
-                Applicant,
-                "id" | "avatarURL" | "firstName" | "lastName"
-              >
-            >;
-          }
-      >
-    >
-  >;
-};
+
+export type RecruiterApplicationsQuery = (
+  { __typename?: 'Query' }
+  & { recruiterApplications?: Maybe<Array<Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id' | 'status'>
+    & { applicant?: Maybe<(
+      { __typename?: 'Applicant' }
+      & Pick<Applicant, 'id' | 'avatarURL' | 'firstName' | 'lastName'>
+    )> }
+  )>>> }
+);
 
 export type SendApplicationMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type SendApplicationMutation = { __typename?: "Mutation" } & {
-  sendApplication?: Maybe<{ __typename?: "Application" } & Pick<Application, "id" | "status">>;
-};
+
+export type SendApplicationMutation = (
+  { __typename?: 'Mutation' }
+  & { sendApplication?: Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id' | 'status'>
+  )> }
+);
 
 export type RemoveApplicationMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type RemoveApplicationMutation = { __typename?: "Mutation" } & {
-  removeApplication?: Maybe<{ __typename?: "Application" } & Pick<Application, "id">>;
-};
+
+export type RemoveApplicationMutation = (
+  { __typename?: 'Mutation' }
+  & { removeApplication?: Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id'>
+  )> }
+);
 
 export type UpdateApplicationStatusMutationVariables = {
-  id: Scalars["ID"];
-  status: Scalars["String"];
+  id: Scalars['ID'];
+  status: Scalars['String'];
 };
 
-export type UpdateApplicationStatusMutation = { __typename?: "Mutation" } & {
-  updateApplicationStatus?: Maybe<{ __typename?: "Application" } & Pick<Application, "id">>;
-};
+
+export type UpdateApplicationStatusMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicationStatus?: Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id'>
+  )> }
+);
 
 export type CompanyQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type CompanyQuery = { __typename?: "Query" } & {
-  company?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
-};
+
+export type CompanyQuery = (
+  { __typename?: 'Query' }
+  & { company?: Maybe<(
+    { __typename?: 'Company' }
+    & CompanyFieldsFragment
+  )> }
+);
 
 export type UpdateCompanyMutationVariables = {
-  id: Scalars["ID"];
-  name?: Maybe<Scalars["String"]>;
-  avatarFile?: Maybe<Scalars["Upload"]>;
-  backgroundFile?: Maybe<Scalars["Upload"]>;
-  overview?: Maybe<Scalars["String"]>;
-  headquarters?: Maybe<Scalars["String"]>;
-  locations?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  industry?: Maybe<Scalars["String"]>;
-  companySize?: Maybe<Scalars["Int"]>;
-  website?: Maybe<Scalars["URL"]>;
+  id: Scalars['ID'];
+  name?: Maybe<Scalars['String']>;
+  avatarFile?: Maybe<Scalars['Upload']>;
+  backgroundFile?: Maybe<Scalars['Upload']>;
+  overview?: Maybe<Scalars['String']>;
+  headquarters?: Maybe<Scalars['String']>;
+  locations?: Maybe<Array<Maybe<Scalars['String']>>>;
+  industry?: Maybe<Scalars['String']>;
+  companySize?: Maybe<Scalars['Int']>;
+  website?: Maybe<Scalars['URL']>;
 };
 
-export type UpdateCompanyMutation = { __typename?: "Mutation" } & {
-  updateCompany?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
-};
+
+export type UpdateCompanyMutation = (
+  { __typename?: 'Mutation' }
+  & { updateCompany?: Maybe<(
+    { __typename?: 'Company' }
+    & CompanyFieldsFragment
+  )> }
+);
 
 export type JobBasicQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type JobBasicQuery = { __typename?: "Query" } & {
-  job?: Maybe<{ __typename?: "Job" } & Pick<Job, "id" | "position" | "location">>;
-};
+
+export type JobBasicQuery = (
+  { __typename?: 'Query' }
+  & { job?: Maybe<(
+    { __typename?: 'Job' }
+    & Pick<Job, 'id' | 'position' | 'location'>
+  )> }
+);
 
 export type JobWithCompanyQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type JobWithCompanyQuery = { __typename?: "Query" } & {
-  job?: Maybe<
-    { __typename?: "Job" } & {
-      company?: Maybe<
-        { __typename?: "Company" } & Pick<Company, "id" | "avatarURL" | "backgroundURL" | "name">
-      >;
-    } & JobFieldsFragment
-  >;
-};
+
+export type JobWithCompanyQuery = (
+  { __typename?: 'Query' }
+  & { job?: Maybe<(
+    { __typename?: 'Job' }
+    & { company?: Maybe<(
+      { __typename?: 'Company' }
+      & Pick<Company, 'id' | 'avatarURL' | 'backgroundURL' | 'name'>
+    )> }
+    & JobFieldsFragment
+  )> }
+);
 
 export type CreateJobMutationVariables = {
-  position?: Maybe<Scalars["String"]>;
-  description?: Maybe<Scalars["String"]>;
-  location?: Maybe<Scalars["String"]>;
-  qualifications?: Maybe<Array<Maybe<Scalars["String"]>>>;
-  skills?: Maybe<Array<Maybe<Scalars["String"]>>>;
+  position?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+  location?: Maybe<Scalars['String']>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
 
-export type CreateJobMutation = { __typename?: "Mutation" } & {
-  createJob?: Maybe<{ __typename?: "Job" } & JobFieldsFragment>;
-};
+
+export type CreateJobMutation = (
+  { __typename?: 'Mutation' }
+  & { createJob?: Maybe<(
+    { __typename?: 'Job' }
+    & JobFieldsFragment
+  )> }
+);
 
 export type RecruiterJobsQueryVariables = {};
 
-export type RecruiterJobsQuery = { __typename?: "Query" } & {
-  recruiterJobs?: Maybe<Array<Maybe<{ __typename?: "Job" } & JobFieldsFragment>>>;
-};
+
+export type RecruiterJobsQuery = (
+  { __typename?: 'Query' }
+  & { recruiterJobs?: Maybe<Array<Maybe<(
+    { __typename?: 'Job' }
+    & JobFieldsFragment
+  )>>> }
+);
 
 export type NotificationsQueryVariables = {
-  receiver: Scalars["ID"];
+  receiver: Scalars['ID'];
 };
 
-export type NotificationsQuery = { __typename?: "Query" } & {
-  notifications?: Maybe<Array<Maybe<{ __typename?: "Notification" } & NotificationFieldsFragment>>>;
-};
+
+export type NotificationsQuery = (
+  { __typename?: 'Query' }
+  & { notifications?: Maybe<Array<Maybe<(
+    { __typename?: 'Notification' }
+    & NotificationFieldsFragment
+  )>>> }
+);
 
 export type ReadNotificationsMutationVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type ReadNotificationsMutation = { __typename?: "Mutation" } & {
-  readNotification?: Maybe<{ __typename?: "Notification" } & Pick<Notification, "id" | "read">>;
-};
+
+export type ReadNotificationsMutation = (
+  { __typename?: 'Mutation' }
+  & { readNotification?: Maybe<(
+    { __typename?: 'Notification' }
+    & Pick<Notification, 'id' | 'read'>
+  )> }
+);
 
 export type SubscribeNotificationsSubscriptionVariables = {
-  receiver: Scalars["ID"];
+  receiver: Scalars['ID'];
 };
 
-export type SubscribeNotificationsSubscription = { __typename?: "Subscription" } & {
-  notificationAdded?: Maybe<{ __typename?: "Notification" } & NotificationFieldsFragment>;
-};
+
+export type SubscribeNotificationsSubscription = (
+  { __typename?: 'Subscription' }
+  & { notificationAdded?: Maybe<(
+    { __typename?: 'Notification' }
+    & NotificationFieldsFragment
+  )> }
+);
 
 export type RecruiterWithCompanyQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type RecruiterWithCompanyQuery = { __typename?: "Query" } & {
-  recruiter?: Maybe<
-    { __typename?: "Recruiter" } & {
-      company?: Maybe<{ __typename?: "Company" } & CompanyFieldsFragment>;
-    } & RecruiterFieldsFragment
-  >;
-};
+
+export type RecruiterWithCompanyQuery = (
+  { __typename?: 'Query' }
+  & { recruiter?: Maybe<(
+    { __typename?: 'Recruiter' }
+    & { company?: Maybe<(
+      { __typename?: 'Company' }
+      & CompanyFieldsFragment
+    )> }
+    & RecruiterFieldsFragment
+  )> }
+);
 
 export type RecruiterWithoutCompanyQueryVariables = {
-  id: Scalars["ID"];
+  id: Scalars['ID'];
 };
 
-export type RecruiterWithoutCompanyQuery = { __typename?: "Query" } & {
-  recruiter?: Maybe<{ __typename?: "Recruiter" } & RecruiterFieldsFragment>;
-};
+
+export type RecruiterWithoutCompanyQuery = (
+  { __typename?: 'Query' }
+  & { recruiter?: Maybe<(
+    { __typename?: 'Recruiter' }
+    & RecruiterFieldsFragment
+  )> }
+);
 
 export type UpdateRecruiterMutationVariables = {
-  id: Scalars["ID"];
-  backgroundFile?: Maybe<Scalars["Upload"]>;
-  firstName?: Maybe<Scalars["String"]>;
-  lastName?: Maybe<Scalars["String"]>;
-  summary?: Maybe<Scalars["String"]>;
+  id: Scalars['ID'];
+  backgroundFile?: Maybe<Scalars['Upload']>;
+  firstName?: Maybe<Scalars['String']>;
+  lastName?: Maybe<Scalars['String']>;
+  summary?: Maybe<Scalars['String']>;
 };
 
-export type UpdateRecruiterMutation = { __typename?: "Mutation" } & {
-  updateRecruiter?: Maybe<{ __typename?: "Recruiter" } & RecruiterFieldsFragment>;
-};
+
+export type UpdateRecruiterMutation = (
+  { __typename?: 'Mutation' }
+  & { updateRecruiter?: Maybe<(
+    { __typename?: 'Recruiter' }
+    & RecruiterFieldsFragment
+  )> }
+);
 
 export const ApplicantFieldsFragmentDoc = gql`
-  fragment applicantFields on Applicant {
-    id
-    avatarURL
-    backgroundURL
-    firstName
-    lastName
-    seeking
-    summary
-    skills
-    jobCategories
-    education {
-      institution
-      degree
-      startYear
-      endYear
-    }
-    projects {
-      name
-      description
-      link
-    }
-    experience {
-      companyName
-      description
-      startDate
-      endDate
-    }
+    fragment applicantFields on Applicant {
+  id
+  avatarURL
+  backgroundURL
+  firstName
+  lastName
+  seeking
+  summary
+  skills
+  jobCategories
+  education {
+    institution
+    degree
+    startYear
+    endYear
   }
-`;
-export const CompanyFieldsFragmentDoc = gql`
-  fragment companyFields on Company {
-    id
-    avatarURL
-    backgroundURL
+  projects {
     name
-    overview
-    headquarters
-    locations
-    industry
-    website
-    companySize
-  }
-`;
-export const RecruiterFieldsFragmentDoc = gql`
-  fragment recruiterFields on Recruiter {
-    id
-    avatarURL
-    backgroundURL
-    firstName
-    lastName
-    summary
-    companyId
-  }
-`;
-export const NotificationFieldsFragmentDoc = gql`
-  fragment notificationFields on Notification {
-    id
-    message
-    read
-    sender
-    createdAt
-    redirectLink
-  }
-`;
-export const JobFieldsFragmentDoc = gql`
-  fragment jobFields on Job {
-    id
-    position
     description
-    location
-    qualifications
-    skills
+    link
   }
-`;
+  experience {
+    companyName
+    description
+    startDate
+    endDate
+  }
+}
+    `;
+export const CompanyFieldsFragmentDoc = gql`
+    fragment companyFields on Company {
+  id
+  avatarURL
+  backgroundURL
+  name
+  overview
+  headquarters
+  locations
+  industry
+  website
+  companySize
+}
+    `;
+export const RecruiterFieldsFragmentDoc = gql`
+    fragment recruiterFields on Recruiter {
+  id
+  avatarURL
+  backgroundURL
+  firstName
+  lastName
+  summary
+  companyId
+}
+    `;
+export const NotificationFieldsFragmentDoc = gql`
+    fragment notificationFields on Notification {
+  id
+  message
+  read
+  sender
+  createdAt
+  redirectLink
+}
+    `;
+export const JobFieldsFragmentDoc = gql`
+    fragment jobFields on Job {
+  id
+  position
+  description
+  location
+  qualifications
+  skills
+}
+    `;
 export const ApplicantDocument = gql`
-  query Applicant($id: ID!) {
-    applicant(id: $id) {
-      ...applicantFields
-    }
+    query Applicant($id: ID!) {
+  applicant(id: $id) {
+    ...applicantFields
   }
-  ${ApplicantFieldsFragmentDoc}
-`;
+}
+    ${ApplicantFieldsFragmentDoc}`;
 
 /**
  * __useApplicantQuery__
@@ -756,56 +824,28 @@ export const ApplicantDocument = gql`
  *   },
  * });
  */
-export function useApplicantQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<ApplicantQuery, ApplicantQueryVariables>(
-    ApplicantDocument,
-    baseOptions
-  );
-}
-export function useApplicantLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>
-) {
-  return ApolloReactHooks.useLazyQuery<ApplicantQuery, ApplicantQueryVariables>(
-    ApplicantDocument,
-    baseOptions
-  );
-}
+export function useApplicantQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
+        return ApolloReactHooks.useQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
+      }
+export function useApplicantLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
+        }
 export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
-export type ApplicantQueryResult = ApolloReactCommon.QueryResult<
-  ApplicantQuery,
-  ApplicantQueryVariables
->;
+export type ApplicantQueryResult = ApolloReactCommon.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
 export const UpdateApplicantIntroDocument = gql`
-  mutation UpdateApplicantIntro(
-    $id: ID!
-    $firstName: String
-    $lastName: String
-    $summary: String
-    $backgroundFile: Upload
-  ) {
-    updateApplicant(
-      id: $id
-      firstName: $firstName
-      lastName: $lastName
-      summary: $summary
-      backgroundFile: $backgroundFile
-    ) {
-      id
-      firstName
-      lastName
-      summary
-      avatarURL
-      backgroundURL
-    }
+    mutation UpdateApplicantIntro($id: ID!, $firstName: String, $lastName: String, $summary: String, $backgroundFile: Upload) {
+  updateApplicant(id: $id, firstName: $firstName, lastName: $lastName, summary: $summary, backgroundFile: $backgroundFile) {
+    id
+    firstName
+    lastName
+    summary
+    avatarURL
+    backgroundURL
   }
-`;
-export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicantIntroMutation,
-  UpdateApplicantIntroMutationVariables
->;
+}
+    `;
+export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 
 /**
  * __useUpdateApplicantIntroMutation__
@@ -828,39 +868,21 @@ export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useUpdateApplicantIntroMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicantIntroMutation,
-    UpdateApplicantIntroMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicantIntroMutation,
-    UpdateApplicantIntroMutationVariables
-  >(UpdateApplicantIntroDocument, baseOptions);
-}
-export type UpdateApplicantIntroMutationHookResult = ReturnType<
-  typeof useUpdateApplicantIntroMutation
->;
-export type UpdateApplicantIntroMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicantIntroMutation
->;
-export type UpdateApplicantIntroMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicantIntroMutation,
-  UpdateApplicantIntroMutationVariables
->;
+export function useUpdateApplicantIntroMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>(UpdateApplicantIntroDocument, baseOptions);
+      }
+export type UpdateApplicantIntroMutationHookResult = ReturnType<typeof useUpdateApplicantIntroMutation>;
+export type UpdateApplicantIntroMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantIntroMutation>;
+export type UpdateApplicantIntroMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 export const UpdateApplicantSkillsDocument = gql`
-  mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
-    updateApplicant(id: $id, skills: $skills) {
-      id
-      skills
-    }
+    mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
+  updateApplicant(id: $id, skills: $skills) {
+    id
+    skills
   }
-`;
-export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicantSkillsMutation,
-  UpdateApplicantSkillsMutationVariables
->;
+}
+    `;
+export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
 
 /**
  * __useUpdateApplicantSkillsMutation__
@@ -880,44 +902,26 @@ export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction
  *   },
  * });
  */
-export function useUpdateApplicantSkillsMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicantSkillsMutation,
-    UpdateApplicantSkillsMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicantSkillsMutation,
-    UpdateApplicantSkillsMutationVariables
-  >(UpdateApplicantSkillsDocument, baseOptions);
-}
-export type UpdateApplicantSkillsMutationHookResult = ReturnType<
-  typeof useUpdateApplicantSkillsMutation
->;
-export type UpdateApplicantSkillsMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicantSkillsMutation
->;
-export type UpdateApplicantSkillsMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicantSkillsMutation,
-  UpdateApplicantSkillsMutationVariables
->;
-export const UpdateApplicantExperiencesDocument = gql`
-  mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
-    updateApplicant(id: $id, experience: $experience) {
-      id
-      experience {
-        companyName
-        startDate
-        endDate
-        description
+export function useUpdateApplicantSkillsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>(UpdateApplicantSkillsDocument, baseOptions);
       }
+export type UpdateApplicantSkillsMutationHookResult = ReturnType<typeof useUpdateApplicantSkillsMutation>;
+export type UpdateApplicantSkillsMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantSkillsMutation>;
+export type UpdateApplicantSkillsMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
+export const UpdateApplicantExperiencesDocument = gql`
+    mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
+  updateApplicant(id: $id, experience: $experience) {
+    id
+    experience {
+      companyName
+      startDate
+      endDate
+      description
     }
   }
-`;
-export type UpdateApplicantExperiencesMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicantExperiencesMutation,
-  UpdateApplicantExperiencesMutationVariables
->;
+}
+    `;
+export type UpdateApplicantExperiencesMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantExperiencesMutation, UpdateApplicantExperiencesMutationVariables>;
 
 /**
  * __useUpdateApplicantExperiencesMutation__
@@ -937,43 +941,25 @@ export type UpdateApplicantExperiencesMutationFn = ApolloReactCommon.MutationFun
  *   },
  * });
  */
-export function useUpdateApplicantExperiencesMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicantExperiencesMutation,
-    UpdateApplicantExperiencesMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicantExperiencesMutation,
-    UpdateApplicantExperiencesMutationVariables
-  >(UpdateApplicantExperiencesDocument, baseOptions);
-}
-export type UpdateApplicantExperiencesMutationHookResult = ReturnType<
-  typeof useUpdateApplicantExperiencesMutation
->;
-export type UpdateApplicantExperiencesMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicantExperiencesMutation
->;
-export type UpdateApplicantExperiencesMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicantExperiencesMutation,
-  UpdateApplicantExperiencesMutationVariables
->;
-export const UpdateApplicantProjectsDocument = gql`
-  mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
-    updateApplicant(id: $id, projects: $projects) {
-      id
-      projects {
-        name
-        link
-        description
+export function useUpdateApplicantExperiencesMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantExperiencesMutation, UpdateApplicantExperiencesMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicantExperiencesMutation, UpdateApplicantExperiencesMutationVariables>(UpdateApplicantExperiencesDocument, baseOptions);
       }
+export type UpdateApplicantExperiencesMutationHookResult = ReturnType<typeof useUpdateApplicantExperiencesMutation>;
+export type UpdateApplicantExperiencesMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantExperiencesMutation>;
+export type UpdateApplicantExperiencesMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantExperiencesMutation, UpdateApplicantExperiencesMutationVariables>;
+export const UpdateApplicantProjectsDocument = gql`
+    mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
+  updateApplicant(id: $id, projects: $projects) {
+    id
+    projects {
+      name
+      link
+      description
     }
   }
-`;
-export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicantProjectsMutation,
-  UpdateApplicantProjectsMutationVariables
->;
+}
+    `;
+export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
 
 /**
  * __useUpdateApplicantProjectsMutation__
@@ -993,44 +979,26 @@ export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFuncti
  *   },
  * });
  */
-export function useUpdateApplicantProjectsMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicantProjectsMutation,
-    UpdateApplicantProjectsMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicantProjectsMutation,
-    UpdateApplicantProjectsMutationVariables
-  >(UpdateApplicantProjectsDocument, baseOptions);
-}
-export type UpdateApplicantProjectsMutationHookResult = ReturnType<
-  typeof useUpdateApplicantProjectsMutation
->;
-export type UpdateApplicantProjectsMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicantProjectsMutation
->;
-export type UpdateApplicantProjectsMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicantProjectsMutation,
-  UpdateApplicantProjectsMutationVariables
->;
-export const UpdateApplicantEducationDocument = gql`
-  mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
-    updateApplicant(id: $id, education: $education) {
-      id
-      education {
-        institution
-        degree
-        startYear
-        endYear
+export function useUpdateApplicantProjectsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>(UpdateApplicantProjectsDocument, baseOptions);
       }
+export type UpdateApplicantProjectsMutationHookResult = ReturnType<typeof useUpdateApplicantProjectsMutation>;
+export type UpdateApplicantProjectsMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantProjectsMutation>;
+export type UpdateApplicantProjectsMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
+export const UpdateApplicantEducationDocument = gql`
+    mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
+  updateApplicant(id: $id, education: $education) {
+    id
+    education {
+      institution
+      degree
+      startYear
+      endYear
     }
   }
-`;
-export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicantEducationMutation,
-  UpdateApplicantEducationMutationVariables
->;
+}
+    `;
+export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
 
 /**
  * __useUpdateApplicantEducationMutation__
@@ -1050,39 +1018,21 @@ export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunct
  *   },
  * });
  */
-export function useUpdateApplicantEducationMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicantEducationMutation,
-    UpdateApplicantEducationMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicantEducationMutation,
-    UpdateApplicantEducationMutationVariables
-  >(UpdateApplicantEducationDocument, baseOptions);
-}
-export type UpdateApplicantEducationMutationHookResult = ReturnType<
-  typeof useUpdateApplicantEducationMutation
->;
-export type UpdateApplicantEducationMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicantEducationMutation
->;
-export type UpdateApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicantEducationMutation,
-  UpdateApplicantEducationMutationVariables
->;
+export function useUpdateApplicantEducationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>(UpdateApplicantEducationDocument, baseOptions);
+      }
+export type UpdateApplicantEducationMutationHookResult = ReturnType<typeof useUpdateApplicantEducationMutation>;
+export type UpdateApplicantEducationMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantEducationMutation>;
+export type UpdateApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
 export const UpdateSeekingStatusDocument = gql`
-  mutation UpdateSeekingStatus($seeking: Boolean!) {
-    updateSeekingStatus(seeking: $seeking) {
-      id
-      seeking
-    }
+    mutation UpdateSeekingStatus($seeking: Boolean!) {
+  updateSeekingStatus(seeking: $seeking) {
+    id
+    seeking
   }
-`;
-export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateSeekingStatusMutation,
-  UpdateSeekingStatusMutationVariables
->;
+}
+    `;
+export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
 
 /**
  * __useUpdateSeekingStatusMutation__
@@ -1101,45 +1051,30 @@ export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useUpdateSeekingStatusMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateSeekingStatusMutation,
-    UpdateSeekingStatusMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateSeekingStatusMutation,
-    UpdateSeekingStatusMutationVariables
-  >(UpdateSeekingStatusDocument, baseOptions);
-}
-export type UpdateSeekingStatusMutationHookResult = ReturnType<
-  typeof useUpdateSeekingStatusMutation
->;
-export type UpdateSeekingStatusMutationResult = ApolloReactCommon.MutationResult<
-  UpdateSeekingStatusMutation
->;
-export type UpdateSeekingStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateSeekingStatusMutation,
-  UpdateSeekingStatusMutationVariables
->;
+export function useUpdateSeekingStatusMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>(UpdateSeekingStatusDocument, baseOptions);
+      }
+export type UpdateSeekingStatusMutationHookResult = ReturnType<typeof useUpdateSeekingStatusMutation>;
+export type UpdateSeekingStatusMutationResult = ApolloReactCommon.MutationResult<UpdateSeekingStatusMutation>;
+export type UpdateSeekingStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
 export const ApplicantApplicationsDocument = gql`
-  query ApplicantApplications {
-    applicantApplications {
+    query ApplicantApplications {
+  applicantApplications {
+    id
+    status
+    job {
       id
-      status
-      job {
+      position
+      location
+      company {
         id
-        position
-        location
-        company {
-          id
-          name
-          avatarURL
-        }
+        name
+        avatarURL
       }
     }
   }
-`;
+}
+    `;
 
 /**
  * __useApplicantApplicationsQuery__
@@ -1156,50 +1091,29 @@ export const ApplicantApplicationsDocument = gql`
  *   },
  * });
  */
-export function useApplicantApplicationsQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<
-    ApplicantApplicationsQuery,
-    ApplicantApplicationsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(
-    ApplicantApplicationsDocument,
-    baseOptions
-  );
-}
-export function useApplicantApplicationsLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    ApplicantApplicationsQuery,
-    ApplicantApplicationsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<
-    ApplicantApplicationsQuery,
-    ApplicantApplicationsQueryVariables
-  >(ApplicantApplicationsDocument, baseOptions);
-}
-export type ApplicantApplicationsQueryHookResult = ReturnType<typeof useApplicantApplicationsQuery>;
-export type ApplicantApplicationsLazyQueryHookResult = ReturnType<
-  typeof useApplicantApplicationsLazyQuery
->;
-export type ApplicantApplicationsQueryResult = ApolloReactCommon.QueryResult<
-  ApplicantApplicationsQuery,
-  ApplicantApplicationsQueryVariables
->;
-export const RecruiterApplicationsDocument = gql`
-  query RecruiterApplications($jobId: ID!) {
-    recruiterApplications(jobId: $jobId) {
-      id
-      status
-      applicant {
-        id
-        avatarURL
-        firstName
-        lastName
+export function useApplicantApplicationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
+        return ApolloReactHooks.useQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
       }
+export function useApplicantApplicationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
+        }
+export type ApplicantApplicationsQueryHookResult = ReturnType<typeof useApplicantApplicationsQuery>;
+export type ApplicantApplicationsLazyQueryHookResult = ReturnType<typeof useApplicantApplicationsLazyQuery>;
+export type ApplicantApplicationsQueryResult = ApolloReactCommon.QueryResult<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>;
+export const RecruiterApplicationsDocument = gql`
+    query RecruiterApplications($jobId: ID!) {
+  recruiterApplications(jobId: $jobId) {
+    id
+    status
+    applicant {
+      id
+      avatarURL
+      firstName
+      lastName
     }
   }
-`;
+}
+    `;
 
 /**
  * __useRecruiterApplicationsQuery__
@@ -1217,48 +1131,24 @@ export const RecruiterApplicationsDocument = gql`
  *   },
  * });
  */
-export function useRecruiterApplicationsQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<
-    RecruiterApplicationsQuery,
-    RecruiterApplicationsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(
-    RecruiterApplicationsDocument,
-    baseOptions
-  );
-}
-export function useRecruiterApplicationsLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    RecruiterApplicationsQuery,
-    RecruiterApplicationsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<
-    RecruiterApplicationsQuery,
-    RecruiterApplicationsQueryVariables
-  >(RecruiterApplicationsDocument, baseOptions);
-}
+export function useRecruiterApplicationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
+        return ApolloReactHooks.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
+      }
+export function useRecruiterApplicationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
+        }
 export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruiterApplicationsQuery>;
-export type RecruiterApplicationsLazyQueryHookResult = ReturnType<
-  typeof useRecruiterApplicationsLazyQuery
->;
-export type RecruiterApplicationsQueryResult = ApolloReactCommon.QueryResult<
-  RecruiterApplicationsQuery,
-  RecruiterApplicationsQueryVariables
->;
+export type RecruiterApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsLazyQuery>;
+export type RecruiterApplicationsQueryResult = ApolloReactCommon.QueryResult<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>;
 export const SendApplicationDocument = gql`
-  mutation SendApplication($id: ID!) {
-    sendApplication(id: $id) {
-      id
-      status
-    }
+    mutation SendApplication($id: ID!) {
+  sendApplication(id: $id) {
+    id
+    status
   }
-`;
-export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<
-  SendApplicationMutation,
-  SendApplicationMutationVariables
->;
+}
+    `;
+export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<SendApplicationMutation, SendApplicationMutationVariables>;
 
 /**
  * __useSendApplicationMutation__
@@ -1277,36 +1167,20 @@ export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useSendApplicationMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    SendApplicationMutation,
-    SendApplicationMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<SendApplicationMutation, SendApplicationMutationVariables>(
-    SendApplicationDocument,
-    baseOptions
-  );
-}
+export function useSendApplicationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SendApplicationMutation, SendApplicationMutationVariables>) {
+        return ApolloReactHooks.useMutation<SendApplicationMutation, SendApplicationMutationVariables>(SendApplicationDocument, baseOptions);
+      }
 export type SendApplicationMutationHookResult = ReturnType<typeof useSendApplicationMutation>;
-export type SendApplicationMutationResult = ApolloReactCommon.MutationResult<
-  SendApplicationMutation
->;
-export type SendApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  SendApplicationMutation,
-  SendApplicationMutationVariables
->;
+export type SendApplicationMutationResult = ApolloReactCommon.MutationResult<SendApplicationMutation>;
+export type SendApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<SendApplicationMutation, SendApplicationMutationVariables>;
 export const RemoveApplicationDocument = gql`
-  mutation RemoveApplication($id: ID!) {
-    removeApplication(id: $id) {
-      id
-    }
+    mutation RemoveApplication($id: ID!) {
+  removeApplication(id: $id) {
+    id
   }
-`;
-export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<
-  RemoveApplicationMutation,
-  RemoveApplicationMutationVariables
->;
+}
+    `;
+export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 
 /**
  * __useRemoveApplicationMutation__
@@ -1325,36 +1199,20 @@ export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useRemoveApplicationMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    RemoveApplicationMutation,
-    RemoveApplicationMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    RemoveApplicationMutation,
-    RemoveApplicationMutationVariables
-  >(RemoveApplicationDocument, baseOptions);
-}
+export function useRemoveApplicationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>) {
+        return ApolloReactHooks.useMutation<RemoveApplicationMutation, RemoveApplicationMutationVariables>(RemoveApplicationDocument, baseOptions);
+      }
 export type RemoveApplicationMutationHookResult = ReturnType<typeof useRemoveApplicationMutation>;
-export type RemoveApplicationMutationResult = ApolloReactCommon.MutationResult<
-  RemoveApplicationMutation
->;
-export type RemoveApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  RemoveApplicationMutation,
-  RemoveApplicationMutationVariables
->;
+export type RemoveApplicationMutationResult = ApolloReactCommon.MutationResult<RemoveApplicationMutation>;
+export type RemoveApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 export const UpdateApplicationStatusDocument = gql`
-  mutation UpdateApplicationStatus($id: ID!, $status: String!) {
-    updateApplicationStatus(id: $id, status: $status) {
-      id
-    }
+    mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+  updateApplicationStatus(id: $id, status: $status) {
+    id
   }
-`;
-export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateApplicationStatusMutation,
-  UpdateApplicationStatusMutationVariables
->;
+}
+    `;
+export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
 
 /**
  * __useUpdateApplicationStatusMutation__
@@ -1374,35 +1232,19 @@ export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFuncti
  *   },
  * });
  */
-export function useUpdateApplicationStatusMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateApplicationStatusMutation,
-    UpdateApplicationStatusMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    UpdateApplicationStatusMutation,
-    UpdateApplicationStatusMutationVariables
-  >(UpdateApplicationStatusDocument, baseOptions);
-}
-export type UpdateApplicationStatusMutationHookResult = ReturnType<
-  typeof useUpdateApplicationStatusMutation
->;
-export type UpdateApplicationStatusMutationResult = ApolloReactCommon.MutationResult<
-  UpdateApplicationStatusMutation
->;
-export type UpdateApplicationStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateApplicationStatusMutation,
-  UpdateApplicationStatusMutationVariables
->;
+export function useUpdateApplicationStatusMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>(UpdateApplicationStatusDocument, baseOptions);
+      }
+export type UpdateApplicationStatusMutationHookResult = ReturnType<typeof useUpdateApplicationStatusMutation>;
+export type UpdateApplicationStatusMutationResult = ApolloReactCommon.MutationResult<UpdateApplicationStatusMutation>;
+export type UpdateApplicationStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
 export const CompanyDocument = gql`
-  query Company($id: ID!) {
-    company(id: $id) {
-      ...companyFields
-    }
+    query Company($id: ID!) {
+  company(id: $id) {
+    ...companyFields
   }
-  ${CompanyFieldsFragmentDoc}
-`;
+}
+    ${CompanyFieldsFragmentDoc}`;
 
 /**
  * __useCompanyQuery__
@@ -1420,59 +1262,23 @@ export const CompanyDocument = gql`
  *   },
  * });
  */
-export function useCompanyQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<CompanyQuery, CompanyQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<CompanyQuery, CompanyQueryVariables>(
-    CompanyDocument,
-    baseOptions
-  );
-}
-export function useCompanyLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>
-) {
-  return ApolloReactHooks.useLazyQuery<CompanyQuery, CompanyQueryVariables>(
-    CompanyDocument,
-    baseOptions
-  );
-}
+export function useCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
+        return ApolloReactHooks.useQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
+      }
+export function useCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
+        }
 export type CompanyQueryHookResult = ReturnType<typeof useCompanyQuery>;
 export type CompanyLazyQueryHookResult = ReturnType<typeof useCompanyLazyQuery>;
 export type CompanyQueryResult = ApolloReactCommon.QueryResult<CompanyQuery, CompanyQueryVariables>;
 export const UpdateCompanyDocument = gql`
-  mutation UpdateCompany(
-    $id: ID!
-    $name: String
-    $avatarFile: Upload
-    $backgroundFile: Upload
-    $overview: String
-    $headquarters: String
-    $locations: [String]
-    $industry: String
-    $companySize: Int
-    $website: URL
-  ) {
-    updateCompany(
-      id: $id
-      name: $name
-      avatarFile: $avatarFile
-      backgroundFile: $backgroundFile
-      overview: $overview
-      headquarters: $headquarters
-      locations: $locations
-      industry: $industry
-      website: $website
-      companySize: $companySize
-    ) {
-      ...companyFields
-    }
+    mutation UpdateCompany($id: ID!, $name: String, $avatarFile: Upload, $backgroundFile: Upload, $overview: String, $headquarters: String, $locations: [String], $industry: String, $companySize: Int, $website: URL) {
+  updateCompany(id: $id, name: $name, avatarFile: $avatarFile, backgroundFile: $backgroundFile, overview: $overview, headquarters: $headquarters, locations: $locations, industry: $industry, website: $website, companySize: $companySize) {
+    ...companyFields
   }
-  ${CompanyFieldsFragmentDoc}
-`;
-export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateCompanyMutation,
-  UpdateCompanyMutationVariables
->;
+}
+    ${CompanyFieldsFragmentDoc}`;
+export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
 
 /**
  * __useUpdateCompanyMutation__
@@ -1500,32 +1306,21 @@ export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useUpdateCompanyMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateCompanyMutation,
-    UpdateCompanyMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<UpdateCompanyMutation, UpdateCompanyMutationVariables>(
-    UpdateCompanyDocument,
-    baseOptions
-  );
-}
+export function useUpdateCompanyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateCompanyMutation, UpdateCompanyMutationVariables>(UpdateCompanyDocument, baseOptions);
+      }
 export type UpdateCompanyMutationHookResult = ReturnType<typeof useUpdateCompanyMutation>;
 export type UpdateCompanyMutationResult = ApolloReactCommon.MutationResult<UpdateCompanyMutation>;
-export type UpdateCompanyMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateCompanyMutation,
-  UpdateCompanyMutationVariables
->;
+export type UpdateCompanyMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
 export const JobBasicDocument = gql`
-  query JobBasic($id: ID!) {
-    job(id: $id) {
-      id
-      position
-      location
-    }
+    query JobBasic($id: ID!) {
+  job(id: $id) {
+    id
+    position
+    location
   }
-`;
+}
+    `;
 
 /**
  * __useJobBasicQuery__
@@ -1543,42 +1338,28 @@ export const JobBasicDocument = gql`
  *   },
  * });
  */
-export function useJobBasicQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<JobBasicQuery, JobBasicQueryVariables>(
-    JobBasicDocument,
-    baseOptions
-  );
-}
-export function useJobBasicLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>
-) {
-  return ApolloReactHooks.useLazyQuery<JobBasicQuery, JobBasicQueryVariables>(
-    JobBasicDocument,
-    baseOptions
-  );
-}
+export function useJobBasicQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
+        return ApolloReactHooks.useQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
+      }
+export function useJobBasicLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
+        }
 export type JobBasicQueryHookResult = ReturnType<typeof useJobBasicQuery>;
 export type JobBasicLazyQueryHookResult = ReturnType<typeof useJobBasicLazyQuery>;
-export type JobBasicQueryResult = ApolloReactCommon.QueryResult<
-  JobBasicQuery,
-  JobBasicQueryVariables
->;
+export type JobBasicQueryResult = ApolloReactCommon.QueryResult<JobBasicQuery, JobBasicQueryVariables>;
 export const JobWithCompanyDocument = gql`
-  query JobWithCompany($id: ID!) {
-    job(id: $id) {
-      ...jobFields
-      company {
-        id
-        avatarURL
-        backgroundURL
-        name
-      }
+    query JobWithCompany($id: ID!) {
+  job(id: $id) {
+    ...jobFields
+    company {
+      id
+      avatarURL
+      backgroundURL
+      name
     }
   }
-  ${JobFieldsFragmentDoc}
-`;
+}
+    ${JobFieldsFragmentDoc}`;
 
 /**
  * __useJobWithCompanyQuery__
@@ -1596,55 +1377,23 @@ export const JobWithCompanyDocument = gql`
  *   },
  * });
  */
-export function useJobWithCompanyQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(
-    JobWithCompanyDocument,
-    baseOptions
-  );
-}
-export function useJobWithCompanyLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    JobWithCompanyQuery,
-    JobWithCompanyQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(
-    JobWithCompanyDocument,
-    baseOptions
-  );
-}
+export function useJobWithCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
+        return ApolloReactHooks.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
+      }
+export function useJobWithCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
+        }
 export type JobWithCompanyQueryHookResult = ReturnType<typeof useJobWithCompanyQuery>;
 export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithCompanyLazyQuery>;
-export type JobWithCompanyQueryResult = ApolloReactCommon.QueryResult<
-  JobWithCompanyQuery,
-  JobWithCompanyQueryVariables
->;
+export type JobWithCompanyQueryResult = ApolloReactCommon.QueryResult<JobWithCompanyQuery, JobWithCompanyQueryVariables>;
 export const CreateJobDocument = gql`
-  mutation CreateJob(
-    $position: String
-    $description: String
-    $location: String
-    $qualifications: [String]
-    $skills: [String]
-  ) {
-    createJob(
-      position: $position
-      description: $description
-      location: $location
-      qualifications: $qualifications
-      skills: $skills
-    ) {
-      ...jobFields
-    }
+    mutation CreateJob($position: String, $description: String, $location: String, $qualifications: [String], $skills: [String]) {
+  createJob(position: $position, description: $description, location: $location, qualifications: $qualifications, skills: $skills) {
+    ...jobFields
   }
-  ${JobFieldsFragmentDoc}
-`;
-export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<
-  CreateJobMutation,
-  CreateJobMutationVariables
->;
+}
+    ${JobFieldsFragmentDoc}`;
+export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<CreateJobMutation, CreateJobMutationVariables>;
 
 /**
  * __useCreateJobMutation__
@@ -1667,28 +1416,19 @@ export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useCreateJobMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<CreateJobMutation, CreateJobMutationVariables>
-) {
-  return ApolloReactHooks.useMutation<CreateJobMutation, CreateJobMutationVariables>(
-    CreateJobDocument,
-    baseOptions
-  );
-}
+export function useCreateJobMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateJobMutation, CreateJobMutationVariables>) {
+        return ApolloReactHooks.useMutation<CreateJobMutation, CreateJobMutationVariables>(CreateJobDocument, baseOptions);
+      }
 export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
 export type CreateJobMutationResult = ApolloReactCommon.MutationResult<CreateJobMutation>;
-export type CreateJobMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  CreateJobMutation,
-  CreateJobMutationVariables
->;
+export type CreateJobMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateJobMutation, CreateJobMutationVariables>;
 export const RecruiterJobsDocument = gql`
-  query RecruiterJobs {
-    recruiterJobs {
-      ...jobFields
-    }
+    query RecruiterJobs {
+  recruiterJobs {
+    ...jobFields
   }
-  ${JobFieldsFragmentDoc}
-`;
+}
+    ${JobFieldsFragmentDoc}`;
 
 /**
  * __useRecruiterJobsQuery__
@@ -1705,39 +1445,22 @@ export const RecruiterJobsDocument = gql`
  *   },
  * });
  */
-export function useRecruiterJobsQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(
-    RecruiterJobsDocument,
-    baseOptions
-  );
-}
-export function useRecruiterJobsLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    RecruiterJobsQuery,
-    RecruiterJobsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(
-    RecruiterJobsDocument,
-    baseOptions
-  );
-}
+export function useRecruiterJobsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
+        return ApolloReactHooks.useQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
+      }
+export function useRecruiterJobsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
+        }
 export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
 export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
-export type RecruiterJobsQueryResult = ApolloReactCommon.QueryResult<
-  RecruiterJobsQuery,
-  RecruiterJobsQueryVariables
->;
+export type RecruiterJobsQueryResult = ApolloReactCommon.QueryResult<RecruiterJobsQuery, RecruiterJobsQueryVariables>;
 export const NotificationsDocument = gql`
-  query Notifications($receiver: ID!) {
-    notifications(receiver: $receiver) {
-      ...notificationFields
-    }
+    query Notifications($receiver: ID!) {
+  notifications(receiver: $receiver) {
+    ...notificationFields
   }
-  ${NotificationFieldsFragmentDoc}
-`;
+}
+    ${NotificationFieldsFragmentDoc}`;
 
 /**
  * __useNotificationsQuery__
@@ -1755,43 +1478,24 @@ export const NotificationsDocument = gql`
  *   },
  * });
  */
-export function useNotificationsQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>
-) {
-  return ApolloReactHooks.useQuery<NotificationsQuery, NotificationsQueryVariables>(
-    NotificationsDocument,
-    baseOptions
-  );
-}
-export function useNotificationsLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    NotificationsQuery,
-    NotificationsQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(
-    NotificationsDocument,
-    baseOptions
-  );
-}
+export function useNotificationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
+        return ApolloReactHooks.useQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
+      }
+export function useNotificationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
+        }
 export type NotificationsQueryHookResult = ReturnType<typeof useNotificationsQuery>;
 export type NotificationsLazyQueryHookResult = ReturnType<typeof useNotificationsLazyQuery>;
-export type NotificationsQueryResult = ApolloReactCommon.QueryResult<
-  NotificationsQuery,
-  NotificationsQueryVariables
->;
+export type NotificationsQueryResult = ApolloReactCommon.QueryResult<NotificationsQuery, NotificationsQueryVariables>;
 export const ReadNotificationsDocument = gql`
-  mutation ReadNotifications($id: ID!) {
-    readNotification(id: $id) {
-      id
-      read
-    }
+    mutation ReadNotifications($id: ID!) {
+  readNotification(id: $id) {
+    id
+    read
   }
-`;
-export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<
-  ReadNotificationsMutation,
-  ReadNotificationsMutationVariables
->;
+}
+    `;
+export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
 
 /**
  * __useReadNotificationsMutation__
@@ -1810,33 +1514,19 @@ export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useReadNotificationsMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    ReadNotificationsMutation,
-    ReadNotificationsMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<
-    ReadNotificationsMutation,
-    ReadNotificationsMutationVariables
-  >(ReadNotificationsDocument, baseOptions);
-}
+export function useReadNotificationsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>) {
+        return ApolloReactHooks.useMutation<ReadNotificationsMutation, ReadNotificationsMutationVariables>(ReadNotificationsDocument, baseOptions);
+      }
 export type ReadNotificationsMutationHookResult = ReturnType<typeof useReadNotificationsMutation>;
-export type ReadNotificationsMutationResult = ApolloReactCommon.MutationResult<
-  ReadNotificationsMutation
->;
-export type ReadNotificationsMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  ReadNotificationsMutation,
-  ReadNotificationsMutationVariables
->;
+export type ReadNotificationsMutationResult = ApolloReactCommon.MutationResult<ReadNotificationsMutation>;
+export type ReadNotificationsMutationOptions = ApolloReactCommon.BaseMutationOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
 export const SubscribeNotificationsDocument = gql`
-  subscription SubscribeNotifications($receiver: ID!) {
-    notificationAdded(receiver: $receiver) {
-      ...notificationFields
-    }
+    subscription SubscribeNotifications($receiver: ID!) {
+  notificationAdded(receiver: $receiver) {
+    ...notificationFields
   }
-  ${NotificationFieldsFragmentDoc}
-`;
+}
+    ${NotificationFieldsFragmentDoc}`;
 
 /**
  * __useSubscribeNotificationsSubscription__
@@ -1854,35 +1544,22 @@ export const SubscribeNotificationsDocument = gql`
  *   },
  * });
  */
-export function useSubscribeNotificationsSubscription(
-  baseOptions?: ApolloReactHooks.SubscriptionHookOptions<
-    SubscribeNotificationsSubscription,
-    SubscribeNotificationsSubscriptionVariables
-  >
-) {
-  return ApolloReactHooks.useSubscription<
-    SubscribeNotificationsSubscription,
-    SubscribeNotificationsSubscriptionVariables
-  >(SubscribeNotificationsDocument, baseOptions);
-}
-export type SubscribeNotificationsSubscriptionHookResult = ReturnType<
-  typeof useSubscribeNotificationsSubscription
->;
-export type SubscribeNotificationsSubscriptionResult = ApolloReactCommon.SubscriptionResult<
-  SubscribeNotificationsSubscription
->;
-export const RecruiterWithCompanyDocument = gql`
-  query RecruiterWithCompany($id: ID!) {
-    recruiter(id: $id) {
-      ...recruiterFields
-      company {
-        ...companyFields
+export function useSubscribeNotificationsSubscription(baseOptions?: ApolloReactHooks.SubscriptionHookOptions<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>) {
+        return ApolloReactHooks.useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(SubscribeNotificationsDocument, baseOptions);
       }
+export type SubscribeNotificationsSubscriptionHookResult = ReturnType<typeof useSubscribeNotificationsSubscription>;
+export type SubscribeNotificationsSubscriptionResult = ApolloReactCommon.SubscriptionResult<SubscribeNotificationsSubscription>;
+export const RecruiterWithCompanyDocument = gql`
+    query RecruiterWithCompany($id: ID!) {
+  recruiter(id: $id) {
+    ...recruiterFields
+    company {
+      ...companyFields
     }
   }
-  ${RecruiterFieldsFragmentDoc}
-  ${CompanyFieldsFragmentDoc}
-`;
+}
+    ${RecruiterFieldsFragmentDoc}
+${CompanyFieldsFragmentDoc}`;
 
 /**
  * __useRecruiterWithCompanyQuery__
@@ -1900,44 +1577,22 @@ export const RecruiterWithCompanyDocument = gql`
  *   },
  * });
  */
-export function useRecruiterWithCompanyQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<
-    RecruiterWithCompanyQuery,
-    RecruiterWithCompanyQueryVariables
-  >
-) {
-  return ApolloReactHooks.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(
-    RecruiterWithCompanyDocument,
-    baseOptions
-  );
-}
-export function useRecruiterWithCompanyLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    RecruiterWithCompanyQuery,
-    RecruiterWithCompanyQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<
-    RecruiterWithCompanyQuery,
-    RecruiterWithCompanyQueryVariables
-  >(RecruiterWithCompanyDocument, baseOptions);
-}
+export function useRecruiterWithCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
+        return ApolloReactHooks.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
+      }
+export function useRecruiterWithCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
+        }
 export type RecruiterWithCompanyQueryHookResult = ReturnType<typeof useRecruiterWithCompanyQuery>;
-export type RecruiterWithCompanyLazyQueryHookResult = ReturnType<
-  typeof useRecruiterWithCompanyLazyQuery
->;
-export type RecruiterWithCompanyQueryResult = ApolloReactCommon.QueryResult<
-  RecruiterWithCompanyQuery,
-  RecruiterWithCompanyQueryVariables
->;
+export type RecruiterWithCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithCompanyLazyQuery>;
+export type RecruiterWithCompanyQueryResult = ApolloReactCommon.QueryResult<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>;
 export const RecruiterWithoutCompanyDocument = gql`
-  query RecruiterWithoutCompany($id: ID!) {
-    recruiter(id: $id) {
-      ...recruiterFields
-    }
+    query RecruiterWithoutCompany($id: ID!) {
+  recruiter(id: $id) {
+    ...recruiterFields
   }
-  ${RecruiterFieldsFragmentDoc}
-`;
+}
+    ${RecruiterFieldsFragmentDoc}`;
 
 /**
  * __useRecruiterWithoutCompanyQuery__
@@ -1955,62 +1610,23 @@ export const RecruiterWithoutCompanyDocument = gql`
  *   },
  * });
  */
-export function useRecruiterWithoutCompanyQuery(
-  baseOptions?: ApolloReactHooks.QueryHookOptions<
-    RecruiterWithoutCompanyQuery,
-    RecruiterWithoutCompanyQueryVariables
-  >
-) {
-  return ApolloReactHooks.useQuery<
-    RecruiterWithoutCompanyQuery,
-    RecruiterWithoutCompanyQueryVariables
-  >(RecruiterWithoutCompanyDocument, baseOptions);
-}
-export function useRecruiterWithoutCompanyLazyQuery(
-  baseOptions?: ApolloReactHooks.LazyQueryHookOptions<
-    RecruiterWithoutCompanyQuery,
-    RecruiterWithoutCompanyQueryVariables
-  >
-) {
-  return ApolloReactHooks.useLazyQuery<
-    RecruiterWithoutCompanyQuery,
-    RecruiterWithoutCompanyQueryVariables
-  >(RecruiterWithoutCompanyDocument, baseOptions);
-}
-export type RecruiterWithoutCompanyQueryHookResult = ReturnType<
-  typeof useRecruiterWithoutCompanyQuery
->;
-export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<
-  typeof useRecruiterWithoutCompanyLazyQuery
->;
-export type RecruiterWithoutCompanyQueryResult = ApolloReactCommon.QueryResult<
-  RecruiterWithoutCompanyQuery,
-  RecruiterWithoutCompanyQueryVariables
->;
+export function useRecruiterWithoutCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
+        return ApolloReactHooks.useQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
+      }
+export function useRecruiterWithoutCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
+          return ApolloReactHooks.useLazyQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
+        }
+export type RecruiterWithoutCompanyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyQuery>;
+export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyLazyQuery>;
+export type RecruiterWithoutCompanyQueryResult = ApolloReactCommon.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
 export const UpdateRecruiterDocument = gql`
-  mutation UpdateRecruiter(
-    $id: ID!
-    $backgroundFile: Upload
-    $firstName: String
-    $lastName: String
-    $summary: String
-  ) {
-    updateRecruiter(
-      id: $id
-      backgroundFile: $backgroundFile
-      firstName: $firstName
-      lastName: $lastName
-      summary: $summary
-    ) {
-      ...recruiterFields
-    }
+    mutation UpdateRecruiter($id: ID!, $backgroundFile: Upload, $firstName: String, $lastName: String, $summary: String) {
+  updateRecruiter(id: $id, backgroundFile: $backgroundFile, firstName: $firstName, lastName: $lastName, summary: $summary) {
+    ...recruiterFields
   }
-  ${RecruiterFieldsFragmentDoc}
-`;
-export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<
-  UpdateRecruiterMutation,
-  UpdateRecruiterMutationVariables
->;
+}
+    ${RecruiterFieldsFragmentDoc}`;
+export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;
 
 /**
  * __useUpdateRecruiterMutation__
@@ -2033,22 +1649,9 @@ export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useUpdateRecruiterMutation(
-  baseOptions?: ApolloReactHooks.MutationHookOptions<
-    UpdateRecruiterMutation,
-    UpdateRecruiterMutationVariables
-  >
-) {
-  return ApolloReactHooks.useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(
-    UpdateRecruiterDocument,
-    baseOptions
-  );
-}
+export function useUpdateRecruiterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>) {
+        return ApolloReactHooks.useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(UpdateRecruiterDocument, baseOptions);
+      }
 export type UpdateRecruiterMutationHookResult = ReturnType<typeof useUpdateRecruiterMutation>;
-export type UpdateRecruiterMutationResult = ApolloReactCommon.MutationResult<
-  UpdateRecruiterMutation
->;
-export type UpdateRecruiterMutationOptions = ApolloReactCommon.BaseMutationOptions<
-  UpdateRecruiterMutation,
-  UpdateRecruiterMutationVariables
->;
+export type UpdateRecruiterMutationResult = ApolloReactCommon.MutationResult<UpdateRecruiterMutation>;
+export type UpdateRecruiterMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;

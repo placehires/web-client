@@ -39,10 +39,10 @@ import {
   SubscribeNotificationsSubscriptionVariables
 } from "../generated/graphqlTypes";
 
-const computeBadgeCount = data => {
+const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
   if (data && data.notifications) {
-    data.notifications.forEach(notification => {
+    data.notifications.forEach((notification) => {
       if (!notification.read) count++;
     });
   }
@@ -73,7 +73,7 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
     {
       variables: { receiver: user.uid },
       onSubscriptionData: ({ subscriptionData }) => {
-        addNotification(user.uid, subscriptionData.data.notificationAdded);
+        addNotification(subscriptionData.data.notificationAdded);
         forceUpdate(); // needed because of bug when updating apollo cache
       }
     }
@@ -81,7 +81,7 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
 
   const handleAnchorClose = () => setAnchorEl(null);
 
-  const handleOpenOptions = (e, option: MenuOptions) => {
+  const handleOpenOptions = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, option: MenuOptions) => {
     setOpenMenu(option);
     setAnchorEl(e.currentTarget);
   };
@@ -146,12 +146,12 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
       >
         <Work />
       </IconButton>
-      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "notifications")}>
+      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "notifications")}>
         <Badge badgeContent={notificationBadgeCount} color="secondary" className={classes.badge}>
           <Notifications />
         </Badge>
       </IconButton>
-      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "profile")}>
+      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "profile")}>
         <Avatar src={user.photoURL} className={classes.avatar} />
       </IconButton>
       <Menu

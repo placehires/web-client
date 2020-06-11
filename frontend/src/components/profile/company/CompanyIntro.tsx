@@ -1,14 +1,15 @@
 import React, { useState } from "react";
 import Typography from "@material-ui/core/Typography";
 import { Theme } from "@material-ui/core";
-import BoxLayout from "../../BoxLayout";
 import { makeStyles } from "@material-ui/core/styles";
+import BoxLayout from "../../BoxLayout";
 import ThemeImage from "../../ThemeImage";
 import CompanyIntroModal from "./CompanyIntroModal";
 import AvatarIntro from "../AvatarIntro";
+import { Company } from "../../../generated/graphqlTypes";
 
 type CompanyTopInfoProps = {
-  companyInfo: any;
+  companyInfo: Company;
   canModify?: boolean;
 };
 

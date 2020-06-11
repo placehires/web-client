@@ -3,11 +3,10 @@ import firebase, { auth, storageRef } from "./firebaseService";
 import { getProfileImageURL } from "../utils/constants";
 import { closeWebsocket } from "../apollo/client";
 
-const AUTH_URL = process.env.GATSBY_BACKEND_URL + "auth/";
-enum Providers {}
+const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 
 // sign up an applicant
-export const applicantSignUp = (email, password, firstName, lastName) => {
+export const applicantSignUp = (email: string, password: string, firstName: string, lastName: string) => {
   return axios.post(`${AUTH_URL}applicants/signup`, {
     email,
     password,
@@ -17,7 +16,7 @@ export const applicantSignUp = (email, password, firstName, lastName) => {
 };
 
 // sign up a recruiter
-export const recruiterSignUp = (email, password, firstName, lastName, companyName, companySize) => {
+export const recruiterSignUp = (email: string, password: string, firstName: string, lastName: string, companyName: string, companySize: number) => {
   return axios.post(`${AUTH_URL}recruiters/signup`, {
     email,
     password,
@@ -29,7 +28,7 @@ export const recruiterSignUp = (email, password, firstName, lastName, companyNam
 };
 
 // login to app
-export const login = (email, password) => {
+export const login = (email: string, password: string) => {
   return auth.signInWithEmailAndPassword(email, password);
 };
 
@@ -43,10 +42,10 @@ export const logout = () => {
 // get the token of current user as a promise
 export const getUserToken = (): Promise<string> => {
   return new Promise((resolve, reject) => {
-    const unsubscribe = auth.onAuthStateChanged(user => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
       unsubscribe();
       if (user) resolve(user.getIdToken());
-      else resolve(null);
+      else resolve();
     }, reject);
   });
 };
@@ -58,8 +57,8 @@ export const updateProfileImage = (profileImage: File): Promise<void> => {
     storageRef
       .child(getProfileImageURL(user.uid))
       .put(profileImage)
-      .then(snapshot => snapshot.ref.getDownloadURL())
-      .then(url => auth.currentUser.updateProfile({ photoURL: url }))
+      .then((snapshot) => snapshot.ref.getDownloadURL())
+      .then((url) => auth.currentUser.updateProfile({ photoURL: url }))
       .then(() => resolve(auth.updateCurrentUser(user)))
       .catch(reject);
   });
@@ -80,7 +79,7 @@ export const sendEmailVerification = async () => {
 };
 
 // send password reset email
-export const sendPasswordResetLink = email => {
+export const sendPasswordResetLink = (email: string) => {
   return axios.post(`${AUTH_URL}/sendResetPassword`, { email });
 };
 

@@ -1,10 +1,10 @@
 import React from "react";
 import { useQuery } from "@apollo/react-hooks";
+import pick from "lodash/pick";
 import CompanyIntro from "./CompanyIntro";
 import { COMPANY } from "../../../apollo/operations/companyOperations";
 import CompanyOverview from "./CompanyOverview";
 import LoadingComponent from "../../LoadingComponent";
-import pick from "lodash/pick";
 import { CompanyQuery, CompanyQueryVariables } from "../../../generated/graphqlTypes";
 
 type CompanyProfileProps = {

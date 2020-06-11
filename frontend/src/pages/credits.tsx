@@ -1,9 +1,7 @@
 import React from "react";
-import styled from "styled-components";
-
-import Layout from "../layout/Layout";
 import Typography from "@material-ui/core/Typography";
 import Grid from "@material-ui/core/Grid";
+import Layout from "../layout/Layout";
 
 const CreditsPage = () => (
   <Layout>
@@ -29,10 +27,5 @@ const CreditsPage = () => (
     </Grid>
   </Layout>
 );
-
-const Wrapper = styled.div`
-  text-align: center;
-  padding: 50px;
-`;
 
 export default CreditsPage;

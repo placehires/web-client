@@ -4,6 +4,7 @@ import { useMutation } from "@apollo/react-hooks";
 import { Avatar, Box, IconButton } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import CloseIcon from "@material-ui/icons/Close";
+import { Link } from "gatsby";
 import BoxLayout from "../BoxLayout";
 import {
   APPLICANT_APPLICATIONS,
@@ -17,8 +18,8 @@ import {
 import { findLabel, updateCacheAfterDelete } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { alertSuccess } from "../../services/notificationService";
-import { Link } from "gatsby";
 import {
+  Application,
   RemoveApplicationMutation,
   RemoveApplicationMutationVariables,
   SendApplicationMutation,
@@ -26,7 +27,7 @@ import {
 } from "../../generated/graphqlTypes";
 
 type ApplicationPreviewProps = {
-  application: any;
+  application: Application;
 };
 
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
@@ -55,7 +56,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const handleRemove = async () => {
     await removeApplication({
       variables: { id },
-      update: cache => {
+      update: (cache) => {
         updateCacheAfterDelete(cache, APPLICANT_APPLICATIONS, "applicantApplications", id);
       }
     });
@@ -130,11 +131,11 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   location: {
     flexGrow: 1
   },
-  applyButton: props => ({
+  applyButton: (props) => ({
     marginRight: theme.spacing(1),
     display: props.applied ? "none" : "inline-flex"
   }),
-  closeButton: props => ({
+  closeButton: (props) => ({
     display: props.applied ? "none" : "inline-flex"
   })
 }));

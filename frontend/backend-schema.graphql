@@ -13,7 +13,7 @@ type Applicant {
     education: [Education]
     experience: [Experience]
     firstName: String
-    id: ID
+    id: ID!
     jobCategories: [String]
     lastName: String
     projects: [Project]
@@ -25,7 +25,7 @@ type Applicant {
 "A job application sent on the platform"
 type Application {
     applicant: Applicant
-    id: ID
+    id: ID!
     job: Job
     status: String
 }
@@ -36,7 +36,7 @@ type Company {
     backgroundURL: String
     companySize: Int
     headquarters: String
-    id: ID
+    id: ID!
     industry: String
     locations: [String]
     name: String
@@ -64,7 +64,7 @@ type Experience {
 type Job {
     company: Company
     description: String
-    id: ID
+    id: ID!
     location: String
     position: String
     qualifications: [String]
@@ -97,7 +97,7 @@ type Mutation {
 "A notification sent on the platform"
 type Notification {
     createdAt: Date
-    id: ID
+    id: ID!
     message: String
     read: Boolean
     receiver: String
@@ -139,7 +139,7 @@ type Recruiter {
     company: Company
     companyId: String
     firstName: String
-    id: ID
+    id: ID!
     lastName: String
     summary: String
 }

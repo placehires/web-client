@@ -1,26 +1,26 @@
 module.exports = {
-    "env": {
-        "node": true,
-        "es6": true
+    parser: "@typescript-eslint/parser",
+    env: {
+        node: true,
+        es6: true
     },
-    "extends": [
+    extends: [
         "airbnb-typescript/base",
         "plugin:@typescript-eslint/recommended",
         "prettier/@typescript-eslint",
         "plugin:prettier/recommended",
     ],
-    "globals": {
+    globals: {
         "Atomics": "readonly",
         "SharedArrayBuffer": "readonly"
     },
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-        "project": "./tsconfig.json",
-        "ecmaVersion": 2020,
-        "sourceType": "module"
+    parserOptions: {
+        project: "./tsconfig.json",
+        ecmaVersion: 2020,
+        sourceType: "module"
     },
-    "ignorePatterns": [],
-    "rules": {
+    ignorePatterns: [],
+    rules: {
         "consistent-return": [1, { "treatUndefinedAsUnspecified": true }],
         "prefer-destructuring": [1, {"object": true, "array": false}],
         "no-underscore-dangle": [1, { "allow": ["_id"] }],

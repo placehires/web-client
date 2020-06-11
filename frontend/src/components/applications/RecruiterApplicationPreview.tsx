@@ -3,19 +3,20 @@ import Typography from "@material-ui/core/Typography";
 import { useMutation } from "@apollo/react-hooks";
 import { Avatar, Box, TextField } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import BoxLayout from "../BoxLayout";
 import { UPDATE_APPLICATION_STATUS } from "../../apollo/operations/applicationOperations";
 import { RECRUITER_APPLICATION_STATUS_OPTIONS } from "../../utils/constants";
 import LoadingButton from "../LoadingButton";
 import { alertSuccess } from "../../services/notificationService";
-import { Link } from "gatsby";
 import {
+  Application,
   UpdateApplicationStatusMutation,
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 
 type ApplicationPreviewProps = {
-  application: any;
+  application: Application;
 };
 
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
@@ -35,7 +36,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const handleSave = () => {
     updateApplicationStatus({
       variables: {
-        id: id,
+        id,
         status: formStatus
       }
     }).then(() => alertSuccess("Application status changed!"));
@@ -65,13 +66,13 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           value={formStatus}
           select
           required
-          onChange={e => setFormStatus(e.target.value)}
+          onChange={(e) => setFormStatus(e.target.value)}
           name="status"
           SelectProps={{
             native: true
           }}
         >
-          {RECRUITER_APPLICATION_STATUS_OPTIONS.map(option => (
+          {RECRUITER_APPLICATION_STATUS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>

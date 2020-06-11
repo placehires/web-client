@@ -35,7 +35,7 @@ const BusinessSignupForm = () => {
     return result;
   };
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
@@ -69,7 +69,7 @@ const BusinessSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={firstName}
-            onChange={e => setFirstName(e.target.value)}
+            onChange={(e) => setFirstName(e.target.value)}
             autoComplete="given-name"
             name="firstName"
             variant="outlined"
@@ -81,7 +81,7 @@ const BusinessSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={lastName}
-            onChange={e => setLastName(e.target.value)}
+            onChange={(e) => setLastName(e.target.value)}
             variant="outlined"
             required
             fullWidth
@@ -93,7 +93,7 @@ const BusinessSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={companyName}
-            onChange={e => setCompanyName(e.target.value)}
+            onChange={(e) => setCompanyName(e.target.value)}
             name="companyName"
             variant="outlined"
             required
@@ -104,7 +104,7 @@ const BusinessSignupForm = () => {
         <Grid item xs={12} sm={6}>
           <TextField
             value={companySize}
-            onChange={e => setCompanySize(e.target.value)}
+            onChange={(e) => setCompanySize(e.target.value)}
             select
             required
             fullWidth
@@ -115,7 +115,7 @@ const BusinessSignupForm = () => {
             }}
             variant="outlined"
           >
-            {COMPANY_SIZE_OPTIONS.map(option => (
+            {COMPANY_SIZE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>

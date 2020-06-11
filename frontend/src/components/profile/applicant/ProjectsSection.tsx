@@ -1,17 +1,20 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
+import Grid from "@material-ui/core/Grid";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import Grid from "@material-ui/core/Grid";
 import ProjectsEditModal from "./ProjectsEditModal";
 import ProjectsAddModal from "./ProjectsAddModal";
 import { validatedLink } from "../../../utils/utils";
+import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 
 type ProjectsSectionProps = {
-  projects: any[];
+  projects: Project[];
   isCurrentUser?: boolean;
-  updateProjects: (projects: any[]) => Promise<ExecutionResult<any>>;
+  updateProjects: (
+    projects: Project[]
+  ) => Promise<ExecutionResult<UpdateApplicantProjectsMutation>>;
   loading: boolean;
 };
 

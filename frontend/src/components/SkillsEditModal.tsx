@@ -30,18 +30,18 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 
   const handleClose = () => setOpen(false);
 
-  //to reset the changes if not saved
+  // to reset the changes if not saved
   const handleCancel = () => {
     setOpen(false);
     setSkills(defaultSkills);
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave(skills).then(handleClose);
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setSkills(skills.filter((v, i) => index !== i));
   };
 
@@ -79,21 +79,19 @@ const SkillRow = ({ skill, onDelete }) => {
   );
 };
 
-// @ts-ignore
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles<Theme>((theme: Theme) => ({
+  title: {
+    flexGrow: 1
+  },
+  skills: {
+    maxHeight: 550
+  },
   skill: {
     position: "relative",
     display: "flex",
     alignItems: "center",
     padding: theme.spacing(1, 3),
     borderTop: "1px solid rgba(0, 0, 0, 0.18)"
-  },
-  skills: {
-    maxHeight: 550,
-    overflowY: "overlay"
-  },
-  title: {
-    flexGrow: 1
   },
   modalActions: {
     borderTop: "1px solid rgba(0, 0, 0, 0.18)",

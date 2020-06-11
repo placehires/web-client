@@ -39,7 +39,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async e => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     setLoading(true);
     if (avatar) await updateProfileImage(avatar);
@@ -66,7 +66,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             <Grid item xs={12} sm={6}>
               <TextField
                 value={firstName}
-                onChange={e => setFirstName(e.target.value)}
+                onChange={(e) => setFirstName(e.target.value)}
                 autoComplete="given-name"
                 name="firstName"
                 variant="outlined"
@@ -78,7 +78,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             <Grid item xs={12} sm={6}>
               <TextField
                 value={lastName}
-                onChange={e => setLastName(e.target.value)}
+                onChange={(e) => setLastName(e.target.value)}
                 variant="outlined"
                 required
                 fullWidth

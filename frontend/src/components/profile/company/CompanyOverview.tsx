@@ -1,22 +1,23 @@
 import React, { useState } from "react";
 import Typography from "@material-ui/core/Typography";
 import { Theme, Grid } from "@material-ui/core";
-import BoxLayout from "../../BoxLayout";
 import { makeStyles } from "@material-ui/core/styles";
+import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import CompanyOverviewModal from "./CompanyOverviewModal";
 import { validatedLink } from "../../../utils/utils";
+import { Company } from "../../../generated/graphqlTypes";
 
 type CompanyOverviewProps = {
-  overviewInfo: any;
+  overviewInfo: Company;
   canModify?: boolean;
 };
 
 const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModify }) => {
   const { overview, headquarters, industry, website, companySize } = overviewInfo;
   const [openOverview, setOpenOverview] = useState(false);
-  const companySizeValue = COMPANY_SIZE_OPTIONS.find(entry => entry.value === companySize).label;
+  const companySizeValue = COMPANY_SIZE_OPTIONS.find((entry) => entry.value === companySize).label;
 
   return (
     <>

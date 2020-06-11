@@ -1,19 +1,18 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
 import { useQuery } from "@apollo/react-hooks";
+import Typography from "@material-ui/core/Typography";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import ThemeImage from "../components/ThemeImage";
 import AvatarIntro from "../components/profile/AvatarIntro";
-import Typography from "@material-ui/core/Typography";
 import BoxLayout from "../components/BoxLayout";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 
-interface JobPostProps
-  extends RouteComponentProps<{
-    jobId: string;
-  }> {}
+type JobPostProps = RouteComponentProps<{
+  jobId: string;
+}>;
 
 const CreateJob: React.FC<JobPostProps> = ({ jobId }) => {
   const { data, loading, error } = useQuery(JOB_WITH_COMPANY, {

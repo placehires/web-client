@@ -1,15 +1,11 @@
 import React, { useState } from "react";
 import { AppBar, Button, Theme, Typography } from "@material-ui/core";
-import withAuthentication from "../hocs/withAuthentication";
 import { makeStyles } from "@material-ui/core/styles";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
 import { alertError, alertSuccess } from "../services/notificationService";
 
-type EmailVerificationBarProps = {
-  user: any;
-};
-
-const EmailVerificationBar: React.FC<EmailVerificationBarProps> = ({ user }) => {
+const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
   const [recentlySent, setRecentlySent] = useState(false);
 
@@ -21,23 +17,23 @@ const EmailVerificationBar: React.FC<EmailVerificationBarProps> = ({ user }) => 
         setRecentlySent(true);
         setTimeout(() => setRecentlySent(false), 10000);
       })
-      .catch(_ => alertError("Oops, something went wrong"));
+      .catch((_) => alertError("Oops, something went wrong"));
   };
 
-  return (
-    user.emailVerified || (
-      <AppBar position="static" className={classes.emailBar}>
-        <Typography variant="subtitle1">Please verify your email address</Typography>
-        <Button
-          variant="contained"
-          color="primary"
-          className={classes.resendButton}
-          onClick={handleResend}
-        >
-          Resend Email
-        </Button>
-      </AppBar>
-    )
+  return user.emailVerified ? (
+    <div />
+  ) : (
+    <AppBar position="static" className={classes.emailBar}>
+      <Typography variant="subtitle1">Please verify your email address</Typography>
+      <Button
+        variant="contained"
+        color="primary"
+        className={classes.resendButton}
+        onClick={handleResend}
+      >
+        Resend Email
+      </Button>
+    </AppBar>
   );
 };
 

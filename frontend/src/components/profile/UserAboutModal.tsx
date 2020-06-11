@@ -35,7 +35,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
   const loading = aLoading || rLoading;
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async e => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     const variables = {
       id: defaultValues.id,
@@ -53,7 +53,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
         <DialogContent>
           <TextField
             value={summary}
-            onChange={e => setSummary(e.target.value)}
+            onChange={(e) => setSummary(e.target.value)}
             name="summary"
             variant="outlined"
             required

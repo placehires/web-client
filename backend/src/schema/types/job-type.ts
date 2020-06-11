@@ -1,4 +1,4 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLList } from "graphql";
+import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLList, GraphQLNonNull } from "graphql";
 import CompanyType from "./company-type";
 import Company from "../../models/company";
 
@@ -6,7 +6,7 @@ const JobType = new GraphQLObjectType({
   name: "Job",
   description: "A job posting on the platform",
   fields: () => ({
-    id: { type: GraphQLID },
+    id: { type: GraphQLNonNull(GraphQLID) },
     position: { type: GraphQLString },
     description: { type: GraphQLString },
     location: { type: GraphQLString },

@@ -38,7 +38,7 @@ const ApplicantType = new GraphQLObjectType({
   name: "Applicant",
   description: "An applicant user on the platform",
   fields: () => ({
-    id: { type: GraphQLID },
+    id: { type: GraphQLNonNull(GraphQLID) },
     avatarURL: {
       type: GraphQLString,
       resolve: async parent => {

@@ -1,11 +1,11 @@
-import { GraphQLObjectType, GraphQLList, GraphQLID, GraphQLString, GraphQLInt } from "graphql";
+import { GraphQLObjectType, GraphQLList, GraphQLID, GraphQLString, GraphQLInt, GraphQLNonNull } from "graphql";
 import { URLType } from "./custom-scalars";
 
 const CompanyType = new GraphQLObjectType({
   name: "Company",
   description: "A company on the platform",
   fields: () => ({
-    id: { type: GraphQLID },
+    id: { type: GraphQLNonNull(GraphQLID) },
     name: { type: GraphQLString },
     avatarURL: { type: GraphQLString },
     backgroundURL: { type: GraphQLString },

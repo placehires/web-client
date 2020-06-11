@@ -1,12 +1,13 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
-import BoxLayout from "../BoxLayout";
 import { Link } from "gatsby";
 import Button from "@material-ui/core/Button";
+import BoxLayout from "../BoxLayout";
+import { Job } from "../../generated/graphqlTypes";
 
 type JobPreviewProps = {
-  job: any;
+  job: Job;
 };
 
 const JobPreview: React.FC<JobPreviewProps> = ({ job: { id, position, location } }) => {
