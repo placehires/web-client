@@ -1,10 +1,9 @@
 import React from "react";
-
-import Layout from "../layout/Layout";
-import SEO from "../layout/SEO";
 import Typography from "@material-ui/core/Typography";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Grid from "@material-ui/core/Grid";
+import SEO from "../layout/SEO";
+import Layout from "../layout/Layout";
 import ToAuth from "../components/auth/ToAuth";
 
 const SignupPage = () => {

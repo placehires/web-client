@@ -1,24 +1,19 @@
-import mongoose from "mongoose";
+import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
 
-const Schema = mongoose.Schema;
-
-const companySchema = new Schema({
-  name: String,
-  avatarURL: String,
-  backgroundURL: String,
-  overview: String,
-  headquarters: String,
-  locations: {
-    type: [String],
-    default: []
-  },
-  industry: String,
-  website: String,
-  companySize: {
-    type: Number,
+const companySchema = createSchema({
+  name: Type.string(),
+  avatarURL: Type.string(),
+  backgroundURL: Type.string(),
+  overview: Type.string(),
+  headquarters: Type.string(),
+  locations: Type.array({ default: [] }).of(Type.string()),
+  industry: Type.string(),
+  website: Type.string(),
+  companySize: Type.number({
     min: 0,
     max: 5
-  }
+  })
 });
 
-export default mongoose.model("Company", companySchema);
+export type CompanyProps = ExtractProps<typeof companySchema>;
+export default typedModel("Company", companySchema);

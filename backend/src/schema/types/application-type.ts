@@ -1,4 +1,4 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString } from "graphql";
+import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLNonNull } from "graphql";
 import JobType from "./job-type";
 import ApplicantType from "./applicant-type";
 import Applicant from "../../models/applicant";
@@ -8,7 +8,7 @@ const ApplicationType = new GraphQLObjectType({
   name: "Application",
   description: "A job application sent on the platform",
   fields: () => ({
-    id: { type: GraphQLID },
+    id: { type: GraphQLNonNull(GraphQLID) },
     status: { type: GraphQLString },
     applicant: {
       type: ApplicantType,

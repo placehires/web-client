@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
+import Grid from "@material-ui/core/Grid";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import Grid from "@material-ui/core/Grid";
 import ExperiencesEditModal from "./ExperiencesEditModal";
 import ExperiencesAddModal from "./ExperiencesAddModal";
+import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
 
 type ExperiencesSectionProps = {
-  experiences: any[];
+  experiences: Experience[];
   isCurrentUser?: boolean;
-  updateExperiences: (experiences: any[]) => Promise<ExecutionResult<any>>;
+  updateExperiences: (
+    experiences: Experience[]
+  ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
   loading: boolean;
 };
 

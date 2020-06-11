@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
+import Grid from "@material-ui/core/Grid";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import Grid from "@material-ui/core/Grid";
 import EducationEditModal from "./EducationEditModal";
 import EducationAddModal from "./EducationAddModal";
+import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
 type EducationSectionProps = {
-  education: any[];
+  education: Education[];
   isCurrentUser?: boolean;
-  updateEducation: (education: any[]) => Promise<ExecutionResult<any>>;
+  updateEducation: (
+    education: Education[]
+  ) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
   loading: boolean;
 };
 

@@ -7,10 +7,10 @@ export const updateCacheAfterDelete = (
   query: DocumentNode,
   queryName: string,
   id: string,
-  variables?: object
+  variables?: Record<string, unknown>
 ) => {
   const current = cache.readQuery({ query, variables });
-  const updated = current[queryName].filter(a => a.id !== id);
+  const updated = current[queryName].filter((a) => a.id !== id);
   cache.writeQuery({
     query,
     variables,
@@ -20,7 +20,7 @@ export const updateCacheAfterDelete = (
 
 // https://stackoverflow.com/questions/46155/how-to-validate-an-email-address-in-javascript
 export const isValidEmail = (email: string) => {
-  const re = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   return re.test(email);
 };
 
@@ -42,6 +42,11 @@ export const isValidPassword = (password: string) => {
   return password.length >= 6;
 };
 
+// returns the link if it is a valid url, else return false
+export const validatedLink = (link: string) => {
+  return isValidURL(link) && link;
+};
+
 export const inBrowser = () => typeof window !== "undefined";
 
 export const handleImagePreview = (
@@ -61,7 +66,7 @@ export const handleImagePreview = (
   if (file) reader.readAsDataURL(file);
 };
 
-export const isFile = value =>
+export const isFile = (value) =>
   (typeof File !== "undefined" && value instanceof File) ||
   (typeof Blob !== "undefined" && value instanceof Blob);
 
@@ -71,11 +76,11 @@ export type LabelOptions = {
 };
 
 export const findLabel = (options: LabelOptions[], value) => {
-  const result = options.find(option => option.value === value);
+  const result = options.find((option) => option.value === value);
   return result && result.label;
 };
 
 export const separateString = (str: string, separator = ",") => {
   const whiteSpacesRegex = /^\s*$/;
-  return str.split(separator).filter(e => !whiteSpacesRegex.test(e));
+  return str.split(separator).filter((e) => !whiteSpacesRegex.test(e));
 };

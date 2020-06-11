@@ -15,7 +15,7 @@ const ModalActions: React.FC<ModalActionsProps> = ({ handleClose, loading, custo
   const classes = useStyles();
 
   return (
-    <DialogActions className={customClass ? customClass : classes.actions}>
+    <DialogActions className={customClass || classes.actions}>
       <Button onClick={handleClose} color="primary">
         Cancel
       </Button>

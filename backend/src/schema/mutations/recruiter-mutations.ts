@@ -1,10 +1,9 @@
-import { GraphQLNonNull, GraphQLID } from "graphql";
+import { GraphQLNonNull, GraphQLID, GraphQLString } from "graphql";
 import { GraphQLUpload } from "graphql-upload";
 import Recruiter from "../../models/recruiter";
 import RecruiterType from "../types/recruiter-type";
 import { updateUser } from "../../services/user-service";
 import { checkCorrectUser } from "../errors";
-import { SanitizedStringInput } from "../types/custom-scalars";
 import { uploadGraphqlFile, getUserBackgroundPath } from "../../services/storage-service";
 
 const recruiterMutations = {
@@ -14,9 +13,9 @@ const recruiterMutations = {
     args: {
       id: { type: GraphQLNonNull(GraphQLID) },
       backgroundFile: { type: GraphQLUpload },
-      firstName: { type: SanitizedStringInput },
-      lastName: { type: SanitizedStringInput },
-      summary: { type: SanitizedStringInput }
+      firstName: { type: GraphQLString },
+      lastName: { type: GraphQLString },
+      summary: { type: GraphQLString }
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, ...rest } = args;

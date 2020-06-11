@@ -13,7 +13,7 @@ type Applicant {
     education: [Education]
     experience: [Experience]
     firstName: String
-    id: ID
+    id: ID!
     jobCategories: [String]
     lastName: String
     projects: [Project]
@@ -25,7 +25,7 @@ type Applicant {
 "A job application sent on the platform"
 type Application {
     applicant: Applicant
-    id: ID
+    id: ID!
     job: Job
     status: String
 }
@@ -36,7 +36,7 @@ type Company {
     backgroundURL: String
     companySize: Int
     headquarters: String
-    id: ID
+    id: ID!
     industry: String
     locations: [String]
     name: String
@@ -64,7 +64,7 @@ type Experience {
 type Job {
     company: Company
     description: String
-    id: ID
+    id: ID!
     location: String
     position: String
     qualifications: [String]
@@ -73,7 +73,7 @@ type Job {
 
 type Mutation {
     "Create a new job"
-    createJob(description: StringType, location: StringType, position: StringType, qualifications: [StringType], skills: [StringType]): Job
+    createJob(description: String, location: String, position: String, qualifications: [String], skills: [String]): Job
     "Update the read status of a notification to true"
     readNotification(id: ID!): Notification
     "Remove application, used when applicant decides not to send the application"
@@ -81,15 +81,15 @@ type Mutation {
     "Send application, change application status to under review"
     sendApplication(id: ID!): Application
     "Update a specific applicant user profile details"
-    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: StringType, id: ID!, jobCategories: [StringType], lastName: StringType, projects: [ProjectInput], skills: [StringType], summary: StringType): Applicant
+    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: String, id: ID!, jobCategories: [String], lastName: String, projects: [ProjectInput], skills: [String], summary: String): Applicant
     "Update application status accordingly"
     updateApplicationStatus(id: ID!, status: String): Application
     "Update a company's profile details"
-    updateCompany(avatarFile: Upload, backgroundFile: Upload, companySize: Int, headquarters: StringType, id: ID!, industry: StringType, locations: [StringType], name: StringType, overview: StringType, website: URL): Company
+    updateCompany(avatarFile: Upload, backgroundFile: Upload, companySize: Int, headquarters: String, id: ID!, industry: String, locations: [String], name: String, overview: String, website: URL): Company
     "Update the details of a specific job posting"
-    updateJob(description: StringType, id: ID!, location: StringType, position: StringType, qualifications: [StringType], skills: [StringType]): Job
+    updateJob(description: String, id: ID!, location: String, position: String, qualifications: [String], skills: [String]): Job
     "Update the profile details of a specific recruiter user"
-    updateRecruiter(backgroundFile: Upload, firstName: StringType, id: ID!, lastName: StringType, summary: StringType): Recruiter
+    updateRecruiter(backgroundFile: Upload, firstName: String, id: ID!, lastName: String, summary: String): Recruiter
     "Update seeking status of an applicant"
     updateSeekingStatus(seeking: Boolean!): Applicant
 }
@@ -97,7 +97,7 @@ type Mutation {
 "A notification sent on the platform"
 type Notification {
     createdAt: Date
-    id: ID
+    id: ID!
     message: String
     read: Boolean
     receiver: String
@@ -139,7 +139,7 @@ type Recruiter {
     company: Company
     companyId: String
     firstName: String
-    id: ID
+    id: ID!
     lastName: String
     summary: String
 }
@@ -151,25 +151,25 @@ type Subscription {
 
 "User's education details"
 input EducationInput {
-    degree: StringType!
+    degree: String!
     endYear: Int!
-    institution: StringType!
+    institution: String!
     startYear: Int!
 }
 
 "User's work experience details"
 input ExperienceInput {
-    companyName: StringType!
-    description: StringType!
+    companyName: String!
+    description: String!
     endDate: Date
     startDate: Date!
 }
 
 "User's project details"
 input ProjectInput {
-    description: StringType!
+    description: String!
     link: URL
-    name: StringType!
+    name: String!
 }
 
 
@@ -181,6 +181,3 @@ scalar URL
 
 "The `Upload` scalar type represents a file upload."
 scalar Upload
-
-"A normal String type"
-scalar StringType

@@ -1,15 +1,15 @@
 import React, { Component } from "react";
 import GlobalContext, { GlobalState } from "../contexts/GlobalContext";
+import {RouteComponentProps} from "@reach/router";
 
-const withGlobalContextProvider = (WrappedComponent: React.ComponentType) => {
-  return class extends Component {
-    constructor(props) {
+const withGlobalContextProvider = <P extends RouteComponentProps>(WrappedComponent: React.ComponentType<P>) => {
+  return class WithGlobalContextProvider extends Component<P, GlobalState> {
+    constructor(props: P) {
       super(props);
-      this.state = {};
     }
 
     updateState = (newState: Partial<GlobalState>): Promise<GlobalState> => {
-      return new Promise(resolve => {
+      return new Promise((resolve) => {
         this.setState(
           {
             ...this.state,

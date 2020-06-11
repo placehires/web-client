@@ -2,10 +2,14 @@ import React, { useRef, useState } from "react";
 import { Avatar, IconButton, Switch } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";
-import { handleImagePreview } from "../../utils/utils";
 import { useMutation } from "@apollo/react-hooks";
+import { handleImagePreview } from "../../utils/utils";
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
 import { alertSuccess } from "../../services/notificationService";
+import {
+  UpdateSeekingStatusMutation,
+  UpdateSeekingStatusMutationVariables
+} from "../../generated/graphqlTypes";
 
 type AvatarIntroProps = {
   avatarURL: string;
@@ -27,11 +31,14 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const classes = useStyles({ setAvatar, avatarURL });
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
-  const [updateSeeking] = useMutation(UPDATE_SEEKING_STATUS);
+  const [updateSeeking] = useMutation<
+    UpdateSeekingStatusMutation,
+    UpdateSeekingStatusMutationVariables
+  >(UPDATE_SEEKING_STATUS);
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
-  const handleSeekingClick = e => {
+  const handleSeekingClick = (e) => {
     const checked = e.target.checked;
     updateSeeking({ variables: { seeking: checked } }).then(() =>
       checked
@@ -43,18 +50,14 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   return (
     <div className={classes.header}>
       <IconButton className={classes.avatarWrapper} onClick={handleClick}>
-        <Avatar
-          src={avatarPreview ? avatarPreview : avatarURL}
-          className={classes.avatar}
-          variant={variant}
-        />
+        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant} />
       </IconButton>
       <input
         hidden
         ref={avatarInput}
         type="file"
         accept="image/*"
-        onChange={e => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
+        onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
       <div className={classes.actionArea}>
         {seekingSwitch && (
@@ -81,7 +84,7 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
     justifyContent: "center",
     height: 100
   },
-  avatarWrapper: props => ({
+  avatarWrapper: (props) => ({
     padding: 0,
     position: "relative",
     top: -120,

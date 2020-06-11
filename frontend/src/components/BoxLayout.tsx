@@ -31,7 +31,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
       padding: 0
     }
   },
-  paper: props => ({
+  paper: (props) => ({
     padding: props.withoutPadding ? 0 : theme.spacing(3)
   })
 }));

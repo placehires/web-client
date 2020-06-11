@@ -7,12 +7,13 @@ import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
 import ModalActions from "../../ModalActions";
+import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 
 type ProjectsEditModalProps = {
-  defaultProjects: any[];
+  defaultProjects: Project[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  onSave: (projects: any[]) => Promise<ExecutionResult<any>>;
+  onSave: (projects: Project[]) => Promise<ExecutionResult<UpdateApplicantProjectsMutation>>;
   loading;
 };
 
@@ -30,18 +31,18 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
 
   const handleClose = () => setOpen(false);
 
-  //to reset the changes if not saved
+  // to reset the changes if not saved
   const handleCancel = () => {
     setOpen(false);
     setProjects(defaultProjects);
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave(projects).then(handleClose);
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setProjects(projects.filter((v, i) => index !== i));
   };
 
@@ -79,7 +80,6 @@ const ProjectRow = ({ project, onDelete }) => {
   );
 };
 
-// @ts-ignore
 const useStyles = makeStyles((theme: Theme) => ({
   project: {
     position: "relative",
@@ -89,8 +89,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     borderTop: "1px solid rgba(0, 0, 0, 0.18)"
   },
   projects: {
-    maxHeight: 550,
-    overflowY: "overlay"
+    maxHeight: 550
   },
   title: {
     flexGrow: 1

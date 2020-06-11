@@ -30,11 +30,19 @@ import {
 import useForceUpdate from "../hooks/useForceUpdate";
 import { RECRUITER_ROLE } from "../utils/constants";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import {
+  NotificationsQuery,
+  NotificationsQueryVariables,
+  ReadNotificationsMutation,
+  ReadNotificationsMutationVariables,
+  SubscribeNotificationsSubscription,
+  SubscribeNotificationsSubscriptionVariables
+} from "../generated/graphqlTypes";
 
-const computeBadgeCount = data => {
+const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
   if (data && data.notifications) {
-    data.notifications.forEach(notification => {
+    data.notifications.forEach((notification) => {
       if (!notification.read) count++;
     });
   }
@@ -46,25 +54,34 @@ type MenuOptions = "profile" | "notifications";
 const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
-  const { data, loading } = useQuery(NOTIFICATIONS, {
-    variables: { receiver: user.uid }
-  });
+  const { data, loading } = useQuery<NotificationsQuery, NotificationsQueryVariables>(
+    NOTIFICATIONS,
+    {
+      variables: { receiver: user.uid }
+    }
+  );
   const forceUpdate = useForceUpdate();
-  const [readNotification] = useMutation(READ_NOTIFICATION);
+  const [readNotification] = useMutation<
+    ReadNotificationsMutation,
+    ReadNotificationsMutationVariables
+  >(READ_NOTIFICATION);
   const notificationBadgeCount = computeBadgeCount(data);
   const classes = useStyles();
 
-  useSubscription(SUBSCRIBE_NOTIFICATIONS, {
-    variables: { receiver: user.uid },
-    onSubscriptionData: ({ subscriptionData }) => {
-      addNotification(user.uid, subscriptionData.data.notificationAdded);
-      forceUpdate(); // needed because of bug when updating apollo cache
+  useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(
+    SUBSCRIBE_NOTIFICATIONS,
+    {
+      variables: { receiver: user.uid },
+      onSubscriptionData: ({ subscriptionData }) => {
+        addNotification(subscriptionData.data.notificationAdded);
+        forceUpdate(); // needed because of bug when updating apollo cache
+      }
     }
-  });
+  );
 
   const handleAnchorClose = () => setAnchorEl(null);
 
-  const handleOpenOptions = (e, option: MenuOptions) => {
+  const handleOpenOptions = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, option: MenuOptions) => {
     setOpenMenu(option);
     setAnchorEl(e.currentTarget);
   };
@@ -129,12 +146,12 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
       >
         <Work />
       </IconButton>
-      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "notifications")}>
+      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "notifications")}>
         <Badge badgeContent={notificationBadgeCount} color="secondary" className={classes.badge}>
           <Notifications />
         </Badge>
       </IconButton>
-      <IconButton color="inherit" edge="end" onClick={e => handleOpenOptions(e, "profile")}>
+      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "profile")}>
         <Avatar src={user.photoURL} className={classes.avatar} />
       </IconButton>
       <Menu

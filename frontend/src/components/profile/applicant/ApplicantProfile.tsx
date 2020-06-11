@@ -3,18 +3,36 @@ import { useMutation } from "@apollo/react-hooks";
 import GeneralUserInfo from "../GeneralUserInfo";
 import SkillsSection from "../../SkillsSection";
 import ExperiencesSection from "./ExperiencesSection";
-import { UPDATE_SKILLS, UPDATE_EXPERIENCES } from "../../../apollo/operations/applicantOperations";
+import {
+  UPDATE_APPLICANT_SKILLS,
+  UPDATE_APPLICANT_EXPERIENCES
+} from "../../../apollo/operations/applicantOperations";
+import {
+  Applicant,
+  Experience,
+  UpdateApplicantExperiencesMutation,
+  UpdateApplicantExperiencesMutationVariables,
+  UpdateApplicantSkillsMutation,
+  UpdateApplicantSkillsMutationVariables
+} from "../../../generated/graphqlTypes";
+import { AuthUser } from "../../../contexts/AuthUserContext";
 
 type ApplicantProfileProps = {
   uid: string;
-  user: any;
-  applicant: any;
+  user: AuthUser;
+  applicant: Applicant;
 };
 
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const isCurrentUser = user.uid == uid;
-  const [updateSkills, { loading: loadingSkills }] = useMutation(UPDATE_SKILLS);
-  const [updateExperiences, { loading: loadingExperiences }] = useMutation(UPDATE_EXPERIENCES);
+  const [updateSkills, { loading: loadingSkills }] = useMutation<
+    UpdateApplicantSkillsMutation,
+    UpdateApplicantSkillsMutationVariables
+  >(UPDATE_APPLICANT_SKILLS);
+  const [updateExperiences, { loading: loadingExperiences }] = useMutation<
+    UpdateApplicantExperiencesMutation,
+    UpdateApplicantExperiencesMutationVariables
+  >(UPDATE_APPLICANT_EXPERIENCES);
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
@@ -25,7 +43,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     });
   };
 
-  const handleExperienceUpdate = (experience: any[]) => {
+  const handleExperienceUpdate = (experience: Experience[]) => {
     return updateExperiences({
       variables: {
         id: uid,
