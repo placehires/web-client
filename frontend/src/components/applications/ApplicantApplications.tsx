@@ -6,9 +6,10 @@ import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOpera
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./ApplicantApplicationPreivew";
 import BoxLayout from "../BoxLayout";
+import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 
 const ApplicantApplications = () => {
-  const { data, loading, error } = useQuery(APPLICANT_APPLICATIONS);
+  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
@@ -27,7 +28,7 @@ const ApplicantApplications = () => {
           </Typography>
         </BoxLayout>
       ) : (
-        data.applicantApplications.map(application => (
+        data.applicantApplications.map((application) => (
           <ApplicationPreview application={application} key={application.id} />
         ))
       )}

@@ -1,11 +1,10 @@
 import React from "react";
 import { useStaticQuery, graphql } from "gatsby";
-import Header from "./Header";
-import SEO from "./SEO";
-import Footer from "./Footer";
 import Container from "@material-ui/core/Container";
 import { Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/styles";
+import Header from "./Header";
+import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
 
 type LayoutProps = {
@@ -34,7 +33,7 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
       <Container component="div" maxWidth="lg" className={`${classes.body} ${bodyClassName}`}>
         <main>{children}</main>
-        {/*<Footer />*/}
+        {/* <Footer /> */}
       </Container>
     </>
   );

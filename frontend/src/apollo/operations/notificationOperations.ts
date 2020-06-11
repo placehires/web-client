@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 import { NOTIFICATION_FIELDS } from "../fragments";
 
 export const NOTIFICATIONS = gql`
-  query($receiver: ID!) {
+  query Notifications($receiver: ID!) {
     notifications(receiver: $receiver) {
       ...notificationFields
     }
@@ -11,7 +11,7 @@ export const NOTIFICATIONS = gql`
 `;
 
 export const READ_NOTIFICATION = gql`
-  mutation($id: ID!) {
+  mutation ReadNotifications($id: ID!) {
     readNotification(id: $id) {
       id
       read
@@ -20,7 +20,7 @@ export const READ_NOTIFICATION = gql`
 `;
 
 export const SUBSCRIBE_NOTIFICATIONS = gql`
-  subscription($receiver: ID!) {
+  subscription SubscribeNotifications($receiver: ID!) {
     notificationAdded(receiver: $receiver) {
       ...notificationFields
     }

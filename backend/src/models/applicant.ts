@@ -1,64 +1,44 @@
-import mongoose from "mongoose";
+import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
 
-const Schema = mongoose.Schema;
-
-const experienceSchema = new Schema({
-  companyName: String,
-  description: String,
-  startDate: Date,
-  endDate: Date
+const experienceSchema = createSchema({
+  companyName: Type.string(),
+  description: Type.string(),
+  startDate: Type.date(),
+  endDate: Type.date()
 });
 
-const projectSchema = new Schema({
-  name: String,
-  description: String,
-  link: String
+const projectSchema = createSchema({
+  name: Type.string(),
+  description: Type.string(),
+  link: Type.string()
 });
 
-const educationSchema = new Schema({
-  institution: String,
-  degree: String,
-  startYear: {
-    type: Number,
+const educationSchema = createSchema({
+  institution: Type.string(),
+  degree: Type.string(),
+  startYear: Type.number({
     min: 1980,
     max: 2040
-  },
-  endYear: {
-    type: Number,
+  }),
+  endYear: Type.number({
     min: 1980,
     max: 2040
-  }
+  })
 });
 
-const applicantSchema = new Schema({
-  _id: String,
-  backgroundURL: String,
-  firstName: String,
-  lastName: String,
-  seeking: {
-    type: Boolean,
-    default: false
-  },
-  summary: String,
-  experience: {
-    type: [experienceSchema],
-    default: []
-  },
-  projects: {
-    type: [projectSchema],
-    default: []
-  },
-  education: {
-    type: [educationSchema]
-  },
-  skills: {
-    type: [String],
-    default: []
-  },
-  jobCategories: {
-    type: [String],
-    default: []
-  }
+const applicantSchema = createSchema({
+  _id: Type.string(),
+  backgroundURL: Type.string(),
+  firstName: Type.string(),
+  lastName: Type.string(),
+  seeking: Type.boolean({ default: false }),
+  summary: Type.string(),
+  experience: Type.array({ default: [] }).of(experienceSchema),
+  projects: Type.array({ default: [] }).of(projectSchema),
+  education: Type.array({ default: [] }).of(educationSchema),
+  skills: Type.array({ default: [] }).of(Type.string()),
+  jobCategories: Type.array({ default: [] }).of(Type.string())
 });
 
-export default mongoose.model("Applicant", applicantSchema);
+export type ApplicantProps = ExtractProps<typeof applicantSchema>;
+export default typedModel("Applicant", applicantSchema);

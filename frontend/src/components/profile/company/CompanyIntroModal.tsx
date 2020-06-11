@@ -8,22 +8,30 @@ import ThemeImage from "../../ThemeImage";
 import ModalActions from "../../ModalActions";
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
 import AvatarIntro from "../AvatarIntro";
+import {
+  Company,
+  UpdateCompanyMutation,
+  UpdateCompanyMutationVariables
+} from "../../../generated/graphqlTypes";
 
 type CompanyIntroModalProps = {
-  defaultValues: any;
+  defaultValues: Company;
   open: boolean;
   setOpen: (open: boolean) => void;
 };
 
 const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, open, setOpen }) => {
   const [name, setName] = useState(defaultValues.name);
-  const [avatar, setAvatar] = useState(undefined);
-  const [background, setBackground] = useState(undefined);
-  const [updateCompany, { loading }] = useMutation(UPDATE_COMPANY);
+  const [avatar, setAvatar] = useState<File>(undefined);
+  const [background, setBackground] = useState<File>(undefined);
+  const [updateCompany, { loading }] = useMutation<
+    UpdateCompanyMutation,
+    UpdateCompanyMutationVariables
+  >(UPDATE_COMPANY);
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     updateCompany({
       variables: {
@@ -44,7 +52,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
         <DialogContent>
           <TextField
             value={name}
-            onChange={e => setName(e.target.value)}
+            onChange={(e) => setName(e.target.value)}
             name="firstName"
             variant="outlined"
             required

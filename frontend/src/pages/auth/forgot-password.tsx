@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Helmet from "react-helmet";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
+import { Container, Typography } from "@material-ui/core";
 import TextField from "@material-ui/core/TextField";
+import { navigate } from "gatsby";
 import LoadingButton from "../../components/LoadingButton";
 import { useNoAuth } from "../../hooks/authHooks";
 import { sendPasswordResetLink } from "../../services/authService";
 import { alertError, alertSuccess } from "../../services/notificationService";
-import { navigate } from "gatsby";
 
 const PersonalAuth = () => {
   const classes = useStyles();
@@ -16,7 +16,7 @@ const PersonalAuth = () => {
   const [errorEmail, setErrorEmail] = useState(false);
   useNoAuth();
 
-  const onSubmit = async e => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     try {
@@ -53,7 +53,7 @@ const PersonalAuth = () => {
             required
             autoFocus
             value={email}
-            onChange={e => setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             variant="outlined"
             fullWidth
             label="Email Address"

@@ -10,12 +10,12 @@ export const APPLICANT = gql`
   ${APPLICANT_FIELDS}
 `;
 
-export const UPDATE_INTRO = gql`
-  mutation UpdateApplicant(
+export const UPDATE_APPLICANT_INTRO = gql`
+  mutation UpdateApplicantIntro(
     $id: ID!
-    $firstName: StringType
-    $lastName: StringType
-    $summary: StringType
+    $firstName: String
+    $lastName: String
+    $summary: String
     $backgroundFile: Upload
   ) {
     updateApplicant(
@@ -35,8 +35,8 @@ export const UPDATE_INTRO = gql`
   }
 `;
 
-export const UPDATE_SKILLS = gql`
-  mutation UpdateApplicantSkills($id: ID!, $skills: [StringType]) {
+export const UPDATE_APPLICANT_SKILLS = gql`
+  mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
     updateApplicant(id: $id, skills: $skills) {
       id
       skills
@@ -44,7 +44,7 @@ export const UPDATE_SKILLS = gql`
   }
 `;
 
-export const UPDATE_EXPERIENCES = gql`
+export const UPDATE_APPLICANT_EXPERIENCES = gql`
   mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
     updateApplicant(id: $id, experience: $experience) {
       id
@@ -58,7 +58,7 @@ export const UPDATE_EXPERIENCES = gql`
   }
 `;
 
-export const UPDATE_PROJECTS = gql`
+export const UPDATE_APPLICANT_PROJECTS = gql`
   mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
     updateApplicant(id: $id, projects: $projects) {
       id
@@ -71,7 +71,7 @@ export const UPDATE_PROJECTS = gql`
   }
 `;
 
-export const UPDATE_EDUCATION = gql`
+export const UPDATE_APPLICANT_EDUCATION = gql`
   mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
     updateApplicant(id: $id, education: $education) {
       id

@@ -4,11 +4,17 @@ import { Grid, TextField, Dialog, DialogContent, DialogTitle } from "@material-u
 import { updateProfileImage } from "../../services/authService";
 import ThemeImage from "../ThemeImage";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
-import { UPDATE_INTRO } from "../../apollo/operations/applicantOperations";
+import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import ModalActions from "../ModalActions";
 import AvatarIntro from "./AvatarIntro";
+import {
+  UpdateApplicantIntroMutation,
+  UpdateApplicantIntroMutationVariables,
+  UpdateRecruiterMutation,
+  UpdateRecruiterMutationVariables
+} from "../../generated/graphqlTypes";
 
 interface UserIntroModalProps extends AuthInjectedProps {
   defaultValues: any;
@@ -19,16 +25,21 @@ interface UserIntroModalProps extends AuthInjectedProps {
 const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);
   const [lastName, setLastName] = useState(defaultValues.lastName);
-  const [avatar, setAvatar] = useState(null);
-  const [background, setBackground] = useState(null);
+  const [avatar, setAvatar] = useState<File>(null);
+  const [background, setBackground] = useState<File>(null);
   const [loading, setLoading] = useState(false);
-  const [updateRecruiter] = useMutation(UPDATE_RECRUITER);
-  const [updateApplicant] = useMutation(UPDATE_INTRO);
+  const [updateRecruiter] = useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(
+    UPDATE_RECRUITER
+  );
+  const [updateApplicant] = useMutation<
+    UpdateApplicantIntroMutation,
+    UpdateApplicantIntroMutationVariables
+  >(UPDATE_APPLICANT_INTRO);
   const isApplicant = user.role == APPLICANT_ROLE;
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async e => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     setLoading(true);
     if (avatar) await updateProfileImage(avatar);
@@ -55,7 +66,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             <Grid item xs={12} sm={6}>
               <TextField
                 value={firstName}
-                onChange={e => setFirstName(e.target.value)}
+                onChange={(e) => setFirstName(e.target.value)}
                 autoComplete="given-name"
                 name="firstName"
                 variant="outlined"
@@ -67,7 +78,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             <Grid item xs={12} sm={6}>
               <TextField
                 value={lastName}
-                onChange={e => setLastName(e.target.value)}
+                onChange={(e) => setLastName(e.target.value)}
                 variant="outlined"
                 required
                 fullWidth

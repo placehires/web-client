@@ -16,11 +16,11 @@ const start = () => {
   // set up job queue for background jobs, includes match applicants, notify recruiter
   const jobQueue = new Queue(BACKGROUND_WORK, REDIS_URL);
   jobQueue.process(MATCH_APPLICANTS, async (job, done) => {
-    await matchApplicants(job.data.jobPosting);
+    await matchApplicants(job.data);
     done();
   });
   jobQueue.process(NOTIFY_RECRUITER, async (job, done) => {
-    await notifyRecruiter(job.data.application);
+    await notifyRecruiter(job.data);
     done();
   });
 };

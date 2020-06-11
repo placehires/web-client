@@ -16,20 +16,20 @@ const ThemeImage: React.FC<ThemeImageProps> = ({ imageLink, setImage }) => {
 
   return (
     <div className={classes.defaultThemeImg} onClick={handleClick}>
-      <img src={themePreview ? themePreview : imageLink} className={classes.themeImg} alt="" />
+      <img src={themePreview || imageLink} className={classes.themeImg} alt="" />
       <input
         hidden
         ref={themeInput}
         type="file"
         accept="image/*"
-        onChange={e => handleImagePreview(e.target.files[0], setImage, setThemePreview)}
+        onChange={(e) => handleImagePreview(e.target.files[0], setImage, setThemePreview)}
       />
     </div>
   );
 };
 
 const useStyles = makeStyles<Theme, ThemeImageProps>(() => ({
-  defaultThemeImg: props => ({
+  defaultThemeImg: (props) => ({
     position: "relative",
     width: "100%",
     height: 250,

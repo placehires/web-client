@@ -4,20 +4,26 @@ import Applicant from "../models/applicant";
 import Recruiter from "../models/recruiter";
 import Company from "../models/company";
 import { isAuthenticated } from "../middleware/auth-middleware";
-import { sanitizedCheck, bodyCheck } from "../middleware/validation-middleware";
+import { bodyCheck } from "../middleware/validation-middleware";
 import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
 import { getFirstName, getLastName } from "../utils/utils";
 
 const router = AsyncRouter();
 
 // applicant sign up
-router.post("/applicants/signup",
-  sanitizedCheck(["email", "password"], ["firstName", "lastName"]),
+router.post(
+  "/applicants/signup",
+  bodyCheck(["email", "password", "firstName", "lastName"]),
   async (req, res) => {
     const { email, password, firstName, lastName } = req.body;
     try {
-      const newUser = await userService.createUser(email, password, `${firstName} ${lastName}`, APPLICANT_ROLE);
-      await Applicant.create({ _id: newUser.uid, firstName, lastName });
+      const newUser = await userService.createUser(
+        email,
+        password,
+        `${firstName} ${lastName}`,
+        APPLICANT_ROLE
+      );
+      await new Applicant({ _id: newUser.uid, firstName, lastName }).save();
       res.send(newUser);
       userService.sendEmailVerification(email, firstName);
     } catch (err) {
@@ -33,36 +39,44 @@ router.post("/applicants/signup",
 );
 
 // create profile for applicant (used with third party sign up)
-router.post("/applicants/profile",
-  bodyCheck(["uid"]),
-  async (req, res) => {
-    const { uid } = req.body;
-    try {
-      const { email, displayName, emailVerified } = await userService.getUser(uid);
-      const firstName = getFirstName(displayName);
-      const [, profile] = await Promise.all([
-        userService.setRole(uid, APPLICANT_ROLE),
-        Applicant.create({ _id: uid, firstName, lastName: getLastName(displayName) }
-        )]);
-      if (!emailVerified) userService.sendEmailVerification(email, firstName);
-      res.send(profile);
-    } catch (err) {
-      if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
-      else if (err.code === 11000) res.boom.conflict();
-      else res.boom.internal();
-    }
+router.post("/applicants/profile", bodyCheck(["uid"]), async (req, res) => {
+  const { uid } = req.body;
+  try {
+    const { email, displayName, emailVerified } = await userService.getUser(uid);
+    const firstName = getFirstName(displayName);
+    const [, profile] = await Promise.all([
+      userService.setRole(uid, APPLICANT_ROLE),
+      new Applicant({ _id: uid, firstName, lastName: getLastName(displayName) }).save()
+    ]);
+    if (!emailVerified) userService.sendEmailVerification(email, firstName);
+    res.send(profile);
+  } catch (err) {
+    if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
+    else if (err.code === 11000) res.boom.conflict();
+    else res.boom.internal();
   }
-);
+});
 
 // recruiter sign up
-router.post("/recruiters/signup",
-  sanitizedCheck(["email", "password", "companySize"], ["firstName", "lastName", "companyName"]),
+router.post(
+  "/recruiters/signup",
+  bodyCheck(["email", "password", "companySize", "firstName", "lastName", "companyName"]),
   async (req, res) => {
     const { email, password, firstName, lastName, companyName, companySize } = req.body;
     try {
-      const newUser = await userService.createUser(email, password, `${firstName} ${lastName}`, RECRUITER_ROLE);
-      const newCompany = await Company.create({ name: companyName, companySize });
-      await Recruiter.create({ _id: newUser.uid, firstName, lastName, companyId: newCompany._id });
+      const newUser = await userService.createUser(
+        email,
+        password,
+        `${firstName} ${lastName}`,
+        RECRUITER_ROLE
+      );
+      const newCompany = await new Company({ name: companyName, companySize }).save();
+      await new Recruiter({
+        _id: newUser.uid,
+        firstName,
+        lastName,
+        companyId: newCompany._id
+      }).save();
       res.send(newUser);
       userService.sendEmailVerification(email, firstName);
     } catch (err) {

@@ -1,18 +1,17 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import { useQuery } from "@apollo/react-hooks";
-import BoxLayout from "../components/BoxLayout";
-import LoadingComponent from "../components/LoadingComponent";
 import Box from "@material-ui/core/Box";
 import { RouteComponentProps } from "@reach/router";
+import BoxLayout from "../components/BoxLayout";
+import LoadingComponent from "../components/LoadingComponent";
 import { RECRUITER_APPLICATIONS } from "../apollo/operations/applicationOperations";
 import ApplicationPreview from "../components/applications/RecruiterApplicationPreview";
 import { JOB_BASIC } from "../apollo/operations/jobOperations";
 
-interface JobApplicationsProps
-  extends RouteComponentProps<{
-    jobId: string;
-  }> {}
+type JobApplicationsProps = RouteComponentProps<{
+  jobId: string;
+}>;
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
   const {
@@ -45,7 +44,7 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
           </Typography>
         </BoxLayout>
       ) : (
-        applicationsData.recruiterApplications.map(application => (
+        applicationsData.recruiterApplications.map((application) => (
           <ApplicationPreview application={application} key={application.id} />
         ))
       )}

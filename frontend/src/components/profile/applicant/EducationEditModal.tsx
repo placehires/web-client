@@ -7,13 +7,14 @@ import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
 import ModalActions from "../../ModalActions";
+import { UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
 type EducationEditModalProps = {
   defaultEducation: any[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  onSave: (education: any[]) => Promise<ExecutionResult<any>>;
-  loading;
+  onSave: (education: any[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
+  loading: boolean;
 };
 
 const EducationEditModal: React.FC<EducationEditModalProps> = ({
@@ -30,18 +31,18 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
 
   const handleClose = () => setOpen(false);
 
-  //to reset the changes if not saved
+  // to reset the changes if not saved
   const handleCancel = () => {
     setOpen(false);
     setEducation(defaultEducation);
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave(education).then(handleClose);
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setEducation(education.filter((v, i) => index !== i));
   };
 
@@ -70,7 +71,7 @@ const EducationRow = ({ education, onDelete }) => {
   return (
     <div className={classes.edu}>
       <Typography variant="subtitle1" className={classes.title} color="primary">
-        <strong>{education.degree + " from" + education.institution}</strong>
+        <strong>{`${education.degree} from${education.institution}`}</strong>
       </Typography>
       <IconButton onClick={onDelete}>
         <DeleteIcon />
@@ -79,7 +80,6 @@ const EducationRow = ({ education, onDelete }) => {
   );
 };
 
-// @ts-ignore
 const useStyles = makeStyles((theme: Theme) => ({
   edu: {
     position: "relative",

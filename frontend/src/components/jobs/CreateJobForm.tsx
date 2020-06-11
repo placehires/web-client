@@ -8,6 +8,7 @@ import { CREATE_JOB } from "../../apollo/operations/jobOperations";
 import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";
 import { separateString } from "../../utils/utils";
+import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
 
 const CreateJobForm = () => {
   const classes = useStyles();
@@ -15,13 +16,15 @@ const CreateJobForm = () => {
   const [qualificationsError, setQualificationsError] = useState("");
   const [skillsError, setSkillsError] = useState("");
 
-  const [createJob, { loading }] = useMutation(CREATE_JOB);
+  const [createJob, { loading }] = useMutation<CreateJobMutation, CreateJobMutationVariables>(
+    CREATE_JOB
+  );
 
-  const handleFormChange = e => {
+  const handleFormChange = (e) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const { position, location, description } = formValues;
     const qualifications = separateString(formValues.qualifications, "\n");
@@ -29,18 +32,20 @@ const CreateJobForm = () => {
     if (!skills.length) {
       setFormValues({ ...formValues, skills: "" });
       return setSkillsError("Please provide some skills");
-    } else setSkillsError("");
+    }
+    setSkillsError("");
     if (!qualifications.length) {
       setFormValues({ ...formValues, qualifications: "" });
       return setQualificationsError("Please provide some qualifications");
-    } else setQualificationsError("");
+    }
+    setQualificationsError("");
     const result = await createJob({
       variables: {
-        position: position,
-        description: description,
-        location: location,
-        qualifications: qualifications,
-        skills: skills
+        position,
+        description,
+        location,
+        qualifications,
+        skills
       }
     });
     navigate(`/app/jobs/${result.data.createJob.id}`);

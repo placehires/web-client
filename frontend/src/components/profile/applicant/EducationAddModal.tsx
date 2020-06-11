@@ -3,20 +3,18 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
-import ModalActions from "../../ModalActions";
 import { Grid, TextField } from "@material-ui/core";
 import DialogContent from "@material-ui/core/DialogContent";
-import DeleteIcon from "@material-ui/icons/Delete";
-import { Typography } from "@material-ui/core";
-import IconButton from "@material-ui/core/IconButton";
 import Box from "@material-ui/core/Box";
+import ModalActions from "../../ModalActions";
+import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
 type EducationAddModalProps = {
-  existingEducation: any[];
+  existingEducation: Education[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  onSave: (education: any[]) => Promise<ExecutionResult<any>>;
-  loading;
+  onSave: (education: Education[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
+  loading: boolean;
 };
 
 const EducationAddModal: React.FC<EducationAddModalProps> = ({
@@ -38,15 +36,15 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     setOpen(false);
   };
 
-  const handleAddEducation = e => {
+  const handleAddEducation = (e) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (!inputErrors()) {
         setAddedEducation([
           ...addedEducation,
           {
-            institution: institution,
-            degree: degree,
+            institution,
+            degree,
             startYear: parseInt(startYear),
             endYear: parseInt(endYear)
           }
@@ -68,7 +66,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = e => {
+  const handleUpdate = (e) => {
     e.preventDefault();
     onSave([...existingEducation, ...addedEducation]).then(() => {
       setAddedEducation([]);
@@ -76,7 +74,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     });
   };
 
-  const handleDelete = index => {
+  const handleDelete = (index) => {
     setAddedEducation(addedEducation.filter((v, i) => index !== i));
   };
 
@@ -89,7 +87,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={institution}
-                onChange={e => setInstitution(e.target.value)}
+                onChange={(e) => setInstitution(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Institution"
@@ -99,7 +97,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             <Grid item xs={12} sm={12}>
               <TextField
                 value={degree}
-                onChange={e => setDegree(e.target.value)}
+                onChange={(e) => setDegree(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Degree"
@@ -109,7 +107,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             <Grid item xs={12} sm={6}>
               <TextField
                 value={startYear}
-                onChange={e => setStartYear(e.target.value)}
+                onChange={(e) => setStartYear(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="Start Year"
@@ -119,7 +117,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             <Grid item xs={12} sm={6}>
               <TextField
                 value={endYear}
-                onChange={e => setEndYear(e.target.value)}
+                onChange={(e) => setEndYear(e.target.value)}
                 variant="outlined"
                 fullWidth
                 label="End Year"
@@ -131,7 +129,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
           <Box display="flex" flexWrap="wrap" className={classes.education}>
             {addedEducation.map((edu, index) => (
               <Box className={classes.edu} onClick={() => handleDelete(index)} key={index}>
-                {edu.institution},{" " + edu.degree},{" " + edu.startYear + " to " + edu.endYear}
+                {edu.institution},{` ${edu.degree}`},{` ${edu.startYear} to ${edu.endYear}`}
               </Box>
             ))}
           </Box>
@@ -146,7 +144,6 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
   );
 };
 
-// @ts-ignore
 const useStyles = makeStyles((theme: Theme) => ({
   education: {
     margin: "10px 0 2px"

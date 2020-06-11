@@ -1,9 +1,9 @@
-import { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean } from "graphql";
+import { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean, GraphQLString } from "graphql";
 import { GraphQLUpload } from "graphql-upload";
 import uniq from "lodash/uniq";
 import Applicant from "../../models/applicant";
 import ApplicantType from "../types/applicant-type";
-import { DateType, SanitizedStringInput } from "../types/custom-scalars";
+import { DateType } from "../types/custom-scalars";
 import * as userService from "../../services/user-service";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import { URLType } from "../types/custom-scalars";
@@ -14,8 +14,8 @@ const ExperienceInputType = new GraphQLInputObjectType({
   description: "User's work experience details",
   name: "ExperienceInput",
   fields: () => ({
-    companyName: { type: GraphQLNonNull(SanitizedStringInput) },
-    description: { type: GraphQLNonNull(SanitizedStringInput) },
+    companyName: { type: GraphQLNonNull(GraphQLString) },
+    description: { type: GraphQLNonNull(GraphQLString) },
     startDate: { type: GraphQLNonNull(DateType) },
     endDate: { type: DateType }
   })
@@ -25,8 +25,8 @@ const ProjectInputType = new GraphQLInputObjectType({
   description: "User's project details",
   name: "ProjectInput",
   fields: () => ({
-    name: { type: GraphQLNonNull(SanitizedStringInput) },
-    description: { type: GraphQLNonNull(SanitizedStringInput) },
+    name: { type: GraphQLNonNull(GraphQLString) },
+    description: { type: GraphQLNonNull(GraphQLString) },
     link: { type: URLType }
   })
 });
@@ -35,8 +35,8 @@ const EducationInputType = new GraphQLInputObjectType({
   description: "User's education details",
   name: "EducationInput",
   fields: () => ({
-    institution: { type: GraphQLNonNull(SanitizedStringInput) },
-    degree: { type: GraphQLNonNull(SanitizedStringInput) },
+    institution: { type: GraphQLNonNull(GraphQLString) },
+    degree: { type: GraphQLNonNull(GraphQLString) },
     startYear: { type: GraphQLNonNull(GraphQLInt) },
     endYear: { type: GraphQLNonNull(GraphQLInt) }
   })
@@ -49,14 +49,14 @@ const applicantMutations = {
     args: {
       id: { type: GraphQLNonNull(GraphQLID) },
       backgroundFile: { type: GraphQLUpload },
-      firstName: { type: SanitizedStringInput },
-      lastName: { type: SanitizedStringInput },
-      summary: { type: SanitizedStringInput },
+      firstName: { type: GraphQLString },
+      lastName: { type: GraphQLString },
+      summary: { type: GraphQLString },
       experience: { type: GraphQLList(ExperienceInputType) },
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
-      skills: { type: GraphQLList(SanitizedStringInput) },
-      jobCategories: { type: GraphQLList(SanitizedStringInput) }
+      skills: { type: GraphQLList(GraphQLString) },
+      jobCategories: { type: GraphQLList(GraphQLString) }
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;
