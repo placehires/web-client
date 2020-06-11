@@ -31,7 +31,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     updateCompany({
       variables: {

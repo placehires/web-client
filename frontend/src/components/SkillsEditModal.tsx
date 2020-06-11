@@ -13,7 +13,7 @@ type SkillsEditModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
   onSave: (skills: string[]) => Promise<ExecutionResult<any>>;
-  loading;
+  loading: boolean;
 };
 
 const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
@@ -36,12 +36,12 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
     setSkills(defaultSkills);
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave(skills).then(handleClose);
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setSkills(skills.filter((v, i) => index !== i));
   };
 
@@ -51,7 +51,14 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
         <DialogTitle>Edit Skills</DialogTitle>
         <div className={classes.skills}>
           {skills.map((skill, index) => (
-            <SkillRow skill={skill} key={index} onDelete={() => handleDelete(index)} />
+            <div key={index} className={classes.skill}>
+              <Typography variant="subtitle1" className={classes.title} color="primary">
+                <strong>{skill}</strong>
+              </Typography>
+              <IconButton onClick={() => handleDelete(index)}>
+                <DeleteIcon />
+              </IconButton>
+            </div>
           ))}
         </div>
         <ModalActions
@@ -61,21 +68,6 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
         />
       </form>
     </Dialog>
-  );
-};
-
-const SkillRow = ({ skill, onDelete }) => {
-  const classes = useStyles();
-
-  return (
-    <div className={classes.skill}>
-      <Typography variant="subtitle1" className={classes.title} color="primary">
-        <strong>{skill}</strong>
-      </Typography>
-      <IconButton onClick={onDelete}>
-        <DeleteIcon />
-      </IconButton>
-    </div>
   );
 };
 

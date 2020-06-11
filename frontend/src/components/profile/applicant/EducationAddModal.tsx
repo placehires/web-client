@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import Dialog from "@material-ui/core/Dialog";
@@ -36,7 +36,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     setOpen(false);
   };
 
-  const handleAddEducation = (e) => {
+  const handleAddEducation = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (!inputErrors()) {
@@ -66,7 +66,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave([...existingEducation, ...addedEducation]).then(() => {
       setAddedEducation([]);
@@ -74,7 +74,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     });
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setAddedEducation(addedEducation.filter((v, i) => index !== i));
   };
 

@@ -1,5 +1,10 @@
 module.exports = {
     parser: "@typescript-eslint/parser",
+    parserOptions: {
+        project: "./tsconfig.json",
+        ecmaVersion: 2020,
+        sourceType: "module"
+    },
     env: {
         node: true,
         es6: true
@@ -13,11 +18,6 @@ module.exports = {
     globals: {
         "Atomics": "readonly",
         "SharedArrayBuffer": "readonly"
-    },
-    parserOptions: {
-        project: "./tsconfig.json",
-        ecmaVersion: 2020,
-        sourceType: "module"
     },
     ignorePatterns: [],
     rules: {

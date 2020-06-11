@@ -6,8 +6,17 @@ import { Link as GLink } from "gatsby";
 import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
 import LoginForm from "../components/auth/LoginForm";
 import OAuthOptions from "../components/auth/OAuthOptions";
+import { RouteComponentProps } from "@reach/router";
 
-const LoginPage = ({ location }) => {
+type LoginPageProps = RouteComponentProps<{
+  location: {
+    state: {
+      redirectPath: string;
+    };
+  };
+}>;
+
+const LoginPage: React.FC<LoginPageProps> = ({ location }) => {
   const classes = useStyles();
 
   return (
