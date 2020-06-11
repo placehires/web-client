@@ -9,13 +9,14 @@ import LoadingComponent from "../components/LoadingComponent";
 import ThemeImage from "../components/ThemeImage";
 import AvatarIntro from "../components/profile/AvatarIntro";
 import BoxLayout from "../components/BoxLayout";
+import { JobWithCompanyQuery } from "../generated/graphqlTypes";
 
 type JobPostProps = RouteComponentProps<{
   jobId: string;
 }>;
 
 const CreateJob: React.FC<JobPostProps> = ({ jobId }) => {
-  const { data, loading, error } = useQuery(JOB_WITH_COMPANY, {
+  const { data, loading, error } = useQuery<JobWithCompanyQuery>(JOB_WITH_COMPANY, {
     variables: { id: jobId }
   });
   const classes = useStyles();

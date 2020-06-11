@@ -81,7 +81,10 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
 
   const handleAnchorClose = () => setAnchorEl(null);
 
-  const handleOpenOptions = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, option: MenuOptions) => {
+  const handleOpenOptions = (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+    option: MenuOptions
+  ) => {
     setOpenMenu(option);
     setAnchorEl(e.currentTarget);
   };

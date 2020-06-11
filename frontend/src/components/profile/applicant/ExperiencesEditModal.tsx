@@ -16,7 +16,7 @@ type ExperiencesEditModalProps = {
   onSave: (
     experiences: Experience[]
   ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
-  loading;
+  loading: boolean;
 };
 
 const ExperiencesEditModal: React.FC<ExperiencesEditModalProps> = ({
@@ -39,12 +39,12 @@ const ExperiencesEditModal: React.FC<ExperiencesEditModalProps> = ({
     setExperiences(defaultExperiences);
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave(experiences).then(handleClose);
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setExperiences(experiences.filter((v, i) => index !== i));
   };
 
@@ -54,11 +54,18 @@ const ExperiencesEditModal: React.FC<ExperiencesEditModalProps> = ({
         <DialogTitle>Edit Experiences</DialogTitle>
         <div className={classes.experiences}>
           {experiences.map((experience, index) => (
-            <ExperienceRow
-              experience={experience}
-              key={index}
-              onDelete={() => handleDelete(index)}
-            />
+            <div key={index} className={classes.experience}>
+              <Typography variant="subtitle1" className={classes.title} color="primary">
+                <strong>
+                  {`${experience.companyName} `}
+                  from {`${new Date(experience.startDate).toISOString().split("T")[0]} `}
+                  to {new Date(experience.endDate).toISOString().split("T")[0]}
+                </strong>
+              </Typography>
+              <IconButton onClick={() => handleDelete(index)}>
+                <DeleteIcon />
+              </IconButton>
+            </div>
           ))}
         </div>
         <ModalActions
@@ -68,25 +75,6 @@ const ExperiencesEditModal: React.FC<ExperiencesEditModalProps> = ({
         />
       </form>
     </Dialog>
-  );
-};
-
-const ExperienceRow = ({ experience, onDelete }) => {
-  const classes = useStyles();
-
-  return (
-    <div className={classes.experience}>
-      <Typography variant="subtitle1" className={classes.title} color="primary">
-        <strong>
-          {`${experience.companyName} `}
-          from {`${new Date(experience.startDate).toISOString().split("T")[0]} `}
-          to {new Date(experience.endDate).toISOString().split("T")[0]}
-        </strong>
-      </Typography>
-      <IconButton onClick={onDelete}>
-        <DeleteIcon />
-      </IconButton>
-    </div>
   );
 };
 

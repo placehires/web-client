@@ -38,7 +38,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
-  const handleSeekingClick = (e) => {
+  const handleSeekingClick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
     updateSeeking({ variables: { seeking: checked } }).then(() =>
       checked

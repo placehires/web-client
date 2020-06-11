@@ -9,8 +9,8 @@ export const updateCacheAfterDelete = (
   id: string,
   variables?: Record<string, unknown>
 ) => {
-  const current = cache.readQuery({ query, variables });
-  const updated = current[queryName].filter((a) => a.id !== id);
+  const current = cache.readQuery<any>({ query, variables });
+  const updated = current[queryName].filter((a: any) => a.id !== id);
   cache.writeQuery({
     query,
     variables,
@@ -66,7 +66,7 @@ export const handleImagePreview = (
   if (file) reader.readAsDataURL(file);
 };
 
-export const isFile = (value) =>
+export const isFile = (value: any) =>
   (typeof File !== "undefined" && value instanceof File) ||
   (typeof Blob !== "undefined" && value instanceof Blob);
 
@@ -75,7 +75,7 @@ export type LabelOptions = {
   label: string;
 };
 
-export const findLabel = (options: LabelOptions[], value) => {
+export const findLabel = (options: LabelOptions[], value: string | number) => {
   const result = options.find((option) => option.value === value);
   return result && result.label;
 };

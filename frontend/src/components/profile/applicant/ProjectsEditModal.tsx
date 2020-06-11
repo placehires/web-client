@@ -14,7 +14,7 @@ type ProjectsEditModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
   onSave: (projects: Project[]) => Promise<ExecutionResult<UpdateApplicantProjectsMutation>>;
-  loading;
+  loading: boolean;
 };
 
 const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
@@ -37,12 +37,12 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
     setProjects(defaultProjects);
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave(projects).then(handleClose);
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setProjects(projects.filter((v, i) => index !== i));
   };
 
@@ -52,7 +52,14 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
         <DialogTitle>Edit Projects</DialogTitle>
         <div className={classes.projects}>
           {projects.map((project, index) => (
-            <ProjectRow project={project} key={index} onDelete={() => handleDelete(index)} />
+            <div key={index} className={classes.project}>
+              <Typography variant="subtitle1" className={classes.title} color="primary">
+                <strong>{project.name}</strong>
+              </Typography>
+              <IconButton onClick={() => handleDelete(index)}>
+                <DeleteIcon />
+              </IconButton>
+            </div>
           ))}
         </div>
         <ModalActions
@@ -62,21 +69,6 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
         />
       </form>
     </Dialog>
-  );
-};
-
-const ProjectRow = ({ project, onDelete }) => {
-  const classes = useStyles();
-
-  return (
-    <div className={classes.project}>
-      <Typography variant="subtitle1" className={classes.title} color="primary">
-        <strong>{project.name}</strong>
-      </Typography>
-      <IconButton onClick={onDelete}>
-        <DeleteIcon />
-      </IconButton>
-    </div>
   );
 };
 

@@ -35,7 +35,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
   const loading = aLoading || rLoading;
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async (e) => {
+  const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const variables = {
       id: defaultValues.id,

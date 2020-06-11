@@ -14,7 +14,7 @@ type ProjectsAddModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
   onSave: (projects: Project[]) => Promise<ExecutionResult<UpdateApplicantProjectsMutation>>;
-  loading;
+  loading: boolean;
 };
 
 const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
@@ -35,7 +35,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
     setOpen(false);
   };
 
-  const handleAddProjects = (e) => {
+  const handleAddProjects = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.keyCode === 13) {
       e.preventDefault();
       if (!inputErrors()) {
@@ -69,7 +69,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave([...existingProjects, ...addedProjects]).then(() => {
       setAddedProjects([]);
@@ -77,7 +77,7 @@ const ProjectsAddModal: React.FC<ProjectsAddModalProps> = ({
     });
   };
 
-  const handleDelete = (index) => {
+  const handleDelete = (index: number) => {
     setAddedProjects(addedProjects.filter((v, i) => index !== i));
   };
 

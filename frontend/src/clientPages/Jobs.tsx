@@ -11,12 +11,13 @@ import JobPreview from "../components/jobs/JobPreview";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { RECRUITER_ROLE } from "../utils/constants";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { RecruiterJobsQuery } from "../generated/graphqlTypes";
 
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 
 const Jobs: React.FC<JobsProps> = ({ user }) => {
   if (user.role != RECRUITER_ROLE) return <NotFoundComponent />;
-  const { data, loading, error } = useQuery(RECRUITER_JOBS);
+  const { data, loading, error } = useQuery<RecruiterJobsQuery>(RECRUITER_JOBS);
   const classes = useStyles();
 
   if (loading) return <LoadingComponent />;
