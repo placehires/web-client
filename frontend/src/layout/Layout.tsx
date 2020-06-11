@@ -13,9 +13,7 @@ type LayoutProps = {
 };
 
 const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
-  const {
-    state: { bodyClassName }
-  } = useGlobalContext();
+  const { state } = useGlobalContext();
   const classes = useStyles();
   const data = useStaticQuery(graphql`
     query SiteTitleQuery {
@@ -31,7 +29,11 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
     <>
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
-      <Container component="div" maxWidth="lg" className={`${classes.body} ${bodyClassName}`}>
+      <Container
+        component="div"
+        maxWidth="lg"
+        className={`${classes.body} ${state?.bodyClassName}`}
+      >
         <main>{children}</main>
         {/* <Footer /> */}
       </Container>
