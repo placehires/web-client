@@ -19,7 +19,7 @@
     "debug": "tsc && node --inspect ./build/app.js"
   },
   "dependencies": {
-    "apollo-server-express": "^2.11.0",
+    "apollo-server-express": "^2.14.2",
     "body-parser": "^1.19.0",
     "bull": "^3.13.0",
     "cookie": "^0.4.0",
