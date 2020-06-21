@@ -1,20 +1,17 @@
-# Fishmarket
-
-This project is built with Gatsby React and TypeScript.
+# Matchii Frontend
 
 ## Developing
 
-To run the project, simply use the following commands:
+### Prerequisites
 
+- Environmental Variables: you'll need correct variables defined in `.env.development` file
+- Server: navigate to backend folder 
+
+### Starting development
 ```bash
 $ npm install
 $ npm start
 ```
 
-## Style Guide
-
-Prettier is used to ensure styles stay consistent. Run the following command before committing to repository:
-
-```bash
-$ npm run format
-```
+To view GraphQL schema and docs, comment out line `throw new AuthenticationError("No valid token provided");` in `app.ts` in the backend folder and go to http://localhost:3999/graphql. Please don't commit the uncommented line.   
+ 
