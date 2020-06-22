@@ -6,7 +6,7 @@ let theme = createMuiTheme({
       main: "#4a148c"
     },
     secondary: {
-      main: "#ad1457"
+      main: "#8d0982"
     },
     error: {
       main: "#d32f2f"
