@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "gatsby";
 import { makeStyles } from "@material-ui/core/styles";
-import { AppBar, Toolbar, Typography, Button } from "@material-ui/core";
+import { AppBar, Toolbar, Typography, Button, Theme } from "@material-ui/core";
 import SignedInOptions from "../components/SignedInOptions";
 import EmailVerificationBar from "../components/EmailVerificationBar";
 
@@ -16,39 +16,48 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
   return (
     <>
       {signedIn && <EmailVerificationBar />}
-      <AppBar position="static">
-        <Toolbar>
+      <AppBar position="static" color="transparent">
+        <Toolbar className={classes.toolbar}>
           <div className={classes.titleWrapper}>
-            <Typography variant="h6" className={classes.title} component={Link} to="/app">
+            <Typography
+              variant="h6"
+              className={classes.title}
+              component={Link}
+              to="/"
+              color="inherit"
+            >
               {siteTitle}
             </Typography>
           </div>
-          {signedIn ? <SignedInOptions /> : <NotSignedInOptions />}
+          {signedIn ? (
+            <SignedInOptions />
+          ) : (
+            <>
+              <Button color="inherit" component={Link} to="/signup" className={classes.signUp}>
+                Sign up
+              </Button>
+              <Button variant="contained" color="secondary" component={Link} to="/login">
+                Sign In
+              </Button>
+            </>
+          )}
         </Toolbar>
       </AppBar>
     </>
   );
 };
 
-const NotSignedInOptions = () => (
-  <>
-    <Button hidden color="inherit" component={Link} to="/signup">
-      Signup
-    </Button>
-    <Button hidden color="inherit" component={Link} to="/login">
-      Login
-    </Button>
-  </>
-);
-
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles((theme: Theme) => ({
+  toolbar: {},
   titleWrapper: {
     flexGrow: 1
   },
   title: {
     fontSize: "2.25rem",
-    color: "#fff",
     textDecoration: "none"
+  },
+  signUp: {
+    marginRight: theme.spacing(2)
   }
 }));
 

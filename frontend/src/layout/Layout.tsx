@@ -1,8 +1,7 @@
 import React from "react";
 import { useStaticQuery, graphql } from "gatsby";
 import Container from "@material-ui/core/Container";
-import { Theme } from "@material-ui/core";
-import { makeStyles } from "@material-ui/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
