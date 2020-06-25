@@ -12,21 +12,20 @@ import {
 import { Typography, Button } from "@material-ui/core";
 import Image from "../images/homepage_bg.jpg";
 
-
-const theme = createMuiTheme({
-  typography: {
-    h3: {
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    header: {
       fontFamily: "arial",
       fontWeight: "bolder",
       fontSize: "2.5rem"
-    }
-  }
-});
-
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
+    },
     div: {
-      paddingLeft: "55%"
+      paddingLeft: "55%",
+      paddingTop: "13em",
+      paddingBottom: "25em"
+    },
+    paragraph: {
+      marginBottom: "2rem"
     },
     button: {
       marginTop: "2em",
@@ -40,28 +39,26 @@ const IndexPage = () => {
   const classes = useStyles();
 
   return (
-    <>
+    <div>
       <Layout backgroundImg={Image}>
         <SEO title="Home" />
         <div className={classes.div}>
-          <ThemeProvider theme={theme}>
-            <Typography variant="caption">MATCHII</Typography>
-            <Typography variant="h3">
-              IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
-            </Typography>
-            <Typography>
-              MATCHII has partenered up with a list of restaurants to provide students with unique
-              experiential learning to become the next great chef! MATCHII users can now create job
-              postings and recruit students through a matching algorithm system we have developed.
-            </Typography>
+          <Typography variant="caption">MATCHII</Typography>
+          <Typography className={classes.header}>
+            IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
+          </Typography>
+          <Typography className={classes.paragraph}>
+            MATCHII has partenered up with a list of restaurants to provide students with unique
+            experiential learning to become the next great chef! MATCHII users can now create job
+            postings and recruit students through a matching algorithm system we have developed.
+          </Typography>
 
-            <Button className={classes.button} variant="contained">
-              Discover restaurants
-            </Button>
-          </ThemeProvider>
+          <Button variant="contained" color="secondary">
+            Discover restaurants
+          </Button>
         </div>
       </Layout>
-    </>
+    </div>
   );
 };
 export default IndexPage;

@@ -6,7 +6,7 @@ import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
 
-console.log(typeof(Image))
+console.log(typeof Image);
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -14,20 +14,20 @@ type LayoutProps = {
   backgroundImg?: string;
 };
 
-const useStyles = makeStyles((theme: Theme) => createStyles({
-  body: {
-    paddingTop: "13em",
-    paddingBottom: "25em",
-  },
-  bg: {
-    backgroundImage: props => (`url(${props.backgroundImg})`),
-    backgroundColor: '#FFFFFF',
-    backgroundRepeat: "no-repeat",
-    backgroundAttachment: "fixed",
-    backgroundSize: "cover",
-    backgroundPosition: "center center",
-  }
-})
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    body: {
+      paddingTop: "2em"
+    },
+    bg: {
+      backgroundImage: (props) => `url(${props.backgroundImg})`,
+      backgroundColor: "#FFFFFF",
+      backgroundRepeat: "no-repeat",
+      backgroundAttachment: "fixed",
+      backgroundSize: "cover",
+      backgroundPosition: "center center"
+    }
+  })
 );
 
 const Layout: React.FC<LayoutProps> = (props) => {
@@ -50,19 +50,17 @@ const Layout: React.FC<LayoutProps> = (props) => {
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
       <div className={classes.bg}>
-      <Container
-        component="div"
-        maxWidth="lg"
-        className={`${classes.body} ${state?.bodyClassName}`}
-      >
-        <main>{children}</main>
-        {/* <Footer /> */}
-      </Container>
-    </div>
+        <Container
+          component="div"
+          maxWidth="lg"
+          className={`${classes.body} ${state?.bodyClassName}`}
+        >
+          <main>{children}</main>
+          {/* <Footer /> */}
+        </Container>
+      </div>
     </>
   );
 };
-
-
 
 export default Layout;
