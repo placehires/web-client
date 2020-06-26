@@ -17,7 +17,7 @@ type LayoutProps = {
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     body: {
-      paddingTop: "2em"
+      paddingTop: theme.spacing(5)
     },
     bg: {
       backgroundImage: (props) => `url(${props.backgroundImg})`,

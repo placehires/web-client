@@ -17,18 +17,18 @@ const useStyles = makeStyles((theme: Theme) =>
     header: {
       fontFamily: "arial",
       fontWeight: "bolder",
-      fontSize: "2.5rem"
+      fontSize: theme.spacing(5)
     },
     div: {
       paddingLeft: "55%",
-      paddingTop: "13em",
-      paddingBottom: "25em"
+      paddingTop: theme.spacing(23),
+      paddingBottom: theme.spacing(35)
     },
     paragraph: {
-      marginBottom: "2rem"
+      marginBottom: theme.spacing(5)
     },
     button: {
-      marginTop: "2em",
+      marginTop: theme.spacing(5),
       backgroundColor: "#8d0982",
       color: "#FFFFFF"
     }
