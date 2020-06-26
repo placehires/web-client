@@ -25,7 +25,7 @@ const OurTeamPage = () => (
             <Grid item>
               <TeamMember 
               imageSrc="../../images/default_profilepic.jpg"
-              name="Sebastian Rosas" 
+              name="Sebastian Rosas"
               description="Sebastian Rosas is the founder of MATCHII, which he started since last year. During the company early months, he has achieved numerous records. He is still one of the best economists. So look out for him."
               title="CEO"/>
             </Grid>
