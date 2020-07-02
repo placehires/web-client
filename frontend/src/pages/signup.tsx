@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography, Link} from "@material-ui/core";
+import { Typography, Link } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Grid from "@material-ui/core/Grid";
 import Card from "@material-ui/core/Card";
@@ -7,7 +7,6 @@ import CardMedia from "@material-ui/core/CardMedia";
 import CardActionArea from "@material-ui/core/CardActionArea";
 import Image from "../images/present.jpg";
 import { Link as GLink } from "gatsby";
-
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -27,7 +26,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginTop: theme.spacing(3),
     marginBottom: theme.spacing(2),
     marginLeft: "auto",
-    marginRight: "auto",
+    marginRight: "auto"
   },
   text: {
     marginLeft: theme.spacing(2),
@@ -57,7 +56,7 @@ const SignupPage = () => {
         <Typography variant="h3" className={classes.header}>
           Sign up to Matchii
         </Typography>
-        <Grid container justify="center" className={classes.paper} spacing={6} >
+        <Grid container justify="center" className={classes.paper} spacing={6}>
           <Grid item>
             <Link component={GLink} to="/auth/signup">
               <Card>
@@ -65,7 +64,7 @@ const SignupPage = () => {
                   <CardMedia
                     component="img"
                     className={classes.media}
-                    image={require ("../images/business.jpg")}
+                    image={require("../images/business.jpg")}
                     title="I am a business"
                   />
                   <Typography className={classes.text}> I am a business </Typography>
@@ -81,7 +80,7 @@ const SignupPage = () => {
                   <CardMedia
                     component="img"
                     className={classes.media}
-                    image={require ("../images/business.jpg")}
+                    image={require("../images/business.jpg")}
                     title="I am a students"
                   />
                   <Typography className={classes.text}> I am a student </Typography>
