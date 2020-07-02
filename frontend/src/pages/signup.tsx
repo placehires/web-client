@@ -1,16 +1,13 @@
 import React from "react";
-import Typography from "@material-ui/core/Typography";
+import { Typography, Link} from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Grid from "@material-ui/core/Grid";
-import SEO from "../layout/SEO";
-import Layout from "../layout/Layout";
-import ToAuth from "../components/auth/ToAuth";
-import Paper from "@material-ui/core/Paper";
-import Container from "@material-ui/core/Container";
 import Card from "@material-ui/core/Card";
 import CardMedia from "@material-ui/core/CardMedia";
 import CardActionArea from "@material-ui/core/CardActionArea";
 import Image from "../images/present.jpg";
+import { Link as GLink } from "gatsby";
+
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -25,8 +22,18 @@ const useStyles = makeStyles((theme: Theme) => ({
     backgroundPosition: "center"
   },
   media: {
-    height: 140,
-    paddingTop: "56.25%"
+    height: 70,
+    width: 90,
+    marginTop: theme.spacing(3),
+    marginBottom: theme.spacing(2),
+    marginLeft: "auto",
+    marginRight: "auto",
+  },
+  text: {
+    marginLeft: theme.spacing(2),
+    marginRight: theme.spacing(2),
+    marginBottom: theme.spacing(2),
+    fontWeight: "bold"
   },
   header: {
     marginTop: theme.spacing(30),
@@ -52,29 +59,35 @@ const SignupPage = () => {
         </Typography>
         <Grid container justify="center" className={classes.paper} spacing={6} >
           <Grid item>
-            <Card>
-              <CardActionArea>
-                <CardMedia
-                  component="img"
-                  className={classes.media}
-                  image="../images/business.jpg"
-                  title="I am a business"
-                />
-              </CardActionArea>
-            </Card>
+            <Link component={GLink} to="/auth/signup">
+              <Card>
+                <CardActionArea>
+                  <CardMedia
+                    component="img"
+                    className={classes.media}
+                    image={require ("../images/business.jpg")}
+                    title="I am a business"
+                  />
+                  <Typography className={classes.text}> I am a business </Typography>
+                </CardActionArea>
+              </Card>
+            </Link>
           </Grid>
 
           <Grid item>
-            <Card>
-              <CardActionArea>
-                <CardMedia
-                  component="img"
-                  className={classes.media}
-                  image="../images/business.jpg"
-                  title="I am a students"
-                />
-              </CardActionArea>
-            </Card>
+            <Link component={GLink} to="/auth/signup">
+              <Card>
+                <CardActionArea>
+                  <CardMedia
+                    component="img"
+                    className={classes.media}
+                    image={require ("../images/business.jpg")}
+                    title="I am a students"
+                  />
+                  <Typography className={classes.text}> I am a student </Typography>
+                </CardActionArea>
+              </Card>
+            </Link>
           </Grid>
         </Grid>
       </Grid>
