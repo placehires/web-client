@@ -27,9 +27,6 @@ const useStyles = makeStyles((theme: Theme) =>
       paddingTop: theme.spacing(0),
       paddingBottom: theme.spacing(0)
     },
-    paragraph: {
-      marginBottom: theme.spacing(5)
-    },
     button: {
       marginTop: theme.spacing(10),
       backgroundColor: "#8d0982",
