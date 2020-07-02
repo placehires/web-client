@@ -5,9 +5,7 @@ import SEO from "../layout/SEO";
 import {
   makeStyles,
   createStyles,
-  Theme,
-  createMuiTheme,
-  ThemeProvider
+  Theme
 } from "@material-ui/core/styles";
 import { Typography, Button } from "@material-ui/core";
 import Image from "../images/homepage_bg.jpg";
