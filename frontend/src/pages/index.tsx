@@ -10,28 +10,7 @@ import {
 import { Typography, Button } from "@material-ui/core";
 import Image from "../images/homepage_bg.jpg";
 
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
-    header: {
-      fontFamily: "arial",
-      fontWeight: "bolder",
-      fontSize: theme.spacing(5)
-    },
-    div: {
-      paddingLeft: "55%",
-      paddingTop: theme.spacing(23),
-      paddingBottom: theme.spacing(35)
-    },
-    paragraph: {
-      marginBottom: theme.spacing(5)
-    },
-    button: {
-      marginTop: theme.spacing(5),
-      backgroundColor: "#8d0982",
-      color: "#FFFFFF"
-    }
-  })
-);
+
 
 const IndexPage = () => {
   const classes = useStyles();
@@ -59,4 +38,29 @@ const IndexPage = () => {
     </div>
   );
 };
+
+
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    header: {
+      fontFamily: "arial",
+      fontWeight: "bolder",
+      fontSize: theme.spacing(5)
+    },
+    div: {
+      paddingLeft: "55%",
+      paddingTop: theme.spacing(23),
+      paddingBottom: theme.spacing(35)
+    },
+    paragraph: {
+      marginBottom: theme.spacing(5)
+    },
+    button: {
+      marginTop: theme.spacing(5),
+      backgroundColor: "#8d0982",
+      color: "#FFFFFF"
+    }
+  })
+);
+
 export default IndexPage;
