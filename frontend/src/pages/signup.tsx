@@ -8,43 +8,6 @@ import CardActionArea from "@material-ui/core/CardActionArea";
 import Image from "../images/present.jpg";
 import { Link as GLink } from "gatsby";
 
-const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    marginTop: theme.spacing(5)
-  },
-  image: {
-    backgroundImage: `url(${Image})`,
-    backgroundRepeat: "no-repeat",
-    backgroundColor:
-      theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
-    backgroundSize: "cover",
-    backgroundPosition: "center"
-  },
-  media: {
-    height: 70,
-    width: 90,
-    marginTop: theme.spacing(3),
-    marginBottom: theme.spacing(2),
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  text: {
-    marginLeft: theme.spacing(2),
-    marginRight: theme.spacing(2),
-    marginBottom: theme.spacing(2),
-    fontWeight: "bold"
-  },
-  header: {
-    marginTop: theme.spacing(30),
-    fontWeight: "bolder",
-    fontSize: theme.spacing(5),
-    textAlign: "center"
-  },
-  paper: {
-    marginTop: theme.spacing(2),
-    marginBottom: theme.spacing(40)
-  }
-}));
 
 const SignupPage = () => {
   const classes = useStyles();
@@ -93,5 +56,45 @@ const SignupPage = () => {
     </Grid>
   );
 };
+
+
+const useStyles = makeStyles((theme: Theme) => ({
+  root: {
+    marginTop: theme.spacing(5)
+  },
+  image: {
+    backgroundImage: `url(${Image})`,
+    backgroundRepeat: "no-repeat",
+    backgroundColor:
+      theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
+    backgroundSize: "cover",
+    backgroundPosition: "center"
+  },
+  media: {
+    height: 70,
+    width: 90,
+    marginTop: theme.spacing(3),
+    marginBottom: theme.spacing(2),
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  text: {
+    marginLeft: theme.spacing(2),
+    marginRight: theme.spacing(2),
+    marginBottom: theme.spacing(2),
+    fontWeight: "bold"
+  },
+  header: {
+    marginTop: theme.spacing(30),
+    fontWeight: "bolder",
+    fontSize: theme.spacing(5),
+    textAlign: "center"
+  },
+  paper: {
+    marginTop: theme.spacing(2),
+    marginBottom: theme.spacing(40)
+  }
+}));
+
 
 export default SignupPage;
