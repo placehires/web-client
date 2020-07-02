@@ -6,6 +6,8 @@ import EmailPasswordForm from "./EmailPasswordForm";
 import LoadingButton from "../LoadingButton";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import { applicantSignUp, login } from "../../services/authService";
+import OAuthOptions from "./OAuthOptions";
+
 
 const ApplicantSignupForm = () => {
   const classes = useStyles();
@@ -52,6 +54,7 @@ const ApplicantSignupForm = () => {
   return (
     <form className={classes.form} onSubmit={handleSubmit}>
       <Grid container spacing={2}>
+        <OAuthOptions/>
         <Grid item xs={12} sm={6}>
           <TextField
             value={firstName}

@@ -7,6 +7,8 @@ import { COMPANY_SIZE_OPTIONS } from "../../utils/constants";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import { recruiterSignUp, login } from "../../services/authService";
 import LoadingButton from "../LoadingButton";
+import OAuthOptions from "./OAuthOptions";
+import { Checkbox } from '@material-ui/core';
 
 const BusinessSignupForm = () => {
   const classes = useStyles();
@@ -55,6 +57,7 @@ const BusinessSignupForm = () => {
   return (
     <form className={classes.form} onSubmit={handleSubmit}>
       <Grid container spacing={2}>
+        <OAuthOptions/>
         <EmailPasswordForm
           newPassword
           business
@@ -134,7 +137,8 @@ const BusinessSignupForm = () => {
       >
         Sign Up
       </LoadingButton>
-    </form>
+    <Checkbox/> By signing up, I agree with terms and conditions.
+    </form> 
   );
 };
 

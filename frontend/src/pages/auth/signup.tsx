@@ -11,7 +11,7 @@ import Container from "@material-ui/core/Container";
 import TabPanel from "../../components/TabPanel";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
-import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
+import BUSINESS_LOGIN_IMAGE from "../../images/signup.jpg";
 import { auth } from "../../services/firebaseService";
 
 const SignupAuth = ({ location }: any) => {

@@ -3,6 +3,7 @@ import { Box } from "@material-ui/core";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
+import { Divider } from '@material-ui/core';
 
 const OAuthOptions: React.FC = () => {
   const [credential, setCredential] = useState();
@@ -15,6 +16,18 @@ const OAuthOptions: React.FC = () => {
         alertError("You have an existing account with different credentials");
       }
     }
+  };
+
+  const orDivider = ({ children }) => {
+    return (
+      <div className="container">
+        <div className="border" />
+        <span className="content">
+          {children}
+        </span>
+        <div className="border" />
+      </div>
+    );
   };
 
   const onGoogleClick = async () => {
@@ -37,6 +50,7 @@ const OAuthOptions: React.FC = () => {
         color="#757575"
         onClick={onGoogleClick}
       />
+      <Divider/>
     </Box>
   );
 };
