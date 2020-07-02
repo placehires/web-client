@@ -5,14 +5,59 @@ import Layout from "../layout/Layout";
 import OurTeamPic from "../images/ourTeam.jpg";
 import ThemeImage from "../components/ThemeImage";
 import TeamMember from "../components/ourTeams/TeamMember";
+import {
+  makeStyles,
+  createStyles,
+  Theme,
+} from "@material-ui/core/styles";
 
-const OurTeamPage = () => (
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    header: {
+      fontFamily: "arial",
+      fontWeight: "bolder",
+      fontSize: theme.spacing(5)
+    },
+    div: {
+      paddingLeft: "0%",
+      paddingTop: theme.spacing(0),
+      paddingBottom: theme.spacing(0)
+    },
+    button: {
+      marginTop: theme.spacing(10),
+      backgroundColor: "#8d0982",
+    },
+    overlay: {
+      position: 'absolute',
+      color: "white",
+      fontFamily: "arial",
+      fontWeight: "bolder",
+      fontSize: theme.spacing(5),
+      paddingLeft: theme.spacing(10),
+      paddingTop: theme.spacing(15),
+    },
+    themeimg: {
+      width: "100%",
+      objectFit: "cover",
+      height: 400,
+      backgroundImage: `url(${OurTeamPic})`
+    }
+  })
+);
+
+
+
+const OurTeamPage = () => {
+  const classes = useStyles();
+  return (
   <Layout>
     {/* <img src={OurTeamPic}></img> */}
     {/* <ThemeImage imageLink={OurTeamPic} /> */}
       <Grid container direction="column" spacing={10}>
         <Grid item> 
-          <ThemeImage imageLink={OurTeamPic} />
+          <div className={classes.themeimg}>
+            <Typography className={classes.overlay} >Powered by People</Typography>
+          </div>
         </Grid>
         <Grid item>
           <Typography component="h1" variant="h3" align="center">
@@ -55,6 +100,7 @@ const OurTeamPage = () => (
         </Grid> 
       </Grid>
   </Layout>
-);
+  );
+};
 
 export default OurTeamPage;
