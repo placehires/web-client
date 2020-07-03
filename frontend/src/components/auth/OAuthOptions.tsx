@@ -3,6 +3,7 @@ import { Box } from "@material-ui/core";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
+import { Divider } from '@material-ui/core';
 
 const OAuthOptions: React.FC = () => {
   const [credential, setCredential] = useState();
@@ -37,6 +38,7 @@ const OAuthOptions: React.FC = () => {
         color="#757575"
         onClick={onGoogleClick}
       />
+      <Divider/>
     </Box>
   );
 };
