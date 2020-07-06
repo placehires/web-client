@@ -12,8 +12,55 @@ import {
   styled,
 } from "@material-ui/core/styles";
 import HowItWorksPic from '../images/how-it-works.png';
+import { Hidden } from '@material-ui/core';
 
 
+
+const HowItWorksPage = () => {
+
+  const classes = useStyles();
+
+  return (
+  <Layout>
+
+    <Grid container direction="column" spacing={10}>
+      <Grid item xs={1}/>
+      <Grid item container xs={10} spacing={4}>
+          <Grid item container direction='column' xs={12} sm={6} spacing={1}>
+            <Grid item> 
+              <Typography >FIND YOUR PERFECT JOB </Typography>
+            </Grid>
+            <Grid item>
+              <Typography className={classes.header} >How It Works </Typography>
+            </Grid>
+            <Grid item> 
+              <Typography>Match with your favorite restaurants through us. We have the latest technology and wisdom to make your time using</Typography>
+            </Grid>
+            {/* use smaller picture for phone-size screen */}
+            <Hidden smUp>
+              <Grid item><img src={HowItWorksPic} className={classes.xsPic}></img></Grid>
+            </Hidden>
+            <Grid item className={classes.div}>
+              <HelpIcon/> <Typography style={{display: 'inline-block'}}> Fill in a questionnaire we have set up for you. </Typography>
+            </Grid>
+            <Grid item className={classes.div}>
+              <PeopleIcon/> <Typography style={{display: 'inline-block'}}> Get Matched. </Typography>
+            </Grid>
+            <Grid item>
+              <Button className={classes.button} variant="contained" color="secondary" size="small">
+                EXPLORE RESTAURANTS
+              </Button>
+            </Grid>
+          </Grid>
+        <Hidden xsDown>
+          <Grid item sm={6}><img src={HowItWorksPic}></img></Grid>
+        </Hidden>
+      </Grid>
+      <Grid item xs={1}/>
+    </Grid>
+  </Layout>
+  );
+};
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -30,50 +77,14 @@ const useStyles = makeStyles((theme: Theme) =>
     button: {
       marginTop: theme.spacing(10),
       backgroundColor: "#8d0982",
+    },
+    xsPic:{
+      paddingTop: '25px',
+      paddingBottom: '25px',
+      width: '90%',
+      height: '90%'
     }
   })
 );
-
-const HowItWorksPage = () => {
-
-  const classes = useStyles();
-
-  return (
-  <Layout>
-
-    <Grid container direction="column" spacing={10}>
-      <Grid item xs={1}/>
-      <Grid item container xs={10}>
-        <Grid item container xs={7}> 
-          <Grid item container direction='column' xs={8} spacing={1}>
-            <Grid item> 
-              <Typography >FIND YOUR PERFECT JOB </Typography>
-            </Grid>
-            <Grid item>
-              <Typography className={classes.header} >How It Works </Typography>
-            </Grid>
-            <Grid item> 
-              <Typography>Match with your favorite restaurants through us. We have the latest technology and wisdom to make your time using</Typography>
-            </Grid>
-            <Grid item className={classes.div}>
-              <HelpIcon/> <Typography style={{display: 'inline-block'}}> Fill in a questionnaire we have set up for you. </Typography>
-            </Grid>
-            <Grid item className={classes.div}>
-              <PeopleIcon/> <Typography style={{display: 'inline-block'}}> Get Matched. </Typography>
-            </Grid>
-            <Grid item>
-              <Button className={classes.button} variant="contained" color="secondary" size="small">
-                EXPLORE RESTAURANTS
-              </Button>
-            </Grid>
-          </Grid>
-          <Grid item xs={3}><img src={HowItWorksPic}></img></Grid>
-        </Grid>
-      </Grid>
-      <Grid item xs={1}/>
-    </Grid>
-  </Layout>
-  );
-};
 
 export default HowItWorksPage;
