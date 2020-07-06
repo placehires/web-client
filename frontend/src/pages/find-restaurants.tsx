@@ -2,60 +2,11 @@ import React from "react";
 
 import Layout from "../layout/Layout";
 import SEO from "../layout/SEO";
-import { Container, Typography, Avatar, Grid, Link, Card, CardActionArea } from "@material-ui/core";
+import { Container, Typography, Avatar, Grid, Link, Card, CardMedia, CardActionArea, TextField, FormControl, InputAdornment } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LocationOn, Whatshot, FavoriteBorder, ExpandMore } from '@material-ui/icons'
+import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from '@material-ui/icons'
 
-const useStyles = makeStyles((theme: Theme) => ({
-    root: {
-      marginTop: theme.spacing(5)
-    },
-    links: {
-      marginRight: theme.spacing(2),
-      padding: theme.spacing(1) 
-    },
-    linkContainer: {
-      marginTop: theme.spacing(3),
-      marginBottom: theme.spacing(3)
-    },
-    container: {
-      marginTop: theme.spacing(14),
-      backgroundColor: "#fff",
-      padding: theme.spacing(3),
-    },
-    cards: {
-      textAlign: "center",
-      display: 'block',
-      width: theme.spacing(45),
-      transitionDuration: '0.3s',
-      height: theme.spacing(45),
-      '&:hover': {
-        backgroundColor: theme.palette.primary.main,
-        color: '#FFFFFF',
-        '& $largeIcon': {
-          fill: '#FFFFFF'
-        },
-        '& $medIcon': {
-          fill: '#FFFFFF'
-        }
-      }
-    },
-    largeIcon: {
-      marginTop: theme.spacing(5),
-      height: 130,
-      width: 130,
-      fill: theme.palette.primary.main
-    },
-    medIcon: {
-      margin: theme.spacing(5),
-      height: 50,
-      width: 50,
-      fill: theme.palette.primary.main
-    },
-    bold: {
-      fontWeight: 'bold'
-    }
-  }));
+
 
 const FindRestaurants = () => {
     const classes = useStyles();
@@ -63,6 +14,8 @@ const FindRestaurants = () => {
     <Container className={classes.root}>
       <Typography variant="h4" className={classes.bold}>Restaurants that you'll love</Typography>
       <Typography variant="body2">Browse the restaurants currently open for hire</Typography>
+      
+      
 
       <Grid container className={classes.linkContainer}>
         <Grid item >
@@ -98,8 +51,22 @@ const FindRestaurants = () => {
         </Grid>
       </Grid>
 
+      <FormControl fullWidth className={classes.search}>
+        <TextField 
+          
+          label="Search Restaurants" 
+          variant="outlined"
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+          }} />
 
-      <Grid container justify="space-around" spacing={6}>
+      </FormControl>
+      
+      <Grid container spacing={9} className={classes.margin}>
         <Grid item>
           <Card square className={classes.cards} raised>
             <CardActionArea>
@@ -119,7 +86,7 @@ const FindRestaurants = () => {
               <Container >
                 <Whatshot className={classes.largeIcon}/>
                 <Typography variant="h6" className={classes.bold}>Your Restaurant Matches</Typography>
-                <Typography variant="body1">Find restaurants close to your current location</Typography>
+                <Typography variant="body1">Know more about the restaurants mission and vibe</Typography>
                 <ExpandMore className={classes.medIcon}/>
               </Container>
             </CardActionArea>
@@ -132,7 +99,7 @@ const FindRestaurants = () => {
               <Container >
                 <FavoriteBorder className={classes.largeIcon}/>
                 <Typography variant="h6" className={classes.bold}>Top Picks</Typography>
-                <Typography variant="body1">Find restaurants close to your current location</Typography>
+                <Typography variant="body1">Top best restaurants in 2020 you need to visit</Typography>
                 <ExpandMore className={classes.medIcon}/>
               </Container>
             </CardActionArea>
@@ -140,11 +107,219 @@ const FindRestaurants = () => {
         </Grid>
       </Grid>
     
-      <Grid container justify="space-around">
+      <Grid container spacing={4}>
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
+        <Grid item xs={6} sm={4} md={3}>
+          <Card className={classes.card}>
+              <CardMedia
+                className={classes.media}
+                image={require("../images/burrito.jpg")}
+                title="Paella dish"
+              />
+              <Typography className={classes.cardTitle} color="textSecondary">
+                RESTAURANT
+              </Typography>
+              <Typography variant="h6" className={classes.bold}>
+                Burrito Brothers
+              </Typography>
+              <Typography>Steak served with fries.</Typography>
+          </Card>
+        </Grid>
+
 
       </Grid>
 
     </Container>
     );
 };
+
+
+const useStyles = makeStyles((theme: Theme) => ({
+  root: {
+    marginTop: theme.spacing(5)
+  },
+  margin:{
+    marginBottom: theme.spacing(3)
+  },
+  links: {
+    marginRight: theme.spacing(2),
+    padding: theme.spacing(1) 
+  },
+  search: {
+    marginBottom: theme.spacing(3)
+  },
+  linkContainer: {
+    marginTop: theme.spacing(3),
+    marginBottom: theme.spacing(3)
+  },
+  container: {
+    marginTop: theme.spacing(14),
+    backgroundColor: "#fff",
+    padding: theme.spacing(3),
+  },
+  cards: {
+    textAlign: "center",
+    display: 'block',
+    width: theme.spacing(45),
+    transitionDuration: '0.3s',
+    height: theme.spacing(45),
+    '&:hover': {
+      backgroundColor: theme.palette.primary.main,
+      color: '#FFFFFF',
+      '& $largeIcon': {
+        fill: '#FFFFFF'
+      },
+      '& $medIcon': {
+        fill: '#FFFFFF'
+      }
+    }
+  },
+  card: {
+    marginBottom: theme.spacing(3)
+  },
+  cardTitle: {
+    fontSize: 14
+  },
+  media: {
+    height: 140,
+    width: "100%",
+    marginBottom: theme.spacing(2),
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  largeIcon: {
+    marginTop: theme.spacing(5),
+    height: 130,
+    width: 130,
+    fill: theme.palette.primary.main
+  },
+  medIcon: {
+    margin: theme.spacing(5),
+    height: 50,
+    width: 50,
+    fill: theme.palette.primary.main
+  },
+  bold: {
+    fontWeight: 'bold'
+  }
+}));
+
 export default FindRestaurants;
