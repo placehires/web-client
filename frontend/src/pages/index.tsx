@@ -16,7 +16,7 @@ const IndexPage = () => {
   const classes = useStyles();
 
   return (
-    <div>
+    <div className={classes.root}>
       <Layout backgroundImg={Image}>
         <SEO title="Home" />
         <div className={classes.div}>
@@ -42,6 +42,9 @@ const IndexPage = () => {
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
+    root: {
+      
+    },
     header: {
       fontFamily: "arial",
       fontWeight: "bolder",
@@ -50,7 +53,11 @@ const useStyles = makeStyles((theme: Theme) =>
     div: {
       paddingLeft: "55%",
       paddingTop: theme.spacing(23),
-      paddingBottom: theme.spacing(35)
+      height: '100vh',
+      [theme.breakpoints.down('sm')]: {
+        paddingLeft: 0,
+        textAlign:'center',
+      },
     },
     paragraph: {
       marginBottom: theme.spacing(5)
