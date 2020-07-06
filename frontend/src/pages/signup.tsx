@@ -44,7 +44,7 @@ const SignupPage = () => {
                     component="img"
                     className={classes.media}
                     image={require("../images/business.jpg")}
-                    title="I am a students"
+                    title="I am a student"
                   />
                   <Typography className={classes.text}> I am a student </Typography>
                 </CardActionArea>
@@ -60,7 +60,8 @@ const SignupPage = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
-    marginTop: theme.spacing(5)
+    marginTop: theme.spacing(5),
+    height: "100vh"
   },
   image: {
     backgroundImage: `url(${Image})`,
@@ -92,7 +93,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   paper: {
     marginTop: theme.spacing(2),
-    marginBottom: theme.spacing(40)
   }
 }));
 
