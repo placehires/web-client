@@ -17,6 +17,7 @@ import Typography from "@material-ui/core/Typography";
 import LoginForm from "../../components/auth/LoginForm"
 import OAuthOptions from "../../components/auth/OAuthOptions";
 import { Button } from '@material-ui/core';
+import SIGNINPIC from '../../images/signin.jpg'
 
 
 
@@ -43,7 +44,7 @@ const SigninAuth = ({ location }: any) => {
           </Avatar>
           <Typography className={classes.header}>Sign in to Matchii </Typography>
           <OAuthOptions/>
-          <LoginForm />
+          <LoginForm redirectPath={location.state?.redirectPath}/>
           <Button color="primary" href="./forgot-password">Forgot password?</Button>
           <div>
             <Typography style={{display: 'inline-block'}}> Don't have an account yet?</Typography>
@@ -65,7 +66,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: "100vh"
   },
   image: {
-    backgroundImage: `url(${BUSINESS_LOGIN_IMAGE})`,
+    backgroundImage: `url(${SIGNINPIC})`,
     backgroundRepeat: "no-repeat",
     backgroundColor:
       theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
