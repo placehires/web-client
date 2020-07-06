@@ -101,14 +101,23 @@ const DiscoverRestaurant = () => {
           </Box>
 
           <Box mb={theme.spacing(0.5)}>
-            <Typography variant="h5" className={classes.bold}>
+            <Typography variant="h5" className={classes.bold} gutterBottom>
               Get to know us more
             </Typography>
-            <Typography>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Commodi autem iste odio quam
-              alias expedita quidem porro atque accusantium labore voluptate, ut consectetur non,
-              rem architecto hic quaerat quasi perferendis!
-            </Typography>
+            <Grid container spacing={1}>
+              <Grid item>
+                <img className={classes.media}  src={require("../images/sandwich.jpg")}/>
+              </Grid>
+              <Grid item>
+                <img className={classes.media}  src={require("../images/citrus.jpg")}/>
+              </Grid>
+              <Grid item>
+                <img className={classes.media} src={require("../images/egg.jpg")}/>
+              </Grid>
+              <Grid item>
+              <img className={classes.media} src={require("../images/burrito.jpg")}/>
+              </Grid>
+            </Grid>
           </Box>
         </div>
       </Grid>
@@ -233,7 +242,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   media: {
     height: 140,
-    width: "100%",
+    width: "auto",
     marginBottom: theme.spacing(2),
     marginLeft: "auto",
     marginRight: "auto"
