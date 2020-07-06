@@ -2,7 +2,7 @@ import React from "react";
 
 import Layout from "../layout/Layout";
 import SEO from "../layout/SEO";
-import { Container, Typography, Avatar, Grid, Link, Card, CardMedia, CardActionArea, TextField, FormControl, InputAdornment } from "@material-ui/core";
+import { Container, Typography, Avatar, Grid, Link, Card, CardMedia, CardActionArea, TextField, FormControl, InputAdornment, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from '@material-ui/icons'
 
@@ -66,40 +66,52 @@ const FindRestaurants = () => {
 
       </FormControl>
       
-      <Grid container spacing={9} className={classes.margin}>
-        <Grid item>
-          <Card square className={classes.cards} raised>
+      <Grid container spacing={6} className={classes.margin}>
+        <Grid item md={4} xs={4}>
+          <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container >
                 <LocationOn className={classes.largeIcon}/>
+                <Hidden only="xs">
                 <Typography variant="h6" className={classes.bold}>Restaurants Near You</Typography>
+                <Hidden only="sm">
                 <Typography variant="body1">Find restaurants close to your current location</Typography>
+                </Hidden>
+                </Hidden>
                 <ExpandMore className={classes.medIcon}/>
               </Container>
             </CardActionArea>
           </Card>
         </Grid>
 
-        <Grid item>
-          <Card square className={classes.cards} raised>
+        <Grid item md={4} xs={4}>
+          <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container >
                 <Whatshot className={classes.largeIcon}/>
+                <Hidden only="xs">
                 <Typography variant="h6" className={classes.bold}>Your Restaurant Matches</Typography>
+                <Hidden only="sm">
                 <Typography variant="body1">Know more about the restaurants mission and vibe</Typography>
+                </Hidden>
+                </Hidden>
                 <ExpandMore className={classes.medIcon}/>
               </Container>
             </CardActionArea>
           </Card>
         </Grid>
 
-        <Grid item>
-        <Card square className={classes.cards} raised>
+        <Grid item md={4} xs={4}>
+          <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container >
                 <FavoriteBorder className={classes.largeIcon}/>
+                <Hidden only="xs">
                 <Typography variant="h6" className={classes.bold}>Top Picks</Typography>
+                <Hidden only="sm">
                 <Typography variant="body1">Top best restaurants in 2020 you need to visit</Typography>
+                </Hidden>
+                </Hidden>
                 <ExpandMore className={classes.medIcon}/>
               </Container>
             </CardActionArea>
@@ -275,12 +287,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     backgroundColor: "#fff",
     padding: theme.spacing(3),
   },
-  cards: {
+  filterCards: {
     textAlign: "center",
     display: 'block',
-    width: theme.spacing(45),
-    transitionDuration: '0.3s',
+    alignItems: "center",
     height: theme.spacing(45),
+    transitionDuration: '0.3s',
     '&:hover': {
       backgroundColor: theme.palette.primary.main,
       color: '#FFFFFF',
