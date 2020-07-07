@@ -1,39 +1,39 @@
 module.exports = {
-    parser: "@typescript-eslint/parser",
-    parserOptions: {
-        project: "./tsconfig.json",
-        ecmaVersion: 2020,
-        sourceType: "module",
-        ecmaFeatures: {
-            jsx: true
-        },
-    },
-    env: {
-        browser: true,
-        node: true,
-        es6: true
-    },
-    extends: [
-        "eslint:recommended",
-        "plugin:react/recommended",
-        "plugin:@typescript-eslint/recommended",
-        "prettier/@typescript-eslint",
-        "plugin:prettier/recommended",
-    ],
-    plugins: ["@typescript-eslint", "react"],
-    settings: {
-        react: {
-            version: "detect",
-        },
-    },
-    ignorePatterns: [],
-    rules: {
-        "react/prop-types": "off",
-        "react/no-unescaped-entities": "off",
-        "consistent-return": [1, { "treatUndefinedAsUnspecified": true }],
-        "prefer-destructuring": [1, {"object": true, "array": false}],
-        "no-underscore-dangle": [1, { "allow": ["_id"] }],
-        "import/prefer-default-export": "off",
-        "@typescript-eslint/no-use-before-define": "off"
+  parser: "@typescript-eslint/parser",
+  parserOptions: {
+    project: "./tsconfig.json",
+    ecmaVersion: 2020,
+    sourceType: "module",
+    ecmaFeatures: {
+      jsx: true
     }
+  },
+  env: {
+    browser: true,
+    node: true,
+    es6: true
+  },
+  extends: [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:@typescript-eslint/recommended",
+    "prettier/@typescript-eslint",
+    "plugin:prettier/recommended"
+  ],
+  plugins: ["@typescript-eslint", "react"],
+  settings: {
+    react: {
+      version: "detect"
+    }
+  },
+  ignorePatterns: [],
+  rules: {
+    "react/prop-types": "off",
+    "react/no-unescaped-entities": "off",
+    "consistent-return": [1, { treatUndefinedAsUnspecified: true }],
+    "prefer-destructuring": [1, { object: true, array: false }],
+    "no-underscore-dangle": [1, { allow: ["_id"] }],
+    "import/prefer-default-export": "off",
+    "@typescript-eslint/no-use-before-define": "off"
+  }
 };
