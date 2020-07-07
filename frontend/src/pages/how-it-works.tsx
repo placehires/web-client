@@ -26,7 +26,7 @@ const HowItWorksPage = () => {
     <Grid container direction="column" spacing={10}>
       <Grid item xs={1}/>
       <Grid item container xs={10} spacing={4}>
-          <Grid item container direction='column' xs={12} sm={6} spacing={1}>
+          <Grid item container direction='column' xs={12} sm={6} spacing={1} className={classes.xsCenter}>
             <Grid item> 
               <Typography >FIND YOUR PERFECT JOB </Typography>
             </Grid>
@@ -52,9 +52,9 @@ const HowItWorksPage = () => {
               </Button>
             </Grid>
           </Grid>
-        <Hidden xsDown>
-          <Grid item sm={6}><img src={HowItWorksPic}></img></Grid>
-        </Hidden>
+          <Hidden xsDown>
+            <Grid item sm={6}><img src={HowItWorksPic}></img></Grid>
+          </Hidden>
       </Grid>
       <Grid item xs={1}/>
     </Grid>
@@ -77,6 +77,15 @@ const useStyles = makeStyles((theme: Theme) =>
     button: {
       marginTop: theme.spacing(10),
       backgroundColor: "#8d0982",
+    },
+    xsCenter: {
+      // alignContent: "center",
+      [theme.breakpoints.down('sm')]: {
+        alignItems: 'center'
+      }
+    },
+    xsItem :{
+      position: 'center'
     },
     xsPic:{
       paddingTop: '25px',
