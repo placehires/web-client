@@ -14,11 +14,63 @@ import {
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from "@material-ui/icons";
+import Layout from "../layout/Layout";
+
+const MORE = [
+  {
+    name: "Burrito Bros",
+    type: "RESTAURANT",
+    caption: "We are burrito bros!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Dimsum Door",
+    type: "RESTAURANT",
+    caption: "We are Dimsum dooor!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Curry Court",
+    type: "RESTAURANT",
+    caption: "We are Curry court!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Pizza Palace",
+    type: "RESTAURANT",
+    caption: "We are Pizza palace!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Burrito Bros",
+    type: "RESTAURANT",
+    caption: "We are burrito bros!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Dimsum Door",
+    type: "RESTAURANT",
+    caption: "We are Dimsum dooor!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Curry Court",
+    type: "RESTAURANT",
+    caption: "We are Curry court!",
+    image: require("../images/burrito.jpg")
+  },
+  {
+    name: "Pizza Palace",
+    type: "RESTAURANT",
+    caption: "We are Pizza palace!",
+    image: require("../images/burrito.jpg")
+  }
+];
 
 const FindRestaurants = () => {
   const classes = useStyles();
   return (
-    <Container className={classes.root}>
+    <Layout>
       <Typography variant="h4" className={classes.bold}>
         Restaurants that you'll love
       </Typography>
@@ -138,150 +190,24 @@ const FindRestaurants = () => {
       </Grid>
 
       <Grid container spacing={4}>
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
-
-        <Grid item xs={6} sm={4} md={3}>
-          <Card className={classes.card}>
-            <CardMedia
-              className={classes.media}
-              image={require("../images/burrito.jpg")}
-              title="Paella dish"
-            />
-            <Typography className={classes.cardTitle} color="textSecondary">
-              RESTAURANT
-            </Typography>
-            <Typography variant="h6" className={classes.bold}>
-              Burrito Brothers
-            </Typography>
-            <Typography>Steak served with fries.</Typography>
-          </Card>
-        </Grid>
+        {MORE.map((restaurant, i) => (
+          <Grid item xs={6} sm={4} md={3}>
+            <Card className={classes.card} key={i}>
+              <CardMedia className={classes.media} image={restaurant.image} />
+              <Typography color="textSecondary">{restaurant.type}</Typography>
+              <Typography variant="h6" className={classes.bold}>
+                {restaurant.name}
+              </Typography>
+              <Typography>{restaurant.caption}</Typography>
+            </Card>
+          </Grid>
+        ))}
       </Grid>
-    </Container>
+    </Layout>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    marginTop: theme.spacing(5)
-  },
   margin: {
     marginBottom: theme.spacing(3)
   },
