@@ -79,13 +79,9 @@ const useStyles = makeStyles((theme: Theme) =>
       backgroundColor: "#8d0982",
     },
     xsCenter: {
-      // alignContent: "center",
       [theme.breakpoints.down('sm')]: {
         alignItems: 'center'
       }
-    },
-    xsItem :{
-      position: 'center'
     },
     xsPic:{
       paddingTop: '25px',
