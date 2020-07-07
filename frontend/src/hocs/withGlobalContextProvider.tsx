@@ -6,7 +6,6 @@ const withGlobalContextProvider = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>
 ) => {
   return class WithGlobalContextProvider extends Component<P, GlobalState> {
-
     updateState = (newState: Partial<GlobalState>): Promise<GlobalState> => {
       return new Promise((resolve) => {
         this.setState(
