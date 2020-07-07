@@ -6,13 +6,11 @@ export interface AuthInjectedProps {
   user: AuthUser;
 }
 
-const withAuthentication = <P extends AuthInjectedProps>(
-  WrappedComponent: ComponentType<P>
-): ComponentType<Subtract<P, AuthInjectedProps>> => {
-  const WithAuthentication = (props: P) => (
+const withAuthentication = <P extends AuthInjectedProps>(WrappedComponent: ComponentType<P>) => {
+  const WithAuthentication: React.FC<Subtract<P, AuthInjectedProps>> = (props) => (
     <AuthUserContext.Consumer>
       {(authUser) => {
-        return authUser && <WrappedComponent user={authUser} {...props} />;
+        return authUser && <WrappedComponent {...(props as P)} user={authUser} />;
       }}
     </AuthUserContext.Consumer>
   );
