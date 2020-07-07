@@ -3,9 +3,7 @@ import { useHistory, useLocation } from "react-router-dom";
 import { auth } from "../services/firebaseService";
 import AuthUserContext, { AuthUser } from "../contexts/AuthUserContext";
 
-const withAuthenticationProvider = <P extends object>(
-  WrappedComponent: React.ComponentType<P>
-) => {
+const withAuthenticationProvider = <P extends object>(WrappedComponent: React.ComponentType<P>) => {
   return (props: P) => {
     const history = useHistory();
     const location = useLocation();
@@ -29,8 +27,7 @@ const withAuthenticationProvider = <P extends object>(
             return prev;
           }
           if (prev) history.replace("/login");
-          else
-            history.replace("/login", { redirectPath: location.pathname });
+          else history.replace("/login", { redirectPath: location.pathname });
         });
       });
       return () => unsubscribe();
