@@ -6,7 +6,7 @@ import SignedInOptions from "../components/SignedInOptions";
 import EmailVerificationBar from "../components/EmailVerificationBar";
 
 type HeaderProps = {
-  siteTitle: string;
+  siteTitle?: string;
   signedIn?: boolean;
 };
 
@@ -16,7 +16,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
   return (
     <>
       {signedIn && <EmailVerificationBar />}
-      <AppBar position="static" color="transparent">
+      <AppBar position="static" color="inherit">
         <Toolbar className={classes.toolbar}>
           <div className={classes.titleWrapper}>
             <Typography
@@ -36,7 +36,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
               <Button color="inherit" component={Link} to="/signup" className={classes.signUp}>
                 Sign up
               </Button>
-              <Button variant="contained" color="secondary" component={Link} to="/login">
+              <Button variant="contained" color="primary" component={Link} to="/login">
                 Sign In
               </Button>
             </>
