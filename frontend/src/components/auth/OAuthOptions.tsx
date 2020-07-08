@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Box, Typography } from "@material-ui/core";
+import { Box } from "@material-ui/core";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
-import { Divider } from "@material-ui/core";
 import styled from "styled-components";
+import theme from "../../theme";
 
 const OAuthOptions: React.FC = () => {
   const [credential, setCredential] = useState();
@@ -48,7 +48,7 @@ const OAuthOptions: React.FC = () => {
 
 const OrDivider = styled.div`
   position: relative;
-  margin: 16px 0 8px;
+  margin: ${theme.spacing(2, 0, 1)};
   text-align: center;
   &::before {
     position: absolute;
@@ -63,7 +63,7 @@ const OrDivider = styled.div`
 const DividerText = styled.span`
   position: relative;
   z-index: 1;
-  padding: 0 24px;
+  padding: ${theme.spacing(0, 3)};
   background: #fff;
 `;
 

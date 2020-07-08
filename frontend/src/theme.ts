@@ -14,9 +14,30 @@ let theme = createMuiTheme({
     background: {
       default: "#fff"
     }
-  }
+  },
+  typography: {
+    h1: {
+      fontWeight: 400
+    },
+    h2: {
+      fontWeight: 400
+    },
+    h3: {
+      fontWeight: 500
+    },
+    h4: {
+      fontWeight: 500
+    },
+    h5: {
+      fontWeight: 500
+    },
+    h6: {
+      fontWeight: 700
+    }
+  },
+  spacing: (factor) => `${0.5 * factor}rem`
 });
 
 theme = responsiveFontSizes(theme);
-
+console.log(theme.spacing(2));
 export default theme;
