@@ -5,6 +5,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -44,7 +45,7 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   body: {
-    padding: theme.spacing(5, 5, 0)
+    padding: theme.spacing(LAYOUT_PADDING)
   }
 }));
 
