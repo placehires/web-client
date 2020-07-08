@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Box } from "@material-ui/core";
+import { Box, Typography } from "@material-ui/core";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
 import { Divider } from "@material-ui/core";
+import styled from "styled-components";
 
 const OAuthOptions: React.FC = () => {
   const [credential, setCredential] = useState();
@@ -38,9 +39,32 @@ const OAuthOptions: React.FC = () => {
         color="#757575"
         onClick={onGoogleClick}
       />
-      <Divider />
+      <OrDivider>
+        <DividerText>or</DividerText>
+      </OrDivider>
     </Box>
   );
 };
+
+const OrDivider = styled.div`
+  position: relative;
+  margin: 16px 0 8px;
+  text-align: center;
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 1px solid #b7c9cc;
+    content: "";
+  }
+`;
+
+const DividerText = styled.span`
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  background: #fff;
+`;
 
 export default OAuthOptions;
