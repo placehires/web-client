@@ -1,12 +1,18 @@
 import React from "react";
-import { Typography, Button, Box, Hidden } from "@material-ui/core";
+import {
+  Typography,
+  Button,
+  Box,
+  Hidden,
+  CardContent,
+  CardMedia,
+  Card,
+  Grid
+} from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import CheckIcon from "@material-ui/icons/Check";
 import ClearIcon from "@material-ui/icons/Clear";
 import Rating from "@material-ui/lab/Rating";
-import Grid from "@material-ui/core/Grid";
-import Card from "@material-ui/core/Card";
-import CardMedia from "@material-ui/core/CardMedia";
 import Layout from "../layout/Layout";
 import theme from "../theme";
 
@@ -69,7 +75,7 @@ const DiscoverRestaurant = () => {
   return (
     <Layout noBodyStyle>
       <Grid container component="main">
-        <Grid item sm={12} lg={9} className={classes.main}>
+        <Grid item sm={12} md={8} className={classes.main}>
           <div>
             <Typography variant="h4" gutterBottom>
               {restaurant.name}
@@ -136,19 +142,20 @@ const DiscoverRestaurant = () => {
             </Box>
           </div>
         </Grid>
-
-        <Hidden mdDown>
-          <Grid item lg={3}>
+        <Hidden smDown>
+          <Grid item md={4}>
             <div className={classes.moreRestaurant}>
               <Typography gutterBottom variant="h5" align="center">
                 More Restaurants
               </Typography>
               {moreRestaurants.map((restaurant, i) => (
-                <Card className={classes.card} key={i}>
+                <Card className={i ? classes.card : ""} key={i}>
                   <CardMedia className={classes.media} image={restaurant.image} />
-                  <Typography color="textSecondary">{restaurant.type}</Typography>
-                  <Typography variant="h6">{restaurant.name}</Typography>
-                  <Typography>{restaurant.caption}</Typography>
+                  <CardContent>
+                    <Typography color="textSecondary">{restaurant.type}</Typography>
+                    <Typography variant="h6">{restaurant.name}</Typography>
+                    <Typography>{restaurant.caption}</Typography>
+                  </CardContent>
                 </Card>
               ))}
             </div>
@@ -175,11 +182,8 @@ const OptionSection = ({ supported, text }: any) => {
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  layout: {
-    padding: 0
-  },
   main: {
-    marginTop: theme.spacing(5)
+    padding: theme.spacing(5)
   },
   button: {
     marginRight: theme.spacing(1),
@@ -189,7 +193,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginLeft: theme.spacing(1)
   },
   card: {
-    marginBottom: theme.spacing(3)
+    marginTop: theme.spacing(5)
   },
   moreRestaurant: {
     padding: theme.spacing(5),
@@ -198,7 +202,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   media: {
     height: 140,
     width: "auto",
-    marginBottom: theme.spacing(2),
     marginLeft: "auto",
     marginRight: "auto"
   }

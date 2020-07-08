@@ -34,9 +34,10 @@ let theme = createMuiTheme({
     h6: {
       fontWeight: 700
     }
-  }
+  },
+  spacing: (factor) => `${0.5 * factor}rem`
 });
 
 theme = responsiveFontSizes(theme);
-
+console.log(theme.spacing(2));
 export default theme;

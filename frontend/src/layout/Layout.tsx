@@ -32,7 +32,8 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
       <Container
         component="div"
         maxWidth="lg"
-        className={!noBodyStyle && `${classes.body} ${state?.bodyClassName}`}
+        disableGutters
+        className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
       >
         <main>{children}</main>
         {/* <Footer /> */}
@@ -43,7 +44,7 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   body: {
-    paddingTop: theme.spacing(5)
+    padding: theme.spacing(5, 5, 0)
   }
 }));
 
