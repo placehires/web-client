@@ -75,8 +75,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   form: {
-    width: "100%",
-    marginTop: theme.spacing(3)
+    width: "100%"
   },
   submit: {
     margin: theme.spacing(3, 0, 2)

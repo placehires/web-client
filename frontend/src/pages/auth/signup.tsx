@@ -1,20 +1,16 @@
 import React, { useEffect } from "react";
 import { navigate } from "gatsby";
-import Avatar from "@material-ui/core/Avatar";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import { Avatar, Tabs, Tab } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import Tabs from "@material-ui/core/Tabs";
-import Tab from "@material-ui/core/Tab";
-import Paper from "@material-ui/core/Paper";
-import Grid from "@material-ui/core/Grid";
-import Container from "@material-ui/core/Container";
+import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import TabPanel from "../../components/TabPanel";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
-import { BUSINESS_LOGIN_IMAGE } from "../../utils/constants";
+import AuthLayout from "../../layout/AuthLayout";
+import signUpImg from "../../images/signup.jpg";
 import { auth } from "../../services/firebaseService";
 
-const SignupAuth = ({ location }: any) => {
+const SignUpAuth = ({ location }: any) => {
   const classes = useStyles();
   const personal = location.state ? location.state.personal : false;
   const [tab, setTab] = React.useState(personal ? 1 : 0);
@@ -27,55 +23,33 @@ const SignupAuth = ({ location }: any) => {
   }, []);
 
   return (
-    <Grid container component="main" className={classes.root}>
-      <Grid item xs={false} sm={4} md={7} className={classes.image} />
-      <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
-        <Container className={classes.paper} maxWidth="xs">
-          <Avatar className={classes.avatar}>
-            <LockOutlinedIcon />
-          </Avatar>
-          <Tabs
-            className={classes.tabBar}
-            value={tab}
-            onChange={(e, val) => setTab(val)}
-            indicatorColor="primary"
-            textColor="primary"
-            variant="fullWidth"
-            centered
-          >
-            <Tab className={classes.tab} label="Business" />
-            <Tab className={classes.tab} label="Personal" />
-          </Tabs>
-          <TabPanel value={tab} index={0}>
-            <BusinessSignupForm />
-          </TabPanel>
-          <TabPanel value={tab} index={1}>
-            <ApplicantSignupForm />
-          </TabPanel>
-        </Container>
-      </Grid>
-    </Grid>
+    <AuthLayout imageSrc={signUpImg}>
+      <Avatar className={classes.avatar}>
+        <LockOutlinedIcon />
+      </Avatar>
+      <Tabs
+        className={classes.tabBar}
+        value={tab}
+        onChange={(e, val) => setTab(val)}
+        indicatorColor="primary"
+        textColor="primary"
+        variant="fullWidth"
+        centered
+      >
+        <Tab className={classes.tab} label="Business" />
+        <Tab className={classes.tab} label="Personal" />
+      </Tabs>
+      <TabPanel value={tab} index={0}>
+        <BusinessSignupForm />
+      </TabPanel>
+      <TabPanel value={tab} index={1}>
+        <ApplicantSignupForm />
+      </TabPanel>
+    </AuthLayout>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    height: "100vh"
-  },
-  image: {
-    backgroundImage: `url(${BUSINESS_LOGIN_IMAGE})`,
-    backgroundRepeat: "no-repeat",
-    backgroundColor:
-      theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
-    backgroundSize: "cover",
-    backgroundPosition: "center"
-  },
-  paper: {
-    marginTop: theme.spacing(8),
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  },
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main
@@ -95,4 +69,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default SignupAuth;
+export default SignUpAuth;

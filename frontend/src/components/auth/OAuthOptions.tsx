@@ -48,7 +48,7 @@ const OAuthOptions: React.FC = () => {
 
 const OrDivider = styled.div`
   position: relative;
-  margin: ${theme.spacing(2, 0, 1)};
+  margin: ${theme.spacing(1, 0, 3)};
   text-align: center;
   &::before {
     position: absolute;
