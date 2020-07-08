@@ -9,9 +9,10 @@ import useGlobalContext from "../hooks/useGlobalContext";
 type LayoutProps = {
   children: React.ReactNode;
   signedIn?: boolean;
+  noBodyStyle?: boolean;
 };
 
-const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
+const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
   const { state } = useGlobalContext();
   const classes = useStyles();
   const data = useStaticQuery(graphql`
@@ -31,7 +32,8 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
       <Container
         component="div"
         maxWidth="lg"
-        className={`${classes.body} ${state?.bodyClassName}`}
+        disableGutters
+        className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
       >
         <main>{children}</main>
         {/* <Footer /> */}
@@ -42,7 +44,7 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   body: {
-    paddingTop: theme.spacing(5)
+    padding: theme.spacing(5, 5, 0)
   }
 }));
 
