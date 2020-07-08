@@ -15,6 +15,7 @@ import ClearIcon from "@material-ui/icons/Clear";
 import Rating from "@material-ui/lab/Rating";
 import Layout from "../layout/Layout";
 import theme from "../theme";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 const RESTAURANT = {
   name: "Steak House",
@@ -183,7 +184,7 @@ const OptionSection = ({ supported, text }: any) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   main: {
-    padding: theme.spacing(5)
+    padding: theme.spacing(LAYOUT_PADDING)
   },
   button: {
     marginRight: theme.spacing(1),
@@ -193,10 +194,10 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginLeft: theme.spacing(1)
   },
   card: {
-    marginTop: theme.spacing(5)
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
   moreRestaurant: {
-    padding: theme.spacing(5),
+    padding: theme.spacing(LAYOUT_PADDING),
     borderLeft: "2px solid #EDEDED"
   },
   media: {

@@ -39,5 +39,4 @@ let theme = createMuiTheme({
 });
 
 theme = responsiveFontSizes(theme);
-console.log(theme.spacing(2));
 export default theme;

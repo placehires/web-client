@@ -19,18 +19,6 @@ const OAuthOptions: React.FC = () => {
     }
   };
 
-  const orDivider = ({ children }) => {
-    return (
-      <div className="container">
-        <div className="border" />
-        <span className="content">
-          {children}
-        </span>
-        <div className="border" />
-      </div>
-    );
-  };
-
   const onGoogleClick = async () => {
     return loginWithGoogle();
   };
@@ -60,7 +48,7 @@ const OAuthOptions: React.FC = () => {
 
 const OrDivider = styled.div`
   position: relative;
-  margin: ${theme.spacing(2, 0, 1)};
+  margin: ${theme.spacing(1, 0, 3)};
   text-align: center;
   &::before {
     position: absolute;
