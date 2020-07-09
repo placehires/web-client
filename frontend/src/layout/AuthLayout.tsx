@@ -60,8 +60,8 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
   paper: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "center"asdasd
-  }sad
+    alignItems: "center"
+  }
 }));
 
 export default AuthLayout;
