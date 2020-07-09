@@ -40,7 +40,9 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
   outer: {
     display: "flex",
     flexFlow: "column",
-    height: "100vh"
+    position: "fixed",
+    width: "100%",
+    height: "100%"
   },
   root: {
     flexGrow: 1
