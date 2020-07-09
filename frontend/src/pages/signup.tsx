@@ -1,100 +1,69 @@
 import React from "react";
-import { Typography, Link } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
-import Card from "@material-ui/core/Card";
-import CardMedia from "@material-ui/core/CardMedia";
-import CardActionArea from "@material-ui/core/CardActionArea";
-import Image from "../images/present.jpg";
 import { Link as GLink } from "gatsby";
-
+import { Typography, Link, Grid, Card, CardMedia, CardActionArea } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import AuthLayout from "../layout/AuthLayout";
+import presentImg from "../images/present.jpg";
 
 const SignupPage = () => {
   const classes = useStyles();
 
   return (
-    <Grid container component="main" className={classes.root}>
-      <Grid item xs={false} sm={4} md={6} className={classes.image} />
-      <Grid item xs={12} sm={8} md={6} spacing={2}>
-        <Typography variant="h3" className={classes.header}>
-          Sign up to Matchii
-        </Typography>
-        <Grid container justify="center" className={classes.paper} spacing={6}>
-          <Grid item>
-            <Link component={GLink} to="/auth/signup">
-              <Card>
-                <CardActionArea>
-                  <CardMedia
-                    component="img"
-                    className={classes.media}
-                    image={require("../images/business.jpg")}
-                    title="I am a business"
-                  />
-                  <Typography className={classes.text}> I am a business </Typography>
-                </CardActionArea>
-              </Card>
-            </Link>
-          </Grid>
+    <AuthLayout imageSrc={presentImg}>
+      <Grid container justify="center" spacing={6}>
+        <Grid item>
+          <Link underline="none" component={GLink} to="/auth/signup">
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../images/business.jpg")}
+                  title="I am a business"
+                />
+                <Typography className={classes.text}> I am a business </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
+        </Grid>
 
-          <Grid item>
-            <Link component={GLink} to="/auth/signup">
-              <Card>
-                <CardActionArea>
-                  <CardMedia
-                    component="img"
-                    className={classes.media}
-                    image={require("../images/business.jpg")}
-                    title="I am a student"
-                  />
-                  <Typography className={classes.text}> I am a student </Typography>
-                </CardActionArea>
-              </Card>
-            </Link>
-          </Grid>
+        <Grid item>
+          <Link underline="none" component={GLink} to="/auth/signup" state={{ personal: true }}>
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../images/business.jpg")}
+                  title="I am a student"
+                />
+                <Typography className={classes.text}> I am a student </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
         </Grid>
       </Grid>
-    </Grid>
+    </AuthLayout>
   );
 };
 
-
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    marginTop: theme.spacing(5),
-    height: "100vh"
-  },
-  image: {
-    backgroundImage: `url(${Image})`,
-    backgroundRepeat: "no-repeat",
-    backgroundColor:
-      theme.palette.type === "dark" ? theme.palette.grey[900] : theme.palette.grey[50],
-    backgroundSize: "cover",
-    backgroundPosition: "center"
+  cardAction: {
+    width: 150,
+    height: 150,
+    padding: theme.spacing(2, 0),
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
   },
   media: {
     height: 70,
-    width: 90,
-    marginTop: theme.spacing(3),
-    marginBottom: theme.spacing(2),
-    marginLeft: "auto",
-    marginRight: "auto"
+    width: 90
   },
   text: {
-    marginLeft: theme.spacing(2),
-    marginRight: theme.spacing(2),
-    marginBottom: theme.spacing(2),
-    fontWeight: "bold"
-  },
-  header: {
-    marginTop: theme.spacing(30),
-    fontWeight: "bolder",
-    fontSize: theme.spacing(5),
-    textAlign: "center"
-  },
-  paper: {
-    marginTop: theme.spacing(2),
+    fontWeight: 500,
+    marginTop: theme.spacing(2)
   }
 }));
-
 
 export default SignupPage;
