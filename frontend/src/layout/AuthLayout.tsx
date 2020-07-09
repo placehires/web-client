@@ -3,7 +3,6 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
-import signInImage from "../../images/signin.jpg";
 import Header from "./Header";
 
 type AuthLayoutProps = {
@@ -18,12 +17,11 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, imageSrc }) => {
     <div className={classes.outer}>
       <Header />
       <Grid container component="main" className={classes.root}>
-        <Grid item sm={4} md={7} className={classes.image} />
+        <Grid item md={6} className={classes.image} />
         <Grid
           item
           xs={12}
-          sm={8}
-          md={5}
+          md={6}
           component={Paper}
           elevation={6}
           square
@@ -38,7 +36,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, imageSrc }) => {
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>((theme) => ({
+const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
   outer: {
     display: "flex",
     flexFlow: "column",

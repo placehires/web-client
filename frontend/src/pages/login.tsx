@@ -25,7 +25,7 @@ const Login: React.FC<any> = ({ location }) => {
       <Box display="flex" alignItems="center">
         <Typography display="inline">
           Don't have an account yet?&nbsp;
-          <GLink to="/auth/forgot-password" color="primary" className={classes.link}>
+          <GLink to="/signup" color="primary" className={classes.link}>
             Sign Up
           </GLink>
         </Typography>
