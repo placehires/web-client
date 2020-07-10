@@ -30,6 +30,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
           title="Skills"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
+          buttonType="icon"
         />
         <Grid container spacing={2}>
           {skills.map((skill, index) => (

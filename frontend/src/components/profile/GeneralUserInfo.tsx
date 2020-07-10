@@ -10,6 +10,8 @@ import AvatarIntro from "./AvatarIntro";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
+import { Grid } from '@material-ui/core';
+
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
@@ -24,27 +26,43 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
   return (
     <>
-      <BoxLayout withoutPadding>
-        <ThemeImage imageLink={backgroundURL} />
-        <AvatarIntro
-          avatarURL={avatarURL}
-          setEditModal={isCurrentUser && setOpenIntro}
-          seekingSwitch={user.role === APPLICANT_ROLE}
-          seeking={seeking}
-        />
-        <Typography variant="h4" className={classes.title} align="center">
-          {`${firstName} ${lastName}`}
-        </Typography>
-      </BoxLayout>
-      <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <BoxLayout>
+        <Grid container>
+          {/* <ThemeImage imageLink={backgroundURL} /> */}
+          <Grid item sm={3}>
+            <AvatarIntro
+              avatarURL={avatarURL}
+              setEditModal={isCurrentUser && setOpenIntro}
+              seekingSwitch={user.role === APPLICANT_ROLE}
+              seeking={seeking}
+            />
+          </Grid>
+          <Grid item  sm={6}>
+            <Typography variant="h4" className={classes.title} align="left">
+              {`${firstName} ${lastName}`}
+            </Typography>
+            <Typography variant="subtitle1"> {summary}</Typography>
+          </Grid>
+          <Grid item sm={3} className={classes.editProfile}>
+            <HeaderWithActions
+            actions={isCurrentUser && ["edit"]}
+            actionHandlers={[() => setOpenAbout(true)]}
+            buttonType="edit profile"
+            />
+          </Grid>
+        </Grid>
+      </BoxLayout>
+      
+      <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
+      {/* <BoxLayout>
         <HeaderWithActions
           title="About"
           actions={isCurrentUser && ["edit"]}
           actionHandlers={[() => setOpenAbout(true)]}
+          buttonType="icon"
         />
         <Typography variant="subtitle1">{summary}</Typography>
-      </BoxLayout>
+      </BoxLayout> */}
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
     </>
   );
@@ -53,6 +71,9 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 export const useStyles = makeStyles((theme: Theme) => ({
   title: {
     paddingBottom: theme.spacing(3)
+  },
+  editProfile: {
+    height: 100
   }
 }));
 

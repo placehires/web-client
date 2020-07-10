@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
-import Grid from "@material-ui/core/Grid";
+import { Grid, Divider} from "@material-ui/core";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import ExperiencesEditModal from "./ExperiencesEditModal";
@@ -25,6 +25,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
 }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const title1 = "Hiring Manager";
 
   return (
     <>
@@ -33,11 +34,15 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
           title="Experiences"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
+          buttonType="icon"
         />
         <Grid container spacing={0}>
           {experiences.map((experience, index) => (
             <Grid container spacing={0} key={index}>
               <Grid item xs={12} sm={7}>
+                <Typography variant="subtitle1" color="primary">
+                  {title1}
+                </Typography>
                 <Typography variant="subtitle1" color="primary">
                   <strong>{experience.companyName}</strong>
                 </Typography>
@@ -53,6 +58,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
               <Grid item xs={12} sm={12} flex-wrap="wrap">
                 <Typography variant="subtitle1">{experience.description}</Typography>
               </Grid>
+              <Grid item><Divider></Divider></Grid>
             </Grid>
           ))}
         </Grid>

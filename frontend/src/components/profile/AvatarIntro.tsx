@@ -50,7 +50,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   return (
     <div className={classes.header}>
       <IconButton className={classes.avatarWrapper} onClick={handleClick}>
-        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant} />
+        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant}/>
       </IconButton>
       <input
         hidden
@@ -60,13 +60,6 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
       <div className={classes.actionArea}>
-        {seekingSwitch && (
-          <Switch
-            className={classes.seekingSwitch}
-            checked={seeking}
-            onChange={handleSeekingClick}
-          />
-        )}
         {setEditModal && (
           <IconButton className={classes.editIcon} onClick={() => setEditModal(true)}>
             <EditIcon color="primary" />{" "}
@@ -87,15 +80,15 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
   avatarWrapper: (props) => ({
     padding: 0,
     position: "relative",
-    top: -120,
+    top: -30,
     height: 200,
     "&:hover": {
       opacity: props.setAvatar && 0.9
     }
   }),
   avatar: {
-    width: 200,
-    height: 200
+    width: 150,
+    height: 150
   },
   seekingSwitch: {
     position: "relative"

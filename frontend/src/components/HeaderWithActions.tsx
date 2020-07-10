@@ -4,6 +4,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import { Theme, IconButton } from "@material-ui/core";
 import EditIcon from "@material-ui/icons/Edit";
 import AddIcon from "@material-ui/icons/Add";
+import { Button } from '@material-ui/core';
 
 type ActionOptions = "edit" | "add";
 
@@ -11,12 +12,14 @@ type HeaderWithActionProps = {
   title: string;
   actions?: Array<ActionOptions>;
   actionHandlers?: Array<() => void>;
+  buttonType: string;
 };
 
 const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   title,
   actions = [],
-  actionHandlers = []
+  actionHandlers = [],
+  buttonType
 }) => {
   const classes = useStyles();
 
@@ -28,9 +31,10 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
       {actions && (
         <div className={classes.actionArea}>
           {actions.map((action, index) => (
+            buttonType == "icon" ? 
             <IconButton onClick={actionHandlers[index]} key={index}>
               {action == "edit" ? <EditIcon color="primary" /> : <AddIcon color="primary" />}
-            </IconButton>
+          </IconButton> : <Button variant="outlined" color="secondary" onClick={actionHandlers[index]} key={index}> {buttonType}</Button> 
           ))}
         </div>
       )}
@@ -49,7 +53,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexGrow: 1
   },
   actionArea: {
-    position: "absolute",
+    position: "relative",
     right: theme.spacing(-1)
   }
 }));

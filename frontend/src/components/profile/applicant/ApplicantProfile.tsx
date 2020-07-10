@@ -16,6 +16,9 @@ import {
   UpdateApplicantSkillsMutationVariables
 } from "../../../generated/graphqlTypes";
 import { AuthUser } from "../../../contexts/AuthUserContext";
+import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
+import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
+
 
 type ApplicantProfileProps = {
   uid: string;
@@ -24,6 +27,7 @@ type ApplicantProfileProps = {
 };
 
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
+  const classes = useStyles();
   const isCurrentUser = user.uid == uid;
   const [updateSkills, { loading: loadingSkills }] = useMutation<
     UpdateApplicantSkillsMutation,
@@ -53,22 +57,43 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   };
 
   return (
-    <>
-      <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
-      <ExperiencesSection
-        experiences={applicant.experience}
-        isCurrentUser={isCurrentUser}
-        updateExperiences={handleExperienceUpdate}
-        loading={loadingExperiences}
-      />
-      <SkillsSection
-        skills={applicant.skills}
-        isCurrentUser={isCurrentUser}
-        updateSkills={handleSkillUpdate}
-        loading={loadingSkills}
-      />
+    <><Grid container>
+        <Grid item sm={9}>
+          <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
+          <ExperiencesSection
+            experiences={applicant.experience}
+            isCurrentUser={isCurrentUser}
+            updateExperiences={handleExperienceUpdate}
+            loading={loadingExperiences}
+          />
+          <SkillsSection
+            skills={applicant.skills}
+            isCurrentUser={isCurrentUser}
+            updateSkills={handleSkillUpdate}
+            loading={loadingSkills}
+          />
+        </Grid>
+        <Divider orientation="vertical" flexItem className={classes.divider}/>
+        <Grid item sm={2}>
+          <Card>
+            <CardHeader title="Matching Questionaire" maxWidth={600}/>
+            <CardContent> 
+              <Typography> Complete the Questionaire for accurate matchings </Typography>
+              <Button variant="contained" > Continue </Button>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
     </>
   );
 };
+
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    divider: {
+      margin: '15px'
+    }
+  })
+);
 
 export default ApplicantProfile;
