@@ -1,12 +1,13 @@
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
-import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Checkbox, Typography, Grid, TextField, Box } from "@material-ui/core";
 import EmailPasswordForm from "./EmailPasswordForm";
+import LoadingButton from "../LoadingButton";
 import { COMPANY_SIZE_OPTIONS } from "../../utils/constants";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import { recruiterSignUp, login } from "../../services/authService";
-import LoadingButton from "../LoadingButton";
+import { Link as GLink } from "gatsby";
+import AuthLayout from "../../layout/AuthLayout";
 
 const BusinessSignupForm = () => {
   const classes = useStyles();
@@ -134,6 +135,10 @@ const BusinessSignupForm = () => {
       >
         Sign Up
       </LoadingButton>
+      <Box display="flex" alignItems="center">
+        <Checkbox />
+        <Typography>&nbsp;I agree with terms and conditions.</Typography>
+      </Box>
     </form>
   );
 };
