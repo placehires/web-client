@@ -6,7 +6,7 @@ import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import LoginForm from "../../components/auth/LoginForm";
 import OAuthOptions from "../../components/auth/OAuthOptions";
 import AuthLayout from "../../layout/AuthLayout";
-import signInImage from "../../images/public/signin.jpg";
+import signInImage from "../../images/static/signin.jpg";
 
 const LoginAuth: React.FC<any> = ({ location }) => {
   const classes = useStyles();

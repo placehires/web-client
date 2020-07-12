@@ -2,8 +2,8 @@ import React from "react";
 import { Typography, Grid, useMediaQuery } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Layout from "../layout/Layout";
-import ourTeamPic from "../images/public/ourTeam.jpg";
-import defaultProfile from "../images/public/defaultProfilePic.jpg";
+import ourTeamPic from "../images/static/ourTeam.jpg";
+import defaultProfile from "../images/static/defaultProfilePic.jpg";
 
 const OurTeamPage = () => {
   const classes = useStyles();
