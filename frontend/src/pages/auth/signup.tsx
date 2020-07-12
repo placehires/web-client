@@ -7,7 +7,7 @@ import TabPanel from "../../components/TabPanel";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import AuthLayout from "../../layout/AuthLayout";
-import signUpImg from "../../images/signup.jpg";
+import signUpImg from "../../images/public/signup.jpg";
 import { auth } from "../../services/firebaseService";
 
 const SignUpAuth = ({ location }: any) => {

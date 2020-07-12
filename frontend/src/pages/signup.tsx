@@ -3,7 +3,7 @@ import { Link as GLink } from "gatsby";
 import { Typography, Link, Grid, Card, CardMedia, CardActionArea } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import AuthLayout from "../layout/AuthLayout";
-import presentImg from "../images/present.jpg";
+import presentImg from "../images/public/present.jpg";
 
 const SignupPage = () => {
   const classes = useStyles();
@@ -18,7 +18,7 @@ const SignupPage = () => {
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../images/business.jpg")}
+                  image={require("../images/public/business.jpg")}
                   title="I am a business"
                 />
                 <Typography className={classes.text}> I am a business </Typography>
@@ -34,7 +34,7 @@ const SignupPage = () => {
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../images/business.jpg")}
+                  image={require("../images/public/business.jpg")}
                   title="I am a student"
                 />
                 <Typography className={classes.text}> I am a student </Typography>

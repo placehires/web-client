@@ -34,10 +34,10 @@ const RESTAURANT = {
   alias expedita quidem porro atque accusantium labore voluptate, ut consectetur non,            \
   rem architecto hic quaerat quasi perferendis!",
   images: [
-    require("../images/sandwich.jpg"),
-    require("../images/citrus.jpg"),
-    require("../images/egg.jpg"),
-    require("../images/burrito.jpg")
+    require("../images/public/sandwich.jpg"),
+    require("../images/public/citrus.jpg"),
+    require("../images/public/egg.jpg"),
+    require("../images/public/burrito.jpg")
   ]
 };
 
@@ -46,25 +46,25 @@ const MORE = [
     name: "Burrito Bros",
     type: "RESTAURANT",
     caption: "We are burrito bros!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/public/burrito.jpg")
   },
   {
     name: "Dimsum Door",
     type: "RESTAURANT",
     caption: "We are Dimsum dooor!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/public/burrito.jpg")
   },
   {
     name: "Curry Court",
     type: "RESTAURANT",
     caption: "We are Curry court!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/public/burrito.jpg")
   },
   {
     name: "Pizza Palace",
     type: "RESTAURANT",
     caption: "We are Pizza palace!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/public/burrito.jpg")
   }
 ];
 
