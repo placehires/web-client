@@ -5,16 +5,17 @@ import {
   Typography,
   Grid,
   Card,
-  CardMedia,
   CardActionArea,
   TextField,
   FormControl,
   InputAdornment,
-  Hidden
+  Hidden,
+  Button
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from "@material-ui/icons";
 import Layout from "../layout/Layout";
+import RestaurantCard from "../components/RestaurantCard";
 
 const MORE = [
   {
@@ -74,43 +75,29 @@ const FindRestaurants = () => {
       <Typography variant="h4" className={classes.bold}>
         Restaurants that you'll love
       </Typography>
-      <Typography variant="body2">Browse the restaurants currently open for hire</Typography>
+      <Typography variant="body2" className={classes.margin}>
+        Browse the restaurants currently open for hire
+      </Typography>
 
-      <Grid container className={classes.linkContainer}>
+      <Grid container spacing={2} className={classes.margin}>
         <Grid item>
-          <Card className={classes.links} variant="outlined">
-            <CardActionArea>
-              <Typography>Date Posted</Typography>
-            </CardActionArea>
-          </Card>
+          <Button variant="outlined">Date Posted</Button>
         </Grid>
 
         <Grid item>
-          <Card className={classes.links} variant="outlined">
-            <CardActionArea>
-              <Typography>Experience Level</Typography>
-            </CardActionArea>
-          </Card>
+          <Button variant="outlined">Experience Level</Button>
         </Grid>
 
         <Grid item>
-          <Card className={classes.links} variant="outlined">
-            <CardActionArea>
-              <Typography>Company</Typography>
-            </CardActionArea>
-          </Card>
+          <Button variant="outlined">Company</Button>
         </Grid>
 
         <Grid item>
-          <Card className={classes.links} variant="outlined">
-            <CardActionArea>
-              <Typography>All Filters</Typography>
-            </CardActionArea>
-          </Card>
+          <Button variant="outlined">All Filters</Button>
         </Grid>
       </Grid>
 
-      <FormControl fullWidth className={classes.search}>
+      <FormControl fullWidth className={classes.margin}>
         <TextField
           label="Search Restaurants"
           variant="outlined"
@@ -125,20 +112,18 @@ const FindRestaurants = () => {
       </FormControl>
 
       <Grid container spacing={6} className={classes.margin}>
-        <Grid item md={4} xs={4}>
+        <Grid item md={4} xs={6} className={classes.flex}>
           <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container>
                 <LocationOn className={classes.largeIcon} />
-                <Hidden only="xs">
-                  <Typography variant="h6" className={classes.bold}>
-                    Restaurants Near You
+                <Typography variant="h6" className={classes.bold}>
+                  Restaurants Near You
+                </Typography>
+                <Hidden smDown>
+                  <Typography variant="body1">
+                    Find restaurants close to your current location
                   </Typography>
-                  <Hidden only="sm">
-                    <Typography variant="body1">
-                      Find restaurants close to your current location
-                    </Typography>
-                  </Hidden>
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
@@ -146,20 +131,18 @@ const FindRestaurants = () => {
           </Card>
         </Grid>
 
-        <Grid item md={4} xs={4}>
+        <Grid item md={4} xs={6} className={classes.flex}>
           <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container>
                 <Whatshot className={classes.largeIcon} />
-                <Hidden only="xs">
-                  <Typography variant="h6" className={classes.bold}>
-                    Your Restaurant Matches
+                <Typography variant="h6" className={classes.bold}>
+                  Your Restaurant Matches
+                </Typography>
+                <Hidden smDown>
+                  <Typography variant="body1">
+                    Know more about the restaurants mission and vibe
                   </Typography>
-                  <Hidden only="sm">
-                    <Typography variant="body1">
-                      Know more about the restaurants mission and vibe
-                    </Typography>
-                  </Hidden>
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
@@ -167,20 +150,18 @@ const FindRestaurants = () => {
           </Card>
         </Grid>
 
-        <Grid item md={4} xs={4}>
+        <Grid item md={4} xs={6} className={classes.flex}>
           <Card square className={classes.filterCards} raised>
             <CardActionArea>
               <Container>
                 <FavoriteBorder className={classes.largeIcon} />
-                <Hidden only="xs">
-                  <Typography variant="h6" className={classes.bold}>
-                    Top Picks
+                <Typography variant="h6" className={classes.bold}>
+                  Top Picks
+                </Typography>
+                <Hidden smDown>
+                  <Typography variant="body1">
+                    Top best restaurants in 2020 you need to visit
                   </Typography>
-                  <Hidden only="sm">
-                    <Typography variant="body1">
-                      Top best restaurants in 2020 you need to visit
-                    </Typography>
-                  </Hidden>
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
@@ -191,15 +172,14 @@ const FindRestaurants = () => {
 
       <Grid container spacing={4}>
         {MORE.map((restaurant, i) => (
-          <Grid item xs={6} sm={4} md={3}>
-            <Card className={classes.card} key={i}>
-              <CardMedia className={classes.media} image={restaurant.image} />
-              <Typography color="textSecondary">{restaurant.type}</Typography>
-              <Typography variant="h6" className={classes.bold}>
-                {restaurant.name}
-              </Typography>
-              <Typography>{restaurant.caption}</Typography>
-            </Card>
+          <Grid item xs={6} sm={4} md={3} key={i}>
+            <RestaurantCard
+              image={restaurant.image}
+              type={restaurant.type}
+              name={restaurant.name}
+              caption={restaurant.caption}
+              key={i}
+            />
           </Grid>
         ))}
       </Grid>
@@ -211,28 +191,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   margin: {
     marginBottom: theme.spacing(3)
   },
-  links: {
-    marginRight: theme.spacing(2),
-    padding: theme.spacing(1)
-  },
-  search: {
-    marginBottom: theme.spacing(3)
-  },
-  linkContainer: {
-    marginTop: theme.spacing(3),
-    marginBottom: theme.spacing(3)
-  },
-  container: {
-    marginTop: theme.spacing(14),
-    backgroundColor: "#fff",
-    padding: theme.spacing(3)
-  },
   filterCards: {
     textAlign: "center",
-    display: "block",
-    alignItems: "center",
     height: theme.spacing(45),
-    transitionDuration: "0.3s",
     "&:hover": {
       backgroundColor: theme.palette.primary.main,
       color: "#FFFFFF",
@@ -244,18 +205,8 @@ const useStyles = makeStyles((theme: Theme) => ({
       }
     }
   },
-  card: {
-    marginBottom: theme.spacing(3)
-  },
-  cardTitle: {
-    fontSize: 14
-  },
-  media: {
-    height: 140,
-    width: "100%",
-    marginBottom: theme.spacing(2),
-    marginLeft: "auto",
-    marginRight: "auto"
+  flex: {
+    flexGrow: 1
   },
   largeIcon: {
     marginTop: theme.spacing(5),
@@ -264,7 +215,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     fill: theme.palette.primary.main
   },
   medIcon: {
-    margin: theme.spacing(5),
     height: 50,
     width: 50,
     fill: theme.palette.primary.main
