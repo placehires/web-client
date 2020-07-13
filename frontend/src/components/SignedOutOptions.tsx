@@ -9,7 +9,7 @@ const SignedOutOptions = () => {
   const classes = useStyles();
   
   return (
-    <Hidden only={['sm', 'md']}>
+    <Hidden mdDown>
       <div className={classes.root}>
         <div className={classes.leftLinks}>
           <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
