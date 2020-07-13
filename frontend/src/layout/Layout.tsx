@@ -37,7 +37,6 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
         className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
       >
         <main>{children}</main>
-        {/* <Footer /> */}
       </Container>
     </>
   );

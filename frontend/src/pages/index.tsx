@@ -1,24 +1,17 @@
 import React from "react";
 
 import Layout from "../layout/Layout";
-import SEO from "../layout/SEO";
-import {
-  makeStyles,
-  createStyles,
-  Theme
-} from "@material-ui/core/styles";
+import { makeStyles, createStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button } from "@material-ui/core";
 import Image from "../images/homepage_bg.jpg";
-
-
 
 const IndexPage = () => {
   const classes = useStyles();
 
   return (
-    <div  className={classes.root}>
-      <Layout>
-        <div className={classes.div}>
+    <div className={classes.root}>
+      <Layout noBodyStyle>
+        <div className={classes.main}>
           <Typography variant="caption">MATCHII</Typography>
           <Typography variant="h4">
             IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
@@ -38,7 +31,6 @@ const IndexPage = () => {
   );
 };
 
-
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     root: {
@@ -50,15 +42,15 @@ const useStyles = makeStyles((theme: Theme) =>
       backgroundImage: `url(${Image})`,
       backgroundRepeat: "no-repeat",
       backgroundSize: "cover",
-      backgroundPosition: "center top"
+      backgroundPosition: "center"
     },
-    div: {
+    main: {
       marginLeft: "55%",
       marginTop: theme.spacing(23),
-      [theme.breakpoints.down('md')]: {
+      [theme.breakpoints.down("md")]: {
         marginLeft: 0,
-        textAlign:'center',
-      },
+        textAlign: "center"
+      }
     },
     paragraph: {
       marginBottom: theme.spacing(5)
