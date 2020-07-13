@@ -2,8 +2,9 @@ import React from "react";
 import { Link } from "gatsby";
 import { makeStyles } from "@material-ui/core/styles";
 import { AppBar, Toolbar, Typography, Button, Theme } from "@material-ui/core";
-import SignedInOptions from "../components/SignedInOptions";
 import EmailVerificationBar from "../components/EmailVerificationBar";
+import SignedInOptions from "../components/SignedInOptions";
+import SignedOutOptions from "../components/SignedOutOptions";
 
 type HeaderProps = {
   siteTitle?: string;
@@ -29,18 +30,13 @@ const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
               {siteTitle}
             </Typography>
           </div>
-          {signedIn ? (
-            <SignedInOptions />
-          ) : (
-            <>
-              <Button color="inherit" component={Link} to="/signup" className={classes.signUp}>
-                Sign up
-              </Button>
-              <Button variant="contained" color="primary" component={Link} to="/login">
-                Sign In
-              </Button>
-            </>
-          )}
+          <div className={classes.options}>
+            {signedIn ? (
+              <SignedInOptions />
+            ) : (
+              <SignedOutOptions />
+            )}
+          </div>
         </Toolbar>
       </AppBar>
     </>
@@ -56,9 +52,9 @@ const useStyles = makeStyles((theme: Theme) => ({
     fontSize: "2.25rem",
     textDecoration: "none"
   },
-  signUp: {
-    marginRight: theme.spacing(2)
-  }
+  options: {
+    flexGrow: 5
+  },
 }));
 
 export default Header;
