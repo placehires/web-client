@@ -1,40 +1,21 @@
 import React from "react";
 import { useStaticQuery, graphql } from "gatsby";
 import Container from "@material-ui/core/Container";
-import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
-
-console.log(typeof Image);
+import { LAYOUT_PADDING } from "../styles/variables";
 
 type LayoutProps = {
   children: React.ReactNode;
   signedIn?: boolean;
-  backgroundImg?: string;
+  noBodyStyle?: boolean;
 };
 
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
-    body: {
-      paddingTop: theme.spacing(5)
-    },
-    bg: {
-      backgroundImage: (props) => `url(${props.backgroundImg})`,
-      backgroundColor: "#FFFFFF",
-      backgroundRepeat: "no-repeat",
-      backgroundAttachment: "fixed",
-      backgroundSize: "cover",
-      backgroundPosition: "center center"
-    }
-  })
-);
-
-const Layout: React.FC<LayoutProps> = (props) => {
+const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
   const { state } = useGlobalContext();
-  const classes = useStyles(props);
-  const children: React.ReactNode = props.children;
-  const signedIn: boolean = props.signedIn;
+  const classes = useStyles();
   const data = useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
@@ -49,18 +30,23 @@ const Layout: React.FC<LayoutProps> = (props) => {
     <>
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
-      <div className={classes.bg}>
-        <Container
-          component="div"
-          maxWidth="lg"
-          className={`${classes.body} ${state?.bodyClassName}`}
-        >
-          <main>{children}</main>
-          {/* <Footer /> */}
-        </Container>
-      </div>
+      <Container
+        component="div"
+        maxWidth="lg"
+        disableGutters
+        className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
+      >
+        <main>{children}</main>
+        {/* <Footer /> */}
+      </Container>
     </>
   );
 };
+
+const useStyles = makeStyles((theme: Theme) => ({
+  body: {
+    padding: theme.spacing(LAYOUT_PADDING)
+  }
+}));
 
 export default Layout;

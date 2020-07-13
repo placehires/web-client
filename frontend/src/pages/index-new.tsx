@@ -16,12 +16,11 @@ const IndexPage = () => {
   const classes = useStyles();
 
   return (
-    <div className={classes.root}>
-      <Layout backgroundImg={Image}>
-        <SEO title="Home" />
+    <div  className={classes.root}>
+      <Layout>
         <div className={classes.div}>
           <Typography variant="caption">MATCHII</Typography>
-          <Typography className={classes.header}>
+          <Typography variant="h4">
             IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
           </Typography>
           <Typography className={classes.paragraph}>
@@ -43,29 +42,26 @@ const IndexPage = () => {
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     root: {
-      
-    },
-    header: {
-      fontFamily: "arial",
-      fontWeight: "bolder",
-      fontSize: theme.spacing(5)
+      display: "flex",
+      flexFlow: "column",
+      position: "fixed",
+      width: "100%",
+      height: "100%",
+      backgroundImage: `url(${Image})`,
+      backgroundRepeat: "no-repeat",
+      backgroundSize: "cover",
+      backgroundPosition: "center top"
     },
     div: {
-      paddingLeft: "55%",
-      paddingTop: theme.spacing(23),
-      height: '100vh',
-      [theme.breakpoints.down('sm')]: {
-        paddingLeft: 0,
+      marginLeft: "55%",
+      marginTop: theme.spacing(23),
+      [theme.breakpoints.down('md')]: {
+        marginLeft: 0,
         textAlign:'center',
       },
     },
     paragraph: {
       marginBottom: theme.spacing(5)
-    },
-    button: {
-      marginTop: theme.spacing(5),
-      backgroundColor: "#8d0982",
-      color: "#FFFFFF"
     }
   })
 );
