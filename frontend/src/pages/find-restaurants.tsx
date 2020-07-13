@@ -28,25 +28,25 @@ const MORE = [
     name: "Dimsum Door",
     type: "RESTAURANT",
     caption: "We are Dimsum dooor!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/citrus.jpg")
   },
   {
     name: "Curry Court",
     type: "RESTAURANT",
     caption: "We are Curry court!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/egg.jpg")
   },
   {
     name: "Pizza Palace",
     type: "RESTAURANT",
     caption: "We are Pizza palace!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/sandwich.jpg")
   },
   {
     name: "Burrito Bros",
     type: "RESTAURANT",
     caption: "We are burrito bros!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/present.jpg")
   },
   {
     name: "Dimsum Door",
@@ -58,13 +58,7 @@ const MORE = [
     name: "Curry Court",
     type: "RESTAURANT",
     caption: "We are Curry court!",
-    image: require("../images/burrito.jpg")
-  },
-  {
-    name: "Pizza Palace",
-    type: "RESTAURANT",
-    caption: "We are Pizza palace!",
-    image: require("../images/burrito.jpg")
+    image: require("../images/sandwich.jpg")
   }
 ];
 
@@ -72,7 +66,7 @@ const FindRestaurants = () => {
   const classes = useStyles();
   return (
     <Layout>
-      <Typography variant="h4" className={classes.bold}>
+      <Typography variant="h4" >
         Restaurants that you'll love
       </Typography>
       <Typography variant="body2" className={classes.margin}>
@@ -117,7 +111,7 @@ const FindRestaurants = () => {
             <CardActionArea>
               <Container>
                 <LocationOn className={classes.largeIcon} />
-                <Typography variant="h6" className={classes.bold}>
+                <Typography variant="h6">
                   Restaurants Near You
                 </Typography>
                 <Hidden smDown>
@@ -136,7 +130,7 @@ const FindRestaurants = () => {
             <CardActionArea>
               <Container>
                 <Whatshot className={classes.largeIcon} />
-                <Typography variant="h6" className={classes.bold}>
+                <Typography variant="h6">
                   Your Restaurant Matches
                 </Typography>
                 <Hidden smDown>
@@ -155,7 +149,7 @@ const FindRestaurants = () => {
             <CardActionArea>
               <Container>
                 <FavoriteBorder className={classes.largeIcon} />
-                <Typography variant="h6" className={classes.bold}>
+                <Typography variant="h6">
                   Top Picks
                 </Typography>
                 <Hidden smDown>
@@ -218,9 +212,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: 50,
     width: 50,
     fill: theme.palette.primary.main
-  },
-  bold: {
-    fontWeight: "bold"
   }
 }));
 

@@ -16,10 +16,10 @@ const RestaurantCard: React.FC<CardProps> = ({ image, type, name, caption }) => 
     <Card className={classes.margin}>
       <CardMedia className={classes.media} image={image} />
       <Typography color="textSecondary">{type}</Typography>
-      <Typography variant="h6" className={classes.bold}>
+      <Typography variant="h6">
         {name}
       </Typography>
-      <Typography>{caption}</Typography>
+      <Typography gutterBottom>{caption}</Typography>
     </Card>
   );
 };
@@ -32,9 +32,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: theme.spacing(20),
     width: "100%",
     marginBottom: theme.spacing(2)
-  },
-  bold: {
-    fontWeight: "bold"
   }
 }));
 
