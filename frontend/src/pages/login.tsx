@@ -1,73 +1,50 @@
 import React from "react";
-import Helmet from "react-helmet";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
-import { Container, Typography, Avatar, Grid, Link } from "@material-ui/core";
+import { Button, Box, Typography, Avatar } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import LoginForm from "../components/auth/LoginForm";
 import OAuthOptions from "../components/auth/OAuthOptions";
-import { RouteComponentProps } from "@reach/router";
+import AuthLayout from "../layout/AuthLayout";
+import signInImage from "../images/signin.jpg";
 
-type LoginPageProps = RouteComponentProps<{
-  location: {
-    state: {
-      redirectPath: string;
-    };
-  };
-}>;
-
-const LoginPage: React.FC<LoginPageProps> = ({ location }) => {
+const Login: React.FC<any> = ({ location }) => {
   const classes = useStyles();
 
   return (
-    <>
-      <Helmet>
-        <style>{"body { background-color: #e1e5ea; }"}</style>
-      </Helmet>
-      <Container component="main" className={classes.container} maxWidth="xs">
-        <div className={classes.paper}>
-          <Avatar className={classes.avatar}>
-            <LockOutlinedIcon />
-          </Avatar>
-          <Typography component="h1" variant="h5">
-            Sign in
-          </Typography>
-          <LoginForm redirectPath={location.state?.redirectPath} />
-          <Grid container>
-            <Grid item xs>
-              <Link component={GLink} to="/auth/forgot-password" variant="body2">
-                Forgot password?
-              </Link>
-            </Grid>
-            <Grid item>
-              <Link component={GLink} to="/signup" variant="body2">
-                Don't have an account? Sign Up
-              </Link>
-            </Grid>
-          </Grid>
-          <OAuthOptions />
-        </div>
-      </Container>
-    </>
+    <AuthLayout imageSrc={signInImage}>
+      <Avatar className={classes.avatar}>
+        <LockOutlinedIcon />
+      </Avatar>
+      <Typography variant="h4">Sign in to Matchii </Typography>
+      <OAuthOptions />
+      <LoginForm redirectPath={location.state?.redirectPath} />
+      <Button color="primary" component={GLink} to="/auth/forgot-password" className={classes.link}>
+        Forgot password?
+      </Button>
+      <Box display="flex" alignItems="center">
+        <Typography display="inline">
+          Don't have an account yet?&nbsp;
+          <GLink to="/signup" color="primary" className={classes.link}>
+            Sign Up
+          </GLink>
+        </Typography>
+      </Box>
+    </AuthLayout>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  container: {
-    marginTop: theme.spacing(14),
-    backgroundColor: "#fff",
-    paddingTop: theme.spacing(3),
-    paddingBottom: theme.spacing(3)
-  },
-  paper: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  },
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main
+  },
+  link: {
+    textDecoration: "none",
+    fontSize: theme.typography.body1.fontSize,
+    textTransform: "none",
+    fontWeight: 500
   }
 }));
 
-export default LoginPage;
+export default Login;
