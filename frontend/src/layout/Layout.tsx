@@ -11,9 +11,10 @@ type LayoutProps = {
   children: React.ReactNode;
   signedIn?: boolean;
   noBodyStyle?: boolean;
+  fullHeight?: boolean;
 };
 
-const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
+const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle, fullHeight }) => {
   const { state } = useGlobalContext();
   const classes = useStyles();
   const data = useStaticQuery(graphql`
@@ -27,7 +28,7 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
   `);
 
   return (
-    <>
+    <div className={fullHeight ? classes.outer : ""}>
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
       <Container
@@ -36,15 +37,26 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle }) => {
         disableGutters
         className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
       >
-        <main>{children}</main>
+        <main className={fullHeight ? classes.main : ""}>{children}</main>
       </Container>
-    </>
+    </div>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  outer: {
+    display: "flex",
+    flexFlow: "column",
+    position: "fixed",
+    width: "100%",
+    height: "100%"
+  },
   body: {
-    padding: theme.spacing(LAYOUT_PADDING)
+    padding: theme.spacing(LAYOUT_PADDING),
+    flexGrow: 1
+  },
+  main: {
+    height: "100%"
   }
 }));
 
