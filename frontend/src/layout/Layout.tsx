@@ -48,7 +48,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     flexFlow: "column",
     position: "fixed",
-    width: "100%",
     height: "100%"
   },
   body: {
