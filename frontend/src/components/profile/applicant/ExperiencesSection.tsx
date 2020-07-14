@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
-import { Grid, Divider} from "@material-ui/core";
+import { Grid, Divider, Hidden} from "@material-ui/core";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import ExperiencesEditModal from "./ExperiencesEditModal";
@@ -57,8 +57,8 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
               </Grid>
               <Grid item xs={12} sm={12} flex-wrap="wrap">
                 <Typography variant="subtitle1">{experience.description}</Typography>
+                 {index!= (experiences.length - 1) ? <Divider/>: null}
               </Grid>
-              <Grid item><Divider></Divider></Grid>
             </Grid>
           ))}
         </Grid>

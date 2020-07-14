@@ -10,7 +10,7 @@ type ProfileLayoutProps = {
 };
 
 const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding, height }) => {
-  const classes = useStyles({ withoutPadding });
+  const classes = useStyles({ withoutPadding, height });
   return (
     <Container className={classes.container} maxWidth="md">
       <Paper className={classes.paper} elevation={5} square>
@@ -22,6 +22,7 @@ const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding, hei
 
 type StyleProps = {
   withoutPadding?: boolean;
+  height: number;
 };
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
@@ -33,7 +34,8 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     }
   },
   paper: (props) => ({
-    padding: props.withoutPadding ? 0 : theme.spacing(3)
+    padding: props.withoutPadding ? 0 : theme.spacing(3),
+    minHeight: props.height === undefined ? "50px" : theme.spacing(props.height)
   })
 }));
 

@@ -26,7 +26,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
   return (
     <>
-      <BoxLayout>
+      <BoxLayout height={30}>
         <Grid container>
           {/* <ThemeImage imageLink={backgroundURL} /> */}
           <Grid item sm={3}>

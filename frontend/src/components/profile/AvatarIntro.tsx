@@ -80,7 +80,7 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
   avatarWrapper: (props) => ({
     padding: 0,
     position: "relative",
-    top: -30,
+    top: -120,
     height: 200,
     "&:hover": {
       opacity: props.setAvatar && 0.9

@@ -8,19 +8,24 @@ import EducationEditModal from "./EducationEditModal";
 import EducationAddModal from "./EducationAddModal";
 import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
-type EducationSectionProps = {
-  education: Education[];
+type Accomplishment = {
+  name : string;
+  description: string;
+}
+
+type AccompolishmentSectionProps = {
+  education: Accomplishment[];
   isCurrentUser?: boolean;
-  updateEducation: (
-    education: Education[]
+  updateAccomplishment: (
+    accomplishment: Accomplishment[]
   ) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
   loading: boolean;
 };
 
-const EducationSection: React.FC<EducationSectionProps> = ({
+const EducationSection: React.FC<AccompolishmentSectionProps> = ({
   education,
   isCurrentUser,
-  updateEducation,
+  updateAccomplishment,
   loading
 }) => {
   const [addOpen, setAddOpen] = useState(false);

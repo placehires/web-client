@@ -5,7 +5,8 @@ import SkillsSection from "../../SkillsSection";
 import ExperiencesSection from "./ExperiencesSection";
 import {
   UPDATE_APPLICANT_SKILLS,
-  UPDATE_APPLICANT_EXPERIENCES
+  UPDATE_APPLICANT_EXPERIENCES,
+  UPDATE_APPLICANT_PROJECTS
 } from "../../../apollo/operations/applicantOperations";
 import {
   Applicant,
@@ -13,11 +14,15 @@ import {
   UpdateApplicantExperiencesMutation,
   UpdateApplicantExperiencesMutationVariables,
   UpdateApplicantSkillsMutation,
-  UpdateApplicantSkillsMutationVariables
+  UpdateApplicantSkillsMutationVariables,
+  UpdateApplicantProjectsMutation,
+  UpdateApplicantProjectsMutationVariables,
+  Project
 } from "../../../generated/graphqlTypes";
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
+import ProjectsSection from "./ProjectsSection";
 
 
 type ApplicantProfileProps = {
@@ -37,6 +42,10 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     UpdateApplicantExperiencesMutation,
     UpdateApplicantExperiencesMutationVariables
   >(UPDATE_APPLICANT_EXPERIENCES);
+  const [updateProjects, { loading: loadingProjects}] = useMutation<
+    UpdateApplicantProjectsMutation,
+    UpdateApplicantProjectsMutationVariables
+  >(UPDATE_APPLICANT_PROJECTS)
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
@@ -52,6 +61,15 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
       variables: {
         id: uid,
         experience
+      }
+    });
+  };
+  
+  const handleProjectUpdate = (projects: Project[]) =>{
+    return updateProjects({
+      variables: {
+        id: uid,
+        projects
       }
     });
   };
@@ -71,6 +89,12 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
             isCurrentUser={isCurrentUser}
             updateSkills={handleSkillUpdate}
             loading={loadingSkills}
+          />
+          <ProjectsSection
+            projects= {applicant.projects}
+            isCurrentUser={isCurrentUser}
+            updateProjects={handleProjectUpdate}
+            loading={loadingProjects}
           />
         </Grid>
         <Divider orientation="vertical" flexItem className={classes.divider}/>
