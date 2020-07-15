@@ -11,7 +11,7 @@ type HeaderProps = {
   signedIn?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle, signedIn }) => {
+const Header: React.FC<HeaderProps> = ({ siteTitle = "Matchii", signedIn }) => {
   const classes = useStyles();
 
   return (
