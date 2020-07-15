@@ -107,8 +107,7 @@ const FindRestaurants = () => {
 
       <Grid container spacing={6} className={classes.margin}>
         <Grid item md={4} xs={6} className={classes.flex}>
-          <Card square className={classes.filterCards} raised>
-            <CardActionArea>
+          <Card component={CardActionArea} square className={classes.filterCards} raised>
               <Container>
                 <LocationOn className={classes.largeIcon} />
                 <Typography variant="h6">
@@ -121,13 +120,11 @@ const FindRestaurants = () => {
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
-            </CardActionArea>
           </Card>
         </Grid>
 
         <Grid item md={4} xs={6} className={classes.flex}>
-          <Card square className={classes.filterCards} raised>
-            <CardActionArea>
+          <Card component={CardActionArea} square className={classes.filterCards} raised>
               <Container>
                 <Whatshot className={classes.largeIcon} />
                 <Typography variant="h6">
@@ -140,13 +137,11 @@ const FindRestaurants = () => {
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
-            </CardActionArea>
           </Card>
         </Grid>
 
         <Grid item md={4} xs={6} className={classes.flex}>
-          <Card square className={classes.filterCards} raised>
-            <CardActionArea>
+          <Card component={CardActionArea} square className={classes.filterCards} raised>
               <Container>
                 <FavoriteBorder className={classes.largeIcon} />
                 <Typography variant="h6">
@@ -159,7 +154,6 @@ const FindRestaurants = () => {
                 </Hidden>
                 <ExpandMore className={classes.medIcon} />
               </Container>
-            </CardActionArea>
           </Card>
         </Grid>
       </Grid>
