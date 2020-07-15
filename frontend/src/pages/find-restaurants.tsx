@@ -66,9 +66,7 @@ const FindRestaurants = () => {
   const classes = useStyles();
   return (
     <Layout>
-      <Typography variant="h4" >
-        Restaurants that you'll love
-      </Typography>
+      <Typography variant="h4">Restaurants that you'll love</Typography>
       <Typography variant="body2" className={classes.margin}>
         Browse the restaurants currently open for hire
       </Typography>
@@ -108,52 +106,46 @@ const FindRestaurants = () => {
       <Grid container spacing={6} className={classes.margin}>
         <Grid item md={4} xs={6} className={classes.flex}>
           <Card component={CardActionArea} square className={classes.filterCards} raised>
-              <Container>
-                <LocationOn className={classes.largeIcon} />
-                <Typography variant="h6">
-                  Restaurants Near You
+            <Container>
+              <LocationOn className={classes.largeIcon} />
+              <Typography variant="h6">Restaurants Near You</Typography>
+              <Hidden smDown>
+                <Typography variant="body1">
+                  Find restaurants close to your current location
                 </Typography>
-                <Hidden smDown>
-                  <Typography variant="body1">
-                    Find restaurants close to your current location
-                  </Typography>
-                </Hidden>
-                <ExpandMore className={classes.medIcon} />
-              </Container>
+              </Hidden>
+              <ExpandMore className={classes.medIcon} />
+            </Container>
           </Card>
         </Grid>
 
         <Grid item md={4} xs={6} className={classes.flex}>
           <Card component={CardActionArea} square className={classes.filterCards} raised>
-              <Container>
-                <Whatshot className={classes.largeIcon} />
-                <Typography variant="h6">
-                  Your Restaurant Matches
+            <Container>
+              <Whatshot className={classes.largeIcon} />
+              <Typography variant="h6">Your Restaurant Matches</Typography>
+              <Hidden smDown>
+                <Typography variant="body1">
+                  Know more about the restaurants mission and vibe
                 </Typography>
-                <Hidden smDown>
-                  <Typography variant="body1">
-                    Know more about the restaurants mission and vibe
-                  </Typography>
-                </Hidden>
-                <ExpandMore className={classes.medIcon} />
-              </Container>
+              </Hidden>
+              <ExpandMore className={classes.medIcon} />
+            </Container>
           </Card>
         </Grid>
 
         <Grid item md={4} xs={6} className={classes.flex}>
           <Card component={CardActionArea} square className={classes.filterCards} raised>
-              <Container>
-                <FavoriteBorder className={classes.largeIcon} />
-                <Typography variant="h6">
-                  Top Picks
+            <Container>
+              <FavoriteBorder className={classes.largeIcon} />
+              <Typography variant="h6">Top Picks</Typography>
+              <Hidden smDown>
+                <Typography variant="body1">
+                  Top best restaurants in 2020 you need to visit
                 </Typography>
-                <Hidden smDown>
-                  <Typography variant="body1">
-                    Top best restaurants in 2020 you need to visit
-                  </Typography>
-                </Hidden>
-                <ExpandMore className={classes.medIcon} />
-              </Container>
+              </Hidden>
+              <ExpandMore className={classes.medIcon} />
+            </Container>
           </Card>
         </Grid>
       </Grid>

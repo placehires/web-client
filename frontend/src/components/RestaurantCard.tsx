@@ -16,9 +16,7 @@ const RestaurantCard: React.FC<CardProps> = ({ image, type, name, caption }) => 
     <Card className={classes.margin}>
       <CardMedia className={classes.media} image={image} />
       <Typography color="textSecondary">{type}</Typography>
-      <Typography variant="h6">
-        {name}
-      </Typography>
+      <Typography variant="h6">{name}</Typography>
       <Typography gutterBottom>{caption}</Typography>
     </Card>
   );
