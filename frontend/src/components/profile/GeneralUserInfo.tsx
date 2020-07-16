@@ -26,9 +26,9 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
   return (
     <>
-      <BoxLayout height={30}>
+      <BoxLayout minHeight={60} withoutPadding>
         <Grid container>
-          {/* <ThemeImage imageLink={backgroundURL} /> */}
+          <ThemeImage imageLink={backgroundURL} />
           <Grid item sm={3}>
             <AvatarIntro
               avatarURL={avatarURL}
@@ -37,7 +37,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
               seeking={seeking}
             />
           </Grid>
-          <Grid item  sm={6}>
+          <Grid item sm={6}>
             <Typography variant="h4" className={classes.title} align="left">
               {`${firstName} ${lastName}`}
             </Typography>
@@ -70,10 +70,13 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
 export const useStyles = makeStyles((theme: Theme) => ({
   title: {
-    paddingBottom: theme.spacing(3)
+    padding: theme.spacing(3)
   },
   editProfile: {
     height: 100
+  },
+  summary: {
+    padding: theme.spacing(3)
   }
 }));
 

@@ -23,6 +23,7 @@ import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
 import ProjectsSection from "./ProjectsSection";
+import CompleteProfile from "../CompleteProfile";
 
 
 type ApplicantProfileProps = {
@@ -77,6 +78,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   return (
     <><Grid container>
         <Grid item sm={9}>
+          <CompleteProfile info={applicant} isCurrentUser={isCurrentUser}/>
           <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
           <ExperiencesSection
             experiences={applicant.experience}
