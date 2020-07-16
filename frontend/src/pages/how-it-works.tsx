@@ -10,8 +10,8 @@ const HowItWorksPage = () => {
   const classes = useStyles();
 
   return (
-    <Layout fullHeight>
-      <Grid container className={classes.wrapper}>
+    <Layout >
+      <Grid container className={classes.wrapper} >
         <Grid
           container
           direction="column"
@@ -68,7 +68,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: "100%",
     alignItems: "center",
     position: "relative",
-    top: theme.spacing(-4)
+    top: theme.spacing(20)
   },
   textWithIcon: {
     display: "flex",
