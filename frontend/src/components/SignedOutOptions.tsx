@@ -1,50 +1,123 @@
 import React from "react";
 import { Link as GLink} from "gatsby";
 import { makeStyles } from "@material-ui/core/styles";
-import { Typography, TextField, Button, Theme, Link, Hidden } from "@material-ui/core";
-import { Search } from "@material-ui/icons";
+import { Typography, Grid, TextField, Button, Link, Hidden, Theme, Drawer, List, ListItem, ListItemText, Divider, IconButton } from "@material-ui/core";
+import { Search, ChevronLeft, Menu } from "@material-ui/icons";
+import SiteTitle from "./SiteTitle";
 
 
-const SignedOutOptions = () => {
+const OPTIONS = [
+  {
+    name: 'DISCOVER RESTAURANTS',
+    to: '/discover-restaurant', 
+  },
+  {
+    name: 'ABOUT MATCHII',
+    to: '/about'
+  },
+  {
+    name: 'HOW IT WORKS',
+    to: '/how-it-works'
+  },
+  {
+    name: 'OUR TEAM',
+    to: '/pricing'
+  },
+  {
+    name: 'PRICING',
+    to: '/pricing'
+  }
+];
+
+type SignedOutOptionsProps = {
+  siteTitle?: string;
+};
+
+
+const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
   const classes = useStyles();
+  const options = OPTIONS;
+  const [open, setOpen] = React.useState(false);
+
+  const handleDrawerOpen = () => {
+    setOpen(true);
+  };
+
+  const handleDrawerClose = () => {
+    setOpen(false);
+  };
   
   return (
-    <Hidden mdDown>
-      <div className={classes.root}>
-        <div className={classes.leftLinks}>
-          <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
-            DISCOVER RESTAURANTS
-          </Link>
-          <Typography variant="caption" color="textSecondary">|</Typography>
-          <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
-            ABOUT MATCHII
-          </Link>
-          <Typography variant="caption" color="textSecondary">|</Typography>
-          <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
-            HOW IT WORKS
-          </Link>
-          <Typography variant="caption" color="textSecondary">|</Typography>
-          <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
-            OUR TEAM
-          </Link>
-          <Typography variant="caption" color="textSecondary">|</Typography>
-          <Link component={GLink} to="/discover-restaurant" underline="none" color='inherit' variant="subtitle1" >
-            PRICING
-          </Link>
+    <>
+      <Grid container justify="space-between" alignItems="center" spacing={0}>
+        <Grid item lg={2} className={classes.title}>
+          <IconButton
+            color="inherit"
+            onClick={handleDrawerOpen}
+            edge="start"
+            size="medium"
+          >
+            <Menu />
+          </IconButton>
+
+          <SiteTitle siteTitle={siteTitle}/>
+        </Grid>
+
+        <Grid item lg={6} >
+          <Hidden mdDown>
+            <div className={classes.leftLinks}>
+            {options.map((option, index) => (
+              <>
+                <Link component={GLink} to={option.to} underline="none" color='inherit' variant="subtitle2" key={option.to}>
+                  {option.name}
+                </Link>
+                {index == (options.length-1) 
+                    ? '' 
+                    : <Typography variant="caption" color="textSecondary">|</Typography>
+                  }
+              </>
+            ))}
+            
+            </div>
+          </Hidden>
+        </Grid>
+        <Grid item lg={1}/>
+        <Grid item lg={3} xs={8} className={classes.rightLinks}>
+            <Search />
+            <TextField label="Search" className={classes.searchBar}/>
+            
+            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+              Sign up
+            </Button>
+            <Button variant="contained" color="primary" component={GLink} to="/login" >
+              Sign In
+            </Button>
+        </Grid>
+      </Grid>
+
+      <Drawer
+        variant="persistent"
+        anchor="left"
+        open={open}
+      >
+        <div className={classes.drawerHeader}>
+          <IconButton onClick={handleDrawerClose} size="medium">
+            <ChevronLeft/>
+          </IconButton>
         </div>
-        <div className={classes.rightLinks}>
-          <Search />
-          <TextField label="Search" className={classes.searchBar}/>
-          
-          <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-            Sign up
-          </Button>
-          <Button variant="contained" color="primary" component={GLink} to="/login" >
-            Sign In
-          </Button>
-        </div>
-      </div>
-    </Hidden>
+        <Divider />
+        <List>
+          {options.map((option, index) => (
+            <Link component={GLink} underline="none" to={option.to}>
+              <ListItem button key={option.to}>
+                <ListItemText primary={option.name} />
+              </ListItem>
+            </Link>
+          ))}
+        </List>
+      </Drawer>
+    
+    </>        
   );
 };
 
@@ -53,23 +126,29 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     alignItems: "flex-end",
   },
+  title: {
+    display: "flex",
+    alignItems: "center",
+  },
   leftLinks: {
     display: "flex",
-    flexGrow: 5,
     justifyContent: "space-between",
-    alignItems: "center"
+    alignItems: "center",
   },
   rightLinks: {
     display: "flex",
     alignItems: "flex-end",
-    flexGrow: 1,
+    justifyContent: "flex-end"
+  },
+  drawerHeader: {
+    display: "flex",
     justifyContent: "flex-end"
   },
   searchBar: {
     width: "25%"
   },
   signUp: {
-    marginRight: theme.spacing(2)
+    margin: theme.spacing(0, 2),
   }
 }));
 

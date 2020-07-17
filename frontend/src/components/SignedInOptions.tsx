@@ -38,6 +38,7 @@ import {
   SubscribeNotificationsSubscription,
   SubscribeNotificationsSubscriptionVariables
 } from "../generated/graphqlTypes";
+import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -141,6 +142,7 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
 
   return (
     <>
+      <SiteTitle siteTitle="Matchii"/>
       <IconButton
         color="inherit"
         edge="end"
