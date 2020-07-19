@@ -80,6 +80,8 @@ export type Education = {
 export type EducationInput = {
   degree: Scalars['String'];
   endYear: Scalars['Int'];
+  field: Scalars['String'];
+  grade: Scalars['String'];
   institution: Scalars['String'];
   startYear: Scalars['Int'];
 };
@@ -98,8 +100,6 @@ export type ExperienceInput = {
   companyName: Scalars['String'];
   description: Scalars['String'];
   endDate?: Maybe<Scalars['Date']>;
-  field: Scalars['String'];
-  grade: Scalars['String'];
   startDate: Scalars['Date'];
 };
 
@@ -347,7 +347,7 @@ export type ApplicantFieldsFragment = (
   & Pick<Applicant, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'seeking' | 'summary' | 'headline' | 'skills' | 'jobCategories'>
   & { education?: Maybe<Array<Maybe<(
     { __typename?: 'Education' }
-    & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear'>
+    & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear' | 'field' | 'grade'>
   )>>>, experience?: Maybe<Array<Maybe<(
     { __typename?: 'Experience' }
     & Pick<Experience, 'companyName' | 'description' | 'startDate' | 'endDate'>
@@ -757,6 +757,8 @@ export const ApplicantFieldsFragmentDoc = gql`
     degree
     startYear
     endYear
+    field
+    grade
   }
   experience {
     companyName

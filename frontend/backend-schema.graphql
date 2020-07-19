@@ -161,6 +161,8 @@ type Subscription {
 input EducationInput {
     degree: String!
     endYear: Int!
+    field: String!
+    grade: String!
     institution: String!
     startYear: Int!
 }
@@ -170,8 +172,6 @@ input ExperienceInput {
     companyName: String!
     description: String!
     endDate: Date
-    field: String!
-    grade: String!
     startDate: Date!
 }
 
