@@ -32,6 +32,7 @@ const applicantSchema = createSchema({
   firstName: Type.string(),
   lastName: Type.string(),
   seeking: Type.boolean({ default: false }),
+  headline: Type.string(),
   summary: Type.string(),
   experience: Type.array({ default: [] }).of(experienceSchema),
   projects: Type.array({ default: [] }).of(projectSchema),

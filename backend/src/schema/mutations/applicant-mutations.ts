@@ -51,6 +51,7 @@ const applicantMutations = {
       backgroundFile: { type: GraphQLUpload },
       firstName: { type: GraphQLString },
       lastName: { type: GraphQLString },
+      headline: { type: GraphQLString },
       summary: { type: GraphQLString },
       experience: { type: GraphQLList(ExperienceInputType) },
       projects: { type: GraphQLList(ProjectInputType) },

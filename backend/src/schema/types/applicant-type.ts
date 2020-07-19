@@ -50,6 +50,7 @@ const ApplicantType = new GraphQLObjectType({
     firstName: { type: GraphQLString },
     lastName: { type: GraphQLString },
     seeking: { type: GraphQLBoolean },
+    headline: { type: GraphQLString },
     summary: { type: GraphQLString },
     experience: {
       type: GraphQLList(ExperienceType),

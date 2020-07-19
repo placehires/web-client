@@ -1,5 +1,5 @@
-/* eslint-disable */
 /* This file was generated based on "codegen.yml". Do not edit manually. */
+/* eslint-disable */
 import gql from 'graphql-tag';
 import * as ApolloReactCommon from '@apollo/react-common';
 import * as ApolloReactHooks from '@apollo/react-hooks';
@@ -29,6 +29,7 @@ export type Applicant = {
   education?: Maybe<Array<Maybe<Education>>>;
   experience?: Maybe<Array<Maybe<Experience>>>;
   firstName?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   id: Scalars['ID'];
   jobCategories?: Maybe<Array<Maybe<Scalars['String']>>>;
   lastName?: Maybe<Scalars['String']>;
@@ -102,11 +103,14 @@ export type Job = {
   __typename?: 'Job';
   company?: Maybe<Company>;
   description?: Maybe<Scalars['String']>;
+  duration?: Maybe<Scalars['Int']>;
   id: Scalars['ID'];
   location?: Maybe<Scalars['String']>;
   position?: Maybe<Scalars['String']>;
+  positionType?: Maybe<Scalars['String']>;
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  yearsOfExperience?: Maybe<Scalars['Int']>;
 };
 
 export type Mutation = {
@@ -136,10 +140,13 @@ export type Mutation = {
 
 export type MutationCreateJobArgs = {
   description?: Maybe<Scalars['String']>;
+  duration?: Maybe<Scalars['Int']>;
   location?: Maybe<Scalars['String']>;
   position?: Maybe<Scalars['String']>;
+  positionType?: Maybe<Scalars['String']>;
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  yearsOfExperience?: Maybe<Scalars['Int']>;
 };
 
 
@@ -163,6 +170,7 @@ export type MutationUpdateApplicantArgs = {
   education?: Maybe<Array<Maybe<EducationInput>>>;
   experience?: Maybe<Array<Maybe<ExperienceInput>>>;
   firstName?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   id: Scalars['ID'];
   jobCategories?: Maybe<Array<Maybe<Scalars['String']>>>;
   lastName?: Maybe<Scalars['String']>;
@@ -194,11 +202,14 @@ export type MutationUpdateCompanyArgs = {
 
 export type MutationUpdateJobArgs = {
   description?: Maybe<Scalars['String']>;
+  duration?: Maybe<Scalars['Int']>;
   id: Scalars['ID'];
   location?: Maybe<Scalars['String']>;
   position?: Maybe<Scalars['String']>;
+  positionType?: Maybe<Scalars['String']>;
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  yearsOfExperience?: Maybe<Scalars['Int']>;
 };
 
 
