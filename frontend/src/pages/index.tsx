@@ -11,16 +11,14 @@ const IndexPage = () => {
     <div className={classes.root}>
       <Header />
       <Grid container className={classes.main}>
-        <Hidden xsDown>
-          <Grid item sm={5} md={5} lg={6} />
-        </Hidden>
+        <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
         <Grid item sm={6} md={6} lg={5}>
           <Typography variant="caption">MATCHII</Typography>
           <Typography variant="h4">
             IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
           </Typography>
           <Typography className={classes.paragraph}>
-            MATCHII has partenered up with a list of restaurants to provide students with unique
+            MATCHII has partnered up with a list of restaurants to provide students with unique
             experiential learning to become the next great chef! MATCHII users can now create job
             postings and recruit students through a matching algorithm system we have developed.
           </Typography>
@@ -28,9 +26,7 @@ const IndexPage = () => {
             Discover restaurants
           </Button>
         </Grid>
-        <Hidden xsDown>
-          <Grid item sm={1} />
-        </Hidden>
+        <Grid item sm={1} className={classes.hiddenXs} />
       </Grid>
     </div>
   );
@@ -58,6 +54,11 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   paragraph: {
     marginBottom: theme.spacing(5)
+  },
+  hiddenXs: {
+    [theme.breakpoints.down("xs")]: {
+      display: "none"
+    }
   }
 }));
 
