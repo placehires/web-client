@@ -217,6 +217,7 @@ export type MutationUpdateJobArgs = {
 export type MutationUpdateRecruiterArgs = {
   backgroundFile?: Maybe<Scalars['Upload']>;
   firstName?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   id: Scalars['ID'];
   lastName?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
@@ -318,6 +319,7 @@ export type Recruiter = {
   company?: Maybe<Company>;
   companyId?: Maybe<Scalars['String']>;
   firstName?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   id: Scalars['ID'];
   lastName?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;

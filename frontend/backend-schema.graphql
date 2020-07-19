@@ -94,7 +94,7 @@ type Mutation {
     "Update the details of a specific job posting"
     updateJob(description: String, duration: Int, id: ID!, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
     "Update the profile details of a specific recruiter user"
-    updateRecruiter(backgroundFile: Upload, firstName: String, id: ID!, lastName: String, summary: String): Recruiter
+    updateRecruiter(backgroundFile: Upload, firstName: String, headline: String, id: ID!, lastName: String, summary: String): Recruiter
     "Update seeking status of an applicant"
     updateSeekingStatus(seeking: Boolean!): Applicant
 }
@@ -144,6 +144,7 @@ type Recruiter {
     company: Company
     companyId: String
     firstName: String
+    headline: String
     id: ID!
     lastName: String
     summary: String
