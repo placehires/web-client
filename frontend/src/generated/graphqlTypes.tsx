@@ -70,6 +70,8 @@ export type Education = {
   __typename?: 'Education';
   degree: Scalars['String'];
   endYear: Scalars['Int'];
+  field: Scalars['String'];
+  grade: Scalars['String'];
   institution: Scalars['String'];
   startYear: Scalars['Int'];
 };
@@ -96,6 +98,8 @@ export type ExperienceInput = {
   companyName: Scalars['String'];
   description: Scalars['String'];
   endDate?: Maybe<Scalars['Date']>;
+  field: Scalars['String'];
+  grade: Scalars['String'];
   startDate: Scalars['Date'];
 };
 

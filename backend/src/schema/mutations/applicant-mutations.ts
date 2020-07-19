@@ -17,7 +17,9 @@ const ExperienceInputType = new GraphQLInputObjectType({
     companyName: { type: GraphQLNonNull(GraphQLString) },
     description: { type: GraphQLNonNull(GraphQLString) },
     startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType }
+    endDate: { type: DateType },
+    grade: { type: GraphQLNonNull(GraphQLString) },
+    field: { type: GraphQLNonNull(GraphQLString) }
   })
 });
 
@@ -57,7 +59,7 @@ const applicantMutations = {
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
       skills: { type: GraphQLList(GraphQLString) },
-      jobCategories: { type: GraphQLList(GraphQLString) }
+      jobCategories: { type: GraphQLList(GraphQLString) },
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;

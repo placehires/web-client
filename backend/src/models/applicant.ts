@@ -23,7 +23,9 @@ const educationSchema = createSchema({
   endYear: Type.number({
     min: 1980,
     max: 2040
-  })
+  }),
+  grade: Type.string(),
+  field: Type.string()
 });
 
 const applicantSchema = createSchema({
