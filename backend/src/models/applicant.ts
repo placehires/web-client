@@ -23,7 +23,9 @@ const educationSchema = createSchema({
   endYear: Type.number({
     min: 1980,
     max: 2040
-  })
+  }),
+  grade: Type.string(),
+  field: Type.string()
 });
 
 const applicantSchema = createSchema({
@@ -32,6 +34,7 @@ const applicantSchema = createSchema({
   firstName: Type.string(),
   lastName: Type.string(),
   seeking: Type.boolean({ default: false }),
+  headline: Type.string(),
   summary: Type.string(),
   experience: Type.array({ default: [] }).of(experienceSchema),
   projects: Type.array({ default: [] }).of(projectSchema),

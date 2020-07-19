@@ -30,7 +30,9 @@ const EducationType = new GraphQLObjectType({
     institution: { type: GraphQLNonNull(GraphQLString) },
     degree: { type: GraphQLNonNull(GraphQLString) },
     startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) }
+    endYear: { type: GraphQLNonNull(GraphQLInt) },
+    grade: { type: GraphQLNonNull(GraphQLString) },
+    field: { type: GraphQLNonNull(GraphQLString) }
   })
 });
 
@@ -50,6 +52,7 @@ const ApplicantType = new GraphQLObjectType({
     firstName: { type: GraphQLString },
     lastName: { type: GraphQLString },
     seeking: { type: GraphQLBoolean },
+    headline: { type: GraphQLString },
     summary: { type: GraphQLString },
     experience: {
       type: GraphQLList(ExperienceType),

@@ -1,26 +1,18 @@
-import { GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString } from "graphql";
+import { GraphQLNonNull, GraphQLID } from "graphql";
 import { ForbiddenError } from "apollo-server-express";
 import uniq from "lodash/uniqWith";
 import Recruiter from "../../models/recruiter";
 import Job from "../../models/job";
-import JobType from "../types/job-type";
+import JobType, { jobFields } from "../types/job-type";
 import { RECRUITER_ROLE } from "../../utils/constants";
 import { checkHasOneOfRoles } from "../errors";
 import { addMatchApplicantsJob } from "../../services/queue-service";
-
-const jobArgs = {
-  position: { type: GraphQLString },
-  description: { type: GraphQLString },
-  location: { type: GraphQLString },
-  qualifications: { type: GraphQLList(GraphQLString) },
-  skills: { type: GraphQLList(GraphQLString) }
-};
 
 const jobMutations = {
   createJob: {
     description: "Create a new job",
     type: JobType,
-    args: jobArgs,
+    args: jobFields,
     resolve: async (parent, args, { user }) => {
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
@@ -38,13 +30,12 @@ const jobMutations = {
     type: JobType,
     args: {
       id: { type: GraphQLNonNull(GraphQLID) },
-      ...jobArgs
+      ...jobFields
     },
     resolve: async (parent, args, { user }) => {
       const { id, ...rest } = args;
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
-      const recruiter = await Recruiter.findById(user.uid);
-      const job = await Job.findById(id);
+      const [recruiter, job] = await Promise.all([Recruiter.findById(user.uid), Job.findById(id)])
       if (!recruiter.companyId.equals(job.companyId)) throw new ForbiddenError("Unauthorized");
       return Job.findByIdAndUpdate(id, rest, { new: true });
     }

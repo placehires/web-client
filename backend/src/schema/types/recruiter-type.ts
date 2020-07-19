@@ -19,6 +19,7 @@ const RecruiterType = new GraphQLObjectType({
     firstName: { type: GraphQLString },
     lastName: { type: GraphQLString },
     summary: { type: GraphQLString },
+    headline: { type: GraphQLString },
     companyId: { type: GraphQLString },
     company: {
       type: CompanyType,
