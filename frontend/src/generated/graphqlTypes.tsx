@@ -56,6 +56,7 @@ export type Company = {
   companySize?: Maybe<Scalars['Int']>;
   headquarters?: Maybe<Scalars['String']>;
   id: Scalars['ID'];
+  images?: Maybe<Array<Maybe<Scalars['String']>>>;
   industry?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
   name?: Maybe<Scalars['String']>;
@@ -337,13 +338,10 @@ export type SubscriptionNotificationAddedArgs = {
 
 export type ApplicantFieldsFragment = (
   { __typename?: 'Applicant' }
-  & Pick<Applicant, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'seeking' | 'summary' | 'skills' | 'jobCategories'>
+  & Pick<Applicant, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'seeking' | 'summary' | 'headline' | 'skills' | 'jobCategories'>
   & { education?: Maybe<Array<Maybe<(
     { __typename?: 'Education' }
     & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear'>
-  )>>>, projects?: Maybe<Array<Maybe<(
-    { __typename?: 'Project' }
-    & Pick<Project, 'name' | 'description' | 'link'>
   )>>>, experience?: Maybe<Array<Maybe<(
     { __typename?: 'Experience' }
     & Pick<Experience, 'companyName' | 'description' | 'startDate' | 'endDate'>
@@ -367,7 +365,7 @@ export type NotificationFieldsFragment = (
 
 export type JobFieldsFragment = (
   { __typename?: 'Job' }
-  & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills'>
+  & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience'>
 );
 
 export type ApplicantQueryVariables = {
@@ -745,6 +743,7 @@ export const ApplicantFieldsFragmentDoc = gql`
   lastName
   seeking
   summary
+  headline
   skills
   jobCategories
   education {
@@ -752,11 +751,6 @@ export const ApplicantFieldsFragmentDoc = gql`
     degree
     startYear
     endYear
-  }
-  projects {
-    name
-    description
-    link
   }
   experience {
     companyName
@@ -809,6 +803,9 @@ export const JobFieldsFragmentDoc = gql`
   location
   qualifications
   skills
+  positionType
+  duration
+  yearsOfExperience
 }
     `;
 export const ApplicantDocument = gql`

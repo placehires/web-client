@@ -38,6 +38,7 @@ type Company {
     companySize: Int
     headquarters: String
     id: ID!
+    images: [String]
     industry: String
     locations: [String]
     name: String

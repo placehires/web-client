@@ -10,7 +10,7 @@ import {
   getCompanyProfilePath,
   getCompanyBackgroundPath
 } from "../../services/storage-service";
-import { checkHasOneOfRoles, checkUserAuthenticated } from "../errors";
+import { checkHasOneOfRoles } from "../errors";
 import { RECRUITER_ROLE } from "../../utils/constants";
 
 const companyMutations = {
