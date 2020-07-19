@@ -12,5 +12,4 @@ const notificationSchema = createSchema({
 
 notificationSchema.index({ receiver: 1, createdAt: -1 });
 
-export type NotificationProps = ExtractProps<typeof notificationSchema>;
 export default typedModel("Notification", notificationSchema);

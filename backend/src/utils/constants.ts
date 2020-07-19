@@ -20,3 +20,10 @@ export const APPLICATION_STATUS_DIC = {
   HIRED: "hired",
   NO_LONGER_UNDER_CONSIDERATION: "noLongerUnderConsideration"
 };
+
+export const POSITION_TYPE_DIC = {
+  FULL_TIME: "fullTime",
+  PART_TIME: "partTime",
+  CONTRACTOR: "contractor",
+  INTERN: "intern"
+};
