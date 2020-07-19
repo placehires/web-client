@@ -1,6 +1,6 @@
 import React from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Typography, Button, Grid, Hidden } from "@material-ui/core";
+import { Typography, Button, Grid } from "@material-ui/core";
 import Header from "../layout/Header";
 import Image from "../images/homepage_bg.jpg";
 

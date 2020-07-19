@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Grid, Typography, Hidden } from "@material-ui/core";
+import { Button, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import HelpIcon from "@material-ui/icons/Help";
 import PeopleIcon from "@material-ui/icons/People";
@@ -34,11 +34,9 @@ const HowItWorksPage = () => {
             </Typography>
           </Grid>
           {/* use smaller picture for phone-size screen */}
-          <Hidden smUp>
-            <Grid item>
-              <img src={howItWorksPic} className={classes.xsPic} alt="" />
-            </Grid>
-          </Hidden>
+          <Grid item className={classes.smallPicWrapper}>
+            <img src={howItWorksPic} alt="" />
+          </Grid>
           <Grid item className={classes.textWithIcon}>
             <HelpIcon color="secondary" />
             <Typography>Fill in a questionnaire we have set up for you.</Typography>
@@ -53,11 +51,9 @@ const HowItWorksPage = () => {
             </Button>
           </Grid>
         </Grid>
-        <Hidden xsDown>
-          <Grid item sm={7} md={8}>
-            <img src={howItWorksPic} className={classes.bigPic} alt="" />
-          </Grid>
-        </Hidden>
+        <Grid item sm={7} md={8} className={classes.bigPicWrapper}>
+          <img src={howItWorksPic} alt="" />
+        </Grid>
       </Grid>
     </Layout>
   );
@@ -89,13 +85,23 @@ const useStyles = makeStyles((theme: Theme) => ({
       textAlign: "center"
     }
   },
-  xsPic: {
-    paddingBottom: theme.spacing(4),
-    width: "100%",
-    height: "100%"
+  smallPicWrapper: {
+    [theme.breakpoints.up("sm")]: {
+      display: "none"
+    },
+    "& img": {
+      paddingBottom: theme.spacing(4),
+      width: "100%",
+      height: "100%"
+    }
   },
-  bigPic: {
-    width: "100%"
+  bigPicWrapper: {
+    [theme.breakpoints.down("xs")]: {
+      display: "none"
+    },
+    "& img": {
+      width: "100%"
+    }
   }
 }));
 
