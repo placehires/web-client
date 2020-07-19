@@ -6,6 +6,7 @@ const recruiterSchema = createSchema({
   firstName: Type.string(),
   lastName: Type.string(),
   summary: Type.string(),
+  headline: Type.string(),
   companyId: Type.objectId({ ref: "Company", required: true })
 });
 
