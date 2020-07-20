@@ -1,4 +1,6 @@
 import React from "react";
+import Img from "gatsby-image";
+import { useStaticQuery, graphql } from "gatsby";
 import { Button, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import HelpIcon from "@material-ui/icons/Help";
@@ -6,8 +8,17 @@ import PeopleIcon from "@material-ui/icons/People";
 import Layout from "../layout/Layout";
 import howItWorksPic from "../images/static/how-it-works.jpg";
 
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "static/how-it-works.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
+
 const HowItWorksPage = () => {
   const classes = useStyles();
+  const data = useStaticQuery(IMAGE_QUERY);
 
   return (
     <Layout fullHeight>
@@ -35,7 +46,7 @@ const HowItWorksPage = () => {
           </Grid>
           {/* use smaller picture for phone-size screen */}
           <Grid item className={classes.smallPicWrapper}>
-            <img src={howItWorksPic} alt="" />
+            <Img fluid={data.file.childImageSharp.fluid} alt="" />
           </Grid>
           <Grid item className={classes.textWithIcon}>
             <HelpIcon color="secondary" />
