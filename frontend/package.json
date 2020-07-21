@@ -58,6 +58,7 @@
     "firebase": "^7.14.2",
     "fs-capacitor": "^6.1.0",
     "gatsby": "^2.21.35",
+    "gatsby-background-image": "^1.1.1",
     "gatsby-image": "^2.4.13",
     "gatsby-plugin-create-client-paths": "^2.1.24",
     "gatsby-plugin-manifest": "^2.2.42",

@@ -1,27 +1,30 @@
 import React from "react";
+import BackgroundImage from "gatsby-background-image";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
 import Header from "./Header";
+import { FluidObject } from "gatsby-image";
 
 type AuthLayoutProps = {
   children: React.ReactNode;
-  imageSrc: string;
+  fluidImage: FluidObject;
 };
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ children, imageSrc }) => {
-  const classes = useStyles({ imageSrc });
+const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage }) => {
+  const classes = useStyles({});
 
   return (
     <div className={classes.outer}>
       <Header />
       <Grid container component="main" className={classes.root}>
-        <Grid item md={6} className={classes.image} />
+        <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} />
         <Grid
           item
           xs={12}
           md={6}
+          xl={5}
           component={Paper}
           elevation={6}
           square
@@ -47,12 +50,6 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
   root: {
     flexGrow: 1
   },
-  image: (props) => ({
-    backgroundImage: `url(${props.imageSrc})`,
-    backgroundRepeat: "no-repeat",
-    backgroundSize: "cover",
-    backgroundPosition: "center"
-  }),
   paperWrapper: {
     display: "flex",
     alignItems: "center"

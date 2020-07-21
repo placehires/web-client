@@ -1,16 +1,15 @@
 import React from "react";
 import Img from "gatsby-image";
-import { useStaticQuery, graphql } from "gatsby";
+import { graphql, useStaticQuery } from "gatsby";
 import { Button, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import HelpIcon from "@material-ui/icons/Help";
 import PeopleIcon from "@material-ui/icons/People";
 import Layout from "../layout/Layout";
-import howItWorksPic from "../images/static/how-it-works.jpg";
 
 const IMAGE_QUERY = graphql`
   query {
-    file(relativePath: { eq: "static/how-it-works.jpg" }) {
+    file(relativePath: { eq: "howItWorks.png" }) {
       ...fluidImage
     }
   }
@@ -18,13 +17,14 @@ const IMAGE_QUERY = graphql`
 
 const HowItWorksPage = () => {
   const classes = useStyles();
-  const data = useStaticQuery(IMAGE_QUERY);
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
     <Layout fullHeight>
       <Grid container className={classes.wrapper}>
         <Grid
           container
+          item
           direction="column"
           className={classes.xsCenter}
           xs={12}
@@ -46,7 +46,7 @@ const HowItWorksPage = () => {
           </Grid>
           {/* use smaller picture for phone-size screen */}
           <Grid item className={classes.smallPicWrapper}>
-            <Img fluid={data.file.childImageSharp.fluid} alt="" />
+            <Img fluid={fluidImage} alt="" />
           </Grid>
           <Grid item className={classes.textWithIcon}>
             <HelpIcon color="secondary" />
@@ -63,7 +63,7 @@ const HowItWorksPage = () => {
           </Grid>
         </Grid>
         <Grid item sm={7} md={8} className={classes.bigPicWrapper}>
-          <img src={howItWorksPic} alt="" />
+          <Img fluid={fluidImage} alt="" />
         </Grid>
       </Grid>
     </Layout>
@@ -97,21 +97,15 @@ const useStyles = makeStyles((theme: Theme) => ({
     }
   },
   smallPicWrapper: {
+    paddingBottom: theme.spacing(4),
+    width: "100%",
     [theme.breakpoints.up("sm")]: {
       display: "none"
-    },
-    "& img": {
-      paddingBottom: theme.spacing(4),
-      width: "100%",
-      height: "100%"
     }
   },
   bigPicWrapper: {
     [theme.breakpoints.down("xs")]: {
       display: "none"
-    },
-    "& img": {
-      width: "100%"
     }
   }
 }));

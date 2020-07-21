@@ -1,16 +1,26 @@
 import React from "react";
+import { graphql, useStaticQuery } from "gatsby";
+import BackgroundImage from "gatsby-background-image";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button, Grid } from "@material-ui/core";
 import Header from "../layout/Header";
-import Image from "../images/homepage_bg.jpg";
+
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "homepageBg.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 const IndexPage = () => {
   const classes = useStyles();
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
     <div className={classes.root}>
       <Header />
-      <Grid container className={classes.main}>
+      <Grid container className={classes.main} component={BackgroundImage} fluid={fluidImage}>
         <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
         <Grid item sm={6} md={6} lg={5}>
           <Typography variant="caption">MATCHII</Typography>
@@ -38,11 +48,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexFlow: "column",
     position: "fixed",
     width: "100%",
-    height: "100%",
-    backgroundImage: `url(${Image})`,
-    backgroundRepeat: "no-repeat",
-    backgroundSize: "cover",
-    backgroundPosition: "center"
+    height: "100%"
   },
   main: {
     height: "100%",
