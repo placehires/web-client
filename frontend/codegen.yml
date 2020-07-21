@@ -1,7 +1,7 @@
 overwrite: true
-schema: ./backend-schema.graphql
 generates:
   ./src/generated/graphqlTypes.tsx:
+    schema: ./backend-schema.graphql
     documents: ./src/apollo/**/*.ts
     plugins:
       - add: /* This file was generated based on "codegen.yml". Do not edit manually. */

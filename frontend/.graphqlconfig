@@ -19,7 +19,7 @@
     },
     "Frontend": {
       "schemaPath": "frontend-schema.graphql",
-      "includes": ["src/layout/*.tsx"],
+      "includes": ["src/layout/*.tsx", "src/pages/**/*.tsx"],
       "extensions": {
         "endpoints": {
           "Frontend Endpoint": {

@@ -17,9 +17,7 @@ const ExperienceInputType = new GraphQLInputObjectType({
     companyName: { type: GraphQLNonNull(GraphQLString) },
     description: { type: GraphQLNonNull(GraphQLString) },
     startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType },
-    grade: { type: GraphQLNonNull(GraphQLString) },
-    field: { type: GraphQLNonNull(GraphQLString) }
+    endDate: { type: DateType }
   })
 });
 
@@ -40,7 +38,9 @@ const EducationInputType = new GraphQLInputObjectType({
     institution: { type: GraphQLNonNull(GraphQLString) },
     degree: { type: GraphQLNonNull(GraphQLString) },
     startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) }
+    endYear: { type: GraphQLNonNull(GraphQLInt) },
+    grade: { type: GraphQLNonNull(GraphQLString) },
+    field: { type: GraphQLNonNull(GraphQLString) }
   })
 });
 

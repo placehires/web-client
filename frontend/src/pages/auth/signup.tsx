@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { navigate } from "gatsby";
+import { graphql, navigate, useStaticQuery } from "gatsby";
 import { Avatar, Tabs, Tab } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
@@ -7,11 +7,19 @@ import TabPanel from "../../components/TabPanel";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import AuthLayout from "../../layout/AuthLayout";
-import signUpImg from "../../images/signup.jpg";
 import { auth } from "../../services/firebaseService";
+
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "signup.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 const SignUpAuth = ({ location }: any) => {
   const classes = useStyles();
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
   const personal = location.state ? location.state.personal : false;
   const [tab, setTab] = React.useState(personal ? 1 : 0);
 
@@ -23,7 +31,7 @@ const SignUpAuth = ({ location }: any) => {
   }, []);
 
   return (
-    <AuthLayout imageSrc={signUpImg}>
+    <AuthLayout fluidImage={fluidImage}>
       <Avatar className={classes.avatar}>
         <LockOutlinedIcon />
       </Avatar>

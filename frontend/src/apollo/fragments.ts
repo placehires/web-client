@@ -17,6 +17,8 @@ export const APPLICANT_FIELDS = gql`
       degree
       startYear
       endYear
+      field
+      grade
     }
     experience {
       companyName
