@@ -46,7 +46,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     paddingBottom: theme.spacing(3)
   },
   title: {
-    flexGrow: 1
+    flex: 1
   },
   actionArea: {
     position: "absolute",
