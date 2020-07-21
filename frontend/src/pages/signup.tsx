@@ -1,15 +1,23 @@
 import React from "react";
-import { Link as GLink } from "gatsby";
+import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import { Typography, Link, Grid, Card, CardMedia, CardActionArea } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import AuthLayout from "../layout/AuthLayout";
-import presentImg from "../images/present.jpg";
+
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "present.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 const SignupPage = () => {
   const classes = useStyles();
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
-    <AuthLayout imageSrc={presentImg}>
+    <AuthLayout fluidImage={fluidImage}>
       <Grid container justify="center" spacing={6}>
         <Grid item>
           <Link underline="none" component={GLink} to="/auth/signup">
