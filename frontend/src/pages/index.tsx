@@ -20,7 +20,13 @@ const IndexPage = () => {
   return (
     <div className={classes.root}>
       <Header />
-      <Grid container className={classes.main} component={BackgroundImage} fluid={fluidImage}>
+      <Grid
+        container
+        className={classes.main}
+        component={BackgroundImage}
+        fluid={fluidImage}
+        critical
+      >
         <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
         <Grid item sm={6} md={6} lg={5}>
           <Typography variant="caption">MATCHII</Typography>
