@@ -50,7 +50,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle = "Matchii", signedIn }) => {
 const useStyles = makeStyles((theme: Theme) => ({
   toolbar: {},
   titleWrapper: {
-    flexGrow: 1
+    flex: 1
   },
   title: {
     fontSize: "2.25rem",

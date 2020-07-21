@@ -96,7 +96,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   mainInfo: {
     display: "flex",
     flexDirection: "column",
-    flexGrow: 1,
+    flex: 1,
     marginLeft: theme.spacing(2)
   },
   name: {

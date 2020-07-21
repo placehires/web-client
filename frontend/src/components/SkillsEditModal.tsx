@@ -73,7 +73,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 
 const useStyles = makeStyles<Theme>((theme: Theme) => ({
   title: {
-    flexGrow: 1
+    flex: 1
   },
   skills: {
     maxHeight: 550

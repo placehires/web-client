@@ -48,7 +48,7 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
     height: "100%"
   },
   root: {
-    flexGrow: 1
+    flex: 1
   },
   paperWrapper: {
     display: "flex",

@@ -53,7 +53,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   body: {
     padding: theme.spacing(LAYOUT_PADDING),
-    flexGrow: 1
+    flex: 1
   },
   main: {
     height: "100%"

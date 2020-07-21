@@ -120,7 +120,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   mainInfo: {
     display: "flex",
     flexDirection: "column",
-    flexGrow: 1,
+    flex: 1,
     marginLeft: theme.spacing(2)
   },
   position: {
@@ -129,7 +129,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     textDecoration: "none"
   },
   location: {
-    flexGrow: 1
+    flex: 1
   },
   applyButton: (props) => ({
     marginRight: theme.spacing(1),
