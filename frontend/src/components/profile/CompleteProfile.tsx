@@ -13,6 +13,7 @@ import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import { Grid, Button, Container} from '@material-ui/core';
 import LinearProgress from '@material-ui/core/LinearProgress';
 import PhotoLibraryIcon from '@material-ui/icons/PhotoLibrary';
+import DescriptionIcon from '@material-ui/icons/Description';
 
 
 
@@ -22,26 +23,36 @@ interface CompleteProfileProps extends AuthInjectedProps {
 }
 
 const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, info }) => {
-  const { firstName, lastName, summary, avatarURL, backgroundURL, seeking } = info;
   const classes = useStyles();
-  const [openIntro, setOpenIntro] = useState(false);
-  const [openAbout, setOpenAbout] = useState(false);
+  const [addProfilePicHidden, setAddProfilePicHidden] = useState(false);
+  const [addJobDescriptionHidden, setJobDescriptionHidden] = useState(false);
 
   return (
       <BoxLayout>
           <Typography variant="h5">Complete Your Profile</Typography>
           <Typography variant="subtitle2" className={classes.subtitle}> Help recruiter get to know you better by completing your profile details </Typography>
           <BorderLinearProgress variant="determinate" value={50} className={classes.spacing}/>
-          <IncompleteSection 
+          
+          {addProfilePicHidden ? null : <IncompleteSection 
             icon = {<PhotoLibraryIcon fontSize = "large"/>}
             title = "Set a profile picture"
             description = "Your photo will help recruiters recognize you"
-          />
+            button = {
+              <Button variant="outlined"> Upload a Picture </Button>
+            }
+          />}
+
+          {addJobDescriptionHidden ? null : <IncompleteSection 
+            icon = {<DescriptionIcon fontSize = "large"/>}
+            title = "Complete your Experience Record"
+            description = "Write about your experience working in Bar Burrito"
+            button = {
+              <Button variant="outlined"> Add job Description </Button>
+            }
+          />} 
       </BoxLayout>
   );
 };
-
-// type ActionOptions = "edit" | "add";
 
 type IncomplelteSectionProps = {
     icon: React.ReactNode;
@@ -53,16 +64,6 @@ type IncomplelteSectionProps = {
 const IncompleteSection: React.FC<IncomplelteSectionProps> = ({ icon, description, button, title}) => {
     const classes = useStyles();
     return (
-        // <Container maxWidth="md" className={classes.textWithIcon}>
-        //     <Box flexGrow={1}>
-        //         {icon}
-        //         <Typography variant="subtitle1"> {title} </Typography>
-        //         <Typography variant="subtitle2"> {description}</Typography>
-        //     </Box>
-        //     <Box>
-        //         <Button variant="outlined"> Upload a Picture </Button>
-        //     </Box>
-        // </Container>
         <Grid container className={classes.textWithIcon} alignItems="center">
             <Grid item >
                 {icon}
@@ -75,9 +76,8 @@ const IncompleteSection: React.FC<IncomplelteSectionProps> = ({ icon, descriptio
                 <Typography variant="subtitle2"> {description}</Typography>
                 </Grid>
             </Grid>
-            
             <Grid item>
-                <Button variant="outlined"> Upload a Picture </Button>
+                {button}
             </Grid>
         </Grid>
     );

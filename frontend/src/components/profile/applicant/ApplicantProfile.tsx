@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
 import GeneralUserInfo from "../GeneralUserInfo";
 import SkillsSection from "../../SkillsSection";
@@ -22,7 +22,6 @@ import {
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
-import ProjectsSection from "./ProjectsSection";
 import CompleteProfile from "../CompleteProfile";
 
 
@@ -35,6 +34,7 @@ type ApplicantProfileProps = {
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const classes = useStyles();
   const isCurrentUser = user.uid == uid;
+  const [completeProfileHidden, setCompleteProfileHidden] = useState(false); /* state for hiding complete profile based on needs */
   const [updateSkills, { loading: loadingSkills }] = useMutation<
     UpdateApplicantSkillsMutation,
     UpdateApplicantSkillsMutationVariables
@@ -66,19 +66,11 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     });
   };
   
-  const handleProjectUpdate = (projects: Project[]) =>{
-    return updateProjects({
-      variables: {
-        id: uid,
-        projects
-      }
-    });
-  };
 
   return (
     <><Grid container>
         <Grid item sm={9}>
-          <CompleteProfile info={applicant} isCurrentUser={isCurrentUser}/>
+          {completeProfileHidden ? null : <CompleteProfile info={applicant} isCurrentUser={isCurrentUser}/>}
           <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
           <ExperiencesSection
             experiences={applicant.experience}
@@ -92,20 +84,14 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
             updateSkills={handleSkillUpdate}
             loading={loadingSkills}
           />
-          <ProjectsSection
-            projects= {applicant.projects}
-            isCurrentUser={isCurrentUser}
-            updateProjects={handleProjectUpdate}
-            loading={loadingProjects}
-          />
         </Grid>
-        <Divider orientation="vertical" flexItem className={classes.divider}/>
+        <Divider orientation="vertical" flexItem className={classes.divider} />
         <Grid item sm={2}>
           <Card>
-            <CardHeader title="Matching Questionaire" maxWidth={600}/>
-            <CardContent> 
+            <CardHeader title="Matching Questionaire" maxWidth={600} />
+            <CardContent>
               <Typography> Complete the Questionaire for accurate matchings </Typography>
-              <Button variant="contained" > Continue </Button>
+              <Button variant="contained"> Continue </Button>
             </CardContent>
           </Card>
         </Grid>

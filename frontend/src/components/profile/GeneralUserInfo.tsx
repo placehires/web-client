@@ -43,6 +43,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
             </Typography>
             <Typography variant="subtitle1"> {summary}</Typography>
           </Grid>
+          <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
           <Grid item sm={3} className={classes.editProfile}>
             <HeaderWithActions
             actions={isCurrentUser && ["edit"]}
@@ -54,7 +55,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
       </BoxLayout>
       
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
-      {/* <BoxLayout>
+      <BoxLayout>
         <HeaderWithActions
           title="About"
           actions={isCurrentUser && ["edit"]}
@@ -62,7 +63,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
           buttonType="icon"
         />
         <Typography variant="subtitle1">{summary}</Typography>
-      </BoxLayout> */}
+      </BoxLayout>
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
     </>
   );
@@ -73,7 +74,10 @@ export const useStyles = makeStyles((theme: Theme) => ({
     padding: theme.spacing(3)
   },
   editProfile: {
-    height: 100
+    height: 100,
+    position : "relative",
+    top: theme.spacing(3),
+    right: theme.spacing(5)
   },
   summary: {
     padding: theme.spacing(3)

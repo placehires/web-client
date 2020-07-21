@@ -6,6 +6,10 @@ import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
 import SkillsEditModal from "./SkillsEditModal";
 import SkillsAddModal from "./SkillsAddModal";
+import { Paper, Box} from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { borders } from '@material-ui/system';
+
 
 type SkillsSectionProps = {
   skills: string[];
@@ -20,6 +24,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
   updateSkills,
   loading
 }) => {
+  const classes = useStyles();
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
@@ -27,17 +32,19 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
     <>
       <BoxLayout>
         <HeaderWithActions
-          title="Skills"
+          title="Skills & Endorsement"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
           buttonType="icon"
         />
         <Grid container spacing={2}>
           {skills.map((skill, index) => (
-            <Grid item xs={12} sm={6} key={index}>
-              <Typography variant="subtitle1" color="primary">
-                <strong>{skill}</strong>
-              </Typography>
+            <Grid item xs={12} sm={6} md={4} key={index}>
+              <Box {...defaultProps} textAlign="center">
+                <Typography>
+                  <strong>{skill}</strong>
+                </Typography>
+              </Box>
             </Grid>
           ))}
         </Grid>
@@ -59,5 +66,27 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
     </>
   );
 };
+const defaultProps = {
+  borderRadius : 16,
+  bgcolor: 'background.paper',
+  borderColor: 'grey.500',
+  m: 1,
+  border: 1,
+  style: { width: '8rem', height: '2rem' },
+};
+
+export const useStyles = makeStyles((theme: Theme) => ({
+  spacing: {
+    margin: theme.spacing(2)
+  },
+  textWithIcon: {
+    display: "flex",
+    flexWrap: "nowrap",
+    whiteSpace: "nowrap",
+    "& svg": {
+      marginRight: theme.spacing(1)
+    }
+  }
+}));
 
 export default SkillsSection;
