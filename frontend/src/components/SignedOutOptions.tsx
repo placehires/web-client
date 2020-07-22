@@ -50,12 +50,13 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
   return (
     <>
       <Grid container justify="space-between" alignItems="center" spacing={0}>
-        <Grid item lg={2} className={classes.title}>
+        <Grid item className={classes.title} lg={1}>
           <IconButton
             color="inherit"
             onClick={handleDrawerOpen}
             edge="start"
             size="medium"
+            className={classes.menuButton}
           >
             <Menu />
           </IconButton>
@@ -64,27 +65,23 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
         </Grid>
 
         <Grid item lg={6} >
-          <Hidden mdDown>
-            <div className={classes.leftLinks}>
-            {options.map((option, index) => (
-              <>
-                <Link component={GLink} to={option.to} underline="none" color='inherit' variant="subtitle2" key={option.to}>
-                  {option.name}
-                </Link>
-                {index == (options.length-1) 
-                    ? '' 
-                    : <Typography variant="caption" color="textSecondary">|</Typography>
-                  }
-              </>
-            ))}
-            
-            </div>
-          </Hidden>
+          <div className={classes.leftLinks}>
+          {options.map((option, index) => (
+            <>
+              <Link component={GLink} to={option.to} underline="none" color='inherit' variant="subtitle2" key={option.to}>
+                {option.name}
+              </Link>
+              {index == (options.length-1) 
+                  ? '' 
+                  : <Typography variant="caption" color="textSecondary">|</Typography>
+                }
+            </>
+          ))}
+          </div>
+  
         </Grid>
         <Grid item lg={1}/>
-        <Grid item lg={3} xs={8} className={classes.rightLinks}>
-            <Search />
-            <TextField label="Search" className={classes.searchBar}/>
+        <Grid item lg={2} className={classes.rightLinks}>
             
             <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
               Sign up
@@ -126,6 +123,11 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     alignItems: "flex-end",
   },
+  menuButton: {
+    [theme.breakpoints.up("lg")]: {
+      display: "none"
+    },
+  },
   title: {
     display: "flex",
     alignItems: "center",
@@ -134,6 +136,9 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
+    [theme.breakpoints.down("md")]: {
+      display: "none"
+    },
   },
   rightLinks: {
     display: "flex",
