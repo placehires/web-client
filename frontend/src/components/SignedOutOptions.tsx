@@ -1,31 +1,44 @@
 import React from "react";
-import { Link as GLink} from "gatsby";
+import { Link as GLink } from "gatsby";
 import { makeStyles } from "@material-ui/core/styles";
-import { Typography, Grid, TextField, Button, Link, Hidden, Theme, Drawer, List, ListItem, ListItemText, Divider, IconButton } from "@material-ui/core";
+import {
+  Typography,
+  Grid,
+  TextField,
+  Button,
+  Link,
+  Hidden,
+  Theme,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  Divider,
+  IconButton
+} from "@material-ui/core";
 import { Search, ChevronLeft, Menu } from "@material-ui/icons";
 import SiteTitle from "./SiteTitle";
 
-
 const OPTIONS = [
   {
-    name: 'DISCOVER RESTAURANTS',
-    to: '/discover-restaurant', 
+    name: "DISCOVER RESTAURANTS",
+    to: "/discover-restaurant"
   },
   {
-    name: 'ABOUT MATCHII',
-    to: '/about'
+    name: "ABOUT MATCHII",
+    to: "/about"
   },
   {
-    name: 'HOW IT WORKS',
-    to: '/how-it-works'
+    name: "HOW IT WORKS",
+    to: "/how-it-works"
   },
   {
-    name: 'OUR TEAM',
-    to: '/pricing'
+    name: "OUR TEAM",
+    to: "/pricing"
   },
   {
-    name: 'PRICING',
-    to: '/pricing'
+    name: "PRICING",
+    to: "/pricing"
   }
 ];
 
@@ -33,8 +46,7 @@ type SignedOutOptionsProps = {
   siteTitle?: string;
 };
 
-
-const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
+const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
   const classes = useStyles();
   const options = OPTIONS;
   const [open, setOpen] = React.useState(false);
@@ -46,7 +58,7 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
   const handleDrawerClose = () => {
     setOpen(false);
   };
-  
+
   return (
     <>
       <Grid container justify="space-between" alignItems="center" spacing={0}>
@@ -61,76 +73,78 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({siteTitle}) => {
             <Menu />
           </IconButton>
 
-          <SiteTitle siteTitle={siteTitle}/>
+          <SiteTitle siteTitle={siteTitle} />
         </Grid>
 
-        <Grid item lg={6} >
+        <Grid item lg={6}>
           <div className={classes.leftLinks}>
-          {options.map((option, index) => (
-            <>
-              <Link component={GLink} to={option.to} underline="none" color='inherit' variant="subtitle2" key={option.to}>
-                {option.name}
-              </Link>
-              {index == (options.length-1) 
-                  ? '' 
-                  : <Typography variant="caption" color="textSecondary">|</Typography>
-                }
-            </>
-          ))}
+            {options.map((option, index) => (
+              <React.Fragment key={option.to}>
+                <Link
+                  component={GLink}
+                  to={option.to}
+                  underline="none"
+                  color="inherit"
+                  variant="subtitle2"
+                >
+                  {option.name}
+                </Link>
+                {index == options.length - 1 ? (
+                  ""
+                ) : (
+                  <Typography variant="caption" color="textSecondary">
+                    |
+                  </Typography>
+                )}
+              </React.Fragment>
+            ))}
           </div>
-  
         </Grid>
-        <Grid item lg={1}/>
+        <Grid item lg={1} />
         <Grid item lg={2} className={classes.rightLinks}>
-            
-            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-              Sign up
-            </Button>
-            <Button variant="contained" color="primary" component={GLink} to="/login" >
-              Sign In
-            </Button>
+          <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+            Sign up
+          </Button>
+          <Button variant="contained" color="primary" component={GLink} to="/login">
+            Sign In
+          </Button>
         </Grid>
       </Grid>
 
-      <Drawer
-        variant="persistent"
-        anchor="left"
-        open={open}
-      >
+      <Drawer variant="persistent" anchor="left" open={open}>
         <div className={classes.drawerHeader}>
           <IconButton onClick={handleDrawerClose} size="medium">
-            <ChevronLeft/>
+            <ChevronLeft />
           </IconButton>
         </div>
         <Divider />
         <List>
-          {options.map((option, index) => (
-            <Link component={GLink} underline="none" to={option.to}>
-              <ListItem button key={option.to}>
+          {options.map((option) => (
+            <Link component={GLink} underline="none" to={option.to} key={option.to}>
+              <ListItem button>
                 <ListItemText primary={option.name} />
               </ListItem>
             </Link>
           ))}
         </List>
       </Drawer>
-    
-    </>        
+    </>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
     display: "flex",
-    alignItems: "flex-end",
+    alignItems: "flex-end"
   },
   menuButton: {
     [theme.breakpoints.up("lg")]: {
       display: "none"
-    },
+    }
   },
   title: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "center"
   },
   leftLinks: {
     display: "flex",
@@ -138,7 +152,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "center",
     [theme.breakpoints.down("md")]: {
       display: "none"
-    },
+    }
   },
   rightLinks: {
     display: "flex",
@@ -153,7 +167,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     width: "25%"
   },
   signUp: {
-    margin: theme.spacing(0, 2),
+    margin: theme.spacing(0, 2)
   }
 }));
 

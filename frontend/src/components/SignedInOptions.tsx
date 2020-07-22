@@ -142,7 +142,7 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
 
   return (
     <>
-      <SiteTitle siteTitle="Matchii"/>
+      <SiteTitle siteTitle="Matchii" />
       <IconButton
         color="inherit"
         edge="end"

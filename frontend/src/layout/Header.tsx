@@ -5,8 +5,6 @@ import EmailVerificationBar from "../components/EmailVerificationBar";
 import SignedInOptions from "../components/SignedInOptions";
 import SignedOutOptions from "../components/SignedOutOptions";
 
-
-
 type HeaderProps = {
   siteTitle?: string;
   signedIn?: boolean;
@@ -14,22 +12,15 @@ type HeaderProps = {
 
 const Header: React.FC<HeaderProps> = ({ siteTitle = "Matchii", signedIn }) => {
   const classes = useStyles();
-  
-   return (
+
+  return (
     <>
       {signedIn && <EmailVerificationBar />}
       <AppBar position="static" color="inherit">
         <Toolbar className={classes.toolbar}>
-          
-        {signedIn ? (
-          <SignedInOptions />
-        ) : (
-          <SignedOutOptions siteTitle={siteTitle}/>
-        )}
-     
+          {signedIn ? <SignedInOptions /> : <SignedOutOptions siteTitle={siteTitle} />}
         </Toolbar>
       </AppBar>
-
     </>
   );
 };
