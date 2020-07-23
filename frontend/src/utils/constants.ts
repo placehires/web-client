@@ -32,6 +32,17 @@ export const COMPANY_SIZE_OPTIONS = [
   }
 ];
 
+// export const SKILL_MAPPING = {
+//   SOFTSKILLS: ["time management", "public presentation"],
+//   HARDSKILLS: ["asian food", "grill"]
+// };
+
+export const SKILL_MAPPING = {
+  "time management": "SOFTSKILL",
+  "cooking": "HARDSKILL",
+  "asian food": "HARDSKILL"
+};
+
 export const APPLICATION_STATUS_VALUES = {
   CREATED: "created",
   UNDER_REVIEW: "underReview",

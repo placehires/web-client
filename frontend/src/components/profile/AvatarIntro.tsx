@@ -61,7 +61,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       />
       <div className={classes.actionArea}>
         {setEditModal && (
-          <IconButton className={classes.editIcon} onClick={() => setEditModal(true)}>
+          <IconButton onClick={() => setEditModal(true)}>
             <EditIcon color="primary" />{" "}
           </IconButton>
         )}

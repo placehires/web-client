@@ -43,10 +43,10 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
         <Grid container spacing={0}>
           {experiences.map((experience, index) => (
             <Grid container spacing={5} key={index}>
-              <Grid item xs={1}>
+              <Grid item xs={1.5}>
                 <Avatar className={classes.avatar}></Avatar>
               </Grid>
-              <Grid item container spacing={0} xs={11}>
+              <Grid item container spacing={0} xs={10}>
                 <Grid item xs={12}>
                   <Typography variant="subtitle1" color="primary">
                     <strong> {title1} </strong>
@@ -59,14 +59,14 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
                 </Grid>
                 <Grid item xs={12} sm={4} className={classes.textWithIcon}>
                   <AccessTimeIcon />
-                  <Typography variant="subtitle1" color="primary">
+                  <Typography variant="subtitle1">
                     {new Date(experience.startDate).toISOString().split("T")[0]} -{" "}
                     {new Date(experience.endDate).toISOString().split("T")[0]}
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={4} className={classes.textWithIcon}>
                   <LocationOnIcon />
-                  <Typography variant="subtitle1" color="primary">
+                  <Typography variant="subtitle1">
                     location
                   </Typography>
                 </Grid>
@@ -102,8 +102,8 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
 
 export const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    width: theme.spacing(6),
-    height: theme.spacing(6)
+    width: 75,
+    height: 75
   },
   divider: {
     marginTop: theme.spacing(2),

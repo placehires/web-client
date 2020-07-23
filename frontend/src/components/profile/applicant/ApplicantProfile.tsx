@@ -23,6 +23,7 @@ import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
 import CompleteProfile from "../CompleteProfile";
+import MatchingQuestionaire from "../MatchingQuestionaire";
 
 
 type ApplicantProfileProps = {
@@ -65,12 +66,14 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
       }
     });
   };
-  
 
   return (
-    <><Grid container>
+    <>
+      <Grid container>
         <Grid item sm={9}>
-          {completeProfileHidden ? null : <CompleteProfile info={applicant} isCurrentUser={isCurrentUser}/>}
+          {completeProfileHidden ? null : (
+            <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />
+          )}
           <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
           <ExperiencesSection
             experiences={applicant.experience}
@@ -87,13 +90,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         </Grid>
         <Divider orientation="vertical" flexItem className={classes.divider} />
         <Grid item sm={2}>
-          <Card>
-            <CardHeader title="Matching Questionaire" maxWidth={600} />
-            <CardContent>
-              <Typography> Complete the Questionaire for accurate matchings </Typography>
-              <Button variant="contained"> Continue </Button>
-            </CardContent>
-          </Card>
+          <MatchingQuestionaire value={75} />
         </Grid>
       </Grid>
     </>

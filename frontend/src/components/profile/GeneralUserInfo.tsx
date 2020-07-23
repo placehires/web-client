@@ -41,7 +41,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
             <Typography variant="h4" className={classes.title} align="left">
               {`${firstName} ${lastName}`}
             </Typography>
-            <Typography variant="subtitle1"> {summary}</Typography>
+            <Typography variant="subtitle1"> headline </Typography>
           </Grid>
           <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
           <Grid item sm={3} className={classes.editProfile}>
@@ -75,7 +75,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
   },
   editProfile: {
     height: 100,
-    position : "relative",
+    position: "relative",
     top: theme.spacing(3),
     right: theme.spacing(5)
   },
