@@ -25,6 +25,7 @@ interface UserIntroModalProps extends AuthInjectedProps {
 const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);
   const [lastName, setLastName] = useState(defaultValues.lastName);
+  const [headline, setHeadline] = useState(" ");
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
   const [loading, setLoading] = useState(false);
@@ -85,6 +86,17 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
                 label="Last Name"
                 name="lastName"
                 autoComplete="family-name"
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <TextField
+                value={headline}
+                onChange={(e) => setHeadline(e.target.value)}
+                variant="outlined"
+                required
+                fullWidth
+                label="Head Line"
+                name="headline"
               />
             </Grid>
           </Grid>

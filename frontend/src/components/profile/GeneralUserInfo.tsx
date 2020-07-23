@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Typography, Theme } from "@material-ui/core";
+import { Typography, Theme, Grid } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import BoxLayout from "../BoxLayout";
 import ThemeImage from "../ThemeImage";
@@ -10,8 +10,8 @@ import AvatarIntro from "./AvatarIntro";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import { Grid } from '@material-ui/core';
-
+import LocationOnIcon from "@material-ui/icons/LocationOn";
+import SchoolIcon from "@material-ui/icons/School";
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
@@ -19,14 +19,14 @@ interface GeneralUserInfoProps extends AuthInjectedProps {
 }
 
 const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, info }) => {
-  const { firstName, lastName, summary, avatarURL, backgroundURL, seeking } = info;
+  const { firstName, lastName, summary, avatarURL, backgroundURL, seeking, headline } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
 
   return (
     <>
-      <BoxLayout minHeight={60} withoutPadding>
+      <BoxLayout minHeight={55} withoutPadding>
         <Grid container>
           <ThemeImage imageLink={backgroundURL} />
           <Grid item sm={3}>
@@ -37,23 +37,38 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
               seeking={seeking}
             />
           </Grid>
-          <Grid item sm={6}>
-            <Typography variant="h4" className={classes.title} align="left">
-              {`${firstName} ${lastName}`}
-            </Typography>
-            <Typography variant="subtitle1"> headline </Typography>
+          <Grid item container sm={9} className={classes.wrapper}>
+            <Grid item xs={12}>
+              <Typography variant="h4" className={classes.title}>
+                {`${firstName} ${lastName}`}
+              </Typography>
+            </Grid>
+            <Grid item xs={12} sm={4} className={classes.textWithIcon} color="secondary">
+              <LocationOnIcon />
+              <Typography> Toronto, Ontario</Typography>
+            </Grid>
+            <Grid item xs={12} sm={8} className={classes.textWithIcon} color="secondary">
+              <SchoolIcon />
+              <Typography> Seneca College </Typography>
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography variant="h5">
+                {/*3rd Year Student At Seneca */}
+                {headline}
+              </Typography>
+            </Grid>
           </Grid>
           <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
-          <Grid item sm={3} className={classes.editProfile}>
-            <HeaderWithActions
-            actions={isCurrentUser && ["edit"]}
-            actionHandlers={[() => setOpenAbout(true)]}
-            buttonType="edit profile"
-            />
-          </Grid>
+          {/*<Grid item sm={3} className={classes.editProfile}>*/}
+          {/*  <HeaderWithActions*/}
+          {/*  actions={isCurrentUser && ["edit"]}*/}
+          {/*  actionHandlers={[() => setOpenAbout(true)]}*/}
+          {/*  buttonType="edit profile"*/}
+          {/*  />*/}
+          {/*</Grid>*/}
         </Grid>
       </BoxLayout>
-      
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <BoxLayout>
         <HeaderWithActions
@@ -71,7 +86,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
 export const useStyles = makeStyles((theme: Theme) => ({
   title: {
-    padding: theme.spacing(3)
+    // padding: theme.spacing(3)
   },
   editProfile: {
     height: 100,
@@ -81,6 +96,17 @@ export const useStyles = makeStyles((theme: Theme) => ({
   },
   summary: {
     padding: theme.spacing(3)
+  },
+  wrapper: {
+    marginTop: theme.spacing(3)
+  },
+  textWithIcon: {
+    display: "flex",
+    flexWrap: "nowrap",
+    whiteSpace: "nowrap",
+    "& svg": {
+      marginRight: theme.spacing(1)
+    }
   }
 }));
 

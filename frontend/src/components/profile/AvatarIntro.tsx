@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Avatar, IconButton, Switch } from "@material-ui/core";
+import { Avatar, IconButton, Button } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";
 import { useMutation } from "@apollo/react-hooks";
@@ -61,9 +61,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       />
       <div className={classes.actionArea}>
         {setEditModal && (
-          <IconButton onClick={() => setEditModal(true)}>
-            <EditIcon color="primary" />{" "}
-          </IconButton>
+          <Button variant="outlined" color="secondary" onClick={() => setEditModal(true)} className={classes.editButton}> Edit Profile </Button>
         )}
       </div>
     </div>
@@ -95,8 +93,12 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
   },
   actionArea: {
     position: "absolute",
-    right: 15,
-    top: theme.spacing(1)
+    left: 680,
+    top: theme.spacing(2)
+  },
+  editButton: {
+    width: 150,
+    height: 40
   }
 }));
 
