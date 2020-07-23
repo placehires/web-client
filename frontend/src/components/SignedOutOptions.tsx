@@ -16,7 +16,7 @@ import {
   AppBar,
   Toolbar
 } from "@material-ui/core";
-import { Search, ChevronLeft, Menu } from "@material-ui/icons";
+import { ChevronLeft, Menu } from "@material-ui/icons";
 import SiteTitle from "./SiteTitle";
 
 const OPTIONS = [
