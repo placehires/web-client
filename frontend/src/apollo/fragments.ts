@@ -9,6 +9,7 @@ export const APPLICANT_FIELDS = gql`
     lastName
     seeking
     summary
+    headline
     skills
     jobCategories
     education {
@@ -16,11 +17,8 @@ export const APPLICANT_FIELDS = gql`
       degree
       startYear
       endYear
-    }
-    projects {
-      name
-      description
-      link
+      field
+      grade
     }
     experience {
       companyName
@@ -77,5 +75,8 @@ export const JOB_FIELDS = gql`
     location
     qualifications
     skills
+    positionType
+    duration
+    yearsOfExperience
   }
 `;

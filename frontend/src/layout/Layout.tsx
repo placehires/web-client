@@ -48,11 +48,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     flexFlow: "column",
     position: "fixed",
-    height: "100%"
+    height: "100%",
+    width: "100%"
   },
   body: {
     padding: theme.spacing(LAYOUT_PADDING),
-    flexGrow: 1
+    flex: 1
   },
   main: {
     height: "100%"

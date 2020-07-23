@@ -13,6 +13,7 @@ type Applicant {
     education: [Education]
     experience: [Experience]
     firstName: String
+    headline: String
     id: ID!
     jobCategories: [String]
     lastName: String
@@ -37,6 +38,7 @@ type Company {
     companySize: Int
     headquarters: String
     id: ID!
+    images: [String]
     industry: String
     locations: [String]
     name: String
@@ -48,6 +50,8 @@ type Company {
 type Education {
     degree: String!
     endYear: Int!
+    field: String!
+    grade: String!
     institution: String!
     startYear: Int!
 }
@@ -64,16 +68,19 @@ type Experience {
 type Job {
     company: Company
     description: String
+    duration: Int
     id: ID!
     location: String
     position: String
+    positionType: String
     qualifications: [String]
     skills: [String]
+    yearsOfExperience: Int
 }
 
 type Mutation {
     "Create a new job"
-    createJob(description: String, location: String, position: String, qualifications: [String], skills: [String]): Job
+    createJob(description: String, duration: Int, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
     "Update the read status of a notification to true"
     readNotification(id: ID!): Notification
     "Remove application, used when applicant decides not to send the application"
@@ -81,15 +88,15 @@ type Mutation {
     "Send application, change application status to under review"
     sendApplication(id: ID!): Application
     "Update a specific applicant user profile details"
-    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: String, id: ID!, jobCategories: [String], lastName: String, projects: [ProjectInput], skills: [String], summary: String): Applicant
+    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: String, headline: String, id: ID!, jobCategories: [String], lastName: String, projects: [ProjectInput], skills: [String], summary: String): Applicant
     "Update application status accordingly"
     updateApplicationStatus(id: ID!, status: String): Application
     "Update a company's profile details"
     updateCompany(avatarFile: Upload, backgroundFile: Upload, companySize: Int, headquarters: String, id: ID!, industry: String, locations: [String], name: String, overview: String, website: URL): Company
     "Update the details of a specific job posting"
-    updateJob(description: String, id: ID!, location: String, position: String, qualifications: [String], skills: [String]): Job
+    updateJob(description: String, duration: Int, id: ID!, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
     "Update the profile details of a specific recruiter user"
-    updateRecruiter(backgroundFile: Upload, firstName: String, id: ID!, lastName: String, summary: String): Recruiter
+    updateRecruiter(backgroundFile: Upload, firstName: String, headline: String, id: ID!, lastName: String, summary: String): Recruiter
     "Update seeking status of an applicant"
     updateSeekingStatus(seeking: Boolean!): Applicant
 }
@@ -139,6 +146,7 @@ type Recruiter {
     company: Company
     companyId: String
     firstName: String
+    headline: String
     id: ID!
     lastName: String
     summary: String
@@ -153,6 +161,8 @@ type Subscription {
 input EducationInput {
     degree: String!
     endYear: Int!
+    field: String!
+    grade: String!
     institution: String!
     startYear: Int!
 }

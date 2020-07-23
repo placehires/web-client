@@ -10,6 +10,8 @@ import {
   getCompanyProfilePath,
   getCompanyBackgroundPath
 } from "../../services/storage-service";
+import { checkHasOneOfRoles } from "../errors";
+import { RECRUITER_ROLE } from "../../utils/constants";
 
 const companyMutations = {
   updateCompany: {
@@ -29,6 +31,7 @@ const companyMutations = {
     },
     resolve: async (root, args, { user }) => {
       const { id, avatarFile, backgroundFile, ...rest } = args;
+      checkHasOneOfRoles(user,[RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
       if (!recruiter.companyId.equals(id)) throw new ForbiddenError("Unauthorized");
       const [avatarURL, backgroundURL] = await Promise.all([

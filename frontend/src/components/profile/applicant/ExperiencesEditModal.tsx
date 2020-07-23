@@ -90,7 +90,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     maxHeight: 550
   },
   title: {
-    flexGrow: 1
+    flex: 1
   },
   modalActions: {
     borderTop: "1px solid rgba(0, 0, 0, 0.18)",

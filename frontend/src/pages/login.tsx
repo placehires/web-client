@@ -1,18 +1,26 @@
 import React from "react";
-import { Link as GLink } from "gatsby";
+import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import { Button, Box, Typography, Avatar } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
 import LoginForm from "../components/auth/LoginForm";
 import OAuthOptions from "../components/auth/OAuthOptions";
 import AuthLayout from "../layout/AuthLayout";
-import signInImage from "../images/signin.jpg";
+
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "signin.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 const Login: React.FC<any> = ({ location }) => {
   const classes = useStyles();
+  const data = useStaticQuery(IMAGE_QUERY);
 
   return (
-    <AuthLayout imageSrc={signInImage}>
+    <AuthLayout fluidImage={data.file.childImageSharp.fluid}>
       <Avatar className={classes.avatar}>
         <LockOutlinedIcon />
       </Avatar>

@@ -2,17 +2,17 @@ require("dotenv").config()
 import express from "express";
 import mongoose from "mongoose";
 import bodyParser from "body-parser";
-import cors from "cors";
+import cors, { CorsOptions } from "cors";
 import boom from "express-boom";
 import authRouter from "./routes/auth";
 import schema from "./schema";
 import { graphqlUploadExpress } from "graphql-upload";
 import { verifyToken } from "./services/user-service";
 import { createServer } from "http";
-import { ApolloServer, AuthenticationError, ApolloError } from "apollo-server-express";
+import { ApolloServer, ApolloError } from "apollo-server-express";
 import { requireHTTPS } from "./middleware/auth-middleware";
 
-const { PORT, ATLAS_URI, FRONT_END_ORIGIN } = process.env;
+const { PORT, ATLAS_URI, FRONT_END_ORIGIN, ADMIN_ORIGIN } = process.env;
 
 // create Apollo server
 const apolloServer = new ApolloServer({
@@ -28,7 +28,7 @@ const apolloServer = new ApolloServer({
     try {
       return { user: await verifyToken(authToken) };
     } catch (err) {
-      throw new AuthenticationError("No valid token provided");
+      return {}
     }
   },
   subscriptions: {
@@ -53,8 +53,8 @@ mongoose.connect(ATLAS_URI, { useUnifiedTopology: true, useNewUrlParser: true, u
 const app = express();
 
 // setting cors configuration
-const corsOptions = {
-  origin: FRONT_END_ORIGIN,
+const corsOptions: CorsOptions = {
+  origin: [FRONT_END_ORIGIN, ADMIN_ORIGIN],
   credentials: true
 };
 app.use(cors(corsOptions));
