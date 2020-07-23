@@ -1,44 +1,76 @@
 import React from "react";
-import Typography from "@material-ui/core/Typography";
+import { graphql, Link as GLink, useStaticQuery } from "gatsby";
+import { Typography, Link, Grid, Card, CardMedia, CardActionArea } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
-import SEO from "../layout/SEO";
-import Layout from "../layout/Layout";
-import ToAuth from "../components/auth/ToAuth";
+import AuthLayout from "../layout/AuthLayout";
+
+const IMAGE_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "present.jpg" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 const SignupPage = () => {
   const classes = useStyles();
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
-    <Layout>
-      <SEO title="Login" />
-      <Grid container>
-        <Typography component="h1" variant="h3">
-          Sign Up
-        </Typography>
+    <AuthLayout fluidImage={fluidImage}>
+      <Grid container justify="center" spacing={6}>
+        <Grid item>
+          <Link underline="none" component={GLink} to="/auth/signup">
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../images/business.jpg")}
+                  title="I am a business"
+                />
+                <Typography className={classes.text}> I am a business </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
+        </Grid>
+
+        <Grid item>
+          <Link underline="none" component={GLink} to="/auth/signup" state={{ personal: true }}>
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../images/business.jpg")}
+                  title="I am a student"
+                />
+                <Typography className={classes.text}> I am a student </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
+        </Grid>
       </Grid>
-      <Grid container className={classes.root} spacing={5}>
-        <ToAuth
-          to="/auth/signup"
-          title="For Recruiters"
-          description="Find top applicants that match your style"
-          buttonText="Sign Up"
-        />
-        <ToAuth
-          to="/auth/signup"
-          title="For Applicants"
-          description="Apply to all companies simultaneously"
-          buttonText="Sign Up"
-          personal
-        />
-      </Grid>
-    </Layout>
+    </AuthLayout>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    marginTop: theme.spacing(5)
+  cardAction: {
+    width: 150,
+    height: 150,
+    padding: theme.spacing(2, 0),
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  },
+  media: {
+    height: 70,
+    width: 90
+  },
+  text: {
+    fontWeight: 500,
+    marginTop: theme.spacing(2)
   }
 }));
 

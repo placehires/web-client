@@ -38,7 +38,9 @@ const EducationInputType = new GraphQLInputObjectType({
     institution: { type: GraphQLNonNull(GraphQLString) },
     degree: { type: GraphQLNonNull(GraphQLString) },
     startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) }
+    endYear: { type: GraphQLNonNull(GraphQLInt) },
+    grade: { type: GraphQLNonNull(GraphQLString) },
+    field: { type: GraphQLNonNull(GraphQLString) }
   })
 });
 
@@ -51,12 +53,13 @@ const applicantMutations = {
       backgroundFile: { type: GraphQLUpload },
       firstName: { type: GraphQLString },
       lastName: { type: GraphQLString },
+      headline: { type: GraphQLString },
       summary: { type: GraphQLString },
       experience: { type: GraphQLList(ExperienceInputType) },
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
       skills: { type: GraphQLList(GraphQLString) },
-      jobCategories: { type: GraphQLList(GraphQLString) }
+      jobCategories: { type: GraphQLList(GraphQLString) },
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;

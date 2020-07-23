@@ -14,7 +14,8 @@ const CompanyType = new GraphQLObjectType({
     locations: { type: GraphQLList(GraphQLString) },
     industry: { type: GraphQLString },
     website: { type: URLType },
-    companySize: { type: GraphQLInt }
+    companySize: { type: GraphQLInt },
+    images: { type: GraphQLList(GraphQLString) }
   })
 });
 

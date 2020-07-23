@@ -12,7 +12,8 @@ const companySchema = createSchema({
   companySize: Type.number({
     min: 0,
     max: 5
-  })
+  }),
+  images: Type.array({ default: [] }).of(Type.string())
 });
 
 export type CompanyProps = ExtractProps<typeof companySchema>;

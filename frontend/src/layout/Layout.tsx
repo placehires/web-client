@@ -5,13 +5,16 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 type LayoutProps = {
   children: React.ReactNode;
   signedIn?: boolean;
+  noBodyStyle?: boolean;
+  fullHeight?: boolean;
 };
 
-const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
+const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle, fullHeight }) => {
   const { state } = useGlobalContext();
   const classes = useStyles();
   const data = useStaticQuery(graphql`
@@ -25,24 +28,35 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn }) => {
   `);
 
   return (
-    <>
+    <div className={fullHeight ? classes.outer : ""}>
       <SEO />
       <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
       <Container
         component="div"
         maxWidth="lg"
-        className={`${classes.body} ${state?.bodyClassName}`}
+        disableGutters
+        className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
       >
-        <main>{children}</main>
-        {/* <Footer /> */}
+        <main className={fullHeight ? classes.main : ""}>{children}</main>
       </Container>
-    </>
+    </div>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  outer: {
+    display: "flex",
+    flexFlow: "column",
+    position: "fixed",
+    height: "100%",
+    width: "100%"
+  },
   body: {
-    paddingTop: theme.spacing(5)
+    padding: theme.spacing(LAYOUT_PADDING),
+    flex: 1
+  },
+  main: {
+    height: "100%"
   }
 }));
 
