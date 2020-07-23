@@ -16,11 +16,7 @@ const Header: React.FC<HeaderProps> = ({ siteTitle = "Matchii", signedIn }) => {
   return (
     <>
       {signedIn && <EmailVerificationBar />}
-      <AppBar position="static" color="inherit">
-        <Toolbar className={classes.toolbar}>
-          {signedIn ? <SignedInOptions /> : <SignedOutOptions siteTitle={siteTitle} />}
-        </Toolbar>
-      </AppBar>
+      {signedIn ? <SignedInOptions /> : <SignedOutOptions siteTitle={siteTitle} />}
     </>
   );
 };

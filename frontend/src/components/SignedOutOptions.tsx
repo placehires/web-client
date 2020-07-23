@@ -4,17 +4,17 @@ import { makeStyles } from "@material-ui/core/styles";
 import {
   Typography,
   Grid,
-  TextField,
   Button,
   Link,
-  Hidden,
   Theme,
   Drawer,
   List,
   ListItem,
   ListItemText,
   Divider,
-  IconButton
+  IconButton,
+  AppBar,
+  Toolbar
 } from "@material-ui/core";
 import { Search, ChevronLeft, Menu } from "@material-ui/icons";
 import SiteTitle from "./SiteTitle";
@@ -61,55 +61,59 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
 
   return (
     <>
-      <Grid container justify="space-between" alignItems="center" spacing={0}>
-        <Grid item className={classes.title} lg={1}>
-          <IconButton
-            color="inherit"
-            onClick={handleDrawerOpen}
-            edge="start"
-            size="medium"
-            className={classes.menuButton}
-          >
-            <Menu />
-          </IconButton>
+      <AppBar position="static" color="inherit">
+        <Toolbar>
+          <Grid container justify="space-between" alignItems="center" spacing={0}>
+            <Grid item className={classes.title} lg={1}>
+              <IconButton
+                color="inherit"
+                onClick={handleDrawerOpen}
+                edge="start"
+                size="medium"
+                className={classes.menuButton}
+              >
+                <Menu />
+              </IconButton>
 
-          <SiteTitle siteTitle={siteTitle} />
-        </Grid>
+              <SiteTitle siteTitle={siteTitle} />
+            </Grid>
 
-        <Grid item lg={6}>
-          <div className={classes.leftLinks}>
-            {options.map((option, index) => (
-              <React.Fragment key={option.to}>
-                <Link
-                  component={GLink}
-                  to={option.to}
-                  underline="none"
-                  color="inherit"
-                  variant="subtitle2"
-                >
-                  {option.name}
-                </Link>
-                {index == options.length - 1 ? (
-                  ""
-                ) : (
-                  <Typography variant="caption" color="textSecondary">
-                    |
-                  </Typography>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </Grid>
-        <Grid item lg={1} />
-        <Grid item lg={2} className={classes.rightLinks}>
-          <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-            Sign up
-          </Button>
-          <Button variant="contained" color="primary" component={GLink} to="/login">
-            Sign In
-          </Button>
-        </Grid>
-      </Grid>
+            <Grid item lg={6}>
+              <div className={classes.leftLinks}>
+                {options.map((option, index) => (
+                  <React.Fragment key={option.to}>
+                    <Link
+                      component={GLink}
+                      to={option.to}
+                      underline="none"
+                      color="inherit"
+                      variant="subtitle2"
+                    >
+                      {option.name}
+                    </Link>
+                    {index == options.length - 1 ? (
+                      ""
+                    ) : (
+                      <Typography variant="caption" color="textSecondary">
+                        |
+                      </Typography>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </Grid>
+            <Grid item lg={1} />
+            <Grid item lg={2} className={classes.rightLinks}>
+              <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+                Sign up
+              </Button>
+              <Button variant="contained" color="primary" component={GLink} to="/login">
+                Sign In
+              </Button>
+            </Grid>
+          </Grid>
+        </Toolbar>
+      </AppBar>
 
       <Drawer variant="persistent" anchor="left" open={open}>
         <div className={classes.drawerHeader}>
