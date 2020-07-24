@@ -70,7 +70,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   return (
     <>
       <Grid container>
-        <Grid item sm={9}>
+        <Grid item xs={12} md={9}>
           {completeProfileHidden ? null : (
             <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />
           )}
@@ -89,7 +89,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
           />
         </Grid>
         <Divider orientation="vertical" flexItem className={classes.divider} />
-        <Grid item sm={2}>
+        <Grid item xs={0} md={2}>
           <MatchingQuestionaire value={75} />
         </Grid>
       </Grid>

@@ -14,7 +14,7 @@ const MatchingQuestionaire: React.FC<MatchingQuestionaireProps> = ({ value }) =>
   return (
     <Card className={classes.card}>
       <CardHeader title="Matching Questionaire" maxWidth={600} />
-      <CardContent>
+      <CardContent alignItems="center">
         {/*<CircularProgress variant="static" value={75} thickness={8} size={150} />*/}
         <Box position="relative" display="inline-flex">
           <CircularProgress variant="static" value={75} thickness={8} size={150} />
