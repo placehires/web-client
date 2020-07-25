@@ -157,7 +157,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     cursor: "pointer"
   },
   title: {
-    flexGrow: 1
+    flex: 1
   },
   modalActions: {
     borderTop: "1px solid #a6a6a6",

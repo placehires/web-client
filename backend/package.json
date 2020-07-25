@@ -40,7 +40,7 @@
     "graphql-upload": "^10.0.0",
     "http-status-codes": "^1.4.0",
     "ioredis": "^4.16.1",
-    "lodash": "^4.17.15",
+    "lodash": "^4.17.19",
     "mongoose": "^5.9.2",
     "nodemailer": "^6.4.5",
     "throng": "^4.0.0",

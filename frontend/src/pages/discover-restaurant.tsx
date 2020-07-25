@@ -1,14 +1,5 @@
 import React from "react";
-import {
-  Typography,
-  Button,
-  Box,
-  Hidden,
-  CardContent,
-  CardMedia,
-  Card,
-  Grid
-} from "@material-ui/core";
+import { Typography, Button, Box, CardContent, CardMedia, Card, Grid } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import CheckIcon from "@material-ui/icons/Check";
 import ClearIcon from "@material-ui/icons/Clear";
@@ -81,12 +72,12 @@ const DiscoverRestaurant = () => {
           <div>
             <Typography variant="h4" gutterBottom>
               {restaurant.name}
-              <Rating
-                name="read-only"
-                value={restaurant.rating}
-                readOnly
-                className={classes.rating}
-              />
+              {/*<Rating*/}
+              {/*  name="read-only"*/}
+              {/*  value={restaurant.rating}*/}
+              {/*  readOnly*/}
+              {/*  className={classes.rating}*/}
+              {/*/>*/}
             </Typography>
 
             <Box mb={2} mt={1}>
@@ -144,25 +135,21 @@ const DiscoverRestaurant = () => {
             </Box>
           </div>
         </Grid>
-        <Hidden smDown>
-          <Grid item md={4}>
-            <div className={classes.moreRestaurant}>
-              <Typography gutterBottom variant="h5" align="center">
-                More Restaurants
-              </Typography>
-              {moreRestaurants.map((restaurant, i) => (
-                <PreviewCard
-                  key={i}
-                  className={i ? classes.card : ""}
-                  title={restaurant.name}
-                  subtitle={restaurant.type}
-                  description={restaurant.caption}
-                  image={restaurant.image}
-                />
-              ))}
-            </div>
-          </Grid>
-        </Hidden>
+        <Grid item md={4} className={classes.moreRestaurant}>
+          <Typography gutterBottom variant="h5" align="center">
+            More Restaurants
+          </Typography>
+          {moreRestaurants.map((restaurant, i) => (
+            <PreviewCard
+              key={i}
+              className={i ? classes.card : ""}
+              title={restaurant.name}
+              subtitle={restaurant.type}
+              description={restaurant.caption}
+              image={restaurant.image}
+            />
+          ))}
+        </Grid>
       </Grid>
     </Layout>
   );
@@ -199,7 +186,10 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   moreRestaurant: {
     padding: theme.spacing(LAYOUT_PADDING),
-    borderLeft: "2px solid #EDEDED"
+    borderLeft: "2px solid #EDEDED",
+    [theme.breakpoints.down("sm")]: {
+      display: "none"
+    }
   },
   media: {
     height: 140,

@@ -15,6 +15,7 @@ const recruiterMutations = {
       backgroundFile: { type: GraphQLUpload },
       firstName: { type: GraphQLString },
       lastName: { type: GraphQLString },
+      headline: { type: GraphQLString },
       summary: { type: GraphQLString }
     },
     resolve: async (parent, args, { user }) => {
