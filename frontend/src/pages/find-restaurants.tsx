@@ -1,7 +1,5 @@
 import React from "react";
-
 import {
-  Container,
   Typography,
   Grid,
   Card,
@@ -9,13 +7,13 @@ import {
   TextField,
   FormControl,
   InputAdornment,
-  Hidden,
-  Button
+  Button,
+  Container
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from "@material-ui/icons";
 import Layout from "../layout/Layout";
-import RestaurantCard from "../components/RestaurantCard";
+import PreviewCard from "../components/PreviewCard";
 
 const MORE = [
   {
@@ -75,15 +73,12 @@ const FindRestaurants = () => {
         <Grid item>
           <Button variant="outlined">Date Posted</Button>
         </Grid>
-
         <Grid item>
           <Button variant="outlined">Experience Level</Button>
         </Grid>
-
         <Grid item>
           <Button variant="outlined">Company</Button>
         </Grid>
-
         <Grid item>
           <Button variant="outlined">All Filters</Button>
         </Grid>
@@ -104,61 +99,32 @@ const FindRestaurants = () => {
       </FormControl>
 
       <Grid container spacing={6} className={classes.margin}>
-        <Grid item md={4} xs={6} className={classes.flex}>
-          <Card component={CardActionArea} square className={classes.filterCards} raised>
-            <Container>
-              <LocationOn className={classes.largeIcon} />
-              <Typography variant="h6">Restaurants Near You</Typography>
-              <Hidden smDown>
-                <Typography variant="body1">
-                  Find restaurants close to your current location
-                </Typography>
-              </Hidden>
-              <ExpandMore className={classes.medIcon} />
-            </Container>
-          </Card>
-        </Grid>
-
-        <Grid item md={4} xs={6} className={classes.flex}>
-          <Card component={CardActionArea} square className={classes.filterCards} raised>
-            <Container>
-              <Whatshot className={classes.largeIcon} />
-              <Typography variant="h6">Your Restaurant Matches</Typography>
-              <Hidden smDown>
-                <Typography variant="body1">
-                  Know more about the restaurants mission and vibe
-                </Typography>
-              </Hidden>
-              <ExpandMore className={classes.medIcon} />
-            </Container>
-          </Card>
-        </Grid>
-
-        <Grid item md={4} xs={6} className={classes.flex}>
-          <Card component={CardActionArea} square className={classes.filterCards} raised>
-            <Container>
-              <FavoriteBorder className={classes.largeIcon} />
-              <Typography variant="h6">Top Picks</Typography>
-              <Hidden smDown>
-                <Typography variant="body1">
-                  Top best restaurants in 2020 you need to visit
-                </Typography>
-              </Hidden>
-              <ExpandMore className={classes.medIcon} />
-            </Container>
-          </Card>
-        </Grid>
+        <FilterCard
+          title="Restaurants Near You"
+          description="Find restaurants close to your current location"
+          icon={LocationOn}
+        />
+        <FilterCard
+          title="Your Restaurant Matches"
+          description="Know more about the restaurants mission and vibe"
+          icon={Whatshot}
+        />
+        <FilterCard
+          title="Top Picks"
+          description="Top best restaurants in 2020 you need to visit"
+          icon={FavoriteBorder}
+        />
       </Grid>
 
       <Grid container spacing={4}>
         {MORE.map((restaurant, i) => (
           <Grid item xs={6} sm={4} md={3} key={i}>
-            <RestaurantCard
-              image={restaurant.image}
-              type={restaurant.type}
-              name={restaurant.name}
-              caption={restaurant.caption}
+            <PreviewCard
               key={i}
+              image={restaurant.image}
+              subtitle={restaurant.type}
+              title={restaurant.name}
+              description={restaurant.caption}
             />
           </Grid>
         ))}
@@ -167,13 +133,45 @@ const FindRestaurants = () => {
   );
 };
 
+const FilterCard = ({ title, description, icon: Icon }: any) => {
+  const classes = useStyles();
+
+  return (
+    <Grid item xs={12} sm={6} md={4}>
+      <div className={classes.filterCardWrapper}>
+        <Card component={CardActionArea} square className={classes.filterCard} raised>
+          <Container>
+            <Icon className={classes.largeIcon} />
+            <Typography variant="h6" noWrap>
+              {title}
+            </Typography>
+            <Typography variant="body1" className={classes.filterCardDescription}>
+              {description}
+            </Typography>
+            <ExpandMore className={classes.medIcon} />
+          </Container>
+        </Card>
+      </div>
+    </Grid>
+  );
+};
+
 const useStyles = makeStyles((theme: Theme) => ({
   margin: {
     marginBottom: theme.spacing(3)
   },
-  filterCards: {
+  filterCardWrapper: {
+    position: "relative",
+    height: 0,
+    paddingTop: "90%"
+  },
+  filterCard: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
     textAlign: "center",
-    height: theme.spacing(45),
     "&:hover": {
       backgroundColor: theme.palette.primary.main,
       color: "#FFFFFF",
@@ -185,19 +183,21 @@ const useStyles = makeStyles((theme: Theme) => ({
       }
     }
   },
-  flex: {
-    flexGrow: 1
-  },
   largeIcon: {
-    marginTop: theme.spacing(5),
-    height: 130,
-    width: 130,
+    paddingTop: "10%",
+    height: "35%",
+    width: "35%",
     fill: theme.palette.primary.main
   },
   medIcon: {
     height: 50,
     width: 50,
     fill: theme.palette.primary.main
+  },
+  filterCardDescription: {
+    [theme.breakpoints.down("sm")]: {
+      display: "none"
+    }
   }
 }));
 
