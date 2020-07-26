@@ -1,7 +1,7 @@
 import React from "react";
 import { Link as GLink } from "gatsby";
 import { makeStyles } from "@material-ui/styles";
-import { Typography, Theme } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 
 type SiteTitleProps = {
   siteTitle?: string;
@@ -26,7 +26,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ siteTitle }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles(() => ({
   title: {
     fontSize: "1 rem",
     textDecoration: "none"

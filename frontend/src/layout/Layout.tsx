@@ -17,20 +17,11 @@ type LayoutProps = {
 const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle, fullHeight }) => {
   const { state } = useGlobalContext();
   const classes = useStyles();
-  const data = useStaticQuery(graphql`
-    query SiteTitleQuery {
-      site {
-        siteMetadata {
-          title
-        }
-      }
-    }
-  `);
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
       <SEO />
-      <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
+      <Header signedIn={signedIn} />
       <Container
         component="div"
         maxWidth="lg"

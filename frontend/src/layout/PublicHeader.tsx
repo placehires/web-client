@@ -48,7 +48,6 @@ type SignedOutOptionsProps = {
 
 const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
   const classes = useStyles();
-  const options = OPTIONS;
   const [open, setOpen] = React.useState(false);
 
   const handleDrawerOpen = () => {
@@ -64,7 +63,7 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
       <AppBar position="static" color="inherit">
         <Toolbar>
           <Grid container justify="space-between" alignItems="center" spacing={0}>
-            <Grid item className={classes.title} lg={1}>
+            <Grid item className={classes.title} md={1}>
               <IconButton
                 color="inherit"
                 onClick={handleDrawerOpen}
@@ -78,9 +77,9 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
               <SiteTitle siteTitle={siteTitle} />
             </Grid>
 
-            <Grid item lg={6}>
+            <Grid item md={7}>
               <div className={classes.leftLinks}>
-                {options.map((option, index) => (
+                {OPTIONS.map((option, index) => (
                   <React.Fragment key={option.to}>
                     <Link
                       component={GLink}
@@ -91,9 +90,7 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
                     >
                       {option.name}
                     </Link>
-                    {index == options.length - 1 ? (
-                      ""
-                    ) : (
+                    {index !== OPTIONS.length - 1 && (
                       <Typography variant="caption" color="textSecondary">
                         |
                       </Typography>
@@ -102,8 +99,7 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
                 ))}
               </div>
             </Grid>
-            <Grid item lg={1} />
-            <Grid item lg={2} className={classes.rightLinks}>
+            <Grid item md={3} className={classes.rightLinks}>
               <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
                 Sign up
               </Button>
@@ -123,7 +119,7 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
         </div>
         <Divider />
         <List>
-          {options.map((option) => (
+          {OPTIONS.map((option) => (
             <Link component={GLink} underline="none" to={option.to} key={option.to}>
               <ListItem button>
                 <ListItemText primary={option.name} />
@@ -142,7 +138,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "flex-end"
   },
   menuButton: {
-    [theme.breakpoints.up("lg")]: {
+    [theme.breakpoints.up("md")]: {
       display: "none"
     }
   },
@@ -154,7 +150,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    [theme.breakpoints.down("md")]: {
+    [theme.breakpoints.down("sm")]: {
       display: "none"
     }
   },

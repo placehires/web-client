@@ -24,7 +24,7 @@ import {
 import { makeStyles } from "@material-ui/core/styles";
 import { Link, navigate } from "gatsby";
 import { logout } from "../services/authService";
-import LoadingComponent from "./LoadingComponent";
+import LoadingComponent from "../components/LoadingComponent";
 import { addNotification } from "../services/notificationService";
 import {
   NOTIFICATIONS,
@@ -56,7 +56,7 @@ const computeBadgeCount = (data: NotificationsQuery) => {
 
 type MenuOptions = "profile" | "notifications";
 
-const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
+const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const { data, loading } = useQuery<NotificationsQuery, NotificationsQueryVariables>(
@@ -246,4 +246,4 @@ const useStyles = makeStyles(() => ({
   }
 }));
 
-export default withAuthentication(SignedInOptions);
+export default withAuthentication(PrivateHeader);

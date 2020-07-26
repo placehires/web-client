@@ -1,28 +1,32 @@
 import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import { Theme } from "@material-ui/core";
 import EmailVerificationBar from "../components/EmailVerificationBar";
-import SignedInOptions from "../components/SignedInOptions";
-import SignedOutOptions from "../components/SignedOutOptions";
+import PrivateHeader from "./PrivateHeader";
+import PublicHeader from "./PublicHeader";
+import { graphql, useStaticQuery } from "gatsby";
 
 type HeaderProps = {
-  siteTitle?: string;
   signedIn?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ siteTitle = "Matchii", signedIn }) => {
-  const classes = useStyles();
+const Header: React.FC<HeaderProps> = ({ signedIn }) => {
+  const { site } = useStaticQuery(graphql`
+    query SiteTitleQuery {
+      site {
+        siteMetadata {
+          title
+        }
+      }
+    }
+  `);
 
-  return (
+  return signedIn ? (
     <>
-      {signedIn && <EmailVerificationBar />}
-      {signedIn ? <SignedInOptions /> : <SignedOutOptions siteTitle={siteTitle} />}
+      <EmailVerificationBar />
+      <PrivateHeader />
     </>
+  ) : (
+    <PublicHeader siteTitle={site.siteMetadata.title} />
   );
 };
-
-const useStyles = makeStyles((theme: Theme) => ({
-  toolbar: {}
-}));
 
 export default Header;
