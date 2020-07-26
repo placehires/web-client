@@ -14,10 +14,12 @@ import {
   Divider,
   IconButton,
   AppBar,
-  Toolbar
+  Toolbar,
+  Container
 } from "@material-ui/core";
 import { ChevronLeft, Menu } from "@material-ui/icons";
 import SiteTitle from "./SiteTitle";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 const OPTIONS = [
   {
@@ -25,7 +27,7 @@ const OPTIONS = [
     to: "/discover-restaurant"
   },
   {
-    name: "ABOUT MATCHII",
+    name: "ABOUT",
     to: "/about"
   },
   {
@@ -34,7 +36,7 @@ const OPTIONS = [
   },
   {
     name: "OUR TEAM",
-    to: "/pricing"
+    to: "/our-team"
   },
   {
     name: "PRICING",
@@ -61,26 +63,25 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
   return (
     <>
       <AppBar position="static" color="inherit">
-        <Toolbar>
-          <Grid container justify="space-between" alignItems="center" spacing={0}>
-            <Grid item className={classes.title} md={1}>
-              <IconButton
-                color="inherit"
-                onClick={handleDrawerOpen}
-                edge="start"
-                size="medium"
-                className={classes.menuButton}
-              >
-                <Menu />
-              </IconButton>
+        <Toolbar disableGutters>
+          <Container maxWidth="lg" className={classes.container}>
+            <Grid container justify="space-between" alignItems="center">
+              <Grid item className={classes.title}>
+                <IconButton
+                  color="inherit"
+                  onClick={handleDrawerOpen}
+                  edge="start"
+                  size="medium"
+                  className={classes.menuButton}
+                >
+                  <Menu />
+                </IconButton>
+                <SiteTitle siteTitle={siteTitle} />
+              </Grid>
 
-              <SiteTitle siteTitle={siteTitle} />
-            </Grid>
-
-            <Grid item md={7}>
-              <div className={classes.leftLinks}>
+              <Grid item className={classes.leftLinks}>
                 {OPTIONS.map((option, index) => (
-                  <React.Fragment key={option.to}>
+                  <div key={option.to}>
                     <Link
                       component={GLink}
                       to={option.to}
@@ -91,23 +92,27 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
                       {option.name}
                     </Link>
                     {index !== OPTIONS.length - 1 && (
-                      <Typography variant="caption" color="textSecondary">
+                      <Typography
+                        variant="caption"
+                        color="textSecondary"
+                        className={classes.navigationSeparator}
+                      >
                         |
                       </Typography>
                     )}
-                  </React.Fragment>
+                  </div>
                 ))}
-              </div>
+              </Grid>
+              <Grid item className={classes.rightLinks}>
+                <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+                  Sign up
+                </Button>
+                <Button variant="contained" color="primary" component={GLink} to="/login">
+                  Sign In
+                </Button>
+              </Grid>
             </Grid>
-            <Grid item md={3} className={classes.rightLinks}>
-              <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-                Sign up
-              </Button>
-              <Button variant="contained" color="primary" component={GLink} to="/login">
-                Sign In
-              </Button>
-            </Grid>
-          </Grid>
+          </Container>
         </Toolbar>
       </AppBar>
 
@@ -133,6 +138,9 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  container: {
+    padding: theme.spacing(0, LAYOUT_PADDING)
+  },
   root: {
     display: "flex",
     alignItems: "flex-end"
@@ -148,11 +156,15 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   leftLinks: {
     display: "flex",
-    justifyContent: "space-between",
+    flex: 1,
+    padding: theme.spacing(0, 4),
     alignItems: "center",
     [theme.breakpoints.down("sm")]: {
       display: "none"
     }
+  },
+  navigationSeparator: {
+    margin: theme.spacing(0, 2)
   },
   rightLinks: {
     display: "flex",

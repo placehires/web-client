@@ -11,7 +11,7 @@ import {
   Typography,
   AppBar,
   Toolbar,
-  Grid
+  Grid, Container
 } from "@material-ui/core";
 import {
   Notifications,
@@ -146,62 +146,64 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
 
   return (
     <AppBar position="static" color="primary">
-      <Toolbar>
-        <Grid container justify="space-between" alignItems="center">
-          <Grid item>
-            <SiteTitle siteTitle="Matchii" />
-          </Grid>
-          <Grid item>
-            <IconButton
-              color="inherit"
-              component={Link}
-              to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
-            >
-              <Work />
-            </IconButton>
-            <IconButton color="inherit">
-              <Forum />
-            </IconButton>
-            <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "notifications")}>
-              <Badge
-                badgeContent={notificationBadgeCount}
-                color="secondary"
-                className={classes.badge}
+      <Toolbar disableGutters>
+        <Container maxWidth="lg" className={classes.container}>
+          <Grid container justify="space-between" alignItems="center">
+            <Grid item>
+              <SiteTitle siteTitle="Matchii" />
+            </Grid>
+            <Grid item>
+              <IconButton
+                color="inherit"
+                component={Link}
+                to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
               >
-                <Notifications />
-              </Badge>
-            </IconButton>
-            <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
-              <Avatar src={user.photoURL} className={classes.avatar} />
-            </IconButton>
-            <Menu
-              id="menu-profile"
-              getContentAnchorEl={null}
-              anchorEl={anchorEl}
-              style={{ top: 45 }}
-              PaperProps={{ style: { width: 300 } }}
-              open={Boolean(anchorEl)}
-              onClose={handleAnchorClose}
-            >
-              {openMenu == "profile"
-                ? [
-                    <MenuItem key="profile" onClick={handleProfileClick}>
-                      <ListItemIcon>
-                        <AccountBox />
-                      </ListItemIcon>
-                      {user.displayName}
-                    </MenuItem>,
-                    <MenuItem key="logout" onClick={() => logout()}>
-                      <ListItemIcon>
-                        <ExitToApp />
-                      </ListItemIcon>
-                      Log Out
-                    </MenuItem>
-                  ]
-                : renderNotifications()}
-            </Menu>
+                <Work />
+              </IconButton>
+              <IconButton color="inherit">
+                <Forum />
+              </IconButton>
+              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "notifications")}>
+                <Badge
+                  badgeContent={notificationBadgeCount}
+                  color="secondary"
+                  className={classes.badge}
+                >
+                  <Notifications />
+                </Badge>
+              </IconButton>
+              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
+                <Avatar src={user.photoURL} className={classes.avatar} />
+              </IconButton>
+              <Menu
+                id="menu-profile"
+                getContentAnchorEl={null}
+                anchorEl={anchorEl}
+                style={{ top: 45 }}
+                PaperProps={{ style: { width: 300 } }}
+                open={Boolean(anchorEl)}
+                onClose={handleAnchorClose}
+              >
+                {openMenu == "profile"
+                  ? [
+                      <MenuItem key="profile" onClick={handleProfileClick}>
+                        <ListItemIcon>
+                          <AccountBox />
+                        </ListItemIcon>
+                        {user.displayName}
+                      </MenuItem>,
+                      <MenuItem key="logout" onClick={() => logout()}>
+                        <ListItemIcon>
+                          <ExitToApp />
+                        </ListItemIcon>
+                        Log Out
+                      </MenuItem>
+                    ]
+                  : renderNotifications()}
+              </Menu>
+            </Grid>
           </Grid>
-        </Grid>
+        </Container>
       </Toolbar>
     </AppBar>
   );
