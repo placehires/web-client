@@ -7,6 +7,7 @@ import Rating from "@material-ui/lab/Rating";
 import Layout from "../layout/Layout";
 import theme from "../theme";
 import { LAYOUT_PADDING } from "../styles/variables";
+import PreviewCard from "../components/PreviewCard";
 
 const RESTAURANT = {
   name: "Steak House",
@@ -139,14 +140,14 @@ const DiscoverRestaurant = () => {
             More Restaurants
           </Typography>
           {moreRestaurants.map((restaurant, i) => (
-            <Card className={i ? classes.card : ""} key={i}>
-              <CardMedia className={classes.media} image={restaurant.image} />
-              <CardContent>
-                <Typography color="textSecondary">{restaurant.type}</Typography>
-                <Typography variant="h6">{restaurant.name}</Typography>
-                <Typography>{restaurant.caption}</Typography>
-              </CardContent>
-            </Card>
+            <PreviewCard
+              key={i}
+              className={i ? classes.card : ""}
+              title={restaurant.name}
+              subtitle={restaurant.type}
+              description={restaurant.caption}
+              image={restaurant.image}
+            />
           ))}
         </Grid>
       </Grid>
