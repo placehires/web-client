@@ -60,13 +60,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
             </Grid>
           </Grid>
           <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
-          {/*<Grid item sm={3} className={classes.editProfile}>*/}
-          {/*  <HeaderWithActions*/}
-          {/*  actions={isCurrentUser && ["edit"]}*/}
-          {/*  actionHandlers={[() => setOpenAbout(true)]}*/}
-          {/*  buttonType="edit profile"*/}
-          {/*  />*/}
-          {/*</Grid>*/}
         </Grid>
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
