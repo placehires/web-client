@@ -7,6 +7,8 @@ import TextField from "@material-ui/core/TextField";
 import DialogContent from "@material-ui/core/DialogContent";
 import Box from "@material-ui/core/Box";
 import ModalActions from "./ModalActions";
+import Autocomplete from "@material-ui/lab/Autocomplete";
+import { SKILL_MAPPING } from "../utils/constants";
 
 type SkillsAddModalProps = {
   existingSkills: string[];
@@ -26,6 +28,9 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
   const [skill, setSkill] = useState("");
   const [addedSkills, setAddedSkills] = useState([]);
   const classes = useStyles();
+  const skills = Object.keys(SKILL_MAPPING);
+
+  console.log(skills);
 
   const handleClose = () => {
     setOpen(false);
@@ -58,14 +63,23 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
       <form onSubmit={handleUpdate}>
         <DialogTitle>Add Skills</DialogTitle>
         <DialogContent>
-          <TextField
-            value={skill}
-            onChange={(e) => setSkill(e.target.value)}
-            variant="outlined"
-            fullWidth
-            label="Skill"
-            onKeyDown={handleAddSkill}
-          />
+          <Autocomplete
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Skill"
+                value={skill}
+                onChange={(e) => setSkill(e.target.value)}
+                margin="normal"
+                variant="outlined"
+                onKeyDown={handleAddSkill}
+                fullWidth
+                InputProps={{ ...params.InputProps, type: "search" }}
+              />
+            )}
+            options={skills}
+          ></Autocomplete>
+
           <Box display="flex" flexWrap="wrap" className={classes.skills}>
             {addedSkills.map((skill, index) => (
               <Box className={classes.skill} onClick={() => handleDelete(index)} key={index}>
