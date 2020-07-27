@@ -11,7 +11,8 @@ import {
   Typography,
   AppBar,
   Toolbar,
-  Grid, Container
+  Grid,
+  Container
 } from "@material-ui/core";
 import {
   Notifications,
@@ -147,7 +148,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   return (
     <AppBar position="static" color="primary">
       <Toolbar disableGutters>
-        <Container maxWidth="lg" className={classes.container}>
+        <Container maxWidth="lg">
           <Grid container justify="space-between" alignItems="center">
             <Grid item>
               <SiteTitle siteTitle="Matchii" />
