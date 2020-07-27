@@ -6,25 +6,35 @@ import ExperiencesSection from "./ExperiencesSection";
 import {
   UPDATE_APPLICANT_SKILLS,
   UPDATE_APPLICANT_EXPERIENCES,
-  UPDATE_APPLICANT_PROJECTS
+  UPDATE_APPLICANT_PROJECTS,
+  UPDATE_APPLICANT_EDUCATION
 } from "../../../apollo/operations/applicantOperations";
 import {
   Applicant,
   Experience,
+  Education,
   UpdateApplicantExperiencesMutation,
   UpdateApplicantExperiencesMutationVariables,
   UpdateApplicantSkillsMutation,
   UpdateApplicantSkillsMutationVariables,
-  UpdateApplicantProjectsMutation,
-  UpdateApplicantProjectsMutationVariables,
+  UpdateApplicantEducationMutation,
+  UpdateApplicantEducationMutationVariables,
   Project
 } from "../../../generated/graphqlTypes";
 import { AuthUser } from "../../../contexts/AuthUserContext";
-import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
+import {
+  Grid,
+  Card,
+  CardHeader,
+  CardContent,
+  Button,
+  Typography,
+  Divider
+} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
 import CompleteProfile from "../CompleteProfile";
 import MatchingQuestionaire from "../MatchingQuestionaire";
-
+import EducationSection from "./EducationSection";
 
 type ApplicantProfileProps = {
   uid: string;
@@ -35,7 +45,9 @@ type ApplicantProfileProps = {
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const classes = useStyles();
   const isCurrentUser = user.uid == uid;
-  const [completeProfileHidden, setCompleteProfileHidden] = useState(false); /* state for hiding complete profile based on needs */
+  const [completeProfileHidden, setCompleteProfileHidden] = useState(
+    false
+  ); /* state for hiding complete profile based on needs */
   const [updateSkills, { loading: loadingSkills }] = useMutation<
     UpdateApplicantSkillsMutation,
     UpdateApplicantSkillsMutationVariables
@@ -44,10 +56,10 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     UpdateApplicantExperiencesMutation,
     UpdateApplicantExperiencesMutationVariables
   >(UPDATE_APPLICANT_EXPERIENCES);
-  const [updateProjects, { loading: loadingProjects}] = useMutation<
-    UpdateApplicantProjectsMutation,
-    UpdateApplicantProjectsMutationVariables
-  >(UPDATE_APPLICANT_PROJECTS)
+  const [updateEducation, { loading: loadingEducations }] = useMutation<
+    UpdateApplicantEducationMutation,
+    UpdateApplicantEducationMutationVariables
+  >(UPDATE_APPLICANT_EDUCATION);
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
@@ -67,6 +79,15 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     });
   };
 
+  const handleEducationUpdate = (education: Education[]) => {
+    return updateEducation({
+      variables: {
+        id: uid,
+        education
+      }
+    });
+  };
+
   return (
     <>
       <Grid container>
@@ -80,6 +101,12 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
             isCurrentUser={isCurrentUser}
             updateExperiences={handleExperienceUpdate}
             loading={loadingExperiences}
+          />
+          <EducationSection
+            education={applicant.education}
+            isCurrentUser={isCurrentUser}
+            updateEducation={handleEducationUpdate}
+            loading={loadingEducations}
           />
           <SkillsSection
             skills={applicant.skills}
@@ -100,7 +127,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     divider: {
-      margin: '15px'
+      margin: "15px"
     }
   })
 );
