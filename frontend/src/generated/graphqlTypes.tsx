@@ -342,9 +342,14 @@ export type SubscriptionNotificationAddedArgs = {
 
 
 
+export type ApplicantIntroFieldsFragment = (
+  { __typename?: 'Applicant' }
+  & Pick<Applicant, 'id' | 'firstName' | 'lastName' | 'summary' | 'avatarURL' | 'headline' | 'backgroundURL'>
+);
+
 export type ApplicantFieldsFragment = (
   { __typename?: 'Applicant' }
-  & Pick<Applicant, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'seeking' | 'summary' | 'headline' | 'skills' | 'jobCategories'>
+  & Pick<Applicant, 'seeking' | 'skills' | 'jobCategories'>
   & { education?: Maybe<Array<Maybe<(
     { __typename?: 'Education' }
     & Pick<Education, 'institution' | 'degree' | 'startYear' | 'endYear' | 'field' | 'grade'>
@@ -352,6 +357,7 @@ export type ApplicantFieldsFragment = (
     { __typename?: 'Experience' }
     & Pick<Experience, 'companyName' | 'description' | 'startDate' | 'endDate'>
   )>>> }
+  & ApplicantIntroFieldsFragment
 );
 
 export type CompanyFieldsFragment = (
@@ -361,7 +367,7 @@ export type CompanyFieldsFragment = (
 
 export type RecruiterFieldsFragment = (
   { __typename?: 'Recruiter' }
-  & Pick<Recruiter, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'summary' | 'companyId'>
+  & Pick<Recruiter, 'id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'summary' | 'headline' | 'companyId'>
 );
 
 export type NotificationFieldsFragment = (
@@ -392,6 +398,7 @@ export type UpdateApplicantIntroMutationVariables = {
   firstName?: Maybe<Scalars['String']>;
   lastName?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   backgroundFile?: Maybe<Scalars['Upload']>;
 };
 
@@ -400,7 +407,7 @@ export type UpdateApplicantIntroMutation = (
   { __typename?: 'Mutation' }
   & { updateApplicant?: Maybe<(
     { __typename?: 'Applicant' }
-    & Pick<Applicant, 'id' | 'firstName' | 'lastName' | 'summary' | 'avatarURL' | 'backgroundURL'>
+    & ApplicantIntroFieldsFragment
   )> }
 );
 
@@ -728,6 +735,7 @@ export type UpdateRecruiterMutationVariables = {
   backgroundFile?: Maybe<Scalars['Upload']>;
   firstName?: Maybe<Scalars['String']>;
   lastName?: Maybe<Scalars['String']>;
+  headline?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
 };
 
@@ -740,16 +748,21 @@ export type UpdateRecruiterMutation = (
   )> }
 );
 
-export const ApplicantFieldsFragmentDoc = gql`
-    fragment applicantFields on Applicant {
+export const ApplicantIntroFieldsFragmentDoc = gql`
+    fragment applicantIntroFields on Applicant {
   id
-  avatarURL
-  backgroundURL
   firstName
   lastName
-  seeking
   summary
+  avatarURL
   headline
+  backgroundURL
+}
+    `;
+export const ApplicantFieldsFragmentDoc = gql`
+    fragment applicantFields on Applicant {
+  ...applicantIntroFields
+  seeking
   skills
   jobCategories
   education {
@@ -767,7 +780,7 @@ export const ApplicantFieldsFragmentDoc = gql`
     endDate
   }
 }
-    `;
+    ${ApplicantIntroFieldsFragmentDoc}`;
 export const CompanyFieldsFragmentDoc = gql`
     fragment companyFields on Company {
   id
@@ -790,6 +803,7 @@ export const RecruiterFieldsFragmentDoc = gql`
   firstName
   lastName
   summary
+  headline
   companyId
 }
     `;
@@ -850,17 +864,12 @@ export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
 export type ApplicantQueryResult = ApolloReactCommon.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
 export const UpdateApplicantIntroDocument = gql`
-    mutation UpdateApplicantIntro($id: ID!, $firstName: String, $lastName: String, $summary: String, $backgroundFile: Upload) {
-  updateApplicant(id: $id, firstName: $firstName, lastName: $lastName, summary: $summary, backgroundFile: $backgroundFile) {
-    id
-    firstName
-    lastName
-    summary
-    avatarURL
-    backgroundURL
+    mutation UpdateApplicantIntro($id: ID!, $firstName: String, $lastName: String, $summary: String, $headline: String, $backgroundFile: Upload) {
+  updateApplicant(id: $id, firstName: $firstName, lastName: $lastName, summary: $summary, headline: $headline, backgroundFile: $backgroundFile) {
+    ...applicantIntroFields
   }
 }
-    `;
+    ${ApplicantIntroFieldsFragmentDoc}`;
 export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 
 /**
@@ -880,6 +889,7 @@ export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<
  *      firstName: // value for 'firstName'
  *      lastName: // value for 'lastName'
  *      summary: // value for 'summary'
+ *      headline: // value for 'headline'
  *      backgroundFile: // value for 'backgroundFile'
  *   },
  * });
@@ -1636,8 +1646,8 @@ export type RecruiterWithoutCompanyQueryHookResult = ReturnType<typeof useRecrui
 export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyLazyQuery>;
 export type RecruiterWithoutCompanyQueryResult = ApolloReactCommon.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
 export const UpdateRecruiterDocument = gql`
-    mutation UpdateRecruiter($id: ID!, $backgroundFile: Upload, $firstName: String, $lastName: String, $summary: String) {
-  updateRecruiter(id: $id, backgroundFile: $backgroundFile, firstName: $firstName, lastName: $lastName, summary: $summary) {
+    mutation UpdateRecruiter($id: ID!, $backgroundFile: Upload, $firstName: String, $lastName: String, $headline: String, $summary: String) {
+  updateRecruiter(id: $id, backgroundFile: $backgroundFile, firstName: $firstName, lastName: $lastName, headline: $headline, summary: $summary) {
     ...recruiterFields
   }
 }
@@ -1661,6 +1671,7 @@ export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<Updat
  *      backgroundFile: // value for 'backgroundFile'
  *      firstName: // value for 'firstName'
  *      lastName: // value for 'lastName'
+ *      headline: // value for 'headline'
  *      summary: // value for 'summary'
  *   },
  * });

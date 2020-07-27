@@ -13,7 +13,7 @@ const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding, min
   const classes = useStyles({ withoutPadding, minHeight });
   return (
     <Container className={classes.container} maxWidth="md">
-      <Paper className={classes.paper} elevation={5} square >
+      <Paper className={classes.paper} elevation={5} square>
         {children}
       </Paper>
     </Container>
@@ -35,8 +35,8 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   },
   paper: (props) => ({
     padding: props.withoutPadding ? 0 : theme.spacing(3),
-    minHeight: props.minHeight === undefined ? theme.spacing(25) : theme.spacing(props.minHeight),
-    // borderColor : theme.palette.primary.main 
+    minHeight: props.minHeight === undefined ? theme.spacing(25) : theme.spacing(props.minHeight)
+    // borderColor : theme.palette.primary.main
   })
 }));
 

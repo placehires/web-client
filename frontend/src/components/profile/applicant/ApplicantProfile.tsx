@@ -33,7 +33,7 @@ import {
 } from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
 import CompleteProfile from "../CompleteProfile";
-import MatchingQuestionaire from "../MatchingQuestionaire";
+import MatchingQuestionnaire from "../MatchingQuestionnaire";
 import EducationSection from "./EducationSection";
 
 type ApplicantProfileProps = {
@@ -56,6 +56,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     UpdateApplicantExperiencesMutation,
     UpdateApplicantExperiencesMutationVariables
   >(UPDATE_APPLICANT_EXPERIENCES);
+
   const [updateEducation, { loading: loadingEducations }] = useMutation<
     UpdateApplicantEducationMutation,
     UpdateApplicantEducationMutationVariables
@@ -116,8 +117,8 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
           />
         </Grid>
         <Divider orientation="vertical" flexItem className={classes.divider} />
-        <Grid item xs={0} md={2}>
-          <MatchingQuestionaire value={75} />
+        <Grid item md={2}>
+          <MatchingQuestionnaire value={75} />
         </Grid>
       </Grid>
     </>

@@ -48,6 +48,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
       id: defaultValues.id,
       firstName,
       lastName,
+      headline,
       backgroundFile: background
     };
     if (isApplicant) await updateApplicant({ variables });

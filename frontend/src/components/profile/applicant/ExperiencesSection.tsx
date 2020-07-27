@@ -66,9 +66,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
                 </Grid>
                 <Grid item xs={12} sm={4} className={classes.textWithIcon}>
                   <LocationOnIcon />
-                  <Typography variant="subtitle1">
-                    location
-                  </Typography>
+                  <Typography variant="subtitle1">location</Typography>
                 </Grid>
                 <Grid item xs={12} sm={12} flex-wrap="wrap">
                   <Typography variant="subtitle1">{experience.description}</Typography>

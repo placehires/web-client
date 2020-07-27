@@ -52,11 +52,11 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
               <Typography> Seneca College </Typography>
             </Grid>
 
-            <Grid item xs={12}>
-              <Typography variant="h5">
+            <Grid item xs={12} className={classes.headline}>
+              <Typography>
                 {/*3rd Year Student At Seneca */}
                 {/* TODO: Headline does not show up yet*/}
-                {headline}
+                {`${headline}`}
               </Typography>
             </Grid>
           </Grid>
@@ -101,6 +101,9 @@ export const useStyles = makeStyles((theme: Theme) => ({
     "& svg": {
       marginRight: theme.spacing(1)
     }
+  },
+  headline: {
+    paddingTop: theme.spacing(3)
   }
 }));
 
