@@ -55,6 +55,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
             <Grid item xs={12}>
               <Typography variant="h5">
                 {/*3rd Year Student At Seneca */}
+                // TODO: Headline does not show up yet
                 {headline}
               </Typography>
             </Grid>
