@@ -1,5 +1,5 @@
 import gql from "graphql-tag";
-import { APPLICANT_FIELDS } from "../fragments";
+import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS } from "../fragments";
 
 export const APPLICANT = gql`
   query Applicant($id: ID!) {
@@ -16,6 +16,7 @@ export const UPDATE_APPLICANT_INTRO = gql`
     $firstName: String
     $lastName: String
     $summary: String
+    $headline: String
     $backgroundFile: Upload
   ) {
     updateApplicant(
@@ -23,16 +24,13 @@ export const UPDATE_APPLICANT_INTRO = gql`
       firstName: $firstName
       lastName: $lastName
       summary: $summary
+      headline: $headline
       backgroundFile: $backgroundFile
     ) {
-      id
-      firstName
-      lastName
-      summary
-      avatarURL
-      backgroundURL
+      ...applicantIntroFields
     }
   }
+  ${APPLICANT_INTRO_FIELDS}
 `;
 
 export const UPDATE_APPLICANT_SKILLS = gql`
