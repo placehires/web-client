@@ -3,12 +3,15 @@ import EmailVerificationBar from "../components/EmailVerificationBar";
 import PrivateHeader from "./PrivateHeader";
 import PublicHeader from "./PublicHeader";
 import { graphql, useStaticQuery } from "gatsby";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 
 type HeaderProps = {
   signedIn?: boolean;
+  hideXl?: boolean;
 };
 
-const Header: React.FC<HeaderProps> = ({ signedIn }) => {
+const Header: React.FC<HeaderProps> = ({ signedIn, hideXl }) => {
+  const classes = useStyles();
   const { site } = useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
@@ -19,14 +22,26 @@ const Header: React.FC<HeaderProps> = ({ signedIn }) => {
     }
   `);
 
-  return signedIn ? (
-    <>
-      <EmailVerificationBar />
-      <PrivateHeader />
-    </>
-  ) : (
-    <PublicHeader siteTitle={site.siteMetadata.title} />
+  return (
+    <div className={hideXl ? classes.hideXl : ""}>
+      {signedIn ? (
+        <>
+          <EmailVerificationBar />
+          <PrivateHeader />
+        </>
+      ) : (
+        <PublicHeader siteTitle={site.siteMetadata.title} />
+      )}
+    </div>
   );
 };
+
+const useStyles = makeStyles((theme: Theme) => ({
+  hideXl: {
+    [theme.breakpoints.between("lg", "xl")]: {
+      display: "none"
+    }
+  }
+}));
 
 export default Header;
