@@ -23,6 +23,8 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
+  const city = "Toronto, Ontario"; // mock data
+  const school = "Seneca College"; // mock data
 
   return (
     <>
@@ -45,19 +47,15 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
             </Grid>
             <Grid item xs={12} sm={4} className={classes.textWithIcon} color="secondary">
               <LocationOnIcon />
-              <Typography> Toronto, Ontario</Typography>
+              <Typography> {city} </Typography>
             </Grid>
             <Grid item xs={12} sm={8} className={classes.textWithIcon} color="secondary">
               <SchoolIcon />
-              <Typography> Seneca College </Typography>
+              <Typography> {school} </Typography>
             </Grid>
 
             <Grid item xs={12} className={classes.headline}>
-              <Typography>
-                {/*3rd Year Student At Seneca */}
-                {/* TODO: Headline does not show up yet*/}
-                {`${headline}`}
-              </Typography>
+              <Typography>{`${headline}`}</Typography>
             </Grid>
           </Grid>
           <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
