@@ -63,7 +63,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
       <form onSubmit={handleUpdate}>
         <DialogTitle>Add Skills</DialogTitle>
         <DialogContent>
-          // TODO: Auto Complete for skills that have space BUG
+          {/*// TODO: Auto Complete for skills that have space BUG*/}
           <Autocomplete
             renderInput={(params) => (
               <TextField
