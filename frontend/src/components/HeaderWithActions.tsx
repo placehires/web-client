@@ -26,7 +26,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   return (
     <header className={classes.header}>
       <Typography variant="h5" className={classes.title}>
-        {title}
+        <strong> {title} </strong>
       </Typography>
       {actions && (
         <div className={classes.actionArea}>
