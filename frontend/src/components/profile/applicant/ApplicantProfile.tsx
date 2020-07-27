@@ -16,15 +16,21 @@ import {
   UpdateApplicantSkillsMutation,
   UpdateApplicantSkillsMutationVariables,
   UpdateApplicantProjectsMutation,
-  UpdateApplicantProjectsMutationVariables,
-  Project
+  UpdateApplicantProjectsMutationVariables
 } from "../../../generated/graphqlTypes";
 import { AuthUser } from "../../../contexts/AuthUserContext";
-import { Grid, Card, CardHeader, CardContent, Button, Typography, Divider} from "@material-ui/core";
+import {
+  Grid,
+  Card,
+  CardHeader,
+  CardContent,
+  Button,
+  Typography,
+  Divider
+} from "@material-ui/core";
 import { makeStyles, Theme, createStyles } from "@material-ui/core/styles";
 import CompleteProfile from "../CompleteProfile";
-import MatchingQuestionaire from "../MatchingQuestionaire";
-
+import MatchingQuestionnaire from "../MatchingQuestionnaire";
 
 type ApplicantProfileProps = {
   uid: string;
@@ -35,7 +41,9 @@ type ApplicantProfileProps = {
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const classes = useStyles();
   const isCurrentUser = user.uid == uid;
-  const [completeProfileHidden, setCompleteProfileHidden] = useState(false); /* state for hiding complete profile based on needs */
+  const [completeProfileHidden, setCompleteProfileHidden] = useState(
+    false
+  ); /* state for hiding complete profile based on needs */
   const [updateSkills, { loading: loadingSkills }] = useMutation<
     UpdateApplicantSkillsMutation,
     UpdateApplicantSkillsMutationVariables
@@ -44,10 +52,10 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     UpdateApplicantExperiencesMutation,
     UpdateApplicantExperiencesMutationVariables
   >(UPDATE_APPLICANT_EXPERIENCES);
-  const [updateProjects, { loading: loadingProjects}] = useMutation<
+  const [updateProjects, { loading: loadingProjects }] = useMutation<
     UpdateApplicantProjectsMutation,
     UpdateApplicantProjectsMutationVariables
-  >(UPDATE_APPLICANT_PROJECTS)
+  >(UPDATE_APPLICANT_PROJECTS);
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
@@ -89,8 +97,8 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
           />
         </Grid>
         <Divider orientation="vertical" flexItem className={classes.divider} />
-        <Grid item xs={0} md={2}>
-          <MatchingQuestionaire value={75} />
+        <Grid item md={2}>
+          <MatchingQuestionnaire value={75} />
         </Grid>
       </Grid>
     </>
@@ -100,7 +108,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     divider: {
-      margin: '15px'
+      margin: "15px"
     }
   })
 );

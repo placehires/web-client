@@ -3,8 +3,8 @@ import Typography from "@material-ui/core/Typography";
 import { makeStyles } from "@material-ui/core/styles";
 import { Theme, IconButton } from "@material-ui/core";
 import EditIcon from "@material-ui/icons/Edit";
-import AddCircleOutlineIcon from '@material-ui/icons/AddCircleOutline';
-import { Button } from '@material-ui/core';
+import AddCircleOutlineIcon from "@material-ui/icons/AddCircleOutline";
+import { Button } from "@material-ui/core";
 
 type ActionOptions = "edit" | "add";
 
@@ -30,12 +30,27 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
       </Typography>
       {actions && (
         <div className={classes.actionArea}>
-          {actions.map((action, index) => (
-            buttonType == "icon" ? 
-            <IconButton onClick={actionHandlers[index]} key={index}>
-              {action == "edit" ? <EditIcon color="primary" /> : <AddCircleOutlineIcon color="primary" />}
-          </IconButton> : <Button variant="outlined" color="secondary" onClick={actionHandlers[index]} key={index}> {buttonType}</Button> 
-          ))}
+          {actions.map((action, index) =>
+            buttonType == "icon" ? (
+              <IconButton onClick={actionHandlers[index]} key={index}>
+                {action == "edit" ? (
+                  <EditIcon color="primary" />
+                ) : (
+                  <AddCircleOutlineIcon color="primary" />
+                )}
+              </IconButton>
+            ) : (
+              <Button
+                variant="outlined"
+                color="secondary"
+                onClick={actionHandlers[index]}
+                key={index}
+              >
+                {" "}
+                {buttonType}
+              </Button>
+            )
+          )}
         </div>
       )}
     </header>

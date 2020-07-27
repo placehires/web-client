@@ -50,7 +50,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   return (
     <div className={classes.header}>
       <IconButton className={classes.avatarWrapper} onClick={handleClick}>
-        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant}/>
+        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant} />
       </IconButton>
       <input
         hidden
@@ -61,7 +61,15 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       />
       <div className={classes.actionArea}>
         {setEditModal && (
-          <Button variant="outlined" color="primary" onClick={() => setEditModal(true)} className={classes.editButton}> Edit Profile </Button>
+          <Button
+            variant="outlined"
+            color="primary"
+            onClick={() => setEditModal(true)}
+            className={classes.editButton}
+          >
+            {" "}
+            Edit Profile{" "}
+          </Button>
         )}
       </div>
     </div>

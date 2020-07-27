@@ -9,9 +9,9 @@ import EducationAddModal from "./EducationAddModal";
 import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 
 type Accomplishment = {
-  name : string;
+  name: string;
   description: string;
-}
+};
 
 type AccompolishmentSectionProps = {
   education: Accomplishment[];

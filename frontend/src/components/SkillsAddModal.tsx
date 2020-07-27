@@ -79,7 +79,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
               />
             )}
             options={skills}
-          ></Autocomplete>
+          />
 
           <Box display="flex" flexWrap="wrap" className={classes.skills}>
             {addedSkills.map((skill, index) => (

@@ -39,7 +39,7 @@ export const COMPANY_SIZE_OPTIONS = [
 
 export const SKILL_MAPPING = {
   "time management": "SOFTSKILL",
-  "cooking": "HARDSKILL",
+  cooking: "HARDSKILL",
   "asian food": "HARDSKILL"
 };
 
