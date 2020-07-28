@@ -25,7 +25,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
 }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-
+  console.log(education);
   return (
     <>
       <BoxLayout>

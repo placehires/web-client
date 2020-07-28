@@ -78,6 +78,8 @@ export const UPDATE_APPLICANT_EDUCATION = gql`
         degree
         startYear
         endYear
+        field
+        grade
       }
     }
   }

@@ -26,6 +26,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
 }) => {
   const [error, setError] = useState("");
   const [institution, setInstitution] = useState("");
+  const [grade, setGrade] = useState(""); // added
+  const [field, setField] = useState(""); //
   const [degree, setDegree] = useState("");
   const [startYear, setStartYear] = useState("");
   const [endYear, setEndYear] = useState("");
@@ -46,13 +48,17 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             institution,
             degree,
             startYear: parseInt(startYear),
-            endYear: parseInt(endYear)
+            endYear: parseInt(endYear),
+            grade,
+            field
           }
         ]);
         setInstitution("");
         setDegree("");
         setStartYear("");
         setEndYear("");
+        setGrade("");
+        setField("");
       }
     }
   };
