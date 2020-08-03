@@ -5,7 +5,7 @@ import Recruiter from "../models/recruiter";
 import Company from "../models/company";
 import { isAuthenticated } from "../middleware/auth-middleware";
 import { bodyCheck } from "../middleware/validation-middleware";
-import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
+import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE, ADMIN_ROLE } from "../utils/constants";
 import { getFirstName, getLastName } from "../utils/utils";
 
 const router = AsyncRouter();
@@ -87,6 +87,31 @@ router.post(
         // rollback
         const createdUser = await userService.getUserByEmail(email);
         userService.deleteUser(createdUser.uid);
+      }
+    }
+  }
+);
+
+// recruiter sign up
+router.post(
+  "/admins/signup",
+  bodyCheck(["email", "password", "displayName"]),
+  async (req, res) => {
+    const { email, password, displayName } = req.body;
+    try {
+      const newUser = await userService.createUser(
+        email,
+        password,
+        displayName,
+        ADMIN_ROLE
+      );
+      await userService.sendEmailVerification(email, displayName);
+      res.send(newUser);
+    } catch (err) {
+      if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
+      else {
+        if (err.name === "ValidationError") res.boom.badRequest(err.message);
+        else res.boom.internal();
       }
     }
   }
