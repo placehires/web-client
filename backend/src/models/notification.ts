@@ -1,5 +1,4 @@
-import { createSchema, Type, typedModel, ExtractProps } from "ts-mongoose";
-import { jobSchema } from "./job";
+import { createSchema, Type, typedModel } from "ts-mongoose";
 
 const notificationSchema = createSchema({
   receiver: Type.string({ required: true }),

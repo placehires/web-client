@@ -47,14 +47,13 @@ const useStyles = makeStyles((theme: Theme) => ({
   appBar: {
     position: "relative",
     boxShadow: "none",
-    color: "#555555",
-    padding: theme.spacing(1.25, 0)
   },
   toolbar: {
-    minHeight: "50px"
+    minHeight: 0,
   },
   pageName: {
-    flex: 1
+    flex:1,
+    padding: theme.spacing(2.5, 0),
   }
 }));
 

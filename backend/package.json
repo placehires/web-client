@@ -36,6 +36,7 @@
     "fs-capacitor": "^6.2.0",
     "graphql": "^14.6.0",
     "graphql-redis-subscriptions": "^2.2.1",
+    "graphql-scalars": "^1.2.6",
     "graphql-subscriptions": "^1.1.0",
     "graphql-upload": "^10.0.0",
     "http-status-codes": "^1.4.0",

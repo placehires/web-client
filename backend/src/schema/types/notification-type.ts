@@ -1,5 +1,5 @@
 import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLBoolean, GraphQLNonNull } from "graphql";
-import { URLType, DateType } from "./custom-scalars";
+import { GraphQLURL, GraphQLDate } from "graphql-scalars";
 
 const NotificationType = new GraphQLObjectType({
   name: "Notification",
@@ -9,8 +9,8 @@ const NotificationType = new GraphQLObjectType({
     receiver: { type: GraphQLString },
     sender: { type: GraphQLID },
     message: { type: GraphQLString },
-    redirectLink: { type: URLType },
-    createdAt: { type: DateType },
+    redirectLink: { type: GraphQLURL },
+    createdAt: { type: GraphQLDate },
     read: { type: GraphQLBoolean }
   })
 });
