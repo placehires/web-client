@@ -121,7 +121,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   form: {
     width: "100%",
-    marginTop: theme.spacing(2),
+    marginTop: theme.spacing(2)
   },
   submit: {
     margin: theme.spacing(3, 0, 2)

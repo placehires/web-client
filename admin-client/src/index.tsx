@@ -10,7 +10,7 @@ import { CssBaseline } from "@material-ui/core";
 const Root = () => (
   <React.StrictMode>
     <ThemeProvider theme={theme}>
-      <CssBaseline/>
+      <CssBaseline />
       <BrowserRouter>
         <App />
       </BrowserRouter>
