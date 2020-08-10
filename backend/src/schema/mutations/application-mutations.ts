@@ -2,7 +2,11 @@ import { GraphQLNonNull, GraphQLID, GraphQLString } from "graphql";
 import Application from "../../models/application";
 import ApplicationType from "../types/application-type";
 import { APPLICANT_ROLE, RECRUITER_ROLE, APPLICATION_STATUS_DIC } from "../../utils/constants";
-import { checkHasOneOfRoles, checkCorrectUser, checkRecruiterHasAccessToApplication } from "../errors";
+import {
+  checkHasOneOfRoles,
+  checkCorrectUser,
+  checkRecruiterHasAccessToApplication
+} from "../errors";
 import { notifyRecruiterOfApplication } from "../../services/queue-service";
 
 const applicationMutations = {

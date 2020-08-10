@@ -1,5 +1,12 @@
-import { GraphQLObjectType, GraphQLList, GraphQLID, GraphQLString, GraphQLInt, GraphQLNonNull } from "graphql";
-import { URLType } from "./custom-scalars";
+import {
+  GraphQLObjectType,
+  GraphQLList,
+  GraphQLID,
+  GraphQLString,
+  GraphQLInt,
+  GraphQLNonNull
+} from "graphql";
+import { GraphQLURL } from "graphql-scalars";
 
 const CompanyType = new GraphQLObjectType({
   name: "Company",
@@ -13,7 +20,7 @@ const CompanyType = new GraphQLObjectType({
     headquarters: { type: GraphQLString },
     locations: { type: GraphQLList(GraphQLString) },
     industry: { type: GraphQLString },
-    website: { type: URLType },
+    website: { type: GraphQLURL },
     companySize: { type: GraphQLInt },
     images: { type: GraphQLList(GraphQLString) }
   })

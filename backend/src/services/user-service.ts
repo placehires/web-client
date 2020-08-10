@@ -69,7 +69,9 @@ export const sendEmailVerification = async (email: string, name: string) => {
 
 // send a password reset email
 export const sendPasswordResetEmail = async (email: string, name: string) => {
-  const resetLink = await auth.generatePasswordResetLink(email, { url: PASSWORD_REDIRECT_URL });
+  const resetLink = await auth.generatePasswordResetLink(email, {
+    url: PASSWORD_REDIRECT_URL
+  });
   return sendEmail(email, "Password Reset", null, passwordReset(name, resetLink));
 };
 
