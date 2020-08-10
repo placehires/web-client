@@ -88,7 +88,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                 <Grid item xs={6} className={classes.textWithIcon}>
                   {/*<FiberManualRecordIcon className={classes.dot}/>*/}
                   <Typography variant="subtitle1">
-                    {`class of ${edu.grade}`}
+                    {`${edu.grade}`}
                   </Typography>
                 </Grid>
                 <Grid item xs={12}>

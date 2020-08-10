@@ -39,7 +39,15 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
 
   const classes = useStyles();
 
+  const setErrorsFalse = () => {
+    setErrorInstitution(false);
+    setErrorDegree(false);
+    setErrorStartYear(false);
+    setErrorEndYear(false);
+  };
+
   const handleClose = () => {
+    setErrorsFalse();
     setOpen(false);
   };
 
@@ -87,7 +95,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
       return true;
     }
     setError("");
-    setErrorInstitution(false);
+    setErrorsFalse();
     return false;
   };
 
