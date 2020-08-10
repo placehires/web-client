@@ -1,4 +1,8 @@
 import React from "react";
+import { useQuery } from "@apollo/react-hooks";
+import { APPLICANT_APPLICATIONS } from "../apollo/operations/applicationOperations";
+import LoadingComponent from "../components/LoadingComponent";
+import { ApplicantApplicationsQuery } from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
 import { Typography, Card, Avatar } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
@@ -7,6 +11,14 @@ import { LAYOUT_PADDING } from "../styles/variables";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
 interface UpcomingInterviewsProps extends RouteComponentProps, AuthInjectedProps {}
+
+type InterviewCardProps = {
+  Interviewer: string,
+  Company: string,
+  Date: string,
+  Time: string,
+  Address: string,
+}
 
 const INTERVIEW_DETAILS = [
   {
@@ -25,7 +37,7 @@ const INTERVIEW_DETAILS = [
   }
 ];
 
-const InterviewCard = (props: any) => {
+const InterviewCard = (props: InterviewCardProps) => {
   const classes = useStyles();
 
   return (
@@ -74,6 +86,11 @@ const InterviewCard = (props: any) => {
 const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
   const classes = useStyles();
   const interviews = INTERVIEW_DETAILS;
+  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+
+  if (loading) return <LoadingComponent />;
+  if (error) return <h1>{error.message}</h1>;
+  console.log(data);
 
   return (
     <div className={classes.main}>
@@ -81,6 +98,19 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
         Upcoming Interviews
       </Typography>
       <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
+
+      {/* {
+        data.applicantApplications.map((application) => (
+          <InterviewCard 
+            key={application.id}
+            Interviewer="noName"  
+            Company={application.job.company}
+            Date={}
+            Time={}
+            Address={application.job.location}
+             />
+        )) 
+      } */}
 
       {interviews.map((interview, index) => (
         <InterviewCard
