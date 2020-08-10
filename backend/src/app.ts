@@ -1,4 +1,4 @@
-require("dotenv").config()
+require("dotenv").config();
 import express from "express";
 import mongoose from "mongoose";
 import bodyParser from "body-parser";
@@ -28,14 +28,14 @@ const apolloServer = new ApolloServer({
     try {
       return { user: await verifyToken(authToken) };
     } catch (err) {
-      return {}
+      return {};
     }
   },
   subscriptions: {
-    onConnect: connectionParams => connectionParams
+    onConnect: (connectionParams) => connectionParams
   },
   uploads: false,
-  formatError: err => {
+  formatError: (err) => {
     if (!(err.originalError instanceof ApolloError)) {
       console.error(err);
       return new Error("Internal Server Error");
@@ -45,9 +45,15 @@ const apolloServer = new ApolloServer({
 });
 
 // connect to MongoDB Atlas
-mongoose.connect(ATLAS_URI, { useUnifiedTopology: true, useNewUrlParser: true, useCreateIndex: true, useFindAndModify: false })
+mongoose
+  .connect(ATLAS_URI, {
+    useUnifiedTopology: true,
+    useNewUrlParser: true,
+    useCreateIndex: true,
+    useFindAndModify: false
+  })
   .then(() => console.log("MongoDB connection established"))
-  .catch(err => console.error(err));
+  .catch((err) => console.error(err));
 
 // create express app, use middleware
 const app = express();

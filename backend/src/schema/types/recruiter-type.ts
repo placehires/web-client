@@ -10,7 +10,7 @@ const RecruiterType = new GraphQLObjectType({
     id: { type: GraphQLNonNull(GraphQLID) },
     avatarURL: {
       type: GraphQLString,
-      resolve: async parent => {
+      resolve: async (parent) => {
         const user = await getUser(parent.id);
         return user.photoURL;
       }
@@ -23,7 +23,7 @@ const RecruiterType = new GraphQLObjectType({
     companyId: { type: GraphQLString },
     company: {
       type: CompanyType,
-      resolve: parent => {
+      resolve: (parent) => {
         return Company.findById(parent.companyId);
       }
     }

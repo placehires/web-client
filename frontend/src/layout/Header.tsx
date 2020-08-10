@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ signedIn, hideXl }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   hideXl: {
-    [theme.breakpoints.between("lg", "xl")]: {
+    [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
       display: "none"
     }
   }

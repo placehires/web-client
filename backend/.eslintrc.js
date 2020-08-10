@@ -15,6 +15,7 @@ module.exports = {
         "prettier/@typescript-eslint",
         "plugin:prettier/recommended",
     ],
+    plugins: ["@typescript-eslint"],
     globals: {
         "Atomics": "readonly",
         "SharedArrayBuffer": "readonly"

@@ -106,7 +106,7 @@ const TeamMember: React.FC<TeamMemberProps> = ({ imageSrc, description, title, n
 
 const useStyles = makeStyles((theme: Theme) => ({
   header: {
-    margin: theme.spacing(3, 0 , 3)
+    margin: theme.spacing(3, 0, 3)
   },
   overlay: {
     position: "absolute",
