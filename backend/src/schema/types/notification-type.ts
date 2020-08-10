@@ -15,7 +15,7 @@ const NotificationType = new GraphQLObjectType({
     receiver: { type: GraphQLString },
     sender: { type: GraphQLID },
     message: { type: GraphQLString },
-    redirectLink: { type: GraphQLURL },
+    redirectLink: { type: GraphQLString },
     createdAt: { type: GraphQLDate },
     read: { type: GraphQLBoolean }
   })
