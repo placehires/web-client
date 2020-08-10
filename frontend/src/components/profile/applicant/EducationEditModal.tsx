@@ -28,6 +28,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   loading,
   targetEdu
 }) => {
+  // const [error, setError] = useState("");
   const [education, setEducation] = useState(defaultEducation);
   // const [targetEducation, setTargetEducation] = useState(targetEdu);
   const [institution, setInstitution] = useState(targetEdu.institution);
@@ -80,13 +81,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
         grade,
         field
       }: edu}));
-      setInstitution(targetEdu.institution);
-      setDegree(targetEdu.degree);
-      setStartYear(targetEdu.startYear.toString(10));
-      setEndYear(targetEdu.endYear.toString(10));
-      setGrade(targetEdu.grade);
-      setField(targetEdu.field);
-      // onSave(education).then(handleClose);
+      updateTargetEdu();
     }
   };
 

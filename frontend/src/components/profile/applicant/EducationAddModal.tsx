@@ -32,6 +32,11 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
   const [startYear, setStartYear] = useState("");
   const [endYear, setEndYear] = useState("");
   const [addedEducation, setAddedEducation] = useState([]);
+  const [errorInstitution, setErrorInstitution] = useState(false);
+  const [errorDegree, setErrorDegree] = useState(false);
+  const [errorStartYear, setErrorStartYear] = useState(false);
+  const [errorEndYear, setErrorEndYear] = useState(false);
+
   const classes = useStyles();
 
   const handleClose = () => {
@@ -66,9 +71,23 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
   const inputErrors = () => {
     if (!institution || !startYear || !endYear || !degree) {
       setError("*All fields have to be filled out*");
+
+      if (!institution){
+        setErrorInstitution(true);
+      }
+      if (!startYear){
+        setErrorStartYear(true);
+      }
+      if (!endYear){
+        setErrorEndYear(true);
+      }
+      if (!degree){
+        setErrorDegree(true);
+      }
       return true;
     }
     setError("");
+    setErrorInstitution(false);
     return false;
   };
 
@@ -98,6 +117,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                 fullWidth
                 label="Institution"
                 onKeyDown={handleAddEducation}
+                error={errorInstitution}
+                helperText={errorInstitution && "Institution not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={12}>
@@ -108,6 +129,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                 fullWidth
                 label="Degree"
                 onKeyDown={handleAddEducation}
+                error={errorDegree}
+                helperText={errorDegree && "Degree not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -118,6 +141,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                 fullWidth
                 label="Start Year"
                 onKeyDown={handleAddEducation}
+                error={errorStartYear}
+                helperText={errorStartYear && "Start year not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -128,6 +153,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                 fullWidth
                 label="End Year"
                 onKeyDown={handleAddEducation}
+                error={errorEndYear}
+                helperText={errorEndYear && "End year not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
