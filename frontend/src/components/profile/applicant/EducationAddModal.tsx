@@ -130,6 +130,26 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                 onKeyDown={handleAddEducation}
               />
             </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                  value={field}
+                  onChange={(e) => setField(e.target.value)}
+                  variant="outlined"
+                  fullWidth
+                  label="field"
+                  onKeyDown={handleAddEducation}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                  value={grade}
+                  onChange={(e) => setGrade(e.target.value)}
+                  variant="outlined"
+                  fullWidth
+                  label="Grade"
+                  onKeyDown={handleAddEducation}
+              />
+            </Grid>
           </Grid>
           <Box className={classes.education}>{error}</Box>
           <Box display="flex" flexWrap="wrap" className={classes.education}>

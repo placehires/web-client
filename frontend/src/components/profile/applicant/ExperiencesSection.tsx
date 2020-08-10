@@ -75,7 +75,6 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
                   ) : null}
                 </Grid>
               </Grid>
-              {/*<Grid item />*/}
             </Grid>
           ))}
         </Grid>
