@@ -1,11 +1,17 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLBoolean, GraphQLNonNull } from "graphql";
+import {
+  GraphQLObjectType,
+  GraphQLID,
+  GraphQLString,
+  GraphQLBoolean,
+  GraphQLNonNull
+} from "graphql";
 import { GraphQLURL, GraphQLDate } from "graphql-scalars";
 
 const NotificationType = new GraphQLObjectType({
   name: "Notification",
   description: "A notification sent on the platform",
   fields: () => ({
-    id: { type: GraphQLNonNull(GraphQLID), resolve: parent => parent._id },
+    id: { type: GraphQLNonNull(GraphQLID), resolve: (parent) => parent._id },
     receiver: { type: GraphQLString },
     sender: { type: GraphQLID },
     message: { type: GraphQLString },

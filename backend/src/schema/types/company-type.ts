@@ -1,4 +1,11 @@
-import { GraphQLObjectType, GraphQLList, GraphQLID, GraphQLString, GraphQLInt, GraphQLNonNull } from "graphql";
+import {
+  GraphQLObjectType,
+  GraphQLList,
+  GraphQLID,
+  GraphQLString,
+  GraphQLInt,
+  GraphQLNonNull
+} from "graphql";
 import { GraphQLURL } from "graphql-scalars";
 
 const CompanyType = new GraphQLObjectType({

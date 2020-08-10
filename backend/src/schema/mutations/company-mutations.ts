@@ -31,7 +31,7 @@ const companyMutations = {
     },
     resolve: async (root, args, { user }) => {
       const { id, avatarFile, backgroundFile, ...rest } = args;
-      checkHasOneOfRoles(user,[RECRUITER_ROLE]);
+      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
       if (!recruiter.companyId.equals(id)) throw new ForbiddenError("Unauthorized");
       const [avatarURL, backgroundURL] = await Promise.all([

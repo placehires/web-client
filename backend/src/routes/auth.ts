@@ -46,7 +46,11 @@ router.post("/applicants/profile", bodyCheck(["uid"]), async (req, res) => {
     const firstName = getFirstName(displayName);
     const [, profile] = await Promise.all([
       userService.setRole(uid, APPLICANT_ROLE),
-      new Applicant({ _id: uid, firstName, lastName: getLastName(displayName) }).save()
+      new Applicant({
+        _id: uid,
+        firstName,
+        lastName: getLastName(displayName)
+      }).save()
     ]);
     if (!emailVerified) userService.sendEmailVerification(email, firstName);
     res.send(profile);
@@ -70,7 +74,10 @@ router.post(
         `${firstName} ${lastName}`,
         RECRUITER_ROLE
       );
-      const newCompany = await new Company({ name: companyName, companySize }).save();
+      const newCompany = await new Company({
+        name: companyName,
+        companySize
+      }).save();
       await new Recruiter({
         _id: newUser.uid,
         firstName,

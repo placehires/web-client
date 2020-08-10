@@ -1,4 +1,12 @@
-import { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean, GraphQLString } from "graphql";
+import {
+  GraphQLInputObjectType,
+  GraphQLList,
+  GraphQLNonNull,
+  GraphQLID,
+  GraphQLInt,
+  GraphQLBoolean,
+  GraphQLString
+} from "graphql";
 import { GraphQLUpload } from "graphql-upload";
 import { GraphQLDate, GraphQLURL } from "graphql-scalars";
 import uniq from "lodash/uniq";
@@ -58,7 +66,7 @@ const applicantMutations = {
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
       skills: { type: GraphQLList(GraphQLString) },
-      jobCategories: { type: GraphQLList(GraphQLString) },
+      jobCategories: { type: GraphQLList(GraphQLString) }
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;
