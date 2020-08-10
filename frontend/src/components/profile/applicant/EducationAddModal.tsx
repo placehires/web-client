@@ -36,6 +36,9 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
   const [errorDegree, setErrorDegree] = useState(false);
   const [errorStartYear, setErrorStartYear] = useState(false);
   const [errorEndYear, setErrorEndYear] = useState(false);
+  const [errorField, setErrorField] = useState(false);
+  const [errorGrade, setErrorGrade] = useState(false);
+
 
   const classes = useStyles();
 
@@ -44,6 +47,9 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     setErrorDegree(false);
     setErrorStartYear(false);
     setErrorEndYear(false);
+    setErrorField(false);
+    setErrorGrade(false);
+
   };
 
   const handleClose = () => {
@@ -91,6 +97,12 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
       }
       if (!degree){
         setErrorDegree(true);
+      }
+      if (!field){
+        setErrorField(true);
+      }
+      if (!grade){
+        setErrorGrade(true);
       }
       return true;
     }
@@ -173,6 +185,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                   fullWidth
                   label="field"
                   onKeyDown={handleAddEducation}
+                  error={errorField}
+                  helperText={errorField && "Field not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -183,6 +197,8 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
                   fullWidth
                   label="Grade"
                   onKeyDown={handleAddEducation}
+                  error={errorGrade}
+                  helperText={errorGrade && "Grade not filled in!"}
               />
             </Grid>
           </Grid>
