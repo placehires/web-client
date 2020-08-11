@@ -33,8 +33,6 @@ const EducationSection: React.FC<EducationSectionProps> = ({
   const [targetEducation, setTargetEducation] = useState(education[0]);
   const [editButtonHidden, setEditButtonHidden] = React.useState(true);
 
-  console.log(education);
-  console.log(editButtonHidden);
   const classes = useStyles();
   const handleMouseOver = (event: React.MouseEvent<HTMLElement | MouseEvent>) => {
     // setEditButtonHidden();
@@ -57,7 +55,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
           {education.map((edu, index) => (
             <Grid container spacing={0} key={index}>
               <Grid item xs={2}>
-                <Avatar className={classes.avatar}></Avatar>
+                <Avatar className={classes.avatar}/>
               </Grid>
               <Grid item container spacing={0} xs={9}>
                 <Grid item xs={12} sm={7}>

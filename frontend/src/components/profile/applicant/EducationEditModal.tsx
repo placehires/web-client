@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { ExecutionResult } from "graphql";
-import Typography from "@material-ui/core/Typography";
 import { Grid, IconButton, TextField, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import Dialog from "@material-ui/core/Dialog";
@@ -8,7 +7,6 @@ import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
 import ModalActions from "../../ModalActions";
 import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
-import Box from "@material-ui/core/Box";
 import DialogContent from "@material-ui/core/DialogContent";
 
 type EducationEditModalProps = {
@@ -31,15 +29,13 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   // const [error, setError] = useState("");
   const [education, setEducation] = useState(defaultEducation);
   // const [targetEducation, setTargetEducation] = useState(targetEdu);
-  const [institution, setInstitution] = useState(targetEdu.institution);
-  const [grade, setGrade] = useState(targetEdu.grade); // added
-  const [field, setField] = useState(targetEdu.field); //
-  const [degree, setDegree] = useState(targetEdu.degree);
-  const [startYear, setStartYear] = useState(targetEdu.startYear.toString(10));
-  const [endYear, setEndYear] = useState(targetEdu.endYear.toString(10));
+  const [institution, setInstitution] = useState(targetEdu?.institution);
+  const [grade, setGrade] = useState(targetEdu?.grade); // added
+  const [field, setField] = useState(targetEdu?.field); //
+  const [degree, setDegree] = useState(targetEdu?.degree);
+  const [startYear, setStartYear] = useState(targetEdu?.startYear.toString(10));
+  const [endYear, setEndYear] = useState(targetEdu?.endYear.toString(10));
   const classes = useStyles();
-  console.log("targetEdu is");
-  console.log(targetEdu);
 
   useEffect(() => setEducation(defaultEducation), [defaultEducation, education]);
   useEffect(() => {
@@ -47,12 +43,12 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   }, [targetEdu]); // updates default value when targetEdu changes
 
   const updateTargetEdu = () => {
-    setInstitution(targetEdu.institution);
-    setDegree(targetEdu.degree);
-    setStartYear(targetEdu.startYear.toString(10));
-    setEndYear(targetEdu.endYear.toString(10));
-    setGrade(targetEdu.grade);
-    setField(targetEdu.field);
+    setInstitution(targetEdu?.institution);
+    setDegree(targetEdu?.degree);
+    setStartYear(targetEdu?.startYear.toString(10));
+    setEndYear(targetEdu?.endYear.toString(10));
+    setGrade(targetEdu?.grade);
+    setField(targetEdu?.field);
   };
 
   const handleClose = () => setOpen(false);
@@ -92,15 +88,6 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
       updateTargetEdu();
     }
   };
-
-  // const inputErrors = () => {
-  //   if (!institution || !startYear || !endYear || !degree) {
-  //     setError("*All fields have to be filled out*");
-  //     return true;
-  //   }
-  //   setError("");
-  //   return false;
-  // };
 
   return (
     <Dialog open={open} onClose={handleCancel} maxWidth="sm" fullWidth>
