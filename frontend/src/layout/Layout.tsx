@@ -1,5 +1,4 @@
 import React from "react";
-import { useStaticQuery, graphql } from "gatsby";
 import Container from "@material-ui/core/Container";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Header from "./Header";
@@ -17,20 +16,11 @@ type LayoutProps = {
 const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle, fullHeight }) => {
   const { state } = useGlobalContext();
   const classes = useStyles();
-  const data = useStaticQuery(graphql`
-    query SiteTitleQuery {
-      site {
-        siteMetadata {
-          title
-        }
-      }
-    }
-  `);
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
       <SEO />
-      <Header signedIn={signedIn} siteTitle={data.site.siteMetadata.title} />
+      <Header signedIn={signedIn} />
       <Container
         component="div"
         maxWidth="lg"

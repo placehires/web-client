@@ -1,12 +1,7 @@
 import React from "react";
-import styled from "styled-components";
 
 const Footer: React.FC = () => {
-  return <FooterWrapper>Copyright &copy; {new Date().getFullYear()} RandomPeeps</FooterWrapper>;
+  return <div>Copyright &copy; {new Date().getFullYear()} Matchii</div>;
 };
-
-const FooterWrapper = styled.footer`
-  margin-top: 50px;
-`;
 
 export default Footer;

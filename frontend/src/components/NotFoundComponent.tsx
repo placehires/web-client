@@ -1,6 +1,6 @@
 import React from "react";
-import styled from "styled-components";
 import { RouteComponentProps } from "@reach/router";
+import { styled } from "@material-ui/core/styles";
 
 const NotFoundComponent: React.FC<RouteComponentProps> = () => (
   <Wrapper>
@@ -9,15 +9,15 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => (
   </Wrapper>
 );
 
-const Wrapper = styled.div`
-  text-align: center;
-  padding: 50px;
-  h1 {
-    font-size: 40px;
+const Wrapper = styled("div")({
+  textAlign: "center",
+  padding: 50,
+  "& h1": {
+    fontSize: 40
+  },
+  "& h4": {
+    paddingTop: 20
   }
-  h4 {
-    padding-top: 20px;
-  }
-`;
+});
 
 export default NotFoundComponent;

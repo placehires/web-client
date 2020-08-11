@@ -1,12 +1,19 @@
-import { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean, GraphQLString } from "graphql";
+import {
+  GraphQLInputObjectType,
+  GraphQLList,
+  GraphQLNonNull,
+  GraphQLID,
+  GraphQLInt,
+  GraphQLBoolean,
+  GraphQLString
+} from "graphql";
 import { GraphQLUpload } from "graphql-upload";
+import { GraphQLDate, GraphQLURL } from "graphql-scalars";
 import uniq from "lodash/uniq";
 import Applicant from "../../models/applicant";
 import ApplicantType from "../types/applicant-type";
-import { DateType } from "../types/custom-scalars";
 import * as userService from "../../services/user-service";
 import { APPLICANT_ROLE } from "../../utils/constants";
-import { URLType } from "../types/custom-scalars";
 import { uploadGraphqlFile, getUserBackgroundPath } from "../../services/storage-service";
 import { checkCorrectUser, checkUserEmailVerified, checkHasOneOfRoles } from "../errors";
 
@@ -16,8 +23,8 @@ const ExperienceInputType = new GraphQLInputObjectType({
   fields: () => ({
     companyName: { type: GraphQLNonNull(GraphQLString) },
     description: { type: GraphQLNonNull(GraphQLString) },
-    startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType }
+    startDate: { type: GraphQLNonNull(GraphQLDate) },
+    endDate: { type: GraphQLDate }
   })
 });
 
@@ -27,7 +34,7 @@ const ProjectInputType = new GraphQLInputObjectType({
   fields: () => ({
     name: { type: GraphQLNonNull(GraphQLString) },
     description: { type: GraphQLNonNull(GraphQLString) },
-    link: { type: URLType }
+    link: { type: GraphQLURL }
   })
 });
 
@@ -59,7 +66,7 @@ const applicantMutations = {
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
       skills: { type: GraphQLList(GraphQLString) },
-      jobCategories: { type: GraphQLList(GraphQLString) },
+      jobCategories: { type: GraphQLList(GraphQLString) }
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;

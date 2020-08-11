@@ -1,1 +1,1 @@
-export const LAYOUT_PADDING = 4;
+export const LAYOUT_PADDING = 3;

@@ -20,9 +20,7 @@ const jobQueries = {
     type: GraphQLList(JobType),
     resolve: (parent, args, { user }) => {
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
-      return Job.find({ recruiterId: user.uid })
-        .sort({ _id: -1 })
-        .limit(20);
+      return Job.find({ recruiterId: user.uid }).sort({ _id: -1 }).limit(20);
     }
   }
 };

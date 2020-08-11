@@ -17,7 +17,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage }) => {
 
   return (
     <div className={classes.outer}>
-      <Header />
+      <Header hideXl />
       <Grid container component="main" className={classes.root}>
         <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} critical />
         <Grid

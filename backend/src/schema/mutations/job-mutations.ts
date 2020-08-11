@@ -35,7 +35,7 @@ const jobMutations = {
     resolve: async (parent, args, { user }) => {
       const { id, ...rest } = args;
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
-      const [recruiter, job] = await Promise.all([Recruiter.findById(user.uid), Job.findById(id)])
+      const [recruiter, job] = await Promise.all([Recruiter.findById(user.uid), Job.findById(id)]);
       if (!recruiter.companyId.equals(job.companyId)) throw new ForbiddenError("Unauthorized");
       return Job.findByIdAndUpdate(id, rest, { new: true });
     }
