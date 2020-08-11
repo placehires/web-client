@@ -35,7 +35,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   },
   paper: (props) => ({
     padding: props.withoutPadding ? 0 : theme.spacing(3),
-    minHeight: props.minHeight === undefined ? theme.spacing(25) : theme.spacing(props.minHeight)
+    minHeight: props.minHeight === undefined ? 0 : theme.spacing(props.minHeight)
     // borderColor : theme.palette.primary.main
   })
 }));
