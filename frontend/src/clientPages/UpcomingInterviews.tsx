@@ -13,12 +13,12 @@ import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthenticatio
 interface UpcomingInterviewsProps extends RouteComponentProps, AuthInjectedProps {}
 
 type InterviewCardProps = {
-  Interviewer: string,
-  Company: string,
-  Date: string,
-  Time: string,
-  Address: string,
-}
+  Interviewer: string;
+  Company: string;
+  Date: string;
+  Time: string;
+  Address: string;
+};
 
 const INTERVIEW_DETAILS = [
   {
