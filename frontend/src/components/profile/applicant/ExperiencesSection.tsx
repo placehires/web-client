@@ -43,8 +43,8 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
         <Grid container spacing={0}>
           {experiences.map((experience, index) => (
             <Grid container spacing={5} key={index}>
-              <Grid item xs={1.5}>
-                <Avatar className={classes.avatar}></Avatar>
+              <Grid item xs={2}>
+                <Avatar className={classes.avatar} />
               </Grid>
               <Grid item container spacing={0} xs={10}>
                 <Grid item xs={12}>

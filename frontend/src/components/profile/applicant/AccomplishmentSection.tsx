@@ -33,47 +33,47 @@ const EducationSection: React.FC<AccompolishmentSectionProps> = ({
 
   return (
     <>
-      <BoxLayout>
-        <HeaderWithActions
-          title="Education"
-          actions={isCurrentUser && ["add", "edit"]}
-          actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
-          buttonType="icon"
-        />
-        <Grid container spacing={0}>
-          {education.map((edu, index) => (
-            <Grid container spacing={0} key={index}>
-              <Grid item xs={12} sm={12}>
-                <Typography variant="subtitle1" color="primary">
-                  <strong>{edu.degree}</strong>
-                </Typography>
-              </Grid>
-              <Grid item xs={12} sm={7} flex-wrap="wrap">
-                <Typography variant="subtitle1">{edu.institution}</Typography>
-              </Grid>
-              <Grid item xs={12} sm={5}>
-                <Typography variant="subtitle1">
-                  {edu.startYear} to {edu.endYear}
-                </Typography>
-              </Grid>
-            </Grid>
-          ))}
-        </Grid>
-      </BoxLayout>
-      <EducationAddModal
-        existingEducation={education}
-        open={addOpen}
-        setOpen={setAddOpen}
-        onSave={updateEducation}
-        loading={loading}
-      />
-      <EducationEditModal
-        defaultEducation={education}
-        open={editOpen}
-        setOpen={setEditOpen}
-        onSave={updateEducation}
-        loading={loading}
-      />
+      {/*<BoxLayout>*/}
+      {/*  <HeaderWithActions*/}
+      {/*    title="Education"*/}
+      {/*    actions={isCurrentUser && ["add", "edit"]}*/}
+      {/*    actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}*/}
+      {/*    buttonType="icon"*/}
+      {/*  />*/}
+      {/*  <Grid container spacing={0}>*/}
+      {/*    {education.map((edu, index) => (*/}
+      {/*      <Grid container spacing={0} key={index}>*/}
+      {/*        <Grid item xs={12} sm={12}>*/}
+      {/*          <Typography variant="subtitle1" color="primary">*/}
+      {/*            <strong>{edu.degree}</strong>*/}
+      {/*          </Typography>*/}
+      {/*        </Grid>*/}
+      {/*        <Grid item xs={12} sm={7} flex-wrap="wrap">*/}
+      {/*          <Typography variant="subtitle1">{edu.institution}</Typography>*/}
+      {/*        </Grid>*/}
+      {/*        <Grid item xs={12} sm={5}>*/}
+      {/*          <Typography variant="subtitle1">*/}
+      {/*            {edu.startYear} to {edu.endYear}*/}
+      {/*          </Typography>*/}
+      {/*        </Grid>*/}
+      {/*      </Grid>*/}
+      {/*    ))}*/}
+      {/*  </Grid>*/}
+      {/*</BoxLayout>*/}
+      {/*<EducationAddModal*/}
+      {/*  existingEducation={education}*/}
+      {/*  open={addOpen}*/}
+      {/*  setOpen={setAddOpen}*/}
+      {/*  onSave={updateEducation}*/}
+      {/*  loading={loading}*/}
+      {/*/>*/}
+      {/*<EducationEditModal*/}
+      {/*  defaultEducation={education}*/}
+      {/*  open={editOpen}*/}
+      {/*  setOpen={setEditOpen}*/}
+      {/*  onSave={updateEducation}*/}
+      {/*  loading={loading}*/}
+      {/*/>*/}
     </>
   );
 };

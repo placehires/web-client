@@ -32,12 +32,7 @@ export const COMPANY_SIZE_OPTIONS = [
   }
 ];
 
-// export const SKILL_MAPPING = {
-//   SOFTSKILLS: ["time management", "public presentation"],
-//   HARDSKILLS: ["asian food", "grill"]
-// };
-
-export const SKILL_MAPPING = {
+export const SKILL_MAPPING: Record<string, string> = {
   "time management": "SOFTSKILL",
   cooking: "HARDSKILL",
   "asian food": "HARDSKILL"

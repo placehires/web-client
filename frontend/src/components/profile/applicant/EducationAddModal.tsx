@@ -39,7 +39,6 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
   const [errorField, setErrorField] = useState(false);
   const [errorGrade, setErrorGrade] = useState(false);
 
-
   const classes = useStyles();
 
   const setErrorsFalse = () => {
@@ -49,7 +48,6 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     setErrorEndYear(false);
     setErrorField(false);
     setErrorGrade(false);
-
   };
 
   const handleClose = () => {
@@ -86,22 +84,22 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
     if (!institution || !startYear || !endYear || !degree) {
       setError("*All fields have to be filled out*");
 
-      if (!institution){
+      if (!institution) {
         setErrorInstitution(true);
       }
-      if (!startYear){
+      if (!startYear) {
         setErrorStartYear(true);
       }
-      if (!endYear){
+      if (!endYear) {
         setErrorEndYear(true);
       }
-      if (!degree){
+      if (!degree) {
         setErrorDegree(true);
       }
-      if (!field){
+      if (!field) {
         setErrorField(true);
       }
-      if (!grade){
+      if (!grade) {
         setErrorGrade(true);
       }
       return true;
@@ -179,26 +177,26 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={field}
-                  onChange={(e) => setField(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="field"
-                  onKeyDown={handleAddEducation}
-                  error={errorField}
-                  helperText={errorField && "Field not filled in!"}
+                value={field}
+                onChange={(e) => setField(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="field"
+                onKeyDown={handleAddEducation}
+                error={errorField}
+                helperText={errorField && "Field not filled in!"}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="Grade"
-                  onKeyDown={handleAddEducation}
-                  error={errorGrade}
-                  helperText={errorGrade && "Grade not filled in!"}
+                value={grade}
+                onChange={(e) => setGrade(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="Grade"
+                onKeyDown={handleAddEducation}
+                error={errorGrade}
+                helperText={errorGrade && "Grade not filled in!"}
               />
             </Grid>
           </Grid>

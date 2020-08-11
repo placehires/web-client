@@ -1,18 +1,17 @@
 import React, { useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
-import {Grid, Avatar, Divider, IconButton} from "@material-ui/core";
+import { Grid, Avatar, Divider, IconButton } from "@material-ui/core";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import EducationEditModal from "./EducationEditModal";
 import EducationAddModal from "./EducationAddModal";
 import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import FiberManualRecordIcon from '@material-ui/icons/FiberManualRecord';
+import FiberManualRecordIcon from "@material-ui/icons/FiberManualRecord";
 import AccessTimeIcon from "@material-ui/icons/AccessTime";
 import EditIcon from "@material-ui/icons/Edit";
-import { display } from '@material-ui/system';
-
+import { display } from "@material-ui/system";
 
 type EducationSectionProps = {
   education: Education[];
@@ -23,8 +22,6 @@ type EducationSectionProps = {
   loading: boolean;
 };
 
-
-
 const EducationSection: React.FC<EducationSectionProps> = ({
   education,
   isCurrentUser,
@@ -33,7 +30,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
 }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const [targetEducation, setTargetEducation] =useState(education[0]);
+  const [targetEducation, setTargetEducation] = useState(education[0]);
   const [editButtonHidden, setEditButtonHidden] = React.useState(true);
 
   console.log(education);
@@ -58,7 +55,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({
         />
         <Grid container spacing={0}>
           {education.map((edu, index) => (
-            <Grid container spacing={0} key={index} >
+            <Grid container spacing={0} key={index}>
               <Grid item xs={2}>
                 <Avatar className={classes.avatar}></Avatar>
               </Grid>
@@ -75,34 +72,38 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                   </Typography>
                 </Grid>
                 <Grid item xs={3}>
-                  <Typography variant="subtitle1">
-                    {edu.field}
-                  </Typography>
+                  <Typography variant="subtitle1">{edu.field}</Typography>
                 </Grid>
                 <Grid item xs={3} className={classes.textWithIcon}>
                   {/*<FiberManualRecordIcon className={classes.dot}/>*/}
-                  <Typography variant="subtitle1">
-                    {edu.degree}
-                  </Typography>
+                  <Typography variant="subtitle1">{edu.degree}</Typography>
                 </Grid>
                 <Grid item xs={6} className={classes.textWithIcon}>
                   {/*<FiberManualRecordIcon className={classes.dot}/>*/}
-                  <Typography variant="subtitle1">
-                    {`${edu.grade}`}
-                  </Typography>
+                  <Typography variant="subtitle1">{`${edu.grade}`}</Typography>
                 </Grid>
                 <Grid item xs={12}>
                   {index != education.length - 1 ? (
-                      <Divider variant="middle" className={classes.divider} />
+                    <Divider variant="middle" className={classes.divider} />
                   ) : null}
                 </Grid>
               </Grid>
-              <Grid item xs={1} className={classes.editIcon} onMouseEnter={handleMouseOver} onMouseLeave={handleMouseLeave}>
-                <IconButton onClick={() => { setEditOpen(true); setTargetEducation(edu)}}>
+              <Grid
+                item
+                xs={1}
+                className={classes.editIcon}
+                onMouseEnter={handleMouseOver}
+                onMouseLeave={handleMouseLeave}
+              >
+                <IconButton
+                  onClick={() => {
+                    setEditOpen(true);
+                    setTargetEducation(edu);
+                  }}
+                >
                   <EditIcon color="primary" />
                 </IconButton>
               </Grid>
-
             </Grid>
           ))}
         </Grid>
@@ -115,12 +116,12 @@ const EducationSection: React.FC<EducationSectionProps> = ({
         loading={loading}
       />
       <EducationEditModal
-          defaultEducation={education}
-          open={editOpen}
-          setOpen={setEditOpen}
-          onSave={updateEducation}
-          loading={loading}
-          targetEdu={targetEducation}
+        defaultEducation={education}
+        open={editOpen}
+        setOpen={setEditOpen}
+        onSave={updateEducation}
+        loading={loading}
+        targetEdu={targetEducation}
       />
     </>
   );
@@ -137,8 +138,8 @@ export const useStyles = makeStyles((theme: Theme) => ({
     whiteSpace: "nowrap",
     "& svg": {
       marginRight: theme.spacing(1)
-      }
-    },
+    }
+  },
   divider: {
     marginTop: theme.spacing(2),
     marginBottom: theme.spacing(2)
@@ -146,10 +147,10 @@ export const useStyles = makeStyles((theme: Theme) => ({
   dot: {
     width: 10,
     height: 10
-    },
+  },
   editIcon: {
     position: "relative",
-    left : theme.spacing(4)
+    left: theme.spacing(4)
   }
 }));
 

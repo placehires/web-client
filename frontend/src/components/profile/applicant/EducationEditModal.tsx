@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
-import {Grid, IconButton, TextField, Theme} from "@material-ui/core";
+import { Grid, IconButton, TextField, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
@@ -17,7 +17,7 @@ type EducationEditModalProps = {
   setOpen: (open: boolean) => void;
   onSave: (education: any[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
   loading: boolean;
-  targetEdu ?: Education;
+  targetEdu?: Education;
 };
 
 const EducationEditModal: React.FC<EducationEditModalProps> = ({
@@ -42,7 +42,9 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   console.log(targetEdu);
 
   useEffect(() => setEducation(defaultEducation), [defaultEducation, education]);
-  useEffect(()=> { updateTargetEdu() }, [targetEdu]); // updates default value when targetEdu changes
+  useEffect(() => {
+    updateTargetEdu();
+  }, [targetEdu]); // updates default value when targetEdu changes
 
   const updateTargetEdu = () => {
     setInstitution(targetEdu.institution);
@@ -70,17 +72,23 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
     setEducation(education.filter((v, i) => v !== targetEdu));
   };
 
-  const handleUpdateEducation = (e: React.KeyboardEvent<HTMLDivElement>) =>{
+  const handleUpdateEducation = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.keyCode === 13) {
       e.preventDefault();
-      setEducation(education.map(function(edu){return edu === targetEdu ? {
-        institution,
-        degree,
-        startYear: parseInt(startYear),
-        endYear: parseInt(endYear),
-        grade,
-        field
-      }: edu}));
+      setEducation(
+        education.map(function (edu) {
+          return edu === targetEdu
+            ? {
+                institution,
+                degree,
+                startYear: parseInt(startYear),
+                endYear: parseInt(endYear),
+                grade,
+                field
+              }
+            : edu;
+        })
+      );
       updateTargetEdu();
     }
   };
@@ -102,70 +110,69 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
           <Grid container spacing={2}>
             <Grid item xs={12} sm={12}>
               <TextField
-                  value={institution}
-                  onChange={(e) => setInstitution(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="Institution"
-                  onKeyDown={handleUpdateEducation}
+                value={institution}
+                onChange={(e) => setInstitution(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="Institution"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
             <Grid item xs={12} sm={12}>
               <TextField
-                  value={degree}
-                  onChange={(e) => setDegree(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="Degree"
-                  onKeyDown={handleUpdateEducation}
+                value={degree}
+                onChange={(e) => setDegree(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="Degree"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={startYear}
-                  onChange={(e) => setStartYear(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="Start Year"
-                  onKeyDown={handleUpdateEducation}
+                value={startYear}
+                onChange={(e) => setStartYear(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="Start Year"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={endYear}
-                  onChange={(e) => setEndYear(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="End Year"
-                  onKeyDown={handleUpdateEducation}
+                value={endYear}
+                onChange={(e) => setEndYear(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="End Year"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={field}
-                  onChange={(e) => setField(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="field"
-                  onKeyDown={handleUpdateEducation}
+                value={field}
+                onChange={(e) => setField(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="field"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                  value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  label="Grade"
-                  onKeyDown={handleUpdateEducation}
+                value={grade}
+                onChange={(e) => setGrade(e.target.value)}
+                variant="outlined"
+                fullWidth
+                label="Grade"
+                onKeyDown={handleUpdateEducation}
               />
             </Grid>
           </Grid>
         </DialogContent>
         <div className={classes.education}>
-
           <div className={classes.edu}>
-            <IconButton onClick={() => handleDelete()} >
+            <IconButton onClick={() => handleDelete()}>
               <DeleteIcon />
             </IconButton>
           </div>
