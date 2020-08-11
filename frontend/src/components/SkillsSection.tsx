@@ -6,7 +6,7 @@ import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
 import SkillsEditModal from "./SkillsEditModal";
 import SkillsAddModal from "./SkillsAddModal";
-import { Paper, Box } from "@material-ui/core";
+import { Box } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { SKILL_MAPPING } from "../utils/constants";
 
@@ -23,7 +23,6 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
   updateSkills,
   loading
 }) => {
-  const classes = useStyles();
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const softSkills = skills.filter((skill) => SKILL_MAPPING[skill] == "SOFTSKILL");
@@ -46,17 +45,17 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
             title="SOFT SKILLS"
             description="Examples: leadership, time management"
             skillCategory={softSkills}
-          ></SkillCategory>
+          />
           <SkillCategory
             title="HARD SKILLS"
             description="Examples: leadership, time management"
             skillCategory={hardSkills}
-          ></SkillCategory>
+          />
           <SkillCategory
             title="OTHER SKILLS"
             description="Examples: leadership, time management"
             skillCategory={otherSkills}
-          ></SkillCategory>
+          />
         </Grid>
       </BoxLayout>
       <SkillsAddModal
@@ -92,9 +91,7 @@ const SkillCategory: React.FC<SkillCategoryProps> = ({ skillCategory, descriptio
         </Typography>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="subtitle2" color="grey.500">
-          {description}
-        </Typography>
+        <Typography variant="subtitle2">{description}</Typography>
       </Grid>
       {skillCategory.map((skill, index) => (
         <Grid item xs={12} sm={6} md={4} key={index}>

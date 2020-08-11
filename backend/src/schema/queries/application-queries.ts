@@ -28,9 +28,7 @@ const applicationQueries = {
     type: GraphQLList(ApplicationType),
     resolve: (parent, args, { user }) => {
       checkHasOneOfRoles(user, [APPLICANT_ROLE]);
-      return Application.find({ applicantId: user.uid })
-        .sort({ _id: -1 })
-        .limit(20);
+      return Application.find({ applicantId: user.uid }).sort({ _id: -1 }).limit(20);
     }
   },
 
@@ -42,9 +40,7 @@ const applicationQueries = {
     },
     resolve: async (parent, { jobId }, { user }) => {
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
-      return Application.find({ jobId })
-        .sort({ _id: -1 })
-        .limit(10);
+      return Application.find({ jobId }).sort({ _id: -1 }).limit(10);
     }
   }
 };

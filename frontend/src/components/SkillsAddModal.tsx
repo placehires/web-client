@@ -30,8 +30,6 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
   const classes = useStyles();
   const skills = Object.keys(SKILL_MAPPING);
 
-  console.log(skills);
-
   const handleClose = () => {
     setOpen(false);
   };

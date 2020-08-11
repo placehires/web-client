@@ -15,5 +15,7 @@ export const createNotification = async (
     redirectLink,
     sender
   }).save();
-  return pubsub.publish(notificationAdded(receiver), { notificationAdded: newNotification });
+  return pubsub.publish(notificationAdded(receiver), {
+    notificationAdded: newNotification
+  });
 };

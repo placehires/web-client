@@ -2,6 +2,7 @@ import HttpStatus from "http-status-codes";
 
 export const APPLICANT_ROLE = "applicant";
 export const RECRUITER_ROLE = "recruiter";
+export const ADMIN_ROLE = "admin";
 export const NOTIFICATION_LIMIT = 20;
 
 export const FIREBASE_ERROR_DIC = {

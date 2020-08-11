@@ -8,19 +8,24 @@ import {
   Avatar,
   Menu,
   MenuItem,
-  Typography
+  Typography,
+  AppBar,
+  Toolbar,
+  Grid,
+  Container
 } from "@material-ui/core";
 import {
   Notifications,
   ExitToApp,
   AccountBox,
   Work,
-  NotificationsPaused
+  NotificationsPaused,
+  Forum
 } from "@material-ui/icons";
 import { makeStyles } from "@material-ui/core/styles";
 import { Link, navigate } from "gatsby";
 import { logout } from "../services/authService";
-import LoadingComponent from "./LoadingComponent";
+import LoadingComponent from "../components/LoadingComponent";
 import { addNotification } from "../services/notificationService";
 import {
   NOTIFICATIONS,
@@ -38,6 +43,7 @@ import {
   SubscribeNotificationsSubscription,
   SubscribeNotificationsSubscriptionVariables
 } from "../generated/graphqlTypes";
+import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -51,7 +57,7 @@ const computeBadgeCount = (data: NotificationsQuery) => {
 
 type MenuOptions = "profile" | "notifications";
 
-const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
+const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const { data, loading } = useQuery<NotificationsQuery, NotificationsQueryVariables>(
@@ -140,50 +146,67 @@ const SignedInOptions: React.FC<AuthInjectedProps> = ({ user }) => {
   };
 
   return (
-    <>
-      <IconButton
-        color="inherit"
-        edge="end"
-        component={Link}
-        to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
-      >
-        <Work />
-      </IconButton>
-      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "notifications")}>
-        <Badge badgeContent={notificationBadgeCount} color="secondary" className={classes.badge}>
-          <Notifications />
-        </Badge>
-      </IconButton>
-      <IconButton color="inherit" edge="end" onClick={(e) => handleOpenOptions(e, "profile")}>
-        <Avatar src={user.photoURL} className={classes.avatar} />
-      </IconButton>
-      <Menu
-        id="menu-profile"
-        getContentAnchorEl={null}
-        anchorEl={anchorEl}
-        style={{ top: 45 }}
-        PaperProps={{ style: { width: 300 } }}
-        open={Boolean(anchorEl)}
-        onClose={handleAnchorClose}
-      >
-        {openMenu == "profile"
-          ? [
-              <MenuItem key="profile" onClick={handleProfileClick}>
-                <ListItemIcon>
-                  <AccountBox />
-                </ListItemIcon>
-                {user.displayName}
-              </MenuItem>,
-              <MenuItem key="logout" onClick={() => logout()}>
-                <ListItemIcon>
-                  <ExitToApp />
-                </ListItemIcon>
-                Log Out
-              </MenuItem>
-            ]
-          : renderNotifications()}
-      </Menu>
-    </>
+    <AppBar position="static" color="primary">
+      <Toolbar disableGutters>
+        <Container maxWidth="lg">
+          <Grid container justify="space-between" alignItems="center">
+            <Grid item>
+              <SiteTitle siteTitle="Matchii" />
+            </Grid>
+            <Grid item>
+              <IconButton
+                color="inherit"
+                component={Link}
+                to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
+              >
+                <Work />
+              </IconButton>
+              <IconButton color="inherit">
+                <Forum />
+              </IconButton>
+              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "notifications")}>
+                <Badge
+                  badgeContent={notificationBadgeCount}
+                  color="secondary"
+                  className={classes.badge}
+                >
+                  <Notifications />
+                </Badge>
+              </IconButton>
+              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
+                <Avatar src={user.photoURL} className={classes.avatar} />
+              </IconButton>
+              <Menu
+                id="menu-profile"
+                getContentAnchorEl={null}
+                anchorEl={anchorEl}
+                style={{ top: 45 }}
+                PaperProps={{ style: { width: 300 } }}
+                open={Boolean(anchorEl)}
+                onClose={handleAnchorClose}
+              >
+                {openMenu == "profile"
+                  ? [
+                      <MenuItem key="profile" onClick={handleProfileClick}>
+                        <ListItemIcon>
+                          <AccountBox />
+                        </ListItemIcon>
+                        {user.displayName}
+                      </MenuItem>,
+                      <MenuItem key="logout" onClick={() => logout()}>
+                        <ListItemIcon>
+                          <ExitToApp />
+                        </ListItemIcon>
+                        Log Out
+                      </MenuItem>
+                    ]
+                  : renderNotifications()}
+              </Menu>
+            </Grid>
+          </Grid>
+        </Container>
+      </Toolbar>
+    </AppBar>
   );
 };
 
@@ -226,4 +249,4 @@ const useStyles = makeStyles(() => ({
   }
 }));
 
-export default withAuthentication(SignedInOptions);
+export default withAuthentication(PrivateHeader);

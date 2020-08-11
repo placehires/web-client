@@ -4,6 +4,7 @@ import gql from 'graphql-tag';
 import * as ApolloReactCommon from '@apollo/react-common';
 import * as ApolloReactHooks from '@apollo/react-hooks';
 export type Maybe<T> = T | null;
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 
 
 /** All built-in and custom scalars, mapped to their actual values */
@@ -13,9 +14,9 @@ export type Scalars = {
   Boolean: boolean;
   Int: number;
   Float: number;
-  /** Date custom scalar type */
+  /** A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
   Date: Date;
-  /** Valid URL */
+  /** A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt. */
   URL: any;
   /** The `Upload` scalar type represents a file upload. */
   Upload: File;
@@ -380,9 +381,9 @@ export type JobFieldsFragment = (
   & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience'>
 );
 
-export type ApplicantQueryVariables = {
+export type ApplicantQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type ApplicantQuery = (
@@ -393,14 +394,14 @@ export type ApplicantQuery = (
   )> }
 );
 
-export type UpdateApplicantIntroMutationVariables = {
+export type UpdateApplicantIntroMutationVariables = Exact<{
   id: Scalars['ID'];
   firstName?: Maybe<Scalars['String']>;
   lastName?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
   headline?: Maybe<Scalars['String']>;
   backgroundFile?: Maybe<Scalars['Upload']>;
-};
+}>;
 
 
 export type UpdateApplicantIntroMutation = (
@@ -411,10 +412,10 @@ export type UpdateApplicantIntroMutation = (
   )> }
 );
 
-export type UpdateApplicantSkillsMutationVariables = {
+export type UpdateApplicantSkillsMutationVariables = Exact<{
   id: Scalars['ID'];
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
-};
+}>;
 
 
 export type UpdateApplicantSkillsMutation = (
@@ -425,10 +426,10 @@ export type UpdateApplicantSkillsMutation = (
   )> }
 );
 
-export type UpdateApplicantExperiencesMutationVariables = {
+export type UpdateApplicantExperiencesMutationVariables = Exact<{
   id: Scalars['ID'];
   experience?: Maybe<Array<Maybe<ExperienceInput>>>;
-};
+}>;
 
 
 export type UpdateApplicantExperiencesMutation = (
@@ -443,10 +444,10 @@ export type UpdateApplicantExperiencesMutation = (
   )> }
 );
 
-export type UpdateApplicantProjectsMutationVariables = {
+export type UpdateApplicantProjectsMutationVariables = Exact<{
   id: Scalars['ID'];
   projects?: Maybe<Array<Maybe<ProjectInput>>>;
-};
+}>;
 
 
 export type UpdateApplicantProjectsMutation = (
@@ -461,10 +462,10 @@ export type UpdateApplicantProjectsMutation = (
   )> }
 );
 
-export type UpdateApplicantEducationMutationVariables = {
+export type UpdateApplicantEducationMutationVariables = Exact<{
   id: Scalars['ID'];
   education?: Maybe<Array<Maybe<EducationInput>>>;
-};
+}>;
 
 
 export type UpdateApplicantEducationMutation = (
@@ -479,9 +480,9 @@ export type UpdateApplicantEducationMutation = (
   )> }
 );
 
-export type UpdateSeekingStatusMutationVariables = {
+export type UpdateSeekingStatusMutationVariables = Exact<{
   seeking: Scalars['Boolean'];
-};
+}>;
 
 
 export type UpdateSeekingStatusMutation = (
@@ -492,7 +493,7 @@ export type UpdateSeekingStatusMutation = (
   )> }
 );
 
-export type ApplicantApplicationsQueryVariables = {};
+export type ApplicantApplicationsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type ApplicantApplicationsQuery = (
@@ -511,9 +512,9 @@ export type ApplicantApplicationsQuery = (
   )>>> }
 );
 
-export type RecruiterApplicationsQueryVariables = {
+export type RecruiterApplicationsQueryVariables = Exact<{
   jobId: Scalars['ID'];
-};
+}>;
 
 
 export type RecruiterApplicationsQuery = (
@@ -528,9 +529,9 @@ export type RecruiterApplicationsQuery = (
   )>>> }
 );
 
-export type SendApplicationMutationVariables = {
+export type SendApplicationMutationVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type SendApplicationMutation = (
@@ -541,9 +542,9 @@ export type SendApplicationMutation = (
   )> }
 );
 
-export type RemoveApplicationMutationVariables = {
+export type RemoveApplicationMutationVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type RemoveApplicationMutation = (
@@ -554,10 +555,10 @@ export type RemoveApplicationMutation = (
   )> }
 );
 
-export type UpdateApplicationStatusMutationVariables = {
+export type UpdateApplicationStatusMutationVariables = Exact<{
   id: Scalars['ID'];
   status: Scalars['String'];
-};
+}>;
 
 
 export type UpdateApplicationStatusMutation = (
@@ -568,9 +569,9 @@ export type UpdateApplicationStatusMutation = (
   )> }
 );
 
-export type CompanyQueryVariables = {
+export type CompanyQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type CompanyQuery = (
@@ -581,7 +582,7 @@ export type CompanyQuery = (
   )> }
 );
 
-export type UpdateCompanyMutationVariables = {
+export type UpdateCompanyMutationVariables = Exact<{
   id: Scalars['ID'];
   name?: Maybe<Scalars['String']>;
   avatarFile?: Maybe<Scalars['Upload']>;
@@ -592,7 +593,7 @@ export type UpdateCompanyMutationVariables = {
   industry?: Maybe<Scalars['String']>;
   companySize?: Maybe<Scalars['Int']>;
   website?: Maybe<Scalars['URL']>;
-};
+}>;
 
 
 export type UpdateCompanyMutation = (
@@ -603,9 +604,9 @@ export type UpdateCompanyMutation = (
   )> }
 );
 
-export type JobBasicQueryVariables = {
+export type JobBasicQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type JobBasicQuery = (
@@ -616,9 +617,9 @@ export type JobBasicQuery = (
   )> }
 );
 
-export type JobWithCompanyQueryVariables = {
+export type JobWithCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type JobWithCompanyQuery = (
@@ -633,13 +634,13 @@ export type JobWithCompanyQuery = (
   )> }
 );
 
-export type CreateJobMutationVariables = {
+export type CreateJobMutationVariables = Exact<{
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
-};
+}>;
 
 
 export type CreateJobMutation = (
@@ -650,7 +651,7 @@ export type CreateJobMutation = (
   )> }
 );
 
-export type RecruiterJobsQueryVariables = {};
+export type RecruiterJobsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type RecruiterJobsQuery = (
@@ -661,9 +662,9 @@ export type RecruiterJobsQuery = (
   )>>> }
 );
 
-export type NotificationsQueryVariables = {
+export type NotificationsQueryVariables = Exact<{
   receiver: Scalars['ID'];
-};
+}>;
 
 
 export type NotificationsQuery = (
@@ -674,9 +675,9 @@ export type NotificationsQuery = (
   )>>> }
 );
 
-export type ReadNotificationsMutationVariables = {
+export type ReadNotificationsMutationVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type ReadNotificationsMutation = (
@@ -687,9 +688,9 @@ export type ReadNotificationsMutation = (
   )> }
 );
 
-export type SubscribeNotificationsSubscriptionVariables = {
+export type SubscribeNotificationsSubscriptionVariables = Exact<{
   receiver: Scalars['ID'];
-};
+}>;
 
 
 export type SubscribeNotificationsSubscription = (
@@ -700,9 +701,9 @@ export type SubscribeNotificationsSubscription = (
   )> }
 );
 
-export type RecruiterWithCompanyQueryVariables = {
+export type RecruiterWithCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type RecruiterWithCompanyQuery = (
@@ -717,9 +718,9 @@ export type RecruiterWithCompanyQuery = (
   )> }
 );
 
-export type RecruiterWithoutCompanyQueryVariables = {
+export type RecruiterWithoutCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
-};
+}>;
 
 
 export type RecruiterWithoutCompanyQuery = (
@@ -730,14 +731,14 @@ export type RecruiterWithoutCompanyQuery = (
   )> }
 );
 
-export type UpdateRecruiterMutationVariables = {
+export type UpdateRecruiterMutationVariables = Exact<{
   id: Scalars['ID'];
   backgroundFile?: Maybe<Scalars['Upload']>;
   firstName?: Maybe<Scalars['String']>;
   lastName?: Maybe<Scalars['String']>;
   headline?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
-};
+}>;
 
 
 export type UpdateRecruiterMutation = (

@@ -1,6 +1,15 @@
-import { GraphQLObjectType, GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString, GraphQLInt, GraphQLBoolean } from "graphql";
-import { DateType, URLType } from "./custom-scalars";
+import {
+  GraphQLObjectType,
+  GraphQLNonNull,
+  GraphQLID,
+  GraphQLList,
+  GraphQLString,
+  GraphQLInt,
+  GraphQLBoolean
+} from "graphql";
+import { GraphQLURL } from "graphql-scalars";
 import { getUser } from "../../services/user-service";
+import { GraphQLDate } from "graphql-scalars";
 
 const ExperienceType = new GraphQLObjectType({
   name: "Experience",
@@ -8,8 +17,8 @@ const ExperienceType = new GraphQLObjectType({
   fields: () => ({
     companyName: { type: GraphQLNonNull(GraphQLString) },
     description: { type: GraphQLNonNull(GraphQLString) },
-    startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType }
+    startDate: { type: GraphQLNonNull(GraphQLDate) },
+    endDate: { type: GraphQLDate }
   })
 });
 
@@ -19,7 +28,7 @@ const ProjectType = new GraphQLObjectType({
   fields: () => ({
     name: { type: GraphQLString },
     description: { type: GraphQLString },
-    link: { type: URLType }
+    link: { type: GraphQLURL }
   })
 });
 
@@ -43,7 +52,7 @@ const ApplicantType = new GraphQLObjectType({
     id: { type: GraphQLNonNull(GraphQLID) },
     avatarURL: {
       type: GraphQLString,
-      resolve: async parent => {
+      resolve: async (parent) => {
         const user = await getUser(parent.id);
         return user.photoURL;
       }

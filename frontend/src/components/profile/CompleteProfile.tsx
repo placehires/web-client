@@ -32,6 +32,7 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
         {" "}
         Help recruiter get to know you better by completing your profile details{" "}
       </Typography>
+      {/* TODO: the value should be dynamic*/}
       <BorderLinearProgress variant="determinate" value={50} className={classes.spacing} />
 
       {addProfilePicHidden ? null : (
