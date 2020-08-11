@@ -1,10 +1,9 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
-import { Typography, Card, Grid, Button, Avatar } from "@material-ui/core";
+import { Typography, Card, Grid, Button, Avatar, Container } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { BusinessCenter, RecordVoiceOver, Facebook } from "@material-ui/icons";
+import { BusinessCenter, RecordVoiceOver, Facebook, Instagram, MailOutline } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../styles/variables";
-import theme from "../theme";
 
 type DashboardProps = RouteComponentProps;
 
@@ -13,29 +12,29 @@ const Dashboard: React.FC<DashboardProps> = () => {
 
   return (
     <div className={classes.main}>
-      <Grid container spacing={3}>
-        <Grid item xs={12}>
-          <Card square className={classes.topCard}>
-            <Avatar className={classes.avatar}/>
-            <div>
-              <Typography variant='h4' color='inherit'> 
-                Welcome John, 
-              </Typography>
-              <Typography variant='h4'>
-                You have a new match today.
-              </Typography>
-              <Typography variant='body1'>
-                I am a third year cook student at Centennial College.
-              </Typography>
-            </div>
-            <div>
-              <Facebook />
-              <Button variant='contained' color='primary'>
-                Message
-              </Button>
-            </div>
-          </Card>
-        </Grid>
+      <Card square className={classes.topCard}>
+        <Avatar className={classes.avatar}/>
+        <div>
+          <Typography variant='h4' color='inherit'> 
+            Welcome John, 
+          </Typography>
+          <Typography variant='h4'>
+            You have a new match today.
+          </Typography>
+          <Typography variant='body1'>
+            I am a third year cook student at Centennial College.
+          </Typography>
+        </div>
+        <div>
+          <Facebook />
+          <Instagram />
+          <MailOutline />
+          <Button variant='contained' color='primary'>
+            Message
+          </Button>
+        </div>
+      </Card>
+      <Grid container spacing={3} className={classes.grid}>
         <Grid item xs={12}>
           <Card className={classes.card2}>
             <div>
@@ -89,7 +88,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   main: {
-    padding: theme.spacing(LAYOUT_PADDING)
+    padding: theme.spacing(LAYOUT_PADDING),
   },
   hiddenMdDown: {
     [theme.breakpoints.down("md")]: {
@@ -99,9 +98,18 @@ const useStyles = makeStyles((theme: Theme) => ({
   topCard: {
     display: "flex",
     padding: theme.spacing(LAYOUT_PADDING),
+    justifyContent: 'center',
     alignItems: "center",
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: 'purple',
     color: '#FFFFFF',
+    position: 'absolute',
+    left: '0px',
+    top: '0px',
+    width: '100%',
+    marginTop: '64px'
+  },
+  grid: {
+    marginTop: '180px'
   },
   avatar: {
     margin: theme.spacing(LAYOUT_PADDING),
