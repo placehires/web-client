@@ -13,7 +13,7 @@ const NotificationType = new GraphQLObjectType({
   fields: () => ({
     id: { type: GraphQLNonNull(GraphQLID), resolve: (parent) => parent._id },
     receiver: { type: GraphQLString },
-    sender: { type: GraphQLID },
+    sender: { type: GraphQLString },
     message: { type: GraphQLString },
     redirectLink: { type: GraphQLString },
     createdAt: { type: GraphQLDate },
