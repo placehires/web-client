@@ -4,6 +4,8 @@ import recruiterMutations from "./recruiter-mutations";
 import jobMutations from "./job-mutations";
 import notificationMutations from "./notification-mutations";
 import applicationMutations from "./application-mutations";
+import feedbackMutations from "./feedback-mutations";
+import issueMutations from "./issue-mutations";
 
 export default Object.assign(
   applicantMutations,
@@ -11,5 +13,7 @@ export default Object.assign(
   recruiterMutations,
   jobMutations,
   notificationMutations,
-  applicationMutations
+  applicationMutations,
+  feedbackMutations,
+  issueMutations
 );

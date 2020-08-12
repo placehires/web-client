@@ -6,7 +6,7 @@ const FeedbackType = new GraphQLObjectType({
   description: "User feedback",
   fields: () => ({
     id: { type: GraphQLNonNull(GraphQLID) },
-    sender: { type: GraphQLID },
+    sender: { type: GraphQLString },
     message: { type: GraphQLString },
     createdAt: { type: GraphQLDate }
   })

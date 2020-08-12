@@ -15,7 +15,7 @@ import ApplicantType from "../types/applicant-type";
 import * as userService from "../../services/user-service";
 import { APPLICANT_ROLE } from "../../utils/constants";
 import { uploadGraphqlFile, getUserBackgroundPath } from "../../services/storage-service";
-import { checkCorrectUser, checkUserEmailVerified, checkHasOneOfRoles } from "../errors";
+import { checkCorrectUser, checkUserEmailVerified, checkUserHasOneOfRoles } from "../errors";
 
 const ExperienceInputType = new GraphQLInputObjectType({
   description: "User's work experience details",
@@ -92,7 +92,7 @@ const applicantMutations = {
       seeking: { type: GraphQLNonNull(GraphQLBoolean) }
     },
     resolve: (parent, { seeking }, { user }) => {
-      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       checkUserEmailVerified(user);
       return Applicant.findByIdAndUpdate(user.uid, { seeking }, { new: true });
     }

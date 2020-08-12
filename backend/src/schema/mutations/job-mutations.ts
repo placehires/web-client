@@ -5,7 +5,7 @@ import Recruiter from "../../models/recruiter";
 import Job from "../../models/job";
 import JobType, { jobFields } from "../types/job-type";
 import { RECRUITER_ROLE } from "../../utils/constants";
-import { checkHasOneOfRoles } from "../errors";
+import { checkUserHasOneOfRoles } from "../errors";
 import { addMatchApplicantsJob } from "../../services/queue-service";
 
 const jobMutations = {
@@ -14,7 +14,7 @@ const jobMutations = {
     type: JobType,
     args: jobFields,
     resolve: async (parent, args, { user }) => {
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
       args.companyId = recruiter.companyId;
       args.recruiterId = recruiter._id;
@@ -34,7 +34,7 @@ const jobMutations = {
     },
     resolve: async (parent, args, { user }) => {
       const { id, ...rest } = args;
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const [recruiter, job] = await Promise.all([Recruiter.findById(user.uid), Job.findById(id)]);
       if (!recruiter.companyId.equals(job.companyId)) throw new ForbiddenError("Unauthorized");
       return Job.findByIdAndUpdate(id, rest, { new: true });
