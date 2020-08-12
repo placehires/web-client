@@ -25,11 +25,18 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
 }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const softSkills = skills.filter((skill) => SKILL_MAPPING[skill] == "SOFTSKILL");
-  const hardSkills = skills.filter((skill) => SKILL_MAPPING[skill] == "HARDSKILL");
-  const otherSkills = skills.filter(
-    (skill) => SKILL_MAPPING[skill] != "HARDSKILL" && SKILL_MAPPING[skill] != "SOFTSKILL"
-  );
+  const softSkills = [];
+  const hardSkills = [];
+  const otherSkills = [];
+  skills.map((skill) =>{
+    if (SKILL_MAPPING[skill] == "SOFTSKILL"){
+      softSkills.push(skill);
+    }else if(SKILL_MAPPING[skill] == "HARDSKILL") {
+      hardSkills.push(skill);
+    }else{
+      otherSkills.push(skill);
+    }
+  })
 
   return (
     <>
