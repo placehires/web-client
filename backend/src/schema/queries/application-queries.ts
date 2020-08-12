@@ -5,7 +5,7 @@ import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../utils/constants";
 import {
   checkCorrectUser,
   checkRecruiterHasAccessToApplication,
-  checkHasOneOfRoles
+  checkUserHasOneOfRoles
 } from "../errors";
 
 const applicationQueries = {
@@ -27,7 +27,7 @@ const applicationQueries = {
     description: "Get applications of the applicant",
     type: GraphQLList(ApplicationType),
     resolve: (parent, args, { user }) => {
-      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       return Application.find({ applicantId: user.uid }).sort({ _id: -1 }).limit(20);
     }
   },
@@ -39,7 +39,7 @@ const applicationQueries = {
       jobId: { type: GraphQLNonNull(GraphQLID) }
     },
     resolve: async (parent, { jobId }, { user }) => {
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       return Application.find({ jobId }).sort({ _id: -1 }).limit(10);
     }
   }

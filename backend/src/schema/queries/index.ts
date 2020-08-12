@@ -4,6 +4,8 @@ import recruiterQueries from "./recruiter-queries";
 import jobQueries from "./job-queries";
 import notificationQueries from "./notification-queries";
 import applicationQueries from "./application-queries";
+import feedbackQueries from "./feedback-queries";
+import issueQueries from "./issue-queries";
 
 export default Object.assign(
   applicantQueries,
@@ -11,5 +13,7 @@ export default Object.assign(
   recruiterQueries,
   jobQueries,
   notificationQueries,
-  applicationQueries
+  applicationQueries,
+  feedbackQueries,
+  issueQueries
 );

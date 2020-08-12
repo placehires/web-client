@@ -12,7 +12,7 @@ const IssueType = new GraphQLObjectType({
   description: "Issues reported by users",
   fields: () => ({
     id: { type: GraphQLNonNull(GraphQLID) },
-    sender: { type: GraphQLID },
+    sender: { type: GraphQLString },
     message: { type: GraphQLString },
     createdAt: { type: GraphQLDate },
     resolved: { type: GraphQLBoolean }

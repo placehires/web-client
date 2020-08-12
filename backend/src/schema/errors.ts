@@ -16,7 +16,7 @@ export const checkCorrectUser = (user: User, neededUid: string) => {
 };
 
 // checks if user has one of the given roles
-export const checkHasOneOfRoles = (user: User, roles: string[]) => {
+export const checkUserHasOneOfRoles = (user: User, roles: string[]) => {
   checkUserAuthenticated(user);
   const { role } = user;
   if (!role || !roles.includes(role)) throw new ForbiddenError("Unauthorized");
