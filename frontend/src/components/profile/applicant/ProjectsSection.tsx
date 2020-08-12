@@ -34,7 +34,6 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           title="Projects"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
-          buttonType="icon"
         />
         <Grid container spacing={0}>
           {projects.map((project, index) => (

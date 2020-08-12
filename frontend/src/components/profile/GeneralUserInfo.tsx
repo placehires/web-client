@@ -67,7 +67,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
           title="About"
           actions={isCurrentUser && ["edit"]}
           actionHandlers={[() => setOpenAbout(true)]}
-          buttonType="icon"
         />
         <Typography variant="subtitle1">{summary}</Typography>
       </BoxLayout>

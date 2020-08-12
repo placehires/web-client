@@ -6,20 +6,18 @@ import EditIcon from "@material-ui/icons/Edit";
 import AddCircleOutlineIcon from "@material-ui/icons/AddCircleOutline";
 import { Button } from "@material-ui/core";
 
-type ActionOptions = "edit" | "add";
+type ActionOptions = "edit" | "add" | "button";
 
 type HeaderWithActionProps = {
   title: string;
   actions?: Array<ActionOptions>;
   actionHandlers?: Array<() => void>;
-  buttonType: string;
 };
 
 const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   title,
   actions = [],
   actionHandlers = [],
-  buttonType
 }) => {
   const classes = useStyles();
 
@@ -31,7 +29,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
       {actions && (
         <div className={classes.actionArea}>
           {actions.map((action, index) =>
-            buttonType == "icon" ? (
+            action !== "button" ? (
               <IconButton onClick={actionHandlers[index]} key={index}>
                 {action == "edit" ? (
                   <EditIcon color="primary" />
@@ -46,7 +44,6 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
                 onClick={actionHandlers[index]}
                 key={index}
               >
-                {" "}
                 {buttonType}
               </Button>
             )

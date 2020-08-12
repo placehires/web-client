@@ -38,7 +38,6 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({
           title="Experiences"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
-          buttonType="icon"
         />
         <Grid container spacing={0}>
           {experiences.map((experience, index) => (

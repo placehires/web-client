@@ -38,7 +38,6 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
           title="Skills & Endorsement"
           actions={isCurrentUser && ["add", "edit"]}
           actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
-          buttonType="icon"
         />
         <Grid container direction="column" spacing={4}>
           <SkillCategory

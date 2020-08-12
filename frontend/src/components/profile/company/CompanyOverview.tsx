@@ -26,7 +26,6 @@ const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModi
           title="Overview"
           actions={canModify && ["edit"]}
           actionHandlers={[() => setOpenOverview(true)]}
-          buttonType="icon"
         />
         <Typography variant="subtitle1">{overview}</Typography>
         <SmallSection title="Website" body={website} link />

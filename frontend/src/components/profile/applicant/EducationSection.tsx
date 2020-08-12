@@ -49,7 +49,6 @@ const EducationSection: React.FC<EducationSectionProps> = ({
           title="Education"
           actions={isCurrentUser && ["add"]}
           actionHandlers={[() => setAddOpen(true)]}
-          buttonType="icon"
         />
         <Grid container spacing={0}>
           {education.map((edu, index) => (
