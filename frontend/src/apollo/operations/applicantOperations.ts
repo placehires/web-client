@@ -1,5 +1,5 @@
 import gql from "graphql-tag";
-import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS } from "../fragments";
+import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS, EDUCATION_FIELDS } from "../fragments";
 
 export const APPLICANT = gql`
   query Applicant($id: ID!) {
@@ -56,6 +56,42 @@ export const UPDATE_APPLICANT_EXPERIENCES = gql`
   }
 `;
 
+export const ADD_APPLICANT_EDUCATION = gql`
+  mutation AddApplicantEducation($educationFields: EducationInput!) {
+    addApplicantEducation(educationFields: $educationFields) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const UPDATE_APPLICANT_EDUCATION = gql`
+  mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
+    updateApplicantEducation(id: $id, educationFields: $educationFields) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const DELETE_APPLICANT_EDUCATION = gql`
+  mutation DeleteApplicantEducation($id: ID!) {
+    deleteApplicantEducation(id: $id) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const UPDATE_SEEKING_STATUS = gql`
+  mutation UpdateSeekingStatus($seeking: Boolean!) {
+    updateSeekingStatus(seeking: $seeking) {
+      id
+      seeking
+    }
+  }
+`;
+
 export const UPDATE_APPLICANT_PROJECTS = gql`
   mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
     updateApplicant(id: $id, projects: $projects) {
@@ -65,31 +101,6 @@ export const UPDATE_APPLICANT_PROJECTS = gql`
         link
         description
       }
-    }
-  }
-`;
-
-export const UPDATE_APPLICANT_EDUCATION = gql`
-  mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
-    updateApplicant(id: $id, education: $education) {
-      id
-      education {
-        institution
-        degree
-        startYear
-        endYear
-        field
-        grade
-      }
-    }
-  }
-`;
-
-export const UPDATE_SEEKING_STATUS = gql`
-  mutation UpdateSeekingStatus($seeking: Boolean!) {
-    updateSeekingStatus(seeking: $seeking) {
-      id
-      seeking
     }
   }
 `;
