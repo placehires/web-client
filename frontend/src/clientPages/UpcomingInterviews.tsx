@@ -1,96 +1,99 @@
-import React from "react";
-import { useQuery } from "@apollo/react-hooks";
-import { APPLICANT_APPLICATIONS } from "../apollo/operations/applicationOperations";
+import React, { useState, useEffect } from "react";
+import { useQuery, useMutation } from "@apollo/react-hooks";
+import { APPLICANT_APPLICATIONS, UPDATE_APPLICATION_STATUS } from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
-import { ApplicantApplicationsQuery } from "../generated/graphqlTypes";
+import { ApplicantApplicationsQuery, UpdateApplicationStatusMutation } from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
-import { Typography, Card, Avatar } from "@material-ui/core";
+import { Typography, Card, Avatar, IconButton } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { DateRange, Schedule, LocationOn, CheckBox, EventAvailable } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../styles/variables";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import { APPLICATION_STATUS_VALUES } from "../utils/constants";
 
-interface UpcomingInterviewsProps extends RouteComponentProps, AuthInjectedProps {}
+interface UpcomingInterviewsProps extends RouteComponentProps {}
 
 type InterviewCardProps = {
-  Interviewer: string;
-  Company: string;
-  Date: string;
-  Time: string;
-  Address: string;
+  interviewer: string;
+  company: string;
+  date: string;
+  time: string;
+  address: string;
+  position: string;
+  avatarURL: string;
+  id: string;
 };
 
-const INTERVIEW_DETAILS = [
-  {
-    Interviewer: "Max Jobs",
-    Company: "Compnay Name",
-    Date: "Thursday, 19 May",
-    Time: "10am - 12pm",
-    Address: "68 Corporate Drive, Scarborough"
-  },
-  {
-    Interviewer: "Max Jobs",
-    Company: "Compnay Name",
-    Date: "Thursday, 19 May",
-    Time: "10am - 12pm",
-    Address: "68 Corporate Drive, Scarborough"
-  }
-];
-
-const InterviewCard = (props: InterviewCardProps) => {
-  const classes = useStyles();
-
-  return (
-    <Card className={classes.card}>
-      <div className={classes.flexContainer}>
-        <div className={classes.flexInterviewer}>
-          <Avatar />
-          <Typography>{props.Interviewer}</Typography>
-          <Typography variant="caption">{props.Company}</Typography>
-        </div>
-        <div className={classes.flexDetails}>
-          <div className={classes.details}>
-            <DateRange color="primary" fontSize="small" className={classes.smallIcon} />
-            <Typography color="textSecondary">{props.Date}</Typography>
-          </div>
-          <div className={classes.details}>
-            <Schedule color="primary" fontSize="small" className={classes.smallIcon} />
-            <Typography color="textSecondary">{props.Time}</Typography>
-          </div>
-          <div className={classes.details}>
-            <LocationOn color="primary" fontSize="small" className={classes.smallIcon} />
-            <Typography noWrap color="textSecondary">
-              {props.Address}
-            </Typography>
-          </div>
-        </div>
-        <div className={classes.flexOptions}>
-          <div className={classes.details}>
-            <Typography color="textSecondary" className={classes.hiddenMdDown}>
-              Mark as completed
-            </Typography>
-            <CheckBox className={`${classes.green} ${classes.smallIcon}`} />
-          </div>
-          <div className={classes.details}>
-            <Typography color="textSecondary" className={classes.hiddenMdDown}>
-              Add to my calendar
-            </Typography>
-            <EventAvailable color="primary" className={classes.smallIcon} />
-          </div>
-        </div>
-      </div>
-    </Card>
-  );
-};
 
 const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
   const classes = useStyles();
-  const interviews = INTERVIEW_DETAILS;
   const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const [ updateApplicationStatus ] = useMutation<UpdateApplicationStatusMutation>(UPDATE_APPLICATION_STATUS);
+  const [atLeastOne, setAtLeastOne] = useState(false);
+
+
+  const InterviewCard = (props: InterviewCardProps) => {
+    const classes = useStyles();
+  
+    useEffect(() => {
+      setAtLeastOne(true)
+      
+    }, [])
+
+    const handleClick = () => {
+      updateApplicationStatus({variables: {id: props.id, status: APPLICATION_STATUS_VALUES.INTERVIEWED}})
+    }
+
+    return (
+      <Card className={classes.card}>
+        <Typography variant='h6' gutterBottom>{props.position}</Typography>
+        <div className={classes.flexContainer}>
+          <div className={classes.flexInterviewer}>
+            <Avatar src={props.avatarURL}/>
+            <Typography>{props.interviewer}</Typography>
+            <Typography variant="caption">{props.company}</Typography>
+          </div>
+          <div className={classes.flexDetails}>
+            <div className={classes.details}>
+              <DateRange color="primary" fontSize="small" className={classes.smallIcon} />
+              <Typography color="textSecondary">{props.date}</Typography>
+            </div>
+            <div className={classes.details}>
+              <Schedule color="primary" fontSize="small" className={classes.smallIcon} />
+              <Typography color="textSecondary">{props.time}</Typography>
+            </div>
+            <div className={classes.details}>
+              <LocationOn color="primary" fontSize="small" className={classes.smallIcon} />
+              <Typography noWrap color="textSecondary">
+                {props.address}
+              </Typography>
+            </div>
+          </div>
+          <div className={classes.flexOptions}>
+            <div className={classes.details}>
+              <Typography color="textSecondary" className={classes.hiddenMdDown}>
+                Mark as completed
+              </Typography>
+              <IconButton size='small' onClick={handleClick}>
+                <CheckBox className={`${classes.green} ${classes.smallIcon}`} />
+              </IconButton>
+            </div>
+            <div className={classes.details}>
+              <Typography color="textSecondary" className={classes.hiddenMdDown}>
+                Add to my calendar
+              </Typography>
+              <IconButton size='small'>
+                <EventAvailable color="primary" className={classes.smallIcon} />
+              </IconButton>
+            </div>
+          </div>
+        </div>
+      </Card>
+    );
+  };
+
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
-  console.log(data);
 
   return (
     <div className={classes.main}>
@@ -99,29 +102,31 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
       </Typography>
       <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
 
-      {/* {
+      {
         data.applicantApplications.map((application) => (
-          <InterviewCard 
-            key={application.id}
-            Interviewer="noName"  
-            Company={application.job.company}
-            Date={}
-            Time={}
-            Address={application.job.location}
-             />
+          application.status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ? 
+            <InterviewCard 
+              key={application.id}
+              id={application.id}
+              interviewer="Interviewer Name"  
+              avatarURL={application.job.company.avatarURL}
+              company={application.job.company.name}
+              position={application.job.position}
+              date="DATE_HERE"
+              time="INTERVIEW_TIME_HERE"
+              address={application.job.location}
+            />
+          :
+            ''
         )) 
-      } */}
+      }
 
-      {interviews.map((interview, index) => (
-        <InterviewCard
-          key={index}
-          Interviewer={interview.Interviewer}
-          Company={interview.Company}
-          Date={interview.Date}
-          Time={interview.Time}
-          Address={interview.Address}
-        />
-      ))}
+      {
+        !atLeastOne ? 
+          <h2>You have no interviews</h2>
+        : ''
+      }
+
     </div>
   );
 };
@@ -147,7 +152,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     color: theme.palette.success.main
   },
   details: {
-    display: "flex"
+    display: "flex",
+    alignItems: "center"
   },
   flexContainer: {
     display: "flex",
@@ -174,4 +180,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default withAuthentication(UpcomingInterviews);
+export default UpcomingInterviews;
