@@ -1,11 +1,98 @@
 import React from "react";
 import { RouteComponentProps } from "@reach/router";
-import { Typography, Card, Grid, Button, Avatar, Container } from "@material-ui/core";
+import { Typography, Card, Grid, Button, Avatar, Hidden, Menu, MenuItem, ListItemIcon } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { BusinessCenter, RecordVoiceOver, Facebook, Instagram, MailOutline } from "@material-ui/icons";
+import { BusinessCenter, RecordVoiceOver, Help, ExpandMore, Block, EventAvailable, ChatBubbleOutline } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../styles/variables";
+import BoxLayout from "../components/BoxLayout"
+import Image from "../images/purple-spectrum.jpg"
 
 type DashboardProps = RouteComponentProps;
+
+
+const JobCard = () => {
+  const classes = useStyles();
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <Card className={classes.jobCard}>
+      <div className={classes.flexCenter}>
+        <Help />
+        <Avatar />
+      </div>
+      <div>
+        <Typography variant='h6'>
+          Bar Burrito
+        </Typography>
+        <Typography variant='subtitle2'>
+          Mexican
+        </Typography>
+      </div>
+      <div>
+        <Typography variant='h6'>
+          Dishwasher
+        </Typography>
+        <Typography variant='subtitle2'>
+          Position
+        </Typography>
+      </div>
+      <div>
+        <Typography variant='h6'>
+          Internship
+        </Typography>
+        <Typography variant='subtitle2'>
+          Experience Type
+        </Typography>
+      </div>
+      <Button variant='contained' color='primary' onClick={handleClick}>
+        Action <ExpandMore />
+      </Button>
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={handleClose}
+        getContentAnchorEl={null}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'center',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'center',
+        }}
+      >
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <Block color='primary'/>
+          </ListItemIcon>
+          Cancel Match
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <EventAvailable color='primary'/>
+          </ListItemIcon>
+          Schedule Interview
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <ChatBubbleOutline color='primary'/>
+          </ListItemIcon>
+          Message
+        </MenuItem>
+      </Menu>
+    </Card>
+  )
+}
+
+
 
 const Dashboard: React.FC<DashboardProps> = () => {
   const classes = useStyles();
@@ -13,73 +100,76 @@ const Dashboard: React.FC<DashboardProps> = () => {
   return (
     <div className={classes.main}>
       <Card square className={classes.topCard}>
-        <Avatar className={classes.avatar}/>
-        <div>
-          <Typography variant='h4' color='inherit'> 
-            Welcome John, 
-          </Typography>
-          <Typography variant='h4'>
-            You have a new match today.
-          </Typography>
-          <Typography variant='body1'>
-            I am a third year cook student at Centennial College.
-          </Typography>
-        </div>
-        <div>
-          <Facebook />
-          <Instagram />
-          <MailOutline />
-          <Button variant='contained' color='primary'>
-            Message
-          </Button>
+        <div className={classes.topCardFlexBox}>
+          <Avatar className={classes.avatar}/>
+          <div>
+            <Typography variant='h4' color='inherit'> 
+              Welcome John,<br/>
+              You have a new match today.
+            </Typography>
+            <Typography variant='body1'>
+              I am a third year cook student at Centennial College.
+            </Typography>
+          </div>
         </div>
       </Card>
-      <Grid container spacing={3} className={classes.grid}>
+      <Grid container spacing={3} className={classes.grid} justify='flex-end'>
         <Grid item xs={12}>
-          <Card className={classes.card2}>
-            <div>
-              <Typography variant="h6">Matching Application</Typography>
-              <Typography variant="body1" color="textSecondary" className={classes.hiddenMdDown}>
-                Complete the application for acccurate matchings. By fulfilling one application, you
-                can get matched with others.
-              </Typography>
+          <BoxLayout>
+            <div  className={classes.matchingApplication}>
+              <div>
+                <Typography variant="h6">Matching Application</Typography>
+                <Typography variant="body1" color="textSecondary">
+                  <Hidden mdDown>Complete the application for acccurate matchings. By fulfilling one <br/>
+                  application, you can get matched with others. </Hidden>
+                </Typography>
+              </div>
+              <Button variant="contained" color="primary">
+                <Typography noWrap>Resume </Typography>
+              </Button>
             </div>
-            <Button variant="contained" color="primary" className={classes.button}>
-              Resume
-            </Button>
-          </Card>
+          </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <Card className={classes.card}>
-            <BusinessCenter color='primary' className={classes.icon}/>
-            <div>
-              <Typography variant="h6">3 New Matches</Typography>
-              <Typography variant="body1" color="textSecondary" className={classes.hiddenMdDown}>
-                Number of jobs you have matched with.
-              </Typography>
+          <BoxLayout>
+            <div className={classes.flexCenter}>
+              <BusinessCenter color='primary' className={classes.icon}/>
+              <div>
+                <Typography variant="h6">3 New Matches</Typography>
+                <Typography variant="body1" color="textSecondary">
+                  <Hidden mdDown>Jobs you have matched with.</Hidden>
+                </Typography>
+              </div>
             </div>
-          </Card>
+          </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <Card className={classes.card}>
-            <RecordVoiceOver color='primary' className={classes.icon} />
-            <div>
-              <Typography variant="h6">4 Upcoming Interviews</Typography>
-              <Typography variant="body1" color="textSecondary" className={classes.hiddenMdDown}>
-                Check your schedule.
-              </Typography>
+          <BoxLayout>
+            <div className={classes.flexCenter}>
+              <RecordVoiceOver color='primary' className={classes.icon} />
+              <div>
+                <Typography variant="h6">4 Upcoming Interviews</Typography>
+                <Typography variant="body1" color="textSecondary">
+                  <Hidden mdDown>Check your schedule.</Hidden>
+                </Typography>
+              </div>
             </div>
-          </Card>
+          </BoxLayout>
         </Grid>
         <Grid item xs={12}>
-          <Card className={classes.card}>
+          <BoxLayout>
             <div>
               <Typography variant="h6">Jobs You Have Matched With</Typography>
               <Typography variant="body1" color="textSecondary">
                 Private to you.
               </Typography>
+              <JobCard />
+              <JobCard />
+              <JobCard />
+              <JobCard />
+              <JobCard />
             </div>
-          </Card>
+          </BoxLayout>
         </Grid>
       </Grid>
     </div>
@@ -88,51 +178,54 @@ const Dashboard: React.FC<DashboardProps> = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   main: {
-    padding: theme.spacing(LAYOUT_PADDING),
-  },
-  hiddenMdDown: {
-    [theme.breakpoints.down("md")]: {
-      display: "none"
-    }
+    
   },
   topCard: {
-    display: "flex",
-    padding: theme.spacing(LAYOUT_PADDING),
-    justifyContent: 'center',
-    alignItems: "center",
+    backgroundImage: `url(${Image})`,
+    backgroundSize: 'cover',
     backgroundColor: 'purple',
+    padding: theme.spacing(LAYOUT_PADDING),
+    // There's probably a better solution than hard coding -25px
+    marginTop: '-25px',
     color: '#FFFFFF',
-    position: 'absolute',
-    left: '0px',
-    top: '0px',
-    width: '100%',
-    marginTop: '64px'
+    width: '100vw',
+    marginLeft: 'calc(-50vw + 50%)'
+  },
+  topCardFlexBox: {
+    display: "flex",
+    margin: 'auto auto',
+    alignItems: "center",
+    maxWidth: theme.breakpoints.values.md
   },
   grid: {
-    marginTop: '180px'
+    margin: `${theme.spacing(LAYOUT_PADDING)} auto`,
+    maxWidth: theme.breakpoints.values.md,
   },
   avatar: {
-    margin: theme.spacing(LAYOUT_PADDING),
+    marginRight: theme.spacing(LAYOUT_PADDING),
     width: theme.spacing(15),
-    height: theme.spacing(15),
+    height: theme.spacing(15)
   },
-  button: {
-    margin: theme.spacing(LAYOUT_PADDING)
-  },
-  card: {
+  matchingApplication: {
     display: "flex",
-    padding: theme.spacing(LAYOUT_PADDING),
-    alignItems: "center"
-  },
-  card2: {
-    display: "flex",
-    padding: theme.spacing(LAYOUT_PADDING),
     alignItems: "center",
+    justifyContent: 'space-between'
+  },
+  flexCenter: {
+    display: "flex",
+    alignItems: "center",
+  },
+  jobCard: {
+    width: '100%',
+    display: 'flex',
     justifyContent: 'space-between',
+    padding: theme.spacing(LAYOUT_PADDING),
+    alignItems: 'center',
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
   icon: {
     fontSize: '400%',
-    marginRight: theme.spacing(LAYOUT_PADDING),
+    marginRight: theme.spacing(LAYOUT_PADDING)
   }
 }));
 
