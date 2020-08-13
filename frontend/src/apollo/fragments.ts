@@ -24,6 +24,16 @@ export const EDUCATION_FIELDS = gql`
   }
 `;
 
+export const EXPERIENCE_FIELDS = gql`
+  fragment experienceFields on Experience {
+    id
+    companyName
+    description
+    startDate
+    endDate
+  }
+`;
+
 export const APPLICANT_FIELDS = gql`
   fragment applicantFields on Applicant {
     ...applicantIntroFields
@@ -34,15 +44,12 @@ export const APPLICANT_FIELDS = gql`
       ...educationFields
     }
     experience {
-      id
-      companyName
-      description
-      startDate
-      endDate
+      ...experienceFields
     }
   }
   ${APPLICANT_INTRO_FIELDS}
   ${EDUCATION_FIELDS}
+  ${EXPERIENCE_FIELDS}
 `;
 
 export const COMPANY_FIELDS = gql`

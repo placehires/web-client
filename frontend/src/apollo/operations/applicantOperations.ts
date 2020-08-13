@@ -1,5 +1,5 @@
 import gql from "graphql-tag";
-import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS, EDUCATION_FIELDS } from "../fragments";
+import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS, EDUCATION_FIELDS, EXPERIENCE_FIELDS } from "../fragments";
 
 export const APPLICANT = gql`
   query Applicant($id: ID!) {
@@ -43,17 +43,21 @@ export const UPDATE_APPLICANT_SKILLS = gql`
 `;
 
 export const UPDATE_APPLICANT_EXPERIENCES = gql`
-  mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
-    updateApplicant(id: $id, experience: $experience) {
-      id
-      experience {
-        companyName
-        startDate
-        endDate
-        description
-      }
+  mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
+    updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
+      ...experienceFields
     }
   }
+  ${EXPERIENCE_FIELDS}
+`;
+
+export const DELETE_APPLICANT_EXPERIENCES = gql`
+  mutation DeleteApplicantExperience($id: ID!) {
+    deleteApplicantExperience(id: $id) {
+      ...experienceFields
+    }
+  }
+  ${EXPERIENCE_FIELDS}
 `;
 
 export const ADD_APPLICANT_EDUCATION = gql`
@@ -81,6 +85,15 @@ export const DELETE_APPLICANT_EDUCATION = gql`
     }
   }
   ${EDUCATION_FIELDS}
+`;
+
+export const ADD_APPLICANT_EXPERIENCE = gql`
+  mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
+    addApplicantExperience(experienceFields: $experienceFields) {
+      ...experienceFields
+    }
+  }
+  ${EXPERIENCE_FIELDS}
 `;
 
 export const UPDATE_SEEKING_STATUS = gql`
