@@ -4,10 +4,11 @@ import { Typography, Card, Grid, Button, Avatar, Hidden, Menu, MenuItem, ListIte
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { BusinessCenter, RecordVoiceOver, Help, ExpandMore, Block, EventAvailable, ChatBubbleOutline } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../styles/variables";
-import BoxLayout from "../components/BoxLayout"
-import Image from "../images/purple-spectrum.jpg"
+import BoxLayout from "../components/BoxLayout";
+import Image from "../images/purple-spectrum.jpg";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
-type DashboardProps = RouteComponentProps;
+interface DashboardProps extends RouteComponentProps, AuthInjectedProps {}
 
 
 const JobCard = () => {
@@ -94,17 +95,17 @@ const JobCard = () => {
 
 
 
-const Dashboard: React.FC<DashboardProps> = () => {
+const Dashboard: React.FC<DashboardProps> = ({ user }) => {
   const classes = useStyles();
 
   return (
     <div className={classes.main}>
       <Card square className={classes.topCard}>
         <div className={classes.topCardFlexBox}>
-          <Avatar className={classes.avatar}/>
+          <Avatar className={classes.avatar} src={user.photoURL}/>
           <div>
             <Typography variant='h4' color='inherit'> 
-              Welcome John,<br/>
+              Welcome {user.displayName},<br/>
               You have a new match today.
             </Typography>
             <Typography variant='body1'>
@@ -229,4 +230,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default Dashboard;
+export default withAuthentication(Dashboard);
