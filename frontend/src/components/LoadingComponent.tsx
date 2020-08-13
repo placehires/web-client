@@ -1,6 +1,6 @@
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
-import styled from "styled-components";
+import { styled } from "@material-ui/core/styles";
 
 type LoadingComponentProps = {
   size?: number;
@@ -16,10 +16,10 @@ const LoadingComponent: React.FC<LoadingComponentProps> = ({ css = "", color = "
   );
 };
 
-const LoaderWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 100%;
-`;
+const LoaderWrapper = styled("div")({
+  display: "flex",
+  justifyContent: "center",
+  width: "100%"
+});
 
 export default LoadingComponent;

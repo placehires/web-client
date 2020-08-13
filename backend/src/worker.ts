@@ -1,4 +1,4 @@
-require("dotenv").config()
+require("dotenv").config();
 import throng from "throng";
 import mongoose from "mongoose";
 import Queue from "bull";
@@ -9,10 +9,15 @@ const { REDIS_URL, NUM_WORKERS, ATLAS_URI } = process.env;
 
 const start = () => {
   // connect to MongoDB Atlas
-  mongoose.connect(ATLAS_URI,
-    { useUnifiedTopology: true, useNewUrlParser: true, useCreateIndex: true, useFindAndModify: false })
+  mongoose
+    .connect(ATLAS_URI, {
+      useUnifiedTopology: true,
+      useNewUrlParser: true,
+      useCreateIndex: true,
+      useFindAndModify: false
+    })
     .then(() => console.log("MongoDB connection established"))
-    .catch(err => console.error(err));
+    .catch((err) => console.error(err));
   // set up job queue for background jobs, includes match applicants, notify recruiter
   const jobQueue = new Queue(BACKGROUND_WORK, REDIS_URL);
   jobQueue.process(MATCH_APPLICANTS, async (job, done) => {

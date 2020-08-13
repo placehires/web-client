@@ -1,9 +1,7 @@
 import React from "react";
-import Typography from "@material-ui/core/Typography";
-import Avatar from "@material-ui/core/Avatar";
-import NotificationsIcon from "@material-ui/icons/Notifications";
-import Paper from "@material-ui/core/Paper";
-import styled from "styled-components";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Typography, Avatar, Paper } from "@material-ui/core";
+import { Notifications } from "@material-ui/icons";
 
 type NotificationPopupProps = {
   message: string;
@@ -12,66 +10,62 @@ type NotificationPopupProps = {
 };
 
 const NotificationPopup: React.FC<NotificationPopupProps> = ({ message, photoURL, onClick }) => {
+  const classes = useStyles();
+
   return (
-    <PaperWrapper variant="outlined" onClick={onClick}>
-      <Title>New Notification</Title>
-      <CloseButton>&times;</CloseButton>
-      <Body>
-        <Image src={photoURL}>
-          <NotificationsIcon />
-        </Image>
-        <ContentWrapper>
-          <MainText variant="body2">{message}</MainText>
+    <Paper variant="outlined" onClick={onClick} className={classes.paperWrapper}>
+      <Typography variant="subtitle2">New Notification</Typography>
+      <div className={classes.closeButton}>&times;</div>
+      <div className={classes.body}>
+        <Avatar src={photoURL} className={classes.image}>
+          <Notifications />
+        </Avatar>
+        <div className={classes.contentWrapper}>
+          <Typography variant="body2" className={classes.mainText}>
+            {message}
+          </Typography>
           <Typography variant="body2" color="primary">
             a few seconds ago
           </Typography>
-        </ContentWrapper>
-      </Body>
-    </PaperWrapper>
+        </div>
+      </div>
+    </Paper>
   );
 };
 
-const PaperWrapper = styled(Paper)`
-  display: flex;
-  flex-direction: column;
-  padding: 4px 8px;
-  width: 100%;
-`;
-
-const Title = styled.div`
-  font-weight: 700;
-  font-size: 14px;
-`;
-
-const CloseButton = styled.div`
-  position: absolute;
-  font-size: 12px;
-  width: 18px;
-  height: 18px;
-  top: 10px;
-  right: 5px;
-`;
-
-const Body = styled.div`
-  display: flex;
-  margin: 5px 0;
-  align-items: center;
-`;
-
-const Image = styled(Avatar)`
-  width: 45px;
-  height: 45px;
-  margin-right: 6px;
-`;
-
-const ContentWrapper = styled.div`
-  max-height: 76px;
-`;
-
-const MainText = styled(Typography)`
-  max-height: 57px;
-  overflow: hidden;
-  margin-bottom: 2px;
-`;
+const useStyles = makeStyles((theme: Theme) => ({
+  paperWrapper: {
+    display: "flex",
+    flexDirection: "column",
+    padding: theme.spacing(0.5, 1),
+    width: "100%"
+  },
+  closeButton: {
+    position: "absolute",
+    fontSize: 12,
+    width: 18,
+    height: 18,
+    top: 10,
+    right: 5
+  },
+  body: {
+    display: "flex",
+    margin: "5px 0",
+    alignItems: "center"
+  },
+  image: {
+    width: 45,
+    height: 45,
+    marginRight: 6
+  },
+  contentWrapper: {
+    maxHeight: 76
+  },
+  mainText: {
+    maxHeight: 57,
+    overflow: "hidden",
+    marginBottom: 2
+  }
+}));
 
 export default NotificationPopup;

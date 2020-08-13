@@ -3,9 +3,9 @@ import * as userService from "../services/user-service";
 import Applicant from "../models/applicant";
 import Recruiter from "../models/recruiter";
 import Company from "../models/company";
-import { isAuthenticated } from "../middleware/auth-middleware";
+import { isAuthenticated, checkHasOneOfRoles } from "../middleware/auth-middleware";
 import { bodyCheck } from "../middleware/validation-middleware";
-import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
+import { FIREBASE_ERROR_DIC, APPLICANT_ROLE, RECRUITER_ROLE, ADMIN_ROLE } from "../utils/constants";
 import { getFirstName, getLastName } from "../utils/utils";
 
 const router = AsyncRouter();
@@ -46,7 +46,11 @@ router.post("/applicants/profile", bodyCheck(["uid"]), async (req, res) => {
     const firstName = getFirstName(displayName);
     const [, profile] = await Promise.all([
       userService.setRole(uid, APPLICANT_ROLE),
-      new Applicant({ _id: uid, firstName, lastName: getLastName(displayName) }).save()
+      new Applicant({
+        _id: uid,
+        firstName,
+        lastName: getLastName(displayName)
+      }).save()
     ]);
     if (!emailVerified) userService.sendEmailVerification(email, firstName);
     res.send(profile);
@@ -70,7 +74,10 @@ router.post(
         `${firstName} ${lastName}`,
         RECRUITER_ROLE
       );
-      const newCompany = await new Company({ name: companyName, companySize }).save();
+      const newCompany = await new Company({
+        name: companyName,
+        companySize
+      }).save();
       await new Recruiter({
         _id: newUser.uid,
         firstName,
@@ -92,6 +99,7 @@ router.post(
   }
 );
 
+// password reset
 router.post("/sendResetPassword", async (req, res) => {
   const { email } = req.body;
   try {
@@ -106,9 +114,29 @@ router.post("/sendResetPassword", async (req, res) => {
 
 router.use(isAuthenticated);
 
+// email verification
 router.post("/sendEmailVerification", (req, res) => {
   const { email, firstName } = req.user;
-  userService.sendEmailVerification(email, firstName).then(() => res.end());
+  userService.sendEmailVerification(email, firstName).then(res.end);
 });
+
+// admin signup
+router.post(
+  "/admins/signup",
+  bodyCheck(["email", "password", "displayName"]),
+  checkHasOneOfRoles([ADMIN_ROLE]),
+  async (req, res) => {
+    const { email, password, displayName } = req.body;
+    try {
+      const newUser = await userService.createUser(email, password, displayName, ADMIN_ROLE);
+      res.send(newUser);
+      userService.sendEmailVerification(email, displayName);
+    } catch (err) {
+      if (err.code in FIREBASE_ERROR_DIC) res.status(FIREBASE_ERROR_DIC[err.code]).send(err);
+      else if (err.name === "ValidationError") res.boom.badRequest(err.message);
+      else res.boom.internal();
+    }
+  }
+);
 
 export default router;

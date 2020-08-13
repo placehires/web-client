@@ -1,4 +1,6 @@
 import { NextFunction, Request, Response } from "express";
+import { User } from "user";
+import { ForbiddenError } from "apollo-server-express";
 import { verifyToken } from "../services/user-service";
 
 // force https, and force all traffic to go through custom domain as opposed to
@@ -25,4 +27,14 @@ export const isAuthenticated = async (req: Request, res: Response, next: NextFun
   } catch (_) {
     res.boom.unauthorized();
   }
+};
+
+// check if user has one of the given roles
+export const checkHasOneOfRoles = (roles: string[]) => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (!req.user) return res.boom.unauthorized();
+    const { role } = req.user;
+    if (!role || !roles.includes(role)) res.boom.forbidden();
+    else next();
+  };
 };

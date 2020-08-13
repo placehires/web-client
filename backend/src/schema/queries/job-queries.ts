@@ -1,7 +1,7 @@
 import { GraphQLNonNull, GraphQLID, GraphQLList } from "graphql";
 import Job from "../../models/job";
 import JobType from "../types/job-type";
-import { checkHasOneOfRoles } from "../errors";
+import { checkUserHasOneOfRoles } from "../errors";
 import { RECRUITER_ROLE } from "../../utils/constants";
 
 const jobQueries = {
@@ -19,10 +19,8 @@ const jobQueries = {
   recruiterJobs: {
     type: GraphQLList(JobType),
     resolve: (parent, args, { user }) => {
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
-      return Job.find({ recruiterId: user.uid })
-        .sort({ _id: -1 })
-        .limit(20);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
+      return Job.find({ recruiterId: user.uid }).sort({ _id: -1 }).limit(20);
     }
   }
 };
