@@ -12,25 +12,17 @@ import FiberManualRecordIcon from "@material-ui/icons/FiberManualRecord";
 import AccessTimeIcon from "@material-ui/icons/AccessTime";
 import EditIcon from "@material-ui/icons/Edit";
 import { display } from "@material-ui/system";
+import SectionWithHoverEdit from "../../SectionWithHoverEdit";
 
 type EducationSectionProps = {
   education: Education[];
   isCurrentUser?: boolean;
-  updateEducation: (
-    education: Education[]
-  ) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
-  loading: boolean;
 };
 
-const EducationSection: React.FC<EducationSectionProps> = ({
-  education,
-  isCurrentUser,
-  updateEducation,
-  loading
-}) => {
+const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurrentUser }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const [targetEducation, setTargetEducation] = useState(education[0]);
+  const [educationToUpdate, setEducationToUpdate] = useState(education[0]);
   const [editButtonHidden, setEditButtonHidden] = React.useState(true);
 
   const classes = useStyles();
@@ -50,11 +42,17 @@ const EducationSection: React.FC<EducationSectionProps> = ({
           actions={isCurrentUser && ["add"]}
           actionHandlers={[() => setAddOpen(true)]}
         />
-        <Grid container spacing={0}>
-          {education.map((edu, index) => (
-            <Grid container spacing={0} key={index}>
+        {education.map((edu, index) => (
+          <SectionWithHoverEdit
+            key={index}
+            onIconClick={() => {
+              setEducationToUpdate(edu);
+              setEditOpen(true);
+            }}
+          >
+            <Grid container spacing={0}>
               <Grid item xs={2}>
-                <Avatar className={classes.avatar}/>
+                <Avatar className={classes.avatar} />
               </Grid>
               <Grid item container spacing={0} xs={9}>
                 <Grid item xs={12} sm={7}>
@@ -85,41 +83,18 @@ const EducationSection: React.FC<EducationSectionProps> = ({
                   ) : null}
                 </Grid>
               </Grid>
-              <Grid
-                item
-                xs={1}
-                className={classes.editIcon}
-                onMouseEnter={handleMouseOver}
-                onMouseLeave={handleMouseLeave}
-              >
-                <IconButton
-                  onClick={() => {
-                    setEditOpen(true);
-                    setTargetEducation(edu);
-                  }}
-                >
-                  <EditIcon color="primary" />
-                </IconButton>
-              </Grid>
             </Grid>
-          ))}
-        </Grid>
+          </SectionWithHoverEdit>
+        ))}
       </BoxLayout>
-      <EducationAddModal
-        existingEducation={education}
-        open={addOpen}
-        setOpen={setAddOpen}
-        onSave={updateEducation}
-        loading={loading}
-      />
-      <EducationEditModal
-        defaultEducation={education}
-        open={editOpen}
-        setOpen={setEditOpen}
-        onSave={updateEducation}
-        loading={loading}
-        targetEdu={targetEducation}
-      />
+      <EducationAddModal open={addOpen} onClose={() => setAddOpen(false)} />
+      {educationToUpdate && (
+        <EducationEditModal
+          defaultEducation={educationToUpdate}
+          open={editOpen}
+          onClose={() => setEditOpen(false)}
+        />
+      )}
     </>
   );
 };
