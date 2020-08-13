@@ -11,37 +11,52 @@ import { GraphQLURL } from "graphql-scalars";
 import { getUser } from "../../services/user-service";
 import { GraphQLDate } from "graphql-scalars";
 
-const ExperienceType = new GraphQLObjectType({
+export const experienceFields = {
+  companyName: { type: GraphQLNonNull(GraphQLString) },
+  description: { type: GraphQLNonNull(GraphQLString) },
+  startDate: { type: GraphQLNonNull(GraphQLDate) },
+  endDate: { type: GraphQLDate }
+};
+
+export const ExperienceType = new GraphQLObjectType({
   name: "Experience",
   description: "Work experience details",
   fields: () => ({
-    companyName: { type: GraphQLNonNull(GraphQLString) },
-    description: { type: GraphQLNonNull(GraphQLString) },
-    startDate: { type: GraphQLNonNull(GraphQLDate) },
-    endDate: { type: GraphQLDate }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...experienceFields
   })
 });
 
-const ProjectType = new GraphQLObjectType({
+export const projectFieldsTypes = {
+  name: { type: GraphQLString },
+  description: { type: GraphQLString },
+  link: { type: GraphQLURL }
+};
+
+export const ProjectType = new GraphQLObjectType({
   name: "Project",
   description: "Project details",
   fields: () => ({
-    name: { type: GraphQLString },
-    description: { type: GraphQLString },
-    link: { type: GraphQLURL }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...projectFieldsTypes
   })
 });
 
-const EducationType = new GraphQLObjectType({
+export const educationFieldsTypes = {
+  institution: { type: GraphQLNonNull(GraphQLString) },
+  degree: { type: GraphQLNonNull(GraphQLString) },
+  startYear: { type: GraphQLNonNull(GraphQLInt) },
+  endYear: { type: GraphQLNonNull(GraphQLInt) },
+  field: { type: GraphQLNonNull(GraphQLString) },
+  grade: { type: GraphQLString }
+};
+
+export const EducationType = new GraphQLObjectType({
   name: "Education",
   description: "Education details",
   fields: () => ({
-    institution: { type: GraphQLNonNull(GraphQLString) },
-    degree: { type: GraphQLNonNull(GraphQLString) },
-    startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) },
-    grade: { type: GraphQLNonNull(GraphQLString) },
-    field: { type: GraphQLNonNull(GraphQLString) }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...educationFieldsTypes
   })
 });
 
