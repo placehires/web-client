@@ -6,7 +6,7 @@ import DialogTitle from "@material-ui/core/DialogTitle";
 import { Grid, TextField } from "@material-ui/core";
 import DialogContent from "@material-ui/core/DialogContent";
 import Box from "@material-ui/core/Box";
-import ModalActions from "../../ModalActions";
+import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
 
 type ExperiencesAddModalProps = {
@@ -53,15 +53,15 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
     return false;
   };
 
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleUpdate = (e?: React.FormEvent<HTMLFormElement>) => {
+    if (e) e.preventDefault();
     if (!inputErrors()) {
-      const newExperience: Experience = {
+      const newExperience = {
         companyName,
         startDate: new Date(startDate),
         endDate: new Date(endDate),
         description
-      };
+      } as Experience;
       onSave([...existingExperiences, newExperience]).then(() => {
         handleClose();
         setCompanyName("");
@@ -119,11 +119,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
           </Grid>
           <Box className={classes.experiences}>{error}</Box>
         </DialogContent>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleClose}
-          loading={loading}
-        />
+        <DialogSaveDeleteActions onSave={handleUpdate} loadingSave={loading} />
       </form>
     </Dialog>
   );

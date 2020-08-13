@@ -25,18 +25,18 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
 }) => {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const softSkills = [];
-  const hardSkills = [];
-  const otherSkills = [];
-  skills.map((skill) =>{
-    if (SKILL_MAPPING[skill] == "SOFTSKILL"){
+  const softSkills: string[] = [];
+  const hardSkills: string[] = [];
+  const otherSkills: string[] = [];
+  skills.forEach((skill) => {
+    if (SKILL_MAPPING[skill] == "SOFTSKILL") {
       softSkills.push(skill);
-    }else if(SKILL_MAPPING[skill] == "HARDSKILL") {
+    } else if (SKILL_MAPPING[skill] == "HARDSKILL") {
       hardSkills.push(skill);
-    }else{
+    } else {
       otherSkills.push(skill);
     }
-  })
+  });
 
   return (
     <>
@@ -67,14 +67,14 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
       <SkillsAddModal
         existingSkills={skills}
         open={addOpen}
-        setOpen={setAddOpen}
+        onClose={() => setAddOpen(false)}
         onSave={updateSkills}
         loading={loading}
       />
       <SkillsEditModal
         defaultSkills={skills}
         open={editOpen}
-        setOpen={setEditOpen}
+        onClose={() => setEditOpen(false)}
         onSave={updateSkills}
         loading={loading}
       />

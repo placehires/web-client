@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
 import { TextField } from "@material-ui/core";
-import Dialog from "@material-ui/core/Dialog";
-import DialogContent from "@material-ui/core/DialogContent";
-import DialogTitle from "@material-ui/core/DialogTitle";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
-import ModalActions from "../ModalActions";
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
 import { RECRUITER_ROLE } from "../../utils/constants";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
@@ -15,6 +11,7 @@ import {
   UpdateRecruiterMutation,
   UpdateRecruiterMutationVariables
 } from "../../generated/graphqlTypes";
+import ItemOperationDialog from "../ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {
   defaultValues: any;
@@ -35,8 +32,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
   const loading = aLoading || rLoading;
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleUpdate = async () => {
     const variables = {
       id: defaultValues.id,
       summary
@@ -47,25 +43,25 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit About</DialogTitle>
-        <DialogContent>
-          <TextField
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-            name="summary"
-            variant="outlined"
-            required
-            fullWidth
-            label="Summary"
-            multiline
-            rows={4}
-          />
-        </DialogContent>
-        <ModalActions handleClose={handleClose} loading={loading} />
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleClose}
+      title="Edit About"
+      onSave={handleUpdate}
+      loadingSave={loading}
+    >
+      <TextField
+        value={summary}
+        onChange={(e) => setSummary(e.target.value)}
+        name="summary"
+        variant="outlined"
+        required
+        fullWidth
+        label="Summary"
+        multiline
+        rows={4}
+      />
+    </ItemOperationDialog>
   );
 };
 

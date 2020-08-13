@@ -6,7 +6,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
-import ModalActions from "../../ModalActions";
+import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
 
 type ExperiencesEditModalProps = {
@@ -68,11 +68,11 @@ const ExperiencesEditModal: React.FC<ExperiencesEditModalProps> = ({
             </div>
           ))}
         </div>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleCancel}
-          loading={loading}
-        />
+        {/*<DialogSaveDeleteActions*/}
+        {/*  customClass={classes.modalActions}*/}
+        {/*  handleClose={handleCancel}*/}
+        {/*  loading={loading}*/}
+        {/*/>*/}
       </form>
     </Dialog>
   );
