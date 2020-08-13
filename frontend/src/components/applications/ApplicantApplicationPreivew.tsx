@@ -57,7 +57,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await removeApplication({
       variables: { id },
       update: (cache) => {
-        updateCacheAfterDelete(cache, APPLICANT_APPLICATIONS, "applicantApplications", id);
+        updateCacheAfterDelete(cache, APPLICANT_APPLICATIONS, id);
       }
     });
   };

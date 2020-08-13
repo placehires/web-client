@@ -29,7 +29,6 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
     <BoxLayout>
       <Typography variant="h5">Complete Your Profile</Typography>
       <Typography variant="subtitle2" className={classes.subtitle}>
-        {" "}
         Help recruiter get to know you better by completing your profile details{" "}
       </Typography>
       {/* TODO: the value should be dynamic*/}
@@ -56,14 +55,14 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
   );
 };
 
-type IncomplelteSectionProps = {
+type IncompleteSectionProps = {
   icon: React.ReactNode;
   description: string;
   button?: React.ReactNode;
   title: string;
 };
 
-const IncompleteSection: React.FC<IncomplelteSectionProps> = ({
+const IncompleteSection: React.FC<IncompleteSectionProps> = ({
   icon,
   description,
   button,
@@ -76,7 +75,6 @@ const IncompleteSection: React.FC<IncomplelteSectionProps> = ({
       <Grid item container direction="column">
         <Grid item>
           <Typography variant="subtitle1">
-            {" "}
             <strong> {title} </strong>
           </Typography>
         </Grid>

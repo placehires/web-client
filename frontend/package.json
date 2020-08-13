@@ -50,6 +50,7 @@
     "axios": "^0.19.2",
     "babel-plugin-import": "^1.13.0",
     "babel-preset-gatsby": "^0.4.12",
+    "classnames": "^2.2.6",
     "eslint": "^6.8.0",
     "eslint-config-prettier": "^6.11.0",
     "eslint-plugin-prettier": "^3.1.4",
@@ -88,5 +89,8 @@
     "typestyle": "^1.5.1",
     "utility-types": "^3.10.0",
     "ws": "^7.2.3"
+  },
+  "devDependencies": {
+    "@types/classnames": "^2.2.10"
   }
 }
