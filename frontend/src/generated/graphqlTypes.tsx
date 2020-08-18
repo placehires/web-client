@@ -320,7 +320,7 @@ export type QueryRecruiterApplicationsArgs = {
 
 
 export type QueryRecruiterApplicationsByStatusArgs = {
-  status?: Maybe<Scalars['String']>;
+  status: Scalars['String'];
 };
 
 /** Recruiter user of the platform */

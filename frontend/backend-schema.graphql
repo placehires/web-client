@@ -181,7 +181,7 @@ type Query {
   """
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
-  recruiterApplicationsByStatus(status: String): [Application]
+  recruiterApplicationsByStatus(status: String!): [Application]
 }
 
 """Recruiter user of the platform"""

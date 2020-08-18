@@ -52,7 +52,7 @@ const applicationQueries = {
     description: "Get all job applications of all jobs of the given status posted by this current recruiter user",
     type: GraphQLList(ApplicationType),
     args: {
-      status: { type: GraphQLString }
+      status: { type: GraphQLNonNull(GraphQLString) }
     },
     resolve: async (parent, { status }, { user }) => {
       checkHasOneOfRoles(user, [RECRUITER_ROLE]);
