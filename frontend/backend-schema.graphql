@@ -1,193 +1,209 @@
-# This file was generated based on ".graphqlconfig". Do not edit manually.
-
-schema {
-    query: Query
-    mutation: Mutation
-    subscription: Subscription
-}
-
-"An applicant user on the platform"
+"""An applicant user on the platform"""
 type Applicant {
-    avatarURL: String
-    backgroundURL: String
-    education: [Education]
-    experience: [Experience]
-    firstName: String
-    headline: String
-    id: ID!
-    jobCategories: [String]
-    lastName: String
-    projects: [Project]
-    seeking: Boolean
-    skills: [String]
-    summary: String
+  id: ID!
+  avatarURL: String
+  backgroundURL: String
+  firstName: String
+  lastName: String
+  seeking: Boolean
+  headline: String
+  summary: String
+  experience: [Experience]
+  projects: [Project]
+  education: [Education]
+  skills: [String]
+  jobCategories: [String]
 }
 
-"A job application sent on the platform"
+"""A job application sent on the platform"""
 type Application {
-    applicant: Applicant
-    id: ID!
-    job: Job
-    status: String
+  id: ID!
+  status: String
+  applicant: Applicant
+  job: Job
 }
 
-"A company on the platform"
+"""A company on the platform"""
 type Company {
-    avatarURL: String
-    backgroundURL: String
-    companySize: Int
-    headquarters: String
-    id: ID!
-    images: [String]
-    industry: String
-    locations: [String]
-    name: String
-    overview: String
-    website: URL
+  id: ID!
+  name: String
+  avatarURL: String
+  backgroundURL: String
+  overview: String
+  headquarters: String
+  locations: [String]
+  industry: String
+  website: URL
+  companySize: Int
+  images: [String]
 }
 
-"Education details"
+"""Date custom scalar type"""
+scalar Date
+
+"""Education details"""
 type Education {
-    degree: String!
-    endYear: Int!
-    field: String!
-    grade: String!
-    institution: String!
-    startYear: Int!
+  institution: String!
+  degree: String!
+  startYear: Int!
+  endYear: Int!
+  grade: String!
+  field: String!
 }
 
-"Work experience details"
+"""User's education details"""
+input EducationInput {
+  institution: String!
+  degree: String!
+  startYear: Int!
+  endYear: Int!
+  grade: String!
+  field: String!
+}
+
+"""Work experience details"""
 type Experience {
-    companyName: String!
-    description: String!
-    endDate: Date
-    startDate: Date!
+  companyName: String!
+  description: String!
+  startDate: Date!
+  endDate: Date
 }
 
-"A job posting on the platform"
+"""User's work experience details"""
+input ExperienceInput {
+  companyName: String!
+  description: String!
+  startDate: Date!
+  endDate: Date
+}
+
+"""A job posting on the platform"""
 type Job {
-    company: Company
-    description: String
-    duration: Int
-    id: ID!
-    location: String
-    position: String
-    positionType: String
-    qualifications: [String]
-    skills: [String]
-    yearsOfExperience: Int
+  id: ID!
+  company: Company
+  position: String
+  description: String
+  location: String
+  qualifications: [String]
+  skills: [String]
+  positionType: String
+  duration: Int
+  yearsOfExperience: Int
 }
 
 type Mutation {
-    "Create a new job"
-    createJob(description: String, duration: Int, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
-    "Update the read status of a notification to true"
-    readNotification(id: ID!): Notification
-    "Remove application, used when applicant decides not to send the application"
-    removeApplication(id: ID!): Application
-    "Send application, change application status to under review"
-    sendApplication(id: ID!): Application
-    "Update a specific applicant user profile details"
-    updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: String, headline: String, id: ID!, jobCategories: [String], lastName: String, projects: [ProjectInput], skills: [String], summary: String): Applicant
-    "Update application status accordingly"
-    updateApplicationStatus(id: ID!, status: String): Application
-    "Update a company's profile details"
-    updateCompany(avatarFile: Upload, backgroundFile: Upload, companySize: Int, headquarters: String, id: ID!, industry: String, locations: [String], name: String, overview: String, website: URL): Company
-    "Update the details of a specific job posting"
-    updateJob(description: String, duration: Int, id: ID!, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
-    "Update the profile details of a specific recruiter user"
-    updateRecruiter(backgroundFile: Upload, firstName: String, headline: String, id: ID!, lastName: String, summary: String): Recruiter
-    "Update seeking status of an applicant"
-    updateSeekingStatus(seeking: Boolean!): Applicant
+  """Update a specific applicant user profile details"""
+  updateApplicant(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String, experience: [ExperienceInput], projects: [ProjectInput], education: [EducationInput], skills: [String], jobCategories: [String]): Applicant
+
+  """Update seeking status of an applicant"""
+  updateSeekingStatus(seeking: Boolean!): Applicant
+
+  """Update a company's profile details"""
+  updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, name: String, overview: String, headquarters: String, locations: [String], industry: String, website: URL, companySize: Int): Company
+
+  """Update the profile details of a specific recruiter user"""
+  updateRecruiter(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String): Recruiter
+
+  """Create a new job"""
+  createJob(position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+
+  """Update the details of a specific job posting"""
+  updateJob(id: ID!, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+
+  """Update the read status of a notification to true"""
+  readNotification(id: ID!): Notification
+
+  """Send application, change application status to under review"""
+  sendApplication(id: ID!): Application
+
+  """
+  Remove application, used when applicant decides not to send the application
+  """
+  removeApplication(id: ID!): Application
+
+  """Update application status accordingly"""
+  updateApplicationStatus(id: ID!, status: String): Application
 }
 
-"A notification sent on the platform"
+"""A notification sent on the platform"""
 type Notification {
-    createdAt: Date
-    id: ID!
-    message: String
-    read: Boolean
-    receiver: String
-    redirectLink: URL
-    sender: ID
+  id: ID!
+  receiver: String
+  sender: ID
+  message: String
+  redirectLink: URL
+  createdAt: Date
+  read: Boolean
 }
 
-"Project details"
+"""Project details"""
 type Project {
-    description: String
-    link: URL
-    name: String
+  name: String
+  description: String
+  link: URL
+}
+
+"""User's project details"""
+input ProjectInput {
+  name: String!
+  description: String!
+  link: URL
 }
 
 type Query {
-    "Get a specific applicant user of the platform"
-    applicant(id: ID!): Applicant
-    "Get applications of the applicant"
-    applicantApplications: [Application]
-    "Get a specific job application"
-    application(id: ID!): Application
-    "Get a specific company on the platform"
-    company(id: ID!): Company
-    "Get a specific job posting"
-    job(id: ID!): Job
-    "Get all notifications of the current user (limited at 20)"
-    notifications(receiver: ID!): [Notification]
-    "Get a specific recruiter user on the platform"
-    recruiter(id: ID!): Recruiter
-    "Get all job applications of a job posted by this current recruiter user"
-    recruiterApplications(jobId: ID!): [Application]
-    recruiterJobs: [Job]
+  """Get a specific applicant user of the platform"""
+  applicant(id: ID!): Applicant
+
+  """Get a specific company on the platform"""
+  company(id: ID!): Company
+
+  """Get a specific recruiter user on the platform"""
+  recruiter(id: ID!): Recruiter
+
+  """Get a specific job posting"""
+  job(id: ID!): Job
+  recruiterJobs: [Job]
+
+  """Get all notifications of the current user (limited at 20)"""
+  notifications(receiver: ID!): [Notification]
+
+  """Get a specific job application"""
+  application(id: ID!): Application
+
+  """Get applications of the applicant"""
+  applicantApplications: [Application]
+
+  """
+  Get all job applications of a job posted by this current recruiter user
+  """
+  recruiterApplications(jobId: ID!): [Application]
+
+  """
+  Get all job applications of all jobs of the given status posted by this current recruiter user
+  """
+  recruiterApplicationsByStatus(status: String): [Application]
 }
 
-"Recruiter user of the platform"
+"""Recruiter user of the platform"""
 type Recruiter {
-    avatarURL: String
-    backgroundURL: String
-    company: Company
-    companyId: String
-    firstName: String
-    headline: String
-    id: ID!
-    lastName: String
-    summary: String
+  id: ID!
+  avatarURL: String
+  backgroundURL: String
+  firstName: String
+  lastName: String
+  summary: String
+  headline: String
+  companyId: String
+  company: Company
 }
 
 type Subscription {
-    "Add a new notification for a specific user."
-    notificationAdded(receiver: ID!): Notification
+  """Add a new notification for a specific user."""
+  notificationAdded(receiver: ID!): Notification
 }
 
-"User's education details"
-input EducationInput {
-    degree: String!
-    endYear: Int!
-    field: String!
-    grade: String!
-    institution: String!
-    startYear: Int!
-}
-
-"User's work experience details"
-input ExperienceInput {
-    companyName: String!
-    description: String!
-    endDate: Date
-    startDate: Date!
-}
-
-"User's project details"
-input ProjectInput {
-    description: String!
-    link: URL
-    name: String!
-}
-
-
-"Date custom scalar type"
-scalar Date
-
-"Valid URL"
-scalar URL
-
-"The `Upload` scalar type represents a file upload."
+"""The `Upload` scalar type represents a file upload."""
 scalar Upload
+
+"""Valid URL"""
+scalar URL
