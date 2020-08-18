@@ -34,6 +34,21 @@ export const RECRUITER_APPLICATIONS = gql`
   }
 `;
 
+export const RECRUITER_APPLICATIONS_BY_STATUS = gql`
+  query RecruiterApplicationsByStatus($status: String!) {
+    recruiterApplicationsByStatus(status: $status) {
+      id
+      status
+      applicant {
+        id
+        avatarURL
+        firstName
+        lastName
+      }
+    }
+  }
+`;
+
 export const SEND_APPLICATION = gql`
   mutation SendApplication($id: ID!) {
     sendApplication(id: $id) {
