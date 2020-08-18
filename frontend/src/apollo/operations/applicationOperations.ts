@@ -45,6 +45,11 @@ export const RECRUITER_APPLICATIONS_BY_STATUS = gql`
         firstName
         lastName
       }
+      job {
+        id
+        position
+        location
+      }
     }
   }
 `;

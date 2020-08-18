@@ -8,57 +8,43 @@ import {
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import {useQuery} from "@apollo/react-hooks";
+import {useMutation, useQuery} from "@apollo/react-hooks";
 import {
-    RecruiterApplicationsQuery, RecruiterJobsQuery
+    RecruiterApplicationsByStatusQuery, UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
-import { RECRUITER_APPLICATIONS } from "../../apollo/operations/applicationOperations";
+import {
+    RECRUITER_APPLICATIONS_BY_STATUS,
+    UPDATE_APPLICATION_STATUS
+} from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
-import {APPLICATION_STATUS_VALUES, RECRUITER_ROLE} from "../../utils/constants";
+import {APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE} from "../../utils/constants";
 import MatchCard from "./MatchCard";
 import DashboardTop from "./DashboardTop";
-import {RECRUITER_JOBS} from "../../apollo/operations/jobOperations";
 
 interface RecruiterDashboardProps extends AuthInjectedProps {}
 
 const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
-    let numUpcomingInterviews = 0;
-    const { data: jobsData, loading: jobsLoading, error: jobsError } = useQuery<RecruiterJobsQuery>(RECRUITER_JOBS);
-    let newMatches = [];
-    for (let i = 0; i < jobsData.recruiterJobs.length; i++) {
-        let jobId = jobsData.recruiterJobs[i].id;
-        var {
-            data: applicationsData,
-            loading: applicationsLoading,
-            error: applicationsError
-        } = useQuery<RecruiterApplicationsQuery>(RECRUITER_APPLICATIONS, {
-            variables: { jobId }
+    const { data: underReviewData, loading: underReviewLoading, error: underReviewError } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS,
+        {variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
         });
-        for (let j=0; j < applicationsData.recruiterApplications.length; j++) {
-            let currApplication = applicationsData.recruiterApplications[j]
-            if (currApplication.status === APPLICATION_STATUS_VALUES.UNDER_REVIEW) {
-                newMatches.push(currApplication);
-            } else if (currApplication.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW) {
-                numUpcomingInterviews++;
-            }
-        }
-    }
+    const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS,
+        {variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
+        });
+
     const classes = useStyles();
 
-
-
-
-    const loading = applicationsLoading || jobsLoading;
-    const error = applicationsError || jobsError;
+    const loading = underReviewLoading || selectedLoading;
+    const error = underReviewError || selectedError;
 
     if (loading) return <LoadingComponent />;
     if (error) return <h1>{error.message}</h1>;
 
-    console.log(jobsData)
+    const numNewMatches = underReviewData ? underReviewData.recruiterApplicationsByStatus.length : 0;
+    const numUpcomingInterviews = selectedData ? selectedData.recruiterApplicationsByStatus.length : 0;
 
     return (
         <div className={classes.main}>
-            <DashboardTop numNewMatches={newMatches.length}/>
+            <DashboardTop numNewMatches={numNewMatches}/>
             <Grid container spacing={3} className={classes.grid} justify='flex-end'>
                 <Grid item xs={12}>
                     <BoxLayout>
@@ -81,7 +67,7 @@ const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
                         <div className={classes.flexCenter}>
                             <BusinessCenter color='primary' className={classes.icon}/>
                             <div>
-                                <Typography variant="h6">{newMatches.length} New Match{newMatches.length != 1 && "es"}</Typography>
+                                <Typography variant="h6">{numNewMatches} New Match{numNewMatches != 1 && "es"}</Typography>
                                 <Typography variant="body1" color="textSecondary">
                                     <Hidden mdDown>Jobs you have matched with.</Hidden>
                                 </Typography>
@@ -108,16 +94,16 @@ const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
                 <Grid item xs={12}>
                     <BoxLayout>
                         <div>
-                            <Typography variant="h6">Jobs You Have Matched With</Typography>
+                            <Typography variant="h6">{user.role === APPLICANT_ROLE ? "Jobs" : "Students"} You Have Matched With</Typography>
                             <Typography variant="body1" color="textSecondary">
                                 Private to you.
                             </Typography>
-                            {!newMatches.length ? (
+                            {!numNewMatches ? (
                                 <Typography variant="h5">
                                     You don't have any new matches today. Try again tomorrow maybe!
                                 </Typography>
                             ) : (
-                                newMatches.map((application) => (
+                                underReviewData.recruiterApplicationsByStatus.map((application) => (
                                     <MatchCard application={application} userRole={RECRUITER_ROLE} key={application.id} />
                                 ))
                             )}

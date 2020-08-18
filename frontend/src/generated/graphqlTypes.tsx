@@ -542,6 +542,9 @@ export type RecruiterApplicationsByStatusQuery = (
     & { applicant?: Maybe<(
       { __typename?: 'Applicant' }
       & Pick<Applicant, 'id' | 'avatarURL' | 'firstName' | 'lastName'>
+    )>, job?: Maybe<(
+      { __typename?: 'Job' }
+      & Pick<Job, 'id' | 'position' | 'location'>
     )> }
   )>>> }
 );
@@ -1191,6 +1194,11 @@ export const RecruiterApplicationsByStatusDocument = gql`
       avatarURL
       firstName
       lastName
+    }
+    job {
+      id
+      position
+      location
     }
   }
 }

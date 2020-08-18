@@ -9,7 +9,7 @@ interface DashboardTopProps extends AuthInjectedProps {
     numNewMatches: Number
 }
 
-const DashboardTop:React.FC<DashboardTopProps> = ({ user }, numNewMatches) => {
+const DashboardTop:React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
     const classes = useStyles();
 
     return (
