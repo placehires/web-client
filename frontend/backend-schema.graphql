@@ -1,3 +1,5 @@
+/* This file was generated based on "codegen.yml". Do not edit manually. */
+
 """An applicant user on the platform"""
 type Applicant {
   id: ID!

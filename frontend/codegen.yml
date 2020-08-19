@@ -18,4 +18,5 @@ generates:
         Upload: File
   backend-schema.graphql:
     plugins:
+      - add: /* This file was generated based on "codegen.yml". Do not edit manually. */
       - schema-ast
