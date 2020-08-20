@@ -13,6 +13,7 @@ import LoadingComponent from "../LoadingComponent";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants";
 import MatchCard from "./MatchCard";
 import DashboardTop from "./DashboardTop";
+import InfoBox from "./InfoBox";
 
 interface ApplicantDashboardProps extends RouteComponentProps, AuthInjectedProps {}
 
@@ -26,15 +27,13 @@ const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
   if (error) return <h1>{error.message}</h1>;
 
   if (data) {
-    for (let i = 0; i < data.applicantApplications.length; i++) {
-      if (data.applicantApplications[i].status == APPLICATION_STATUS_VALUES.CREATED) {
+    data.applicantApplications.forEach(({ status }) => {
+      if (status == APPLICATION_STATUS_VALUES.CREATED) {
         numNewMatches++;
-      } else if (
-        data.applicantApplications[i].status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
-      ) {
+      } else if (status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW) {
         numUpcomingInterviews++;
       }
-    }
+    });
   }
 
   return (
@@ -49,7 +48,7 @@ const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
                 <Typography variant="body1" color="textSecondary">
                   <Hidden mdDown>
                     Complete the application for accurate matching. By fulfilling one <br />
-                    application, you can get matched with others.{" "}
+                    application, you can get matched with others.
                   </Hidden>
                 </Typography>
               </div>
@@ -60,36 +59,14 @@ const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
           </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <BoxLayout>
-            <div className={classes.flexCenter}>
-              <BusinessCenter color="primary" className={classes.icon} />
-              <div>
-                <Typography variant="h6">
-                  {numNewMatches} New Match{numNewMatches != 1 && "es"}
-                </Typography>
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>Jobs you have matched with.</Hidden>
-                </Typography>
-              </div>
-            </div>
-          </BoxLayout>
+          <InfoBox
+            type="newMatches"
+              value={numNewMatches}/>
         </Grid>
         <Grid item xs={6}>
-          <BoxLayout>
-            <div className={classes.flexCenter}>
-              <RecordVoiceOver color="primary" className={classes.icon} />
-              <div>
-                <Typography variant="h6">
-                  {numUpcomingInterviews} Upcoming Interview
-                  {numUpcomingInterviews != 1 && "s"}
-                </Typography>
-
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>Check your schedule.</Hidden>
-                </Typography>
-              </div>
-            </div>
-          </BoxLayout>
+          <InfoBox
+              type="upcomingInterviews"
+              value={numUpcomingInterviews} />
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
@@ -132,14 +109,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between"
-  },
-  flexCenter: {
-    display: "flex",
-    alignItems: "center"
-  },
-  icon: {
-    fontSize: "400%",
-    marginRight: theme.spacing(LAYOUT_PADDING)
   }
 }));
 

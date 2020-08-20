@@ -4,6 +4,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import Image from "../../images/purple-spectrum.jpg";
 import { LAYOUT_PADDING } from "../../styles/variables";
+import BoxLayout from "../BoxLayout";
 
 interface DashboardTopProps extends AuthInjectedProps {
   numNewMatches: number;
@@ -13,7 +14,7 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
   const classes = useStyles();
 
   return (
-    <Card square className={classes.topCard}>
+    <BoxLayout className={classes.topCard}>
       <div className={classes.topCardFlexBox}>
         <Avatar className={classes.avatar} src={user.photoURL} />
         <div>
@@ -26,7 +27,7 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
           </Typography>
         </div>
       </div>
-    </Card>
+    </BoxLayout>
   );
 };
 

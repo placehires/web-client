@@ -4,25 +4,20 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { BusinessCenter, RecordVoiceOver } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { useMutation, useQuery } from "@apollo/react-hooks";
+import { useQuery } from "@apollo/react-hooks";
 import {
   RecruiterApplicationsByStatusQuery,
-  UpdateApplicationStatusMutation,
-  UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 import {
-  RECRUITER_APPLICATIONS_BY_STATUS,
-  UPDATE_APPLICATION_STATUS
+  RECRUITER_APPLICATIONS_BY_STATUS
 } from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
-import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE } from "../../utils/constants";
+import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
 import MatchCard from "./MatchCard";
 import DashboardTop from "./DashboardTop";
+import InfoBox from "./InfoBox";
 
-type RecruiterDashboardProps = AuthInjectedProps;
-
-const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
+const RecruiterDashboard = () => {
   const { data: underReviewData, loading: underReviewLoading, error: underReviewError } = useQuery<
     RecruiterApplicationsByStatusQuery
   >(RECRUITER_APPLICATIONS_BY_STATUS, {
@@ -42,10 +37,8 @@ const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
 
-  const numNewMatches = underReviewData ? underReviewData.recruiterApplicationsByStatus.length : 0;
-  const numUpcomingInterviews = selectedData
-    ? selectedData.recruiterApplicationsByStatus.length
-    : 0;
+  const numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
+  const numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
 
   return (
     <div className={classes.main}>
@@ -70,43 +63,19 @@ const RecruiterDashboard: React.FC<RecruiterDashboardProps> = ({ user }) => {
           </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <BoxLayout>
-            <div className={classes.flexCenter}>
-              <BusinessCenter color="primary" className={classes.icon} />
-              <div>
-                <Typography variant="h6">
-                  {numNewMatches} New Match{numNewMatches != 1 && "es"}
-                </Typography>
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>Jobs you have matched with.</Hidden>
-                </Typography>
-              </div>
-            </div>
-          </BoxLayout>
+          <InfoBox
+              type="newMatches"
+              value={numNewMatches}/>
         </Grid>
         <Grid item xs={6}>
-          <BoxLayout>
-            <div className={classes.flexCenter}>
-              <RecordVoiceOver color="primary" className={classes.icon} />
-              <div>
-                <Typography variant="h6">
-                  {numUpcomingInterviews} Upcoming Interview
-                  {numUpcomingInterviews != 1 && "s"}
-                </Typography>
-
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>Check your schedule.</Hidden>
-                </Typography>
-              </div>
-            </div>
-          </BoxLayout>
+          <InfoBox
+              type="upcomingInterviews"
+              value={numUpcomingInterviews}/>
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
             <div>
-              <Typography variant="h6">
-                {user.role === APPLICANT_ROLE ? "Jobs" : "Students"} You Have Matched With
-              </Typography>
+              <Typography variant="h6">Students You Have Matched With</Typography>
               <Typography variant="body1" color="textSecondary">
                 Private to you.
               </Typography>
@@ -141,15 +110,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between"
-  },
-  flexCenter: {
-    display: "flex",
-    alignItems: "center"
-  },
-  icon: {
-    fontSize: "400%",
-    marginRight: theme.spacing(LAYOUT_PADDING)
   }
 }));
 
-export default withAuthentication(RecruiterDashboard);
+export default RecruiterDashboard;

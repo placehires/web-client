@@ -6,13 +6,14 @@ import Container from "@material-ui/core/Container";
 type ProfileLayoutProps = {
   children: React.ReactNode;
   withoutPadding?: boolean;
+  className?: string;
 };
 
-const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding }) => {
+const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding, className }) => {
   const classes = useStyles({ withoutPadding });
   return (
     <Container className={classes.container} maxWidth="md">
-      <Paper className={classes.paper} elevation={5} square>
+      <Paper className={`${classes.paper} ${className}`} elevation={5} square>
         {children}
       </Paper>
     </Container>

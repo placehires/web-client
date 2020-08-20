@@ -11,7 +11,6 @@ import {
 } from "../../generated/graphqlTypes";
 import {
   APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS,
   REMOVE_APPLICATION,
   SEND_APPLICATION,
   UPDATE_APPLICATION_STATUS
@@ -32,6 +31,7 @@ import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE } from "../..
 import { Link } from "gatsby";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
+import useForceUpdate from "../../hooks/useForceUpdate";
 
 type MatchCardProps = {
   application: Application;
