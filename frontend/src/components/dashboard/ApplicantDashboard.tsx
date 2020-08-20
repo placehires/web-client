@@ -1,11 +1,8 @@
 import React from "react";
-import { RouteComponentProps } from "@reach/router";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { BusinessCenter, RecordVoiceOver } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { useQuery } from "@apollo/react-hooks";
 import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
@@ -14,14 +11,14 @@ import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants
 import MatchCard from "./MatchCard";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
+import useForceUpdate from "../../hooks/useForceUpdate";
 
-interface ApplicantDashboardProps extends RouteComponentProps, AuthInjectedProps {}
-
-const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
+const ApplicantDashboard = () => {
   const classes = useStyles();
-  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const { data, loading, error, refetch } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
+
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
@@ -59,14 +56,10 @@ const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
           </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <InfoBox
-            type="newMatches"
-              value={numNewMatches}/>
+          <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>
         <Grid item xs={6}>
-          <InfoBox
-              type="upcomingInterviews"
-              value={numUpcomingInterviews} />
+          <InfoBox type="upcomingInterviews" value={numUpcomingInterviews} />
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
@@ -87,6 +80,7 @@ const ApplicantDashboard: React.FC<ApplicantDashboardProps> = ({ user }) => {
                         application={application}
                         userRole={APPLICANT_ROLE}
                         key={application.id}
+                        callback={() => refetch()}
                       />
                     )
                 )
@@ -112,4 +106,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default withAuthentication(ApplicantDashboard);
+export default ApplicantDashboard;

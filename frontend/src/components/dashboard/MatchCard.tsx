@@ -36,6 +36,7 @@ import useForceUpdate from "../../hooks/useForceUpdate";
 type MatchCardProps = {
   application: Application;
   userRole: string;
+  callback?: Function;
 };
 
 const MatchCard: React.FC<MatchCardProps> = ({
@@ -45,7 +46,8 @@ const MatchCard: React.FC<MatchCardProps> = ({
     job: { id: jobId, position, location, company },
     applicant
   },
-  userRole
+  userRole,
+    callback
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [applyToJob, { loading: applyLoading }] = useMutation<
@@ -71,6 +73,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const handleApply = async () => {
     await applyToJob({ variables: { id } });
     alertSuccess("You applied to the job!");
+    callback();
   };
 
   const handleCancel = async () => {
@@ -82,6 +85,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         }
       });
       alertSuccess("Your match was cancelled.");
+      callback();
     } else {
       updateApplicationStatus({
         variables: {
@@ -89,6 +93,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
           status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
         }
       }).then(() => alertSuccess("Applicant no longer considered."));
+      callback();
     }
   };
 
@@ -98,7 +103,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
         id,
         status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
       }
-    }).then(() => alertSuccess("Applicant selected for interview!"));
+    })
+    alertSuccess("Applicant selected for interview!");
+    callback();
   };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {

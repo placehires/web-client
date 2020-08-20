@@ -33,14 +33,14 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   topCard: {
+    width: "100vw",
+    marginLeft: "calc(-50vw + 50%)",
     backgroundImage: `url(${Image})`,
     backgroundSize: "cover",
     backgroundColor: "purple",
     padding: theme.spacing(LAYOUT_PADDING),
     marginTop: theme.spacing(-LAYOUT_PADDING),
-    color: "#FFFFFF",
-    width: "100vw",
-    marginLeft: "calc(-50vw + 50%)"
+    color: "#FFFFFF"
   },
   topCardFlexBox: {
     display: "flex",

@@ -1,16 +1,11 @@
-import React from "react";
+import React, {useState} from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { BusinessCenter, RecordVoiceOver } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
-import {
-  RecruiterApplicationsByStatusQuery,
-} from "../../generated/graphqlTypes";
-import {
-  RECRUITER_APPLICATIONS_BY_STATUS
-} from "../../apollo/operations/applicationOperations";
+import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
+import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
 import MatchCard from "./MatchCard";
@@ -18,16 +13,22 @@ import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 
 const RecruiterDashboard = () => {
-  const { data: underReviewData, loading: underReviewLoading, error: underReviewError } = useQuery<
+  const { data: underReviewData, loading: underReviewLoading, error: underReviewError, refetch: underReviewRefetch } = useQuery<
     RecruiterApplicationsByStatusQuery
   >(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
   });
-  const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<
+  const { data: selectedData, loading: selectedLoading, error: selectedError, refetch: selectedRefetch } = useQuery<
     RecruiterApplicationsByStatusQuery
   >(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
   });
+  let numNewMatches, numUpcomingInterviews;
+
+  const refetchData = () => {
+    selectedRefetch();
+    underReviewRefetch();
+  }
 
   const classes = useStyles();
 
@@ -37,8 +38,8 @@ const RecruiterDashboard = () => {
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
 
-  const numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
-  const numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
+  numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
+  numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
 
   return (
     <div className={classes.main}>
@@ -63,14 +64,10 @@ const RecruiterDashboard = () => {
           </BoxLayout>
         </Grid>
         <Grid item xs={6}>
-          <InfoBox
-              type="newMatches"
-              value={numNewMatches}/>
+          <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>
         <Grid item xs={6}>
-          <InfoBox
-              type="upcomingInterviews"
-              value={numUpcomingInterviews}/>
+          <InfoBox type="upcomingInterviews" value={numUpcomingInterviews} />
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
@@ -89,6 +86,7 @@ const RecruiterDashboard = () => {
                     application={application}
                     userRole={RECRUITER_ROLE}
                     key={application.id}
+                    callback={refetchData}
                   />
                 ))
               )}
