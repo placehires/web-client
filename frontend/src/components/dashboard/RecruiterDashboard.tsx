@@ -25,9 +25,9 @@ const RecruiterDashboard = () => {
   });
   let numNewMatches, numUpcomingInterviews;
 
-  const refetchData = () => {
-    selectedRefetch();
-    underReviewRefetch();
+  const refetchData = async () => {
+    await selectedRefetch();
+    await underReviewRefetch();
   }
 
   const classes = useStyles();
