@@ -11,14 +11,14 @@ import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants
 import MatchCard from "./MatchCard";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
-import useForceUpdate from "../../hooks/useForceUpdate";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
-  const { data, loading, error, refetch } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const { data, loading, error, refetch } = useQuery<ApplicantApplicationsQuery>(
+    APPLICANT_APPLICATIONS
+  );
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
-
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;

@@ -1,5 +1,5 @@
 import React from "react";
-import { Avatar, Card, Typography } from "@material-ui/core";
+import { Avatar, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import Image from "../../images/purple-spectrum.jpg";

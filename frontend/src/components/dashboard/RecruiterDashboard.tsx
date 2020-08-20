@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
@@ -13,22 +13,27 @@ import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 
 const RecruiterDashboard = () => {
-  const { data: underReviewData, loading: underReviewLoading, error: underReviewError, refetch: underReviewRefetch } = useQuery<
-    RecruiterApplicationsByStatusQuery
-  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const {
+    data: underReviewData,
+    loading: underReviewLoading,
+    error: underReviewError,
+    refetch: underReviewRefetch
+  } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
   });
-  const { data: selectedData, loading: selectedLoading, error: selectedError, refetch: selectedRefetch } = useQuery<
-    RecruiterApplicationsByStatusQuery
-  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const {
+    data: selectedData,
+    loading: selectedLoading,
+    error: selectedError,
+    refetch: selectedRefetch
+  } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
   });
-  let numNewMatches, numUpcomingInterviews;
 
   const refetchData = async () => {
     await selectedRefetch();
     await underReviewRefetch();
-  }
+  };
 
   const classes = useStyles();
 
@@ -38,8 +43,8 @@ const RecruiterDashboard = () => {
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
 
-  numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
-  numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
+  const numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
+  const numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
 
   return (
     <div className={classes.main}>

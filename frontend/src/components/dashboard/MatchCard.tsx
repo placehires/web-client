@@ -47,7 +47,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
     applicant
   },
   userRole,
-    callback
+  callback
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [applyToJob, { loading: applyLoading }] = useMutation<
@@ -103,7 +103,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         id,
         status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
       }
-    })
+    });
     alertSuccess("Applicant selected for interview!");
     callback();
   };
