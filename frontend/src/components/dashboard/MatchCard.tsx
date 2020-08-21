@@ -1,5 +1,16 @@
 import React from "react";
 import { useMutation } from "@apollo/react-hooks";
+import { Link } from "gatsby";
+import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import {
+  AssignmentTurnedInOutlined,
+  Block,
+  ChatBubbleOutline,
+  ExitToApp,
+  ExpandMore,
+  Help
+} from "@material-ui/icons";
 import {
   Application,
   RemoveApplicationMutation,
@@ -16,22 +27,10 @@ import {
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
 import { alertSuccess } from "../../services/notificationService";
-import { updateCacheAfterDelete } from "../../utils/utils";
-import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import {
-  AssignmentTurnedInOutlined,
-  Block,
-  ChatBubbleOutline,
-  ExitToApp,
-  ExpandMore,
-  Help
-} from "@material-ui/icons";
+import { updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE } from "../../utils/constants";
-import { Link } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
-import useForceUpdate from "../../hooks/useForceUpdate";
 
 type MatchCardProps = {
   application: Application;
@@ -81,7 +80,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await removeApplication({
         variables: { id },
         update: (cache) => {
-          updateCacheAfterDelete(cache, APPLICANT_APPLICATIONS, "applicantApplications", id);
+          updateCacheAfterRemove(cache, APPLICANT_APPLICATIONS, id);
         }
       });
       alertSuccess("Your match was cancelled.");

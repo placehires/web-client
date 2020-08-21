@@ -10,7 +10,12 @@ type ProfileLayoutProps = {
   className?: string;
 };
 
-const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding, minHeight, className }) => {
+const BoxLayout: React.FC<ProfileLayoutProps> = ({
+  children,
+  withoutPadding,
+  minHeight,
+  className
+}) => {
   const classes = useStyles({ withoutPadding, minHeight });
   return (
     <Container className={classes.container} maxWidth="md">
