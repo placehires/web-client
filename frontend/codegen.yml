@@ -15,4 +15,5 @@ generates:
       withComponent: false
       scalars:
         Date: Date
+        DateTime: Date
         Upload: File

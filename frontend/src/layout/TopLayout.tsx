@@ -1,6 +1,8 @@
 import React from "react";
 import Helmet from "react-helmet";
 import { ThemeProvider } from "@material-ui/core/styles";
+import { MuiPickersUtilsProvider } from "@material-ui/pickers";
+import MomentUtils from "@date-io/moment";
 import { ApolloProvider } from "@apollo/react-hooks";
 import ReactNotification from "react-notifications-component";
 import theme from "../theme";
@@ -21,8 +23,10 @@ const TopLayout: React.FC<TopLayoutProps> = ({ children }) => {
         <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
       </Helmet>
       <ThemeProvider theme={theme}>
-        <ReactNotification />
-        <ApolloProvider client={client}>{children}</ApolloProvider>
+        <MuiPickersUtilsProvider utils={MomentUtils}>
+          <ReactNotification />
+          <ApolloProvider client={client}>{children}</ApolloProvider>
+        </MuiPickersUtilsProvider>
       </ThemeProvider>
     </>
   );

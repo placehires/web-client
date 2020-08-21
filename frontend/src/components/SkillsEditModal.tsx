@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { ExecutionResult } from "graphql";
-import Typography from "@material-ui/core/Typography";
-import { IconButton, Theme } from "@material-ui/core";
+import { Typography, IconButton, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
-import ModalActions from "./ModalActions";
+import ItemOperationDialog from "./ItemOperationDialog";
 
 type SkillsEditModalProps = {
   defaultSkills: string[];
   open: boolean;
-  setOpen: (open: boolean) => void;
+  onClose: () => void;
   onSave: (skills: string[]) => Promise<ExecutionResult<any>>;
   loading: boolean;
 };
@@ -19,7 +16,7 @@ type SkillsEditModalProps = {
 const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
   defaultSkills,
   open,
-  setOpen,
+  onClose,
   onSave,
   loading
 }) => {
@@ -28,17 +25,14 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 
   useEffect(() => setSkills(defaultSkills), [defaultSkills]);
 
-  const handleClose = () => setOpen(false);
-
   // to reset the changes if not saved
   const handleCancel = () => {
-    setOpen(false);
+    onClose();
     setSkills(defaultSkills);
   };
 
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSave(skills).then(handleClose);
+  const handleUpdate = () => {
+    onSave(skills).then(onClose);
   };
 
   const handleDelete = (index: number) => {
@@ -46,28 +40,26 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={handleCancel} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit Skills</DialogTitle>
-        <div className={classes.skills}>
-          {skills.map((skill, index) => (
-            <div key={index} className={classes.skill}>
-              <Typography variant="subtitle1" className={classes.title} color="primary">
-                <strong>{skill}</strong>
-              </Typography>
-              <IconButton onClick={() => handleDelete(index)}>
-                <DeleteIcon />
-              </IconButton>
-            </div>
-          ))}
-        </div>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleCancel}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleCancel}
+      title="Edit Skills"
+      onSave={handleUpdate}
+      loadingSave={loading}
+    >
+      <div className={classes.skills}>
+        {skills.map((skill, index) => (
+          <div key={index} className={classes.skill}>
+            <Typography variant="subtitle1" className={classes.title} color="primary">
+              <strong>{skill}</strong>
+            </Typography>
+            <IconButton onClick={() => handleDelete(index)}>
+              <DeleteIcon />
+            </IconButton>
+          </div>
+        ))}
+      </div>
+    </ItemOperationDialog>
   );
 };
 
@@ -84,10 +76,6 @@ const useStyles = makeStyles<Theme>((theme: Theme) => ({
     alignItems: "center",
     padding: theme.spacing(1, 3),
     borderTop: "1px solid rgba(0, 0, 0, 0.18)"
-  },
-  modalActions: {
-    borderTop: "1px solid rgba(0, 0, 0, 0.18)",
-    padding: theme.spacing(2, 3, 2)
   }
 }));
 

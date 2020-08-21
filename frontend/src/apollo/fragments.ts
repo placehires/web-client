@@ -1,32 +1,55 @@
 import gql from "graphql-tag";
 
-export const APPLICANT_FIELDS = gql`
-  fragment applicantFields on Applicant {
+export const APPLICANT_INTRO_FIELDS = gql`
+  fragment applicantIntroFields on Applicant {
     id
-    avatarURL
-    backgroundURL
     firstName
     lastName
-    seeking
     summary
+    avatarURL
     headline
+    backgroundURL
+  }
+`;
+
+export const EDUCATION_FIELDS = gql`
+  fragment educationFields on Education {
+    id
+    institution
+    degree
+    startYear
+    endYear
+    field
+    grade
+  }
+`;
+
+export const EXPERIENCE_FIELDS = gql`
+  fragment experienceFields on Experience {
+    id
+    companyName
+    description
+    startDate
+    endDate
+  }
+`;
+
+export const APPLICANT_FIELDS = gql`
+  fragment applicantFields on Applicant {
+    ...applicantIntroFields
+    seeking
     skills
     jobCategories
     education {
-      institution
-      degree
-      startYear
-      endYear
-      field
-      grade
+      ...educationFields
     }
     experience {
-      companyName
-      description
-      startDate
-      endDate
+      ...experienceFields
     }
   }
+  ${APPLICANT_INTRO_FIELDS}
+  ${EDUCATION_FIELDS}
+  ${EXPERIENCE_FIELDS}
 `;
 
 export const COMPANY_FIELDS = gql`
@@ -52,6 +75,7 @@ export const RECRUITER_FIELDS = gql`
     firstName
     lastName
     summary
+    headline
     companyId
   }
 `;
