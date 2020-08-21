@@ -14,7 +14,7 @@ import {
 } from "../../../apollo/operations/applicantOperations";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import EducationForm from "./EducationForm";
-import { updateCacheAfterDelete } from "../../../utils/utils";
+import { updateCacheAfterRemove } from "../../../utils/utils";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 interface EducationEditModalProps extends AuthInjectedProps {
@@ -64,7 +64,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
         id
       },
       update: (cache) => {
-        updateCacheAfterDelete(cache, APPLICANT, id, { id: user.uid }, "education");
+        updateCacheAfterRemove(cache, APPLICANT, id, { id: user.uid }, "education");
       }
     }).then(onClose);
   };

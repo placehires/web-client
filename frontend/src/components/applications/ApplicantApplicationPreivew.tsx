@@ -15,7 +15,7 @@ import {
   APPLICANT_APPLICATION_STATUS_OPTIONS,
   APPLICATION_STATUS_VALUES
 } from "../../utils/constants";
-import { findLabel, updateCacheAfterDelete } from "../../utils/utils";
+import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { alertSuccess } from "../../services/notificationService";
 import {
@@ -57,7 +57,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await removeApplication({
       variables: { id },
       update: (cache) => {
-        updateCacheAfterDelete(cache, APPLICANT_APPLICATIONS, id);
+        updateCacheAfterRemove(cache, APPLICANT_APPLICATIONS, id);
       }
     });
   };

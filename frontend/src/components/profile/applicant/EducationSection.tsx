@@ -1,17 +1,13 @@
 import React, { useState } from "react";
-import { ExecutionResult } from "graphql";
 import Typography from "@material-ui/core/Typography";
-import { Grid, Avatar, Divider, IconButton } from "@material-ui/core";
+import { Grid, Avatar, Divider } from "@material-ui/core";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import EducationEditModal from "./EducationEditModal";
 import EducationAddModal from "./EducationAddModal";
-import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
+import { Education } from "../../../generated/graphqlTypes";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import FiberManualRecordIcon from "@material-ui/icons/FiberManualRecord";
 import AccessTimeIcon from "@material-ui/icons/AccessTime";
-import EditIcon from "@material-ui/icons/Edit";
-import { display } from "@material-ui/system";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
 
 type EducationSectionProps = {
@@ -20,19 +16,10 @@ type EducationSectionProps = {
 };
 
 const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurrentUser }) => {
+  const classes = useStyles();
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [educationToUpdate, setEducationToUpdate] = useState(education[0]);
-  const [editButtonHidden, setEditButtonHidden] = React.useState(true);
-
-  const classes = useStyles();
-  const handleMouseOver = (event: React.MouseEvent<HTMLElement | MouseEvent>) => {
-    // setEditButtonHidden();
-  };
-
-  const handleMouseLeave = () => {
-    setEditButtonHidden(true);
-  };
 
   return (
     <>

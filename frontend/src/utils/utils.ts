@@ -3,7 +3,7 @@ import { DocumentNode } from "graphql";
 import { alertError } from "../services/notificationService";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
 
-export const updateCacheAfterCreate = (
+export const updateCacheAfterAdd = (
   cache: DataProxy,
   query: DocumentNode,
   createdObject: any,
@@ -29,7 +29,7 @@ export const updateCacheAfterCreate = (
   });
 };
 
-export const updateCacheAfterDelete = (
+export const updateCacheAfterRemove = (
   cache: DataProxy,
   query: DocumentNode,
   deleteId: string,

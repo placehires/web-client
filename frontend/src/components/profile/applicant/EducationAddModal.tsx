@@ -8,7 +8,7 @@ import {
 } from "../../../generated/graphqlTypes";
 import { ADD_APPLICANT_EDUCATION, APPLICANT } from "../../../apollo/operations/applicantOperations";
 import EducationForm, { EducationFormType } from "./EducationForm";
-import { updateCacheAfterDelete, updateCacheAfterCreate } from "../../../utils/utils";
+import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 const initialFormState = ({
@@ -38,7 +38,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, us
         educationFields: education
       },
       update: (cache, mutationResult) => {
-        updateCacheAfterCreate(
+        updateCacheAfterAdd(
           cache,
           APPLICANT,
           mutationResult.data.addApplicantEducation,

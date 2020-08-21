@@ -18,7 +18,7 @@ const initialFormState = ({
   description: "",
   companyName: "",
   startDate: new Date(),
-  endDate: new Date(),
+  endDate: new Date()
 } as unknown) as ExperiencesFormType;
 
 interface ExperiencesAddModalProps extends AuthInjectedProps {

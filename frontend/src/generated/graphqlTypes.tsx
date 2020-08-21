@@ -14,8 +14,8 @@ export type Scalars = {
   Boolean: boolean;
   Int: number;
   Float: number;
-  /** A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
-  Date: Date;
+  /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
+  DateTime: Date;
   /** A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt. */
   URL: any;
   /** Integers that will have a value greater than 0. */
@@ -95,23 +95,23 @@ export type Experience = {
   __typename?: 'Experience';
   companyName: Scalars['String'];
   description: Scalars['String'];
-  endDate?: Maybe<Scalars['Date']>;
+  endDate?: Maybe<Scalars['DateTime']>;
   id: Scalars['ID'];
-  startDate: Scalars['Date'];
+  startDate: Scalars['DateTime'];
 };
 
 /** User's work experience details */
 export type ExperienceInput = {
   companyName: Scalars['String'];
   description: Scalars['String'];
-  endDate?: Maybe<Scalars['Date']>;
-  startDate: Scalars['Date'];
+  endDate?: Maybe<Scalars['DateTime']>;
+  startDate: Scalars['DateTime'];
 };
 
 /** User feedback */
 export type Feedback = {
   __typename?: 'Feedback';
-  createdAt?: Maybe<Scalars['Date']>;
+  createdAt?: Maybe<Scalars['DateTime']>;
   id: Scalars['ID'];
   message?: Maybe<Scalars['String']>;
   sender?: Maybe<Scalars['String']>;
@@ -120,7 +120,7 @@ export type Feedback = {
 /** Issues reported by users */
 export type Issue = {
   __typename?: 'Issue';
-  createdAt?: Maybe<Scalars['Date']>;
+  createdAt?: Maybe<Scalars['DateTime']>;
   id: Scalars['ID'];
   message?: Maybe<Scalars['String']>;
   resolved?: Maybe<Scalars['Boolean']>;
@@ -324,7 +324,7 @@ export type MutationUpdateSeekingStatusArgs = {
 /** A notification sent on the platform */
 export type Notification = {
   __typename?: 'Notification';
-  createdAt?: Maybe<Scalars['Date']>;
+  createdAt?: Maybe<Scalars['DateTime']>;
   id: Scalars['ID'];
   message?: Maybe<Scalars['String']>;
   read?: Maybe<Scalars['Boolean']>;

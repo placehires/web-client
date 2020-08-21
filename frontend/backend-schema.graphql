@@ -61,14 +61,14 @@ type Education {
 type Experience {
     companyName: String!
     description: String!
-    endDate: Date
+    endDate: DateTime
     id: ID!
-    startDate: Date!
+    startDate: DateTime!
 }
 
 "User feedback"
 type Feedback {
-    createdAt: Date
+    createdAt: DateTime
     id: ID!
     message: String
     sender: String
@@ -76,7 +76,7 @@ type Feedback {
 
 "Issues reported by users"
 type Issue {
-    createdAt: Date
+    createdAt: DateTime
     id: ID!
     message: String
     resolved: Boolean
@@ -154,7 +154,7 @@ type Mutation {
 
 "A notification sent on the platform"
 type Notification {
-    createdAt: Date
+    createdAt: DateTime
     id: ID!
     message: String
     read: Boolean
@@ -227,8 +227,8 @@ input EducationInput {
 input ExperienceInput {
     companyName: String!
     description: String!
-    endDate: Date
-    startDate: Date!
+    endDate: DateTime
+    startDate: DateTime!
 }
 
 "User's project details"
@@ -239,8 +239,8 @@ input ProjectInput {
 }
 
 
-"A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar."
-scalar Date
+"A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar."
+scalar DateTime
 
 "A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt."
 scalar URL

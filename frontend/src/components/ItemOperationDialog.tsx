@@ -1,4 +1,4 @@
-import React from "react";
+import React, { FormEvent } from "react";
 import { Dialog, DialogContent } from "@material-ui/core";
 import DialogTitleWithClose from "./DialogTitleWithClose";
 import DialogSaveDeleteActions from "./DialogSaveDeleteActions";
@@ -26,16 +26,22 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
   loadingDelete,
   maxWidth = "sm"
 }) => {
+  const handleSaveSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    onSave();
+  };
+
   return (
     <Dialog open={open} onClose={onClose} maxWidth={maxWidth} fullWidth>
-      <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
-      <DialogContent dividers>{children}</DialogContent>
-      <DialogSaveDeleteActions
-        loadingSave={loadingSave}
-        onSave={onSave}
-        onDelete={onDelete}
-        loadingDelete={loadingDelete}
-      />
+      <form onSubmit={handleSaveSubmit}>
+        <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
+        <DialogContent dividers>{children}</DialogContent>
+        <DialogSaveDeleteActions
+          loadingSave={loadingSave}
+          onDelete={onDelete}
+          loadingDelete={loadingDelete}
+        />
+      </form>
     </Dialog>
   );
 };
