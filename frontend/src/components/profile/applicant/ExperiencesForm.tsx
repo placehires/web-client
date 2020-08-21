@@ -2,6 +2,8 @@ import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Grid, TextField } from "@material-ui/core";
 import { Experience } from "../../../generated/graphqlTypes";
 import { handleInputChangeWithName } from "../../../utils/utils";
+import { DatePicker } from "@material-ui/pickers";
+import { MaterialUiPickersDate } from "@material-ui/pickers/typings/date";
 
 export type ExperiencesFormType = Omit<Experience, "__typename" | "id">;
 
@@ -15,6 +17,16 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ experience, setExperi
 
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, experience, setExperience);
+  };
+
+  const handleDateChange = (
+    date: MaterialUiPickersDate,
+    datePropertyName: keyof ExperiencesFormType
+  ) => {
+    setExperience((experience) => ({
+      ...experience,
+      [datePropertyName]: date.toDate()
+    }));
   };
 
   return (
@@ -42,27 +54,26 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ experience, setExperi
         />
       </Grid>
       <Grid item xs={12} sm={6}>
-        <TextField
+        <DatePicker
           required
-          type="date"
-          name="startDate"
-          value={startDate}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
+          views={["year", "month"]}
           label="Start Date"
+          inputVariant="outlined"
+          value={startDate}
+          onChange={(date) => handleDateChange(date, "startDate")}
+          fullWidth
         />
       </Grid>
       <Grid item xs={12} sm={6}>
-        <TextField
+        <DatePicker
           required
-          type="date"
-          name="endDate"
-          value={endDate}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
+          views={["year", "month"]}
           label="End Date"
+          inputVariant="outlined"
+          minDate={startDate}
+          value={endDate}
+          onChange={(date) => handleDateChange(date, "endDate")}
+          fullWidth
         />
       </Grid>
     </Grid>
