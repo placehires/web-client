@@ -1,5 +1,5 @@
 import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLNonNull } from "graphql";
-import { GraphQLDate } from "graphql-scalars";
+import { GraphQLDateTime } from "graphql-scalars";
 
 const FeedbackType = new GraphQLObjectType({
   name: "Feedback",
@@ -8,7 +8,7 @@ const FeedbackType = new GraphQLObjectType({
     id: { type: GraphQLNonNull(GraphQLID) },
     sender: { type: GraphQLString },
     message: { type: GraphQLString },
-    createdAt: { type: GraphQLDate }
+    createdAt: { type: GraphQLDateTime }
   })
 });
 

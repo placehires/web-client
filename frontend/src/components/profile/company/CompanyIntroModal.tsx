@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
-import { TextField } from "@material-ui/core";
-import Dialog from "@material-ui/core/Dialog";
-import DialogContent from "@material-ui/core/DialogContent";
-import DialogTitle from "@material-ui/core/DialogTitle";
+import { TextField, Dialog, DialogContent } from "@material-ui/core";
 import ThemeImage from "../../ThemeImage";
-import ModalActions from "../../ModalActions";
+import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
 import AvatarIntro from "../AvatarIntro";
 import {
@@ -13,6 +10,7 @@ import {
   UpdateCompanyMutation,
   UpdateCompanyMutationVariables
 } from "../../../generated/graphqlTypes";
+import DialogTitleWithClose from "../../DialogTitleWithClose";
 
 type CompanyIntroModalProps = {
   defaultValues: Company;
@@ -46,7 +44,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit Company Intro</DialogTitle>
+        <DialogTitleWithClose onClose={handleClose}>Edit Company Intro</DialogTitleWithClose>
         <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
         <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} variant="rounded" />
         <DialogContent>
@@ -60,7 +58,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
             label="Company Name"
           />
         </DialogContent>
-        <ModalActions handleClose={handleClose} loading={loading} />
+        <DialogSaveDeleteActions loadingSave={loading} />
       </form>
     </Dialog>
   );

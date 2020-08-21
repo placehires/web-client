@@ -51,7 +51,8 @@ type Education {
     degree: String!
     endYear: Int!
     field: String!
-    grade: String!
+    grade: String
+    id: ID!
     institution: String!
     startYear: Int!
 }
@@ -60,8 +61,26 @@ type Education {
 type Experience {
     companyName: String!
     description: String!
-    endDate: Date
-    startDate: Date!
+    endDate: DateTime
+    id: ID!
+    startDate: DateTime!
+}
+
+"User feedback"
+type Feedback {
+    createdAt: DateTime
+    id: ID!
+    message: String
+    sender: String
+}
+
+"Issues reported by users"
+type Issue {
+    createdAt: DateTime
+    id: ID!
+    message: String
+    resolved: Boolean
+    sender: String
 }
 
 "A job posting on the platform"
@@ -79,16 +98,48 @@ type Job {
 }
 
 type Mutation {
+    "Add a new education record to applicant"
+    addApplicantEducation(educationFields: EducationInput!): Education
+    "Add a new experience record to applicant"
+    addApplicantExperience(experienceFields: ExperienceInput!): Experience
+    "Create a new feedback"
+    createFeedback(message: String!): Feedback
+    "Create (report) a new issue"
+    createIssue(message: String!): Issue
     "Create a new job"
     createJob(description: String, duration: Int, location: String, position: String, positionType: String, qualifications: [String], skills: [String], yearsOfExperience: Int): Job
+    "Delete an existing education record from an applicant"
+    deleteApplicantEducation(
+        "Education ID"
+        id: ID!
+    ): Education
+    "Delete an existing experience record from an applicant"
+    deleteApplicantExperience(
+        "Experience ID"
+        id: ID!
+    ): Experience
     "Update the read status of a notification to true"
     readNotification(id: ID!): Notification
     "Remove application, used when applicant decides not to send the application"
     removeApplication(id: ID!): Application
+    "Mark issue as resolved"
+    resolveIssue(id: ID!): Issue
     "Send application, change application status to under review"
     sendApplication(id: ID!): Application
-    "Update a specific applicant user profile details"
+    "Update a specific applicant user profile details. Only provided fields will be updated"
     updateApplicant(backgroundFile: Upload, education: [EducationInput], experience: [ExperienceInput], firstName: String, headline: String, id: ID!, jobCategories: [String], lastName: String, projects: [ProjectInput], skills: [String], summary: String): Applicant
+    "Update an existing education record from an applicant"
+    updateApplicantEducation(
+        educationFields: EducationInput!,
+        "Education ID"
+        id: ID!
+    ): Education
+    "Update an existing experience record from an applicant"
+    updateApplicantExperience(
+        experienceFields: ExperienceInput!,
+        "Experience ID"
+        id: ID!
+    ): Experience
     "Update application status accordingly"
     updateApplicationStatus(id: ID!, status: String): Application
     "Update a company's profile details"
@@ -103,18 +154,19 @@ type Mutation {
 
 "A notification sent on the platform"
 type Notification {
-    createdAt: Date
+    createdAt: DateTime
     id: ID!
     message: String
     read: Boolean
     receiver: String
-    redirectLink: URL
-    sender: ID
+    redirectLink: String
+    sender: String
 }
 
 "Project details"
 type Project {
     description: String
+    id: ID!
     link: URL
     name: String
 }
@@ -128,6 +180,10 @@ type Query {
     application(id: ID!): Application
     "Get a specific company on the platform"
     company(id: ID!): Company
+    "Get user feedback (paginated)"
+    feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback]
+    "Get reported issues (paginated)"
+    issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue]
     "Get a specific job posting"
     job(id: ID!): Job
     "Get all notifications of the current user (limited at 20)"
@@ -162,7 +218,7 @@ input EducationInput {
     degree: String!
     endYear: Int!
     field: String!
-    grade: String!
+    grade: String
     institution: String!
     startYear: Int!
 }
@@ -171,23 +227,26 @@ input EducationInput {
 input ExperienceInput {
     companyName: String!
     description: String!
-    endDate: Date
-    startDate: Date!
+    endDate: DateTime
+    startDate: DateTime!
 }
 
 "User's project details"
 input ProjectInput {
-    description: String!
+    description: String
     link: URL
-    name: String!
+    name: String
 }
 
 
-"A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar."
-scalar Date
+"A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar."
+scalar DateTime
 
 "A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt."
 scalar URL
+
+"Integers that will have a value greater than 0."
+scalar PositiveInt
 
 "The `Upload` scalar type represents a file upload."
 scalar Upload

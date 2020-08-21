@@ -100,7 +100,7 @@ const client = new ApolloClient({
           }
         });
       }
-      if ("statusCode" in networkError && networkError?.statusCode >= 500) {
+      if (networkError && "statusCode" in networkError && networkError?.statusCode >= 500) {
         alertError();
         console.log(`[Network error]: ${networkError}`);
       }
