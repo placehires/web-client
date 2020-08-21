@@ -1,38 +1,61 @@
-import { GraphQLObjectType, GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString, GraphQLInt, GraphQLBoolean } from "graphql";
-import { DateType, URLType } from "./custom-scalars";
+import {
+  GraphQLObjectType,
+  GraphQLNonNull,
+  GraphQLID,
+  GraphQLList,
+  GraphQLString,
+  GraphQLInt,
+  GraphQLBoolean
+} from "graphql";
+import { GraphQLDateTime, GraphQLURL } from "graphql-scalars";
 import { getUser } from "../../services/user-service";
 
-const ExperienceType = new GraphQLObjectType({
+export const experienceFields = {
+  companyName: { type: GraphQLNonNull(GraphQLString) },
+  description: { type: GraphQLNonNull(GraphQLString) },
+  startDate: { type: GraphQLNonNull(GraphQLDateTime) },
+  endDate: { type: GraphQLDateTime }
+};
+
+export const ExperienceType = new GraphQLObjectType({
   name: "Experience",
   description: "Work experience details",
   fields: () => ({
-    companyName: { type: GraphQLNonNull(GraphQLString) },
-    description: { type: GraphQLNonNull(GraphQLString) },
-    startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...experienceFields
   })
 });
 
-const ProjectType = new GraphQLObjectType({
+export const projectFieldsTypes = {
+  name: { type: GraphQLString },
+  description: { type: GraphQLString },
+  link: { type: GraphQLURL }
+};
+
+export const ProjectType = new GraphQLObjectType({
   name: "Project",
   description: "Project details",
   fields: () => ({
-    name: { type: GraphQLString },
-    description: { type: GraphQLString },
-    link: { type: URLType }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...projectFieldsTypes
   })
 });
 
-const EducationType = new GraphQLObjectType({
+export const educationFieldsTypes = {
+  institution: { type: GraphQLNonNull(GraphQLString) },
+  degree: { type: GraphQLNonNull(GraphQLString) },
+  startYear: { type: GraphQLNonNull(GraphQLInt) },
+  endYear: { type: GraphQLNonNull(GraphQLInt) },
+  field: { type: GraphQLNonNull(GraphQLString) },
+  grade: { type: GraphQLString }
+};
+
+export const EducationType = new GraphQLObjectType({
   name: "Education",
   description: "Education details",
   fields: () => ({
-    institution: { type: GraphQLNonNull(GraphQLString) },
-    degree: { type: GraphQLNonNull(GraphQLString) },
-    startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) },
-    grade: { type: GraphQLNonNull(GraphQLString) },
-    field: { type: GraphQLNonNull(GraphQLString) }
+    id: { type: GraphQLNonNull(GraphQLID) },
+    ...educationFieldsTypes
   })
 });
 
@@ -43,7 +66,7 @@ const ApplicantType = new GraphQLObjectType({
     id: { type: GraphQLNonNull(GraphQLID) },
     avatarURL: {
       type: GraphQLString,
-      resolve: async parent => {
+      resolve: async (parent) => {
         const user = await getUser(parent.id);
         return user.photoURL;
       }

@@ -14,6 +14,7 @@
     "dev": "ts-node-dev --respawn --transpileOnly ./src/app.ts",
     "worker": "ts-node-dev --respawn --transpileOnly ./src/worker.ts",
     "lint": "tsc --noEmit && eslint src/**/*.ts --quiet --fix",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,md}\"",
     "prod": "node ./build/app.js",
     "prod-worker": "node ./build/worker.js",
     "debug": "tsc && node --inspect ./build/app.js"
@@ -36,6 +37,7 @@
     "fs-capacitor": "^6.2.0",
     "graphql": "^14.6.0",
     "graphql-redis-subscriptions": "^2.2.1",
+    "graphql-scalars": "^1.2.6",
     "graphql-subscriptions": "^1.1.0",
     "graphql-upload": "^10.0.0",
     "http-status-codes": "^1.4.0",

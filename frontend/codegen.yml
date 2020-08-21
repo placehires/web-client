@@ -15,6 +15,7 @@ generates:
       withComponent: false
       scalars:
         Date: Date
+        DateTime: Date
         Upload: File
   backend-schema.graphql:
     plugins:

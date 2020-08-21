@@ -35,6 +35,11 @@ module.exports = {
       resolve: `gatsby-plugin-create-client-paths`,
       options: { prefixes: [`/app/*`] }
     },
-    `gatsby-plugin-styled-components`
+    {
+      resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
+      options: {
+        defaultSizes: "gzip"
+      }
+    }
   ]
 };

@@ -4,6 +4,7 @@ import NotificationPopup from "../components/NotificationPopup";
 import client from "../apollo/client";
 import { READ_NOTIFICATION, NOTIFICATIONS } from "../apollo/operations/notificationOperations";
 import { Notification } from "../generated/graphqlTypes";
+import { debounce } from "lodash";
 
 // updates cached notifications (used when user receives a new notification)
 const updateCacheNotifications = (receiver: string, notification: Notification) => {
@@ -57,16 +58,20 @@ export const addNotification = async (notification: Notification & { photoURL?: 
   });
 };
 
-// renders error alert
-export const alertError = (message = "Oops, something went wrong :(") => {
-  createNotification({
-    title: "Error!",
-    message,
-    type: "danger",
-    container: "top-center",
-    insert: "top"
-  });
-};
+// renders error alert (debounced to limit errors on screen)
+export const alertError = debounce(
+  (message = "Oops, something went wrong :(") => {
+    createNotification({
+      title: "Error!",
+      message,
+      type: "danger",
+      container: "top-center",
+      insert: "top"
+    });
+  },
+  1000,
+  { trailing: false, leading: true }
+);
 
 export const alertSuccess = (message: string) => {
   createNotification({ type: "info", message, title: null });

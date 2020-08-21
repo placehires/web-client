@@ -1,52 +1,48 @@
-import { GraphQLInputObjectType, GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLBoolean, GraphQLString } from "graphql";
+import {
+  GraphQLInputObjectType,
+  GraphQLList,
+  GraphQLNonNull,
+  GraphQLID,
+  GraphQLBoolean,
+  GraphQLString
+} from "graphql";
 import { GraphQLUpload } from "graphql-upload";
 import uniq from "lodash/uniq";
 import Applicant from "../../models/applicant";
-import ApplicantType from "../types/applicant-type";
-import { DateType } from "../types/custom-scalars";
+import ApplicantType, {
+  educationFieldsTypes,
+  EducationType,
+  experienceFields,
+  ExperienceType,
+  projectFieldsTypes
+} from "../types/applicant-type";
 import * as userService from "../../services/user-service";
 import { APPLICANT_ROLE } from "../../utils/constants";
-import { URLType } from "../types/custom-scalars";
 import { uploadGraphqlFile, getUserBackgroundPath } from "../../services/storage-service";
-import { checkCorrectUser, checkUserEmailVerified, checkHasOneOfRoles } from "../errors";
+import { checkCorrectUser, checkUserEmailVerified, checkUserHasOneOfRoles } from "../errors";
 
 const ExperienceInputType = new GraphQLInputObjectType({
   description: "User's work experience details",
   name: "ExperienceInput",
-  fields: () => ({
-    companyName: { type: GraphQLNonNull(GraphQLString) },
-    description: { type: GraphQLNonNull(GraphQLString) },
-    startDate: { type: GraphQLNonNull(DateType) },
-    endDate: { type: DateType }
-  })
+  fields: () => experienceFields
 });
 
 const ProjectInputType = new GraphQLInputObjectType({
   description: "User's project details",
   name: "ProjectInput",
-  fields: () => ({
-    name: { type: GraphQLNonNull(GraphQLString) },
-    description: { type: GraphQLNonNull(GraphQLString) },
-    link: { type: URLType }
-  })
+  fields: () => projectFieldsTypes
 });
 
 const EducationInputType = new GraphQLInputObjectType({
   description: "User's education details",
   name: "EducationInput",
-  fields: () => ({
-    institution: { type: GraphQLNonNull(GraphQLString) },
-    degree: { type: GraphQLNonNull(GraphQLString) },
-    startYear: { type: GraphQLNonNull(GraphQLInt) },
-    endYear: { type: GraphQLNonNull(GraphQLInt) },
-    grade: { type: GraphQLNonNull(GraphQLString) },
-    field: { type: GraphQLNonNull(GraphQLString) }
-  })
+  fields: () => educationFieldsTypes
 });
 
 const applicantMutations = {
   updateApplicant: {
-    description: "Update a specific applicant user profile details",
+    description:
+      "Update a specific applicant user profile details. Only provided fields will be updated",
     type: ApplicantType,
     args: {
       id: { type: GraphQLNonNull(GraphQLID) },
@@ -59,7 +55,7 @@ const applicantMutations = {
       projects: { type: GraphQLList(ProjectInputType) },
       education: { type: GraphQLList(EducationInputType) },
       skills: { type: GraphQLList(GraphQLString) },
-      jobCategories: { type: GraphQLList(GraphQLString) },
+      jobCategories: { type: GraphQLList(GraphQLString) }
     },
     resolve: async (parent, args, { user }) => {
       const { id, backgroundFile, skills, ...rest } = args;
@@ -78,6 +74,110 @@ const applicantMutations = {
     }
   },
 
+  addApplicantExperience: {
+    description: "Add a new experience record to applicant",
+    type: ExperienceType,
+    args: {
+      experienceFields: { type: GraphQLNonNull(ExperienceInputType) }
+    },
+    resolve: async (parent, { experienceFields }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      applicant.experience.push(experienceFields);
+      await applicant.save();
+      return applicant.experience.pop();
+    }
+  },
+
+  addApplicantEducation: {
+    description: "Add a new education record to applicant",
+    type: EducationType,
+    args: {
+      educationFields: { type: GraphQLNonNull(EducationInputType) }
+    },
+    resolve: async (parent, { educationFields }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      applicant.education.push(educationFields);
+      await applicant.save();
+      return applicant.education.pop();
+    }
+  },
+
+  updateApplicantExperience: {
+    description: "Update an existing experience record from an applicant",
+    type: ExperienceType,
+    args: {
+      id: { type: GraphQLNonNull(GraphQLID), description: "Experience ID" },
+      experienceFields: { type: GraphQLNonNull(ExperienceInputType) }
+    },
+    resolve: async (parent, { id, experienceFields }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      const experience = applicant.experience.id(id);
+      if (experience) {
+        experience.set(experienceFields);
+        await applicant.save();
+      }
+      return experience;
+    }
+  },
+
+  updateApplicantEducation: {
+    description: "Update an existing education record from an applicant",
+    type: EducationType,
+    args: {
+      id: { type: GraphQLNonNull(GraphQLID), description: "Education ID" },
+      educationFields: { type: GraphQLNonNull(EducationInputType) }
+    },
+    resolve: async (parent, { id, educationFields }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      const education = applicant.education.id(id);
+      if (education) {
+        education.set(educationFields);
+        await applicant.save();
+      }
+      return education;
+    }
+  },
+
+  deleteApplicantExperience: {
+    description: "Delete an existing experience record from an applicant",
+    type: ExperienceType,
+    args: {
+      id: { type: GraphQLNonNull(GraphQLID), description: "Experience ID" },
+    },
+    resolve: async (parent, { id }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      const experience = applicant.experience.id(id);
+      if (experience) {
+        experience.remove();
+        await applicant.save();
+      }
+      return experience;
+    }
+  },
+
+  deleteApplicantEducation: {
+    description: "Delete an existing education record from an applicant",
+    type: EducationType,
+    args: {
+      id: { type: GraphQLNonNull(GraphQLID), description: "Education ID" },
+    },
+    resolve: async (parent, { id }, { user }) => {
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
+      const applicant = await Applicant.findById(user.uid);
+      const education = applicant.education.id(id);
+      if (education) {
+        education.remove();
+        await applicant.save();
+      }
+      return education;
+    }
+  },
+
   updateSeekingStatus: {
     description: "Update seeking status of an applicant",
     type: ApplicantType,
@@ -85,7 +185,7 @@ const applicantMutations = {
       seeking: { type: GraphQLNonNull(GraphQLBoolean) }
     },
     resolve: (parent, { seeking }, { user }) => {
-      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       checkUserEmailVerified(user);
       return Applicant.findByIdAndUpdate(user.uid, { seeking }, { new: true });
     }

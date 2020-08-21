@@ -1,17 +1,15 @@
 import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import TextField from "@material-ui/core/TextField";
-import DialogContent from "@material-ui/core/DialogContent";
-import Box from "@material-ui/core/Box";
-import ModalActions from "./ModalActions";
+import { TextField, Box } from "@material-ui/core";
+import Autocomplete from "@material-ui/lab/Autocomplete";
+import { SKILL_MAPPING } from "../utils/constants";
+import ItemOperationDialog from "./ItemOperationDialog";
 
 type SkillsAddModalProps = {
   existingSkills: string[];
   open: boolean;
-  setOpen: (open: boolean) => void;
+  onClose: () => void;
   onSave: (skills: string[]) => Promise<ExecutionResult<any>>;
   loading: boolean;
 };
@@ -19,19 +17,17 @@ type SkillsAddModalProps = {
 const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
   existingSkills,
   open,
-  setOpen,
+  onClose,
   onSave,
   loading
 }) => {
   const [skill, setSkill] = useState("");
   const [addedSkills, setAddedSkills] = useState([]);
   const classes = useStyles();
-
-  const handleClose = () => {
-    setOpen(false);
-  };
+  const skills = Object.keys(SKILL_MAPPING);
 
   const handleAddSkill = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    console.log("KE DOWN");
     if (e.keyCode === 13) {
       e.preventDefault();
       if (skill && !addedSkills.includes(skill)) {
@@ -41,11 +37,10 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
     }
   };
 
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleUpdate = () => {
     onSave([...existingSkills, ...addedSkills]).then(() => {
       setAddedSkills([]);
-      handleClose();
+      onClose();
     });
   };
 
@@ -54,33 +49,39 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Add Skills</DialogTitle>
-        <DialogContent>
+    <ItemOperationDialog
+      open={open}
+      onClose={onClose}
+      title="Add Skills"
+      onSave={handleUpdate}
+      loadingSave={loading}
+    >
+      {/*// TODO: Auto Complete for skills that have space BUG*/}
+      <Autocomplete
+        renderInput={(params) => (
           <TextField
+            {...params}
+            label="Skill"
             value={skill}
             onChange={(e) => setSkill(e.target.value)}
+            margin="normal"
             variant="outlined"
-            fullWidth
-            label="Skill"
             onKeyDown={handleAddSkill}
+            fullWidth
+            InputProps={{ ...params.InputProps, type: "search" }}
           />
-          <Box display="flex" flexWrap="wrap" className={classes.skills}>
-            {addedSkills.map((skill, index) => (
-              <Box className={classes.skill} onClick={() => handleDelete(index)} key={index}>
-                {skill}
-              </Box>
-            ))}
+        )}
+        options={skills}
+      />
+
+      <Box display="flex" flexWrap="wrap" className={classes.skills}>
+        {addedSkills.map((skill, index) => (
+          <Box className={classes.skill} onClick={() => handleDelete(index)} key={index}>
+            {skill}
           </Box>
-        </DialogContent>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleClose}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
+        ))}
+      </Box>
+    </ItemOperationDialog>
   );
 };
 
@@ -95,13 +96,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     borderRadius: "0.5rem",
     color: "#fff",
     cursor: "pointer"
-  },
-  title: {
-    flex: 1
-  },
-  modalActions: {
-    borderTop: "1px solid #a6a6a6",
-    padding: theme.spacing(2, 3, 2)
   }
 }));
 

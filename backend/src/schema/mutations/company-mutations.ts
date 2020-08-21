@@ -1,16 +1,16 @@
 import { ForbiddenError } from "apollo-server-express";
 import { GraphQLList, GraphQLNonNull, GraphQLID, GraphQLInt, GraphQLString } from "graphql";
 import { GraphQLUpload } from "graphql-upload";
+import { GraphQLURL } from "graphql-scalars";
 import Company from "../../models/company";
 import Recruiter from "../../models/recruiter";
 import CompanyType from "../types/company-type";
-import { URLType } from "../types/custom-scalars";
 import {
   uploadGraphqlFile,
   getCompanyProfilePath,
   getCompanyBackgroundPath
 } from "../../services/storage-service";
-import { checkHasOneOfRoles } from "../errors";
+import { checkUserHasOneOfRoles } from "../errors";
 import { RECRUITER_ROLE } from "../../utils/constants";
 
 const companyMutations = {
@@ -26,12 +26,12 @@ const companyMutations = {
       headquarters: { type: GraphQLString },
       locations: { type: GraphQLList(GraphQLString) },
       industry: { type: GraphQLString },
-      website: { type: URLType },
+      website: { type: GraphQLURL },
       companySize: { type: GraphQLInt }
     },
     resolve: async (root, args, { user }) => {
       const { id, avatarFile, backgroundFile, ...rest } = args;
-      checkHasOneOfRoles(user,[RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const recruiter = await Recruiter.findById(user.uid);
       if (!recruiter.companyId.equals(id)) throw new ForbiddenError("Unauthorized");
       const [avatarURL, backgroundURL] = await Promise.all([

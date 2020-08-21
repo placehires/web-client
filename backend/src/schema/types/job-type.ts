@@ -1,4 +1,11 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLList, GraphQLNonNull, GraphQLInt } from "graphql";
+import {
+  GraphQLObjectType,
+  GraphQLID,
+  GraphQLString,
+  GraphQLList,
+  GraphQLNonNull,
+  GraphQLInt
+} from "graphql";
 import CompanyType from "./company-type";
 import Company from "../../models/company";
 
@@ -9,9 +16,9 @@ export const jobFields = {
   qualifications: { type: GraphQLList(GraphQLString) },
   skills: { type: GraphQLList(GraphQLString) },
   positionType: { type: GraphQLString },
-  duration: { type: GraphQLInt},
-  yearsOfExperience: { type: GraphQLInt },
-}
+  duration: { type: GraphQLInt },
+  yearsOfExperience: { type: GraphQLInt }
+};
 
 const JobType = new GraphQLObjectType({
   name: "Job",

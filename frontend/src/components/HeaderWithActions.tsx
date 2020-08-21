@@ -1,11 +1,9 @@
 import React from "react";
-import Typography from "@material-ui/core/Typography";
-import { makeStyles } from "@material-ui/core/styles";
-import { Theme, IconButton } from "@material-ui/core";
-import EditIcon from "@material-ui/icons/Edit";
-import AddIcon from "@material-ui/icons/Add";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { IconButton, Typography, Button } from "@material-ui/core";
+import { Edit, AddCircleOutline } from "@material-ui/icons";
 
-type ActionOptions = "edit" | "add";
+type ActionOptions = "edit" | "add" | string; // pass string to have a button
 
 type HeaderWithActionProps = {
   title: string;
@@ -23,15 +21,26 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   return (
     <header className={classes.header}>
       <Typography variant="h5" className={classes.title}>
-        {title}
+        <strong> {title} </strong>
       </Typography>
       {actions && (
         <div className={classes.actionArea}>
-          {actions.map((action, index) => (
-            <IconButton onClick={actionHandlers[index]} key={index}>
-              {action == "edit" ? <EditIcon color="primary" /> : <AddIcon color="primary" />}
-            </IconButton>
-          ))}
+          {actions.map((action, index) =>
+            action === "add" || action === "edit" ? (
+              <IconButton onClick={actionHandlers[index]} key={index}>
+                {action == "edit" ? <Edit color="primary" /> : <AddCircleOutline color="primary" />}
+              </IconButton>
+            ) : (
+              <Button
+                variant="outlined"
+                color="secondary"
+                onClick={actionHandlers[index]}
+                key={index}
+              >
+                {action}
+              </Button>
+            )
+          )}
         </div>
       )}
     </header>
@@ -49,7 +58,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     flex: 1
   },
   actionArea: {
-    position: "absolute",
+    position: "relative",
     right: theme.spacing(-1)
   }
 }));

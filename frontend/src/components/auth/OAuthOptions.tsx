@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { Box } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
-import styled from "styled-components";
-import theme from "../../theme";
 
 const OAuthOptions: React.FC = () => {
+  const classes = useStyles();
   const [credential, setCredential] = useState();
 
   const onFacebookClick = async () => {
@@ -39,32 +39,33 @@ const OAuthOptions: React.FC = () => {
         color="#757575"
         onClick={onGoogleClick}
       />
-      <OrDivider>
-        <DividerText>or</DividerText>
-      </OrDivider>
+      <div className={classes.divider}>
+        <div className={classes.dividerText}>or</div>
+      </div>
     </Box>
   );
 };
 
-const OrDivider = styled.div`
-  position: relative;
-  margin: ${theme.spacing(1, 0, 3)};
-  text-align: center;
-  &::before {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    border-top: 1px solid #b7c9cc;
-    content: "";
+const useStyles = makeStyles((theme: Theme) => ({
+  divider: {
+    position: "relative",
+    margin: theme.spacing(1, 0, 3),
+    textAlign: "center",
+    "&::before": {
+      position: "absolute",
+      top: "50%",
+      left: 0,
+      width: "100%",
+      borderTop: "1px solid #b7c9cc",
+      content: ""
+    }
+  },
+  dividerText: {
+    position: "relative",
+    zIndex: 1,
+    padding: theme.spacing(0, 3),
+    background: "#fff"
   }
-`;
-
-const DividerText = styled.span`
-  position: relative;
-  z-index: 1;
-  padding: ${theme.spacing(0, 3)};
-  background: #fff;
-`;
+}));
 
 export default OAuthOptions;

@@ -2,7 +2,11 @@ import { GraphQLNonNull, GraphQLID, GraphQLString } from "graphql";
 import Application from "../../models/application";
 import ApplicationType from "../types/application-type";
 import { APPLICANT_ROLE, RECRUITER_ROLE, APPLICATION_STATUS_DIC } from "../../utils/constants";
-import { checkHasOneOfRoles, checkCorrectUser, checkRecruiterHasAccessToApplication } from "../errors";
+import {
+  checkUserHasOneOfRoles,
+  checkCorrectUser,
+  checkRecruiterHasAccessToApplication
+} from "../errors";
 import { notifyRecruiterOfApplication } from "../../services/queue-service";
 
 const applicationMutations = {
@@ -13,7 +17,7 @@ const applicationMutations = {
       id: { type: GraphQLNonNull(GraphQLID) }
     },
     resolve: async (parent, { id }, { user }) => {
-      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       const application = await Application.findById(id);
       if (!application) return null;
       checkCorrectUser(user, application.applicantId);
@@ -31,7 +35,7 @@ const applicationMutations = {
       id: { type: GraphQLNonNull(GraphQLID) }
     },
     resolve: async (parent, { id }, { user }) => {
-      checkHasOneOfRoles(user, [APPLICANT_ROLE]);
+      checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       const application = await Application.findById(id);
       if (!application) return null;
       checkCorrectUser(user, application.applicantId);
@@ -47,7 +51,7 @@ const applicationMutations = {
       status: { type: GraphQLString }
     },
     resolve: async (parent, { id, status }, { user }) => {
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const application = await Application.findById(id);
       await checkRecruiterHasAccessToApplication(user, application);
       return Application.findByIdAndUpdate(id, { status }, { new: true });
