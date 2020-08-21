@@ -14,7 +14,7 @@ import {
 } from "../../../apollo/operations/applicantOperations";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import ExperiencesForm from "./ExperiencesForm";
-import { updateCacheAfterDelete } from "../../../utils/utils";
+import { updateCacheAfterRemove } from "../../../utils/utils";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 interface ExperiencesEditModalProps extends AuthInjectedProps {
@@ -64,7 +64,7 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
         id
       },
       update: (cache) => {
-        updateCacheAfterDelete(cache, APPLICANT, id, { id: user.uid }, "experience");
+        updateCacheAfterRemove(cache, APPLICANT, id, { id: user.uid }, "experience");
       }
     }).then(onClose);
   };

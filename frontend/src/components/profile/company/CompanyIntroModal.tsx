@@ -29,8 +29,8 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = (e?: React.FormEvent<HTMLFormElement>) => {
-    if (e) e.preventDefault();
+  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     updateCompany({
       variables: {
         id: defaultValues.id,
@@ -58,7 +58,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
             label="Company Name"
           />
         </DialogContent>
-        <DialogSaveDeleteActions onSave={handleUpdate} loadingSave={loading} />
+        <DialogSaveDeleteActions loadingSave={loading} />
       </form>
     </Dialog>
   );

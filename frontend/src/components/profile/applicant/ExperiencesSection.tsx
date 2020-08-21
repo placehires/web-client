@@ -28,8 +28,8 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
       <BoxLayout>
         <HeaderWithActions
           title="Experiences"
-          actions={isCurrentUser && ["add", "edit"]}
-          actionHandlers={[() => setAddOpen(true), () => setEditOpen(true)]}
+          actions={isCurrentUser && ["add"]}
+          actionHandlers={[() => setAddOpen(true)]}
         />
         {experiences.map((experience, index) => (
           <SectionWithHoverEdit

@@ -7,15 +7,14 @@ import {
   GraphQLInt,
   GraphQLBoolean
 } from "graphql";
-import { GraphQLURL } from "graphql-scalars";
+import { GraphQLDateTime, GraphQLURL } from "graphql-scalars";
 import { getUser } from "../../services/user-service";
-import { GraphQLDate } from "graphql-scalars";
 
 export const experienceFields = {
   companyName: { type: GraphQLNonNull(GraphQLString) },
   description: { type: GraphQLNonNull(GraphQLString) },
-  startDate: { type: GraphQLNonNull(GraphQLDate) },
-  endDate: { type: GraphQLDate }
+  startDate: { type: GraphQLNonNull(GraphQLDateTime) },
+  endDate: { type: GraphQLDateTime }
 };
 
 export const ExperienceType = new GraphQLObjectType({

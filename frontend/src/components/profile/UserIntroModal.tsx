@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { FormEvent, useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
 import { Grid, TextField, Dialog, DialogContent } from "@material-ui/core";
 import { updateProfileImage } from "../../services/authService";
@@ -41,7 +41,8 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async () => {
+  const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setLoading(true);
     if (avatar) await updateProfileImage(avatar);
     const variables = {
@@ -102,7 +103,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             </Grid>
           </Grid>
         </DialogContent>
-        <DialogSaveDeleteActions onSave={handleUpdate} loadingSave={loading} />
+        <DialogSaveDeleteActions loadingSave={loading} />
       </form>
     </Dialog>
   );

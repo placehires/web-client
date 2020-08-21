@@ -7,7 +7,6 @@ import classNames from "classnames";
 
 type DialogSaveDeleteActionsProps = {
   className?: string;
-  onSave: () => void;
   onDelete?: () => void;
   loadingSave?: boolean;
   loadingDelete?: boolean;
@@ -15,7 +14,6 @@ type DialogSaveDeleteActionsProps = {
 
 const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
   className = "",
-  onSave,
   onDelete,
   loadingSave,
   loadingDelete
@@ -39,7 +37,7 @@ const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
         variant="contained"
         color="primary"
         loading={loadingSave}
-        onClick={onSave}
+        type="submit"
       >
         Save
       </LoadingButton>

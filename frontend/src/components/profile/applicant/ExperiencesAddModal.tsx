@@ -11,25 +11,17 @@ import {
   APPLICANT
 } from "../../../apollo/operations/applicantOperations";
 import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
-import { updateCacheAfterDelete, updateCacheAfterCreate } from "../../../utils/utils";
+import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 const initialFormState = ({
-  endDate: "",
   description: "",
   companyName: "",
-  startDate: ""
+  startDate: new Date(),
+  endDate: new Date(),
 } as unknown) as ExperiencesFormType;
 
 interface ExperiencesAddModalProps extends AuthInjectedProps {
-  // type ExperiencesAddModalProps = {
-  // existingExperiences: Experience[];
-  // open: boolean;
-  // setOpen: (open: boolean) => void;
-  // onSave: (
-  //   experiences: Experience[]
-  // ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
-  // loading: boolean;
   open: boolean;
   onClose: () => void;
 }
@@ -47,7 +39,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose
         experienceFields: experience
       },
       update: (cache, mutationResult) => {
-        updateCacheAfterCreate(
+        updateCacheAfterAdd(
           cache,
           APPLICANT,
           mutationResult.data.addApplicantExperience,

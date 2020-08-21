@@ -111,7 +111,7 @@ const applicantMutations = {
       id: { type: GraphQLNonNull(GraphQLID), description: "Experience ID" },
       experienceFields: { type: GraphQLNonNull(ExperienceInputType) }
     },
-    resolve: async (parent, { id, ...experienceFields }, { user }) => {
+    resolve: async (parent, { id, experienceFields }, { user }) => {
       checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
       const applicant = await Applicant.findById(user.uid);
       const experience = applicant.experience.id(id);
