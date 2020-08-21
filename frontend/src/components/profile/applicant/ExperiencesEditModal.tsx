@@ -23,22 +23,21 @@ interface ExperiencesEditModalProps extends AuthInjectedProps {
   onClose: () => void;
 }
 
-
 const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
-   defaultExperience: { __typename, id, ...experienceFields },
-   open,
-   onClose,
-   user
+  defaultExperience: { __typename, id, ...experienceFields },
+  open,
+  onClose,
+  user
 }) => {
   const [experience, setExperience] = useState(experienceFields);
   const [updateExperience, { loading: loadingUpdate }] = useMutation<
-      UpdateApplicantExperienceMutation,
-      UpdateApplicantExperienceMutationVariables
-      >(UPDATE_APPLICANT_EXPERIENCES);
+    UpdateApplicantExperienceMutation,
+    UpdateApplicantExperienceMutationVariables
+  >(UPDATE_APPLICANT_EXPERIENCES);
   const [deleteExperience, { loading: loadingDelete }] = useMutation<
-      DeleteApplicantExperienceMutation,
-      DeleteApplicantExperienceMutationVariables
-      >(DELETE_APPLICANT_EXPERIENCES);
+    DeleteApplicantExperienceMutation,
+    DeleteApplicantExperienceMutationVariables
+  >(DELETE_APPLICANT_EXPERIENCES);
 
   useEffect(() => {
     setExperience(experienceFields);
@@ -71,17 +70,17 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
   };
 
   return (
-      <ItemOperationDialog
-          open={open}
-          onClose={handleCancel}
-          title="Edit Experience"
-          onSave={handleUpdate}
-          onDelete={handleDelete}
-          loadingSave={loadingUpdate}
-          loadingDelete={loadingDelete}
-      >
-        <ExperiencesForm experience={experience} setExperience={setExperience} />
-      </ItemOperationDialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleCancel}
+      title="Edit Experience"
+      onSave={handleUpdate}
+      onDelete={handleDelete}
+      loadingSave={loadingUpdate}
+      loadingDelete={loadingDelete}
+    >
+      <ExperiencesForm experience={experience} setExperience={setExperience} />
+    </ItemOperationDialog>
   );
 };
 

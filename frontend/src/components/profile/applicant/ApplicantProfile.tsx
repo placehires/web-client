@@ -5,15 +5,9 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import GeneralUserInfo from "../GeneralUserInfo";
 import SkillsSection from "../../SkillsSection";
 import ExperiencesSection from "./ExperiencesSection";
-import {
-  UPDATE_APPLICANT_SKILLS,
-  UPDATE_APPLICANT_EXPERIENCES
-} from "../../../apollo/operations/applicantOperations";
+import { UPDATE_APPLICANT_SKILLS } from "../../../apollo/operations/applicantOperations";
 import {
   Applicant,
-  Experience,
-  UpdateApplicantExperiencesMutation,
-  UpdateApplicantExperiencesMutationVariables,
   UpdateApplicantSkillsMutation,
   UpdateApplicantSkillsMutationVariables
 } from "../../../generated/graphqlTypes";
@@ -38,25 +32,12 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     UpdateApplicantSkillsMutation,
     UpdateApplicantSkillsMutationVariables
   >(UPDATE_APPLICANT_SKILLS);
-  const [updateExperiences, { loading: loadingExperiences }] = useMutation<
-    UpdateApplicantExperiencesMutation,
-    UpdateApplicantExperiencesMutationVariables
-  >(UPDATE_APPLICANT_EXPERIENCES);
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
       variables: {
         id: uid,
         skills
-      }
-    });
-  };
-
-  const handleExperienceUpdate = (experience: Experience[]) => {
-    return updateExperiences({
-      variables: {
-        id: uid,
-        experience
       }
     });
   };
@@ -69,12 +50,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
             <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />
           )}
           <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
-          <ExperiencesSection
-            experiences={applicant.experience}
-            isCurrentUser={isCurrentUser}
-            updateExperiences={handleExperienceUpdate}
-            loading={loadingExperiences}
-          />
+          <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
           <EducationSection
             education={applicant.education.slice().reverse()}
             isCurrentUser={isCurrentUser}

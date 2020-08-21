@@ -1,5 +1,10 @@
 import gql from "graphql-tag";
-import { APPLICANT_FIELDS, APPLICANT_INTRO_FIELDS, EDUCATION_FIELDS, EXPERIENCE_FIELDS } from "../fragments";
+import {
+  APPLICANT_FIELDS,
+  APPLICANT_INTRO_FIELDS,
+  EDUCATION_FIELDS,
+  EXPERIENCE_FIELDS
+} from "../fragments";
 
 export const APPLICANT = gql`
   query Applicant($id: ID!) {
