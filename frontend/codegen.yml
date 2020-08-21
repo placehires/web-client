@@ -4,8 +4,8 @@ generates:
   ./src/generated/graphqlTypes.tsx:
     documents: ./src/apollo/**/*.ts
     plugins:
-      - add: /* This file was generated based on "codegen.yml". Do not edit manually. */
-      - add: /* eslint-disable */
+      - add: '/* This file was generated based on "codegen.yml". Do not edit manually. */'
+      - add: '/* eslint-disable */'
       - typescript
       - typescript-operations
       - typescript-react-apollo
@@ -19,5 +19,5 @@ generates:
         Upload: File
   backend-schema.graphql:
     plugins:
-      - add: # This file was generated based on "codegen.yml". Do not edit manually.
+      - add: '# This file was generated based on "codegen.yml". Do not edit manually.'
       - schema-ast
