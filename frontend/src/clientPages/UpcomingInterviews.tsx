@@ -4,7 +4,7 @@ import { APPLICANT_APPLICATIONS } from "../apollo/operations/applicationOperatio
 import LoadingComponent from "../components/LoadingComponent";
 import { ApplicantApplicationsQuery, Application } from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
-import { Typography, Card, Avatar, IconButton } from "@material-ui/core";
+import { Typography, Card, Avatar, IconButton, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   DateRange,
@@ -70,18 +70,24 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
           <div className={classes.flexOptions}>
             {(status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW) ? (
               <div className={classes.details}>
-                <Typography color="textSecondary">Selected for Interview</Typography>
+                <Hidden mdDown>
+                  <Typography color="textSecondary">Selected for Interview</Typography>
+                </Hidden>
                 <Mood className={`${classes.smallIcon} ${classes.green}`} />
               </div>
             ) : (
               <div className={classes.details}>
+                <Hidden mdDown>
                 <Typography color="textSecondary">Interviewed</Typography>
+                </Hidden>
                 <AssignmentTurnedInOutlined className={`${classes.green} ${classes.smallIcon}`} />
               </div>
             ) }
 
             <div className={classes.details}>
-              <Typography color="textSecondary">Add to my calendar</Typography>
+              <Hidden mdDown>
+                <Typography color="textSecondary">Add to my calendar</Typography>
+              </Hidden>
               <IconButton size="small">
                 <EventAvailable color="primary" className={classes.smallIcon} />
               </IconButton>
