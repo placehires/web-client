@@ -51,7 +51,7 @@ const applicationQueries = {
       status: { type: GraphQLNonNull(GraphQLString) }
     },
     resolve: async (parent, { status }, { user }) => {
-      checkHasOneOfRoles(user, [RECRUITER_ROLE]);
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       return Application.find({ status })
           .sort({ _id: -1 })
           .limit(10);
