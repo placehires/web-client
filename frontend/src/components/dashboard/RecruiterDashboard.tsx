@@ -1,10 +1,12 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
-import {RecruiterApplicationsByStatusQuery, useRecruiterApplicationsByStatusQuery} from "../../generated/graphqlTypes";
+import {
+  RecruiterApplicationsByStatusQuery
+} from "../../generated/graphqlTypes";
 import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
@@ -13,22 +15,19 @@ import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 
 const RecruiterDashboard = () => {
-
-  const {
-    data: underReviewData,
-    loading: underReviewLoading,
-    error: underReviewError,
-  } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const { data: underReviewData, loading: underReviewLoading, error: underReviewError } = useQuery<
+    RecruiterApplicationsByStatusQuery
+  >(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
   });
-  const {
-    data: selectedData,
-    loading: selectedLoading,
-    error: selectedError,
-  } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<
+    RecruiterApplicationsByStatusQuery
+  >(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
   });
-  const [numInterviews, setNumInterviews] = useState(selectedData?.recruiterApplicationsByStatus.length || 0);
+  const [numInterviews, setNumInterviews] = useState(
+    selectedData?.recruiterApplicationsByStatus.length || 0
+  );
   const classes = useStyles();
 
   const loading = underReviewLoading || selectedLoading;
@@ -83,7 +82,7 @@ const RecruiterDashboard = () => {
                   You don't have any new matches today. Try again tomorrow maybe!
                 </Typography>
               ) : (
-                  underReviewData.recruiterApplicationsByStatus.map((application) => (
+                underReviewData.recruiterApplicationsByStatus.map((application) => (
                   <MatchCard
                     application={application}
                     userRole={RECRUITER_ROLE}

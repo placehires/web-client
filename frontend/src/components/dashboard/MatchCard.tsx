@@ -21,17 +21,17 @@ import {
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 import {
-  APPLICANT_APPLICATIONS, RECRUITER_APPLICATIONS_BY_STATUS,
+  APPLICANT_APPLICATIONS,
+  RECRUITER_APPLICATIONS_BY_STATUS,
   REMOVE_APPLICATION,
   SEND_APPLICATION,
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
 import { alertSuccess } from "../../services/notificationService";
-import {updateCacheAfterAdd, updateCacheAfterRemove} from "../../utils/utils";
+import { updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE } from "../../utils/constants";
 import { LAYOUT_PADDING } from "../../styles/variables";
-import useForceUpdate from "../../hooks/useForceUpdate";
 
 type MatchCardProps = {
   application: Application;
@@ -91,7 +91,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
           status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
         },
         update: (cache) => {
-          updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {status: APPLICATION_STATUS_VALUES.UNDER_REVIEW})
+          updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {
+            status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
+          });
         }
       });
       alertSuccess("Applicant no longer considered.");
@@ -105,7 +107,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
         status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {status: APPLICATION_STATUS_VALUES.UNDER_REVIEW});
+        updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {
+          status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
+        });
       }
     });
     alertSuccess("Applicant selected for interview!");
