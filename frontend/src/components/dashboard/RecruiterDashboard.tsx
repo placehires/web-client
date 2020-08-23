@@ -1,10 +1,10 @@
-import React from "react";
+import React, {useState} from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
-import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
+import {RecruiterApplicationsByStatusQuery, useRecruiterApplicationsByStatusQuery} from "../../generated/graphqlTypes";
 import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
@@ -13,11 +13,11 @@ import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 
 const RecruiterDashboard = () => {
+
   const {
     data: underReviewData,
     loading: underReviewLoading,
     error: underReviewError,
-    refetch: underReviewRefetch
   } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
   });
@@ -25,16 +25,10 @@ const RecruiterDashboard = () => {
     data: selectedData,
     loading: selectedLoading,
     error: selectedError,
-    refetch: selectedRefetch
   } = useQuery<RecruiterApplicationsByStatusQuery>(RECRUITER_APPLICATIONS_BY_STATUS, {
     variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
   });
-
-  const refetchData = async () => {
-    await selectedRefetch();
-    await underReviewRefetch();
-  };
-
+  const [numInterviews, setNumInterviews] = useState(selectedData?.recruiterApplicationsByStatus.length || 0);
   const classes = useStyles();
 
   const loading = underReviewLoading || selectedLoading;
@@ -44,7 +38,10 @@ const RecruiterDashboard = () => {
   if (error) return <h1>{error.message}</h1>;
 
   const numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
-  const numUpcomingInterviews = selectedData?.recruiterApplicationsByStatus.length || 0;
+
+  const addInterview = () => {
+    setNumInterviews(numInterviews + 1);
+  };
 
   return (
     <div className={classes.main}>
@@ -72,7 +69,7 @@ const RecruiterDashboard = () => {
           <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>
         <Grid item xs={6}>
-          <InfoBox type="upcomingInterviews" value={numUpcomingInterviews} />
+          <InfoBox type="upcomingInterviews" value={numInterviews} />
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
@@ -86,12 +83,12 @@ const RecruiterDashboard = () => {
                   You don't have any new matches today. Try again tomorrow maybe!
                 </Typography>
               ) : (
-                underReviewData.recruiterApplicationsByStatus.map((application) => (
+                  underReviewData.recruiterApplicationsByStatus.map((application) => (
                   <MatchCard
                     application={application}
                     userRole={RECRUITER_ROLE}
                     key={application.id}
-                    callback={refetchData}
+                    callback={addInterview}
                   />
                 ))
               )}
