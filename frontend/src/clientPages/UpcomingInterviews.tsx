@@ -2,12 +2,12 @@ import React, { useState, useEffect } from "react";
 import { useQuery } from "@apollo/react-hooks";
 import {
   APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS
+  RECRUITER_APPLICATIONS, RECRUITER_APPLICATIONS_BY_STATUS
 } from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import {
   ApplicantApplicationsQuery,
-  Application,
+  Application, RecruiterApplicationsByStatusQuery,
   RecruiterApplicationsQuery
 } from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
@@ -58,8 +58,8 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
       <div className={classes.mainContainer}>
         <div className={classes.interviewerContainer}>
           <Avatar src={avatarURL} />
-          <Typography>INTERVIEWER_NAME</Typography>
-          <Typography variant="caption">{name}</Typography>
+          <Typography>{name}</Typography>
+          {userRole == APPLICANT_ROLE && <Typography variant="caption">ORGANIZATION_HERE</Typography>}
         </div>
         <div className={classes.detailsContainer}>
           <div className={classes.details}>
@@ -113,14 +113,18 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
   const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery<
     ApplicantApplicationsQuery
   >(APPLICANT_APPLICATIONS, { skip: user.role == RECRUITER_ROLE });
-  const { data: recruiterData, loading: recruiterLoading, error: recruiterError } = useQuery<
-    RecruiterApplicationsQuery
-  >(RECRUITER_APPLICATIONS, { skip: user.role == APPLICANT_ROLE });
+  const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<
+    RecruiterApplicationsByStatusQuery
+  >(RECRUITER_APPLICATIONS_BY_STATUS, { variables: {status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW}, skip: user.role == APPLICANT_ROLE });
+  const { data: interviewedData, loading: interviewedLoading, error: interviewedError } = useQuery<
+      RecruiterApplicationsByStatusQuery
+      >(RECRUITER_APPLICATIONS_BY_STATUS, { variables: {status: APPLICATION_STATUS_VALUES.INTERVIEWED}, skip: user.role == APPLICANT_ROLE });
+  const recruiterData = selectedData && interviewedData && selectedData.recruiterApplicationsByStatus.concat(interviewedData.recruiterApplicationsByStatus);
 
   const [atLeastOne, setAtLeastOne] = useState(false);
 
-  const loading = applicantLoading || recruiterLoading;
-  const error = applicantError || recruiterError;
+  const loading = applicantLoading || selectedLoading || interviewedLoading;
+  const error = applicantError || selectedError || interviewedError;
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
@@ -133,7 +137,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
       <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
 
       {user.role == APPLICANT_ROLE
-        ? applicantData.applicantApplications.map(
+        ? applicantData && applicantData.applicantApplications.map(
             (application) =>
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
@@ -145,7 +149,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
                 />
               )
           )
-        : recruiterData.recruiterApplications.map(
+        : recruiterData && recruiterData.map(
             (application) =>
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
