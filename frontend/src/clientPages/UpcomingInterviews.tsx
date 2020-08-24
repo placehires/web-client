@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@apollo/react-hooks";
-import { APPLICANT_APPLICATIONS } from "../apollo/operations/applicationOperations";
+import {
+  APPLICANT_APPLICATIONS,
+  RECRUITER_APPLICATIONS
+} from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
-import { ApplicantApplicationsQuery, Application } from "../generated/graphqlTypes";
+import {
+  ApplicantApplicationsQuery,
+  Application,
+  RecruiterApplicationsQuery
+} from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
 import { Typography, Card, Avatar, IconButton, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
@@ -10,93 +17,110 @@ import {
   DateRange,
   Schedule,
   LocationOn,
-  CheckBox,
   EventAvailable,
-  NotInterested,
   Mood,
   AssignmentTurnedInOutlined
 } from "@material-ui/icons";
 import { LAYOUT_PADDING } from "../styles/variables";
-import { APPLICATION_STATUS_VALUES } from "../utils/constants";
+import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../utils/constants";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
-type UpcomingInterviewsProps = RouteComponentProps;
+type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 
 type InterviewCardProps = {
-  application: Application
+  application: Application;
+  setAtLeastOne: Function;
+  userRole: string;
 };
 
-const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
+const InterviewCard: React.FC<InterviewCardProps> = ({
+  application: {
+    status,
+    job: { position, location, company },
+    applicant
+  },
+  setAtLeastOne,
+  userRole
+}) => {
+  useEffect(() => {
+    setAtLeastOne(true);
+  });
   const classes = useStyles();
-  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
-  let [atLeastOne, setAtLeastOne] = useState(false);
+  const avatarURL = userRole == APPLICANT_ROLE ? company.avatarURL : applicant.avatarURL;
+  const name =
+    userRole == APPLICANT_ROLE ? company.name : `${applicant.firstName} ${applicant.lastName}`;
 
-  const InterviewCard: React.FC<InterviewCardProps> = ({
-   application: {
-     status,
-     job: { id: jobId, position, location, company }
-   }
-    }) => {
-    useEffect(() => {
-      setAtLeastOne(true);
-    });
-
-    return (
-      <Card className={classes.card}>
-        <Typography variant="h6" gutterBottom>
-          {position}
-        </Typography>
-        <div className={classes.flexContainer}>
-          <div className={classes.flexInterviewer}>
-            <Avatar src={company.avatarURL} />
-            <Typography>INTERVIEWER_NAME</Typography>
-            <Typography variant="caption">{company.name}</Typography>
+  return (
+    <Card className={classes.cardMain}>
+      <Typography variant="h6" gutterBottom>
+        {position}
+      </Typography>
+      <div className={classes.mainContainer}>
+        <div className={classes.interviewerContainer}>
+          <Avatar src={avatarURL} />
+          <Typography>INTERVIEWER_NAME</Typography>
+          <Typography variant="caption">{name}</Typography>
+        </div>
+        <div className={classes.detailsContainer}>
+          <div className={classes.details}>
+            <DateRange color="primary" fontSize="small" className={classes.smallIcon} />
+            <Typography color="textSecondary">ENTER_DATE_HERE</Typography>
           </div>
-          <div className={classes.flexDetails}>
-            <div className={classes.details}>
-              <DateRange color="primary" fontSize="small" className={classes.smallIcon} />
-              <Typography color="textSecondary">ENTER_DATE_HERE</Typography>
-            </div>
-            <div className={classes.details}>
-              <Schedule color="primary" fontSize="small" className={classes.smallIcon} />
-              <Typography color="textSecondary">ENTER_TIME_HERE</Typography>
-            </div>
-            <div className={classes.details}>
-              <LocationOn color="primary" fontSize="small" className={classes.smallIcon} />
-              <Typography noWrap color="textSecondary">
-                {location}
-              </Typography>
-            </div>
+          <div className={classes.details}>
+            <Schedule color="primary" fontSize="small" className={classes.smallIcon} />
+            <Typography color="textSecondary">ENTER_TIME_HERE</Typography>
           </div>
-          <div className={classes.flexOptions}>
-            {(status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW) ? (
-              <div className={classes.details}>
-                <Hidden mdDown>
-                  <Typography color="textSecondary">Selected for Interview</Typography>
-                </Hidden>
-                <Mood className={`${classes.smallIcon} ${classes.green}`} />
-              </div>
-            ) : (
-              <div className={classes.details}>
-                <Hidden mdDown>
-                <Typography color="textSecondary">Interviewed</Typography>
-                </Hidden>
-                <AssignmentTurnedInOutlined className={`${classes.green} ${classes.smallIcon}`} />
-              </div>
-            ) }
-
-            <div className={classes.details}>
-              <Hidden mdDown>
-                <Typography color="textSecondary">Add to my calendar</Typography>
-              </Hidden>
-              <IconButton size="small">
-                <EventAvailable color="primary" className={classes.smallIcon} />
-              </IconButton>
-            </div>
+          <div className={classes.details}>
+            <LocationOn color="primary" fontSize="small" className={classes.smallIcon} />
+            <Typography noWrap color="textSecondary">
+              {location}
+            </Typography>
           </div>
         </div>
-      </Card>
-    );
-  };
+        <div className={classes.optionsContainer}>
+          {status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ? (
+            <div className={classes.details}>
+              <Hidden mdDown>
+                <Typography color="textSecondary">Selected for Interview</Typography>
+              </Hidden>
+              <Mood className={`${classes.smallIcon} ${classes.green}`} />
+            </div>
+          ) : (
+            <div className={classes.details}>
+              <Hidden mdDown>
+                <Typography color="textSecondary">Interviewed</Typography>
+              </Hidden>
+              <AssignmentTurnedInOutlined className={`${classes.green} ${classes.smallIcon}`} />
+            </div>
+          )}
+
+          <div className={classes.details}>
+            <Hidden mdDown>
+              <Typography color="textSecondary">Add to my calendar</Typography>
+            </Hidden>
+            <IconButton size="small">
+              <EventAvailable color="primary" className={classes.smallIcon} />
+            </IconButton>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+};
+
+const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
+  const classes = useStyles();
+  const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery<
+    ApplicantApplicationsQuery
+  >(APPLICANT_APPLICATIONS, { skip: user.role == RECRUITER_ROLE });
+  const { data: recruiterData, loading: recruiterLoading, error: recruiterError } = useQuery<
+    RecruiterApplicationsQuery
+  >(RECRUITER_APPLICATIONS, { skip: user.role == APPLICANT_ROLE });
+
+  const [atLeastOne, setAtLeastOne] = useState(false);
+
+  const loading = applicantLoading || recruiterLoading;
+  const error = applicantError || recruiterError;
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
@@ -108,14 +132,31 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = () => {
       </Typography>
       <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
 
-      {data.applicantApplications.map((application) =>
-          (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW || application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
-            < InterviewCard
-            key = {application.id}
-            application={application}
-            />
+      {user.role == APPLICANT_ROLE
+        ? applicantData.applicantApplications.map(
+            (application) =>
+              (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
+                application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
+                <InterviewCard
+                  key={application.id}
+                  application={application}
+                  setAtLeastOne={() => setAtLeastOne(true)}
+                  userRole={user.role}
+                />
+              )
           )
-      )}
+        : recruiterData.recruiterApplications.map(
+            (application) =>
+              (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
+                application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
+                <InterviewCard
+                  key={application.id}
+                  application={application}
+                  setAtLeastOne={() => setAtLeastOne(true)}
+                  userRole={user.role}
+                />
+              )
+          )}
 
       {!atLeastOne && <h2>You have no interviews. Apply to jobs now!</h2>}
     </div>
@@ -126,44 +167,44 @@ const useStyles = makeStyles((theme: Theme) => ({
   main: {
     padding: theme.spacing(LAYOUT_PADDING)
   },
-  card: {
+  cardMain: {
     padding: theme.spacing(LAYOUT_PADDING),
     marginTop: theme.spacing(LAYOUT_PADDING),
     maxWidth: theme.breakpoints.values.md
   },
-  smallIcon: {
-    margin: LAYOUT_PADDING
-  },
-  green: {
-    color: theme.palette.success.main
-  },
-  details: {
-    display: "flex",
-    alignItems: "center"
-  },
-  flexContainer: {
+  mainContainer: {
     display: "flex",
     justifyContent: "space-between"
   },
-  flexInterviewer: {
+  interviewerContainer: {
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
     margin: LAYOUT_PADDING
   },
-  flexDetails: {
+  detailsContainer: {
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
     margin: LAYOUT_PADDING
   },
-  flexOptions: {
+  optionsContainer: {
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "flex-end"
-  }
+  },
+smallIcon: {
+    margin: LAYOUT_PADDING
+},
+green: {
+    color: theme.palette.success.main
+},
+details: {
+    display: "flex",
+    alignItems: "center"
+},
 }));
 
-export default UpcomingInterviews;
+export default withAuthentication(UpcomingInterviews);
