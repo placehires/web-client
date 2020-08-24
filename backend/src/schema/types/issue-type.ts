@@ -5,7 +5,7 @@ import {
   GraphQLBoolean,
   GraphQLNonNull
 } from "graphql";
-import { GraphQLDate } from "graphql-scalars";
+import { GraphQLDateTime } from "graphql-scalars";
 
 const IssueType = new GraphQLObjectType({
   name: "Issue",
@@ -14,7 +14,7 @@ const IssueType = new GraphQLObjectType({
     id: { type: GraphQLNonNull(GraphQLID) },
     sender: { type: GraphQLString },
     message: { type: GraphQLString },
-    createdAt: { type: GraphQLDate },
+    createdAt: { type: GraphQLDateTime },
     resolved: { type: GraphQLBoolean }
   })
 });

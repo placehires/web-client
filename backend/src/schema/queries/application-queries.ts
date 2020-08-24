@@ -1,4 +1,4 @@
-import { GraphQLNonNull, GraphQLID, GraphQLList } from "graphql";
+import { GraphQLNonNull, GraphQLID, GraphQLList, GraphQLString } from "graphql";
 import Application from "../../models/application";
 import ApplicationType from "../types/application-type";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../utils/constants";
@@ -41,6 +41,20 @@ const applicationQueries = {
     resolve: async (parent, { jobId }, { user }) => {
       checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       return Application.find({ jobId }).sort({ _id: -1 }).limit(10);
+    }
+  },
+
+  recruiterApplicationsByStatus: {
+    description: "Get all job applications of all jobs of the given status posted by this current recruiter user",
+    type: GraphQLList(ApplicationType),
+    args: {
+      status: { type: GraphQLNonNull(GraphQLString) }
+    },
+    resolve: async (parent, { status }, { user }) => {
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
+      return Application.find({ status })
+          .sort({ _id: -1 })
+          .limit(10);
     }
   }
 };

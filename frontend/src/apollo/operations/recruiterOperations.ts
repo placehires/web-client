@@ -29,6 +29,7 @@ export const UPDATE_RECRUITER = gql`
     $backgroundFile: Upload
     $firstName: String
     $lastName: String
+    $headline: String
     $summary: String
   ) {
     updateRecruiter(
@@ -36,6 +37,7 @@ export const UPDATE_RECRUITER = gql`
       backgroundFile: $backgroundFile
       firstName: $firstName
       lastName: $lastName
+      headline: $headline
       summary: $summary
     ) {
       ...recruiterFields

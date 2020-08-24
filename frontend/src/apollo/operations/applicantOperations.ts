@@ -1,5 +1,10 @@
 import gql from "graphql-tag";
-import { APPLICANT_FIELDS } from "../fragments";
+import {
+  APPLICANT_FIELDS,
+  APPLICANT_INTRO_FIELDS,
+  EDUCATION_FIELDS,
+  EXPERIENCE_FIELDS
+} from "../fragments";
 
 export const APPLICANT = gql`
   query Applicant($id: ID!) {
@@ -16,6 +21,7 @@ export const UPDATE_APPLICANT_INTRO = gql`
     $firstName: String
     $lastName: String
     $summary: String
+    $headline: String
     $backgroundFile: Upload
   ) {
     updateApplicant(
@@ -23,16 +29,13 @@ export const UPDATE_APPLICANT_INTRO = gql`
       firstName: $firstName
       lastName: $lastName
       summary: $summary
+      headline: $headline
       backgroundFile: $backgroundFile
     ) {
-      id
-      firstName
-      lastName
-      summary
-      avatarURL
-      backgroundURL
+      ...applicantIntroFields
     }
   }
+  ${APPLICANT_INTRO_FIELDS}
 `;
 
 export const UPDATE_APPLICANT_SKILLS = gql`
@@ -45,15 +48,64 @@ export const UPDATE_APPLICANT_SKILLS = gql`
 `;
 
 export const UPDATE_APPLICANT_EXPERIENCES = gql`
-  mutation UpdateApplicantExperiences($id: ID!, $experience: [ExperienceInput]) {
-    updateApplicant(id: $id, experience: $experience) {
+  mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
+    updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
+      ...experienceFields
+    }
+  }
+  ${EXPERIENCE_FIELDS}
+`;
+
+export const DELETE_APPLICANT_EXPERIENCES = gql`
+  mutation DeleteApplicantExperience($id: ID!) {
+    deleteApplicantExperience(id: $id) {
+      ...experienceFields
+    }
+  }
+  ${EXPERIENCE_FIELDS}
+`;
+
+export const ADD_APPLICANT_EDUCATION = gql`
+  mutation AddApplicantEducation($educationFields: EducationInput!) {
+    addApplicantEducation(educationFields: $educationFields) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const UPDATE_APPLICANT_EDUCATION = gql`
+  mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
+    updateApplicantEducation(id: $id, educationFields: $educationFields) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const DELETE_APPLICANT_EDUCATION = gql`
+  mutation DeleteApplicantEducation($id: ID!) {
+    deleteApplicantEducation(id: $id) {
+      ...educationFields
+    }
+  }
+  ${EDUCATION_FIELDS}
+`;
+
+export const ADD_APPLICANT_EXPERIENCE = gql`
+  mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
+    addApplicantExperience(experienceFields: $experienceFields) {
+      ...experienceFields
+    }
+  }
+  ${EXPERIENCE_FIELDS}
+`;
+
+export const UPDATE_SEEKING_STATUS = gql`
+  mutation UpdateSeekingStatus($seeking: Boolean!) {
+    updateSeekingStatus(seeking: $seeking) {
       id
-      experience {
-        companyName
-        startDate
-        endDate
-        description
-      }
+      seeking
     }
   }
 `;
@@ -67,29 +119,6 @@ export const UPDATE_APPLICANT_PROJECTS = gql`
         link
         description
       }
-    }
-  }
-`;
-
-export const UPDATE_APPLICANT_EDUCATION = gql`
-  mutation UpdateApplicantEducation($id: ID!, $education: [EducationInput]) {
-    updateApplicant(id: $id, education: $education) {
-      id
-      education {
-        institution
-        degree
-        startYear
-        endYear
-      }
-    }
-  }
-`;
-
-export const UPDATE_SEEKING_STATUS = gql`
-  mutation UpdateSeekingStatus($seeking: Boolean!) {
-    updateSeekingStatus(seeking: $seeking) {
-      id
-      seeking
     }
   }
 `;

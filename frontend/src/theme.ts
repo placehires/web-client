@@ -35,7 +35,17 @@ let theme = createMuiTheme({
       fontWeight: 700
     }
   },
-  spacing: (factor) => `${0.5 * factor}rem`
+  spacing: (factor) => `${0.5 * factor}rem`,
+  overrides: {
+    // input
+    MuiInputBase: {
+      input: {
+        "&$disabled": {
+          cursor: "not-allowed"
+        }
+      }
+    }
+  }
 });
 
 theme = responsiveFontSizes(theme);

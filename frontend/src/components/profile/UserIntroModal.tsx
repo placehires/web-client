@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React, { FormEvent, useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
-import { Grid, TextField, Dialog, DialogContent, DialogTitle } from "@material-ui/core";
+import { Grid, TextField, Dialog, DialogContent } from "@material-ui/core";
 import { updateProfileImage } from "../../services/authService";
 import ThemeImage from "../ThemeImage";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
-import ModalActions from "../ModalActions";
+import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
 import AvatarIntro from "./AvatarIntro";
 import {
   UpdateApplicantIntroMutation,
@@ -15,6 +15,7 @@ import {
   UpdateRecruiterMutation,
   UpdateRecruiterMutationVariables
 } from "../../generated/graphqlTypes";
+import DialogTitleWithClose from "../DialogTitleWithClose";
 
 interface UserIntroModalProps extends AuthInjectedProps {
   defaultValues: any;
@@ -25,6 +26,7 @@ interface UserIntroModalProps extends AuthInjectedProps {
 const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);
   const [lastName, setLastName] = useState(defaultValues.lastName);
+  const [headline, setHeadline] = useState(" ");
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
   const [loading, setLoading] = useState(false);
@@ -39,7 +41,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     if (avatar) await updateProfileImage(avatar);
@@ -47,6 +49,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
       id: defaultValues.id,
       firstName,
       lastName,
+      headline,
       backgroundFile: background
     };
     if (isApplicant) await updateApplicant({ variables });
@@ -58,10 +61,10 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit Intro</DialogTitle>
+        <DialogTitleWithClose onClose={handleClose}>Edit Intro</DialogTitleWithClose>
         <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
         <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
-        <DialogContent>
+        <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
               <TextField
@@ -87,9 +90,20 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
                 autoComplete="family-name"
               />
             </Grid>
+            <Grid item xs={12}>
+              <TextField
+                value={headline}
+                onChange={(e) => setHeadline(e.target.value)}
+                variant="outlined"
+                required
+                fullWidth
+                label="Head Line"
+                name="headline"
+              />
+            </Grid>
           </Grid>
         </DialogContent>
-        <ModalActions handleClose={handleClose} loading={loading} />
+        <DialogSaveDeleteActions loadingSave={loading} />
       </form>
     </Dialog>
   );

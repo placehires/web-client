@@ -6,7 +6,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import Dialog from "@material-ui/core/Dialog";
 import DialogTitle from "@material-ui/core/DialogTitle";
 import DeleteIcon from "@material-ui/icons/Delete";
-import ModalActions from "../../ModalActions";
+import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 
 type ProjectsEditModalProps = {
@@ -37,39 +37,7 @@ const ProjectsEditModal: React.FC<ProjectsEditModalProps> = ({
     setProjects(defaultProjects);
   };
 
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSave(projects).then(handleClose);
-  };
-
-  const handleDelete = (index: number) => {
-    setProjects(projects.filter((v, i) => index !== i));
-  };
-
-  return (
-    <Dialog open={open} onClose={handleCancel} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit Projects</DialogTitle>
-        <div className={classes.projects}>
-          {projects.map((project, index) => (
-            <div key={index} className={classes.project}>
-              <Typography variant="subtitle1" className={classes.title} color="primary">
-                <strong>{project.name}</strong>
-              </Typography>
-              <IconButton onClick={() => handleDelete(index)}>
-                <DeleteIcon />
-              </IconButton>
-            </div>
-          ))}
-        </div>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleCancel}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
-  );
+  return <Dialog open={open} onClose={handleCancel} maxWidth="sm" fullWidth></Dialog>;
 };
 
 const useStyles = makeStyles((theme: Theme) => ({

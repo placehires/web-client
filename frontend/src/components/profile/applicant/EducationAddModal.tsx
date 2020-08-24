@@ -1,168 +1,72 @@
 import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExecutionResult } from "graphql";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import { Grid, TextField } from "@material-ui/core";
-import DialogContent from "@material-ui/core/DialogContent";
-import Box from "@material-ui/core/Box";
-import ModalActions from "../../ModalActions";
-import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
+import { useMutation } from "@apollo/react-hooks";
+import ItemOperationDialog from "../../ItemOperationDialog";
+import {
+  AddApplicantEducationMutation,
+  AddApplicantEducationMutationVariables,
+  Scalars
+} from "../../../generated/graphqlTypes";
+import { ADD_APPLICANT_EDUCATION, APPLICANT } from "../../../apollo/operations/applicantOperations";
+import EducationForm, { EducationFormType } from "./EducationForm";
+import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
+import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
-type EducationAddModalProps = {
-  existingEducation: Education[];
+const initialFormState = ({
+  degree: "",
+  endYear: "",
+  field: "",
+  grade: "",
+  institution: "",
+  startYear: ""
+} as unknown) as EducationFormType;
+
+interface EducationAddModalProps extends AuthInjectedProps {
   open: boolean;
-  setOpen: (open: boolean) => void;
-  onSave: (education: Education[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
-  loading: boolean;
-};
+  onClose: () => void;
+}
 
-const EducationAddModal: React.FC<EducationAddModalProps> = ({
-  existingEducation,
-  open,
-  setOpen,
-  onSave,
-  loading
-}) => {
-  const [error, setError] = useState("");
-  const [institution, setInstitution] = useState("");
-  const [degree, setDegree] = useState("");
-  const [startYear, setStartYear] = useState("");
-  const [endYear, setEndYear] = useState("");
-  const [addedEducation, setAddedEducation] = useState([]);
-  const classes = useStyles();
+const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, user }) => {
+  const [education, setEducation] = useState(initialFormState);
+  const [addEducation, { loading }] = useMutation<
+    AddApplicantEducationMutation,
+    AddApplicantEducationMutationVariables
+  >(ADD_APPLICANT_EDUCATION);
 
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleAddEducation = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.keyCode === 13) {
-      e.preventDefault();
-      if (!inputErrors()) {
-        setAddedEducation([
-          ...addedEducation,
-          {
-            institution,
-            degree,
-            startYear: parseInt(startYear),
-            endYear: parseInt(endYear)
-          }
-        ]);
-        setInstitution("");
-        setDegree("");
-        setStartYear("");
-        setEndYear("");
+  const handleSave = () => {
+    addEducation({
+      variables: {
+        educationFields: education
+      },
+      update: (cache, mutationResult) => {
+        updateCacheAfterAdd(
+          cache,
+          APPLICANT,
+          mutationResult.data.addApplicantEducation,
+          { id: user.uid },
+          "education"
+        );
       }
-    }
-  };
-
-  const inputErrors = () => {
-    if (!institution || !startYear || !endYear || !degree) {
-      setError("*All fields have to be filled out*");
-      return true;
-    }
-    setError("");
-    return false;
-  };
-
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSave([...existingEducation, ...addedEducation]).then(() => {
-      setAddedEducation([]);
-      handleClose();
+    }).then(() => {
+      onClose();
     });
   };
 
-  const handleDelete = (index: number) => {
-    setAddedEducation(addedEducation.filter((v, i) => index !== i));
+  const handleCancel = () => {
+    setEducation(initialFormState);
+    onClose();
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Add Education</DialogTitle>
-        <DialogContent>
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                value={institution}
-                onChange={(e) => setInstitution(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Institution"
-                onKeyDown={handleAddEducation}
-              />
-            </Grid>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                value={degree}
-                onChange={(e) => setDegree(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Degree"
-                onKeyDown={handleAddEducation}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                value={startYear}
-                onChange={(e) => setStartYear(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Start Year"
-                onKeyDown={handleAddEducation}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                value={endYear}
-                onChange={(e) => setEndYear(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="End Year"
-                onKeyDown={handleAddEducation}
-              />
-            </Grid>
-          </Grid>
-          <Box className={classes.education}>{error}</Box>
-          <Box display="flex" flexWrap="wrap" className={classes.education}>
-            {addedEducation.map((edu, index) => (
-              <Box className={classes.edu} onClick={() => handleDelete(index)} key={index}>
-                {edu.institution},{` ${edu.degree}`},{` ${edu.startYear} to ${edu.endYear}`}
-              </Box>
-            ))}
-          </Box>
-        </DialogContent>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleClose}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleCancel}
+      title="Add Education"
+      onSave={handleSave}
+      loadingSave={loading}
+    >
+      <EducationForm education={education} setEducation={setEducation} />
+    </ItemOperationDialog>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  education: {
-    margin: "10px 0 2px"
-  },
-  edu: {
-    backgroundColor: theme.palette.secondary.main,
-    padding: "5px 10px",
-    margin: "5px 10px 5px 0",
-    borderRadius: "0.5rem",
-    color: "#fff",
-    cursor: "pointer"
-  },
-  title: {
-    flex: 1
-  },
-  modalActions: {
-    borderTop: "1px solid #a6a6a6",
-    padding: theme.spacing(2, 3, 2)
-  }
-}));
-
-export default EducationAddModal;
+export default withAuthentication(EducationAddModal);

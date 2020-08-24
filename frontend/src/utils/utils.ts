@@ -1,20 +1,57 @@
 import { DataProxy } from "apollo-cache";
 import { DocumentNode } from "graphql";
 import { alertError } from "../services/notificationService";
+import { ChangeEvent, Dispatch, SetStateAction } from "react";
 
-export const updateCacheAfterDelete = (
+export const updateCacheAfterAdd = (
   cache: DataProxy,
   query: DocumentNode,
-  queryName: string,
-  id: string,
-  variables?: Record<string, unknown>
+  createdObject: any,
+  variables?: Record<string, unknown>,
+  toUpdateListName?: string // if the cache array we want to update is nested inside query data
 ) => {
   const current = cache.readQuery<any>({ query, variables });
-  const updated = current[queryName].filter((a: any) => a.id !== id);
+  const updatedData = Object.keys(current).reduce((acc, queryName) => {
+    let queryData = current[queryName];
+    if (Array.isArray(queryData)) queryData = [...queryData, createdObject];
+    else if (Array.isArray(queryData[toUpdateListName]))
+      queryData = {
+        ...queryData,
+        [toUpdateListName]: [...queryData[toUpdateListName], createdObject]
+      };
+    acc[queryName] = queryData;
+    return acc;
+  }, {} as any);
   cache.writeQuery({
     query,
     variables,
-    data: { [queryName]: updated }
+    data: updatedData
+  });
+};
+
+export const updateCacheAfterRemove = (
+  cache: DataProxy,
+  query: DocumentNode,
+  deleteId: string,
+  variables?: Record<string, unknown>,
+  toUpdateListName?: string // if the cache array we want to update is nested inside query data
+) => {
+  const current = cache.readQuery<any>({ query, variables });
+  const updatedData = Object.keys(current).reduce((acc, queryName) => {
+    let queryData = current[queryName];
+    if (Array.isArray(queryData)) queryData = queryData.filter((a: any) => a.id !== deleteId);
+    else if (Array.isArray(queryData[toUpdateListName]))
+      queryData = {
+        ...queryData,
+        [toUpdateListName]: queryData[toUpdateListName].filter((a: any) => a.id !== deleteId)
+      };
+    acc[queryName] = queryData;
+    return acc;
+  }, {} as any);
+  cache.writeQuery({
+    query,
+    variables,
+    data: updatedData
   });
 };
 
@@ -83,4 +120,25 @@ export const findLabel = (options: LabelOptions[], value: string | number) => {
 export const separateString = (str: string, separator = ",") => {
   const whiteSpacesRegex = /^\s*$/;
   return str.split(separator).filter((e) => !whiteSpacesRegex.test(e));
+};
+
+export const keyInObj = <T>(obj: T, key: any): key is keyof T => {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+};
+
+export const handleInputChangeWithName = <T>(
+  e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+  targetObj: T,
+  setTargetObj: Dispatch<SetStateAction<T>>
+) => {
+  const { name, type } = e.target;
+  let value: any = e.target.value;
+  if (type === "number") {
+    if (value === "" && keyInObj(targetObj, name) && targetObj[name]) return;
+    value = parseInt(value);
+  }
+  setTargetObj({
+    ...targetObj,
+    [name]: value
+  });
 };

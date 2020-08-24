@@ -1,95 +1,87 @@
 import React, { useEffect, useState } from "react";
-import { ExecutionResult } from "graphql";
-import Typography from "@material-ui/core/Typography";
-import { IconButton, Theme } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import DeleteIcon from "@material-ui/icons/Delete";
-import ModalActions from "../../ModalActions";
-import { Education, UpdateApplicantEducationMutation } from "../../../generated/graphqlTypes";
+import {
+  DeleteApplicantEducationMutation,
+  Education,
+  UpdateApplicantEducationMutation,
+  UpdateApplicantEducationMutationVariables,
+  DeleteApplicantEducationMutationVariables
+} from "../../../generated/graphqlTypes";
+import { useMutation } from "@apollo/react-hooks";
+import {
+  APPLICANT,
+  DELETE_APPLICANT_EDUCATION,
+  UPDATE_APPLICANT_EDUCATION
+} from "../../../apollo/operations/applicantOperations";
+import ItemOperationDialog from "../../ItemOperationDialog";
+import EducationForm from "./EducationForm";
+import { updateCacheAfterRemove } from "../../../utils/utils";
+import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
-type EducationEditModalProps = {
-  defaultEducation: Education[];
+interface EducationEditModalProps extends AuthInjectedProps {
+  defaultEducation: Education;
   open: boolean;
-  setOpen: (open: boolean) => void;
-  onSave: (education: any[]) => Promise<ExecutionResult<UpdateApplicantEducationMutation>>;
-  loading: boolean;
-};
+  onClose: () => void;
+}
 
 const EducationEditModal: React.FC<EducationEditModalProps> = ({
-  defaultEducation,
+  defaultEducation: { __typename, id, ...educationFields },
   open,
-  onSave,
-  setOpen,
-  loading
+  onClose,
+  user
 }) => {
-  const [education, setEducation] = useState(defaultEducation);
-  const classes = useStyles();
+  const [education, setEducation] = useState(educationFields);
+  const [updateEducation, { loading: loadingUpdate }] = useMutation<
+    UpdateApplicantEducationMutation,
+    UpdateApplicantEducationMutationVariables
+  >(UPDATE_APPLICANT_EDUCATION);
+  const [deleteEducation, { loading: loadingDelete }] = useMutation<
+    DeleteApplicantEducationMutation,
+    DeleteApplicantEducationMutationVariables
+  >(DELETE_APPLICANT_EDUCATION);
 
-  useEffect(() => setEducation(defaultEducation), [defaultEducation]);
-
-  const handleClose = () => setOpen(false);
+  useEffect(() => {
+    setEducation(educationFields);
+  }, [id]);
 
   // to reset the changes if not saved
   const handleCancel = () => {
-    setOpen(false);
-    setEducation(defaultEducation);
+    setEducation(educationFields);
+    onClose();
   };
 
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSave(education).then(handleClose);
+  const handleUpdate = () => {
+    updateEducation({
+      variables: {
+        id,
+        educationFields: education
+      }
+    }).then(onClose);
   };
 
-  const handleDelete = (index: number) => {
-    setEducation(education.filter((v, i) => index !== i));
+  const handleDelete = () => {
+    deleteEducation({
+      variables: {
+        id
+      },
+      update: (cache) => {
+        updateCacheAfterRemove(cache, APPLICANT, id, { id: user.uid }, "education");
+      }
+    }).then(onClose);
   };
 
   return (
-    <Dialog open={open} onClose={handleCancel} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Edit Education</DialogTitle>
-        <div className={classes.education}>
-          {education.map((education, index) => (
-            <div key={index} className={classes.edu}>
-              <Typography variant="subtitle1" className={classes.title} color="primary">
-                <strong>{`${education.degree} from${education.institution}`}</strong>
-              </Typography>
-              <IconButton onClick={() => handleDelete(index)}>
-                <DeleteIcon />
-              </IconButton>
-            </div>
-          ))}
-        </div>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleCancel}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleCancel}
+      title="Edit Education"
+      onSave={handleUpdate}
+      onDelete={handleDelete}
+      loadingSave={loadingUpdate}
+      loadingDelete={loadingDelete}
+    >
+      <EducationForm education={education} setEducation={setEducation} />
+    </ItemOperationDialog>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  edu: {
-    position: "relative",
-    display: "flex",
-    alignItems: "center",
-    padding: theme.spacing(1, 3),
-    borderTop: "1px solid rgba(0, 0, 0, 0.18)"
-  },
-  education: {
-    maxHeight: 550
-  },
-  title: {
-    flex: 1
-  },
-  modalActions: {
-    borderTop: "1px solid rgba(0, 0, 0, 0.18)",
-    padding: theme.spacing(2, 3, 2)
-  }
-}));
-
-export default EducationEditModal;
+export default withAuthentication(EducationEditModal);

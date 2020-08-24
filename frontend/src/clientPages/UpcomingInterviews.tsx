@@ -59,7 +59,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
         <div className={classes.interviewerContainer}>
           <Avatar src={avatarURL} />
           <Typography>{name}</Typography>
-          {userRole == APPLICANT_ROLE && <Typography variant="caption">ORGANIZATION_HERE</Typography>}
+          {userRole == APPLICANT_ROLE && <Typography variant="caption">INTERVIEWER_NAME</Typography>}
         </div>
         <div className={classes.detailsContainer}>
           <div className={classes.details}>
