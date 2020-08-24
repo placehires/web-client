@@ -1,7 +1,8 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import BoxLayout from "../BoxLayout";
-import { Divider, Grid, Checkbox } from "@material-ui/core";
+import { Divider, Grid, Checkbox, Radio, RadioGroup,
+    FormLabel, FormControl, FormControlLabel } from "@material-ui/core";
 import {makeStyles, Theme} from "@material-ui/core/styles";
 
 type QuestionProps = {
@@ -47,32 +48,33 @@ type OptionsSectionsProps = {
 
 const OptionsSection: React.FC<OptionsSectionsProps> = ({guidingQuestion, options}) => {
   const classes= useStyles();
+  const [value, setValue] = React.useState(options[0]);
+  console.log(value);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      setValue((event.target as HTMLInputElement).value);
+  };
   return (
       <Grid container>
         <Grid item>
-            <Typography variant="subtitle2"> <strong> {guidingQuestion} </strong>  </Typography>
+            <Typography variant="subtitle2" className={classes.guidingQuestion}> <strong> {guidingQuestion} </strong>  </Typography>
         </Grid>
-        <Grid item container>
-            {options.map((option, index) => (
-                <Grid item xs={12} key={index} className={classes.textWithCheckBox}>
-                    <Checkbox/>
-                    <Typography> {option} </Typography>
-                </Grid>
-            ))
-            }
+        <Grid item xs={12}>
+            <FormControl component="fieldset">
+                <RadioGroup value={value} onChange={handleChange}>
+                    {options.map((option,index) => (
+                        <FormControlLabel value={option} control={<Radio />} label={option}/>
+                    ))}
+                </RadioGroup>
+            </FormControl>
         </Grid>
       </Grid>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-    textWithCheckBox: {
-        display: "flex",
-        flexWrap: "nowrap",
-        whiteSpace: "nowrap",
-        // "& svg": {
-        //     marginRight: theme.spacing(1)
-        // }
+    guidingQuestion: {
+        padding: theme.spacing(2)
     }
 
 }));
