@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import { useQuery } from "@apollo/react-hooks";
 import {
   APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS, RECRUITER_APPLICATIONS_BY_STATUS
+  RECRUITER_APPLICATIONS_BY_STATUS
 } from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import {
   ApplicantApplicationsQuery,
-  Application, RecruiterApplicationsByStatusQuery,
-  RecruiterApplicationsQuery
+  Application,
+  RecruiterApplicationsByStatusQuery
 } from "../generated/graphqlTypes";
 import { RouteComponentProps } from "@reach/router";
 import { Typography, Card, Avatar, IconButton, Hidden } from "@material-ui/core";
@@ -59,7 +59,9 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
         <div className={classes.interviewerContainer}>
           <Avatar src={avatarURL} />
           <Typography>{name}</Typography>
-          {userRole == APPLICANT_ROLE && <Typography variant="caption">INTERVIEWER_NAME</Typography>}
+          {userRole == APPLICANT_ROLE && (
+            <Typography variant="caption">INTERVIEWER_NAME</Typography>
+          )}
         </div>
         <div className={classes.detailsContainer}>
           <div className={classes.details}>
@@ -115,11 +117,22 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
   >(APPLICANT_APPLICATIONS, { skip: user.role == RECRUITER_ROLE });
   const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<
     RecruiterApplicationsByStatusQuery
-  >(RECRUITER_APPLICATIONS_BY_STATUS, { variables: {status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW}, skip: user.role == APPLICANT_ROLE });
+  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+    variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW },
+    skip: user.role == APPLICANT_ROLE
+  });
   const { data: interviewedData, loading: interviewedLoading, error: interviewedError } = useQuery<
-      RecruiterApplicationsByStatusQuery
-      >(RECRUITER_APPLICATIONS_BY_STATUS, { variables: {status: APPLICATION_STATUS_VALUES.INTERVIEWED}, skip: user.role == APPLICANT_ROLE });
-  const recruiterData = selectedData && interviewedData && selectedData.recruiterApplicationsByStatus.concat(interviewedData.recruiterApplicationsByStatus);
+    RecruiterApplicationsByStatusQuery
+  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+    variables: { status: APPLICATION_STATUS_VALUES.INTERVIEWED },
+    skip: user.role == APPLICANT_ROLE
+  });
+  const recruiterData =
+    selectedData &&
+    interviewedData &&
+    selectedData.recruiterApplicationsByStatus.concat(
+      interviewedData.recruiterApplicationsByStatus
+    );
 
   const [atLeastOne, setAtLeastOne] = useState(false);
 
@@ -137,7 +150,8 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
       <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
 
       {user.role == APPLICANT_ROLE
-        ? applicantData && applicantData.applicantApplications.map(
+        ? applicantData &&
+          applicantData.applicantApplications.map(
             (application) =>
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
@@ -149,7 +163,8 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
                 />
               )
           )
-        : recruiterData && recruiterData.map(
+        : recruiterData &&
+          recruiterData.map(
             (application) =>
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
@@ -199,16 +214,16 @@ const useStyles = makeStyles((theme: Theme) => ({
     justifyContent: "center",
     alignItems: "flex-end"
   },
-smallIcon: {
+  smallIcon: {
     margin: LAYOUT_PADDING
-},
-green: {
+  },
+  green: {
     color: theme.palette.success.main
-},
-details: {
+  },
+  details: {
     display: "flex",
     alignItems: "center"
-},
+  }
 }));
 
 export default withAuthentication(UpcomingInterviews);
