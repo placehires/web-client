@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
@@ -14,14 +14,9 @@ import InfoBox from "./InfoBox";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
-  const { data, loading, error, refetch } = useQuery<ApplicantApplicationsQuery>(
-    APPLICANT_APPLICATIONS
-  );
+  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
-
-  if (loading) return <LoadingComponent />;
-  if (error) return <h1>{error.message}</h1>;
 
   if (data) {
     data.applicantApplications.forEach(({ status }) => {
@@ -32,6 +27,14 @@ const ApplicantDashboard = () => {
       }
     });
   }
+  const [upcomingInterviews, setUpcomingInterviews] = useState(numUpcomingInterviews);
+
+  if (loading) return <LoadingComponent />;
+  if (error) return <h1>{error.message}</h1>;
+
+  const addInterview = () => {
+    setUpcomingInterviews(upcomingInterviews + 1);
+  };
 
   return (
     <div className={classes.main}>
@@ -80,7 +83,7 @@ const ApplicantDashboard = () => {
                         application={application}
                         userRole={APPLICANT_ROLE}
                         key={application.id}
-                        callback={() => refetch()}
+                        callback={addInterview}
                       />
                     )
                 )

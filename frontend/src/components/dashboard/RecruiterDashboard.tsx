@@ -4,9 +4,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
-import {
-  RecruiterApplicationsByStatusQuery
-} from "../../generated/graphqlTypes";
+import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
 import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
 import LoadingComponent from "../LoadingComponent";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
