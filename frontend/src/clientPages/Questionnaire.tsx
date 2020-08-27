@@ -18,7 +18,7 @@ interface QuestionData {
 interface QuestionnaireProps extends RouteComponentProps {}
 
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
-    //mock data
+    //mock data TODO: Replace with Real Data
     const q1: QuestionData = {description: "On a Saturday at 3pm, you have been working on an assignment " +
             "and finished earlier than expected.", guidingQuestion: "What would you do", options:[
                 "Arrange a night out with your firends(Most Extrovert)", "Call a friend and go to the movies","Stay at home watching a movie or reading a book" +
@@ -28,7 +28,8 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
     const q4: QuestionData = {description: "Question Description4", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
     const q5: QuestionData = {description: "Question Description5", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
     const q6: QuestionData = {description: "Question Description6", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
-    const questions = [q1, q2, q3, q4, q5, q6];
+    const q7: QuestionData = {description: "Question Description7", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
+    const questions = [q1, q2, q3, q4, q5, q6, q7];
     // ----------
     const classes = useStyles();
     const [index, setIndex] = useState(0);
@@ -37,8 +38,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
     const questionsPerSection = 3;
     const sectionsTotal = Math.ceil( questions.length / questionsPerSection );
     const progress = sectionNumber / sectionsTotal * 100;
-    console.log(progress);
-    console.log(index);
     const handleClickNext = () => {
         if(index < questions.length - questionsPerSection){
             setIndex(index + questionsPerSection);
