@@ -49,7 +49,6 @@ type OptionsSectionsProps = {
 const OptionsSection: React.FC<OptionsSectionsProps> = ({guidingQuestion, options}) => {
   const classes= useStyles();
   const [value, setValue] = React.useState(options[0]);
-  console.log(value);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       setValue((event.target as HTMLInputElement).value);

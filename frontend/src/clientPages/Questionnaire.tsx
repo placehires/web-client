@@ -48,7 +48,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
         if(index > 0){
             setIndex(index - questionsPerSection);
             setSectionNumber(sectionNumber - 1);
-            console.log("back clicked");
         };
     };
 
