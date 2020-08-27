@@ -18,15 +18,18 @@ interface QuestionData {
 interface QuestionnaireProps extends RouteComponentProps {}
 
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
+    //mock data
     const q1: QuestionData = {description: "On a Saturday at 3pm, you have been working on an assignment " +
             "and finished earlier than expected.", guidingQuestion: "What would you do", options:[
                 "Arrange a night out with your firends(Most Extrovert)", "Call a friend and go to the movies","Stay at home watching a movie or reading a book" +
             "Going on a Walk(most introvert)"]};
     const q2: QuestionData = {description: "Question Description2", guidingQuestion:"Guiding Question2", options:["opt1","opt2","opt3"]}
     const q3: QuestionData = {description: "Question Description3", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
-    const q4: QuestionData = {description: "Question Description3", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
-    const q5: QuestionData = {description: "Question Description3", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
-    const questions = [q1, q2, q3, q4, q5];
+    const q4: QuestionData = {description: "Question Description4", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
+    const q5: QuestionData = {description: "Question Description5", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
+    const q6: QuestionData = {description: "Question Description6", guidingQuestion:"Guiding Question3", options:["opt1","opt2","opt3"]}
+    const questions = [q1, q2, q3, q4, q5, q6];
+    // ----------
     const classes = useStyles();
     const [index, setIndex] = useState(0);
     const [sectionNumber, setSectionNumber] = useState(1);
@@ -34,8 +37,10 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
     const questionsPerSection = 3;
     const sectionsTotal = Math.ceil( questions.length / questionsPerSection );
     const progress = sectionNumber / sectionsTotal * 100;
+    console.log(progress);
+    console.log(index);
     const handleClickNext = () => {
-        if(index < questions.length - 1){
+        if(index < questions.length - questionsPerSection){
             setIndex(index + questionsPerSection);
             setSectionNumber(sectionNumber + 1);
         };
@@ -61,9 +66,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
                 <Button size="small" onClick={handleClickBack}>
                     <KeyboardArrowLeft /> Back
                 </Button>
-                <Button size="small" onClick={handleClickNext}>
+                {index < questions.length - questionsPerSection ? <Button size="small" onClick={handleClickNext}>
                     Next <KeyboardArrowRight />
-                </Button>
+                </Button> :  <Button size="small" >
+                    Submit
+                    </Button>
+                }
             </Grid>
         </>
     );
