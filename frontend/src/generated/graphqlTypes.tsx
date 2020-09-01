@@ -140,6 +140,7 @@ export type Job = {
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
   yearsOfExperience?: Maybe<Scalars['Int']>;
+  recruiterId?: Maybe<Scalars['String']>;
 };
 
 export type Mutation = {
@@ -787,6 +788,7 @@ export type JobWithCompanyQuery = (
   { __typename?: 'Query' }
   & { job?: Maybe<(
     { __typename?: 'Job' }
+    & Pick<Job, 'recruiterId'>
     & { company?: Maybe<(
       { __typename?: 'Company' }
       & Pick<Company, 'id' | 'avatarURL' | 'backgroundURL' | 'name'>
@@ -1675,6 +1677,7 @@ export const JobWithCompanyDocument = gql`
       backgroundURL
       name
     }
+    recruiterId
   }
 }
     ${JobFieldsFragmentDoc}`;

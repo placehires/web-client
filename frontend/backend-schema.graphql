@@ -95,6 +95,7 @@ type Job {
     qualifications: [String]
     skills: [String]
     yearsOfExperience: Int
+    recruiterId: String
 }
 
 type Mutation {

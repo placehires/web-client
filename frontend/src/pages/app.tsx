@@ -9,7 +9,7 @@ import Job from "../clientPages/Job";
 import Jobs from "../clientPages/Jobs";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import NotFoundComponent from "../components/NotFoundComponent";
-import JobApplications from "../clientPages/JobApplications";
+import JobApplications from "../components/applications/JobApplications";
 
 const App = () => {
   return (
@@ -19,7 +19,6 @@ const App = () => {
         <CreateJob path="/jobs/create" />
         <Jobs path="/jobs" />
         <Job path="/jobs/:jobId" />
-        <JobApplications path="/jobs/:jobId/applications" />
         <Company path="/companies/:cid" />
         <Profile path="/:uid" />
         <Profile path="/" />

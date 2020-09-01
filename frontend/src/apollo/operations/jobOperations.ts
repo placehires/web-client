@@ -21,6 +21,7 @@ export const JOB_WITH_COMPANY = gql`
         backgroundURL
         name
       }
+      recruiterId
     }
   }
   ${JOB_FIELDS}
