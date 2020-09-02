@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import { useMutation } from "@apollo/react-hooks";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
@@ -27,22 +27,21 @@ import { LAYOUT_PADDING } from "../../styles/variables";
 
 type ApplicationPreviewProps = {
   application: Application;
-  callback?: Function;
 };
 
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
                                                      application: {
                                                        id,
-                                                       status,
+                                                       status: appStatus,
                                                        applicant
-                                                     },
-                                                     callback
+                                                     }
                                                    }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [updateApplicationStatus, { loading }] = useMutation<
       UpdateApplicationStatusMutation,
       UpdateApplicationStatusMutationVariables
       >(UPDATE_APPLICATION_STATUS);
+  const [status, setStatus] = useState<string>(appStatus);
   const avatarSRC = applicant.avatarURL;
   const name = applicant.firstName.concat(` ${applicant.lastName}`);
   const classes = useStyles();
@@ -60,6 +59,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
         }
       });
       alertSuccess("Applicant no longer considered.");
+      setStatus(APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED)
   };
 
   const handleSelectInterview = async () => {
@@ -75,7 +75,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
       }
     });
     alertSuccess("Applicant selected for interview!");
-    callback();
+    setStatus(APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW)
   };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -87,18 +87,22 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   };
 
   return (
-      <Card className={classes.matchCard}>
-        <div className={classes.flexCenter}>
+      <Card className={classes.main}>
+        <div className={classes.studentInfo}>
           <Help />
           <Avatar src={avatarSRC} />
-        </div>
-        <div>
-          <Typography variant="h6">{name}</Typography>
-          <Typography variant="subtitle2">{location}</Typography>
+          <div className={classes.studentName}>
+            <Typography variant="h6">{name}</Typography>
+            <Typography variant="subtitle2">Student</Typography>
+          </div>
         </div>
         <div>
           <Typography variant="h6">Internship</Typography>
           <Typography variant="subtitle2">Experience Type</Typography>
+        </div>
+        <div>
+          <Typography variant="h6">Status</Typography>
+          <Typography variant="subtitle2">{status}</Typography>
         </div>
         <LoadingButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
           Action <ExpandMore />
@@ -144,17 +148,20 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  flexCenter: {
-    display: "flex",
-    alignItems: "center"
-  },
-  matchCard: {
+  main: {
     width: "100%",
     display: "flex",
     justifyContent: "space-between",
     padding: theme.spacing(LAYOUT_PADDING),
     alignItems: "center",
     marginTop: theme.spacing(LAYOUT_PADDING)
+  },
+  studentInfo: {
+    display: "flex",
+    alignItems: "center"
+  },
+  studentName: {
+    marginLeft: theme.spacing(3)
   }
 }));
 
