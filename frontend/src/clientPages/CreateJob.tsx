@@ -9,4 +9,6 @@ const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) 
   return user.role === RECRUITER_ROLE ? <CreateJobForm /> : <NotFoundComponent />;
 };
 
+
+
 export default withAuthentication(CreateJob);

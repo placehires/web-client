@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Grid, TextField } from "@material-ui/core";
+import {Grid, TextField, Slider, FormControl, FormControlLabel, Radio} from "@material-ui/core";
 import { useMutation } from "@apollo/react-hooks";
 import { navigate } from "gatsby";
 import Typography from "@material-ui/core/Typography";
@@ -9,24 +9,34 @@ import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";
 import { separateString } from "../../utils/utils";
 import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
+import RadioGroup from "@material-ui/core/RadioGroup";
 
 const CreateJobForm = () => {
   const classes = useStyles();
   const [formValues, setFormValues]: any = useState({});
   const [qualificationsError, setQualificationsError] = useState("");
   const [skillsError, setSkillsError] = useState("");
-
+  console.log(formValues.yearsOfExperience);
+  console.log(formValues);
   const [createJob, { loading }] = useMutation<CreateJobMutation, CreateJobMutationVariables>(
     CREATE_JOB
   );
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
+    console.log(e.target.name);
+  };
+
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>, value: number) => {
+    // TODO: Need to get yearsOfExperience somehow from e
+    setFormValues({...formValues, ["yearsOfExperience"]: value});
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { position, location, description } = formValues;
+    const yearsOfExperience = parseInt(formValues.yearsOfExperience);
+    const duration = parseInt(formValues.duration);
     const qualifications = separateString(formValues.qualifications, "\n");
     const skills = separateString(formValues.skills);
     if (!skills.length) {
@@ -45,16 +55,25 @@ const CreateJobForm = () => {
         description,
         location,
         qualifications,
-        skills
+        skills,
+        yearsOfExperience,
+        duration
       }
     });
     navigate(`/app/jobs/${result.data.createJob.id}`);
   };
+  // function valuetext(value: number) {
+  //   return `${value}°C`;
+  // }
+  const valuetext = (value: number) => `${value}°C`;
 
   return (
     <BoxLayout>
-      <Typography variant="h5" align="center">
-        Job Information
+      <Typography variant="h4" align="center">
+        <strong> Create a Job </strong>
+      </Typography>
+      <Typography variant="subtitle2" align="center">
+        Post a job so others can see it and apply through our matching system
       </Typography>
       <form className={classes.form} onSubmit={handleSubmit}>
         <Grid container spacing={3}>
@@ -80,15 +99,59 @@ const CreateJobForm = () => {
           </Grid>
           <Grid item xs={12} sm={12}>
             <TextField
-              required
-              variant="outlined"
-              multiline
-              rows={4}
-              rowsMax={6}
-              name="description"
-              onChange={handleFormChange}
-              label="Job Description"
-              fullWidth
+                required
+                variant="outlined"
+                name="company"
+                onChange={handleFormChange}
+                label="Company"
+                fullWidth
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <Typography> Years of Experience </Typography>
+            <Slider
+              defaultValue={0}
+              getAriaValueText={valuetext}
+              aria-labelledby="discrete-slider"
+              valueLabelDisplay="auto"
+              step={1}
+              marks
+              min={0}
+              max={10}
+              onChange={handleSliderChange}
+              name="yearsOfExperience"
+              aria-label="Years of Experinece"
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <FormControl component="fieldset">
+              <RadioGroup>
+                <FormControlLabel value={"option"} control={<Radio />} label={"option"}/>
+              </RadioGroup>
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={12}>
+            <TextField
+                required
+                variant="outlined"
+                multiline
+                rows={4}
+                rowsMax={6}
+                name="description"
+                onChange={handleFormChange}
+                label="Job Description"
+                fullWidth
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+                required
+                type="number"
+                variant="outlined"
+                name="duration"
+                onChange={handleFormChange}
+                label="Length of Work Period"
+                fullWidth
             />
           </Grid>
           <Grid item xs={12} sm={12}>
