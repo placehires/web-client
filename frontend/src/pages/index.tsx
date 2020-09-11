@@ -27,7 +27,7 @@ const IndexPage = () => {
         fluid={fluidImage}
         critical
       >
-        <Grid container component={Container} maxWidth="lg">
+        <Container maxWidth="lg" className={classes.content} >
           <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
           <Grid item sm={7} md={7} lg={6}>
             <Typography variant="caption">MATCHII</Typography>
@@ -43,7 +43,7 @@ const IndexPage = () => {
               Discover restaurants
             </Button>
           </Grid>
-        </Grid>
+        </Container>
       </Grid>
     </div>
   );
@@ -64,6 +64,11 @@ const useStyles = makeStyles((theme: Theme) => ({
       padding: theme.spacing(4),
       textAlign: "center"
     }
+  },
+  content: {
+    width: "100%",
+    display: "flex",
+    flexWrap: "wrap"
   },
   paragraph: {
     marginBottom: theme.spacing(5)
