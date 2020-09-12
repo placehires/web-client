@@ -27,7 +27,7 @@ const IndexPage = () => {
         fluid={fluidImage}
         critical
       >
-        <Container maxWidth="lg" className={classes.content} >
+        <Container maxWidth="lg" className={classes.content}>
           <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
           <Grid item sm={7} md={7} lg={6}>
             <Typography variant="caption">MATCHII</Typography>

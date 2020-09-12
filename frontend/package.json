@@ -80,6 +80,7 @@
     "@storybook/addon-actions": "^6.0.21",
     "@storybook/addon-essentials": "^6.0.21",
     "@storybook/addon-links": "^6.0.21",
+    "@storybook/addon-storyshots": "^6.0.21",
     "@storybook/react": "^6.0.21",
     "@types/apollo-upload-client": "^8.1.3",
     "@types/classnames": "^2.2.10",
@@ -102,6 +103,7 @@
     "eslint-plugin-react": "^7.20.5",
     "prettier": "^2.0.5",
     "react-is": "^16.13.1",
+    "react-test-renderer": "^16.13.1",
     "typescript": "^3.9.2",
     "typestyle": "^1.5.1"
   }

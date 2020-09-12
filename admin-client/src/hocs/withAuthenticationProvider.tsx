@@ -31,7 +31,7 @@ const withAuthenticationProvider = <P extends object>(WrappedComponent: React.Co
         });
       });
       return () => unsubscribe();
-    }, []);
+    }, [history, location.pathname]);
 
     return (
       <AuthUserContext.Provider value={authUser}>
