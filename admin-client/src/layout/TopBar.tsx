@@ -46,14 +46,14 @@ const TopBar: React.FC<TopBarProps> = ({ openDrawer }) => {
 const useStyles = makeStyles((theme: Theme) => ({
   appBar: {
     position: "relative",
-    boxShadow: "none",
+    boxShadow: "none"
   },
   toolbar: {
-    minHeight: 0,
+    minHeight: 0
   },
   pageName: {
-    flex:1,
-    padding: theme.spacing(2.5, 0),
+    flex: 1,
+    padding: theme.spacing(2.5, 0)
   }
 }));
 

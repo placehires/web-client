@@ -7,7 +7,7 @@ import {
   ReportProblem
 } from "@material-ui/icons";
 import { AppRoute } from "./globalTypes";
-import ManageUsers from "../pages/ManageUsers";
+import ManageRecruiters from "../pages/ManageRecruiters";
 
 export const APPLICANT_ROLE = "applicant";
 
@@ -29,10 +29,10 @@ export const ROUTES: AppRoute[] = [
     component: null as any
   },
   {
-    path: "/manage-users",
-    name: "Manage Users",
+    path: "/manage-recruiters",
+    name: "Manage Recruiters",
     icon: Group,
-    component: ManageUsers
+    component: ManageRecruiters
   },
   {
     path: "/issues-report",

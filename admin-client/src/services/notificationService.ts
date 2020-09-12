@@ -1,10 +1,9 @@
-export default {};
-// import { store, ReactNotificationOptions } from "react-notifications-component";
-// import { navigate } from "gatsby";
+import { store, ReactNotificationOptions } from "react-notifications-component";
 // import NotificationPopup from "../components/NotificationPopup";
 // import client from "../apollo/client";
 // import { READ_NOTIFICATION, NOTIFICATIONS } from "../apollo/operations/notificationOperations";
 // import { Notification } from "../generated/graphqlTypes";
+import { debounce } from "lodash";
 //
 // // updates cached notifications (used when user receives a new notification)
 // const updateCacheNotifications = (receiver: string, notification: Notification) => {
@@ -16,24 +15,24 @@ export default {};
 //   client.writeQuery({ query: NOTIFICATIONS, variables: { receiver }, data });
 // };
 //
-// // creates a new notification on screen
-// const createNotification = (options: Partial<ReactNotificationOptions>) => {
-//   store.addNotification({
-//     title: "New Notification",
-//     type: "info",
-//     insert: "bottom",
-//     container: "bottom-left",
-//     animationIn: ["animated", "fadeIn"],
-//     animationOut: ["animated", "fadeOut"],
-//     dismiss: {
-//       duration: 4000,
-//       pauseOnHover: true,
-//       showIcon: true
-//     },
-//     ...options
-//   });
-// };
-//
+// creates a new notification on screen
+const createNotification = (options: Partial<ReactNotificationOptions>) => {
+  store.addNotification({
+    title: "New Notification",
+    type: "info",
+    insert: "bottom",
+    container: "bottom-left",
+    animationIn: ["animated", "fadeIn"],
+    animationOut: ["animated", "fadeOut"],
+    dismiss: {
+      duration: 4000,
+      pauseOnHover: true,
+      showIcon: true
+    },
+    ...options
+  });
+};
+
 // // creates an on screen notification when notification comes from subscription
 // // also resets the cache, to make sure new content is displayed
 // // Note: alternative would be to track the type of notification, and update all
@@ -58,26 +57,30 @@ export default {};
 //   });
 // };
 //
-// // renders error alert
-// export const alertError = (message = "Oops, something went wrong :(") => {
-//   createNotification({
-//     title: "Error!",
-//     message,
-//     type: "danger",
-//     container: "top-center",
-//     insert: "top"
-//   });
-// };
-//
-// export const alertSuccess = (message: string) => {
-//   createNotification({ type: "info", message, title: null });
-// };
-//
-// export const alertAction = (message: string) => {
-//   createNotification({
-//     container: "top-center",
-//     type: "info",
-//     message,
-//     title: "Action required"
-//   });
-// };
+// renders error alert (debounced to limit errors on screen)
+export const alertError = debounce(
+  (message = "Oops, something went wrong :(") => {
+    createNotification({
+      title: "Error!",
+      message,
+      type: "danger",
+      container: "top-center",
+      insert: "top"
+    });
+  },
+  1000,
+  { trailing: false, leading: true }
+);
+
+export const alertSuccess = (message: string) => {
+  createNotification({ type: "info", message, title: null });
+};
+
+export const alertAction = (message: string) => {
+  createNotification({
+    container: "top-center",
+    type: "info",
+    message,
+    title: "Action required"
+  });
+};
