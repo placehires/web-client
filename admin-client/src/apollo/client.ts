@@ -63,7 +63,7 @@ const wsClient = new SubscriptionClient(
       const authToken = await getUserToken();
       return { authToken };
     }
-  },
+  }
 );
 const wsLink = new WebSocketLink(wsClient);
 
