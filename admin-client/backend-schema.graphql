@@ -1,0 +1,286 @@
+# This file was generated based on "codegen.yml". Do not edit manually.
+type Query {
+  """Get a specific applicant user of the platform"""
+  applicant(id: ID!): Applicant
+
+  """Get a specific company on the platform"""
+  company(id: ID!): Company
+
+  """Get a specific recruiter user on the platform"""
+  recruiter(id: ID!): Recruiter
+
+  """Get a specific job posting"""
+  job(id: ID!): Job
+  recruiterJobs: [Job]
+
+  """Get all notifications of the current user (limited at 20)"""
+  notifications(receiver: ID!): [Notification]
+
+  """Get a specific job application"""
+  application(id: ID!): Application
+
+  """Get applications of the applicant"""
+  applicantApplications: [Application]
+
+  """
+  Get all job applications of a job posted by this current recruiter user
+  """
+  recruiterApplications(jobId: ID!): [Application]
+
+  """
+  Get all job applications of all jobs of the given status posted by this current recruiter user
+  """
+  recruiterApplicationsByStatus(status: String!): [Application]
+
+  """Get user feedback (paginated)"""
+  feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback]
+
+  """Get reported issues (paginated)"""
+  issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue]
+}
+
+"""An applicant user on the platform"""
+type Applicant {
+  id: ID!
+  avatarURL: String
+  backgroundURL: String
+  firstName: String
+  lastName: String
+  seeking: Boolean
+  headline: String
+  summary: String
+  experience: [Experience]
+  projects: [Project]
+  education: [Education]
+  skills: [String]
+  jobCategories: [String]
+}
+
+"""Work experience details"""
+type Experience {
+  id: ID!
+  companyName: String!
+  description: String!
+  startDate: DateTime!
+  endDate: DateTime
+}
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""Project details"""
+type Project {
+  id: ID!
+  name: String
+  description: String
+  link: URL
+}
+
+"""
+A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
+"""
+scalar URL
+
+"""Education details"""
+type Education {
+  id: ID!
+  institution: String!
+  degree: String!
+  startYear: Int!
+  endYear: Int!
+  field: String!
+  grade: String
+}
+
+"""A company on the platform"""
+type Company {
+  id: ID!
+  name: String
+  avatarURL: String
+  backgroundURL: String
+  overview: String
+  headquarters: String
+  locations: [String]
+  industry: String
+  website: URL
+  companySize: Int
+  images: [String]
+}
+
+"""Recruiter user of the platform"""
+type Recruiter {
+  id: ID!
+  avatarURL: String
+  backgroundURL: String
+  firstName: String
+  lastName: String
+  summary: String
+  headline: String
+  companyId: String
+  company: Company
+}
+
+"""A job posting on the platform"""
+type Job {
+  id: ID!
+  company: Company
+  position: String
+  description: String
+  location: String
+  qualifications: [String]
+  skills: [String]
+  positionType: String
+  duration: Int
+  yearsOfExperience: Int
+}
+
+"""A notification sent on the platform"""
+type Notification {
+  id: ID!
+  receiver: String
+  sender: String
+  message: String
+  redirectLink: String
+  createdAt: DateTime
+  read: Boolean
+}
+
+"""A job application sent on the platform"""
+type Application {
+  id: ID!
+  status: String
+  applicant: Applicant
+  job: Job
+}
+
+"""Integers that will have a value greater than 0."""
+scalar PositiveInt
+
+"""User feedback"""
+type Feedback {
+  id: ID!
+  sender: String
+  message: String
+  createdAt: DateTime
+}
+
+"""Issues reported by users"""
+type Issue {
+  id: ID!
+  sender: String
+  message: String
+  createdAt: DateTime
+  resolved: Boolean
+}
+
+type Mutation {
+  """
+  Update a specific applicant user profile details. Only provided fields will be updated
+  """
+  updateApplicant(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String, experience: [ExperienceInput], projects: [ProjectInput], education: [EducationInput], skills: [String], jobCategories: [String]): Applicant
+
+  """Add a new experience record to applicant"""
+  addApplicantExperience(experienceFields: ExperienceInput!): Experience
+
+  """Add a new education record to applicant"""
+  addApplicantEducation(educationFields: EducationInput!): Education
+
+  """Update an existing experience record from an applicant"""
+  updateApplicantExperience(
+    """Experience ID"""
+    id: ID!
+    experienceFields: ExperienceInput!
+  ): Experience
+
+  """Update an existing education record from an applicant"""
+  updateApplicantEducation(
+    """Education ID"""
+    id: ID!
+    educationFields: EducationInput!
+  ): Education
+
+  """Delete an existing experience record from an applicant"""
+  deleteApplicantExperience(
+    """Experience ID"""
+    id: ID!
+  ): Experience
+
+  """Delete an existing education record from an applicant"""
+  deleteApplicantEducation(
+    """Education ID"""
+    id: ID!
+  ): Education
+
+  """Update seeking status of an applicant"""
+  updateSeekingStatus(seeking: Boolean!): Applicant
+
+  """Update a company's profile details"""
+  updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, name: String, overview: String, headquarters: String, locations: [String], industry: String, website: URL, companySize: Int): Company
+
+  """Update the profile details of a specific recruiter user"""
+  updateRecruiter(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String): Recruiter
+
+  """Create a new job"""
+  createJob(position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+
+  """Update the details of a specific job posting"""
+  updateJob(id: ID!, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+
+  """Update the read status of a notification to true"""
+  readNotification(id: ID!): Notification
+
+  """Send application, change application status to under review"""
+  sendApplication(id: ID!): Application
+
+  """
+  Remove application, used when applicant decides not to send the application
+  """
+  removeApplication(id: ID!): Application
+
+  """Update application status accordingly"""
+  updateApplicationStatus(id: ID!, status: String): Application
+
+  """Create a new feedback"""
+  createFeedback(message: String!): Feedback
+
+  """Create (report) a new issue"""
+  createIssue(message: String!): Issue
+
+  """Mark issue as resolved"""
+  resolveIssue(id: ID!): Issue
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+"""User's work experience details"""
+input ExperienceInput {
+  companyName: String!
+  description: String!
+  startDate: DateTime!
+  endDate: DateTime
+}
+
+"""User's project details"""
+input ProjectInput {
+  name: String
+  description: String
+  link: URL
+}
+
+"""User's education details"""
+input EducationInput {
+  institution: String!
+  degree: String!
+  startYear: Int!
+  endYear: Int!
+  field: String!
+  grade: String
+}
+
+type Subscription {
+  """Add a new notification for a specific user."""
+  notificationAdded(receiver: ID!): Notification
+}

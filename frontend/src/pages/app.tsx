@@ -9,16 +9,21 @@ import Job from "../clientPages/Job";
 import Jobs from "../clientPages/Jobs";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import NotFoundComponent from "../components/NotFoundComponent";
-import JobApplications from "../components/applications/JobApplications";
+import JobApplications from "../clientPages/JobApplications";
+import Dashboard from "../clientPages/Dashboard";
+import UpcomingInterviews from "../clientPages/UpcomingInterviews";
 
 const App = () => {
   return (
     <Layout signedIn>
       <Router basepath="/app">
         <Application path="/applications" />
+        <Dashboard path="/dashboard" />
         <CreateJob path="/jobs/create" />
         <Jobs path="/jobs" />
         <Job path="/jobs/:jobId" />
+        <JobApplications path="/jobs/:jobId/applications" />
+        <UpcomingInterviews path="/upcoming-interviews" />
         <Company path="/companies/:cid" />
         <Profile path="/:uid" />
         <Profile path="/" />
