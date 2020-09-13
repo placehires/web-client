@@ -25,6 +25,7 @@ const JobType = new GraphQLObjectType({
   description: "A job posting on the platform",
   fields: () => ({
     id: { type: GraphQLNonNull(GraphQLID) },
+    recruiterId: { type: GraphQLNonNull(GraphQLString) },
     company: {
       type: CompanyType,
       resolve: (parent) => {
