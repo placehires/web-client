@@ -37,14 +37,17 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
                                                      }
                                                    }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [updateApplicationStatus, { loading }] = useMutation<
+  const [updateApplicationStatus, { loading: updateLoading }] = useMutation<
       UpdateApplicationStatusMutation,
       UpdateApplicationStatusMutationVariables
       >(UPDATE_APPLICATION_STATUS);
+  const [selectForInterview, { loading: selectLoading }] = useMutation(SELEC)
   const [status, setStatus] = useState<string>(appStatus);
   const avatarSRC = applicant.avatarURL;
   const name = applicant.firstName.concat(` ${applicant.lastName}`);
   const classes = useStyles();
+
+  const loading = updateLoading || selectLoading;
 
   const handleCancel = async () => {
       await updateApplicationStatus({

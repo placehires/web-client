@@ -58,3 +58,11 @@ export const UPDATE_APPLICATION_STATUS = gql`
     }
   }
 `;
+
+export const SELECT_FOR_INTERVIEW = gql`
+  mutation SelectForInterview($id: ID!) {
+    selectForInterview(id: $id) {
+      id
+    }
+  }
+`;

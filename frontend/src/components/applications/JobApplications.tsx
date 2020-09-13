@@ -1,7 +1,6 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import { useQuery } from "@apollo/react-hooks";
-import { RouteComponentProps } from "@reach/router";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import { RECRUITER_APPLICATIONS } from "../../apollo/operations/applicationOperations";

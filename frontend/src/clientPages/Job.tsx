@@ -68,7 +68,7 @@ const Job: React.FC<JobPostProps> = ({ jobId , user}) => {
             <Typography gutterBottom>
               <strong>Years of Experience:</strong> {yearsOfExperience}
             </Typography>
-            <Typography gutterBottom>
+            <Typography gutterBottom>C
               <strong>Duration:</strong> {duration}
             </Typography>
           </div>
