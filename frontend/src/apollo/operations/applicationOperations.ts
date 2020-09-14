@@ -7,6 +7,7 @@ export const APPLICANT_APPLICATIONS = gql`
       status
       job {
         id
+        recruiterId
         position
         location
         company {
@@ -85,4 +86,12 @@ export const SELECT_FOR_INTERVIEW = gql`
       id
     }
   }
+`;
+
+export const HIRE_APPLICANT = gql`
+    mutation HireApplicant($id: ID!) {
+        hireApplicant(id: $id) {
+            id
+        }
+    }
 `;

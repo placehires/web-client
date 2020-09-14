@@ -71,6 +71,21 @@ const applicationMutations = {
       checkAppHasStatus(user, application, APPLICATION_STATUS_DIC.UNDER_REVIEW);
       return Application.findByIdAndUpdate(id, { status: APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW }, { new: true });
     }
+  },
+
+  hireApplicant: {
+    type: ApplicationType,
+    description: "Update application status to selectedForInterview",
+    args: {
+      id: { type: GraphQLNonNull(GraphQLID) },
+    },
+    resolve: async (parent, { id }, { user }) => {
+      checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
+      const application = await Application.findById(id);
+      await checkRecruiterHasAccessToApplication(user, application);
+      checkAppHasStatus(user, application, APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW);
+      return Application.findByIdAndUpdate(id, { status: APPLICATION_STATUS_DIC.HIRED }, { new: true });
+    }
   }
 };
 

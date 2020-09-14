@@ -105,6 +105,7 @@ type Issue {
 """A job posting on the platform"""
 type Job {
   id: ID!
+  recruiterId: String!
   company: Company
   position: String
   description: String
@@ -182,6 +183,12 @@ type Mutation {
 
   """Update application status accordingly"""
   updateApplicationStatus(id: ID!, status: String): Application
+
+  """Update application status to selectedForInterview"""
+  selectForInterview(id: ID!): Application
+
+  """Update application status to selectedForInterview"""
+  hireApplicant(id: ID!): Application
 
   """Create a new feedback"""
   createFeedback(message: String!): Feedback

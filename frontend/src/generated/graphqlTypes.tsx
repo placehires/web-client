@@ -131,6 +131,7 @@ export type Issue = {
 export type Job = {
   __typename?: 'Job';
   id: Scalars['ID'];
+  recruiterId: Scalars['String'];
   company?: Maybe<Company>;
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
@@ -140,7 +141,6 @@ export type Job = {
   positionType?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
   yearsOfExperience?: Maybe<Scalars['Int']>;
-  recruiterId?: Maybe<Scalars['String']>;
 };
 
 export type Mutation = {
@@ -177,6 +177,10 @@ export type Mutation = {
   removeApplication?: Maybe<Application>;
   /** Update application status accordingly */
   updateApplicationStatus?: Maybe<Application>;
+  /** Update application status to selectedForInterview */
+  selectForInterview?: Maybe<Application>;
+  /** Update application status to selectedForInterview */
+  hireApplicant?: Maybe<Application>;
   /** Create a new feedback */
   createFeedback?: Maybe<Feedback>;
   /** Create (report) a new issue */
@@ -305,6 +309,16 @@ export type MutationRemoveApplicationArgs = {
 export type MutationUpdateApplicationStatusArgs = {
   id: Scalars['ID'];
   status?: Maybe<Scalars['String']>;
+};
+
+
+export type MutationSelectForInterviewArgs = {
+  id: Scalars['ID'];
+};
+
+
+export type MutationHireApplicantArgs = {
+  id: Scalars['ID'];
 };
 
 
@@ -672,7 +686,7 @@ export type ApplicantApplicationsQuery = (
     & Pick<Application, 'id' | 'status'>
     & { job?: Maybe<(
       { __typename?: 'Job' }
-      & Pick<Job, 'id' | 'position' | 'location'>
+      & Pick<Job, 'id' | 'recruiterId' | 'position' | 'location'>
       & { company?: Maybe<(
         { __typename?: 'Company' }
         & Pick<Company, 'id' | 'name' | 'avatarURL'>
@@ -753,6 +767,32 @@ export type UpdateApplicationStatusMutationVariables = Exact<{
 export type UpdateApplicationStatusMutation = (
   { __typename?: 'Mutation' }
   & { updateApplicationStatus?: Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id'>
+  )> }
+);
+
+export type SelectForInterviewMutationVariables = Exact<{
+  id: Scalars['ID'];
+}>;
+
+
+export type SelectForInterviewMutation = (
+  { __typename?: 'Mutation' }
+  & { selectForInterview?: Maybe<(
+    { __typename?: 'Application' }
+    & Pick<Application, 'id'>
+  )> }
+);
+
+export type HireApplicantMutationVariables = Exact<{
+  id: Scalars['ID'];
+}>;
+
+
+export type HireApplicantMutation = (
+  { __typename?: 'Mutation' }
+  & { hireApplicant?: Maybe<(
     { __typename?: 'Application' }
     & Pick<Application, 'id'>
   )> }
@@ -1411,6 +1451,7 @@ export const ApplicantApplicationsDocument = gql`
     status
     job {
       id
+      recruiterId
       position
       location
       company {
@@ -1630,6 +1671,70 @@ export function useUpdateApplicationStatusMutation(baseOptions?: ApolloReactHook
 export type UpdateApplicationStatusMutationHookResult = ReturnType<typeof useUpdateApplicationStatusMutation>;
 export type UpdateApplicationStatusMutationResult = ApolloReactCommon.MutationResult<UpdateApplicationStatusMutation>;
 export type UpdateApplicationStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
+export const SelectForInterviewDocument = gql`
+    mutation SelectForInterview($id: ID!) {
+  selectForInterview(id: $id) {
+    id
+  }
+}
+    `;
+export type SelectForInterviewMutationFn = ApolloReactCommon.MutationFunction<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
+
+/**
+ * __useSelectForInterviewMutation__
+ *
+ * To run a mutation, you first call `useSelectForInterviewMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSelectForInterviewMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [selectForInterviewMutation, { data, loading, error }] = useSelectForInterviewMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useSelectForInterviewMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>) {
+        return ApolloReactHooks.useMutation<SelectForInterviewMutation, SelectForInterviewMutationVariables>(SelectForInterviewDocument, baseOptions);
+      }
+export type SelectForInterviewMutationHookResult = ReturnType<typeof useSelectForInterviewMutation>;
+export type SelectForInterviewMutationResult = ApolloReactCommon.MutationResult<SelectForInterviewMutation>;
+export type SelectForInterviewMutationOptions = ApolloReactCommon.BaseMutationOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
+export const HireApplicantDocument = gql`
+    mutation HireApplicant($id: ID!) {
+  hireApplicant(id: $id) {
+    id
+  }
+}
+    `;
+export type HireApplicantMutationFn = ApolloReactCommon.MutationFunction<HireApplicantMutation, HireApplicantMutationVariables>;
+
+/**
+ * __useHireApplicantMutation__
+ *
+ * To run a mutation, you first call `useHireApplicantMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useHireApplicantMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [hireApplicantMutation, { data, loading, error }] = useHireApplicantMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useHireApplicantMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<HireApplicantMutation, HireApplicantMutationVariables>) {
+        return ApolloReactHooks.useMutation<HireApplicantMutation, HireApplicantMutationVariables>(HireApplicantDocument, baseOptions);
+      }
+export type HireApplicantMutationHookResult = ReturnType<typeof useHireApplicantMutation>;
+export type HireApplicantMutationResult = ApolloReactCommon.MutationResult<HireApplicantMutation>;
+export type HireApplicantMutationOptions = ApolloReactCommon.BaseMutationOptions<HireApplicantMutation, HireApplicantMutationVariables>;
 export const CompanyDocument = gql`
     query Company($id: ID!) {
   company(id: $id) {

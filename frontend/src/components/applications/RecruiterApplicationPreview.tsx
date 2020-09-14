@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import { useMutation } from "@apollo/react-hooks";
-import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
+import {Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography} from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
@@ -11,16 +11,20 @@ import {
 } from "@material-ui/icons";
 import {
   Application,
+  HireApplicantMutation,
+  HireApplicantMutationVariables,
+  SelectForInterviewMutation,
+  SelectForInterviewMutationVariables,
   UpdateApplicationStatusMutation,
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 import {
-  RECRUITER_APPLICATIONS,
+  HIRE_APPLICANT,
+  SELECT_FOR_INTERVIEW,
 
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
 import { alertSuccess } from "../../services/notificationService";
-import { updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import { APPLICATION_STATUS_VALUES } from "../../utils/constants";
 import { LAYOUT_PADDING } from "../../styles/variables";
@@ -41,24 +45,20 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
       UpdateApplicationStatusMutation,
       UpdateApplicationStatusMutationVariables
       >(UPDATE_APPLICATION_STATUS);
-  const [selectForInterview, { loading: selectLoading }] = useMutation(SELEC)
+  const [selectForInterview, { loading: selectLoading }] = useMutation<SelectForInterviewMutation, SelectForInterviewMutationVariables>(SELECT_FOR_INTERVIEW);
+  const [hireApplicant, {loading: hireLoading}] = useMutation<HireApplicantMutation, HireApplicantMutationVariables>(HIRE_APPLICANT);
   const [status, setStatus] = useState<string>(appStatus);
   const avatarSRC = applicant.avatarURL;
   const name = applicant.firstName.concat(` ${applicant.lastName}`);
   const classes = useStyles();
 
-  const loading = updateLoading || selectLoading;
+  const loading = updateLoading || selectLoading || hireLoading;
 
   const handleCancel = async () => {
       await updateApplicationStatus({
         variables: {
           id,
           status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
-        },
-        update: (cache) => {
-          updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS, id, {
-            status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
-          });
         }
       });
       alertSuccess("Applicant no longer considered.");
@@ -66,20 +66,24 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   };
 
   const handleSelectInterview = async () => {
-    await updateApplicationStatus({
+    await selectForInterview({
       variables: {
-        id,
-        status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
-      },
-      update: (cache) => {
-        updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS, id, {
-          status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
-        });
+        id
       }
     });
     alertSuccess("Applicant selected for interview!");
     setStatus(APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW)
   };
+
+  const handleHire = async () => {
+    await hireApplicant({
+      variables: {
+        id
+      }
+    });
+    alertSuccess("Applicant status changed to hired!");
+    setStatus(APPLICATION_STATUS_VALUES.HIRED)
+  }
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -99,10 +103,12 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
             <Typography variant="subtitle2">Student</Typography>
           </div>
         </div>
-        <div>
-          <Typography variant="h6">Internship</Typography>
-          <Typography variant="subtitle2">Experience Type</Typography>
-        </div>
+        <Hidden mdDown>
+          <div>
+            <Typography variant="h6">Internship</Typography>
+            <Typography variant="subtitle2">Experience Type</Typography>
+          </div>
+        </Hidden>
         <div>
           <Typography variant="h6">Status</Typography>
           <Typography variant="subtitle2">{status}</Typography>
@@ -124,21 +130,29 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
               horizontal: "center"
             }}
         >
-          <MenuItem
+          {status == APPLICATION_STATUS_VALUES.UNDER_REVIEW && <MenuItem
               onClick={handleSelectInterview}
-              disabled={status != APPLICATION_STATUS_VALUES.UNDER_REVIEW}
           >
             <ListItemIcon>
               <AssignmentTurnedInOutlined color="primary" />
             </ListItemIcon>
             Select for Interview
-          </MenuItem>
-          <MenuItem onClick={handleCancel}>
+          </MenuItem>}
+          {status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW && <MenuItem
+              onClick={handleHire}
+          >
+            <ListItemIcon>
+              <AssignmentTurnedInOutlined color="primary" />
+            </ListItemIcon>
+            Hire
+          </MenuItem>}
+
+          {status != APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED && <MenuItem onClick={handleCancel}>
             <ListItemIcon>
               <Block color="primary" />
             </ListItemIcon>
             Cancel Match
-          </MenuItem>
+          </MenuItem>}
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
               <ChatBubbleOutline color="primary" />
