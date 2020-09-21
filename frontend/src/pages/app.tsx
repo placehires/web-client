@@ -10,7 +10,7 @@ import Jobs from "../clientPages/Jobs";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import NotFoundComponent from "../components/NotFoundComponent";
 import JobApplications from "../clientPages/JobApplications";
-import Questionnaire from "../clientPages/Questionnaire"
+import Questionnaire from "../clientPages/Questionnaire";
 
 const App = () => {
   return (

@@ -1,82 +1,68 @@
 import React from "react";
 import Typography from "@material-ui/core/Typography";
 import BoxLayout from "../BoxLayout";
-import { Divider, Grid, Checkbox, Radio, RadioGroup,
-    FormLabel, FormControl, FormControlLabel } from "@material-ui/core";
-import {makeStyles, Theme} from "@material-ui/core/styles";
+import {
+  Divider,
+  Grid,
+  Radio,
+  RadioGroup,
+  FormControl,
+  FormControlLabel
+} from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 
 type QuestionProps = {
-    index: number;
-    question: string;
-    guidingQuestion: string;
-    options: string[];
-
+  questionNumber: number;
+  question: string;
+  guidingQuestion: string;
+  options: string[];
 };
 
-const Question: React.FC<QuestionProps> = ({ index, question, guidingQuestion, options}) => {
+const Question: React.FC<QuestionProps> = ({ questionNumber, question, guidingQuestion, options }) => {
+  const classes = useStyles();
+  const [value, setValue] = React.useState(options[0]);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValue((event.target as HTMLInputElement).value);
+  };
+
   return (
     <BoxLayout>
-        <DescriptionSection index={index} description={question}/>
-        <Divider/>
-        <OptionsSection guidingQuestion={guidingQuestion} options={options}/>
+      <Typography variant="h5" gutterBottom> Question {questionNumber} </Typography>
+      <Typography className={classes.description}> {question} </Typography>
+      <Divider className={classes.divider}/>
+      <Grid container>
+        <Grid item>
+          <Typography className={classes.guidingQuestion}>
+            {guidingQuestion}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <FormControl component="fieldset">
+            <RadioGroup value={value} onChange={handleChange}>
+              {options.map((option) => (
+                <FormControlLabel value={option} control={<Radio color="primary"/>} label={option}/>
+              ))}
+            </RadioGroup>
+          </FormControl>
+        </Grid>
+      </Grid>
     </BoxLayout>
   );
 };
 
-type DescriptionSectionProps = {
-  index: number;
-  description: string;
-};
-
-const DescriptionSection: React.FC<DescriptionSectionProps> = ({ index, description}) => {
-  return (
-      <Grid container>
-          <Grid item xs={12}>
-              <Typography variant="h4" > Question {index} </Typography>
-          </Grid>
-          <Grid item>
-              <Typography> {description} </Typography>
-          </Grid>
-      </Grid>
-  );
-};
-
-type OptionsSectionsProps = {
-    guidingQuestion: string;
-    options: string[];
-};
-
-const OptionsSection: React.FC<OptionsSectionsProps> = ({guidingQuestion, options}) => {
-  const classes= useStyles();
-  const [value, setValue] = React.useState(options[0]);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      setValue((event.target as HTMLInputElement).value);
-  };
-  return (
-      <Grid container>
-        <Grid item>
-            <Typography variant="subtitle2" className={classes.guidingQuestion}> <strong> {guidingQuestion} </strong>  </Typography>
-        </Grid>
-        <Grid item xs={12}>
-            <FormControl component="fieldset">
-                <RadioGroup value={value} onChange={handleChange}>
-                    {options.map((option,index) => (
-                        <FormControlLabel value={option} control={<Radio />} label={option}/>
-                    ))}
-                </RadioGroup>
-            </FormControl>
-        </Grid>
-      </Grid>
-  );
-};
-
 const useStyles = makeStyles((theme: Theme) => ({
-    guidingQuestion: {
-        padding: theme.spacing(2)
-    }
-
+  guidingQuestion: {
+    paddingBottom: theme.spacing(1),
+    fontWeight: 600
+  },
+  description: {
+    borderLeft: `6px solid ${theme.palette.primary.main}`,
+    paddingLeft: theme.spacing(2)
+  },
+  divider: {
+    margin: theme.spacing(2, 0)
+  }
 }));
 
 export default Question;
-

@@ -40,7 +40,7 @@ module.exports = {
       options: {
         devMode: true,
         defaultSizes: "gzip"
-      },
-    },
+      }
+    }
   ]
 };
