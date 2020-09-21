@@ -4,7 +4,7 @@ import Layout from "../layout/Layout";
 import NotFoundComponent from "../components/NotFoundComponent";
 
 const NotFoundPage = () => (
-  <Layout fullHeight>
+  <Layout noBodyStyle fullHeight>
     <NotFoundComponent />
   </Layout>
 );
