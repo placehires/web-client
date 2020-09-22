@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { RouteComponentProps } from "@reach/router";
 import BoxLayout from "../components/BoxLayout";
 import Question from "../components/questionnaire/Question";
@@ -14,7 +14,7 @@ interface QuestionData {
   options: string[];
 }
 
-interface QuestionnaireProps extends RouteComponentProps {}
+type QuestionnaireProps = RouteComponentProps;
 
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
   //mock data TODO: Replace with Real Data
@@ -62,30 +62,41 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
   const questions = [q1, q2, q3, q4, q5, q6, q7];
   const [sectionNumber, setSectionNumber] = useState(1);
   const [questionsToRender, setQuestionsToRender] = useState(
-    questions.slice((sectionNumber - 1) * QUESTIONS_PER_SECTION, sectionNumber * QUESTIONS_PER_SECTION)
+    questions.slice(
+      (sectionNumber - 1) * QUESTIONS_PER_SECTION,
+      sectionNumber * QUESTIONS_PER_SECTION
+    )
   );
   const sectionsTotal = Math.ceil(questions.length / QUESTIONS_PER_SECTION);
-  const progress = (sectionNumber / sectionsTotal) * 100;
+  const progress = (((sectionNumber - 1) * QUESTIONS_PER_SECTION) / questions.length) * 100;
+  const topBarRef = useRef(null);
 
   const handleClickNext = () => {
     setSectionNumber(sectionNumber + 1);
+    topBarRef.current.scrollIntoView();
   };
+
   const handleClickBack = () => {
-      setSectionNumber(sectionNumber - 1);
+    setSectionNumber(sectionNumber - 1);
+    topBarRef.current.scrollIntoView();
   };
 
   useEffect(() => {
     const startQuestion = (sectionNumber - 1) * QUESTIONS_PER_SECTION;
-    setQuestionsToRender(questions.slice((sectionNumber - 1) * QUESTIONS_PER_SECTION, startQuestion + QUESTIONS_PER_SECTION))
-  }, [
-    sectionNumber
-  ]);
+    setQuestionsToRender(
+      questions.slice(
+        (sectionNumber - 1) * QUESTIONS_PER_SECTION,
+        startQuestion + QUESTIONS_PER_SECTION
+      )
+    );
+  }, [sectionNumber]);
 
   return (
-    <>
+    <div ref={topBarRef}>
       <QuestionnaireTopBar sectionNumber={sectionNumber} progress={progress} />
       {questionsToRender.map((question, index) => (
         <Question
+          key={index}
           questionNumber={(sectionNumber - 1) * QUESTIONS_PER_SECTION + index + 1}
           question={question.description}
           guidingQuestion={question.guidingQuestion}
@@ -93,9 +104,11 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
         />
       ))}
       <Grid container justify="center">
-        {sectionNumber > 1 && <Button size="small" onClick={handleClickBack}>
-          <KeyboardArrowLeft /> Back
-        </Button>}
+        {sectionNumber > 1 && (
+          <Button size="small" onClick={handleClickBack}>
+            <KeyboardArrowLeft /> Back
+          </Button>
+        )}
         {sectionNumber < sectionsTotal ? (
           <Button size="small" onClick={handleClickNext}>
             Next <KeyboardArrowRight />
@@ -104,7 +117,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
           <Button size="small">Submit</Button>
         )}
       </Grid>
-    </>
+    </div>
   );
 };
 
