@@ -5,6 +5,7 @@ import Header from "./Header";
 import SEO from "./SEO";
 import useGlobalContext from "../hooks/useGlobalContext";
 import { LAYOUT_PADDING } from "../styles/variables";
+import classNames from "classnames";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -25,7 +26,10 @@ const Layout: React.FC<LayoutProps> = ({ children, signedIn, noBodyStyle, fullHe
         component="div"
         maxWidth="lg"
         disableGutters
-        className={noBodyStyle ? "" : `${classes.body} ${state?.bodyClassName}`}
+        className={classNames(classes.body, {
+          [classes.bodyPadding]: !noBodyStyle,
+          [state?.bodyClassName]: noBodyStyle
+        })}
       >
         <main className={fullHeight ? classes.main : ""}>{children}</main>
       </Container>
@@ -42,8 +46,10 @@ const useStyles = makeStyles((theme: Theme) => ({
     width: "100%"
   },
   body: {
-    padding: theme.spacing(LAYOUT_PADDING),
     flex: 1
+  },
+  bodyPadding: {
+    padding: theme.spacing(LAYOUT_PADDING)
   },
   main: {
     height: "100%"
