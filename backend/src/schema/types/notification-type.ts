@@ -5,7 +5,7 @@ import {
   GraphQLBoolean,
   GraphQLNonNull
 } from "graphql";
-import { GraphQLURL, GraphQLDate } from "graphql-scalars";
+import { GraphQLDateTime } from "graphql-scalars";
 
 const NotificationType = new GraphQLObjectType({
   name: "Notification",
@@ -16,7 +16,7 @@ const NotificationType = new GraphQLObjectType({
     sender: { type: GraphQLString },
     message: { type: GraphQLString },
     redirectLink: { type: GraphQLString },
-    createdAt: { type: GraphQLDate },
+    createdAt: { type: GraphQLDateTime },
     read: { type: GraphQLBoolean }
   })
 });

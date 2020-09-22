@@ -6,13 +6,20 @@ import Container from "@material-ui/core/Container";
 type ProfileLayoutProps = {
   children: React.ReactNode;
   withoutPadding?: boolean;
+  minHeight?: number;
+  className?: string;
 };
 
-const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding }) => {
-  const classes = useStyles({ withoutPadding });
+const BoxLayout: React.FC<ProfileLayoutProps> = ({
+  children,
+  withoutPadding,
+  minHeight,
+  className
+}) => {
+  const classes = useStyles({ withoutPadding, minHeight });
   return (
     <Container className={classes.container} maxWidth="md">
-      <Paper className={classes.paper} elevation={5} square>
+      <Paper className={`${classes.paper} ${className}`} elevation={5} square>
         {children}
       </Paper>
     </Container>
@@ -21,6 +28,7 @@ const BoxLayout: React.FC<ProfileLayoutProps> = ({ children, withoutPadding }) =
 
 type StyleProps = {
   withoutPadding?: boolean;
+  minHeight: number;
 };
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
@@ -32,7 +40,8 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     }
   },
   paper: (props) => ({
-    padding: props.withoutPadding ? 0 : theme.spacing(3)
+    padding: props.withoutPadding ? 0 : theme.spacing(3),
+    minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0
   })
 }));
 

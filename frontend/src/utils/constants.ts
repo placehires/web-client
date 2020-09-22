@@ -1,5 +1,7 @@
 export const BUSINESS_LOGIN_IMAGE =
   "https://images.unsplash.com/photo-1507831228884-93d43e81a99d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=932&q=80";
+export const OUR_TEAM_IMAGE = "../images/ourTeamImage.jpg";
+
 export const APPLICANT_ROLE = "applicant";
 
 export const RECRUITER_ROLE = "recruiter";
@@ -29,6 +31,12 @@ export const COMPANY_SIZE_OPTIONS = [
     label: "500+"
   }
 ];
+
+export const SKILL_MAPPING: Record<string, string> = {
+  "time management": "SOFTSKILL",
+  cooking: "HARDSKILL",
+  "asian food": "HARDSKILL"
+};
 
 export const APPLICATION_STATUS_VALUES = {
   CREATED: "created",

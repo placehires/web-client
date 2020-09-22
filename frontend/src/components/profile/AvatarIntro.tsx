@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Avatar, IconButton, Switch } from "@material-ui/core";
+import { Avatar, IconButton, Button } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";
 import { useMutation } from "@apollo/react-hooks";
@@ -60,17 +60,15 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
       <div className={classes.actionArea}>
-        {seekingSwitch && (
-          <Switch
-            className={classes.seekingSwitch}
-            checked={seeking}
-            onChange={handleSeekingClick}
-          />
-        )}
         {setEditModal && (
-          <IconButton className={classes.editIcon} onClick={() => setEditModal(true)}>
-            <EditIcon color="primary" />{" "}
-          </IconButton>
+          <Button
+            variant="outlined"
+            color="primary"
+            onClick={() => setEditModal(true)}
+            className={classes.editButton}
+          >
+            Edit Profile
+          </Button>
         )}
       </div>
     </div>
@@ -94,16 +92,20 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
     }
   }),
   avatar: {
-    width: 200,
-    height: 200
+    width: 150,
+    height: 150
   },
   seekingSwitch: {
     position: "relative"
   },
   actionArea: {
     position: "absolute",
-    right: 15,
-    top: theme.spacing(1)
+    left: 680,
+    top: theme.spacing(2)
+  },
+  editButton: {
+    width: 150,
+    height: 40
   }
 }));
 

@@ -1,0 +1,21 @@
+{
+  "name": "GraphQL Schema",
+  "includes": ["./*.graphql"],
+  "projects": {
+    "Backend": {
+      "schemaPath": "backend-schema.graphql",
+      "includes": ["src/apollo/**/*.ts"],
+      "extensions": {
+        "endpoints": {
+          "Backend Endpoint": {
+            "url": "http://localhost:3999/graphql",
+            "headers": {
+              "user-agent": "JS GraphQL"
+            },
+            "introspect": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -14,4 +14,16 @@ $ npm install
 $ npm start
 ```
 
-To view GraphQL schema and docs, comment out line `throw new AuthenticationError("No valid token provided");` in `app.ts` in the backend folder and go to http://localhost:3999/graphql. Please don't commit the uncommented line.
+To view GraphQL schema and docs, go to http://localhost:3999/graphq
+
+## Developing Components
+
+Isolate reusable components, and develop them using StoryBook. To run StoryBook, use the following command:
+
+```bash
+$ npm run storybook
+```
+
+You can read the guide in the introduction.
+
+

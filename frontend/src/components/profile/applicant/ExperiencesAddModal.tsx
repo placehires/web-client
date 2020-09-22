@@ -1,142 +1,73 @@
 import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExecutionResult } from "graphql";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import { Grid, TextField } from "@material-ui/core";
-import DialogContent from "@material-ui/core/DialogContent";
-import Box from "@material-ui/core/Box";
-import ModalActions from "../../ModalActions";
-import { Experience, UpdateApplicantExperiencesMutation } from "../../../generated/graphqlTypes";
+import { useMutation } from "@apollo/react-hooks";
+import ItemOperationDialog from "../../ItemOperationDialog";
+import {
+  AddApplicantExperienceMutation,
+  AddApplicantExperienceMutationVariables,
+  Scalars
+} from "../../../generated/graphqlTypes";
+import {
+  ADD_APPLICANT_EXPERIENCE,
+  APPLICANT
+} from "../../../apollo/operations/applicantOperations";
+import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
+import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
+import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
-type ExperiencesAddModalProps = {
-  existingExperiences: Experience[];
+const initialFormState = ({
+  description: "",
+  companyName: "",
+  startDate: new Date(),
+  endDate: new Date()
+} as unknown) as ExperiencesFormType;
+
+interface ExperiencesAddModalProps extends AuthInjectedProps {
   open: boolean;
-  setOpen: (open: boolean) => void;
-  onSave: (
-    experiences: Experience[]
-  ) => Promise<ExecutionResult<UpdateApplicantExperiencesMutation>>;
-  loading: boolean;
-};
+  onClose: () => void;
+}
 
-const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({
-  existingExperiences,
-  open,
-  setOpen,
-  onSave,
-  loading
-}) => {
-  const [error, setError] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [description, setDescription] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const classes = useStyles();
+const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose, user }) => {
+  const [experience, setExperience] = useState(initialFormState);
+  const [addExperience, { loading }] = useMutation<
+    AddApplicantExperienceMutation,
+    AddApplicantExperienceMutationVariables
+  >(ADD_APPLICANT_EXPERIENCE);
 
-  const handleClose = () => {
-    setOpen(false);
+  const handleSave = () => {
+    addExperience({
+      variables: {
+        experienceFields: experience
+      },
+      update: (cache, mutationResult) => {
+        updateCacheAfterAdd(
+          cache,
+          APPLICANT,
+          mutationResult.data.addApplicantExperience,
+          { id: user.uid },
+          "experience"
+        );
+      }
+    }).then(() => {
+      onClose();
+    });
   };
 
-  const inputErrors = () => {
-    if (!endDate || !startDate || !companyName || !description) {
-      setError("*All fields have to be filled out*");
-      return true;
-    }
-    const start = new Date(startDate).getTime();
-    const end = new Date(endDate).getTime();
-
-    if (!start || startDate.length != 10 || !end || endDate.length != 10) {
-      setError("*Date format is wrong*");
-      return true;
-    }
-    setError("");
-    return false;
-  };
-
-  const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!inputErrors()) {
-      const newExperience: Experience = {
-        companyName,
-        startDate: new Date(startDate),
-        endDate: new Date(endDate),
-        description
-      };
-      onSave([...existingExperiences, newExperience]).then(() => {
-        handleClose();
-        setCompanyName("");
-        setDescription("");
-        setEndDate("");
-        setStartDate("");
-      });
-    }
+  const handleCancel = () => {
+    setExperience(initialFormState);
+    onClose();
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitle>Add Experience</DialogTitle>
-        <DialogContent>
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Company Name"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Start Date (yyyy-mm-dd)"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="End Date (yyyy-mm-dd)"
-              />
-            </Grid>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                variant="outlined"
-                fullWidth
-                label="Description"
-                multiline
-                rows={4}
-              />
-            </Grid>
-          </Grid>
-          <Box className={classes.experiences}>{error}</Box>
-        </DialogContent>
-        <ModalActions
-          customClass={classes.modalActions}
-          handleClose={handleClose}
-          loading={loading}
-        />
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleCancel}
+      title="Add Experience"
+      onSave={handleSave}
+      loadingSave={loading}
+    >
+      <ExperiencesForm experience={experience} setExperience={setExperience} />
+    </ItemOperationDialog>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  experiences: {
-    margin: "10px 0 2px"
-  },
-  modalActions: {
-    borderTop: "1px solid #a6a6a6",
-    padding: theme.spacing(2, 3, 2)
-  }
-}));
-
-export default ExperiencesAddModal;
+export default withAuthentication(ExperiencesAddModal);
