@@ -89,6 +89,8 @@ const applicationMutations = {
       const application = await Application.findById(id);
       await checkRecruiterHasAccessToApplication(user, application);
       checkAppHasStatus(application, APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW);
+      // TODO: update job posting active status if number if open positions are specified,
+      // update other applicants status to not hired
       return Application.findByIdAndUpdate(
         id,
         { status: APPLICATION_STATUS_DIC.HIRED },
