@@ -1,24 +1,25 @@
 import React from "react";
-import {navigate, RouteComponentProps} from "@reach/router";
+import { navigate, RouteComponentProps } from "@reach/router";
 import { useQuery } from "@apollo/react-hooks";
-import {Typography, Avatar, Container, Button} from "@material-ui/core";
+import { Typography, Avatar, Container, Button } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import {ChevronLeft, ExpandMore, LocationOn} from "@material-ui/icons";
+import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import BoxLayout from "../components/BoxLayout";
 import { JobWithCompanyQuery } from "../generated/graphqlTypes";
 import LoadingButton from "../components/LoadingButton";
-import {LAYOUT_PADDING} from "../styles/variables";
+import { LAYOUT_PADDING } from "../styles/variables";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import JobApplications from "../components/applications/JobApplications";
 
 type JobPostProps = RouteComponentProps<{
   jobId: string;
-}> & AuthInjectedProps;
+}> &
+  AuthInjectedProps;
 
-const Job: React.FC<JobPostProps> = ({ jobId , user}) => {
+const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   const { data, loading, error } = useQuery<JobWithCompanyQuery>(JOB_WITH_COMPANY, {
     variables: { id: jobId }
   });
@@ -30,26 +31,42 @@ const Job: React.FC<JobPostProps> = ({ jobId , user}) => {
   const isCurrentUser = user.uid == data.job.recruiterId;
 
   if (!data || !data.job) return <NotFoundComponent />;
-  const { position, description, location, qualifications, company, duration, yearsOfExperience } = data.job;
+  const {
+    position,
+    description,
+    location,
+    qualifications,
+    company,
+    duration,
+    yearsOfExperience
+  } = data.job;
 
   return (
     <>
-      <Container maxWidth="md" >
-        <Button onClick={() => {navigate(-1)}}>
-          <Typography className={classes.details}><ChevronLeft/> Back</Typography>
+      <Container maxWidth="md">
+        <Button
+          onClick={() => {
+            navigate(-1);
+          }}
+        >
+          <Typography className={classes.details}>
+            <ChevronLeft /> Back
+          </Typography>
         </Button>
       </Container>
 
       <BoxLayout className={classes.main}>
         <div className={classes.container}>
           <div className={classes.avatarContainer}>
-            <Avatar src={company.avatarURL} className={classes.avatar}>{company.name[0]}</Avatar>
-            <div >
+            <Avatar src={company.avatarURL} className={classes.avatar}>
+              {company.name[0]}
+            </Avatar>
+            <div>
               <Typography gutterBottom>
                 <strong>{position}</strong>
               </Typography>
               <Typography className={classes.details} variant="body2">
-                <LocationOn color="primary" className={classes.icon} fontSize="small"/> {location}
+                <LocationOn color="primary" className={classes.icon} fontSize="small" /> {location}
               </Typography>
             </div>
           </div>
@@ -68,14 +85,16 @@ const Job: React.FC<JobPostProps> = ({ jobId , user}) => {
             <Typography gutterBottom>
               <strong>Years of Experience:</strong> {yearsOfExperience}
             </Typography>
-            <Typography gutterBottom>C
-              <strong>Duration:</strong> {duration}
+            <Typography gutterBottom>
+              C<strong>Duration:</strong> {duration}
             </Typography>
           </div>
           <div>
-            {isCurrentUser && <LoadingButton loading={false} variant="contained" color="primary">
-              Action <ExpandMore/>
-            </LoadingButton>}
+            {isCurrentUser && (
+              <LoadingButton loading={false} variant="contained" color="primary">
+                Action <ExpandMore />
+              </LoadingButton>
+            )}
           </div>
         </div>
         <div className={classes.content}>
@@ -93,20 +112,22 @@ const Job: React.FC<JobPostProps> = ({ jobId , user}) => {
               </li>
             ))}
           </ul>
-          {
-            yearsOfExperience && <div>
-            <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>
-              <strong>Experience Type</strong>
-            </Typography>
-            <Typography variant="body1">{yearsOfExperience}</Typography>
+          {yearsOfExperience && (
+            <div>
+              <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>
+                <strong>Experience Type</strong>
+              </Typography>
+              <Typography variant="body1">{yearsOfExperience}</Typography>
             </div>
-          }
-          {isCurrentUser && <div>
-            <Typography variant="subtitle1" className={classes.subtitle}>
-              <strong>Applications</strong>
-            </Typography>
-            <JobApplications jobId={jobId}/>
-          </div>}
+          )}
+          {isCurrentUser && (
+            <div>
+              <Typography variant="subtitle1" className={classes.subtitle}>
+                <strong>Applications</strong>
+              </Typography>
+              <JobApplications jobId={jobId} />
+            </div>
+          )}
         </div>
       </BoxLayout>
     </>
@@ -149,7 +170,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     alignItems: "center"
   },
-  icon :{
+  icon: {
     marginLeft: theme.spacing(-0.5)
   }
 }));

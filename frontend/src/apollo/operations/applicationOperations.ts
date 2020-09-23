@@ -50,6 +50,7 @@ export const RECRUITER_APPLICATIONS_BY_STATUS = gql`
         id
         position
         location
+        recruiterId
       }
     }
   }
@@ -89,9 +90,9 @@ export const SELECT_FOR_INTERVIEW = gql`
 `;
 
 export const HIRE_APPLICANT = gql`
-    mutation HireApplicant($id: ID!) {
-        hireApplicant(id: $id) {
-            id
-        }
+  mutation HireApplicant($id: ID!) {
+    hireApplicant(id: $id) {
+      id
     }
+  }
 `;

@@ -2,7 +2,7 @@ import { AuthenticationError, ForbiddenError } from "apollo-server-express";
 import { User } from "user";
 import Job from "../models/job";
 import Recruiter from "../models/recruiter";
-import application, { ApplicationProps } from "../models/application";
+import { ApplicationProps } from "../models/application";
 
 // checks if user is authenticated
 export const checkUserAuthenticated = (user: User) => {
@@ -38,8 +38,8 @@ export const checkRecruiterHasAccessToApplication = async (
 // check if application status is same as given status
 export const checkAppHasStatus = (user: User, application: ApplicationProps, status: string) => {
   checkUserAuthenticated(user);
-  if (application.status != status) throw new ForbiddenError("Invalid Operation");
-}
+  if (application.status !== status) throw new ForbiddenError("Invalid Operation");
+};
 
 // check if user is has email verified
 export const checkUserEmailVerified = (user: User) => {

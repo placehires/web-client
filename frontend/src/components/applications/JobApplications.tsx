@@ -8,15 +8,11 @@ import ApplicationPreview from "./RecruiterApplicationPreview";
 import { RecruiterApplicationsQuery } from "../../generated/graphqlTypes";
 
 type JobApplicationsProps = {
-  jobId: string
-}
+  jobId: string;
+};
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
-  const {
-    data,
-    loading,
-    error
-  } = useQuery<RecruiterApplicationsQuery>(RECRUITER_APPLICATIONS, {
+  const { data, loading, error } = useQuery<RecruiterApplicationsQuery>(RECRUITER_APPLICATIONS, {
     variables: { jobId }
   });
 
