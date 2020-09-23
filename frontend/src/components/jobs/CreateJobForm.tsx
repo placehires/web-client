@@ -1,35 +1,38 @@
 import React, { useState } from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import {Grid, TextField, Slider, FormControl, FormControlLabel, Radio} from "@material-ui/core";
+import {
+  Grid,
+  RadioGroup,
+  Typography,
+  TextField,
+  Slider,
+  FormControl,
+  FormControlLabel,
+  Radio
+} from "@material-ui/core";
 import { useMutation } from "@apollo/react-hooks";
 import { navigate } from "gatsby";
-import Typography from "@material-ui/core/Typography";
 import { CREATE_JOB } from "../../apollo/operations/jobOperations";
 import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";
-import { separateString } from "../../utils/utils";
+import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
-import RadioGroup from "@material-ui/core/RadioGroup";
 
 const CreateJobForm = () => {
   const classes = useStyles();
-  const [formValues, setFormValues]: any = useState({});
+  const [formValues, setFormValues]: any = useState({ yearsOfExperience: 0 });
   const [qualificationsError, setQualificationsError] = useState("");
   const [skillsError, setSkillsError] = useState("");
-  console.log(formValues.yearsOfExperience);
-  console.log(formValues);
   const [createJob, { loading }] = useMutation<CreateJobMutation, CreateJobMutationVariables>(
     CREATE_JOB
   );
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    setFormValues({ ...formValues, [e.target.name]: e.target.value });
-    console.log(e.target.name);
+    handleInputChangeWithName(e, formValues, setFormValues);
   };
 
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>, value: number) => {
-    // TODO: Need to get yearsOfExperience somehow from e
-    setFormValues({...formValues, ["yearsOfExperience"]: value});
+  const handleSliderChange = (_: any, value: number) => {
+    setFormValues({ ...formValues, yearsOfExperience: value });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,9 +65,7 @@ const CreateJobForm = () => {
     });
     navigate(`/app/jobs/${result.data.createJob.id}`);
   };
-  // function valuetext(value: number) {
-  //   return `${value}°C`;
-  // }
+
   const valuetext = (value: number) => `${value}°C`;
 
   return (
@@ -99,12 +100,12 @@ const CreateJobForm = () => {
           </Grid>
           <Grid item xs={12} sm={12}>
             <TextField
-                required
-                variant="outlined"
-                name="company"
-                onChange={handleFormChange}
-                label="Company"
-                fullWidth
+              required
+              variant="outlined"
+              name="company"
+              onChange={handleFormChange}
+              label="Company"
+              fullWidth
             />
           </Grid>
           <Grid item xs={12}>
@@ -120,38 +121,38 @@ const CreateJobForm = () => {
               max={10}
               onChange={handleSliderChange}
               name="yearsOfExperience"
-              aria-label="Years of Experinece"
+              aria-label="Years of Experience"
             />
           </Grid>
           <Grid item xs={12}>
             <FormControl component="fieldset">
               <RadioGroup>
-                <FormControlLabel value={"option"} control={<Radio />} label={"option"}/>
+                <FormControlLabel value={"option"} control={<Radio />} label={"option"} />
               </RadioGroup>
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={12}>
             <TextField
-                required
-                variant="outlined"
-                multiline
-                rows={4}
-                rowsMax={6}
-                name="description"
-                onChange={handleFormChange}
-                label="Job Description"
-                fullWidth
+              required
+              variant="outlined"
+              multiline
+              rows={4}
+              rowsMax={6}
+              name="description"
+              onChange={handleFormChange}
+              label="Job Description"
+              fullWidth
             />
           </Grid>
           <Grid item xs={12}>
             <TextField
-                required
-                type="number"
-                variant="outlined"
-                name="duration"
-                onChange={handleFormChange}
-                label="Length of Work Period"
-                fullWidth
+              required
+              type="number"
+              variant="outlined"
+              name="duration"
+              onChange={handleFormChange}
+              label="Length of Work Period"
+              fullWidth
             />
           </Grid>
           <Grid item xs={12} sm={12}>
