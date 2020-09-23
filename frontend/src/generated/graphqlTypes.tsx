@@ -828,6 +828,9 @@ export type CreateJobMutationVariables = Exact<{
   location?: Maybe<Scalars['String']>;
   qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
   skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  positionType?: Maybe<Scalars['String']>;
+  duration?: Maybe<Scalars['Int']>;
+  yearsOfExperience?: Maybe<Scalars['Int']>;
 }>;
 
 
@@ -1777,8 +1780,8 @@ export type JobWithCompanyQueryHookResult = ReturnType<typeof useJobWithCompanyQ
 export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithCompanyLazyQuery>;
 export type JobWithCompanyQueryResult = ApolloReactCommon.QueryResult<JobWithCompanyQuery, JobWithCompanyQueryVariables>;
 export const CreateJobDocument = gql`
-    mutation CreateJob($position: String, $description: String, $location: String, $qualifications: [String], $skills: [String]) {
-  createJob(position: $position, description: $description, location: $location, qualifications: $qualifications, skills: $skills) {
+    mutation CreateJob($position: String, $description: String, $location: String, $qualifications: [String], $skills: [String], $positionType: String, $duration: Int, $yearsOfExperience: Int) {
+  createJob(position: $position, description: $description, location: $location, qualifications: $qualifications, skills: $skills, positionType: $positionType, duration: $duration, yearsOfExperience: $yearsOfExperience) {
     ...jobFields
   }
 }
@@ -1803,6 +1806,9 @@ export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<CreateJobMu
  *      location: // value for 'location'
  *      qualifications: // value for 'qualifications'
  *      skills: // value for 'skills'
+ *      positionType: // value for 'positionType'
+ *      duration: // value for 'duration'
+ *      yearsOfExperience: // value for 'yearsOfExperience'
  *   },
  * });
  */
