@@ -34,6 +34,9 @@ export const CREATE_JOB = gql`
     $location: String
     $qualifications: [String]
     $skills: [String]
+    $positionType: String
+    $duration: Int
+    $yearsOfExperience: Int
   ) {
     createJob(
       position: $position
@@ -41,6 +44,9 @@ export const CREATE_JOB = gql`
       location: $location
       qualifications: $qualifications
       skills: $skills
+      positionType: $positionType
+      duration: $duration
+      yearsOfExperience: $yearsOfExperience
     ) {
       ...jobFields
     }

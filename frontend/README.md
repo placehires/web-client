@@ -25,5 +25,3 @@ $ npm run storybook
 ```
 
 You can read the guide in the introduction.
-
-
