@@ -146,7 +146,7 @@ const applicantMutations = {
     description: "Delete an existing experience record from an applicant",
     type: ExperienceType,
     args: {
-      id: { type: GraphQLNonNull(GraphQLID), description: "Experience ID" },
+      id: { type: GraphQLNonNull(GraphQLID), description: "Experience ID" }
     },
     resolve: async (parent, { id }, { user }) => {
       checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
@@ -164,7 +164,7 @@ const applicantMutations = {
     description: "Delete an existing education record from an applicant",
     type: EducationType,
     args: {
-      id: { type: GraphQLNonNull(GraphQLID), description: "Education ID" },
+      id: { type: GraphQLNonNull(GraphQLID), description: "Education ID" }
     },
     resolve: async (parent, { id }, { user }) => {
       checkUserHasOneOfRoles(user, [APPLICANT_ROLE]);
