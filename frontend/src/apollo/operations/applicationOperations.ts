@@ -7,6 +7,7 @@ export const APPLICANT_APPLICATIONS = gql`
       status
       job {
         id
+        recruiterId
         position
         location
         company {
@@ -49,6 +50,7 @@ export const RECRUITER_APPLICATIONS_BY_STATUS = gql`
         id
         position
         location
+        recruiterId
       }
     }
   }
@@ -74,6 +76,22 @@ export const REMOVE_APPLICATION = gql`
 export const UPDATE_APPLICATION_STATUS = gql`
   mutation UpdateApplicationStatus($id: ID!, $status: String!) {
     updateApplicationStatus(id: $id, status: $status) {
+      id
+    }
+  }
+`;
+
+export const SELECT_FOR_INTERVIEW = gql`
+  mutation SelectForInterview($id: ID!) {
+    selectForInterview(id: $id) {
+      id
+    }
+  }
+`;
+
+export const HIRE_APPLICANT = gql`
+  mutation HireApplicant($id: ID!) {
+    hireApplicant(id: $id) {
       id
     }
   }

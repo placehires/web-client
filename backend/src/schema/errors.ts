@@ -22,6 +22,12 @@ export const checkUserHasOneOfRoles = (user: User, roles: string[]) => {
   if (!role || !roles.includes(role)) throw new ForbiddenError("Unauthorized");
 };
 
+// check if user is has email verified
+export const checkUserEmailVerified = (user: User) => {
+  checkUserAuthenticated(user);
+  if (!user.emailVerified) throw new ForbiddenError("Email not verified");
+};
+
 // check if a recruiter can view an application
 export const checkRecruiterHasAccessToApplication = async (
   user: User,
@@ -35,8 +41,7 @@ export const checkRecruiterHasAccessToApplication = async (
   if (!recruiter.companyId.equals(job.companyId)) throw new ForbiddenError("Unauthorized");
 };
 
-// check if user is has email verified
-export const checkUserEmailVerified = (user: User) => {
-  checkUserAuthenticated(user);
-  if (!user.emailVerified) throw new ForbiddenError("Email not verified");
+// check if application status is same as given status
+export const checkAppHasStatus = (application: ApplicationProps, status: string) => {
+  if (application.status !== status) throw new ForbiddenError("Invalid Operation");
 };
