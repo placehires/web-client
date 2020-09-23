@@ -69,7 +69,7 @@ const applicationMutations = {
       checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const application = await Application.findById(id);
       await checkRecruiterHasAccessToApplication(user, application);
-      checkAppHasStatus(user, application, APPLICATION_STATUS_DIC.UNDER_REVIEW);
+      checkAppHasStatus(application, APPLICATION_STATUS_DIC.UNDER_REVIEW);
       return Application.findByIdAndUpdate(
         id,
         { status: APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW },
@@ -88,7 +88,7 @@ const applicationMutations = {
       checkUserHasOneOfRoles(user, [RECRUITER_ROLE]);
       const application = await Application.findById(id);
       await checkRecruiterHasAccessToApplication(user, application);
-      checkAppHasStatus(user, application, APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW);
+      checkAppHasStatus(application, APPLICATION_STATUS_DIC.SELECTED_FOR_INTERVIEW);
       return Application.findByIdAndUpdate(
         id,
         { status: APPLICATION_STATUS_DIC.HIRED },
