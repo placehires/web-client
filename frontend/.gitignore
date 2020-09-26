@@ -1,6 +1,0 @@
-# public and cache
-.cache/
-public
-
-# Local Netlify folder
-.netlify
