@@ -1,11 +1,11 @@
-# Matchii Frontend
+# Matchii Web Client
 
 ## Developing
 
 ### Prerequisites
 
 - Environmental Variables: you'll need correct variables defined in `.env.development` file
-- Server: navigate to backend folder
+- Server: navigate to backend repository
 
 ### Starting development
 
