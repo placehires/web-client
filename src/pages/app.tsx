@@ -9,7 +9,6 @@ import Job from "../clientPages/Job";
 import Jobs from "../clientPages/Jobs";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import NotFoundComponent from "../components/NotFoundComponent";
-import JobApplications from "../clientPages/JobApplications";
 import Questionnaire from "../clientPages/Questionnaire";
 import Dashboard from "../clientPages/Dashboard";
 import UpcomingInterviews from "../clientPages/UpcomingInterviews";
@@ -24,7 +23,6 @@ const App = () => {
         <Jobs path="/jobs" />
         <Job path="/jobs/:jobId" />
         <Questionnaire path="/questionnaire" />
-        <JobApplications path="/jobs/:jobId/applications" />
         <UpcomingInterviews path="/upcoming-interviews" />
         <Company path="/companies/:cid" />
         <Profile path="/:uid" />
