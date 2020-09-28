@@ -2,12 +2,14 @@ import React from "react";
 import { Link as GLink } from "gatsby";
 import { makeStyles } from "@material-ui/styles";
 import { Typography } from "@material-ui/core";
+import { PRIVATE_HOME } from "../utils/constants";
 
 type SiteTitleProps = {
   siteTitle?: string;
+  signedIn?: boolean;
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ siteTitle }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ siteTitle, signedIn = false }) => {
   const classes = useStyles();
 
   return (
@@ -16,7 +18,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ siteTitle }) => {
         variant="h6"
         className={classes.title}
         component={GLink}
-        to="/"
+        to={signedIn ? PRIVATE_HOME : "/"}
         color="inherit"
         noWrap
       >

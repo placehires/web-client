@@ -12,8 +12,9 @@ import NotFoundComponent from "../components/NotFoundComponent";
 import Questionnaire from "../clientPages/Questionnaire";
 import Dashboard from "../clientPages/Dashboard";
 import UpcomingInterviews from "../clientPages/UpcomingInterviews";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
-const App = () => {
+const App: React.FC<AuthInjectedProps> = ({ user }) => {
   return (
     <Layout signedIn>
       <Router basepath="/app">
@@ -33,4 +34,4 @@ const App = () => {
   );
 };
 
-export default withAuthenticationProvider(App);
+export default withAuthenticationProvider(withAuthentication(App));

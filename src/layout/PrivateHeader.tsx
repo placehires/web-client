@@ -151,7 +151,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
         <Container maxWidth="lg">
           <Grid container justify="space-between" alignItems="center">
             <Grid item>
-              <SiteTitle siteTitle="Matchii" />
+              <SiteTitle siteTitle="Matchii" signedIn={true}/>
             </Grid>
             <Grid item>
               <IconButton
