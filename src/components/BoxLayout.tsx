@@ -1,16 +1,16 @@
 import React from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import Paper from "@material-ui/core/Paper";
-import Container from "@material-ui/core/Container";
+import { Paper, Container } from "@material-ui/core";
+import { BOX_BACKGROUND_COLOR, BOX_SHADOW } from "../styles/variables";
 
-type ProfileLayoutProps = {
+type BoxLayoutProps = {
   children: React.ReactNode;
   withoutPadding?: boolean;
   minHeight?: number;
   className?: string;
 };
 
-const BoxLayout: React.FC<ProfileLayoutProps> = ({
+const BoxLayout: React.FC<BoxLayoutProps> = ({
   children,
   withoutPadding,
   minHeight,
@@ -41,7 +41,10 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   },
   paper: (props) => ({
     padding: props.withoutPadding ? 0 : theme.spacing(3),
-    minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0
+    minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
+    backgroundColor: BOX_BACKGROUND_COLOR,
+    ...BOX_SHADOW,
+    border: "1px solid #bfbfbf"
   })
 }));
 
