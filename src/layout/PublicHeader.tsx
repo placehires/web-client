@@ -1,12 +1,12 @@
 import React from "react";
 import { Link as GLink } from "gatsby";
-import { makeStyles } from "@material-ui/core/styles";
+import BackgroundImage, { IFluidObject } from "gatsby-background-image";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   Typography,
   Grid,
   Button,
   Link,
-  Theme,
   Drawer,
   List,
   ListItem,
@@ -44,12 +44,13 @@ const OPTIONS = [
   }
 ];
 
-type SignedOutOptionsProps = {
-  siteTitle?: string;
+type PublicHeaderProps = {
+  fluidImage?: IFluidObject;
+  backgroundHeight?: number;
 };
 
-const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
-  const classes = useStyles();
+const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
+  const classes = useStyles(props);
   const [open, setOpen] = React.useState(false);
 
   const handleDrawerOpen = () => {
@@ -60,60 +61,70 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
     setOpen(false);
   };
 
+  const mainHeaderSection = (
+    <Toolbar disableGutters>
+      <Container maxWidth="lg" className={classes.container}>
+        <Grid container justify="space-between" alignItems="center">
+          <Grid item className={classes.title}>
+            <IconButton
+              color="inherit"
+              onClick={handleDrawerOpen}
+              edge="start"
+              size="medium"
+              className={classes.menuButton}
+            >
+              <Menu />
+            </IconButton>
+            <SiteTitle />
+          </Grid>
+
+          <Grid item className={classes.leftLinks}>
+            {OPTIONS.map((option, index) => (
+              <div key={option.to}>
+                <Link
+                  component={GLink}
+                  to={option.to}
+                  underline="none"
+                  color="inherit"
+                  variant="subtitle2"
+                >
+                  {option.name}
+                </Link>
+                {index !== OPTIONS.length - 1 && (
+                  <Typography
+                    variant="caption"
+                    color="textSecondary"
+                    className={classes.navigationSeparator}
+                  >
+                    |
+                  </Typography>
+                )}
+              </div>
+            ))}
+          </Grid>
+          <Grid item className={classes.rightLinks}>
+            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+              Sign up
+            </Button>
+            <Button variant="contained" color="primary" component={GLink} to="/login">
+              Sign In
+            </Button>
+          </Grid>
+        </Grid>
+      </Container>
+    </Toolbar>
+  );
+
   return (
     <>
       <AppBar position="static" color="inherit">
-        <Toolbar disableGutters>
-          <Container maxWidth="lg" className={classes.container}>
-            <Grid container justify="space-between" alignItems="center">
-              <Grid item className={classes.title}>
-                <IconButton
-                  color="inherit"
-                  onClick={handleDrawerOpen}
-                  edge="start"
-                  size="medium"
-                  className={classes.menuButton}
-                >
-                  <Menu />
-                </IconButton>
-                <SiteTitle siteTitle={siteTitle} />
-              </Grid>
-
-              <Grid item className={classes.leftLinks}>
-                {OPTIONS.map((option, index) => (
-                  <div key={option.to}>
-                    <Link
-                      component={GLink}
-                      to={option.to}
-                      underline="none"
-                      color="inherit"
-                      variant="subtitle2"
-                    >
-                      {option.name}
-                    </Link>
-                    {index !== OPTIONS.length - 1 && (
-                      <Typography
-                        variant="caption"
-                        color="textSecondary"
-                        className={classes.navigationSeparator}
-                      >
-                        |
-                      </Typography>
-                    )}
-                  </div>
-                ))}
-              </Grid>
-              <Grid item className={classes.rightLinks}>
-                <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-                  Sign up
-                </Button>
-                <Button variant="contained" color="primary" component={GLink} to="/login">
-                  Sign In
-                </Button>
-              </Grid>
-            </Grid>
-          </Container>
-        </Toolbar>
+        {props.fluidImage ? (
+          <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
+            {mainHeaderSection}
+          </BackgroundImage>
+        ) : (
+          mainHeaderSection
+        )}
       </AppBar>
 
       <Drawer variant="persistent" anchor="left" open={open}>
@@ -137,7 +148,10 @@ const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
+  background: (props) => ({
+    height: props.backgroundHeight
+  }),
   container: {
     padding: theme.spacing(0, LAYOUT_PADDING)
   },
@@ -183,4 +197,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default SignedOutOptions;
+export default PublicHeader;

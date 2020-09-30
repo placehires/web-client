@@ -1,4 +1,4 @@
-export const PRIVATE_HOME = "/app/dashboard"
+export const PRIVATE_HOME = "/app/dashboard";
 
 export const APPLICANT_ROLE = "applicant";
 

@@ -44,7 +44,7 @@ const ApplicantDashboard = () => {
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
           <BoxLayout className={classes.matchingApplicationWrapper}>
-            <CircularProgressWithLabel value={questionnaireProgressValue} color="inherit"/>
+            <CircularProgressWithLabel value={questionnaireProgressValue} color="inherit" />
             <div>
               <Typography variant="h6">Matching Application</Typography>
               <Typography variant="body1" color="textSecondary">
@@ -55,7 +55,9 @@ const ApplicantDashboard = () => {
               </Typography>
             </div>
             <Button variant="contained" className={classes.questionnaireButton}>
-              <Typography noWrap color="primary">{questionnaireProgressValue ? "Resume" : "Start"} </Typography>
+              <Typography noWrap color="primary">
+                {questionnaireProgressValue ? "Resume" : "Start"}{" "}
+              </Typography>
             </Button>
           </BoxLayout>
         </Grid>

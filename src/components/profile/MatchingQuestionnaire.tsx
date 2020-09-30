@@ -14,7 +14,7 @@ const MatchingQuestionnaire: React.FC<MatchingQuestionnaireProps> = ({ value }) 
     <Card className={classes.card}>
       <CardHeader title="Matching Questionnaire" />
       <CardContent>
-        <CircularProgressWithLabel value={value}/>
+        <CircularProgressWithLabel value={value} />
         <Typography> Complete the Questionnaire for accurate matching </Typography>
         <Button variant="contained"> Continue </Button>
       </CardContent>

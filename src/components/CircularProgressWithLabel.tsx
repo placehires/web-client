@@ -5,7 +5,7 @@ type CircularProgressWithLabelProps = {
   value: number;
   thickness?: number;
   size?: number;
-  color?: 'secondary' | 'inherit' // defaults to primary
+  color?: "secondary" | "inherit"; // defaults to primary
 };
 
 const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
@@ -16,7 +16,13 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
 }) => {
   return (
     <Box position="relative" display="inline-flex">
-      <CircularProgress variant="static" value={value} thickness={thickness} size={size} color={color}/>
+      <CircularProgress
+        variant="static"
+        value={value}
+        thickness={thickness}
+        size={size}
+        color={color}
+      />
       <Box
         top={0}
         left={0}

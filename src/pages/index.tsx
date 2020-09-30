@@ -18,15 +18,9 @@ const IndexPage = () => {
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
-    <div className={classes.root}>
+    <div>
       <Header />
-      <Grid
-        container
-        className={classes.main}
-        component={BackgroundImage}
-        fluid={fluidImage}
-        critical
-      >
+      <Grid container className={classes.main}>
         <Container maxWidth="lg" className={classes.content}>
           <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
           <Grid item sm={7} md={7} lg={6}>
