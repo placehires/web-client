@@ -1,5 +1,9 @@
 import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
 
+const headerFontFamily = {
+  fontFamily: "Raleway"
+}
+
 let theme = createMuiTheme({
   palette: {
     primary: {
@@ -12,27 +16,39 @@ let theme = createMuiTheme({
       main: "#d32f2f"
     },
     background: {
-      default: "#fff"
+      default: "#f5f5f5"
     }
   },
   typography: {
     h1: {
+      ...headerFontFamily,
+      fontSize: "3.75rem",
       fontWeight: 400
     },
     h2: {
+      ...headerFontFamily,
+      fontSize: "3rem",
       fontWeight: 400
     },
     h3: {
-      fontWeight: 500
+      ...headerFontFamily,
+      fontSize: "2.125rem",
+      fontWeight: 700
     },
     h4: {
-      fontWeight: 500
+      ...headerFontFamily,
+      fontSize: "1.5rem",
+      fontWeight: 600
     },
     h5: {
-      fontWeight: 500
+      ...headerFontFamily,
+      fontSize: "1.25rem",
+      fontWeight: 600
     },
     h6: {
-      fontWeight: 700
+      ...headerFontFamily,
+      fontSize: "1rem",
+      fontWeight: 600
     }
   },
   spacing: (factor) => `${0.5 * factor}rem`,

@@ -4,3 +4,6 @@ export const BOX_SHADOW = {
   boxShadow: "0px 10px 20px #00000029",
   borderRadius: 10
 };
+export const TEXT_CAPITALIZE = {
+  textTransform: "capitalize" as const
+};

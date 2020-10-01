@@ -23,30 +23,24 @@ import { LAYOUT_PADDING } from "../styles/variables";
 
 const OPTIONS = [
   {
-    name: "DISCOVER RESTAURANTS",
-    to: "/discover-restaurant"
+    name: "Our Story",
+    to: "/our-story"
   },
   {
-    name: "ABOUT",
-    to: "/about"
+    name: "For Restaurants",
+    to: "/for-restaurants"
   },
   {
-    name: "HOW IT WORKS",
-    to: "/how-it-works"
-  },
-  {
-    name: "OUR TEAM",
-    to: "/our-team"
-  },
-  {
-    name: "PRICING",
-    to: "/pricing"
+    name: "For Applicants",
+    to: "/for-applicants"
   }
 ];
 
 type PublicHeaderProps = {
   fluidImage?: IFluidObject;
   backgroundHeight?: number;
+  color?: string;
+  children?: React.ReactNode;
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
@@ -86,14 +80,15 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
                   to={option.to}
                   underline="none"
                   color="inherit"
-                  variant="subtitle2"
+                  variant="h6"
                 >
                   {option.name}
                 </Link>
                 {index !== OPTIONS.length - 1 && (
                   <Typography
-                    variant="caption"
-                    color="textSecondary"
+                    display="inline"
+                    color="inherit"
+                    variant="h6"
                     className={classes.navigationSeparator}
                   >
                     |
@@ -121,6 +116,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         {props.fluidImage ? (
           <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
             {mainHeaderSection}
+            {props.children}
           </BackgroundImage>
         ) : (
           mainHeaderSection
@@ -152,9 +148,11 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   background: (props) => ({
     height: props.backgroundHeight
   }),
-  container: {
-    padding: theme.spacing(0, LAYOUT_PADDING)
-  },
+  container: (props) => ({
+    padding: theme.spacing(0, LAYOUT_PADDING),
+    color: props.color,
+    fontWeight: 500
+  }),
   root: {
     display: "flex",
     alignItems: "flex-end"

@@ -1,13 +1,13 @@
 import React from "react";
-import { graphql, useStaticQuery } from "gatsby";
-import BackgroundImage from "gatsby-background-image";
+import { graphql, Link, useStaticQuery } from "gatsby";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button, Grid, Container } from "@material-ui/core";
-import Header from "../layout/Header";
+import PublicHeader from "../layout/PublicHeader";
+import { TEXT_CAPITALIZE } from "../styles/variables";
 
 const IMAGE_QUERY = graphql`
   query {
-    file(relativePath: { eq: "homepageBg.jpg" }) {
+    file(relativePath: { eq: "home1.png" }) {
       ...fluidImage
     }
   }
@@ -18,28 +18,38 @@ const IndexPage = () => {
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
-    <div>
-      <Header />
-      <Grid container className={classes.main}>
-        <Container maxWidth="lg" className={classes.content}>
-          <Grid item sm={5} md={5} lg={6} className={classes.hiddenXs} />
-          <Grid item sm={7} md={7} lg={6}>
-            <Typography variant="caption">MATCHII</Typography>
-            <Typography variant="h4">
-              IF YOU LOVE EVERYTHING ABOUT FOOD, YOU ARE IN THE RIGHT PLACE
-            </Typography>
-            <Typography className={classes.paragraph}>
-              MATCHII has partnered up with a list of restaurants to provide students with unique
-              experiential learning to become the next great chef! MATCHII users can now create job
-              postings and recruit students through a matching algorithm system we have developed.
-            </Typography>
-            <Button variant="contained" color="primary">
-              Discover restaurants
-            </Button>
-          </Grid>
-        </Container>
-      </Grid>
-    </div>
+    <>
+      <PublicHeader fluidImage={fluidImage} backgroundHeight={500} color="#fff">
+        <Grid container className={classes.main}>
+          <Container maxWidth="lg" className={classes.content}>
+            <Grid item sm={7} md={7} lg={6}>
+              <Typography variant="h3">
+                Meaningful connections <br/>with every match
+              </Typography>
+              <Typography className={classes.paragraph}>
+                Connecting young professionals to partnered restaurants with aligned expectations for a successful work environment.
+              </Typography>
+              <Button component={Link} to="our-story" variant="contained" color="primary" className={classes.actionButton}>
+                Go to our story
+              </Button>
+            </Grid>
+          </Container>
+        </Grid>
+      </PublicHeader>
+      <Container
+        component="div"
+        maxWidth="lg">
+        <Typography variant="subtitle1">
+          TIME SAVING. COST EFFECTIVE, SATISFACTION.
+        </Typography>
+        <div className={classes.whoWeAre}>
+          <div className={classes.dividerText}>Who we are?</div>
+        </div>
+        <Typography>
+          Matchii is a selection tool platform aimed at building relations at the workplace between employees and employers in the culinary industry. From a restaurant front, it is screening and selecting possible candidates for junior jobs at restaurants, including back and front house. From an applicant’s front, it is simply creating and filling an application. Collectively, our unique matching algorithm tests all candidates in the platform automatically that fundamentally benefits in terms of organisation of application as well as potentially mitigating the time taken per application. Our first release will be in January 2021. Initially, Matchii will focus on junior positions* that will require between 0 to up to 3 years of experience. Initially we will aim to position students and recent graduates, however in later versions we will be available for all positions and experience level at restaurants.
+        </Typography>
+      </Container>
+    </>
   );
 };
 
@@ -52,6 +62,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: "100%"
   },
   main: {
+    color: "#fff",
     height: "100%",
     alignItems: "center",
     [theme.breakpoints.down("xs")]: {
@@ -65,12 +76,28 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexWrap: "wrap"
   },
   paragraph: {
-    marginBottom: theme.spacing(5)
+    margin: theme.spacing(1, 0, 2)
   },
-  hiddenXs: {
-    [theme.breakpoints.down("xs")]: {
-      display: "none"
+  actionButton: {
+    ...TEXT_CAPITALIZE
+  },
+  whoWeAre: {
+    position: "relative",
+    margin: theme.spacing(1, 0, 3),
+    "& ::after": {
+      position: "absolute",
+      top: "50%",
+      left: 0,
+      width: "100%",
+      borderTop: "6px solid black",
+      content: ""
     }
+  },
+  dividerText: {
+    position: "relative",
+    zIndex: 1,
+    padding: theme.spacing(0, 3),
+    background: "#fff"
   }
 }));
 
