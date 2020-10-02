@@ -57,7 +57,7 @@ const useStyles = makeStyles((theme: Theme) => ({
       left: 0,
       width: "100%",
       borderTop: "1px solid #b7c9cc",
-      content: ""
+      content: "''"
     }
   },
   dividerText: {

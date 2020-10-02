@@ -35,7 +35,7 @@
     "apollo-upload-client": "^13.0.0",
     "axios": "^0.19.2",
     "classnames": "^2.2.6",
-    "firebase": "^7.21.0",
+    "firebase": "^7.22.0",
     "fs-capacitor": "^6.2.0",
     "gatsby": "^2.24.37",
     "gatsby-background-image": "^1.1.1",

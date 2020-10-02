@@ -2,7 +2,7 @@ import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
 
 const headerFontFamily = {
   fontFamily: "Raleway"
-}
+};
 
 let theme = createMuiTheme({
   palette: {

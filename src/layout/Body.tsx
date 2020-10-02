@@ -18,17 +18,17 @@ const Body: React.FC<BodyProps> = ({ children, noBodyStyle, fullHeight }) => {
   const classes = useStyles();
 
   return (
-      <Container
-        component="div"
-        maxWidth="lg"
-        disableGutters
-        className={classNames(classes.body, {
-          [classes.bodyPadding]: !noBodyStyle,
-          [state?.bodyClassName]: noBodyStyle
-        })}
-      >
-        <main className={fullHeight ? classes.main : ""}>{children}</main>
-      </Container>
+    <Container
+      component="div"
+      maxWidth="lg"
+      disableGutters
+      className={classNames(classes.body, {
+        [classes.bodyPadding]: !noBodyStyle,
+        [state?.bodyClassName]: noBodyStyle
+      })}
+    >
+      <main className={fullHeight ? classes.main : ""}>{children}</main>
+    </Container>
   );
 };
 
