@@ -146,7 +146,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
 const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   background: (props) => ({
-    height: props.backgroundHeight
+    height: props.backgroundHeight || 500
   }),
   container: (props) => ({
     padding: theme.spacing(0, LAYOUT_PADDING),

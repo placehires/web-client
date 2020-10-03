@@ -44,28 +44,29 @@ const IndexPage = () => {
           </Container>
         </Grid>
       </PublicHeader>
-      <Container
-        component="div"
-        maxWidth="lg">
-        <Typography variant="subtitle1">
-          TIME SAVING. COST EFFECTIVE, SATISFACTION.
-        </Typography>
-        <Typography variant="h3" className={classes.whoWeAre}>
-          Who we are?
-        </Typography>
-        <Typography>
-          Matchii is a selection tool platform aimed at building relations at the workplace between
-          employees and employers in the culinary industry. From a restaurant front, it is screening
-          and selecting possible candidates for junior jobs at restaurants, including back and front
-          house. From an applicant’s front, it is simply creating and filling an application.
-          Collectively, our unique matching algorithm tests all candidates in the platform
-          automatically that fundamentally benefits in terms of organisation of application as well
-          as potentially mitigating the time taken per application. Our first release will be in
-          January 2021. Initially, Matchii will focus on junior positions* that will require between
-          0 to up to 3 years of experience. Initially we will aim to position students and recent
-          graduates, however in later versions we will be available for all positions and experience
-          level at restaurants.
-        </Typography>
+      <Container component="div" maxWidth="lg">
+        <div className={classes.noBackgroundWrapper}>
+          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
+          <div>
+            <Typography variant="h3" display="inline" className={classes.whoWeAre}>
+              Who we are?
+            </Typography>
+          </div>
+          <Typography className={classes.description}>
+            Matchii is a selection tool platform aimed at building relations at the workplace
+            between employees and employers in the culinary industry. From a restaurant front, it is
+            screening and selecting possible candidates for junior jobs at restaurants, including
+            back and front house. From an applicant’s front, it is simply creating and filling an
+            application. Collectively, our unique matching algorithm tests all candidates in the
+            platform automatically that fundamentally benefits in terms of organisation of
+            application as well as potentially mitigating the time taken per application.
+            <br/><br/>
+            Our first release will be in January 2021. Initially, Matchii will focus on junior positions* that
+            will require between 0 to up to 3 years of experience. Initially we will aim to position
+            students and recent graduates, however in later versions we will be available for all
+            positions and experience level at restaurants.
+          </Typography>
+        </div>
       </Container>
     </>
   );
@@ -101,21 +102,23 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   whoWeAre: {
     position: "relative",
-    margin: theme.spacing(1, 0, 3),
-    "& ::after": {
+    "&::after": {
       position: "absolute",
-      top: "50%",
       left: 0,
-      width: "100%",
-      borderTop: "6px solid black",
+      bottom: theme.spacing(-1),
+      width: "50%",
+      borderTop: `6px solid ${theme.palette.primary.main}`,
       content: "''"
     }
   },
-  dividerText: {
-    position: "relative",
-    zIndex: 1,
-    padding: theme.spacing(0, 3),
-    background: "#fff"
+  description: {
+    marginTop: theme.spacing(5)
+  },
+  noBackgroundWrapper: {
+    minHeight: 500,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center"
   }
 }));
 

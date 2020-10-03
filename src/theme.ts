@@ -50,7 +50,7 @@ let theme = createMuiTheme({
       fontSize: "1rem",
       fontWeight: 600
     },
-    subtitle: {
+    subtitle1: {
       ...headerFontFamily,
       fontWeight: 300
     }
@@ -62,6 +62,14 @@ let theme = createMuiTheme({
       input: {
         "&$disabled": {
           cursor: "not-allowed"
+        }
+      }
+    },
+    // max-width lg of container
+    MuiContainer: {
+      maxWidthLg: {
+        "@media (min-width:1280px)": {
+          maxWidth: 1128
         }
       }
     }

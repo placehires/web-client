@@ -40,7 +40,7 @@ const OAuthOptions: React.FC = () => {
         onClick={onGoogleClick}
       />
       <div className={classes.divider}>
-        <div className={classes.dividerText}>or</div>
+        <span className={classes.dividerText}>or</span>
       </div>
     </Box>
   );
