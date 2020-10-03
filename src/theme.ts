@@ -49,6 +49,10 @@ let theme = createMuiTheme({
       ...headerFontFamily,
       fontSize: "1rem",
       fontWeight: 600
+    },
+    subtitle: {
+      ...headerFontFamily,
+      fontWeight: 300
     }
   },
   spacing: (factor) => `${0.5 * factor}rem`,

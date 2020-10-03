@@ -44,11 +44,15 @@ const IndexPage = () => {
           </Container>
         </Grid>
       </PublicHeader>
-      <Container component="div" maxWidth="lg">
-        <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
-        <div className={classes.whoWeAre}>
-          <div className={classes.dividerText}>Who we are?</div>
-        </div>
+      <Container
+        component="div"
+        maxWidth="lg">
+        <Typography variant="subtitle1">
+          TIME SAVING. COST EFFECTIVE, SATISFACTION.
+        </Typography>
+        <Typography variant="h3" className={classes.whoWeAre}>
+          Who we are?
+        </Typography>
         <Typography>
           Matchii is a selection tool platform aimed at building relations at the workplace between
           employees and employers in the culinary industry. From a restaurant front, it is screening
