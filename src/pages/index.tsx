@@ -23,7 +23,7 @@ const IndexPage = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQuery.image1.childImageSharp.fluid;
-  const body1Image = imagesQuery.image2.childImageSharp.fluid;
+  const body2Image = imagesQuery.image2.childImageSharp.fluid;
 
   return (
     <>
@@ -53,10 +53,10 @@ const IndexPage = () => {
         </Grid>
       </PublicHeader>
       <Container component="div" maxWidth="lg">
-        <div className={classes.noBackgroundWrapper}>
+        <div className={classes.body1Wrapper}>
           <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
           <div>
-            <Typography variant="h3" display="inline" className={classes.bodyHeader1}>
+            <Typography variant="h3" display="inline" className={classes.body1Header}>
               Who we are?
             </Typography>
           </div>
@@ -76,17 +76,42 @@ const IndexPage = () => {
             available for all positions and experience level at restaurants.
           </Typography>
         </div>
-        <BackgroundImage fluid={body1Image} className={classes.body1Image} critical>
+        <BackgroundImage fluid={body2Image} className={classes.body2Image} critical>
           <Container component="div" maxWidth="lg">
             <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
-            <div>
-              <Typography variant="h3" display="inline" className={classes.bodyHeader2}>
+            <div className={classes.body2HeaderWrapper}>
+              <Typography variant="h3" display="inline" className={classes.body2Header}>
                 Why choose us?
               </Typography>
             </div>
-            <BoxContent></BoxContent>
+            <Grid container spacing={3}>
+              <BoxContent
+                number="01"
+                header="Time Saving"
+                content="Simply create your profile and let our algorithm match you to all available and relevant positions!"
+              />
+              <BoxContent
+                number="02"
+                header="Cost Saving"
+                content="A more advanced match implies lower time and money spent on selection processes"
+              />
+              <BoxContent
+                number="03"
+                header="Satisfaction"
+                content="A match according to similarities in expectations for both parties creates a better work environment!"
+              />
+            </Grid>
           </Container>
         </BackgroundImage>
+        <div className={classes.body3Wrapper}>
+          <Typography variant="subtitle1">CONNECT WITH US</Typography>
+          <Typography variant="h3" display="inline" className={classes.body3Header}>
+            Keep in touch with us.
+          </Typography>
+          <Button variant="contained" color="primary" className={classes.actionButton}>
+            Contact us
+          </Button>
+        </div>
       </Container>
       <Footer />
     </>
@@ -96,8 +121,26 @@ const IndexPage = () => {
 const BoxContent: React.FC<any> = ({ number, header, content }) => {
   const classes = useStyles();
 
-  return <div className={classes.content}>wa</div>;
-  // return <div className={classes.whiteBoxWrapper}
+  return (
+    <Grid item xs={12} md={4}>
+      <div className={classes.boxContentWrapper}>
+        <div className={classes.boxContentBackground} />
+        <Grid container wrap="nowrap" className={classes.boxContentBody}>
+          <Grid item className={classes.boxContentNumber}>
+            <Typography variant="h3">
+            {number}
+            </Typography>
+          </Grid>
+          <Grid>
+            <Typography variant="h3">
+              {header}
+            </Typography>
+            <Typography>{content}</Typography>
+          </Grid>
+        </Grid>
+      </div>
+    </Grid>
+  );
 };
 
 const halfWidthBorder = (borderColor: string) => ({
@@ -111,6 +154,14 @@ const halfWidthBorder = (borderColor: string) => ({
     content: "''"
   }
 });
+
+const noBackgroundWrapper = {
+  minHeight: 500,
+  padding: "32px 0",
+  display: "flex",
+  flexDirection: "column" as const,
+  justifyContent: "center"
+};
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -140,25 +191,48 @@ const useStyles = makeStyles((theme: Theme) => ({
   actionButton: {
     ...TEXT_CAPITALIZE
   },
-  bodyHeader1: halfWidthBorder(theme.palette.primary.main),
+  body1Wrapper: {
+    ...noBackgroundWrapper
+  },
+  body1Header: halfWidthBorder(theme.palette.primary.main),
   description: {
     marginTop: theme.spacing(5)
   },
-  noBackgroundWrapper: {
-    minHeight: 500,
-    padding: theme.spacing(4, 0),
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center"
-  },
-  body1Image: {
+  body2Image: {
     ...FULL_SCREEN_WIDTH,
-    height: 500,
+    minHeight: 500,
     color: "#fff",
     padding: theme.spacing(6, 0)
   },
-  bodyHeader2: halfWidthBorder("#fff"),
-  boxContentWrapper: {}
+  body2HeaderWrapper: {
+    marginBottom: theme.spacing(8)
+  },
+  body2Header: {
+    ...halfWidthBorder("#fff")
+  },
+  boxContentWrapper: {
+    position: "relative"
+  },
+  boxContentBackground: {
+    position: "absolute",
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#fff",
+    opacity: 0.33
+  },
+  boxContentBody: {
+    padding: theme.spacing(4, 2),
+  },
+  boxContentNumber: {
+    marginRight: theme.spacing(2)
+  },
+  body3Wrapper: {
+    ...noBackgroundWrapper,
+    alignItems: "center"
+  },
+  body3Header: {
+    margin: theme.spacing(0.5, 0, 1)
+  }
 }));
 
 export default IndexPage;

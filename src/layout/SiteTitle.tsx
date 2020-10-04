@@ -13,18 +13,16 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ siteTitle = "Matchii", signedIn =
   const classes = useStyles();
 
   return (
-    <>
-      <Typography
-        variant="h6"
-        className={classes.title}
-        component={GLink}
-        to={signedIn ? PRIVATE_HOME : "/"}
-        color="inherit"
-        noWrap
-      >
-        {siteTitle}
-      </Typography>
-    </>
+    <Typography
+      variant="h6"
+      className={classes.title}
+      component={GLink}
+      to={signedIn ? PRIVATE_HOME : "/"}
+      color="inherit"
+      noWrap
+    >
+      {siteTitle}
+    </Typography>
   );
 };
 
