@@ -9,5 +9,5 @@ export const TEXT_CAPITALIZE = {
 };
 export const FULL_SCREEN_WIDTH = {
   width: "100vw",
-  marginLeft: "calc(-50vw + 50%)",
+  marginLeft: "calc(-50vw + 50%)"
 };

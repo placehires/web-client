@@ -68,7 +68,7 @@ let theme = createMuiTheme({
     // max-width lg of container
     MuiContainer: {
       maxWidthLg: {
-        "@media (min-width:1280px)": {
+        "@media (min-width:960px)": {
           maxWidth: 1128
         }
       }
