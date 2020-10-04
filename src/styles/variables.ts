@@ -7,3 +7,7 @@ export const BOX_SHADOW = {
 export const TEXT_CAPITALIZE = {
   textTransform: "capitalize" as const
 };
+export const FULL_SCREEN_WIDTH = {
+  width: "100vw",
+  marginLeft: "calc(-50vw + 50%)",
+};

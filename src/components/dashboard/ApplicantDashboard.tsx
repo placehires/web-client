@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Typography, Grid, Button, Hidden } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { BOX_BACKGROUND_COLOR, BOX_SHADOW, LAYOUT_PADDING } from "../../styles/variables";
+import {  LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
 import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
