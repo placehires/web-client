@@ -72,6 +72,12 @@ let theme = createMuiTheme({
           maxWidth: 1128
         }
       }
+    },
+    // header toolbar height
+    MuiToolbar: {
+      regular: {
+        minHeight: 60
+      }
     }
   }
 });

@@ -127,14 +127,10 @@ const BoxContent: React.FC<any> = ({ number, header, content }) => {
         <div className={classes.boxContentBackground} />
         <Grid container wrap="nowrap" className={classes.boxContentBody}>
           <Grid item className={classes.boxContentNumber}>
-            <Typography variant="h3">
-            {number}
-            </Typography>
+            <Typography variant="h3">{number}</Typography>
           </Grid>
           <Grid>
-            <Typography variant="h3">
-              {header}
-            </Typography>
+            <Typography variant="h3">{header}</Typography>
             <Typography>{content}</Typography>
           </Grid>
         </Grid>
@@ -183,7 +179,10 @@ const useStyles = makeStyles((theme: Theme) => ({
   content: {
     width: "100%",
     display: "flex",
-    flexWrap: "wrap"
+    flexWrap: "wrap",
+    [theme.breakpoints.down("sm")]: {
+      marginTop: theme.spacing(-6)
+    }
   },
   paragraph: {
     margin: theme.spacing(1, 0, 2)
@@ -222,6 +221,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   boxContentBody: {
     padding: theme.spacing(4, 2),
+    [theme.breakpoints.up("lg")]: {
+      padding: theme.spacing(6, 2)
+    }
   },
   boxContentNumber: {
     marginRight: theme.spacing(2)
