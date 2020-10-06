@@ -2,7 +2,9 @@ import React from "react";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import footerImg from "../images/footer.png";
 import { Container, Grid, Typography } from "@material-ui/core";
-import { Link } from "gatsby";
+import { graphql, Link as GLink, Link, useStaticQuery } from "gatsby";
+import logo from "../images/logo.png";
+import Img from "gatsby-image";
 
 const LINKS = [
   {
@@ -27,21 +29,38 @@ const LINKS = [
   }
 ];
 
+const LOGO_QUERY = graphql`
+  query {
+    file(relativePath: { eq: "logo.png" }) {
+      childImageSharp {
+        fixed(width: 35, height: 40) {
+          ...GatsbyImageSharpFixed
+        }
+      }
+    }
+  }
+`;
+
 const Footer: React.FC = () => {
   const classes = useStyles();
+  const logoFixed = useStaticQuery(LOGO_QUERY).file.childImageSharp.fixed;
 
   return (
     <div className={classes.wrapper}>
       <Container component="div" maxWidth="lg">
         <Grid container>
           <Grid item md={5}>
-            Matchii is a selection tool platform aimed at building relations at the workplace
-            between employees and employers in the culinary industry. From a restaurant front, it is
-            screening and selecting possible candidates for junior jobs at restaurants, including
-            back and front house. From an applicant’s front, it is simply creating and filling an
-            application. Collectively, our unique matching algorithm tests all candidates in the
-            platform automatically that fundamentally benefits in terms of organisation of
-            application as well as potentially mitigating the time taken per application.
+            <Img fixed={logoFixed} alt="Matchii" critical />
+            <Typography variant="body2">
+              Matchii is a selection tool platform aimed at building relations at the workplace
+              between employees and employers in the culinary industry. From a restaurant front, it
+              is screening and selecting possible candidates for junior jobs at restaurants,
+              including back and front house. From an applicant’s front, it is simply creating and
+              filling an application. Collectively, our unique matching algorithm tests all
+              candidates in the platform automatically that fundamentally benefits in terms of
+              organisation of application as well as potentially mitigating the time taken per
+              application.
+            </Typography>
           </Grid>
           <Grid item md={3} />
           <Grid item md={4}>

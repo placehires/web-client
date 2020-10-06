@@ -76,7 +76,7 @@ let theme = createMuiTheme({
     // header toolbar height
     MuiToolbar: {
       regular: {
-        minHeight: 60
+        minHeight: 64
       }
     }
   }

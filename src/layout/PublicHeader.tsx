@@ -41,6 +41,7 @@ type PublicHeaderProps = {
   backgroundHeight?: number;
   color?: string;
   children?: React.ReactNode;
+  pageTitleOnBackground?: string;
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
@@ -150,7 +151,7 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   }),
   container: (props) => ({
     padding: theme.spacing(0, LAYOUT_PADDING),
-    color: props.color,
+    color: props.fluidImage ? "#fff" : props.color,
     fontWeight: 500
   }),
   root: {

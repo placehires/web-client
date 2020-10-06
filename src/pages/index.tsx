@@ -3,9 +3,8 @@ import { graphql, Link, useStaticQuery } from "gatsby";
 import BackgroundImage from "gatsby-background-image";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button, Grid, Container } from "@material-ui/core";
-import PublicHeader from "../layout/PublicHeader";
-import { FULL_SCREEN_WIDTH, TEXT_CAPITALIZE } from "../styles/variables";
-import Footer from "../layout/Footer";
+import { FULL_SCREEN_WIDTH, TEXT_CAPITALIZE, headerBottomBorder } from "../styles/variables";
+import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -26,8 +25,9 @@ const IndexPage = () => {
   const body2Image = imagesQuery.image2.childImageSharp.fluid;
 
   return (
-    <>
-      <PublicHeader fluidImage={headerImage} backgroundHeight={500} color="#fff">
+    <PublicLayout
+      headerImage={headerImage}
+      headerContent={
         <Grid container className={classes.main}>
           <Container maxWidth="lg" className={classes.content}>
             <Grid item sm={7} md={6} lg={6}>
@@ -51,70 +51,69 @@ const IndexPage = () => {
             </Grid>
           </Container>
         </Grid>
-      </PublicHeader>
-      <Container component="div" maxWidth="lg">
-        <div className={classes.body1Wrapper}>
+      }
+    >
+      <div className={classes.body1Wrapper}>
+        <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
+        <div>
+          <Typography variant="h3" display="inline" className={classes.body1Header}>
+            Who we are?
+          </Typography>
+        </div>
+        <Typography className={classes.description}>
+          Matchii is a selection tool platform aimed at building relations at the workplace between
+          employees and employers in the culinary industry. From a restaurant front, it is screening
+          and selecting possible candidates for junior jobs at restaurants, including back and front
+          house. From an applicant’s front, it is simply creating and filling an application.
+          Collectively, our unique matching algorithm tests all candidates in the platform
+          automatically that fundamentally benefits in terms of organisation of application as well
+          as potentially mitigating the time taken per application.
+          <br />
+          <br />
+          Our first release will be in January 2021. Initially, Matchii will focus on junior
+          positions* that will require between 0 to up to 3 years of experience. Initially we will
+          aim to position students and recent graduates, however in later versions we will be
+          available for all positions and experience level at restaurants.
+        </Typography>
+      </div>
+      <BackgroundImage fluid={body2Image} className={classes.body2Image} critical>
+        <Container component="div" maxWidth="lg">
           <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
-          <div>
-            <Typography variant="h3" display="inline" className={classes.body1Header}>
-              Who we are?
+          <div className={classes.body2HeaderWrapper}>
+            <Typography variant="h3" display="inline" className={classes.body2Header}>
+              Why choose us?
             </Typography>
           </div>
-          <Typography className={classes.description}>
-            Matchii is a selection tool platform aimed at building relations at the workplace
-            between employees and employers in the culinary industry. From a restaurant front, it is
-            screening and selecting possible candidates for junior jobs at restaurants, including
-            back and front house. From an applicant’s front, it is simply creating and filling an
-            application. Collectively, our unique matching algorithm tests all candidates in the
-            platform automatically that fundamentally benefits in terms of organisation of
-            application as well as potentially mitigating the time taken per application.
-            <br />
-            <br />
-            Our first release will be in January 2021. Initially, Matchii will focus on junior
-            positions* that will require between 0 to up to 3 years of experience. Initially we will
-            aim to position students and recent graduates, however in later versions we will be
-            available for all positions and experience level at restaurants.
-          </Typography>
-        </div>
-        <BackgroundImage fluid={body2Image} className={classes.body2Image} critical>
-          <Container component="div" maxWidth="lg">
-            <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
-            <div className={classes.body2HeaderWrapper}>
-              <Typography variant="h3" display="inline" className={classes.body2Header}>
-                Why choose us?
-              </Typography>
-            </div>
-            <Grid container spacing={3}>
-              <BoxContent
-                number="01"
-                header="Time Saving"
-                content="Simply create your profile and let our algorithm match you to all available and relevant positions!"
-              />
-              <BoxContent
-                number="02"
-                header="Cost Saving"
-                content="A more advanced match implies lower time and money spent on selection processes"
-              />
-              <BoxContent
-                number="03"
-                header="Satisfaction"
-                content="A match according to similarities in expectations for both parties creates a better work environment!"
-              />
-            </Grid>
-          </Container>
-        </BackgroundImage>
-        <div className={classes.body3Wrapper}>
-          <Typography variant="subtitle1">CONNECT WITH US</Typography>
-          <Typography variant="h3" display="inline" className={classes.body3Header}>
-            Keep in touch with us.
-          </Typography>
-          <Button variant="contained" color="primary" className={classes.actionButton}>
-            Contact us
-          </Button>
-        </div>
-      </Container>
-      <Footer />
-    </>
+          <Grid container spacing={3}>
+            <BoxContent
+              number="01"
+              header="Time Saving"
+              content="Simply create your profile and let our algorithm match you to all available and relevant positions!"
+            />
+            <BoxContent
+              number="02"
+              header="Cost Saving"
+              content="A more advanced match implies lower time and money spent on selection processes"
+            />
+            <BoxContent
+              number="03"
+              header="Satisfaction"
+              content="A match according to similarities in expectations for both parties creates a better work environment!"
+            />
+          </Grid>
+        </Container>
+      </BackgroundImage>
+      <div className={classes.body3Wrapper}>
+        <Typography variant="subtitle1">CONNECT WITH US</Typography>
+        <Typography variant="h3" display="inline" className={classes.body3Header}>
+          Keep in touch with us.
+        </Typography>
+        <Button variant="contained" color="primary" className={classes.actionButton}>
+          Contact us
+        </Button>
+      </div>
+      <div className={classes.body4Wrapper}></div>
+    </PublicLayout>
   );
 };
 
@@ -138,18 +137,6 @@ const BoxContent: React.FC<any> = ({ number, header, content }) => {
     </Grid>
   );
 };
-
-const halfWidthBorder = (borderColor: string) => ({
-  position: "relative" as const,
-  "&::after": {
-    position: "absolute" as const,
-    left: 0,
-    bottom: -4,
-    width: "50%",
-    borderTop: `6px solid ${borderColor}`,
-    content: "''"
-  }
-});
 
 const noBackgroundWrapper = {
   minHeight: 500,
@@ -193,7 +180,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   body1Wrapper: {
     ...noBackgroundWrapper
   },
-  body1Header: halfWidthBorder(theme.palette.primary.main),
+  body1Header: headerBottomBorder(theme.palette.primary.main),
   description: {
     marginTop: theme.spacing(5)
   },
@@ -204,10 +191,13 @@ const useStyles = makeStyles((theme: Theme) => ({
     padding: theme.spacing(6, 0)
   },
   body2HeaderWrapper: {
-    marginBottom: theme.spacing(8)
+    marginBottom: theme.spacing(8),
+    [theme.breakpoints.down("md")]: {
+      marginBottom: theme.spacing(6)
+    }
   },
   body2Header: {
-    ...halfWidthBorder("#fff")
+    ...headerBottomBorder("#fff")
   },
   boxContentWrapper: {
     position: "relative"
@@ -234,6 +224,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   body3Header: {
     margin: theme.spacing(0.5, 0, 1)
+  },
+  body4Wrapper: {
+    ...FULL_SCREEN_WIDTH
   }
 }));
 

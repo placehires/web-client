@@ -11,3 +11,14 @@ export const FULL_SCREEN_WIDTH = {
   width: "100vw",
   marginLeft: "calc(-50vw + 50%)"
 };
+export const headerBottomBorder = (borderColor: string) => ({
+  position: "relative" as const,
+  "&::after": {
+    position: "absolute" as const,
+    left: 0,
+    bottom: -4,
+    width: 96,
+    borderTop: `6px solid ${borderColor}`,
+    content: "''"
+  }
+});
