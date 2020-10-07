@@ -28,11 +28,11 @@ const OPTIONS = [
   },
   {
     name: "For Restaurants",
-    to: "/for-restaurants"
+    to: "/restaurants"
   },
   {
     name: "For Applicants",
-    to: "/for-applicants"
+    to: "/applicants"
   }
 ];
 
@@ -113,11 +113,19 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
   return (
     <>
-      <AppBar position="static" color="inherit">
+      <AppBar position="static" color="inherit" className={classes.appBar}>
         {props.fluidImage ? (
           <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
             {mainHeaderSection}
-            {props.children}
+            {props.pageTitleOnBackground ? (
+              <div className={classes.pageTitleWrapper}>
+                <Typography variant="h2" className={classes.pageTitle}>
+                  {props.pageTitleOnBackground}
+                </Typography>
+              </div>
+            ) : (
+              props.children
+            )}
           </BackgroundImage>
         ) : (
           mainHeaderSection
@@ -146,14 +154,18 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 };
 
 const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
+  appBar: (props) => ({
+    color: props.fluidImage ? "#fff" : props.color
+  }),
   background: (props) => ({
-    height: props.backgroundHeight || 500
+    height: props.backgroundHeight || 500,
+    display: "flex",
+    flexDirection: "column"
   }),
-  container: (props) => ({
+  container: {
     padding: theme.spacing(0, LAYOUT_PADDING),
-    color: props.fluidImage ? "#fff" : props.color,
     fontWeight: 500
-  }),
+  },
   root: {
     display: "flex",
     alignItems: "flex-end"
@@ -193,6 +205,16 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   },
   signUp: {
     margin: theme.spacing(0, 2)
+  },
+  pageTitleWrapper: {
+    height: "100%",
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  pageTitle: {
+    marginTop: theme.spacing(-2)
   }
 }));
 

@@ -17,11 +17,11 @@ const LINKS = [
   },
   {
     name: "For Restaurants",
-    to: "/for-restaurants"
+    to: "/restaurants"
   },
   {
     name: "For Applicants",
-    to: "/for-applicants"
+    to: "/applicants"
   },
   {
     name: "Contact Us",

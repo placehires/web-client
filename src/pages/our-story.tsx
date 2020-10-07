@@ -1,5 +1,5 @@
 import React from "react";
-import { graphql, Link, useStaticQuery } from "gatsby";
+import { graphql, useStaticQuery } from "gatsby";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -16,25 +16,13 @@ const OurStory = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
 
-  return <PublicLayout headerImage={headerImage}>wa</PublicLayout>;
+  return (
+    <PublicLayout headerImage={headerImage} headerPageTitle="Our Story">
+      wa
+    </PublicLayout>
+  );
 };
 
-const noBackgroundWrapper = {
-  minHeight: 500,
-  padding: "32px 0",
-  display: "flex",
-  flexDirection: "column" as const,
-  justifyContent: "center"
-};
-
-const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    display: "flex",
-    flexFlow: "column",
-    position: "fixed",
-    width: "100%",
-    height: "100%"
-  }
-}));
+const useStyles = makeStyles((theme: Theme) => ({}));
 
 export default OurStory;

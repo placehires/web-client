@@ -10,13 +10,19 @@ type PublicLayoutProps = {
   headerImage?: IFluidObject;
   headerContent?: React.ReactNode;
   headerColor?: string;
+  headerPageTitle?: string;
 };
 
-const PublicLayout: React.FC<PublicLayoutProps> = ({ children, headerImage, headerContent }) => {
+const PublicLayout: React.FC<PublicLayoutProps> = ({
+  children,
+  headerImage,
+  headerContent,
+  headerPageTitle
+}) => {
   return (
     <div>
       <SEO />
-      <PublicHeader fluidImage={headerImage} backgroundHeight={500} color="#fff">
+      <PublicHeader fluidImage={headerImage} pageTitleOnBackground={headerPageTitle}>
         {headerContent}
       </PublicHeader>
       <Container component="div" maxWidth="lg">

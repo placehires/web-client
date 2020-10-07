@@ -147,13 +147,6 @@ const noBackgroundWrapper = {
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    display: "flex",
-    flexFlow: "column",
-    position: "fixed",
-    width: "100%",
-    height: "100%"
-  },
   main: {
     color: "#fff",
     height: "100%",

@@ -1,8 +1,8 @@
-export const PRIVATE_HOME = "/app/dashboard";
-
 export const APPLICANT_ROLE = "applicant";
 
 export const RECRUITER_ROLE = "recruiter";
+
+export const PRIVATE_HOME = "/app/dashboard";
 
 export const COMPANY_SIZE_OPTIONS = [
   {
