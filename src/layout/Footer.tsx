@@ -86,6 +86,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
     backgroundImage: `url(${footerImg})`,
     backgroundSize: "cover",
+    backgroundPositionX: "center",
     color: "#fff",
     padding: theme.spacing(6)
   },
