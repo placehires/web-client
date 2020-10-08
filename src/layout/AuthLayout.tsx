@@ -1,5 +1,5 @@
 import React from "react";
-import BackgroundImage from "gatsby-background-image";
+import BackgroundImage from "../components/BackgroundImage";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
@@ -19,7 +19,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage }) => {
     <div className={classes.outer}>
       <Header hideXl />
       <Grid container component="main" className={classes.root}>
-        <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} critical />
+        <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} loading="eager" />
         <Grid
           item
           xs={12}

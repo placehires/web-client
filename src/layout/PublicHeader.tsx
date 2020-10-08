@@ -1,6 +1,6 @@
 import React from "react";
 import { Link as GLink } from "gatsby";
-import BackgroundImage, { IFluidObject } from "gatsby-background-image";
+import { FluidObject } from "gatsby-image";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   Typography,
@@ -20,6 +20,7 @@ import {
 import { ChevronLeft, Menu } from "@material-ui/icons";
 import SiteTitle from "./SiteTitle";
 import { LAYOUT_PADDING } from "../styles/variables";
+import BackgroundImage from "../components/BackgroundImage";
 
 const OPTIONS = [
   {
@@ -37,7 +38,7 @@ const OPTIONS = [
 ];
 
 type PublicHeaderProps = {
-  fluidImage?: IFluidObject;
+  fluidImage?: FluidObject;
   backgroundHeight?: number;
   color?: string;
   children?: React.ReactNode;
@@ -116,7 +117,12 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <AppBar position="static" color="inherit" className={classes.appBar}>
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
-            <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
+            <BackgroundImage
+              fluid={props.fluidImage}
+              loading="eager"
+              contentClassName={classes.backgroundContent}
+              fullHeight
+            >
               {mainHeaderSection}
               {props.pageTitleOnBackground ? (
                 <div className={classes.pageTitleWrapper}>
@@ -174,10 +180,10 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
       opacity: 0.33
     }
   }),
-  background: {
-    height: "100%",
+  backgroundContent: {
     display: "flex",
-    flexDirection: "column"
+    flexDirection: "column",
+    height: "100%"
   },
   container: {
     padding: theme.spacing(0, LAYOUT_PADDING),

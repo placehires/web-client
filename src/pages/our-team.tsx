@@ -5,7 +5,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import ourTeamPic from "../images/ourTeam.jpg";
 import defaultProfile from "../images/defaultProfilePic.jpg";
 import Header from "../layout/Header";
-import BackgroundImage from "gatsby-background-image";
+import BackgroundImage from "../components/BackgroundImage";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -22,7 +22,7 @@ const OurTeamPage = () => {
   return (
     <>
       <Header />
-      <BackgroundImage fluid={fluidImage} critical style={{ height: 400 }}>
+      <BackgroundImage fluid={fluidImage} loading="eager" style={{ height: 400 }}>
         <Container maxWidth="lg">
           {/*<Typography className={classes.overlay}>Powered by People</Typography>*/}
         </Container>

@@ -1,13 +1,13 @@
 import React from "react";
-import Container from "@material-ui/core/Container";
+import { FluidObject } from "gatsby-image";
+import { Container } from "@material-ui/core";
 import SEO from "./SEO";
 import PublicHeader from "./PublicHeader";
-import { IFluidObject } from "gatsby-background-image";
 import Footer from "./Footer";
 
 type PublicLayoutProps = {
   children: React.ReactNode;
-  headerImage?: IFluidObject;
+  headerImage?: FluidObject;
   headerContent?: React.ReactNode;
   headerColor?: string;
   headerPageTitle?: string;

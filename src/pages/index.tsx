@@ -1,10 +1,10 @@
 import React from "react";
 import { graphql, Link, useStaticQuery } from "gatsby";
-import BackgroundImage from "gatsby-background-image";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button, Grid, Container } from "@material-ui/core";
 import { FULL_SCREEN_WIDTH, TEXT_CAPITALIZE, headerBottomBorder } from "../styles/variables";
 import PublicLayout from "../layout/PublicLayout";
+import BackgroundImage from "../components/BackgroundImage";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -76,7 +76,12 @@ const IndexPage = () => {
           available for all positions and experience level at restaurants.
         </Typography>
       </div>
-      <BackgroundImage fluid={body2Image} className={classes.body2Image} critical>
+      <BackgroundImage
+        fluid={body2Image}
+        className={classes.body2Image}
+        loading="eager"
+        contentClassName={classes.body2ImageContent}
+      >
         <Container component="div" maxWidth="lg">
           <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
           <div className={classes.body2HeaderWrapper}>
@@ -180,7 +185,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   body2Image: {
     ...FULL_SCREEN_WIDTH,
     minHeight: 500,
-    color: "#fff",
+    color: "#fff"
+  },
+  body2ImageContent: {
     padding: theme.spacing(6, 0)
   },
   body2HeaderWrapper: {
