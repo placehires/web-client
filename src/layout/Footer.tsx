@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
       <Container component="div" maxWidth="lg">
         <Grid container>
           <Grid item md={5}>
-            <Img fixed={logoFixed} alt="Matchii" critical />
+            <Img fixed={logoFixed} alt="Matchii" loading="eager" />
             <Typography variant="body2">
               Matchii is a selection tool platform aimed at building relations at the workplace
               between employees and employers in the culinary industry. From a restaurant front, it

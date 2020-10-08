@@ -115,18 +115,20 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
     <>
       <AppBar position="static" color="inherit" className={classes.appBar}>
         {props.fluidImage ? (
-          <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
-            {mainHeaderSection}
-            {props.pageTitleOnBackground ? (
-              <div className={classes.pageTitleWrapper}>
-                <Typography variant="h2" className={classes.pageTitle}>
-                  {props.pageTitleOnBackground}
-                </Typography>
-              </div>
-            ) : (
-              props.children
-            )}
-          </BackgroundImage>
+          <div className={classes.backgroundWrapper}>
+            <BackgroundImage fluid={props.fluidImage} critical className={classes.background}>
+              {mainHeaderSection}
+              {props.pageTitleOnBackground ? (
+                <div className={classes.pageTitleWrapper}>
+                  <Typography variant="h2" className={classes.pageTitle}>
+                    {props.pageTitleOnBackground}
+                  </Typography>
+                </div>
+              ) : (
+                props.children
+              )}
+            </BackgroundImage>
+          </div>
         ) : (
           mainHeaderSection
         )}
@@ -157,11 +159,26 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   appBar: (props) => ({
     color: props.fluidImage ? "#fff" : props.color
   }),
-  background: (props) => ({
+  backgroundWrapper: (props) => ({
     height: props.backgroundHeight || 500,
+    backgroundColor: "black",
+    position: "relative",
+    "&::before": {
+      content: "''",
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%",
+      backgroundColor: theme.palette.primary.main,
+      opacity: 0.33
+    }
+  }),
+  background: {
+    height: "100%",
     display: "flex",
     flexDirection: "column"
-  }),
+  },
   container: {
     padding: theme.spacing(0, LAYOUT_PADDING),
     fontWeight: 500

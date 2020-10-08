@@ -34,7 +34,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
 
   return (
     <GLink to={signedIn ? PRIVATE_HOME : "/"} className={classes.title}>
-      <Img fixed={logoFixed} alt={siteTitle} critical />
+      <Img fixed={logoFixed} alt={siteTitle} loading="eager" />
     </GLink>
     // <Typography
     //   variant="h6"
