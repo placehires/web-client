@@ -3,7 +3,6 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import footerImg from "../images/footer.png";
 import { Container, Grid, Typography } from "@material-ui/core";
 import { graphql, Link as GLink, Link, useStaticQuery } from "gatsby";
-import logo from "../images/logo.png";
 import Img from "gatsby-image";
 
 const LINKS = [
@@ -33,7 +32,7 @@ const LOGO_QUERY = graphql`
   query {
     file(relativePath: { eq: "logo.png" }) {
       childImageSharp {
-        fixed(width: 35, height: 40) {
+        fixed(width: 35, height: 40, quality: 100) {
           ...GatsbyImageSharpFixed
         }
       }
@@ -50,7 +49,7 @@ const Footer: React.FC = () => {
       <Container component="div" maxWidth="lg">
         <Grid container>
           <Grid item md={5}>
-            <Img fixed={logoFixed} alt="Matchii" loading="eager" />
+            <Img fixed={logoFixed} loading="eager" fadeIn={false} alt="" />
             <Typography variant="body2">
               Matchii is a selection tool platform aimed at building relations at the workplace
               between employees and employers in the culinary industry. From a restaurant front, it
