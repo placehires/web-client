@@ -62,15 +62,6 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <Container maxWidth="lg" className={classes.container}>
         <Grid container justify="space-between" alignItems="center">
           <Grid item className={classes.title}>
-            <IconButton
-              color="inherit"
-              onClick={handleDrawerOpen}
-              edge="start"
-              size="medium"
-              className={classes.menuButton}
-            >
-              <Menu />
-            </IconButton>
             <SiteTitle />
           </Grid>
 
@@ -106,6 +97,15 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             <Button variant="contained" color="primary" component={GLink} to="/login">
               Sign In
             </Button>
+            <IconButton
+              color="inherit"
+              onClick={handleDrawerOpen}
+              edge="start"
+              size="medium"
+              className={classes.menuButton}
+            >
+              <Menu />
+            </IconButton>
           </Grid>
         </Grid>
       </Container>
@@ -196,7 +196,8 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   menuButton: {
     [theme.breakpoints.up("md")]: {
       display: "none"
-    }
+    },
+    marginLeft: theme.spacing(2)
   },
   title: {
     display: "flex",
@@ -216,7 +217,7 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
   },
   rightLinks: {
     display: "flex",
-    alignItems: "flex-end",
+    alignItems: "center",
     justifyContent: "flex-end"
   },
   drawerHeader: {

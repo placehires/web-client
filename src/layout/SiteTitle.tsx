@@ -1,7 +1,7 @@
 import React from "react";
 import Img from "gatsby-image";
 import { graphql, Link as GLink, useStaticQuery } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import { PRIVATE_HOME } from "../utils/constants";
 
 const LOGO_QUERY = graphql`
@@ -11,11 +11,6 @@ const LOGO_QUERY = graphql`
         fixed(width: 35, height: 40, quality: 100) {
           ...GatsbyImageSharpFixed
         }
-      }
-    }
-    site {
-      siteMetadata {
-        title
       }
     }
   }
@@ -29,30 +24,19 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
   const classes = useStyles();
   const queryResult = useStaticQuery(LOGO_QUERY);
   const logoFixed = queryResult.file.childImageSharp.fixed;
-  const siteTitle = queryResult.site.siteMetadata.title;
 
   return (
     <GLink to={signedIn ? PRIVATE_HOME : "/"} className={classes.title}>
       <Img fixed={logoFixed} loading="eager" fadeIn={false} alt="" />
     </GLink>
-    // <Typography
-    //   variant="h6"
-    //   className={classes.title}
-    //   component={GLink}
-    //   to={signedIn ? PRIVATE_HOME : "/"}
-    //   color="inherit"
-    //   noWrap
-    // >
-    //   {siteTitle}
-    // </Typography>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles(() => ({
   title: {
-    fontSize: "1 rem",
     textDecoration: "none",
     marginTop: -10
   }
 }));
+
 export default SiteTitle;

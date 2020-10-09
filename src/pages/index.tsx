@@ -2,9 +2,15 @@ import React from "react";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography, Button, Grid, Container } from "@material-ui/core";
-import { FULL_SCREEN_WIDTH, TEXT_CAPITALIZE, headerBottomBorder } from "../styles/variables";
+import {
+  FULL_SCREEN_WIDTH,
+  TEXT_CAPITALIZE,
+  headerBottomBorder,
+  noBackgroundWrapper
+} from "../styles/variables";
 import PublicLayout from "../layout/PublicLayout";
 import BackgroundImage from "../components/BackgroundImage";
+import PublicInfoSection from "../components/PublicInfoSection";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -53,29 +59,24 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <div className={classes.body1Wrapper}>
-        <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
-        <div>
-          <Typography variant="h3" display="inline" className={classes.body1Header}>
-            Who we are?
-          </Typography>
-        </div>
-        <Typography className={classes.description}>
-          Matchii is a selection tool platform aimed at building relations at the workplace between
-          employees and employers in the culinary industry. From a restaurant front, it is screening
-          and selecting possible candidates for junior jobs at restaurants, including back and front
-          house. From an applicant’s front, it is simply creating and filling an application.
-          Collectively, our unique matching algorithm tests all candidates in the platform
-          automatically that fundamentally benefits in terms of organisation of application as well
-          as potentially mitigating the time taken per application.
-          <br />
-          <br />
-          Our first release will be in January 2021. Initially, Matchii will focus on junior
-          positions* that will require between 0 to up to 3 years of experience. Initially we will
-          aim to position students and recent graduates, however in later versions we will be
-          available for all positions and experience level at restaurants.
-        </Typography>
-      </div>
+      <PublicInfoSection
+        subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION."
+        header="Who we are?"
+      >
+        Matchii is a selection tool platform aimed at building relations at the workplace between
+        employees and employers in the culinary industry. From a restaurant front, it is screening
+        and selecting possible candidates for junior jobs at restaurants, including back and front
+        house. From an applicant’s front, it is simply creating and filling an application.
+        Collectively, our unique matching algorithm tests all candidates in the platform
+        automatically that fundamentally benefits in terms of organisation of application as well as
+        potentially mitigating the time taken per application.
+        <br />
+        <br />
+        Our first release will be in January 2021. Initially, Matchii will focus on junior
+        positions* that will require between 0 to up to 3 years of experience. Initially we will aim
+        to position students and recent graduates, however in later versions we will be available
+        for all positions and experience level at restaurants.
+      </PublicInfoSection>
       <BackgroundImage
         fluid={body2Image}
         className={classes.body2Image}
@@ -83,7 +84,7 @@ const IndexPage = () => {
         contentClassName={classes.body2ImageContent}
       >
         <Container component="div" maxWidth="lg">
-          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE, SATISFACTION.</Typography>
+          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE. SATISFACTION.</Typography>
           <div className={classes.body2HeaderWrapper}>
             <Typography variant="h3" display="inline" className={classes.body2Header}>
               Why choose us?
@@ -143,14 +144,6 @@ const BoxContent: React.FC<any> = ({ number, header, content }) => {
   );
 };
 
-const noBackgroundWrapper = {
-  minHeight: 500,
-  padding: "32px 0",
-  display: "flex",
-  flexDirection: "column" as const,
-  justifyContent: "center"
-};
-
 const useStyles = makeStyles((theme: Theme) => ({
   main: {
     color: "#fff",
@@ -176,7 +169,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     ...TEXT_CAPITALIZE
   },
   body1Wrapper: {
-    ...noBackgroundWrapper
+    ...noBackgroundWrapper()
   },
   body1Header: headerBottomBorder(theme.palette.primary.main),
   description: {
@@ -219,7 +212,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginRight: theme.spacing(2)
   },
   body3Wrapper: {
-    ...noBackgroundWrapper,
+    ...noBackgroundWrapper(),
     alignItems: "center"
   },
   body3Header: {
