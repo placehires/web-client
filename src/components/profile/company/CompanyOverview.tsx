@@ -1,13 +1,14 @@
-import React, { useState } from "react";
-import Typography from "@material-ui/core/Typography";
-import { Theme, Grid } from "@material-ui/core";
+import { Grid, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
+import Typography from "@material-ui/core/Typography";
+import React, { useState } from "react";
+
+import { Company } from "../../../generated/graphqlTypes";
+import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
+import { validatedLink } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import CompanyOverviewModal from "./CompanyOverviewModal";
-import { validatedLink } from "../../../utils/utils";
-import { Company } from "../../../generated/graphqlTypes";
 
 type CompanyOverviewProps = {
   overviewInfo: Company;

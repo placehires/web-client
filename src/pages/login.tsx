@@ -1,8 +1,9 @@
-import React from "react";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
-import { Button, Box, Typography, Avatar } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Avatar, Box, Button, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import { Link as GLink, graphql, useStaticQuery } from "gatsby";
+import React from "react";
+
 import LoginForm from "../components/auth/LoginForm";
 import OAuthOptions from "../components/auth/OAuthOptions";
 import AuthLayout from "../layout/AuthLayout";

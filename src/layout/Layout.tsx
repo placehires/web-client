@@ -1,11 +1,12 @@
-import React from "react";
 import Container from "@material-ui/core/Container";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Header from "./Header";
-import SEO from "./SEO";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import classNames from "classnames";
+import React from "react";
+
 import useGlobalContext from "../hooks/useGlobalContext";
 import { LAYOUT_PADDING } from "../styles/variables";
-import classNames from "classnames";
+import Header from "./Header";
+import SEO from "./SEO";
 
 type LayoutProps = {
   children: React.ReactNode;

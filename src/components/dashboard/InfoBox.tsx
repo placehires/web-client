@@ -1,9 +1,10 @@
-import React from "react";
-import BoxLayout from "../BoxLayout";
 import { Hidden, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../styles/variables";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { BusinessCenter, RecordVoiceOver } from "@material-ui/icons";
+import React from "react";
+
+import { LAYOUT_PADDING } from "../../styles/variables";
+import BoxLayout from "../BoxLayout";
 
 type InfoBoxProps = {
   type: string;

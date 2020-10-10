@@ -1,4 +1,5 @@
 import gql from "graphql-tag";
+
 import { COMPANY_FIELDS } from "../fragments";
 
 export const COMPANY = gql`

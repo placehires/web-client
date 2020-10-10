@@ -1,11 +1,12 @@
-import React, { useEffect } from "react";
-import { graphql, navigate, useStaticQuery } from "gatsby";
-import { Avatar, Tabs, Tab } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Avatar, Tab, Tabs } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
-import TabPanel from "../../components/TabPanel";
-import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
+import { graphql, navigate, useStaticQuery } from "gatsby";
+import React, { useEffect } from "react";
+
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
+import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
+import TabPanel from "../../components/TabPanel";
 import AuthLayout from "../../layout/AuthLayout";
 import { auth } from "../../services/firebaseService";
 

@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { ExecutionResult } from "graphql";
-import { Typography, IconButton, Theme } from "@material-ui/core";
+import { IconButton, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
+import { ExecutionResult } from "graphql";
+import React, { useEffect, useState } from "react";
+
 import ItemOperationDialog from "./ItemOperationDialog";
 
 type SkillsEditModalProps = {

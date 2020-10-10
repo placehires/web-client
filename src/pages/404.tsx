@@ -1,7 +1,7 @@
 import React from "react";
 
-import Layout from "../layout/Layout";
 import NotFoundComponent from "../components/NotFoundComponent";
+import Layout from "../layout/Layout";
 
 const NotFoundPage = () => (
   <Layout noBodyStyle fullHeight>

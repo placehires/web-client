@@ -1,6 +1,7 @@
-import React, { Component } from "react";
-import GlobalContext, { GlobalState } from "../contexts/GlobalContext";
 import { RouteComponentProps } from "@reach/router";
+import React, { Component } from "react";
+
+import GlobalContext, { GlobalState } from "../contexts/GlobalContext";
 
 const withGlobalContextProvider = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>

@@ -1,5 +1,17 @@
-import React, { useState, useEffect } from "react";
 import { useQuery } from "@apollo/react-hooks";
+import { Avatar, Card, Hidden, IconButton, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import {
+  AssignmentTurnedInOutlined,
+  DateRange,
+  EventAvailable,
+  LocationOn,
+  Mood,
+  Schedule
+} from "@material-ui/icons";
+import { RouteComponentProps } from "@reach/router";
+import React, { useEffect, useState } from "react";
+
 import {
   APPLICANT_APPLICATIONS,
   RECRUITER_APPLICATIONS_BY_STATUS
@@ -10,20 +22,9 @@ import {
   Application,
   RecruiterApplicationsByStatusQuery
 } from "../generated/graphqlTypes";
-import { RouteComponentProps } from "@reach/router";
-import { Typography, Card, Avatar, IconButton, Hidden } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import {
-  DateRange,
-  Schedule,
-  LocationOn,
-  EventAvailable,
-  Mood,
-  AssignmentTurnedInOutlined
-} from "@material-ui/icons";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { LAYOUT_PADDING } from "../styles/variables";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../utils/constants";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 

@@ -1,4 +1,5 @@
 import gql from "graphql-tag";
+
 import { JOB_FIELDS } from "../fragments";
 
 export const JOB_BASIC = gql`

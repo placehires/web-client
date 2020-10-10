@@ -1,9 +1,10 @@
-import React from "react";
 import { Theme } from "@material-ui/core";
 import DialogActions from "@material-ui/core/DialogActions";
 import { makeStyles } from "@material-ui/core/styles";
-import LoadingButton from "./LoadingButton";
 import classNames from "classnames";
+import React from "react";
+
+import LoadingButton from "./LoadingButton";
 
 type DialogSaveDeleteActionsProps = {
   className?: string;

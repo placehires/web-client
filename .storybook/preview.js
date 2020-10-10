@@ -1,8 +1,9 @@
-import React from "react";
-import { addDecorator, configure } from "@storybook/react";
 import CssBaseline from "@material-ui/core/CssBaseline";
 import { MuiThemeProvider } from "@material-ui/core/styles";
 import { StylesProvider } from "@material-ui/styles";
+import { addDecorator, configure } from "@storybook/react";
+import React from "react";
+
 import theme from "../src/theme";
 
 const StylesDecorator = (storyFn) => (

@@ -1,19 +1,20 @@
-import ws from "ws";
-import { ApolloClient } from "apollo-client";
 import { InMemoryCache } from "apollo-cache-inmemory";
+import { ApolloClient } from "apollo-client";
+import { ApolloLink, Observable, Operation, split } from "apollo-link";
 import { onError } from "apollo-link-error";
-import { ApolloLink, Observable, split, Operation } from "apollo-link";
+import { WebSocketLink } from "apollo-link-ws";
 import { createUploadLink } from "apollo-upload-client";
+import { getMainDefinition } from "apollo-utilities";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
-import { WebSocketLink } from "apollo-link-ws";
 import { SubscriptionClient } from "subscriptions-transport-ws";
-import { getMainDefinition } from "apollo-utilities";
-import { getUserToken, logout } from "../services/authService";
-import { alertError, alertAction } from "../services/notificationService";
-import { inBrowser } from "../utils/utils";
-import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
+import ws from "ws";
 import { ZenObservable } from "zen-observable-ts";
+
+import { getUserToken, logout } from "../services/authService";
+import { alertAction, alertError } from "../services/notificationService";
+import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
+import { inBrowser } from "../utils/utils";
 
 // setting token in the header on each request
 const request = async (operation: Operation) => {

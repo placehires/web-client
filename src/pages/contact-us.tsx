@@ -1,6 +1,7 @@
-import React from "react";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import React from "react";
+
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`

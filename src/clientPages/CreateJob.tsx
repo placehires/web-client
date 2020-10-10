@@ -1,8 +1,9 @@
-import React from "react";
 import { RouteComponentProps } from "@reach/router";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import NotFoundComponent from "../components/NotFoundComponent";
+import React from "react";
+
 import CreateJobForm from "../components/jobs/CreateJobForm";
+import NotFoundComponent from "../components/NotFoundComponent";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { RECRUITER_ROLE } from "../utils/constants";
 
 const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {

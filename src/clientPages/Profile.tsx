@@ -1,17 +1,18 @@
-import React from "react";
+import { useQuery } from "@apollo/react-hooks";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
-import { useQuery } from "@apollo/react-hooks";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
-import { RECRUITER_WITHOUT_COMPANY } from "../apollo/operations/recruiterOperations";
+import React from "react";
+
 import { APPLICANT } from "../apollo/operations/applicantOperations";
+import { RECRUITER_WITHOUT_COMPANY } from "../apollo/operations/recruiterOperations";
+import LayoutStyle from "../components/LayoutStyle";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
-import LayoutStyle from "../components/LayoutStyle";
+import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
+import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
 import { ApplicantQuery } from "../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
   uid?: string;

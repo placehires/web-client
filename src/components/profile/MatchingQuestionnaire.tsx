@@ -1,6 +1,7 @@
-import React from "react";
-import { Card, CardHeader, CardContent, Button, Typography, Theme } from "@material-ui/core";
+import { Button, Card, CardContent, CardHeader, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
+import React from "react";
+
 import CircularProgressWithLabel from "../CircularProgressWithLabel";
 
 interface MatchingQuestionnaireProps {

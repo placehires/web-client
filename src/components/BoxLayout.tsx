@@ -1,6 +1,7 @@
+import { Container, Paper } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Paper, Container } from "@material-ui/core";
+
 import { BOX_BACKGROUND_COLOR, BOX_SHADOW } from "../styles/variables";
 
 type BoxLayoutProps = {

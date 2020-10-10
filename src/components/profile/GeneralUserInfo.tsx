@@ -1,17 +1,18 @@
-import React, { useState } from "react";
-import { Typography, Theme, Grid } from "@material-ui/core";
+import { Grid, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import BoxLayout from "../BoxLayout";
-import ThemeImage from "../ThemeImage";
-import HeaderWithActions from "../HeaderWithActions";
-import UserIntroModal from "./UserIntroModal";
-import UserAboutModal from "./UserAboutModal";
-import AvatarIntro from "./AvatarIntro";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { APPLICANT_ROLE } from "../../utils/constants";
-import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import SchoolIcon from "@material-ui/icons/School";
+import React, { useState } from "react";
+
+import { Applicant, Recruiter } from "../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
+import { APPLICANT_ROLE } from "../../utils/constants";
+import BoxLayout from "../BoxLayout";
+import HeaderWithActions from "../HeaderWithActions";
+import ThemeImage from "../ThemeImage";
+import AvatarIntro from "./AvatarIntro";
+import UserAboutModal from "./UserAboutModal";
+import UserIntroModal from "./UserIntroModal";
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;

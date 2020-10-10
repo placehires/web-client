@@ -1,11 +1,12 @@
-import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import Grid from "@material-ui/core/Grid";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
-import EmailPasswordForm from "./EmailPasswordForm";
-import LoadingButton from "../LoadingButton";
-import { isValidEmail, isValidPassword } from "../../utils/utils";
+import React, { useState } from "react";
+
 import { applicantSignUp, login } from "../../services/authService";
+import { isValidEmail, isValidPassword } from "../../utils/utils";
+import LoadingButton from "../LoadingButton";
+import EmailPasswordForm from "./EmailPasswordForm";
 import OAuthOptions from "./OAuthOptions";
 
 const ApplicantSignupForm = () => {

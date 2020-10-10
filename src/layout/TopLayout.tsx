@@ -1,16 +1,18 @@
-import React from "react";
-import Helmet from "react-helmet";
+import "react-notifications-component/dist/theme.css";
+
+import "../styles/global.css";
+
+import { ApolloProvider } from "@apollo/react-hooks";
+import MomentUtils from "@date-io/moment";
 import { ThemeProvider } from "@material-ui/core/styles";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
-import MomentUtils from "@date-io/moment";
-import { ApolloProvider } from "@apollo/react-hooks";
+import React from "react";
+import Helmet from "react-helmet";
 import ReactNotification from "react-notifications-component";
-import theme from "../theme";
+
 import client from "../apollo/client";
 import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
-import "react-notifications-component/dist/theme.css";
-import "../services/firebaseService";
-import "../styles/global.css";
+import theme from "../theme";
 
 type TopLayoutProps = {
   children: React.ReactNode;

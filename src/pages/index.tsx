@@ -1,16 +1,17 @@
+import { Button, Container, Grid, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link, graphql, useStaticQuery } from "gatsby";
 import React from "react";
-import { graphql, Link, useStaticQuery } from "gatsby";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Typography, Button, Grid, Container } from "@material-ui/core";
+
+import BackgroundImage from "../components/BackgroundImage";
+import InfoSection from "../components/public/InfoSection";
+import PublicLayout from "../layout/PublicLayout";
 import {
   FULL_SCREEN_WIDTH,
   TEXT_CAPITALIZE,
   headerBottomBorder,
   noBackgroundWrapper
 } from "../styles/variables";
-import PublicLayout from "../layout/PublicLayout";
-import BackgroundImage from "../components/BackgroundImage";
-import PublicInfoSection from "../components/PublicInfoSection";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -59,10 +60,7 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <PublicInfoSection
-        subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION."
-        header="Who we are?"
-      >
+      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who we are?">
         Matchii is a selection tool platform aimed at building relations at the workplace between
         employees and employers in the culinary industry. From a restaurant front, it is screening
         and selecting possible candidates for junior jobs at restaurants, including back and front
@@ -76,7 +74,7 @@ const IndexPage = () => {
         positions* that will require between 0 to up to 3 years of experience. Initially we will aim
         to position students and recent graduates, however in later versions we will be available
         for all positions and experience level at restaurants.
-      </PublicInfoSection>
+      </InfoSection>
       <BackgroundImage
         fluid={body2Image}
         className={classes.body2Image}
@@ -171,7 +169,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   body1Wrapper: {
     ...noBackgroundWrapper()
   },
-  body1Header: headerBottomBorder(theme.palette.primary.main),
+  body1Header: headerBottomBorder(theme),
   description: {
     marginTop: theme.spacing(5)
   },
@@ -190,7 +188,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     }
   },
   body2Header: {
-    ...headerBottomBorder("#fff")
+    ...headerBottomBorder(theme, { borderColor: "#fff" })
   },
   boxContentWrapper: {
     position: "relative"

@@ -1,7 +1,7 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
-import Img, { GatsbyImageProps } from "gatsby-image";
 import classNames from "classnames";
+import Img, { GatsbyImageProps } from "gatsby-image";
+import React from "react";
 
 interface BackgroundImageProps extends GatsbyImageProps {
   className?: string | object;

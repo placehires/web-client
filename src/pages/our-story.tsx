@@ -1,11 +1,13 @@
-import React from "react";
+import { Grid, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import React from "react";
+
+import InfoSection from "../components/public/InfoSection";
+import MiddleHeader from "../components/public/MiddleHeader";
 import PublicLayout from "../layout/PublicLayout";
-import { Grid, Typography } from "@material-ui/core";
 import { noBackgroundWrapper } from "../styles/variables";
-import PublicInfoSection from "../components/PublicInfoSection";
 
 const IMAGES_QUERY = graphql`
   query {
@@ -36,20 +38,18 @@ const OurStory = () => {
   return (
     <PublicLayout headerImage={headerImage} headerPageTitle="Our Story">
       <div className={classes.bodyWrapper}>
-        <Typography variant="h3" align="center">
-          ONCE UPON A TIME IT ALL BEGAN WITH…
-        </Typography>
+        <MiddleHeader
+          subHeader="Our Story"
+          header="ONCE UPON A TIME IT ALL BEGAN WITH…"
+          maxWidth={700}
+        />
         <Grid container className={classes.avatarsWrapper}>
           <AvatarItem fluid={imagesQueryResult.seb.childImageSharp.fluid} />
           <AvatarItem fluid={imagesQueryResult.dylan.childImageSharp.fluid} />
           <AvatarItem fluid={imagesQueryResult.mariana.childImageSharp.fluid} />
           <AvatarItem fluid={imagesQueryResult.hoang.childImageSharp.fluid} />
         </Grid>
-        <PublicInfoSection
-          subHeader="OUR IDEA"
-          header="How Matchii was born?"
-          headerBorderWidth={112}
-        >
+        <InfoSection subHeader="OUR IDEA" header="How Matchii was born?" headerBorderWidth={112}>
           Applying for jobs can be a very time consuming and taxiing process. After spending over 3
           months on applications and landing only a handful of interviews, I reflected on my job
           hunting experience. I questioned my abilities as a candidate and whether or not I was good
@@ -71,8 +71,8 @@ const OurStory = () => {
           was. Most people agreed that it was not enjoyable. We wanted a solution that would
           minimize the time spent to allow us to spend time on ourselves. That's how Matchii was
           born, a solution for job seekers by job seekers.
-        </PublicInfoSection>
-        <PublicInfoSection
+        </InfoSection>
+        <InfoSection
           subHeader="INDUSTRY"
           header="Why the restaurant industry?"
           headerBorderWidth={112}
@@ -103,7 +103,7 @@ const OurStory = () => {
           have tackled into the many problems employers face to curate a platform that fits just for
           you. A meaningful long term connection saves time and money required to consistently train
           new employees for your restaurant.
-        </PublicInfoSection>
+        </InfoSection>
       </div>
     </PublicLayout>
   );

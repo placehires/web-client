@@ -1,5 +1,6 @@
-import { useEffect } from "react";
 import { navigate } from "gatsby";
+import { useEffect } from "react";
+
 import { auth } from "../services/firebaseService";
 import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../utils/constants";
 

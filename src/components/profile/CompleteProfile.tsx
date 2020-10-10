@@ -1,19 +1,20 @@
-import React, { useState, useCallback } from "react";
-import { Typography, Theme, Box } from "@material-ui/core";
+import { Box, Theme, Typography } from "@material-ui/core";
+import { Button, Container, Grid } from "@material-ui/core";
+import LinearProgress from "@material-ui/core/LinearProgress";
 import { makeStyles, withStyles } from "@material-ui/core/styles";
-import BoxLayout from "../BoxLayout";
-import ThemeImage from "../ThemeImage";
-import HeaderWithActions from "../HeaderWithActions";
-import UserIntroModal from "./UserIntroModal";
-import UserAboutModal from "./UserAboutModal";
-import AvatarIntro from "./AvatarIntro";
+import DescriptionIcon from "@material-ui/icons/Description";
+import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
+import React, { useCallback, useState } from "react";
+
+import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { APPLICANT_ROLE } from "../../utils/constants";
-import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import { Grid, Button, Container } from "@material-ui/core";
-import LinearProgress from "@material-ui/core/LinearProgress";
-import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
-import DescriptionIcon from "@material-ui/icons/Description";
+import BoxLayout from "../BoxLayout";
+import HeaderWithActions from "../HeaderWithActions";
+import ThemeImage from "../ThemeImage";
+import AvatarIntro from "./AvatarIntro";
+import UserAboutModal from "./UserAboutModal";
+import UserIntroModal from "./UserIntroModal";
 
 interface CompleteProfileProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;

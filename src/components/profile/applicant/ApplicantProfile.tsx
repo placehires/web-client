@@ -1,20 +1,21 @@
-import React, { useState } from "react";
 import { useMutation } from "@apollo/react-hooks";
-import { Grid, Divider } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import GeneralUserInfo from "../GeneralUserInfo";
-import SkillsSection from "../../SkillsSection";
-import ExperiencesSection from "./ExperiencesSection";
+import { Divider, Grid } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React, { useState } from "react";
+
 import { UPDATE_APPLICANT_SKILLS } from "../../../apollo/operations/applicantOperations";
+import { AuthUser } from "../../../contexts/AuthUserContext";
 import {
   Applicant,
   UpdateApplicantSkillsMutation,
   UpdateApplicantSkillsMutationVariables
 } from "../../../generated/graphqlTypes";
-import { AuthUser } from "../../../contexts/AuthUserContext";
+import SkillsSection from "../../SkillsSection";
 import CompleteProfile from "../CompleteProfile";
+import GeneralUserInfo from "../GeneralUserInfo";
 import MatchingQuestionnaire from "../MatchingQuestionnaire";
 import EducationSection from "./EducationSection";
+import ExperiencesSection from "./ExperiencesSection";
 
 type ApplicantProfileProps = {
   uid: string;

@@ -1,6 +1,7 @@
-import React from "react";
 import { Avatar, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React from "react";
+
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../styles/variables";
 

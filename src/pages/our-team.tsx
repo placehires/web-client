@@ -1,11 +1,12 @@
-import React from "react";
+import { Container, Grid, Typography, useMediaQuery } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
-import { Typography, Grid, useMediaQuery, Container } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import ourTeamPic from "../images/ourTeam.jpg";
-import defaultProfile from "../images/defaultProfilePic.jpg";
-import Header from "../layout/Header";
+import React from "react";
+
 import BackgroundImage from "../components/BackgroundImage";
+import defaultProfile from "../images/defaultProfilePic.jpg";
+import ourTeamPic from "../images/ourTeam.jpg";
+import Header from "../layout/Header";
 
 const IMAGE_QUERY = graphql`
   query {

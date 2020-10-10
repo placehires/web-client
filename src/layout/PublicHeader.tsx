@@ -1,26 +1,26 @@
-import React from "react";
-import { Link as GLink } from "gatsby";
-import { FluidObject } from "gatsby-image";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
-  Typography,
-  Grid,
+  AppBar,
   Button,
-  Link,
+  Container,
   Drawer,
+  Grid,
+  IconButton,
+  Link,
   List,
   ListItem,
   ListItemText,
-  Divider,
-  IconButton,
-  AppBar,
   Toolbar,
-  Container
+  Typography
 } from "@material-ui/core";
-import { ChevronLeft, Menu } from "@material-ui/icons";
-import SiteTitle from "./SiteTitle";
-import { LAYOUT_PADDING } from "../styles/variables";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Menu } from "@material-ui/icons";
+import { Link as GLink } from "gatsby";
+import { FluidObject } from "gatsby-image";
+import React from "react";
+
 import BackgroundImage from "../components/BackgroundImage";
+import { LAYOUT_PADDING } from "../styles/variables";
+import SiteTitle from "./SiteTitle";
 
 const OPTIONS = [
   {
@@ -34,6 +34,14 @@ const OPTIONS = [
   {
     name: "For Applicants",
     to: "/applicants"
+  }
+];
+
+const DRAWER_OPTIONS = [
+  ...OPTIONS,
+  {
+    name: "Contact Us",
+    to: "/contact-us"
   }
 ];
 
@@ -140,15 +148,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         )}
       </AppBar>
 
-      <Drawer variant="persistent" anchor="left" open={open}>
-        <div className={classes.drawerHeader}>
-          <IconButton onClick={handleDrawerClose} size="medium">
-            <ChevronLeft />
-          </IconButton>
-        </div>
-        <Divider />
-        <List>
-          {OPTIONS.map((option) => (
+      <Drawer variant="temporary" anchor="right" open={open} onClose={handleDrawerClose}>
+        <List className={classes.list}>
+          {DRAWER_OPTIONS.map((option) => (
             <Link component={GLink} underline="none" to={option.to} key={option.to}>
               <ListItem button>
                 <ListItemText primary={option.name} />
@@ -220,12 +222,8 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
     alignItems: "center",
     justifyContent: "flex-end"
   },
-  drawerHeader: {
-    display: "flex",
-    justifyContent: "flex-end"
-  },
-  searchBar: {
-    width: "25%"
+  list: {
+    width: 250
   },
   signUp: {
     margin: theme.spacing(0, 2)

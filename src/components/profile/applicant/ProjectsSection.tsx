@@ -1,13 +1,14 @@
-import React, { useState } from "react";
-import { ExecutionResult } from "graphql";
-import Typography from "@material-ui/core/Typography";
 import Grid from "@material-ui/core/Grid";
+import Typography from "@material-ui/core/Typography";
+import { ExecutionResult } from "graphql";
+import React, { useState } from "react";
+
+import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
+import { validatedLink } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import ProjectsEditModal from "./ProjectsEditModal";
 import ProjectsAddModal from "./ProjectsAddModal";
-import { validatedLink } from "../../../utils/utils";
-import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
+import ProjectsEditModal from "./ProjectsEditModal";
 
 type ProjectsSectionProps = {
   projects: Project[];

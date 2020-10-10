@@ -1,9 +1,10 @@
-import React from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import footerImg from "../images/footer.png";
 import { Container, Grid, Typography } from "@material-ui/core";
-import { graphql, Link as GLink, Link, useStaticQuery } from "gatsby";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link as GLink, Link, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
+import React from "react";
+
+import footerImg from "../images/footer.png";
 
 const LINKS = [
   {

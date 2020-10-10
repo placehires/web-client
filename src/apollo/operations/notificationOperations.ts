@@ -1,4 +1,5 @@
 import gql from "graphql-tag";
+
 import { NOTIFICATION_FIELDS } from "../fragments";
 
 export const NOTIFICATIONS = gql`

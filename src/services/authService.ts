@@ -1,7 +1,8 @@
 import axios from "axios";
-import firebase, { auth, storageRef } from "./firebaseService";
-import { getProfileImageURL } from "../utils/constants";
+
 import { closeWebsocket } from "../apollo/client";
+import { getProfileImageURL } from "../utils/constants";
+import firebase, { auth, storageRef } from "./firebaseService";
 
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 

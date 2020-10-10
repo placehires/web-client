@@ -1,23 +1,16 @@
-import React from "react";
-import Typography from "@material-ui/core/Typography";
 import { useMutation } from "@apollo/react-hooks";
 import { Avatar, Box, IconButton } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import Typography from "@material-ui/core/Typography";
 import CloseIcon from "@material-ui/icons/Close";
 import { Link } from "gatsby";
-import BoxLayout from "../BoxLayout";
+import React from "react";
+
 import {
   APPLICANT_APPLICATIONS,
   REMOVE_APPLICATION,
   SEND_APPLICATION
 } from "../../apollo/operations/applicationOperations";
-import {
-  APPLICANT_APPLICATION_STATUS_OPTIONS,
-  APPLICATION_STATUS_VALUES
-} from "../../utils/constants";
-import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
-import LoadingButton from "../LoadingButton";
-import { alertSuccess } from "../../services/notificationService";
 import {
   Application,
   RemoveApplicationMutation,
@@ -25,6 +18,14 @@ import {
   SendApplicationMutation,
   SendApplicationMutationVariables
 } from "../../generated/graphqlTypes";
+import { alertSuccess } from "../../services/notificationService";
+import {
+  APPLICANT_APPLICATION_STATUS_OPTIONS,
+  APPLICATION_STATUS_VALUES
+} from "../../utils/constants";
+import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
+import BoxLayout from "../BoxLayout";
+import LoadingButton from "../LoadingButton";
 
 type ApplicationPreviewProps = {
   application: Application;

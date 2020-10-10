@@ -1,9 +1,10 @@
-import React from "react";
-import { FluidObject } from "gatsby-image";
 import { Container } from "@material-ui/core";
-import SEO from "./SEO";
-import PublicHeader from "./PublicHeader";
+import { FluidObject } from "gatsby-image";
+import React from "react";
+
 import Footer from "./Footer";
+import PublicHeader from "./PublicHeader";
+import SEO from "./SEO";
 
 type PublicLayoutProps = {
   children: React.ReactNode;

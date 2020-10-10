@@ -1,9 +1,10 @@
-import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Grid, TextField } from "@material-ui/core";
-import { Experience } from "../../../generated/graphqlTypes";
-import { handleInputChangeWithName } from "../../../utils/utils";
 import { DatePicker } from "@material-ui/pickers";
 import { MaterialUiPickersDate } from "@material-ui/pickers/typings/date";
+import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
+
+import { Experience } from "../../../generated/graphqlTypes";
+import { handleInputChangeWithName } from "../../../utils/utils";
 
 export type ExperiencesFormType = Omit<Experience, "__typename" | "id">;
 

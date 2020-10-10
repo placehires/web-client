@@ -1,19 +1,20 @@
-import React from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Typography } from "@material-ui/core";
-import { headerBottomBorder, noBackgroundWrapper } from "../styles/variables";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React from "react";
 
-type PublicInfoSectionProps = {
+import { headerBottomBorder, noBackgroundWrapper } from "../../styles/variables";
+
+type InfoSectionProps = {
   subHeader: string;
   header: string;
   headerBorderWidth?: number;
   children: React.ReactNode;
 };
 
-const PublicInfoSection: React.FC<PublicInfoSectionProps> = ({
+const InfoSection: React.FC<InfoSectionProps> = ({
   subHeader,
   header,
-  headerBorderWidth,
+  headerBorderWidth = 96,
   children
 }) => {
   const classes = useStyles({ headerBorderWidth });
@@ -22,7 +23,7 @@ const PublicInfoSection: React.FC<PublicInfoSectionProps> = ({
     <div className={classes.wrapper}>
       <Typography variant="subtitle1">{subHeader}</Typography>
       <div>
-        <Typography variant="h3" display="inline" className={classes.header}>
+        <Typography variant="h3" className={classes.header}>
           {header}
         </Typography>
       </div>
@@ -31,16 +32,16 @@ const PublicInfoSection: React.FC<PublicInfoSectionProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<PublicInfoSectionProps>>((theme: Theme) => ({
+const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
   wrapper: {
     ...noBackgroundWrapper()
   },
   header: (props) => ({
-    ...headerBottomBorder(theme.palette.primary.main, props.headerBorderWidth)
+    ...headerBottomBorder(theme, { width: props.headerBorderWidth })
   }),
   content: {
-    marginTop: theme.spacing(5)
+    marginTop: theme.spacing(4)
   }
 }));
 
-export default PublicInfoSection;
+export default InfoSection;

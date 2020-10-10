@@ -1,9 +1,10 @@
-import React from "react";
-import { RouteComponentProps } from "@reach/router";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Button, Grid, Typography } from "@material-ui/core";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { RouteComponentProps } from "@reach/router";
+import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
+import React from "react";
+
 import { LAYOUT_PADDING } from "../styles/variables";
 
 const IMAGE_QUERY = graphql`

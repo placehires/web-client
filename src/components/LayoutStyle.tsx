@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+
 import useGlobalContext from "../hooks/useGlobalContext";
 
 interface LayoutStyleProps {

@@ -1,8 +1,9 @@
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
+
 import EmailVerificationBar from "../components/EmailVerificationBar";
 import PrivateHeader from "./PrivateHeader";
 import PublicHeader from "./PublicHeader";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 
 type HeaderProps = {
   signedIn?: boolean;

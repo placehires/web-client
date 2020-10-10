@@ -1,10 +1,11 @@
-import { store, ReactNotificationOptions } from "react-notifications-component";
 import { navigate } from "gatsby";
-import NotificationPopup from "../components/NotificationPopup";
-import client from "../apollo/client";
-import { READ_NOTIFICATION, NOTIFICATIONS } from "../apollo/operations/notificationOperations";
-import { Notification } from "../generated/graphqlTypes";
 import { debounce } from "lodash";
+import { ReactNotificationOptions, store } from "react-notifications-component";
+
+import client from "../apollo/client";
+import { NOTIFICATIONS, READ_NOTIFICATION } from "../apollo/operations/notificationOperations";
+import NotificationPopup from "../components/NotificationPopup";
+import { Notification } from "../generated/graphqlTypes";
 
 // updates cached notifications (used when user receives a new notification)
 const updateCacheNotifications = (receiver: string, notification: Notification) => {

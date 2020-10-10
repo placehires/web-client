@@ -1,3 +1,5 @@
+import { Theme } from "@material-ui/core/styles";
+
 export const LAYOUT_PADDING = 3;
 
 export const BOX_BACKGROUND_COLOR = "#e8e8e8";
@@ -16,17 +18,39 @@ export const FULL_SCREEN_WIDTH = {
   marginLeft: "calc(-50vw + 50%)"
 };
 
-export const headerBottomBorder = (borderColor: string, width = 96) => ({
-  position: "relative" as const,
-  "&::after": {
-    position: "absolute" as const,
-    left: 0,
-    bottom: -4,
-    width: width,
-    borderTop: `6px solid ${borderColor}`,
-    content: "''"
-  }
+const headerBottomBorderDefaultOptions = (theme: Theme) => ({
+  borderColor: theme.palette.primary.main,
+  width: 96,
+  position: "left" as "left" | "center",
+  bottomSpacing: -1
 });
+
+// border for header, given width applies to md+ screens, for smaller screens, it's shorter
+export const headerBottomBorder = (
+  theme: Theme,
+  options?: Partial<ReturnType<typeof headerBottomBorderDefaultOptions>>
+) => {
+  const { width, borderColor, position, bottomSpacing } = {
+    ...headerBottomBorderDefaultOptions(theme),
+    ...options
+  };
+  return {
+    position: "relative" as const,
+    marginBottom: theme.spacing(-bottomSpacing),
+    "&::after": {
+      position: "absolute" as const,
+      left: 0,
+      bottom: theme.spacing(bottomSpacing),
+      width: width - 16,
+      borderTop: `6px solid ${borderColor}`,
+      content: "''",
+      ...(position === "center" && { right: 0, margin: "auto" }),
+      [theme.breakpoints.up("md")]: {
+        width: width
+      }
+    }
+  };
+};
 
 export const noBackgroundWrapper = (minHeight = 500) => ({
   minHeight: minHeight,

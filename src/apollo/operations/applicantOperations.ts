@@ -1,4 +1,5 @@
 import gql from "graphql-tag";
+
 import {
   APPLICANT_FIELDS,
   APPLICANT_INTRO_FIELDS,

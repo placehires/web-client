@@ -1,17 +1,18 @@
-import React, { useState } from "react";
-import { Typography, Grid, Button, Hidden } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../styles/variables";
-import BoxLayout from "../BoxLayout";
 import { useQuery } from "@apollo/react-hooks";
-import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React, { useState } from "react";
+
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
-import LoadingComponent from "../LoadingComponent";
+import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { LAYOUT_PADDING } from "../../styles/variables";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants";
-import MatchCard from "./MatchCard";
+import BoxLayout from "../BoxLayout";
+import CircularProgressWithLabel from "../CircularProgressWithLabel";
+import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
-import CircularProgressWithLabel from "../CircularProgressWithLabel";
+import MatchCard from "./MatchCard";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();

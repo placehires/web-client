@@ -1,7 +1,8 @@
+import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import React from "react";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
-import { Typography, Link, Grid, Card, CardMedia, CardActionArea } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+
 import AuthLayout from "../layout/AuthLayout";
 
 const IMAGE_QUERY = graphql`

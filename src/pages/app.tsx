@@ -1,18 +1,19 @@
-import React from "react";
 import { Router } from "@reach/router";
-import Layout from "../layout/Layout";
-import Profile from "../clientPages/Profile";
+import React from "react";
+
 import Application from "../clientPages/Applications";
 import Company from "../clientPages/Company";
 import CreateJob from "../clientPages/CreateJob";
+import Dashboard from "../clientPages/Dashboard";
 import Job from "../clientPages/Job";
 import Jobs from "../clientPages/Jobs";
-import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import NotFoundComponent from "../components/NotFoundComponent";
+import Profile from "../clientPages/Profile";
 import Questionnaire from "../clientPages/Questionnaire";
-import Dashboard from "../clientPages/Dashboard";
 import UpcomingInterviews from "../clientPages/UpcomingInterviews";
+import NotFoundComponent from "../components/NotFoundComponent";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
+import Layout from "../layout/Layout";
 
 const App: React.FC<AuthInjectedProps> = ({ user }) => {
   return (

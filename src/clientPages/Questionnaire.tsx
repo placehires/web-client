@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import { Button, Grid, LinearProgress, Typography } from "@material-ui/core";
+import { KeyboardArrowLeft, KeyboardArrowRight } from "@material-ui/icons";
+import { withStyles } from "@material-ui/styles";
 import { RouteComponentProps } from "@reach/router";
+import React, { useEffect, useRef, useState } from "react";
+
 import BoxLayout from "../components/BoxLayout";
 import Question from "../components/questionnaire/Question";
-import { Grid, LinearProgress, Typography, Button } from "@material-ui/core";
-import { withStyles } from "@material-ui/styles";
-import { KeyboardArrowLeft, KeyboardArrowRight } from "@material-ui/icons";
 
 const QUESTIONS_PER_SECTION = 3;
 

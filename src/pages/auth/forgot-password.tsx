@@ -1,9 +1,10 @@
-import React, { useState } from "react";
-import Helmet from "react-helmet";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Container, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
 import { navigate } from "gatsby";
+import React, { useState } from "react";
+import Helmet from "react-helmet";
+
 import LoadingButton from "../../components/LoadingButton";
 import { useNoAuth } from "../../hooks/authHooks";
 import { sendPasswordResetLink } from "../../services/authService";

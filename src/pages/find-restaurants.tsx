@@ -1,19 +1,20 @@
-import React from "react";
 import {
-  Typography,
-  Grid,
+  Button,
   Card,
   CardActionArea,
-  TextField,
+  Container,
   FormControl,
+  Grid,
   InputAdornment,
-  Button,
-  Container
+  TextField,
+  Typography
 } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LocationOn, Whatshot, FavoriteBorder, ExpandMore, Search } from "@material-ui/icons";
-import Layout from "../layout/Layout";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@material-ui/icons";
+import React from "react";
+
 import PreviewCard from "../components/PreviewCard";
+import Layout from "../layout/Layout";
 
 const MORE = [
   {

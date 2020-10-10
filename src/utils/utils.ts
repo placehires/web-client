@@ -1,7 +1,8 @@
 import { DataProxy } from "apollo-cache";
 import { DocumentNode } from "graphql";
-import { alertError } from "../services/notificationService";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
+
+import { alertError } from "../services/notificationService";
 
 export const updateCacheAfterAdd = (
   cache: DataProxy,

@@ -1,5 +1,6 @@
+import { MuiThemeProvider, Theme, createMuiTheme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { makeStyles, Theme, createMuiTheme, MuiThemeProvider } from "@material-ui/core/styles";
+
 import LoadingButton from "../LoadingButton";
 
 type OauthButtonProps = {

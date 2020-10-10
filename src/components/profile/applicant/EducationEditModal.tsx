@@ -1,21 +1,22 @@
-import React, { useEffect, useState } from "react";
-import {
-  DeleteApplicantEducationMutation,
-  Education,
-  UpdateApplicantEducationMutation,
-  UpdateApplicantEducationMutationVariables,
-  DeleteApplicantEducationMutationVariables
-} from "../../../generated/graphqlTypes";
 import { useMutation } from "@apollo/react-hooks";
+import React, { useEffect, useState } from "react";
+
 import {
   APPLICANT,
   DELETE_APPLICANT_EDUCATION,
   UPDATE_APPLICANT_EDUCATION
 } from "../../../apollo/operations/applicantOperations";
+import {
+  DeleteApplicantEducationMutation,
+  DeleteApplicantEducationMutationVariables,
+  Education,
+  UpdateApplicantEducationMutation,
+  UpdateApplicantEducationMutationVariables
+} from "../../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
+import { updateCacheAfterRemove } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import EducationForm from "./EducationForm";
-import { updateCacheAfterRemove } from "../../../utils/utils";
-import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 interface EducationEditModalProps extends AuthInjectedProps {
   defaultEducation: Education;

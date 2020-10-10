@@ -1,9 +1,10 @@
-import React, { useState } from "react";
 import { Box } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React, { useState } from "react";
+
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
-import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
+import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
   const classes = useStyles();

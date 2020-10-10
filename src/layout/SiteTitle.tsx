@@ -1,7 +1,8 @@
-import React from "react";
-import Img from "gatsby-image";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import { makeStyles } from "@material-ui/core/styles";
+import { Link as GLink, graphql, useStaticQuery } from "gatsby";
+import Img from "gatsby-image";
+import React from "react";
+
 import { PRIVATE_HOME } from "../utils/constants";
 
 const LOGO_QUERY = graphql`

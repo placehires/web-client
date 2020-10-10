@@ -1,17 +1,18 @@
-import React from "react";
-import { RouteComponentProps } from "@reach/router";
-import { Typography, Button, Container } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Link } from "gatsby";
 import { useQuery } from "@apollo/react-hooks";
-import BoxLayout from "../components/BoxLayout";
-import LoadingComponent from "../components/LoadingComponent";
+import { Button, Container, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { RouteComponentProps } from "@reach/router";
+import { Link } from "gatsby";
+import React from "react";
+
 import { RECRUITER_JOBS } from "../apollo/operations/jobOperations";
+import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import { RECRUITER_ROLE } from "../utils/constants";
+import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RecruiterJobsQuery } from "../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import { RECRUITER_ROLE } from "../utils/constants";
 
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 

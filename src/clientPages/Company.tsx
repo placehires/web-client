@@ -1,5 +1,6 @@
-import React from "react";
 import { RouteComponentProps } from "@reach/router";
+import React from "react";
+
 import CompanyProfile from "../components/profile/company/CompanyProfile";
 
 type CompanyProps = RouteComponentProps<{

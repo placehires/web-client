@@ -1,13 +1,14 @@
+import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link as GLink } from "gatsby";
 import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Checkbox, Typography, Grid, TextField, Box } from "@material-ui/core";
-import EmailPasswordForm from "./EmailPasswordForm";
-import LoadingButton from "../LoadingButton";
+
+import AuthLayout from "../../layout/AuthLayout";
+import { login, recruiterSignUp } from "../../services/authService";
 import { COMPANY_SIZE_OPTIONS } from "../../utils/constants";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
-import { recruiterSignUp, login } from "../../services/authService";
-import { Link as GLink } from "gatsby";
-import AuthLayout from "../../layout/AuthLayout";
+import LoadingButton from "../LoadingButton";
+import EmailPasswordForm from "./EmailPasswordForm";
 
 const BusinessSignupForm = () => {
   const classes = useStyles();

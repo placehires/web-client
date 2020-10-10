@@ -1,6 +1,6 @@
+import { styled } from "@material-ui/core/styles";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
-import { styled } from "@material-ui/core/styles";
 
 type LoadingComponentProps = {
   size?: number;

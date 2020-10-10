@@ -1,15 +1,16 @@
-import React, { useRef, useState } from "react";
-import { Avatar, IconButton, Button } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import EditIcon from "@material-ui/icons/Edit";
 import { useMutation } from "@apollo/react-hooks";
-import { handleImagePreview } from "../../utils/utils";
+import { Avatar, Button, IconButton } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import EditIcon from "@material-ui/icons/Edit";
+import React, { useRef, useState } from "react";
+
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
-import { alertSuccess } from "../../services/notificationService";
 import {
   UpdateSeekingStatusMutation,
   UpdateSeekingStatusMutationVariables
 } from "../../generated/graphqlTypes";
+import { alertSuccess } from "../../services/notificationService";
+import { handleImagePreview } from "../../utils/utils";
 
 type AvatarIntroProps = {
   avatarURL: string;

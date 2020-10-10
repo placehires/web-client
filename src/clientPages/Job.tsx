@@ -1,18 +1,19 @@
-import React from "react";
-import { navigate, RouteComponentProps } from "@reach/router";
 import { useQuery } from "@apollo/react-hooks";
-import { Typography, Avatar, Container, Button } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Avatar, Button, Container, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
-import NotFoundComponent from "../components/NotFoundComponent";
+import { RouteComponentProps, navigate } from "@reach/router";
+import React from "react";
+
 import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";
-import LoadingComponent from "../components/LoadingComponent";
-import BoxLayout from "../components/BoxLayout";
-import { JobWithCompanyQuery } from "../generated/graphqlTypes";
-import LoadingButton from "../components/LoadingButton";
-import { LAYOUT_PADDING } from "../styles/variables";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import JobApplications from "../components/applications/JobApplications";
+import BoxLayout from "../components/BoxLayout";
+import LoadingButton from "../components/LoadingButton";
+import LoadingComponent from "../components/LoadingComponent";
+import NotFoundComponent from "../components/NotFoundComponent";
+import { JobWithCompanyQuery } from "../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 type JobPostProps = RouteComponentProps<{
   jobId: string;

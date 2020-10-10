@@ -1,11 +1,12 @@
-import React from "react";
-import Typography from "@material-ui/core/Typography";
 import { useQuery } from "@apollo/react-hooks";
+import Typography from "@material-ui/core/Typography";
+import React from "react";
+
+import { RECRUITER_APPLICATIONS } from "../../apollo/operations/applicationOperations";
+import { RecruiterApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
-import { RECRUITER_APPLICATIONS } from "../../apollo/operations/applicationOperations";
 import ApplicationPreview from "./RecruiterApplicationPreview";
-import { RecruiterApplicationsQuery } from "../../generated/graphqlTypes";
 
 type JobApplicationsProps = {
   jobId: string;
