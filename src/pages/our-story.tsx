@@ -132,6 +132,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     ...noBackgroundWrapper()
   },
   avatarsWrapper: {
+    paddingTop: theme.spacing(4),
     [theme.breakpoints.only("sm")]: {
       ...gridWidthAndMargin(theme, 2)
     },

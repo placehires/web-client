@@ -53,7 +53,7 @@ const IndexPage = () => {
                 color="primary"
                 className={classes.actionButton}
               >
-                Go to our story
+                Discover our story
               </Button>
             </Grid>
           </Container>
@@ -112,7 +112,13 @@ const IndexPage = () => {
         <Typography variant="h3" display="inline" className={classes.body3Header}>
           Keep in touch with us.
         </Typography>
-        <Button variant="contained" color="primary" className={classes.actionButton}>
+        <Button
+          component={Link}
+          to="/contact-us"
+          variant="contained"
+          color="primary"
+          className={classes.actionButton}
+        >
           Contact us
         </Button>
       </div>
