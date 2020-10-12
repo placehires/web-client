@@ -3,6 +3,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
+import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import video from "../images/demo.mp4";
 import PublicLayout from "../layout/PublicLayout";
@@ -43,6 +44,7 @@ const ForRestaurants = () => {
           { label: "Fast Service", src: video }
         ]}
       />
+      <ContactUsSection userType="recruiter" minHeight={325} />
     </PublicLayout>
   );
 };

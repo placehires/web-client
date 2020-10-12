@@ -33,7 +33,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
         {videos.map(({ label, src }, index) => (
           <Grid item xs={12} sm={6} key={index}>
             <Typography variant="h5">{label}</Typography>
-            <video controls width="100%" height="100%" preload="metadata">
+            <video controls width="100%" preload="metadata">
               <source src={`${src}#t=0.001`} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
@@ -46,7 +46,8 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
 
 const useStyles = makeStyles((theme: Theme) => ({
   bodyWrapper: {
-    ...noBackgroundWrapper()
+    ...noBackgroundWrapper(),
+    paddingBottom: 0
   },
   content: {
     margin: theme.spacing(5, 0, 3)

@@ -4,6 +4,7 @@ import { Link, graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
+import ContactUsSection from "../components/public/ContactUsSection";
 import InfoSection from "../components/public/InfoSection";
 import PublicLayout from "../layout/PublicLayout";
 import {
@@ -107,21 +108,7 @@ const IndexPage = () => {
           </Grid>
         </Container>
       </BackgroundImage>
-      <div className={classes.body3Wrapper}>
-        <Typography variant="subtitle1">CONNECT WITH US</Typography>
-        <Typography variant="h3" display="inline" className={classes.body3Header}>
-          Keep in touch with us.
-        </Typography>
-        <Button
-          component={Link}
-          to="/contact-us"
-          variant="contained"
-          color="primary"
-          className={classes.actionButton}
-        >
-          Contact us
-        </Button>
-      </div>
+      <ContactUsSection />
       <div className={classes.body4Wrapper}></div>
     </PublicLayout>
   );
@@ -214,13 +201,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   boxContentNumber: {
     marginRight: theme.spacing(2)
-  },
-  body3Wrapper: {
-    ...noBackgroundWrapper(),
-    alignItems: "center"
-  },
-  body3Header: {
-    margin: theme.spacing(0.5, 0, 1)
   },
   body4Wrapper: {
     ...FULL_SCREEN_WIDTH

@@ -11,7 +11,8 @@ import {
   Typography
 } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { graphql, useStaticQuery } from "gatsby";
+import { RouteComponentProps, useLocation } from "@reach/router";
+import { PageProps, graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
 
 import LoadingButton from "../components/LoadingButton";
@@ -35,9 +36,10 @@ const IMAGE_QUERY = graphql`
 
 const ContactUs = () => {
   const classes = useStyles();
+  const userType = ((useLocation().state as any)?.userType || "") as "applicant" | "recruiter";
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
-  const [contactInfo, setContactInfo] = useState({});
+  const [contactInfo, setContactInfo] = useState({ userType });
 
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, contactInfo, setContactInfo);
@@ -50,7 +52,12 @@ const ContactUs = () => {
         <form>
           <FormControl component="fieldset" className={classes.userTypeForm}>
             <FormLabel component="legend">Are you an applicant or a restaurant?</FormLabel>
-            <RadioGroup row name="userType" onChange={handleInputChange}>
+            <RadioGroup
+              value={contactInfo.userType}
+              row
+              name="userType"
+              onChange={handleInputChange}
+            >
               <FormControlLabel
                 value="applicant"
                 control={<Radio color="primary" />}
@@ -107,55 +114,123 @@ const ContactUs = () => {
                 {...TEXT_FIELD_OPTIONS}
               />
             </Grid>
-            <Grid item xs={12}>
-              <TextField
-                onChange={handleInputChange}
-                autoComplete="tel-national"
-                name="comments"
-                label="Comments"
-                multiline
-                rows={4}
-                variant="outlined"
-                className={classes.textArea}
-                {...TEXT_FIELD_OPTIONS}
-                InputProps={{
-                  notched: false
-                }}
-              />
-              <FormGroup>
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      // checked={state.checkedA} onChange={handleChange}
-                      name="checkedA"
-                      color="primary"
-                    />
-                  }
-                  label="I would like to participate in the testing phase to improve Matchii."
+            {contactInfo.userType === "recruiter" && (
+              <>
+                <Grid item xs={12}>
+                  <Typography variant="h3">Company Information</Typography>
+                </Grid>
+                <Grid item xs={12}>
+                  <TextField
+                    onChange={handleInputChange}
+                    required
+                    label="Company Name"
+                    name="companyName"
+                    placeholder="Enter company name"
+                    {...TEXT_FIELD_OPTIONS}
+                  />
+                </Grid>
+                {/*// TODO: grid split*/}
+                <Grid item xs={12}>
+                  <FormControl component="fieldset">
+                    <FormLabel component="legend">Questions you might have about:</FormLabel>
+                    <FormGroup row>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            color="primary"
+                            name="generalInquiries"
+                            onChange={handleInputChange}
+                          />
+                        }
+                        label="General Inquiries"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            color="primary"
+                            name="improvements"
+                            onChange={handleInputChange}
+                          />
+                        }
+                        label="Improvements"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            color="primary"
+                            value="technicalSupport"
+                            onChange={handleInputChange}
+                          />
+                        }
+                        label="Technical Support"
+                      />
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            color="primary"
+                            value="requestDemo"
+                            onChange={handleInputChange}
+                          />
+                        }
+                        label="Request a Demo"
+                      />
+                    </FormGroup>
+                  </FormControl>
+                </Grid>
+              </>
+            )}
+
+            {contactInfo.userType && (
+              <Grid item xs={12}>
+                <TextField
+                  onChange={handleInputChange}
+                  autoComplete="tel-national"
+                  name="comments"
+                  label="Comments"
+                  multiline
+                  rows={4}
+                  variant="outlined"
+                  className={classes.textArea}
+                  {...TEXT_FIELD_OPTIONS}
+                  InputProps={{
+                    notched: false
+                  }}
                 />
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      // checked={state.checkedB}
-                      // onChange={handleChange}
-                      name="checkedB"
-                      color="primary"
-                    />
-                  }
-                  label="I would like to receive updates on Matchii."
-                />
-              </FormGroup>
-              <LoadingButton
-                type="submit"
-                color="primary"
-                variant="contained"
-                loading={false}
-                size="large"
-                className={classes.submit}
-              >
-                Submit
-              </LoadingButton>
-            </Grid>
+                <FormGroup>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        // checked={state.checkedA} onChange={handleChange}
+                        name="checkedA"
+                        color="primary"
+                      />
+                    }
+                    label="I would like to participate in the testing phase to improve Matchii."
+                  />
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        // checked={state.checkedB}
+                        // onChange={handleChange}
+                        name="checkedB"
+                        color="primary"
+                      />
+                    }
+                    label="I would like to receive updates on Matchii."
+                  />
+                </FormGroup>
+                <LoadingButton
+                  type="submit"
+                  color="primary"
+                  variant="contained"
+                  loading={false}
+                  size="large"
+                  className={classes.submit}
+                >
+                  Submit
+                </LoadingButton>
+              </Grid>
+            )}
           </Grid>
         </form>
       </div>

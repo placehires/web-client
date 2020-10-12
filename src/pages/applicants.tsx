@@ -3,6 +3,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
+import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import video from "../images/demo.mp4";
 import PublicLayout from "../layout/PublicLayout";
@@ -47,6 +48,7 @@ const ForApplicants = () => {
           { label: "Find your dream job in seconds", src: video }
         ]}
       />
+      <ContactUsSection userType="applicant" minHeight={325} />
     </PublicLayout>
   );
 };
