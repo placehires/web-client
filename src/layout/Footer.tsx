@@ -4,6 +4,7 @@ import { Link, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
 
+import BackgroundImage from "../components/BackgroundImage";
 import footerImg from "../images/footer.png";
 
 const LINKS = [
@@ -31,22 +32,28 @@ const LINKS = [
 
 const LOGO_QUERY = graphql`
   query {
-    file(relativePath: { eq: "logo.png" }) {
+    logo: file(relativePath: { eq: "logo.png" }) {
       childImageSharp {
         fixed(width: 35, height: 40, quality: 100) {
           ...GatsbyImageSharpFixed
         }
       }
     }
+
+    footer: file(relativePath: { eq: "footer.png" }) {
+      ...fluidImage
+    }
   }
 `;
 
 const Footer: React.FC = () => {
   const classes = useStyles();
-  const logoFixed = useStaticQuery(LOGO_QUERY).file.childImageSharp.fixed;
+  const imagesQuery = useStaticQuery(LOGO_QUERY);
+  const logoFixed = imagesQuery.logo.childImageSharp.fixed;
+  const footer = imagesQuery.footer.childImageSharp.fluid;
 
   return (
-    <div className={classes.wrapper}>
+    <BackgroundImage fullHeight fluid={footer} contentClassName={classes.wrapper}>
       <Container component="div" maxWidth="lg">
         <Grid container spacing={4}>
           <Grid item md={7}>
@@ -89,15 +96,12 @@ const Footer: React.FC = () => {
           </Grid>
         </Grid>
       </Container>
-    </div>
+    </BackgroundImage>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
-    backgroundImage: `url(${footerImg})`,
-    backgroundSize: "cover",
-    backgroundPositionX: "center",
     color: "#fff",
     padding: theme.spacing(6)
   },

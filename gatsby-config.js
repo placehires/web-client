@@ -6,6 +6,26 @@ module.exports = {
     lang: `en`
   },
   plugins: [
+
+{
+  resolve: `gatsby-theme-material-ui`,
+    options: {
+    webFontsConfig: {
+      fonts: {
+        google: [
+          {
+            family: "Raleway",
+            variants: ["300", "500", "600", "800"],
+          },
+          {
+            family: "Roboto",
+            variants: ["300", "400", "500"],
+          },
+        ],
+      },
+    },
+  },
+},
     `gatsby-plugin-react-helmet`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
@@ -21,14 +41,6 @@ module.exports = {
       options: {
         isTSX: true,
         allExtensions: true
-      }
-    },
-    {
-      resolve: `gatsby-plugin-material-ui`,
-      options: {
-        stylesProvider: {
-          injectFirst: true
-        }
       }
     },
     {

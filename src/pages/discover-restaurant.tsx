@@ -6,9 +6,9 @@ import Rating from "@material-ui/lab/Rating";
 import React from "react";
 
 import PreviewCard from "../components/PreviewCard";
+import theme from "../gatsby-theme-material-ui-top-layout/theme";
 import Layout from "../layout/Layout";
 import { LAYOUT_PADDING } from "../styles/variables";
-import theme from "../theme";
 
 const RESTAURANT = {
   name: "Steak House",

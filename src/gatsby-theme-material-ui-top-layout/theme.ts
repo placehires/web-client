@@ -57,6 +57,15 @@ let theme = createMuiTheme({
   },
   spacing: (factor) => `${0.5 * factor}rem`,
   overrides: {
+    // global css
+    MuiCssBaseline: {
+      '@global': {
+        body: {
+          overflowWrap: "break-word",
+          overflowX: "hidden"
+        },
+      },
+    },
     // input
     MuiInputBase: {
       input: {

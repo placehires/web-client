@@ -11,8 +11,8 @@ import {
   Typography
 } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { RouteComponentProps, useLocation } from "@reach/router";
-import { PageProps, graphql, useStaticQuery } from "gatsby";
+import { useLocation } from "@reach/router";
+import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
 
 import LoadingButton from "../components/LoadingButton";

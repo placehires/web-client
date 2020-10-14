@@ -4,7 +4,7 @@ import { StylesProvider } from "@material-ui/styles";
 import { addDecorator, configure } from "@storybook/react";
 import React from "react";
 
-import theme from "../src/theme";
+import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
 
 const StylesDecorator = (storyFn) => (
   <StylesProvider injectFirst>
