@@ -16,13 +16,18 @@ module.exports = {
           {
             family: "Raleway",
             variants: ["300", "500", "600", "800"],
+            strategy: 'cdn'
           },
           {
             family: "Roboto",
             variants: ["300", "400", "500"],
+            strategy: 'cdn'
           },
         ],
       },
+      useMinify: true,
+      usePreload: true,
+      usePreconnect: true,
     },
   },
 },
