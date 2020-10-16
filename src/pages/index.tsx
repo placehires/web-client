@@ -61,7 +61,7 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who we are?">
+      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who are we?">
         Matchii is a selection tool platform aimed at building relations at the workplace between
         employees and employers in the culinary industry. From a restaurant front, it is screening
         and selecting possible candidates for junior jobs at restaurants, including back and front

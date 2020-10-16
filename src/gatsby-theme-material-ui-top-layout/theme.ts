@@ -59,12 +59,12 @@ let theme = createMuiTheme({
   overrides: {
     // global css
     MuiCssBaseline: {
-      '@global': {
+      "@global": {
         body: {
           overflowWrap: "break-word",
           overflowX: "hidden"
-        },
-      },
+        }
+      }
     },
     // input
     MuiInputBase: {

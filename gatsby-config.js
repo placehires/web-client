@@ -6,31 +6,30 @@ module.exports = {
     lang: `en`
   },
   plugins: [
-
-{
-  resolve: `gatsby-theme-material-ui`,
-    options: {
-    webFontsConfig: {
-      fonts: {
-        google: [
-          {
-            family: "Raleway",
-            variants: ["300", "500", "600", "800"],
-            strategy: 'cdn'
+    {
+      resolve: `gatsby-theme-material-ui`,
+      options: {
+        webFontsConfig: {
+          fonts: {
+            google: [
+              {
+                family: "Raleway",
+                variants: ["300", "500", "600", "800"],
+                strategy: "cdn"
+              },
+              {
+                family: "Roboto",
+                variants: ["300", "400", "500"],
+                strategy: "cdn"
+              }
+            ]
           },
-          {
-            family: "Roboto",
-            variants: ["300", "400", "500"],
-            strategy: 'cdn'
-          },
-        ],
-      },
-      useMinify: true,
-      usePreload: true,
-      usePreconnect: true,
+          useMinify: true,
+          usePreload: true,
+          usePreconnect: true
+        }
+      }
     },
-  },
-},
     `gatsby-plugin-react-helmet`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
