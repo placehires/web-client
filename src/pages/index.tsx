@@ -34,6 +34,7 @@ const IndexPage = () => {
 
   return (
     <PublicLayout
+      seoTitle="Home"
       headerImage={headerImage}
       headerContent={
         <Grid container className={classes.main}>

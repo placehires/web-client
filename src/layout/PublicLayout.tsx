@@ -12,17 +12,19 @@ type PublicLayoutProps = {
   headerContent?: React.ReactNode;
   headerColor?: string;
   headerPageTitle?: string;
+  seoTitle?: string;
 };
 
 const PublicLayout: React.FC<PublicLayoutProps> = ({
   children,
   headerImage,
   headerContent,
-  headerPageTitle
+  headerPageTitle,
+  seoTitle = headerPageTitle
 }) => {
   return (
     <div>
-      <SEO />
+      <SEO title={seoTitle} />
       <PublicHeader fluidImage={headerImage} pageTitleOnBackground={headerPageTitle}>
         {headerContent}
       </PublicHeader>

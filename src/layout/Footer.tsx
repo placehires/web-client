@@ -89,7 +89,7 @@ const Footer: React.FC = () => {
               ))}
             </div>
           </Grid>
-          <Grid xs={12}>
+          <Grid item xs={12}>
             <Typography align="center" className={classes.copyright}>
               &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
             </Typography>

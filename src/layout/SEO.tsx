@@ -7,9 +7,10 @@ type SEOProps = {
   description?: string;
   lang?: string;
   meta?: [];
+  withoutSiteTitle?: boolean;
 };
 
-const SEO: React.FC<SEOProps> = ({ description, lang, meta, title }) => {
+const SEO: React.FC<SEOProps> = ({ description, lang, meta, title, withoutSiteTitle }) => {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -28,6 +29,7 @@ const SEO: React.FC<SEOProps> = ({ description, lang, meta, title }) => {
   const metaTitle = title || site.siteMetadata.title;
   const metaDescription = description || site.siteMetadata.description;
   const metaLang = lang || site.siteMetadata.title;
+  const titleTemplate = withoutSiteTitle ? "$s" : `%s | ${site.siteMetadata.title}`;
 
   return (
     <Helmet
@@ -35,7 +37,7 @@ const SEO: React.FC<SEOProps> = ({ description, lang, meta, title }) => {
         metaLang
       }}
       title={metaTitle}
-      titleTemplate={`%s | ${site.siteMetadata.title}`}
+      titleTemplate={titleTemplate}
       meta={[
         {
           name: `description`,

@@ -1,11 +1,13 @@
 module.exports = {
   siteMetadata: {
+    siteUrl: `https://matchii.io`,
     title: `Matchii`,
     description: `Matchii is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
   },
   plugins: [
+    `gatsby-plugin-sitemap`,
     {
       resolve: `gatsby-theme-material-ui`,
       options: {
@@ -50,12 +52,12 @@ module.exports = {
     {
       resolve: `gatsby-plugin-create-client-paths`,
       options: { prefixes: [`/app/*`] }
-    },
-    {
-      resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
-      options: {
-        defaultSizes: "gzip"
-      }
     }
+    // {
+    //   resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
+    //   options: {
+    //     defaultSizes: "gzip"
+    //   }
+    // }
   ]
 };

@@ -46,8 +46,8 @@ const OurStory = () => {
         <Grid container className={classes.avatarsWrapper}>
           <AvatarItem fluid={imagesQueryResult.seb.childImageSharp.fluid} />
           <AvatarItem fluid={imagesQueryResult.dylan.childImageSharp.fluid} />
-          <AvatarItem fluid={imagesQueryResult.mariana.childImageSharp.fluid} />
           <AvatarItem fluid={imagesQueryResult.hoang.childImageSharp.fluid} />
+          <AvatarItem fluid={imagesQueryResult.mariana.childImageSharp.fluid} />
         </Grid>
         <InfoSection subHeader="OUR IDEA" header="How Matchii was born?" headerBorderWidth={112}>
           Applying for jobs can be a very time consuming and taxiing process. After spending over 3

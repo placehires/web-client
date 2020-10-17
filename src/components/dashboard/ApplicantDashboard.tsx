@@ -57,7 +57,7 @@ const ApplicantDashboard = () => {
             </div>
             <Button variant="contained" className={classes.questionnaireButton}>
               <Typography noWrap color="primary">
-                {questionnaireProgressValue ? "Resume" : "Start"}{" "}
+                {questionnaireProgressValue ? "Resume" : "Start"}
               </Typography>
             </Button>
           </BoxLayout>
@@ -102,8 +102,7 @@ const ApplicantDashboard = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   grid: {
-    margin: `${theme.spacing(LAYOUT_PADDING)} auto`,
-    maxWidth: theme.breakpoints.values.md
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
   matchingApplicationWrapper: {
     backgroundColor: "#513291",

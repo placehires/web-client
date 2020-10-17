@@ -8,7 +8,6 @@ import { getMainDefinition } from "apollo-utilities";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
-import ws from "ws";
 import { ZenObservable } from "zen-observable-ts";
 
 import { getUserToken, logout } from "../services/authService";
@@ -57,30 +56,31 @@ const httpLinkWithUpload = createUploadLink({
 });
 
 // creating websocket client and link for subscriptions
-const wsClient = new SubscriptionClient(
-  process.env.GATSBY_WEBSOCKET_URI,
-  {
+const wsClient =
+  inBrowser() &&
+  new SubscriptionClient(process.env.GATSBY_WEBSOCKET_URI, {
     lazy: true,
     reconnect: true,
+    minTimeout: 3000,
     connectionParams: async () => {
       const authToken = await getUserToken();
       return { authToken };
     }
-  },
-  inBrowser() ? null : ws
-); // ws implementation needed for ssr
-const wsLink = new WebSocketLink(wsClient);
+  });
+const wsLink = inBrowser() && new WebSocketLink(wsClient);
 
 // creating a link based on operation
-const operationBasedLink = split(
-  // split based on operation type
-  ({ query }) => {
-    const definition = getMainDefinition(query);
-    return definition.kind === "OperationDefinition" && definition.operation === "subscription";
-  },
-  wsLink,
-  httpLinkWithUpload
-);
+const operationBasedLink = inBrowser()
+  ? split(
+      // split based on operation type
+      ({ query }) => {
+        const definition = getMainDefinition(query);
+        return definition.kind === "OperationDefinition" && definition.operation === "subscription";
+      },
+      wsLink,
+      httpLinkWithUpload
+    )
+  : httpLinkWithUpload;
 
 // creating apollo client
 const client = new ApolloClient({

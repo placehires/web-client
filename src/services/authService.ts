@@ -81,7 +81,7 @@ export const updateProfileImage = (profileImage: File): Promise<void> => {
 export const sendEmailVerification = async () => {
   const token = await getUserToken();
   return axios.post(
-    `${AUTH_URL}/sendEmailVerification`,
+    `${AUTH_URL}sendEmailVerification`,
     {},
     {
       headers: {
@@ -93,7 +93,7 @@ export const sendEmailVerification = async () => {
 
 // send password reset email
 export const sendPasswordResetLink = (email: string) => {
-  return axios.post(`${AUTH_URL}/sendResetPassword`, { email });
+  return axios.post(`${AUTH_URL}sendResetPassword`, { email });
 };
 
 export const loginWithGoogle = () => {
@@ -118,6 +118,6 @@ const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
 export const createApplicantProfile = async (user: firebase.User) => {
   const { claims } = await user.getIdTokenResult();
   if (claims.role) return;
-  await axios.post(`${AUTH_URL}/applicants/profile`, { uid: user.uid });
+  await axios.post(`${AUTH_URL}applicants/profile`, { uid: user.uid });
   await user.getIdToken(true);
 };
