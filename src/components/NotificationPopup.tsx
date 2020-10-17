@@ -1,17 +1,22 @@
 import { Avatar, Paper, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Theme, withStyles } from "@material-ui/core/styles";
 import { Notifications } from "@material-ui/icons";
+import { StyleRulesCallback } from "@material-ui/styles/withStyles/withStyles";
 import React from "react";
 
 type NotificationPopupProps = {
   message: string;
   photoURL?: string;
   onClick?: () => void;
+  classes?: any;
 };
 
-const NotificationPopup: React.FC<NotificationPopupProps> = ({ message, photoURL, onClick }) => {
-  const classes = useStyles();
-
+const NotificationPopup: React.FC<NotificationPopupProps> = ({
+  classes,
+  message,
+  photoURL,
+  onClick
+}) => {
   return (
     <Paper variant="outlined" onClick={onClick} className={classes.paperWrapper}>
       <Typography variant="subtitle2">New Notification</Typography>
@@ -33,7 +38,7 @@ const NotificationPopup: React.FC<NotificationPopupProps> = ({ message, photoURL
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const styles: StyleRulesCallback<Theme, {}> = (theme: Theme) => ({
   paperWrapper: {
     display: "flex",
     flexDirection: "column",
@@ -66,6 +71,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     overflow: "hidden",
     marginBottom: 2
   }
-}));
+});
 
-export default NotificationPopup;
+export default withStyles(styles)(NotificationPopup);

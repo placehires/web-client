@@ -1,3 +1,5 @@
+import "react-notifications-component/dist/theme.css";
+
 import { ApolloProvider } from "@apollo/react-hooks";
 import MomentUtils from "@date-io/moment";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
