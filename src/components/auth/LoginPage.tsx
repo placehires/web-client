@@ -8,8 +8,8 @@ import React from "react";
 import ChooseAccount from "../../components/auth/ChooseAccount";
 import LoginForm from "../../components/auth/LoginForm";
 import OAuthOptions from "../../components/auth/OAuthOptions";
-import AuthLayout from "../../layout/AuthLayout";
 import { useNoAuth } from "../../hooks/authHooks";
+import AuthLayout from "../../layout/AuthLayout";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -24,9 +24,9 @@ type LoginPageProps = {
 };
 
 const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
-  const classes = useStyles();
+  const classes = useStyles({ business });
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
-  const seoTitle = "Login as "  + (business ? "Business" : "Applicant")
+  const seoTitle = "Login as " + (business ? "Business" : "Applicant");
   useNoAuth();
 
   return (
@@ -39,7 +39,12 @@ const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
       </Typography>
       {!business && <OAuthOptions />}
       <LoginForm business={business} />
-      <Button color="primary" component={GLink} to="/login/forgot-password" className={classes.link}>
+      <Button
+        color="primary"
+        component={GLink}
+        to="/login/forgot-password"
+        className={classes.link}
+      >
         Forgot password?
       </Button>
       <Box display="flex" alignItems="center">
@@ -58,10 +63,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  title: {
-    marginBottom: theme.spacing(2)
-  },
+const useStyles = makeStyles<Theme, LoginPageProps>((theme: Theme) => ({
+  title: (props) => ({
+    marginBottom: theme.spacing(props.business ? 3 : 2)
+  }),
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main

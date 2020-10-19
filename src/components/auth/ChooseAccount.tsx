@@ -3,8 +3,8 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React from "react";
 
-import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 import { useNoAuth } from "../../hooks/authHooks";
+import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 
 interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
   signUp?: boolean;

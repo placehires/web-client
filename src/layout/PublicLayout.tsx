@@ -13,6 +13,7 @@ type PublicLayoutProps = {
   headerColor?: string;
   headerPageTitle?: string;
   seoTitle?: string;
+  noFooter?: boolean;
 };
 
 const PublicLayout: React.FC<PublicLayoutProps> = ({
@@ -20,7 +21,8 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   headerImage,
   headerContent,
   headerPageTitle,
-  seoTitle = headerPageTitle
+  seoTitle = headerPageTitle,
+  noFooter
 }) => {
   return (
     <div>
@@ -31,7 +33,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
       <Container component="div" maxWidth="lg">
         <main>{children}</main>
       </Container>
-      <Footer />
+      {!noFooter && <Footer />}
     </div>
   );
 };

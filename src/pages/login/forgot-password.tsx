@@ -7,6 +7,7 @@ import Helmet from "react-helmet";
 
 import LoadingButton from "../../components/LoadingButton";
 import { useNoAuth } from "../../hooks/authHooks";
+import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
 import { alertError, alertSuccess } from "../../services/notificationService";
 
@@ -38,11 +39,11 @@ const PersonalAuth = () => {
   };
 
   return (
-    <>
+    <PublicLayout noFooter seoTitle="Forgot Password">
       <Helmet>
-        <style>{"body { background-color: #e1e5ea; }"}</style>
+        <style>{`body { background-color: #fff`}</style>
       </Helmet>
-      <Container component="main" className={classes.container} maxWidth="xs">
+      <Container className={classes.container} maxWidth="xs">
         <form onSubmit={onSubmit}>
           <Typography component="h1" variant="h5" align="center">
             Forgot Password?
@@ -76,14 +77,13 @@ const PersonalAuth = () => {
           </LoadingButton>
         </form>
       </Container>
-    </>
+    </PublicLayout>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {
     marginTop: theme.spacing(14),
-    backgroundColor: "#fff",
     paddingTop: theme.spacing(3),
     paddingBottom: theme.spacing(3)
   },

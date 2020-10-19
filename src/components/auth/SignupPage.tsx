@@ -7,9 +7,9 @@ import React, { useEffect } from "react";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
 import TabPanel from "../../components/TabPanel";
+import { useNoAuth } from "../../hooks/authHooks";
 import AuthLayout from "../../layout/AuthLayout";
 import { auth } from "../../services/firebaseService";
-import { useNoAuth } from "../../hooks/authHooks";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -24,9 +24,9 @@ type SignUpPageProps = {
 };
 
 const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
-  const classes = useStyles();
+  const classes = useStyles({ business });
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
-  const seoTitle = "Sign Up as "  + (business ? "Business" : "Applicant")
+  const seoTitle = "Sign Up as " + (business ? "Business" : "Applicant");
   useNoAuth();
 
   return (
@@ -42,14 +42,14 @@ const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  title: {
-    marginBottom: theme.spacing(2)
-  },
+const useStyles = makeStyles<Theme, SignUpPageProps>((theme: Theme) => ({
+  title: (props) => ({
+    marginBottom: theme.spacing(props.business ? 3 : 2)
+  }),
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main
-  },
+  }
 }));
 
 export default SignupPage;
