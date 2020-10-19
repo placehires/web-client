@@ -1,5 +1,7 @@
 import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
 
+import { TOOLBAR_HEIGHT } from "../styles/variables";
+
 const headerFontFamily = {
   fontFamily: "Raleway"
 };
@@ -85,7 +87,9 @@ let theme = createMuiTheme({
     // header toolbar height
     MuiToolbar: {
       regular: {
-        minHeight: 64
+        minHeight: TOOLBAR_HEIGHT,
+        backgroundColor: "inherit",
+        boxShadow: "inherit"
       }
     }
   }

@@ -1,26 +1,30 @@
 import {
   AppBar,
   Button,
+  Collapse,
   Container,
-  Drawer,
   Grid,
-  IconButton,
   Link,
   List,
   ListItem,
+  ListItemIcon,
   ListItemText,
   Toolbar,
   Typography
 } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Menu } from "@material-ui/icons";
+import { ArrowForwardIos } from "@material-ui/icons";
 import { Link as GLink } from "gatsby";
 import { FluidObject } from "gatsby-image";
+import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
+import Helmet from "react-helmet";
 
 import BackgroundImage from "../components/BackgroundImage";
-import { LAYOUT_PADDING } from "../styles/variables";
+import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../styles/variables";
 import SiteTitle from "./SiteTitle";
+
+const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
 
 const OPTIONS = [
   {
@@ -54,19 +58,11 @@ type PublicHeaderProps = {
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
-  const classes = useStyles(props);
   const [open, setOpen] = React.useState(false);
-
-  const handleDrawerOpen = () => {
-    setOpen(true);
-  };
-
-  const handleDrawerClose = () => {
-    setOpen(false);
-  };
+  const classes = useStyles({ ...props, open });
 
   const mainHeaderSection = (
-    <Toolbar disableGutters>
+    <Toolbar disableGutters className={classes.toolbar}>
       <Container maxWidth="lg" className={classes.container}>
         <Grid container justify="space-between" alignItems="center">
           <Grid item className={classes.title}>
@@ -105,15 +101,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             <Button variant="contained" color="primary" component={GLink} to="/login">
               Sign In
             </Button>
-            <IconButton
-              color="inherit"
-              onClick={handleDrawerOpen}
-              edge="start"
-              size="medium"
-              className={classes.menuButton}
-            >
-              <Menu />
-            </IconButton>
+            <div className={classes.menuButton}>
+              <Hamburger toggled={open} toggle={setOpen} size={18} />
+            </div>
           </Grid>
         </Grid>
       </Container>
@@ -122,6 +112,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
   return (
     <>
+      <Helmet>
+        <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
+      </Helmet>
       <AppBar position="static" color="inherit" className={classes.appBar}>
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
@@ -147,40 +140,45 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
           mainHeaderSection
         )}
       </AppBar>
-
-      <Drawer variant="temporary" anchor="right" open={open} onClose={handleDrawerClose}>
-        <List className={classes.list}>
-          {DRAWER_OPTIONS.map((option) => (
-            <Link component={GLink} underline="none" to={option.to} key={option.to}>
-              <ListItem button>
-                <ListItemText primary={option.name} />
-              </ListItem>
-            </Link>
-          ))}
-        </List>
-      </Drawer>
+      <Collapse in={open} className={classes.drawerWrapper}>
+        <div className={classes.drawer}>
+          <List className={classes.list} disablePadding>
+            {DRAWER_OPTIONS.map((option) => (
+              <Link
+                component={GLink}
+                underline="none"
+                color="inherit"
+                to={option.to}
+                key={option.to}
+              >
+                <ListItem disableGutters className={classes.listItem}>
+                  <ListItemText primary={option.name} primaryTypographyProps={{ variant: "h5" }} />
+                  <ListItemIcon className={classes.listIcon}>
+                    <ArrowForwardIos />
+                  </ListItemIcon>
+                </ListItem>
+              </Link>
+            ))}
+          </List>
+        </div>
+      </Collapse>
     </>
   );
 };
 
-const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
+const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((theme: Theme) => ({
   appBar: (props) => ({
     color: props.fluidImage ? "#fff" : props.color
   }),
+  toolbar: (props) => ({
+    backgroundColor:
+      props.fluidImage && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
+    transitionDelay: props.fluidImage && props.open ? "0s" : "0.3s"
+  }),
   backgroundWrapper: (props) => ({
     height: props.backgroundHeight || 500,
-    backgroundColor: "black",
     position: "relative",
-    "&::before": {
-      content: "''",
-      position: "absolute",
-      top: 0,
-      left: 0,
-      width: "100%",
-      height: "100%",
-      backgroundColor: theme.palette.primary.main,
-      opacity: 0.33
-    }
+    backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
   }),
   backgroundContent: {
     display: "flex",
@@ -222,8 +220,30 @@ const useStyles = makeStyles<Theme, PublicHeaderProps>((theme: Theme) => ({
     alignItems: "center",
     justifyContent: "flex-end"
   },
+  drawerWrapper: {
+    position: "fixed",
+    top: TOOLBAR_HEIGHT,
+    width: "100%",
+    zIndex: 1200
+  },
+  drawer: (props) => ({
+    color: props.fluidImage ? "#fff" : "inherit",
+    height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
+    position: "relative",
+    backgroundColor: props.fluidImage ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
+  }),
   list: {
-    width: 250
+    width: "100%"
+  },
+  listItem: (props) => ({
+    padding: theme.spacing(2, 0),
+    margin: theme.spacing(0, LAYOUT_PADDING),
+    borderBottom: `2px solid ${props.fluidImage ? "#5c3e7f" : "#e8ebf2"}`,
+    width: "initial"
+  }),
+  listIcon: {
+    minWidth: "unset",
+    color: "inherit"
   },
   signUp: {
     margin: theme.spacing(0, 2)
