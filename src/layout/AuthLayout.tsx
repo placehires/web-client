@@ -7,18 +7,22 @@ import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import Header from "./Header";
+import PublicHeader from "./PublicHeader";
+import SEO from "./SEO";
 
-type AuthLayoutProps = {
+export type AuthLayoutProps = {
   children: React.ReactNode;
   fluidImage: FluidObject;
+  seoTitle?: string;
 };
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage }) => {
+const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage, seoTitle }) => {
   const classes = useStyles({});
 
   return (
     <div className={classes.outer}>
-      <Header hideXl />
+      <SEO title={seoTitle} />
+      <PublicHeader hideXl />
       <Grid container component="main" className={classes.root}>
         <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} loading="eager" />
         <Grid

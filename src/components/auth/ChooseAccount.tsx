@@ -1,33 +1,30 @@
 import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Link as GLink, graphql, useStaticQuery } from "gatsby";
+import { Link as GLink } from "gatsby";
 import React from "react";
 
-import AuthLayout from "../layout/AuthLayout";
+import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
+import { useNoAuth } from "../../hooks/authHooks";
 
-const IMAGE_QUERY = graphql`
-  query {
-    file(relativePath: { eq: "present.jpg" }) {
-      ...fluidImage
-    }
-  }
-`;
+interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
+  signUp?: boolean;
+}
 
-const SignupPage = () => {
+const ChooseAccount: React.FC<ChooseAccountProps> = ({ signUp, ...authLayoutProps }) => {
   const classes = useStyles();
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  useNoAuth();
 
   return (
-    <AuthLayout fluidImage={fluidImage}>
+    <AuthLayout {...authLayoutProps}>
       <Grid container justify="center" spacing={6}>
         <Grid item>
-          <Link underline="none" component={GLink} to="/auth/signup">
+          <Link underline="none" component={GLink} to={`/${signUp ? "signup" : "login"}/business`}>
             <Card>
               <CardActionArea className={classes.cardAction}>
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../images/business.jpg")}
+                  image={require("../../images/businessChoose.png")}
                   title="I am a business"
                 />
                 <Typography className={classes.text}> I am a business </Typography>
@@ -37,13 +34,18 @@ const SignupPage = () => {
         </Grid>
 
         <Grid item>
-          <Link underline="none" component={GLink} to="/auth/signup" state={{ personal: true }}>
+          <Link
+            underline="none"
+            component={GLink}
+            to={`/${signUp ? "signup" : "login"}/applicant`}
+            state={{ personal: true }}
+          >
             <Card>
               <CardActionArea className={classes.cardAction}>
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../images/business.jpg")}
+                  image={require("../../images/studentChoose.png")}
                   title="I am a student"
                 />
                 <Typography className={classes.text}> I am a student </Typography>
@@ -75,4 +77,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default SignupPage;
+export default ChooseAccount;

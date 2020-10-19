@@ -25,7 +25,7 @@ const OAuthOptions: React.FC = () => {
   };
 
   return (
-    <Box mt={2} width="100%">
+    <Box width="100%">
       <OauthButton
         backgroundColor="#3b5998"
         providerName="Facebook"

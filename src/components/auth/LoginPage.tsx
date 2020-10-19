@@ -1,12 +1,15 @@
 import { Avatar, Box, Button, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import { useLocation } from "@reach/router";
 import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
+import ChooseAccount from "../../components/auth/ChooseAccount";
 import LoginForm from "../../components/auth/LoginForm";
 import OAuthOptions from "../../components/auth/OAuthOptions";
 import AuthLayout from "../../layout/AuthLayout";
+import { useNoAuth } from "../../hooks/authHooks";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -16,25 +19,37 @@ const IMAGE_QUERY = graphql`
   }
 `;
 
-const LoginAuth: React.FC<any> = ({ location }) => {
+type LoginPageProps = {
+  business?: boolean;
+};
+
+const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
   const classes = useStyles();
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const seoTitle = "Login as "  + (business ? "Business" : "Applicant")
+  useNoAuth();
 
   return (
-    <AuthLayout fluidImage={fluidImage}>
+    <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>
       <Avatar className={classes.avatar}>
         <LockOutlinedIcon />
       </Avatar>
-      <Typography variant="h4">Sign in to Matchii </Typography>
-      <OAuthOptions />
-      <LoginForm redirectPath={location.state?.redirectPath} />
-      <Button color="primary" component={GLink} to="/auth/forgot-password" className={classes.link}>
+      <Typography variant="h4" className={classes.title}>
+        Sign in to Matchii
+      </Typography>
+      {!business && <OAuthOptions />}
+      <LoginForm business={business} />
+      <Button color="primary" component={GLink} to="/login/forgot-password" className={classes.link}>
         Forgot password?
       </Button>
       <Box display="flex" alignItems="center">
         <Typography display="inline">
           Don't have an account yet?&nbsp;
-          <GLink to="/auth/forgot-password" color="primary" className={classes.link}>
+          <GLink
+            to={`/signup/${business ? "business" : "applicant"}`}
+            color="primary"
+            className={classes.link}
+          >
             Sign Up
           </GLink>
         </Typography>
@@ -44,6 +59,9 @@ const LoginAuth: React.FC<any> = ({ location }) => {
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  title: {
+    marginBottom: theme.spacing(2)
+  },
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main
@@ -56,4 +74,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default LoginAuth;
+export default LoginPage;

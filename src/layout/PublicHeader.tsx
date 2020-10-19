@@ -55,6 +55,7 @@ type PublicHeaderProps = {
   color?: string;
   children?: React.ReactNode;
   pageTitleOnBackground?: string;
+  hideXl?: boolean;
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
@@ -111,7 +112,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   );
 
   return (
-    <>
+    <div className={props.hideXl ? classes.hideXl : ""}>
       <Helmet>
         <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
       </Helmet>
@@ -162,7 +163,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
           </List>
         </div>
       </Collapse>
-    </>
+    </div>
   );
 };
 
@@ -257,6 +258,11 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((them
   },
   pageTitle: {
     marginTop: theme.spacing(-2)
+  },
+  hideXl: {
+    [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
+      display: "none"
+    }
   }
 }));
 

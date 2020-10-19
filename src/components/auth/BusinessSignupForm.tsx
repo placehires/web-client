@@ -147,7 +147,6 @@ const BusinessSignupForm = () => {
 const useStyles = makeStyles((theme: Theme) => ({
   form: {
     width: "100%",
-    marginTop: theme.spacing(3)
   },
   submit: {
     margin: theme.spacing(3, 0, 2)
