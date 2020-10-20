@@ -7,11 +7,10 @@ import {
 } from "../../../apollo/operations/applicantOperations";
 import {
   AddApplicantExperienceMutation,
-  AddApplicantExperienceMutationVariables,
-  Scalars
+  AddApplicantExperienceMutationVariables
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd, updateCacheAfterRemove } from "../../../utils/utils";
+import { updateCacheAfterAdd } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
 
@@ -49,7 +48,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose
         );
       }
     }).then(() => {
-      onClose();
+      handleCancel();
     });
   };
 

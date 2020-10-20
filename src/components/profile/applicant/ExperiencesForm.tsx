@@ -26,7 +26,7 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ experience, setExperi
   ) => {
     setExperience((experience) => ({
       ...experience,
-      [datePropertyName]: date.toDate()
+      [datePropertyName]: date
     }));
   };
 
