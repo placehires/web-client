@@ -21,8 +21,8 @@ import {
   NotificationsPaused,
   Work
 } from "@material-ui/icons";
+import { formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
-import moment from "moment";
 import React, { useState } from "react";
 
 import {
@@ -102,7 +102,6 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   };
 
   const renderNotifications = () => {
-    const now = moment();
     if (loading)
       return (
         <MenuItem>
@@ -138,7 +137,9 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
               color={read ? "inherit" : "primary"}
               className={read ? classes.readNotification : ""}
             >
-              {moment.duration(moment(createdAt).diff(now)).humanize(true)}
+              {formatDistanceToNow(new Date(createdAt), {
+                addSuffix: true
+              })}
             </Typography>
           </div>
         </MenuItem>
