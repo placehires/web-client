@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { closeWebsocket } from "../apollo/client";
 import { getProfileImageURL } from "../utils/constants";
-import firebase, { auth, storageRef } from "./firebaseService";
+import firebase, { analytics, auth, storageRef } from "./firebaseService";
 
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 
@@ -13,12 +13,14 @@ export const applicantSignUp = (
   firstName: string,
   lastName: string
 ) => {
-  return axios.post(`${AUTH_URL}applicants/signup`, {
-    email,
-    password,
-    firstName,
-    lastName
-  });
+  return signupWithLog(
+    axios.post(`${AUTH_URL}applicants/signup`, {
+      email,
+      password,
+      firstName,
+      lastName
+    })
+  );
 };
 
 // sign up a recruiter
@@ -30,19 +32,31 @@ export const recruiterSignUp = (
   companyName: string,
   companySize: string | number
 ) => {
-  return axios.post(`${AUTH_URL}recruiters/signup`, {
-    email,
-    password,
-    firstName,
-    lastName,
-    companyName,
-    companySize
+  return signupWithLog(
+    axios.post(`${AUTH_URL}recruiters/signup`, {
+      email,
+      password,
+      firstName,
+      lastName,
+      companyName,
+      companySize
+    })
+  );
+};
+
+const signupWithLog = <T>(signupRequest: Promise<T>) => {
+  return signupRequest.then((res) => {
+    analytics.logEvent("sign_up", { method: "email/password" });
+    return res;
   });
 };
 
 // login to app
 export const login = (email: string, password: string) => {
-  return auth.signInWithEmailAndPassword(email, password);
+  return auth.signInWithEmailAndPassword(email, password).then((userCred) => {
+    analytics.logEvent("login", { method: "email/password" });
+    return userCred;
+  });
 };
 
 // logout, closing websocket connection and clearing cache
@@ -109,8 +123,13 @@ export const loginWithFacebook = () => {
 };
 
 const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
-  const { user } = await auth.signInWithPopup(provider);
+  const { user, additionalUserInfo } = await auth.signInWithPopup(provider);
   await createApplicantProfile(user);
+  if (additionalUserInfo.isNewUser) {
+    analytics.logEvent("sign_up", { method: additionalUserInfo.providerId });
+  } else {
+    analytics.logEvent("login", { method: additionalUserInfo.providerId });
+  }
 };
 
 // create applicant profile (used with third-party signup/login)

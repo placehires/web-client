@@ -27,7 +27,7 @@ const PersonalAuth = () => {
       await navigate("/");
       alertSuccess("Password reset link sent. Please check your mail");
     } catch (err) {
-      const { data } = err.response;
+      const data = err.response?.data;
       if (data && (data.code == "auth/user-not-found" || data.code == "auth/invalid-email")) {
         setErrorEmail(true);
       } else {
