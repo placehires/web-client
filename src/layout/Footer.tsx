@@ -32,7 +32,7 @@ const LINKS = [
 
 const LOGO_QUERY = graphql`
   query {
-    logo: file(relativePath: { eq: "logo.png" }) {
+    logo: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
         fixed(width: 35, height: 40, quality: 100) {
           ...GatsbyImageSharpFixed

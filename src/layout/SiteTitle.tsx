@@ -7,28 +7,39 @@ import { PRIVATE_HOME } from "../utils/constants";
 
 const LOGO_QUERY = graphql`
   query {
-    file(relativePath: { eq: "logo.png" }) {
+    logoWhite: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
         fixed(width: 35, height: 40, quality: 100) {
           ...GatsbyImageSharpFixed
         }
       }
     }
+
+    logoPurple: file(relativePath: { eq: "logoFillPurple.png" }) {
+        childImageSharp {
+            fixed(width: 35, height: 40, quality: 100) {
+                ...GatsbyImageSharpFixed
+            }
+        }
+    }
   }
 `;
 
 type SiteTitleProps = {
   signedIn?: boolean;
+  purple?: boolean
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple=false }) => {
   const classes = useStyles();
   const queryResult = useStaticQuery(LOGO_QUERY);
-  const logoFixed = queryResult.file.childImageSharp.fixed;
+  const logoWhite = queryResult.logoWhite.childImageSharp.fixed;
+  const logoPurple = queryResult.logoPurple.childImageSharp.fixed;
+  if (signedIn) purple = false;
 
   return (
     <GLink to={signedIn ? PRIVATE_HOME : "/"} className={classes.title}>
-      <Img fixed={logoFixed} loading="eager" fadeIn={false} alt="" />
+      <Img fixed={purple ? logoPurple : logoWhite} loading="eager" fadeIn={false} alt="" />
     </GLink>
   );
 };

@@ -32,6 +32,16 @@ module.exports = {
         }
       }
     },
+    {
+      resolve: `gatsby-plugin-manifest`,
+      options: {
+        name: `Matchii`,
+        short_name: `Matchii`,
+        start_url: `/`,
+        icon: `src/images/logoCircle.png`,
+        display: `standalone`,
+      },
+    },
     `gatsby-plugin-react-helmet`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
