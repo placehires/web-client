@@ -1,3 +1,7 @@
+require("dotenv").config({
+  path: `.env.${process.env.NODE_ENV}`
+});
+
 module.exports = {
   siteMetadata: {
     siteUrl: `https://matchii.io`,
@@ -39,8 +43,8 @@ module.exports = {
         short_name: `Matchii`,
         start_url: `/`,
         icon: `src/images/logoCircle.png`,
-        display: `standalone`,
-      },
+        display: `standalone`
+      }
     },
     `gatsby-plugin-react-helmet`,
     `gatsby-transformer-sharp`,
@@ -62,6 +66,13 @@ module.exports = {
     {
       resolve: `gatsby-plugin-create-client-paths`,
       options: { prefixes: [`/app/*`] }
+    },
+    {
+      resolve: "@sentry/gatsby",
+      options: {
+        dsn: process.env.SENTRY_DSN,
+        environment: process.env.NODE_ENV
+      }
     },
     {
       resolve: "gatsby-plugin-webpack-bundle-analyser-v2",

@@ -1,4 +1,4 @@
-import { useMutation } from "@apollo/react-hooks";
+import { useMutation } from "@apollo/client";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import {

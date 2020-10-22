@@ -1,4 +1,4 @@
-import { useMutation } from "@apollo/react-hooks";
+import { useMutation } from "@apollo/client";
 import { Avatar, Button, IconButton } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";

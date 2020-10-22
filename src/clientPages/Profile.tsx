@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/react-hooks";
+import { useQuery } from "@apollo/client";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";

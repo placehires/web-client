@@ -1,6 +1,6 @@
 import "react-notifications-component/dist/theme.css";
 
-import { ApolloProvider } from "@apollo/react-hooks";
+import { ApolloProvider } from "@apollo/client";
 import DateFnsUtils from "@date-io/date-fns";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import ThemeTopLayout from "gatsby-theme-material-ui-top-layout/src/components/top-layout";

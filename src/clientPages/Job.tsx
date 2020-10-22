@@ -1,8 +1,9 @@
-import { useQuery } from "@apollo/react-hooks";
+import { useQuery } from "@apollo/client";
 import { Avatar, Button, Container, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
-import { RouteComponentProps, navigate } from "@reach/router";
+import { RouteComponentProps } from "@reach/router";
+import { navigate } from "gatsby";
 import React from "react";
 
 import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";

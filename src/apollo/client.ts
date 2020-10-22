@@ -1,10 +1,15 @@
-import { InMemoryCache } from "apollo-cache-inmemory";
-import { ApolloClient } from "apollo-client";
-import { ApolloLink, Observable, Operation, split } from "apollo-link";
-import { onError } from "apollo-link-error";
-import { WebSocketLink } from "apollo-link-ws";
+import {
+  ApolloClient,
+  ApolloLink,
+  InMemoryCache,
+  Observable,
+  Operation,
+  split
+} from "@apollo/client";
+import { onError } from "@apollo/client/link/error";
+import { WebSocketLink } from "@apollo/client/link/ws";
+import { getMainDefinition } from "@apollo/client/utilities";
 import { createUploadLink } from "apollo-upload-client";
-import { getMainDefinition } from "apollo-utilities";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
@@ -53,7 +58,7 @@ const httpLinkWithUpload = createUploadLink({
   uri: `${process.env.GATSBY_BACKEND_URL}graphql`,
   credentials: "include",
   fetch
-});
+}) as any; // TODO: update @types/apollo-upload-client when it comes out;
 
 // creating websocket client and link for subscriptions
 const wsClient =
@@ -82,33 +87,31 @@ const operationBasedLink = inBrowser()
     )
   : httpLinkWithUpload;
 
+const errorLink = onError(({ graphQLErrors, networkError }) => {
+  if (graphQLErrors) {
+    graphQLErrors.map(({ message, extensions }) => {
+      if (extensions) {
+        const { code } = extensions;
+        if (code == "UNAUTHENTICATED") logout();
+        else if (code == "FORBIDDEN") {
+          if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
+          else alertError("You are not authorized to perform that operation");
+        } else console.log(`[GraphQL error]: Message: ${message}`);
+      } else {
+        alertError();
+        console.log(`[GraphQL error]: Message: ${message}`);
+      }
+    });
+  }
+  if (networkError && "statusCode" in networkError && networkError?.statusCode >= 500) {
+    alertError();
+    console.log(`[Network error]: ${networkError}`);
+  }
+});
+
 // creating apollo client
 const client = new ApolloClient({
-  link: ApolloLink.from([
-    onError(({ graphQLErrors, networkError }) => {
-      if (graphQLErrors) {
-        graphQLErrors.map(({ message, extensions }) => {
-          if (extensions) {
-            const { code } = extensions;
-            if (code == "UNAUTHENTICATED") logout();
-            else if (code == "FORBIDDEN") {
-              if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
-              else alertError("You are not authorized to perform that operation");
-            } else console.log(`[GraphQL error]: Message: ${message}`);
-          } else {
-            alertError();
-            console.log(`[GraphQL error]: Message: ${message}`);
-          }
-        });
-      }
-      if (networkError && "statusCode" in networkError && networkError?.statusCode >= 500) {
-        alertError();
-        console.log(`[Network error]: ${networkError}`);
-      }
-    }),
-    requestLink,
-    operationBasedLink
-  ]),
+  link: ApolloLink.from([errorLink, requestLink, operationBasedLink]),
   cache: new InMemoryCache()
 });
 

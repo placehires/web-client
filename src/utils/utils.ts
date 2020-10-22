@@ -1,4 +1,4 @@
-import { DataProxy } from "apollo-cache";
+import { DataProxy } from "@apollo/client";
 import { DocumentNode } from "graphql";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
 

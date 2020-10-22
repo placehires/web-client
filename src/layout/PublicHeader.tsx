@@ -67,7 +67,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <Container maxWidth="lg" className={classes.container}>
         <Grid container justify="space-between" alignItems="center">
           <Grid item className={classes.title}>
-            <SiteTitle purple={!props.fluidImage}/>
+            <SiteTitle purple={!props.fluidImage} />
           </Grid>
 
           <Grid item className={classes.leftLinks}>

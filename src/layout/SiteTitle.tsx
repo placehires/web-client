@@ -16,21 +16,21 @@ const LOGO_QUERY = graphql`
     }
 
     logoPurple: file(relativePath: { eq: "logoFillPurple.png" }) {
-        childImageSharp {
-            fixed(width: 35, height: 40, quality: 100) {
-                ...GatsbyImageSharpFixed
-            }
+      childImageSharp {
+        fixed(width: 35, height: 40, quality: 100) {
+          ...GatsbyImageSharpFixed
         }
+      }
     }
   }
 `;
 
 type SiteTitleProps = {
   signedIn?: boolean;
-  purple?: boolean
+  purple?: boolean;
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple=false }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false }) => {
   const classes = useStyles();
   const queryResult = useStaticQuery(LOGO_QUERY);
   const logoWhite = queryResult.logoWhite.childImageSharp.fixed;
