@@ -41,7 +41,7 @@ const PersonalAuth = () => {
   return (
     <PublicLayout noFooter seoTitle="Forgot Password">
       <Helmet>
-        <style>{`body { background-color: #fff`}</style>
+        <style>{`body { background-color: #fff }`}</style>
       </Helmet>
       <Container className={classes.container} maxWidth="xs">
         <form onSubmit={onSubmit}>

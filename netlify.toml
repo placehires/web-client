@@ -6,4 +6,22 @@
   from = "/app/*"
   to = "/app"
   status = 200
-  
+
+[[plugins]]
+  package = "netlify-plugin-checklinks"
+  [plugins.inputs]
+    entryPoints = [
+      "*.html",
+    ]
+    recursive = true
+    pretty = true
+    skipPatterns = ["public/sw.js", "https://fonts.googleapis.com"]
+    checkExternal = true
+    followSourceMaps = true
+
+[[plugins]]
+  package = "netlify-plugin-minify-html"
+
+  [plugins.inputs.minifierOptions]
+    removeComments = true
+    collapseInlineTagWhitespace = true

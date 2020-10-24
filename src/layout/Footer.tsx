@@ -34,7 +34,7 @@ const LOGO_QUERY = graphql`
     logo: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
         fixed(width: 35, height: 40, quality: 100) {
-          ...GatsbyImageSharpFixed
+          ...GatsbyImageSharpFixed_withWebp
         }
       }
     }
