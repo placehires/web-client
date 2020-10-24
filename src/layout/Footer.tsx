@@ -5,7 +5,6 @@ import Img from "gatsby-image";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
-import footerImg from "../images/footer.png";
 
 const LINKS = [
   {
@@ -53,7 +52,12 @@ const Footer: React.FC = () => {
   const footer = imagesQuery.footer.childImageSharp.fluid;
 
   return (
-    <BackgroundImage fullHeight fluid={footer} contentClassName={classes.wrapper}>
+    <BackgroundImage
+      fullHeight
+      fluid={footer}
+      contentClassName={classes.wrapper}
+      alt="Matchii Footer Purple Image"
+    >
       <Container component="div" maxWidth="lg">
         <Grid container spacing={4}>
           <Grid item md={7}>
@@ -63,7 +67,7 @@ const Footer: React.FC = () => {
                   fixed={logoFixed}
                   loading="eager"
                   fadeIn={false}
-                  alt=""
+                  alt="Matchii Logo"
                   className={classes.logo}
                 />
                 <Typography variant="body2">
@@ -80,7 +84,9 @@ const Footer: React.FC = () => {
             </Grid>
           </Grid>
           <Grid item md={5}>
-            <Typography variant="h4">Quick Links</Typography>
+            <Typography variant="h4" component="h3">
+              Quick Links
+            </Typography>
             <div className={classes.linksWrapper}>
               {LINKS.map(({ name, to }) => (
                 <Typography key={to} variant="h6" component={Link} to={to} className={classes.link}>

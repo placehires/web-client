@@ -16,7 +16,7 @@ const ContactUsSection: React.FC<ContactUsSectionProps> = ({ userType = "", minH
   return (
     <div className={classes.wrapper}>
       <Typography variant="subtitle1">CONNECT WITH US</Typography>
-      <Typography variant="h3" display="inline" className={classes.header}>
+      <Typography variant="h3" component="h2" display="inline" className={classes.header}>
         Keep in touch with us.
       </Typography>
       <Button

@@ -47,6 +47,7 @@ const HowItWorksPage = () => {
           </Grid>
           {/* use smaller picture for phone-size screen */}
           <Grid item className={classes.smallPicWrapper}>
+            {/*TODO: alt*/}
             <Img fluid={fluidImage} loading="eager" />
           </Grid>
           <Grid item className={classes.textWithIcon}>
@@ -64,6 +65,7 @@ const HowItWorksPage = () => {
           </Grid>
         </Grid>
         <Grid item sm={7} md={8} className={classes.bigPicWrapper}>
+          {/*TODO: alt*/}
           <Img fluid={fluidImage} loading="eager" />
         </Grid>
       </Grid>

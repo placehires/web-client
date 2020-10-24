@@ -87,6 +87,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
                     display="inline"
                     color="inherit"
                     variant="h6"
+                    component="h4"
                     className={classes.navigationSeparator}
                   >
                     |
@@ -103,7 +104,12 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               Sign In
             </Button>
             <div className={classes.menuButton}>
-              <Hamburger toggled={open} toggle={setOpen} size={18} />
+              <Hamburger
+                toggled={open}
+                toggle={setOpen}
+                size={18}
+                label="Matchii Mobile Navigation Drawer Hamburger"
+              />
             </div>
           </Grid>
         </Grid>
@@ -120,6 +126,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
             <BackgroundImage
+              alt={`Matchii ${props.pageTitleOnBackground} Hero Image`}
               fluid={props.fluidImage}
               loading="eager"
               contentClassName={classes.backgroundContent}
@@ -128,7 +135,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               {mainHeaderSection}
               {props.pageTitleOnBackground ? (
                 <div className={classes.pageTitleWrapper}>
-                  <Typography variant="h2" className={classes.pageTitle}>
+                  <Typography variant="h2" component="h1" className={classes.pageTitle}>
                     {props.pageTitleOnBackground}
                   </Typography>
                 </div>
@@ -153,7 +160,10 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
                 key={option.to}
               >
                 <ListItem disableGutters className={classes.listItem}>
-                  <ListItemText primary={option.name} primaryTypographyProps={{ variant: "h5" }} />
+                  <ListItemText
+                    primary={option.name}
+                    primaryTypographyProps={{ variant: "h5", component: "h4" }}
+                  />
                   <ListItemIcon className={classes.listIcon}>
                     <ArrowForwardIos />
                   </ListItemIcon>

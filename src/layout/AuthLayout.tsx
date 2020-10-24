@@ -6,7 +6,6 @@ import { FluidObject } from "gatsby-image";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
-import Header from "./Header";
 import PublicHeader from "./PublicHeader";
 import SEO from "./SEO";
 
@@ -24,7 +23,15 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage, seoTitle 
       <SEO title={seoTitle} />
       <PublicHeader hideXl />
       <Grid container component="main" className={classes.root}>
-        <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} loading="eager" />
+        <Grid
+          item
+          md={6}
+          xl={7}
+          component={BackgroundImage}
+          fluid={fluidImage}
+          loading="eager"
+          alt="Matchii Login - Sign Up Image"
+        />
         <Grid
           item
           xs={12}

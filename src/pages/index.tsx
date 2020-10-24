@@ -40,7 +40,7 @@ const IndexPage = () => {
         <Grid container className={classes.main}>
           <Container maxWidth="lg" className={classes.content}>
             <Grid item sm={7} md={6} lg={6}>
-              <Typography variant="h3">
+              <Typography variant="h3" component="h1">
                 Meaningful connections <br />
                 with every match
               </Typography>
@@ -82,11 +82,17 @@ const IndexPage = () => {
         className={classes.body2Image}
         loading="eager"
         contentClassName={classes.body2ImageContent}
+        alt="Why Choose Matchii"
       >
         <Container component="div" maxWidth="lg">
           <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE. SATISFACTION.</Typography>
           <div className={classes.body2HeaderWrapper}>
-            <Typography variant="h3" display="inline" className={classes.body2Header}>
+            <Typography
+              variant="h3"
+              component="h2"
+              display="inline"
+              className={classes.body2Header}
+            >
               Why choose us?
             </Typography>
           </div>

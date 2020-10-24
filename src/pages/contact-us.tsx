@@ -48,7 +48,9 @@ const ContactUs = () => {
   return (
     <PublicLayout headerImage={headerImage} headerPageTitle="Contact Us">
       <div className={classes.bodyWrapper}>
-        <Typography variant="h3">Your Information</Typography>
+        <Typography variant="h3" component="h2">
+          Your Information
+        </Typography>
         <form>
           <FormControl component="fieldset" className={classes.userTypeForm}>
             <FormLabel component="legend">Are you an applicant or a restaurant?</FormLabel>

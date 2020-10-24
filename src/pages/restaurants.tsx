@@ -1,5 +1,3 @@
-import { Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
@@ -7,7 +5,6 @@ import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import video from "../images/demo.mp4";
 import PublicLayout from "../layout/PublicLayout";
-import { noBackgroundWrapper } from "../styles/variables";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -18,7 +15,6 @@ const IMAGE_QUERY = graphql`
 `;
 
 const ForRestaurants = () => {
-  const classes = useStyles();
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
 
@@ -48,11 +44,5 @@ const ForRestaurants = () => {
     </PublicLayout>
   );
 };
-
-const useStyles = makeStyles((theme: Theme) => ({
-  bodyWrapper: {
-    ...noBackgroundWrapper()
-  }
-}));
 
 export default ForRestaurants;

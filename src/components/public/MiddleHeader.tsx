@@ -25,7 +25,7 @@ const MiddleHeader: React.FC<MiddleHeaderProps> = ({
         {subHeader}
       </Typography>
       <div>
-        <Typography variant="h3" className={classes.header} align="center">
+        <Typography variant="h3" component="h2" className={classes.header} align="center">
           {header}
         </Typography>
       </div>

@@ -23,7 +23,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
     <div className={classes.wrapper}>
       <Typography variant="subtitle1">{subHeader}</Typography>
       <div>
-        <Typography variant="h3" className={classes.header}>
+        <Typography variant="h3" component="h2" className={classes.header}>
           {header}
         </Typography>
       </div>

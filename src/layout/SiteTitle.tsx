@@ -38,8 +38,17 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
   if (signedIn) purple = false;
 
   return (
-    <GLink to={signedIn ? PRIVATE_HOME : "/"} className={classes.title}>
-      <Img fixed={purple ? logoPurple : logoWhite} loading="eager" fadeIn={false} alt="" />
+    <GLink
+      to={signedIn ? PRIVATE_HOME : "/"}
+      className={classes.title}
+      aria-label="Matchii Home Link"
+    >
+      <Img
+        fixed={purple ? logoPurple : logoWhite}
+        loading="eager"
+        fadeIn={false}
+        alt="Matchii Logo Home"
+      />
     </GLink>
   );
 };

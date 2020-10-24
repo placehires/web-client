@@ -47,7 +47,7 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
           </Button>
         </Grid>
       </Grid>
-      <Img fluid={fluidImage} loading="eager" className={classes.img} />
+      <Img fluid={fluidImage} loading="eager" className={classes.img} alt="Not Found Image" />
     </Grid>
   );
 };

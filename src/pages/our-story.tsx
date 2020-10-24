@@ -1,4 +1,4 @@
-import { Grid, Typography } from "@material-ui/core";
+import { Grid } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
@@ -44,10 +44,22 @@ const OurStory = () => {
           maxWidth={700}
         />
         <Grid container className={classes.avatarsWrapper}>
-          <AvatarItem fluid={imagesQueryResult.seb.childImageSharp.fluid} />
-          <AvatarItem fluid={imagesQueryResult.dylan.childImageSharp.fluid} />
-          <AvatarItem fluid={imagesQueryResult.hoang.childImageSharp.fluid} />
-          <AvatarItem fluid={imagesQueryResult.mariana.childImageSharp.fluid} />
+          <AvatarItem
+            fluid={imagesQueryResult.seb.childImageSharp.fluid}
+            alt="Matchii CEO Sebastian Rosas Avatar"
+          />
+          <AvatarItem
+            fluid={imagesQueryResult.dylan.childImageSharp.fluid}
+            alt="Matchii COO Dylan Koordi Avatar"
+          />
+          <AvatarItem
+            fluid={imagesQueryResult.hoang.childImageSharp.fluid}
+            alt="Matchii CTO Hoang Nguyen Avatar"
+          />
+          <AvatarItem
+            fluid={imagesQueryResult.mariana.childImageSharp.fluid}
+            alt="Matchii Designer Mariana Marquez Avatar"
+          />
         </Grid>
         <InfoSection subHeader="OUR IDEA" header="How Matchii was born?" headerBorderWidth={112}>
           Applying for jobs can be a very time consuming and taxiing process. After spending over 3
@@ -109,12 +121,12 @@ const OurStory = () => {
   );
 };
 
-const AvatarItem: React.FC<any> = ({ fluid }) => {
+const AvatarItem: React.FC<any> = ({ fluid, alt }) => {
   const classes = useStyles();
 
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
-      <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} />
+      <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} alt={alt} />
     </Grid>
   );
 };

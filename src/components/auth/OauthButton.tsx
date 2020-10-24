@@ -38,7 +38,9 @@ const OauthButton: React.FC<OauthButtonProps> = ({
         classes={{
           startIcon: classes.startIcon
         }}
-        startIcon={<img className={classes.icon} src={iconSrc} alt="" />}
+        startIcon={
+          <img className={classes.icon} src={iconSrc} alt={`${providerName} Authenticate Icon`} />
+        }
         loaderSize={26}
         type="submit"
         fullWidth

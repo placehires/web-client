@@ -5,7 +5,6 @@ import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import defaultProfile from "../images/defaultProfilePic.jpg";
-import ourTeamPic from "../images/ourTeam.jpg";
 import Header from "../layout/Header";
 
 const IMAGE_QUERY = graphql`
@@ -23,7 +22,12 @@ const OurTeamPage = () => {
   return (
     <>
       <Header />
-      <BackgroundImage fluid={fluidImage} loading="eager" style={{ height: 400 }}>
+      <BackgroundImage
+        fluid={fluidImage}
+        loading="eager"
+        style={{ height: 400 }}
+        alt="Matchii Team"
+      >
         <Container maxWidth="lg">
           {/*<Typography className={classes.overlay}>Powered by People</Typography>*/}
         </Container>
@@ -88,7 +92,7 @@ const TeamMember: React.FC<TeamMemberProps> = ({ imageSrc, description, title, n
   return (
     <Grid container spacing={isSmall ? 0 : 5}>
       <Grid item xs={12} sm={5} md={4}>
-        <img src={imageSrc} alt="" style={{ width: "100%" }} />
+        <img src={imageSrc} alt={`Matchii ${title} Avatar`} style={{ width: "100%" }} />
       </Grid>
       <Grid item container direction="column" xs={12} sm={7} md={8}>
         <Grid item>

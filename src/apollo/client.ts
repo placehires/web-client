@@ -9,6 +9,7 @@ import {
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
+import * as Sentry from "@sentry/gatsby";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
@@ -103,9 +104,12 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
       }
     });
   }
-  if (networkError && "statusCode" in networkError && networkError?.statusCode >= 500) {
-    alertError();
-    console.log(`[Network error]: ${networkError}`);
+  if (networkError) {
+    if ("statusCode" in networkError && networkError?.statusCode >= 500) {
+      alertError();
+      console.log(`[Network error]: ${networkError}`);
+    }
+    Sentry.captureException(networkError);
   }
 });
 
