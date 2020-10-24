@@ -43,12 +43,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
       className={classes.title}
       aria-label="Matchii Home Link"
     >
-      <Img
-        fixed={purple ? logoPurple : logoWhite}
-        loading="eager"
-        fadeIn={false}
-        alt=""
-      />
+      <Img fixed={purple ? logoPurple : logoWhite} loading="eager" fadeIn={false} alt="" />
     </GLink>
   );
 };

@@ -88,7 +88,7 @@ const operationBasedLink = inBrowser()
     )
   : httpLinkWithUpload;
 
-const errorLink = onError(({ graphQLErrors, networkError }) => {
+const errorLink = onError(({ graphQLErrors, networkError, response }) => {
   if (graphQLErrors) {
     graphQLErrors.map(({ message, extensions }) => {
       if (extensions) {
@@ -97,10 +97,11 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
         else if (code == "FORBIDDEN") {
           if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
           else alertError("You are not authorized to perform that operation");
-        } else console.log(`[GraphQL error]: Message: ${message}`);
+        }
       } else {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);
+        response.errors = undefined;
       }
     });
   }
