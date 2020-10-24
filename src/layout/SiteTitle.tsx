@@ -47,7 +47,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
         fixed={purple ? logoPurple : logoWhite}
         loading="eager"
         fadeIn={false}
-        alt="Matchii Logo Home"
+        alt=""
       />
     </GLink>
   );

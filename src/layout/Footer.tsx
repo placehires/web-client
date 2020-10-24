@@ -67,8 +67,8 @@ const Footer: React.FC = () => {
                   fixed={logoFixed}
                   loading="eager"
                   fadeIn={false}
-                  alt="Matchii Logo"
                   className={classes.logo}
+                  alt=""
                 />
                 <Typography variant="body2">
                   Matchii is a selection tool platform aimed at building relations at the workplace
