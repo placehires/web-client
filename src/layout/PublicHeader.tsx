@@ -97,12 +97,14 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             ))}
           </Grid>
           <Grid item className={classes.rightLinks}>
-            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-              Sign up
-            </Button>
-            <Button variant="contained" color="primary" component={GLink} to="/login">
-              Sign In
-            </Button>
+            <div className={classes.signInSignUp}>
+              <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+                Sign up
+              </Button>
+              <Button variant="contained" color="primary" component={GLink} to="/login">
+                Sign In
+              </Button>
+            </div>
             <div className={classes.menuButton}>
               <Hamburger
                 toggled={open}
@@ -171,11 +173,25 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               </Link>
             ))}
           </List>
+          <div className={classes.mobileSignUpSignIn}>
+            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+              Sign up
+            </Button>
+            <Button variant="contained" color="primary" component={GLink} to="/login">
+              Sign In
+            </Button>
+          </div>
         </div>
       </Collapse>
     </div>
   );
 };
+
+const hideMobile = (theme: Theme) => ({
+  [theme.breakpoints.down("sm")]: {
+    display: "none"
+  }
+});
 
 const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((theme: Theme) => ({
   appBar: (props) => ({
@@ -219,9 +235,7 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((them
     flex: 1,
     padding: theme.spacing(0, 4),
     alignItems: "center",
-    [theme.breakpoints.down("sm")]: {
-      display: "none"
-    }
+    ...hideMobile(theme)
   },
   navigationSeparator: {
     margin: theme.spacing(0, 2)
@@ -230,6 +244,9 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((them
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end"
+  },
+  signInSignUp: {
+    ...hideMobile(theme)
   },
   drawerWrapper: {
     position: "fixed",
@@ -243,6 +260,11 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((them
     position: "relative",
     backgroundColor: props.fluidImage ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
   }),
+  mobileSignUpSignIn: {
+    display: "flex",
+    justifyContent: "space-evenly",
+    marginTop: theme.spacing(3)
+  },
   list: {
     width: "100%"
   },
