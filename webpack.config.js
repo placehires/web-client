@@ -11,7 +11,7 @@ module.exports = {
         project: "web-client",
 
         // webpack specific configuration
-        include: "./src",
+        include: ".",
         ignore: ["node_modules", "webpack.config.js"]
       })
     ]
