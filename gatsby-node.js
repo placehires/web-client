@@ -1,19 +1,15 @@
 const SentryWebpackPlugin = require("@sentry/webpack-plugin");
 
-module.exports = {
-  // other configuration
-  configureWebpack: {
+exports.onCreateWebpackConfig = ({ actions }) => {
+  actions.setWebpackConfig({
     plugins: [
       new SentryWebpackPlugin({
         // sentry-cli configuration
         authToken: process.env.SENTRY_AUTH_TOKEN,
         org: "matchii",
         project: "web-client",
-
-        // webpack specific configuration
-        include: ".",
-        ignore: ["node_modules", "webpack.config.js"]
+        include: "public/"
       })
     ]
-  }
+  });
 };
