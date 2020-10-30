@@ -41,7 +41,7 @@ const useStyles = makeStyles<Theme, Partial<ContactUsSectionProps>>((theme: Them
     alignItems: "center"
   }),
   header: {
-    margin: theme.spacing(0.5, 0, 1)
+    marginBottom: theme.spacing(1)
   },
   actionButton: {
     ...TEXT_CAPITALIZE

@@ -1,14 +1,17 @@
 import { Button, Container, Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link, graphql, useStaticQuery } from "gatsby";
+import GatsbyImage from "gatsby-image";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import ContactUsSection from "../components/public/ContactUsSection";
 import InfoSection from "../components/public/InfoSection";
+import MiddleHeader from "../components/public/MiddleHeader";
 import PublicLayout from "../layout/PublicLayout";
 import {
   FULL_SCREEN_WIDTH,
+  LAYOUT_PADDING,
   TEXT_CAPITALIZE,
   headerBottomBorder,
   noBackgroundWrapper
@@ -23,14 +26,55 @@ const IMAGE_QUERY = graphql`
     image2: file(relativePath: { eq: "home2.png" }) {
       ...fluidImage
     }
+
+    restaurants: file(relativePath: { eq: "restaurantsIntro.png" }) {
+      ...fluidImage
+    }
+
+    applicants: file(relativePath: { eq: "applicantsIntro.png" }) {
+      ...fluidImage
+    }
+
+    theHub: file(relativePath: { eq: "theHub.png" }) {
+      ...fluidImage
+    }
+
+    theBridge: file(relativePath: { eq: "theBridge.png" }) {
+      ...fluidImage
+    }
   }
 `;
+
+const BoxContent: React.FC<any> = ({ number, header, content }) => {
+  const classes = useStyles();
+
+  return (
+    <Grid item xs={12} md={4}>
+      <div className={classes.boxContentWrapper}>
+        <div className={classes.boxContentBackground} />
+        <Grid container wrap="nowrap" className={classes.boxContentBody}>
+          <Grid item className={classes.boxContentNumber}>
+            <Typography variant="h3">{number}</Typography>
+          </Grid>
+          <Grid>
+            <Typography variant="h3">{header}</Typography>
+            <Typography>{content}</Typography>
+          </Grid>
+        </Grid>
+      </div>
+    </Grid>
+  );
+};
 
 const IndexPage = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQuery.image1.childImageSharp.fluid;
   const body2Image = imagesQuery.image2.childImageSharp.fluid;
+  const restaurantsImage = imagesQuery.restaurants.childImageSharp.fluid;
+  const applicantsImage = imagesQuery.applicants.childImageSharp.fluid;
+  const theHub = imagesQuery.theHub.childImageSharp.fluid;
+  const theBridge = imagesQuery.theBridge.childImageSharp.fluid;
 
   return (
     <PublicLayout
@@ -62,7 +106,7 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who are we?">
+      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who we are">
         Matchii is a selection tool platform aimed at building relations at the workplace between
         employees and employers in the culinary industry. From a restaurant front, it is screening
         and selecting possible candidates for junior jobs at restaurants, including back and front
@@ -115,29 +159,75 @@ const IndexPage = () => {
           </Grid>
         </Container>
       </BackgroundImage>
+      <div className={classes.partnershipWrapper}>
+        <Typography variant="subtitle1" align="center">
+          PARTNERSHIPS
+        </Typography>
+        <Typography variant="h3" component="h2" align="center">
+          Organizations that trust us
+        </Typography>
+        <div className={classes.logosWrapper}>
+          <div className={classes.partnershipLogo}>
+            <GatsbyImage fluid={theHub} />
+          </div>
+
+          <div className={classes.partnershipLogo}>
+            <GatsbyImage fluid={theBridge} />
+          </div>
+        </div>
+      </div>
+      <div className={classes.restApplicantWrapper}>
+        <Grid container className={classes.restApplicantContainer}>
+          <HalfImage
+            image={restaurantsImage}
+            subtitle="FOR RESTAURANTS"
+            title={<>Recruit the best talent at the fastest&nbsp;rate</>}
+            buttonText="For Restaurants"
+            to="/restaurants"
+            extraWidth
+          />
+          <HalfImage
+            image={applicantsImage}
+            subtitle="FOR STUDENTS"
+            title={<>Matchii is the game-changer for reaching&nbsp;your career goals</>}
+            buttonText="For Students"
+            to="/applicants"
+          />
+        </Grid>
+      </div>
       <ContactUsSection />
-      <div className={classes.body4Wrapper}></div>
     </PublicLayout>
   );
 };
 
-const BoxContent: React.FC<any> = ({ number, header, content }) => {
+const HalfImage = ({ image, subtitle, title, buttonText, to, extraWidth }: any) => {
   const classes = useStyles();
-
   return (
-    <Grid item xs={12} md={4}>
-      <div className={classes.boxContentWrapper}>
-        <div className={classes.boxContentBackground} />
-        <Grid container wrap="nowrap" className={classes.boxContentBody}>
-          <Grid item className={classes.boxContentNumber}>
-            <Typography variant="h3">{number}</Typography>
-          </Grid>
-          <Grid>
-            <Typography variant="h3">{header}</Typography>
-            <Typography>{content}</Typography>
-          </Grid>
-        </Grid>
-      </div>
+    <Grid item xs={12} md={6}>
+      <BackgroundImage
+        fluid={image}
+        className={classes.restApplImage}
+        contentClassName={classes.restApplContent}
+        style={{
+          width: extraWidth ? "calc(100% + 1px)" : "100%"
+        }}
+      >
+        <Typography variant="subtitle1" align="center">
+          {subtitle}
+        </Typography>
+        <Typography variant="h3" component="h2" align="center" className={classes.restApplTitle}>
+          {title}
+        </Typography>
+        <Button
+          component={Link}
+          to={to}
+          variant="contained"
+          color="primary"
+          className={classes.actionButton}
+        >
+          {buttonText}
+        </Button>
+      </BackgroundImage>
     </Grid>
   );
 };
@@ -209,8 +299,48 @@ const useStyles = makeStyles((theme: Theme) => ({
   boxContentNumber: {
     marginRight: theme.spacing(2)
   },
-  body4Wrapper: {
-    ...FULL_SCREEN_WIDTH
+  partnershipWrapper: {
+    ...noBackgroundWrapper(),
+    justifyContent: "normal"
+  },
+  logosWrapper: {
+    display: "flex",
+    justifyContent: "space-evenly",
+    alignItems: "center",
+    flex: 1,
+    marginTop: theme.spacing(-2)
+  },
+  partnershipLogo: {
+    width: 200
+  },
+  restApplicantWrapper: {
+    ...FULL_SCREEN_WIDTH,
+    backgroundColor: "rgb(44, 12, 84)"
+  },
+  restApplicantContainer: {
+    maxWidth: `calc(1128px + ${LAYOUT_PADDING}rem)`,
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  restApplImage: {
+    height: 500,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    color: "#fff"
+  },
+  restApplContent: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  },
+  restApplTitle: {
+    [theme.breakpoints.down("sm")]: {
+      padding: theme.spacing(0, 4)
+    },
+    marginBottom: theme.spacing(1),
+    padding: theme.spacing(0, 1),
+    maxWidth: 550
   }
 }));
 
