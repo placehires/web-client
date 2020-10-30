@@ -2,7 +2,7 @@ const SentryWebpackPlugin = require("@sentry/webpack-plugin");
 
 exports.onCreateWebpackConfig = ({ actions }) => {
   actions.setWebpackConfig({
-    plugins: [
+    plugins: process.env.NODE_ENV === "production" ? [
       new SentryWebpackPlugin({
         // sentry-cli configuration
         authToken: process.env.SENTRY_AUTH_TOKEN,
@@ -10,6 +10,6 @@ exports.onCreateWebpackConfig = ({ actions }) => {
         project: "web-client",
         include: "public/"
       })
-    ]
+    ]: []
   });
 };
