@@ -73,8 +73,10 @@ const IndexPage = () => {
   const body2Image = imagesQuery.image2.childImageSharp.fluid;
   const restaurantsImage = imagesQuery.restaurants.childImageSharp.fluid;
   const applicantsImage = imagesQuery.applicants.childImageSharp.fluid;
-  const theHub = imagesQuery.theHub.childImageSharp.fluid;
-  const theBridge = imagesQuery.theBridge.childImageSharp.fluid;
+  const partnershipLogos = [
+    imagesQuery.theHub.childImageSharp.fluid,
+    imagesQuery.theBridge.childImageSharp.fluid
+  ];
 
   return (
     <PublicLayout
@@ -167,13 +169,11 @@ const IndexPage = () => {
           Organizations that trust us
         </Typography>
         <div className={classes.logosWrapper}>
-          <div className={classes.partnershipLogo}>
-            <GatsbyImage fluid={theHub} />
-          </div>
-
-          <div className={classes.partnershipLogo}>
-            <GatsbyImage fluid={theBridge} />
-          </div>
+          {partnershipLogos.map((fluidImage, index) => (
+            <div className={classes.partnershipLogo} key={index}>
+              <GatsbyImage fluid={fluidImage} loading="eager" />
+            </div>
+          ))}
         </div>
       </div>
       <div className={classes.restApplicantWrapper}>
