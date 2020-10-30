@@ -14,7 +14,7 @@ import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@mater
 import React from "react";
 
 import PreviewCard from "../components/PreviewCard";
-import Layout from "../layout/Layout";
+import PublicLayout from "../layout/PublicLayout";
 
 const MORE = [
   {
@@ -64,7 +64,7 @@ const MORE = [
 const FindRestaurants = () => {
   const classes = useStyles();
   return (
-    <Layout>
+    <PublicLayout>
       <Typography variant="h4">Restaurants that you'll love</Typography>
       <Typography variant="body2" className={classes.margin}>
         Browse the restaurants currently open for hire
@@ -130,7 +130,7 @@ const FindRestaurants = () => {
           </Grid>
         ))}
       </Grid>
-    </Layout>
+    </PublicLayout>
   );
 };
 

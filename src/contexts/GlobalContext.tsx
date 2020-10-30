@@ -1,8 +1,6 @@
 import React from "react";
 
-export type GlobalState = {
-  bodyClassName?: string;
-};
+export type GlobalState = {};
 
 export type GlobalContextType = {
   state: GlobalState;

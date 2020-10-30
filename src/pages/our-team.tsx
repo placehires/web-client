@@ -5,7 +5,7 @@ import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import defaultProfile from "../images/defaultProfilePic.jpg";
-import Header from "../layout/Header";
+import PublicHeader from "../layout/PublicHeader";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -21,7 +21,7 @@ const OurTeamPage = () => {
 
   return (
     <>
-      <Header />
+      <PublicHeader />
       <BackgroundImage
         fluid={fluidImage}
         loading="eager"

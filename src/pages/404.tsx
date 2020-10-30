@@ -1,12 +1,12 @@
 import React from "react";
 
 import NotFoundComponent from "../components/NotFoundComponent";
-import Layout from "../layout/Layout";
+import PublicLayout from "../layout/PublicLayout";
 
 const NotFoundPage = () => (
-  <Layout noBodyStyle fullHeight>
+  <PublicLayout>
     <NotFoundComponent />
-  </Layout>
+  </PublicLayout>
 );
 
 export default NotFoundPage;

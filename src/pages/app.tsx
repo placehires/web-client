@@ -1,38 +1,36 @@
 import { Router } from "@reach/router";
 import React from "react";
 
-import Application from "../clientPages/Applications";
-import Company from "../clientPages/Company";
-import CreateJob from "../clientPages/CreateJob";
-import Dashboard from "../clientPages/Dashboard";
-import Job from "../clientPages/Job";
-import Jobs from "../clientPages/Jobs";
-import Profile from "../clientPages/Profile";
-import Questionnaire from "../clientPages/Questionnaire";
-import UpcomingInterviews from "../clientPages/UpcomingInterviews";
+import Application from "../privatePages/Applications";
+import Company from "../privatePages/Company";
+import CreateJob from "../privatePages/CreateJob";
+import Dashboard from "../privatePages/Dashboard";
+import Job from "../privatePages/Job";
+import Jobs from "../privatePages/Jobs";
+import Profile from "../privatePages/Profile";
+import Questionnaire from "../privatePages/Questionnaire";
+import UpcomingInterviews from "../privatePages/UpcomingInterviews";
 import NotFoundComponent from "../components/NotFoundComponent";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import Layout from "../layout/Layout";
+import PrivateLayout from "../layout/PrivateLayout";
 
-const App: React.FC<AuthInjectedProps> = ({ user }) => {
+const App: React.FC<AuthInjectedProps> = () => {
   return (
-    <Layout signedIn>
-      <Router basepath="/app">
-        <Application path="/applications" />
-        <Dashboard path="/dashboard" />
-        <CreateJob path="/jobs/create" />
-        <Jobs path="/jobs" />
-        <Job path="/jobs/:jobId" />
-        <Questionnaire path="/questionnaire" />
-        <UpcomingInterviews path="/upcoming-interviews" />
-        <Company path="/companies/:cid" />
-        <Profile path="/:uid" />
-        <Profile path="/" />
-        <NotFoundComponent default />
-      </Router>
-    </Layout>
+    <Router basepath="/app">
+      <Application path="/applications" />
+      <Dashboard path="/dashboard" />
+      <CreateJob path="/jobs/create" />
+      <Jobs path="/jobs" />
+      <Job path="/jobs/:jobId" />
+      <Questionnaire path="/questionnaire" />
+      <UpcomingInterviews path="/upcoming-interviews" />
+      <Company path="/companies/:cid" />
+      <Profile path="/:uid" />
+      <Profile path="/" />
+      <NotFoundComponent default />
+    </Router>
   );
 };
 
-export default withAuthenticationProvider(withAuthentication(App));
+export default withAuthenticationProvider(App);

@@ -7,7 +7,7 @@ import React from "react";
 
 import PreviewCard from "../components/PreviewCard";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
-import Layout from "../layout/Layout";
+import PublicLayout from "../layout/PublicLayout";
 import { LAYOUT_PADDING } from "../styles/variables";
 
 const RESTAURANT = {
@@ -67,7 +67,7 @@ const DiscoverRestaurant = () => {
   const moreRestaurants = MORE;
 
   return (
-    <Layout noBodyStyle>
+    <PublicLayout>
       <Grid container component="main">
         <Grid item sm={12} md={8} className={classes.main}>
           <div>
@@ -152,7 +152,7 @@ const DiscoverRestaurant = () => {
           ))}
         </Grid>
       </Grid>
-    </Layout>
+    </PublicLayout>
   );
 };
 
