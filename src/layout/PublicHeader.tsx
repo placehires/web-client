@@ -124,7 +124,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <Helmet>
         <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
       </Helmet>
-      <AppBar position="static" color="inherit" className={classes.appBar}>
+      <AppBar position="static" color="inherit" className={classes.appBar} elevation={2}>
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
             <BackgroundImage
