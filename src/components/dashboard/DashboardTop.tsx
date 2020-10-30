@@ -36,6 +36,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginLeft: "calc(-50vw + 50%)",
     backgroundColor: BOX_BACKGROUND_COLOR,
     padding: theme.spacing(LAYOUT_PADDING),
+    marginTop: theme.spacing(-LAYOUT_PADDING)
   },
   topCardFlexBox: {
     display: "flex",

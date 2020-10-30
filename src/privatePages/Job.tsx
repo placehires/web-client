@@ -14,6 +14,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { JobWithCompanyQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import PrivateLayout from "../layout/PrivateLayout";
 import { LAYOUT_PADDING } from "../styles/variables";
 
 type JobPostProps = RouteComponentProps<{
@@ -44,7 +45,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   } = data.job;
 
   return (
-    <>
+    <PrivateLayout>
       <Container maxWidth="md">
         <Button
           onClick={() => {
@@ -132,7 +133,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           )}
         </div>
       </BoxLayout>
-    </>
+    </PrivateLayout>
   );
 };
 

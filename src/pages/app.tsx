@@ -1,6 +1,9 @@
 import { Router } from "@reach/router";
 import React from "react";
 
+import NotFoundComponent from "../components/NotFoundComponent";
+import { AuthInjectedProps } from "../hocs/withAuthentication";
+import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import Application from "../privatePages/Applications";
 import Company from "../privatePages/Company";
 import CreateJob from "../privatePages/CreateJob";
@@ -10,10 +13,6 @@ import Jobs from "../privatePages/Jobs";
 import Profile from "../privatePages/Profile";
 import Questionnaire from "../privatePages/Questionnaire";
 import UpcomingInterviews from "../privatePages/UpcomingInterviews";
-import NotFoundComponent from "../components/NotFoundComponent";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import PrivateLayout from "../layout/PrivateLayout";
 
 const App: React.FC<AuthInjectedProps> = () => {
   return (

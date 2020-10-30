@@ -10,24 +10,20 @@ import SEO from "./SEO";
 
 type PrivateLayoutProps = {
   children: React.ReactNode;
-  signedIn?: boolean;
   disableGutters?: boolean;
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
-  gutterTopBottom?: boolean;
-  maxWidth?: "md" | "lg" // default "lg"
+  maxWidth?: "md" | "lg"; // default "lg"
 };
 
 const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   children,
-  signedIn,
   disableGutters,
   disableGuttersMobile,
-  gutterTopBottom,
   fullHeight,
-                                                       maxWidth= "lg"
+  maxWidth = "lg"
 }) => {
-  const classes = useStyles({ disableGuttersMobile, gutterTopBottom });
+  const classes = useStyles({ disableGuttersMobile });
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
@@ -54,16 +50,13 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
     height: "100%",
     width: "100%"
   },
-  body: props => ({
+  body: (props) => ({
     flex: 1,
-    ...(props.gutterTopBottom && {
-      paddingTop: LAYOUT_PADDING,
-      paddingBottom: LAYOUT_PADDING,
-    }),
+    paddingTop: theme.spacing(LAYOUT_PADDING),
+    paddingBottom: theme.spacing(LAYOUT_PADDING),
     [theme.breakpoints.down("sm")]: {
       ...(props.disableGuttersMobile && {
-        paddingLeft: 0,
-        paddingRight: 0
+        padding: 0
       })
     }
   }),

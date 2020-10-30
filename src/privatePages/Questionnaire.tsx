@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import BoxLayout from "../components/BoxLayout";
 import Question from "../components/questionnaire/Question";
+import PrivateLayout from "../layout/PrivateLayout";
 
 const QUESTIONS_PER_SECTION = 3;
 
@@ -93,32 +94,34 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
   }, [sectionNumber]);
 
   return (
-    <div ref={topBarRef}>
-      <QuestionnaireTopBar sectionNumber={sectionNumber} progress={progress} />
-      {questionsToRender.map((question, index) => (
-        <Question
-          key={index}
-          questionNumber={(sectionNumber - 1) * QUESTIONS_PER_SECTION + index + 1}
-          question={question.description}
-          guidingQuestion={question.guidingQuestion}
-          options={question.options}
-        />
-      ))}
-      <Grid container justify="center">
-        {sectionNumber > 1 && (
-          <Button size="small" onClick={handleClickBack}>
-            <KeyboardArrowLeft /> Back
-          </Button>
-        )}
-        {sectionNumber < sectionsTotal ? (
-          <Button size="small" onClick={handleClickNext}>
-            Next <KeyboardArrowRight />
-          </Button>
-        ) : (
-          <Button size="small">Submit</Button>
-        )}
-      </Grid>
-    </div>
+    <PrivateLayout>
+      <div ref={topBarRef}>
+        <QuestionnaireTopBar sectionNumber={sectionNumber} progress={progress} />
+        {questionsToRender.map((question, index) => (
+          <Question
+            key={index}
+            questionNumber={(sectionNumber - 1) * QUESTIONS_PER_SECTION + index + 1}
+            question={question.description}
+            guidingQuestion={question.guidingQuestion}
+            options={question.options}
+          />
+        ))}
+        <Grid container justify="center">
+          {sectionNumber > 1 && (
+            <Button size="small" onClick={handleClickBack}>
+              <KeyboardArrowLeft /> Back
+            </Button>
+          )}
+          {sectionNumber < sectionsTotal ? (
+            <Button size="small" onClick={handleClickNext}>
+              Next <KeyboardArrowRight />
+            </Button>
+          ) : (
+            <Button size="small">Submit</Button>
+          )}
+        </Grid>
+      </div>
+    </PrivateLayout>
   );
 };
 

@@ -12,6 +12,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import PrivateLayout from "../layout/PrivateLayout";
 import { RECRUITER_ROLE } from "../utils/constants";
 
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
@@ -25,7 +26,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
   if (error) return <h1>{error.message}</h1>;
 
   return (
-    <>
+    <PrivateLayout>
       <Container maxWidth="md" className={classes.container}>
         <Typography component="h1" variant="h4">
           Your Jobs
@@ -53,7 +54,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
           return <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />;
         })
       )}
-    </>
+    </PrivateLayout>
   );
 };
 
