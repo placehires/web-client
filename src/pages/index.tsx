@@ -308,10 +308,13 @@ const useStyles = makeStyles((theme: Theme) => ({
     justifyContent: "space-evenly",
     alignItems: "center",
     flex: 1,
+    flexFlow: "wrap",
+    alignContent: "space-evenly",
     marginTop: theme.spacing(-2)
   },
   partnershipLogo: {
-    width: 200
+    width: 200,
+    margin: theme.spacing(2)
   },
   restApplicantWrapper: {
     ...FULL_SCREEN_WIDTH,
