@@ -32,7 +32,7 @@ const ApplicantDashboard = () => {
   }
   const [upcomingInterviews, setUpcomingInterviews] = useState(numUpcomingInterviews);
 
-  if (loading) return <LoadingComponent />;
+  if (loading) return <LoadingComponent fixed />;
   if (error) return <h1>{error.message}</h1>;
 
   const addInterview = () => {

@@ -12,6 +12,7 @@ import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
 import { ApplicantQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
   uid?: string;
@@ -25,12 +26,14 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery<
     ApplicantQuery
   >(APPLICANT, {
-    variables: { id: uid }
+    variables: { id: uid },
+    skip: user.role !== APPLICANT_ROLE
   });
   const { data: recruiterData, loading: recruiterLoading, error: recruiterError } = useQuery(
     RECRUITER_WITHOUT_COMPANY,
     {
-      variables: { id: uid }
+      variables: { id: uid },
+      skip: user.role !== RECRUITER_ROLE
     }
   );
   const loading = applicantLoading || recruiterLoading;
@@ -39,7 +42,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   return (
     <PrivateLayout maxWidth="md" disableGuttersMobile>
       {loading ? (
-        <LoadingComponent />
+        <LoadingComponent fixed />
       ) : error ? (
         <h1>Oops, something went wrong</h1>
       ) : applicantData.applicant ? (

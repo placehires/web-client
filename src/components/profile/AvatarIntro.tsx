@@ -1,7 +1,6 @@
 import { useMutation } from "@apollo/client";
 import { Avatar, Button, IconButton } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import EditIcon from "@material-ui/icons/Edit";
 import React, { useRef, useState } from "react";
 
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
@@ -80,14 +79,11 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
   header: {
     position: "relative",
     display: "flex",
-    justifyContent: "center",
-    height: 100
+    justifyContent: "center"
   },
   avatarWrapper: (props) => ({
     padding: 0,
     position: "relative",
-    top: -120,
-    height: 200,
     "&:hover": {
       opacity: props.setAvatar && 0.9
     }

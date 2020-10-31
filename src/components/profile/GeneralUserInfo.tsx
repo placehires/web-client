@@ -1,7 +1,6 @@
 import { Grid, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
-import SchoolIcon from "@material-ui/icons/School";
 import React, { useState } from "react";
 
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
@@ -9,7 +8,6 @@ import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentica
 import { APPLICANT_ROLE } from "../../utils/constants";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
-import ThemeImage from "../ThemeImage";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
@@ -29,38 +27,26 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 
   return (
     <>
-      <BoxLayout minHeight={55} withoutPadding>
-        <Grid container>
-          <ThemeImage imageLink={backgroundURL} />
-          <Grid item sm={3}>
-            <AvatarIntro
-              avatarURL={avatarURL}
-              setEditModal={isCurrentUser && setOpenIntro}
-              seekingSwitch={user.role === APPLICANT_ROLE}
-              seeking={seeking}
-            />
+      <BoxLayout className={classes.container}>
+        <AvatarIntro
+          avatarURL={avatarURL}
+          setEditModal={isCurrentUser && setOpenIntro}
+          seekingSwitch={user.role === APPLICANT_ROLE}
+          seeking={seeking}
+        />
+        <div className={classes.infoWrapper}>
+          <Typography variant="h4" className={classes.title}>
+            {`${firstName} ${lastName}`}
+          </Typography>
+          <Grid className={classes.textWithIcon}>
+            <LocationOnIcon color="secondary" />
+            <Typography> {city} </Typography>
           </Grid>
-          <Grid item container sm={9} className={classes.wrapper}>
-            <Grid item xs={12}>
-              <Typography variant="h4" className={classes.title}>
-                {`${firstName} ${lastName}`}
-              </Typography>
-            </Grid>
-            <Grid item xs={12} sm={4} className={classes.textWithIcon} color="secondary">
-              <LocationOnIcon />
-              <Typography> {city} </Typography>
-            </Grid>
-            <Grid item xs={12} sm={8} className={classes.textWithIcon} color="secondary">
-              <SchoolIcon />
-              <Typography> {school} </Typography>
-            </Grid>
-
-            <Grid item xs={12} className={classes.headline}>
-              <Typography>{`${headline}`}</Typography>
-            </Grid>
+          <Grid item xs={12} className={classes.headline}>
+            <Typography>{`${headline}`}</Typography>
           </Grid>
-          <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
-        </Grid>
+        </div>
+        <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <BoxLayout>
@@ -77,6 +63,9 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
 };
 
 export const useStyles = makeStyles((theme: Theme) => ({
+  container: {
+    display: "flex"
+  },
   title: {
     // padding: theme.spacing(3)
   },
@@ -89,7 +78,8 @@ export const useStyles = makeStyles((theme: Theme) => ({
   summary: {
     padding: theme.spacing(3)
   },
-  wrapper: {
+  infoWrapper: {
+    marginLeft: theme.spacing(3),
     marginTop: theme.spacing(3)
   },
   textWithIcon: {

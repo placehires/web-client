@@ -34,7 +34,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
         component="div"
         maxWidth={maxWidth}
         disableGutters={disableGutters}
-        className={classNames(classes.body, {})}
+        className={classNames(classes.body)}
       >
         <main className={fullHeight ? classes.main : ""}>{children}</main>
       </Container>
@@ -54,7 +54,7 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
     flex: 1,
     paddingTop: theme.spacing(LAYOUT_PADDING),
     paddingBottom: theme.spacing(LAYOUT_PADDING),
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("xs")]: {
       ...(props.disableGuttersMobile && {
         padding: 0
       })

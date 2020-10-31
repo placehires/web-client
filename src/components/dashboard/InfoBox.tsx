@@ -1,13 +1,14 @@
 import { Hidden, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { BusinessCenter, RecordVoiceOver } from "@material-ui/icons";
 import React from "react";
 
+import newInterviewsImg from "../../images/newInterviewsIcon.png";
+import newMatchesImg from "../../images/newMatchesIcon.png";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 
 type InfoBoxProps = {
-  type: string;
+  type: "upcomingInterviews" | "newMatches";
   value: number;
 };
 
@@ -19,9 +20,9 @@ const InfoBox: React.FC<InfoBoxProps> = ({ type, value }) => {
     <BoxLayout>
       <div className={classes.container}>
         {type == "upcomingInterviews" ? (
-          <RecordVoiceOver color="primary" className={classes.icon} />
+          <img src={newInterviewsImg} alt="New Interviews Icon" className={classes.icon} />
         ) : (
-          <BusinessCenter color="primary" className={classes.icon} />
+          <img src={newMatchesImg} alt="New Matches Icon" className={classes.icon} />
         )}
         <div>
           <Typography variant="h6">
@@ -46,6 +47,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   icon: {
     fontSize: "400%",
+    width: "1em",
+    height: "1em",
     marginRight: theme.spacing(LAYOUT_PADDING)
   }
 }));

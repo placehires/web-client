@@ -1,4 +1,4 @@
-import { Box, Theme, Typography } from "@material-ui/core";
+import { Box, Hidden, Theme, Typography } from "@material-ui/core";
 import { Button, Container, Grid } from "@material-ui/core";
 import LinearProgress from "@material-ui/core/LinearProgress";
 import { makeStyles, withStyles } from "@material-ui/core/styles";
@@ -30,12 +30,12 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
     <BoxLayout>
       <Typography variant="h5">Complete Your Profile</Typography>
       <Typography variant="subtitle2" className={classes.subtitle}>
-        Help recruiter get to know you better by completing your profile details{" "}
+        Help recruiter get to know you better by completing your profile details
       </Typography>
       {/* TODO: the value should be dynamic*/}
       <BorderLinearProgress variant="determinate" value={50} className={classes.spacing} />
 
-      {addProfilePicHidden ? null : (
+      {addProfilePicHidden || (
         <IncompleteSection
           icon={<PhotoLibraryIcon fontSize="large" />}
           title="Set a profile picture"
@@ -44,7 +44,7 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
         />
       )}
 
-      {addJobDescriptionHidden ? null : (
+      {addJobDescriptionHidden || (
         <IncompleteSection
           icon={<DescriptionIcon fontSize="large" />}
           title="Complete your Experience Record"
@@ -76,11 +76,13 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
       <Grid item container direction="column">
         <Grid item>
           <Typography variant="subtitle1">
-            <strong> {title} </strong>
+            <strong>{title}</strong>
           </Typography>
         </Grid>
         <Grid>
-          <Typography variant="subtitle2"> {description}</Typography>
+          <Hidden xsDown>
+            <Typography variant="subtitle2"> {description}</Typography>
+          </Hidden>
         </Grid>
       </Grid>
       <Grid item>{button}</Grid>
