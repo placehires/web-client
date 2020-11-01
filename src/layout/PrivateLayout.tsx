@@ -27,7 +27,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
-      <SEO />
+      <SEO withoutSiteTitle />
       <EmailVerificationBar />
       <PrivateHeader />
       <Container
