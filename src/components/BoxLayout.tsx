@@ -41,6 +41,9 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     }
   },
   paper: (props) => ({
+    [theme.breakpoints.down("xs")]: {
+      padding: props.withoutPadding ? 0 : theme.spacing(2)
+    },
     padding: props.withoutPadding ? 0 : theme.spacing(3),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,

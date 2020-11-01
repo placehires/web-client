@@ -26,7 +26,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({ type, value }) => {
         )}
         <div>
           <Typography variant="h6">
-            {value} {type == "upcomingInterviews" ? `Upcoming Interview` : `New Match`}
+            {value}&nbsp;{type == "upcomingInterviews" ? `Upcoming Interview` : `New Match`}
             {value != 1 && (type == "upcomingInterviews" ? "s" : "es")}
           </Typography>
           <Typography variant="body1" color="textSecondary">
