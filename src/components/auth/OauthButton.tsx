@@ -42,7 +42,6 @@ const OauthButton: React.FC<OauthButtonProps> = ({
           <img className={classes.icon} src={iconSrc} alt={`${providerName} Authenticate Icon`} />
         }
         loaderSize={26}
-        type="submit"
         fullWidth
         color="primary"
         variant="contained"
