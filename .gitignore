@@ -1,6 +1,6 @@
 # public and cache
 .cache/
-public
+/public/
 
 # Local Netlify folder
 .netlify
@@ -60,7 +60,7 @@ typings/
 *.tgz
 
 # dotenv environment variable files
-.env*
+.env
 
 # Mac files
 .DS_Store

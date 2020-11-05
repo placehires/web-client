@@ -1,16 +1,17 @@
+import { useMutation } from "@apollo/client";
+import { Dialog, DialogContent, TextField } from "@material-ui/core";
 import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
-import { TextField, Dialog, DialogContent } from "@material-ui/core";
-import ThemeImage from "../../ThemeImage";
-import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
+
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
-import AvatarIntro from "../AvatarIntro";
 import {
   Company,
   UpdateCompanyMutation,
   UpdateCompanyMutationVariables
 } from "../../../generated/graphqlTypes";
+import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import DialogTitleWithClose from "../../DialogTitleWithClose";
+import ThemeImage from "../../ThemeImage";
+import AvatarIntro from "../AvatarIntro";
 
 type CompanyIntroModalProps = {
   defaultValues: Company;

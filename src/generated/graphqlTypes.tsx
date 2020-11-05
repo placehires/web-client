@@ -1,12 +1,9 @@
 /* This file was generated based on "codegen.yml". Do not edit manually. */
 /* eslint-disable */
-import gql from 'graphql-tag';
-import * as ApolloReactCommon from '@apollo/react-common';
-import * as ApolloReactHooks from '@apollo/react-hooks';
+import { gql } from '@apollo/client';
+import * as Apollo from '@apollo/client';
 export type Maybe<T> = T | null;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-
-
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: string;
@@ -1102,15 +1099,15 @@ export const ApplicantDocument = gql`
  *   },
  * });
  */
-export function useApplicantQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
-        return ApolloReactHooks.useQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
+export function useApplicantQuery(baseOptions?: Apollo.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
+        return Apollo.useQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
       }
-export function useApplicantLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
+export function useApplicantLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
+          return Apollo.useLazyQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
         }
 export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
-export type ApplicantQueryResult = ApolloReactCommon.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
+export type ApplicantQueryResult = Apollo.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
 export const UpdateApplicantIntroDocument = gql`
     mutation UpdateApplicantIntro($id: ID!, $firstName: String, $lastName: String, $summary: String, $headline: String, $backgroundFile: Upload) {
   updateApplicant(id: $id, firstName: $firstName, lastName: $lastName, summary: $summary, headline: $headline, backgroundFile: $backgroundFile) {
@@ -1118,7 +1115,7 @@ export const UpdateApplicantIntroDocument = gql`
   }
 }
     ${ApplicantIntroFieldsFragmentDoc}`;
-export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
+export type UpdateApplicantIntroMutationFn = Apollo.MutationFunction<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 
 /**
  * __useUpdateApplicantIntroMutation__
@@ -1142,12 +1139,12 @@ export type UpdateApplicantIntroMutationFn = ApolloReactCommon.MutationFunction<
  *   },
  * });
  */
-export function useUpdateApplicantIntroMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>(UpdateApplicantIntroDocument, baseOptions);
+export function useUpdateApplicantIntroMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>(UpdateApplicantIntroDocument, baseOptions);
       }
 export type UpdateApplicantIntroMutationHookResult = ReturnType<typeof useUpdateApplicantIntroMutation>;
-export type UpdateApplicantIntroMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantIntroMutation>;
-export type UpdateApplicantIntroMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
+export type UpdateApplicantIntroMutationResult = Apollo.MutationResult<UpdateApplicantIntroMutation>;
+export type UpdateApplicantIntroMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 export const UpdateApplicantSkillsDocument = gql`
     mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
   updateApplicant(id: $id, skills: $skills) {
@@ -1156,7 +1153,7 @@ export const UpdateApplicantSkillsDocument = gql`
   }
 }
     `;
-export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
+export type UpdateApplicantSkillsMutationFn = Apollo.MutationFunction<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
 
 /**
  * __useUpdateApplicantSkillsMutation__
@@ -1176,12 +1173,12 @@ export type UpdateApplicantSkillsMutationFn = ApolloReactCommon.MutationFunction
  *   },
  * });
  */
-export function useUpdateApplicantSkillsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>(UpdateApplicantSkillsDocument, baseOptions);
+export function useUpdateApplicantSkillsMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>(UpdateApplicantSkillsDocument, baseOptions);
       }
 export type UpdateApplicantSkillsMutationHookResult = ReturnType<typeof useUpdateApplicantSkillsMutation>;
-export type UpdateApplicantSkillsMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantSkillsMutation>;
-export type UpdateApplicantSkillsMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
+export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<UpdateApplicantSkillsMutation>;
+export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantSkillsMutation, UpdateApplicantSkillsMutationVariables>;
 export const UpdateApplicantExperienceDocument = gql`
     mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
   updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
@@ -1189,7 +1186,7 @@ export const UpdateApplicantExperienceDocument = gql`
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
-export type UpdateApplicantExperienceMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>;
+export type UpdateApplicantExperienceMutationFn = Apollo.MutationFunction<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>;
 
 /**
  * __useUpdateApplicantExperienceMutation__
@@ -1209,12 +1206,12 @@ export type UpdateApplicantExperienceMutationFn = ApolloReactCommon.MutationFunc
  *   },
  * });
  */
-export function useUpdateApplicantExperienceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>(UpdateApplicantExperienceDocument, baseOptions);
+export function useUpdateApplicantExperienceMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>(UpdateApplicantExperienceDocument, baseOptions);
       }
 export type UpdateApplicantExperienceMutationHookResult = ReturnType<typeof useUpdateApplicantExperienceMutation>;
-export type UpdateApplicantExperienceMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantExperienceMutation>;
-export type UpdateApplicantExperienceMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>;
+export type UpdateApplicantExperienceMutationResult = Apollo.MutationResult<UpdateApplicantExperienceMutation>;
+export type UpdateApplicantExperienceMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantExperienceMutation, UpdateApplicantExperienceMutationVariables>;
 export const DeleteApplicantExperienceDocument = gql`
     mutation DeleteApplicantExperience($id: ID!) {
   deleteApplicantExperience(id: $id) {
@@ -1222,7 +1219,7 @@ export const DeleteApplicantExperienceDocument = gql`
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
-export type DeleteApplicantExperienceMutationFn = ApolloReactCommon.MutationFunction<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>;
+export type DeleteApplicantExperienceMutationFn = Apollo.MutationFunction<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>;
 
 /**
  * __useDeleteApplicantExperienceMutation__
@@ -1241,12 +1238,12 @@ export type DeleteApplicantExperienceMutationFn = ApolloReactCommon.MutationFunc
  *   },
  * });
  */
-export function useDeleteApplicantExperienceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>) {
-        return ApolloReactHooks.useMutation<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>(DeleteApplicantExperienceDocument, baseOptions);
+export function useDeleteApplicantExperienceMutation(baseOptions?: Apollo.MutationHookOptions<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>) {
+        return Apollo.useMutation<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>(DeleteApplicantExperienceDocument, baseOptions);
       }
 export type DeleteApplicantExperienceMutationHookResult = ReturnType<typeof useDeleteApplicantExperienceMutation>;
-export type DeleteApplicantExperienceMutationResult = ApolloReactCommon.MutationResult<DeleteApplicantExperienceMutation>;
-export type DeleteApplicantExperienceMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>;
+export type DeleteApplicantExperienceMutationResult = Apollo.MutationResult<DeleteApplicantExperienceMutation>;
+export type DeleteApplicantExperienceMutationOptions = Apollo.BaseMutationOptions<DeleteApplicantExperienceMutation, DeleteApplicantExperienceMutationVariables>;
 export const AddApplicantEducationDocument = gql`
     mutation AddApplicantEducation($educationFields: EducationInput!) {
   addApplicantEducation(educationFields: $educationFields) {
@@ -1254,7 +1251,7 @@ export const AddApplicantEducationDocument = gql`
   }
 }
     ${EducationFieldsFragmentDoc}`;
-export type AddApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>;
+export type AddApplicantEducationMutationFn = Apollo.MutationFunction<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>;
 
 /**
  * __useAddApplicantEducationMutation__
@@ -1273,12 +1270,12 @@ export type AddApplicantEducationMutationFn = ApolloReactCommon.MutationFunction
  *   },
  * });
  */
-export function useAddApplicantEducationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>) {
-        return ApolloReactHooks.useMutation<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>(AddApplicantEducationDocument, baseOptions);
+export function useAddApplicantEducationMutation(baseOptions?: Apollo.MutationHookOptions<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>) {
+        return Apollo.useMutation<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>(AddApplicantEducationDocument, baseOptions);
       }
 export type AddApplicantEducationMutationHookResult = ReturnType<typeof useAddApplicantEducationMutation>;
-export type AddApplicantEducationMutationResult = ApolloReactCommon.MutationResult<AddApplicantEducationMutation>;
-export type AddApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>;
+export type AddApplicantEducationMutationResult = Apollo.MutationResult<AddApplicantEducationMutation>;
+export type AddApplicantEducationMutationOptions = Apollo.BaseMutationOptions<AddApplicantEducationMutation, AddApplicantEducationMutationVariables>;
 export const UpdateApplicantEducationDocument = gql`
     mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
   updateApplicantEducation(id: $id, educationFields: $educationFields) {
@@ -1286,7 +1283,7 @@ export const UpdateApplicantEducationDocument = gql`
   }
 }
     ${EducationFieldsFragmentDoc}`;
-export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
+export type UpdateApplicantEducationMutationFn = Apollo.MutationFunction<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
 
 /**
  * __useUpdateApplicantEducationMutation__
@@ -1306,12 +1303,12 @@ export type UpdateApplicantEducationMutationFn = ApolloReactCommon.MutationFunct
  *   },
  * });
  */
-export function useUpdateApplicantEducationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>(UpdateApplicantEducationDocument, baseOptions);
+export function useUpdateApplicantEducationMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>(UpdateApplicantEducationDocument, baseOptions);
       }
 export type UpdateApplicantEducationMutationHookResult = ReturnType<typeof useUpdateApplicantEducationMutation>;
-export type UpdateApplicantEducationMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantEducationMutation>;
-export type UpdateApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
+export type UpdateApplicantEducationMutationResult = Apollo.MutationResult<UpdateApplicantEducationMutation>;
+export type UpdateApplicantEducationMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantEducationMutation, UpdateApplicantEducationMutationVariables>;
 export const DeleteApplicantEducationDocument = gql`
     mutation DeleteApplicantEducation($id: ID!) {
   deleteApplicantEducation(id: $id) {
@@ -1319,7 +1316,7 @@ export const DeleteApplicantEducationDocument = gql`
   }
 }
     ${EducationFieldsFragmentDoc}`;
-export type DeleteApplicantEducationMutationFn = ApolloReactCommon.MutationFunction<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>;
+export type DeleteApplicantEducationMutationFn = Apollo.MutationFunction<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>;
 
 /**
  * __useDeleteApplicantEducationMutation__
@@ -1338,12 +1335,12 @@ export type DeleteApplicantEducationMutationFn = ApolloReactCommon.MutationFunct
  *   },
  * });
  */
-export function useDeleteApplicantEducationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>) {
-        return ApolloReactHooks.useMutation<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>(DeleteApplicantEducationDocument, baseOptions);
+export function useDeleteApplicantEducationMutation(baseOptions?: Apollo.MutationHookOptions<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>) {
+        return Apollo.useMutation<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>(DeleteApplicantEducationDocument, baseOptions);
       }
 export type DeleteApplicantEducationMutationHookResult = ReturnType<typeof useDeleteApplicantEducationMutation>;
-export type DeleteApplicantEducationMutationResult = ApolloReactCommon.MutationResult<DeleteApplicantEducationMutation>;
-export type DeleteApplicantEducationMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>;
+export type DeleteApplicantEducationMutationResult = Apollo.MutationResult<DeleteApplicantEducationMutation>;
+export type DeleteApplicantEducationMutationOptions = Apollo.BaseMutationOptions<DeleteApplicantEducationMutation, DeleteApplicantEducationMutationVariables>;
 export const AddApplicantExperienceDocument = gql`
     mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
   addApplicantExperience(experienceFields: $experienceFields) {
@@ -1351,7 +1348,7 @@ export const AddApplicantExperienceDocument = gql`
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
-export type AddApplicantExperienceMutationFn = ApolloReactCommon.MutationFunction<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>;
+export type AddApplicantExperienceMutationFn = Apollo.MutationFunction<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>;
 
 /**
  * __useAddApplicantExperienceMutation__
@@ -1370,12 +1367,12 @@ export type AddApplicantExperienceMutationFn = ApolloReactCommon.MutationFunctio
  *   },
  * });
  */
-export function useAddApplicantExperienceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>) {
-        return ApolloReactHooks.useMutation<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>(AddApplicantExperienceDocument, baseOptions);
+export function useAddApplicantExperienceMutation(baseOptions?: Apollo.MutationHookOptions<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>) {
+        return Apollo.useMutation<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>(AddApplicantExperienceDocument, baseOptions);
       }
 export type AddApplicantExperienceMutationHookResult = ReturnType<typeof useAddApplicantExperienceMutation>;
-export type AddApplicantExperienceMutationResult = ApolloReactCommon.MutationResult<AddApplicantExperienceMutation>;
-export type AddApplicantExperienceMutationOptions = ApolloReactCommon.BaseMutationOptions<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>;
+export type AddApplicantExperienceMutationResult = Apollo.MutationResult<AddApplicantExperienceMutation>;
+export type AddApplicantExperienceMutationOptions = Apollo.BaseMutationOptions<AddApplicantExperienceMutation, AddApplicantExperienceMutationVariables>;
 export const UpdateSeekingStatusDocument = gql`
     mutation UpdateSeekingStatus($seeking: Boolean!) {
   updateSeekingStatus(seeking: $seeking) {
@@ -1384,7 +1381,7 @@ export const UpdateSeekingStatusDocument = gql`
   }
 }
     `;
-export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
+export type UpdateSeekingStatusMutationFn = Apollo.MutationFunction<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
 
 /**
  * __useUpdateSeekingStatusMutation__
@@ -1403,12 +1400,12 @@ export type UpdateSeekingStatusMutationFn = ApolloReactCommon.MutationFunction<U
  *   },
  * });
  */
-export function useUpdateSeekingStatusMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>(UpdateSeekingStatusDocument, baseOptions);
+export function useUpdateSeekingStatusMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>) {
+        return Apollo.useMutation<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>(UpdateSeekingStatusDocument, baseOptions);
       }
 export type UpdateSeekingStatusMutationHookResult = ReturnType<typeof useUpdateSeekingStatusMutation>;
-export type UpdateSeekingStatusMutationResult = ApolloReactCommon.MutationResult<UpdateSeekingStatusMutation>;
-export type UpdateSeekingStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
+export type UpdateSeekingStatusMutationResult = Apollo.MutationResult<UpdateSeekingStatusMutation>;
+export type UpdateSeekingStatusMutationOptions = Apollo.BaseMutationOptions<UpdateSeekingStatusMutation, UpdateSeekingStatusMutationVariables>;
 export const UpdateApplicantProjectsDocument = gql`
     mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
   updateApplicant(id: $id, projects: $projects) {
@@ -1421,7 +1418,7 @@ export const UpdateApplicantProjectsDocument = gql`
   }
 }
     `;
-export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
+export type UpdateApplicantProjectsMutationFn = Apollo.MutationFunction<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
 
 /**
  * __useUpdateApplicantProjectsMutation__
@@ -1441,12 +1438,12 @@ export type UpdateApplicantProjectsMutationFn = ApolloReactCommon.MutationFuncti
  *   },
  * });
  */
-export function useUpdateApplicantProjectsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>(UpdateApplicantProjectsDocument, baseOptions);
+export function useUpdateApplicantProjectsMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>(UpdateApplicantProjectsDocument, baseOptions);
       }
 export type UpdateApplicantProjectsMutationHookResult = ReturnType<typeof useUpdateApplicantProjectsMutation>;
-export type UpdateApplicantProjectsMutationResult = ApolloReactCommon.MutationResult<UpdateApplicantProjectsMutation>;
-export type UpdateApplicantProjectsMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
+export type UpdateApplicantProjectsMutationResult = Apollo.MutationResult<UpdateApplicantProjectsMutation>;
+export type UpdateApplicantProjectsMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantProjectsMutation, UpdateApplicantProjectsMutationVariables>;
 export const ApplicantApplicationsDocument = gql`
     query ApplicantApplications {
   applicantApplications {
@@ -1482,15 +1479,15 @@ export const ApplicantApplicationsDocument = gql`
  *   },
  * });
  */
-export function useApplicantApplicationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
-        return ApolloReactHooks.useQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
+export function useApplicantApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
+        return Apollo.useQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
       }
-export function useApplicantApplicationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
+export function useApplicantApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>) {
+          return Apollo.useLazyQuery<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>(ApplicantApplicationsDocument, baseOptions);
         }
 export type ApplicantApplicationsQueryHookResult = ReturnType<typeof useApplicantApplicationsQuery>;
 export type ApplicantApplicationsLazyQueryHookResult = ReturnType<typeof useApplicantApplicationsLazyQuery>;
-export type ApplicantApplicationsQueryResult = ApolloReactCommon.QueryResult<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>;
+export type ApplicantApplicationsQueryResult = Apollo.QueryResult<ApplicantApplicationsQuery, ApplicantApplicationsQueryVariables>;
 export const RecruiterApplicationsDocument = gql`
     query RecruiterApplications($jobId: ID!) {
   recruiterApplications(jobId: $jobId) {
@@ -1522,15 +1519,15 @@ export const RecruiterApplicationsDocument = gql`
  *   },
  * });
  */
-export function useRecruiterApplicationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
-        return ApolloReactHooks.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
+export function useRecruiterApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
+        return Apollo.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
       }
-export function useRecruiterApplicationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
+export function useRecruiterApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
+          return Apollo.useLazyQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
         }
 export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruiterApplicationsQuery>;
 export type RecruiterApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsLazyQuery>;
-export type RecruiterApplicationsQueryResult = ApolloReactCommon.QueryResult<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>;
+export type RecruiterApplicationsQueryResult = Apollo.QueryResult<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>;
 export const RecruiterApplicationsByStatusDocument = gql`
     query RecruiterApplicationsByStatus($status: String!) {
   recruiterApplicationsByStatus(status: $status) {
@@ -1568,15 +1565,15 @@ export const RecruiterApplicationsByStatusDocument = gql`
  *   },
  * });
  */
-export function useRecruiterApplicationsByStatusQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
-        return ApolloReactHooks.useQuery<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>(RecruiterApplicationsByStatusDocument, baseOptions);
+export function useRecruiterApplicationsByStatusQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
+        return Apollo.useQuery<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>(RecruiterApplicationsByStatusDocument, baseOptions);
       }
-export function useRecruiterApplicationsByStatusLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>(RecruiterApplicationsByStatusDocument, baseOptions);
+export function useRecruiterApplicationsByStatusLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
+          return Apollo.useLazyQuery<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>(RecruiterApplicationsByStatusDocument, baseOptions);
         }
 export type RecruiterApplicationsByStatusQueryHookResult = ReturnType<typeof useRecruiterApplicationsByStatusQuery>;
 export type RecruiterApplicationsByStatusLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsByStatusLazyQuery>;
-export type RecruiterApplicationsByStatusQueryResult = ApolloReactCommon.QueryResult<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>;
+export type RecruiterApplicationsByStatusQueryResult = Apollo.QueryResult<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>;
 export const SendApplicationDocument = gql`
     mutation SendApplication($id: ID!) {
   sendApplication(id: $id) {
@@ -1585,7 +1582,7 @@ export const SendApplicationDocument = gql`
   }
 }
     `;
-export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<SendApplicationMutation, SendApplicationMutationVariables>;
+export type SendApplicationMutationFn = Apollo.MutationFunction<SendApplicationMutation, SendApplicationMutationVariables>;
 
 /**
  * __useSendApplicationMutation__
@@ -1604,12 +1601,12 @@ export type SendApplicationMutationFn = ApolloReactCommon.MutationFunction<SendA
  *   },
  * });
  */
-export function useSendApplicationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SendApplicationMutation, SendApplicationMutationVariables>) {
-        return ApolloReactHooks.useMutation<SendApplicationMutation, SendApplicationMutationVariables>(SendApplicationDocument, baseOptions);
+export function useSendApplicationMutation(baseOptions?: Apollo.MutationHookOptions<SendApplicationMutation, SendApplicationMutationVariables>) {
+        return Apollo.useMutation<SendApplicationMutation, SendApplicationMutationVariables>(SendApplicationDocument, baseOptions);
       }
 export type SendApplicationMutationHookResult = ReturnType<typeof useSendApplicationMutation>;
-export type SendApplicationMutationResult = ApolloReactCommon.MutationResult<SendApplicationMutation>;
-export type SendApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<SendApplicationMutation, SendApplicationMutationVariables>;
+export type SendApplicationMutationResult = Apollo.MutationResult<SendApplicationMutation>;
+export type SendApplicationMutationOptions = Apollo.BaseMutationOptions<SendApplicationMutation, SendApplicationMutationVariables>;
 export const RemoveApplicationDocument = gql`
     mutation RemoveApplication($id: ID!) {
   removeApplication(id: $id) {
@@ -1617,7 +1614,7 @@ export const RemoveApplicationDocument = gql`
   }
 }
     `;
-export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
+export type RemoveApplicationMutationFn = Apollo.MutationFunction<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 
 /**
  * __useRemoveApplicationMutation__
@@ -1636,12 +1633,12 @@ export type RemoveApplicationMutationFn = ApolloReactCommon.MutationFunction<Rem
  *   },
  * });
  */
-export function useRemoveApplicationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>) {
-        return ApolloReactHooks.useMutation<RemoveApplicationMutation, RemoveApplicationMutationVariables>(RemoveApplicationDocument, baseOptions);
+export function useRemoveApplicationMutation(baseOptions?: Apollo.MutationHookOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>) {
+        return Apollo.useMutation<RemoveApplicationMutation, RemoveApplicationMutationVariables>(RemoveApplicationDocument, baseOptions);
       }
 export type RemoveApplicationMutationHookResult = ReturnType<typeof useRemoveApplicationMutation>;
-export type RemoveApplicationMutationResult = ApolloReactCommon.MutationResult<RemoveApplicationMutation>;
-export type RemoveApplicationMutationOptions = ApolloReactCommon.BaseMutationOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
+export type RemoveApplicationMutationResult = Apollo.MutationResult<RemoveApplicationMutation>;
+export type RemoveApplicationMutationOptions = Apollo.BaseMutationOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 export const UpdateApplicationStatusDocument = gql`
     mutation UpdateApplicationStatus($id: ID!, $status: String!) {
   updateApplicationStatus(id: $id, status: $status) {
@@ -1649,7 +1646,7 @@ export const UpdateApplicationStatusDocument = gql`
   }
 }
     `;
-export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFunction<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
+export type UpdateApplicationStatusMutationFn = Apollo.MutationFunction<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
 
 /**
  * __useUpdateApplicationStatusMutation__
@@ -1669,12 +1666,12 @@ export type UpdateApplicationStatusMutationFn = ApolloReactCommon.MutationFuncti
  *   },
  * });
  */
-export function useUpdateApplicationStatusMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>(UpdateApplicationStatusDocument, baseOptions);
+export function useUpdateApplicationStatusMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>(UpdateApplicationStatusDocument, baseOptions);
       }
 export type UpdateApplicationStatusMutationHookResult = ReturnType<typeof useUpdateApplicationStatusMutation>;
-export type UpdateApplicationStatusMutationResult = ApolloReactCommon.MutationResult<UpdateApplicationStatusMutation>;
-export type UpdateApplicationStatusMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
+export type UpdateApplicationStatusMutationResult = Apollo.MutationResult<UpdateApplicationStatusMutation>;
+export type UpdateApplicationStatusMutationOptions = Apollo.BaseMutationOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
 export const SelectForInterviewDocument = gql`
     mutation SelectForInterview($id: ID!) {
   selectForInterview(id: $id) {
@@ -1682,7 +1679,7 @@ export const SelectForInterviewDocument = gql`
   }
 }
     `;
-export type SelectForInterviewMutationFn = ApolloReactCommon.MutationFunction<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
+export type SelectForInterviewMutationFn = Apollo.MutationFunction<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
 
 /**
  * __useSelectForInterviewMutation__
@@ -1701,12 +1698,12 @@ export type SelectForInterviewMutationFn = ApolloReactCommon.MutationFunction<Se
  *   },
  * });
  */
-export function useSelectForInterviewMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>) {
-        return ApolloReactHooks.useMutation<SelectForInterviewMutation, SelectForInterviewMutationVariables>(SelectForInterviewDocument, baseOptions);
+export function useSelectForInterviewMutation(baseOptions?: Apollo.MutationHookOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>) {
+        return Apollo.useMutation<SelectForInterviewMutation, SelectForInterviewMutationVariables>(SelectForInterviewDocument, baseOptions);
       }
 export type SelectForInterviewMutationHookResult = ReturnType<typeof useSelectForInterviewMutation>;
-export type SelectForInterviewMutationResult = ApolloReactCommon.MutationResult<SelectForInterviewMutation>;
-export type SelectForInterviewMutationOptions = ApolloReactCommon.BaseMutationOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
+export type SelectForInterviewMutationResult = Apollo.MutationResult<SelectForInterviewMutation>;
+export type SelectForInterviewMutationOptions = Apollo.BaseMutationOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
 export const HireApplicantDocument = gql`
     mutation HireApplicant($id: ID!) {
   hireApplicant(id: $id) {
@@ -1714,7 +1711,7 @@ export const HireApplicantDocument = gql`
   }
 }
     `;
-export type HireApplicantMutationFn = ApolloReactCommon.MutationFunction<HireApplicantMutation, HireApplicantMutationVariables>;
+export type HireApplicantMutationFn = Apollo.MutationFunction<HireApplicantMutation, HireApplicantMutationVariables>;
 
 /**
  * __useHireApplicantMutation__
@@ -1733,12 +1730,12 @@ export type HireApplicantMutationFn = ApolloReactCommon.MutationFunction<HireApp
  *   },
  * });
  */
-export function useHireApplicantMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<HireApplicantMutation, HireApplicantMutationVariables>) {
-        return ApolloReactHooks.useMutation<HireApplicantMutation, HireApplicantMutationVariables>(HireApplicantDocument, baseOptions);
+export function useHireApplicantMutation(baseOptions?: Apollo.MutationHookOptions<HireApplicantMutation, HireApplicantMutationVariables>) {
+        return Apollo.useMutation<HireApplicantMutation, HireApplicantMutationVariables>(HireApplicantDocument, baseOptions);
       }
 export type HireApplicantMutationHookResult = ReturnType<typeof useHireApplicantMutation>;
-export type HireApplicantMutationResult = ApolloReactCommon.MutationResult<HireApplicantMutation>;
-export type HireApplicantMutationOptions = ApolloReactCommon.BaseMutationOptions<HireApplicantMutation, HireApplicantMutationVariables>;
+export type HireApplicantMutationResult = Apollo.MutationResult<HireApplicantMutation>;
+export type HireApplicantMutationOptions = Apollo.BaseMutationOptions<HireApplicantMutation, HireApplicantMutationVariables>;
 export const CompanyDocument = gql`
     query Company($id: ID!) {
   company(id: $id) {
@@ -1763,15 +1760,15 @@ export const CompanyDocument = gql`
  *   },
  * });
  */
-export function useCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
-        return ApolloReactHooks.useQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
+export function useCompanyQuery(baseOptions?: Apollo.QueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
+        return Apollo.useQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
       }
-export function useCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
+export function useCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
+          return Apollo.useLazyQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
         }
 export type CompanyQueryHookResult = ReturnType<typeof useCompanyQuery>;
 export type CompanyLazyQueryHookResult = ReturnType<typeof useCompanyLazyQuery>;
-export type CompanyQueryResult = ApolloReactCommon.QueryResult<CompanyQuery, CompanyQueryVariables>;
+export type CompanyQueryResult = Apollo.QueryResult<CompanyQuery, CompanyQueryVariables>;
 export const UpdateCompanyDocument = gql`
     mutation UpdateCompany($id: ID!, $name: String, $avatarFile: Upload, $backgroundFile: Upload, $overview: String, $headquarters: String, $locations: [String], $industry: String, $companySize: Int, $website: URL) {
   updateCompany(id: $id, name: $name, avatarFile: $avatarFile, backgroundFile: $backgroundFile, overview: $overview, headquarters: $headquarters, locations: $locations, industry: $industry, website: $website, companySize: $companySize) {
@@ -1779,7 +1776,7 @@ export const UpdateCompanyDocument = gql`
   }
 }
     ${CompanyFieldsFragmentDoc}`;
-export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
+export type UpdateCompanyMutationFn = Apollo.MutationFunction<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
 
 /**
  * __useUpdateCompanyMutation__
@@ -1807,12 +1804,12 @@ export type UpdateCompanyMutationFn = ApolloReactCommon.MutationFunction<UpdateC
  *   },
  * });
  */
-export function useUpdateCompanyMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateCompanyMutation, UpdateCompanyMutationVariables>(UpdateCompanyDocument, baseOptions);
+export function useUpdateCompanyMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>) {
+        return Apollo.useMutation<UpdateCompanyMutation, UpdateCompanyMutationVariables>(UpdateCompanyDocument, baseOptions);
       }
 export type UpdateCompanyMutationHookResult = ReturnType<typeof useUpdateCompanyMutation>;
-export type UpdateCompanyMutationResult = ApolloReactCommon.MutationResult<UpdateCompanyMutation>;
-export type UpdateCompanyMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
+export type UpdateCompanyMutationResult = Apollo.MutationResult<UpdateCompanyMutation>;
+export type UpdateCompanyMutationOptions = Apollo.BaseMutationOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
 export const JobBasicDocument = gql`
     query JobBasic($id: ID!) {
   job(id: $id) {
@@ -1839,15 +1836,15 @@ export const JobBasicDocument = gql`
  *   },
  * });
  */
-export function useJobBasicQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
-        return ApolloReactHooks.useQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
+export function useJobBasicQuery(baseOptions?: Apollo.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
+        return Apollo.useQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
       }
-export function useJobBasicLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
+export function useJobBasicLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
+          return Apollo.useLazyQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
         }
 export type JobBasicQueryHookResult = ReturnType<typeof useJobBasicQuery>;
 export type JobBasicLazyQueryHookResult = ReturnType<typeof useJobBasicLazyQuery>;
-export type JobBasicQueryResult = ApolloReactCommon.QueryResult<JobBasicQuery, JobBasicQueryVariables>;
+export type JobBasicQueryResult = Apollo.QueryResult<JobBasicQuery, JobBasicQueryVariables>;
 export const JobWithCompanyDocument = gql`
     query JobWithCompany($id: ID!) {
   job(id: $id) {
@@ -1879,15 +1876,15 @@ export const JobWithCompanyDocument = gql`
  *   },
  * });
  */
-export function useJobWithCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
-        return ApolloReactHooks.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
+export function useJobWithCompanyQuery(baseOptions?: Apollo.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
+        return Apollo.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
       }
-export function useJobWithCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
+export function useJobWithCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
+          return Apollo.useLazyQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
         }
 export type JobWithCompanyQueryHookResult = ReturnType<typeof useJobWithCompanyQuery>;
 export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithCompanyLazyQuery>;
-export type JobWithCompanyQueryResult = ApolloReactCommon.QueryResult<JobWithCompanyQuery, JobWithCompanyQueryVariables>;
+export type JobWithCompanyQueryResult = Apollo.QueryResult<JobWithCompanyQuery, JobWithCompanyQueryVariables>;
 export const CreateJobDocument = gql`
     mutation CreateJob($position: String, $description: String, $location: String, $qualifications: [String], $skills: [String], $positionType: String, $duration: Int, $yearsOfExperience: Int) {
   createJob(position: $position, description: $description, location: $location, qualifications: $qualifications, skills: $skills, positionType: $positionType, duration: $duration, yearsOfExperience: $yearsOfExperience) {
@@ -1895,7 +1892,7 @@ export const CreateJobDocument = gql`
   }
 }
     ${JobFieldsFragmentDoc}`;
-export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<CreateJobMutation, CreateJobMutationVariables>;
+export type CreateJobMutationFn = Apollo.MutationFunction<CreateJobMutation, CreateJobMutationVariables>;
 
 /**
  * __useCreateJobMutation__
@@ -1921,12 +1918,12 @@ export type CreateJobMutationFn = ApolloReactCommon.MutationFunction<CreateJobMu
  *   },
  * });
  */
-export function useCreateJobMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateJobMutation, CreateJobMutationVariables>) {
-        return ApolloReactHooks.useMutation<CreateJobMutation, CreateJobMutationVariables>(CreateJobDocument, baseOptions);
+export function useCreateJobMutation(baseOptions?: Apollo.MutationHookOptions<CreateJobMutation, CreateJobMutationVariables>) {
+        return Apollo.useMutation<CreateJobMutation, CreateJobMutationVariables>(CreateJobDocument, baseOptions);
       }
 export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
-export type CreateJobMutationResult = ApolloReactCommon.MutationResult<CreateJobMutation>;
-export type CreateJobMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateJobMutation, CreateJobMutationVariables>;
+export type CreateJobMutationResult = Apollo.MutationResult<CreateJobMutation>;
+export type CreateJobMutationOptions = Apollo.BaseMutationOptions<CreateJobMutation, CreateJobMutationVariables>;
 export const RecruiterJobsDocument = gql`
     query RecruiterJobs {
   recruiterJobs {
@@ -1950,15 +1947,15 @@ export const RecruiterJobsDocument = gql`
  *   },
  * });
  */
-export function useRecruiterJobsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
-        return ApolloReactHooks.useQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
+export function useRecruiterJobsQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
+        return Apollo.useQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
       }
-export function useRecruiterJobsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
+export function useRecruiterJobsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterJobsQuery, RecruiterJobsQueryVariables>) {
+          return Apollo.useLazyQuery<RecruiterJobsQuery, RecruiterJobsQueryVariables>(RecruiterJobsDocument, baseOptions);
         }
 export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
 export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
-export type RecruiterJobsQueryResult = ApolloReactCommon.QueryResult<RecruiterJobsQuery, RecruiterJobsQueryVariables>;
+export type RecruiterJobsQueryResult = Apollo.QueryResult<RecruiterJobsQuery, RecruiterJobsQueryVariables>;
 export const NotificationsDocument = gql`
     query Notifications($receiver: ID!) {
   notifications(receiver: $receiver) {
@@ -1983,15 +1980,15 @@ export const NotificationsDocument = gql`
  *   },
  * });
  */
-export function useNotificationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
-        return ApolloReactHooks.useQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
+export function useNotificationsQuery(baseOptions?: Apollo.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
+        return Apollo.useQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
       }
-export function useNotificationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
+export function useNotificationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
+          return Apollo.useLazyQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
         }
 export type NotificationsQueryHookResult = ReturnType<typeof useNotificationsQuery>;
 export type NotificationsLazyQueryHookResult = ReturnType<typeof useNotificationsLazyQuery>;
-export type NotificationsQueryResult = ApolloReactCommon.QueryResult<NotificationsQuery, NotificationsQueryVariables>;
+export type NotificationsQueryResult = Apollo.QueryResult<NotificationsQuery, NotificationsQueryVariables>;
 export const ReadNotificationsDocument = gql`
     mutation ReadNotifications($id: ID!) {
   readNotification(id: $id) {
@@ -2000,7 +1997,7 @@ export const ReadNotificationsDocument = gql`
   }
 }
     `;
-export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
+export type ReadNotificationsMutationFn = Apollo.MutationFunction<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
 
 /**
  * __useReadNotificationsMutation__
@@ -2019,12 +2016,12 @@ export type ReadNotificationsMutationFn = ApolloReactCommon.MutationFunction<Rea
  *   },
  * });
  */
-export function useReadNotificationsMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>) {
-        return ApolloReactHooks.useMutation<ReadNotificationsMutation, ReadNotificationsMutationVariables>(ReadNotificationsDocument, baseOptions);
+export function useReadNotificationsMutation(baseOptions?: Apollo.MutationHookOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>) {
+        return Apollo.useMutation<ReadNotificationsMutation, ReadNotificationsMutationVariables>(ReadNotificationsDocument, baseOptions);
       }
 export type ReadNotificationsMutationHookResult = ReturnType<typeof useReadNotificationsMutation>;
-export type ReadNotificationsMutationResult = ApolloReactCommon.MutationResult<ReadNotificationsMutation>;
-export type ReadNotificationsMutationOptions = ApolloReactCommon.BaseMutationOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
+export type ReadNotificationsMutationResult = Apollo.MutationResult<ReadNotificationsMutation>;
+export type ReadNotificationsMutationOptions = Apollo.BaseMutationOptions<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
 export const SubscribeNotificationsDocument = gql`
     subscription SubscribeNotifications($receiver: ID!) {
   notificationAdded(receiver: $receiver) {
@@ -2049,11 +2046,11 @@ export const SubscribeNotificationsDocument = gql`
  *   },
  * });
  */
-export function useSubscribeNotificationsSubscription(baseOptions?: ApolloReactHooks.SubscriptionHookOptions<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>) {
-        return ApolloReactHooks.useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(SubscribeNotificationsDocument, baseOptions);
+export function useSubscribeNotificationsSubscription(baseOptions?: Apollo.SubscriptionHookOptions<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>) {
+        return Apollo.useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(SubscribeNotificationsDocument, baseOptions);
       }
 export type SubscribeNotificationsSubscriptionHookResult = ReturnType<typeof useSubscribeNotificationsSubscription>;
-export type SubscribeNotificationsSubscriptionResult = ApolloReactCommon.SubscriptionResult<SubscribeNotificationsSubscription>;
+export type SubscribeNotificationsSubscriptionResult = Apollo.SubscriptionResult<SubscribeNotificationsSubscription>;
 export const RecruiterWithCompanyDocument = gql`
     query RecruiterWithCompany($id: ID!) {
   recruiter(id: $id) {
@@ -2082,15 +2079,15 @@ ${CompanyFieldsFragmentDoc}`;
  *   },
  * });
  */
-export function useRecruiterWithCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
-        return ApolloReactHooks.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
+export function useRecruiterWithCompanyQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
+        return Apollo.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
       }
-export function useRecruiterWithCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
+export function useRecruiterWithCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
+          return Apollo.useLazyQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
         }
 export type RecruiterWithCompanyQueryHookResult = ReturnType<typeof useRecruiterWithCompanyQuery>;
 export type RecruiterWithCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithCompanyLazyQuery>;
-export type RecruiterWithCompanyQueryResult = ApolloReactCommon.QueryResult<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>;
+export type RecruiterWithCompanyQueryResult = Apollo.QueryResult<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>;
 export const RecruiterWithoutCompanyDocument = gql`
     query RecruiterWithoutCompany($id: ID!) {
   recruiter(id: $id) {
@@ -2115,15 +2112,15 @@ export const RecruiterWithoutCompanyDocument = gql`
  *   },
  * });
  */
-export function useRecruiterWithoutCompanyQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
-        return ApolloReactHooks.useQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
+export function useRecruiterWithoutCompanyQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
+        return Apollo.useQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
       }
-export function useRecruiterWithoutCompanyLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
-          return ApolloReactHooks.useLazyQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
+export function useRecruiterWithoutCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
+          return Apollo.useLazyQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
         }
 export type RecruiterWithoutCompanyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyQuery>;
 export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyLazyQuery>;
-export type RecruiterWithoutCompanyQueryResult = ApolloReactCommon.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
+export type RecruiterWithoutCompanyQueryResult = Apollo.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
 export const UpdateRecruiterDocument = gql`
     mutation UpdateRecruiter($id: ID!, $backgroundFile: Upload, $firstName: String, $lastName: String, $headline: String, $summary: String) {
   updateRecruiter(id: $id, backgroundFile: $backgroundFile, firstName: $firstName, lastName: $lastName, headline: $headline, summary: $summary) {
@@ -2131,7 +2128,7 @@ export const UpdateRecruiterDocument = gql`
   }
 }
     ${RecruiterFieldsFragmentDoc}`;
-export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;
+export type UpdateRecruiterMutationFn = Apollo.MutationFunction<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;
 
 /**
  * __useUpdateRecruiterMutation__
@@ -2155,9 +2152,9 @@ export type UpdateRecruiterMutationFn = ApolloReactCommon.MutationFunction<Updat
  *   },
  * });
  */
-export function useUpdateRecruiterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>) {
-        return ApolloReactHooks.useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(UpdateRecruiterDocument, baseOptions);
+export function useUpdateRecruiterMutation(baseOptions?: Apollo.MutationHookOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>) {
+        return Apollo.useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(UpdateRecruiterDocument, baseOptions);
       }
 export type UpdateRecruiterMutationHookResult = ReturnType<typeof useUpdateRecruiterMutation>;
-export type UpdateRecruiterMutationResult = ApolloReactCommon.MutationResult<UpdateRecruiterMutation>;
-export type UpdateRecruiterMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;
+export type UpdateRecruiterMutationResult = Apollo.MutationResult<UpdateRecruiterMutation>;
+export type UpdateRecruiterMutationOptions = Apollo.BaseMutationOptions<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>;

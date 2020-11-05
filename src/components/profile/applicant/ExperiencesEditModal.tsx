@@ -1,21 +1,22 @@
+import { useMutation } from "@apollo/client";
 import React, { useEffect, useState } from "react";
-import {
-  DeleteApplicantExperienceMutation,
-  Experience,
-  UpdateApplicantExperienceMutation,
-  UpdateApplicantExperienceMutationVariables,
-  DeleteApplicantExperienceMutationVariables
-} from "../../../generated/graphqlTypes";
-import { useMutation } from "@apollo/react-hooks";
+
 import {
   APPLICANT,
   DELETE_APPLICANT_EXPERIENCES,
   UPDATE_APPLICANT_EXPERIENCES
 } from "../../../apollo/operations/applicantOperations";
+import {
+  DeleteApplicantExperienceMutation,
+  DeleteApplicantExperienceMutationVariables,
+  Experience,
+  UpdateApplicantExperienceMutation,
+  UpdateApplicantExperienceMutationVariables
+} from "../../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
+import { updateCacheAfterRemove } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import ExperiencesForm from "./ExperiencesForm";
-import { updateCacheAfterRemove } from "../../../utils/utils";
-import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 
 interface ExperiencesEditModalProps extends AuthInjectedProps {
   defaultExperience: Experience;

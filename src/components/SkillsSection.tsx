@@ -1,14 +1,15 @@
-import React, { useState } from "react";
-import { ExecutionResult } from "graphql";
-import Typography from "@material-ui/core/Typography";
+import { Box } from "@material-ui/core";
 import Grid from "@material-ui/core/Grid";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import Typography from "@material-ui/core/Typography";
+import { ExecutionResult } from "graphql";
+import React, { useState } from "react";
+
+import { SKILL_MAPPING } from "../utils/constants";
 import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
-import SkillsEditModal from "./SkillsEditModal";
 import SkillsAddModal from "./SkillsAddModal";
-import { Box } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { SKILL_MAPPING } from "../utils/constants";
+import SkillsEditModal from "./SkillsEditModal";
 
 type SkillsSectionProps = {
   skills: string[];

@@ -1,40 +1,36 @@
-import React, { useState } from "react";
-import { useQuery, useMutation, useSubscription } from "@apollo/react-hooks";
-import moment from "moment";
+import { useMutation, useQuery, useSubscription } from "@apollo/client";
 import {
-  IconButton,
-  Badge,
-  ListItemIcon,
+  AppBar,
   Avatar,
+  Badge,
+  Container,
+  Grid,
+  IconButton,
+  ListItemIcon,
   Menu,
   MenuItem,
-  Typography,
-  AppBar,
   Toolbar,
-  Grid,
-  Container
+  Typography
 } from "@material-ui/core";
-import {
-  Notifications,
-  ExitToApp,
-  AccountBox,
-  Work,
-  NotificationsPaused,
-  Forum
-} from "@material-ui/icons";
 import { makeStyles } from "@material-ui/core/styles";
+import {
+  AccountBox,
+  ExitToApp,
+  Forum,
+  Notifications,
+  NotificationsPaused,
+  Work
+} from "@material-ui/icons";
+import { formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
-import { logout } from "../services/authService";
-import LoadingComponent from "../components/LoadingComponent";
-import { addNotification } from "../services/notificationService";
+import React, { useState } from "react";
+
 import {
   NOTIFICATIONS,
   READ_NOTIFICATION,
   SUBSCRIBE_NOTIFICATIONS
 } from "../apollo/operations/notificationOperations";
-import useForceUpdate from "../hooks/useForceUpdate";
-import { RECRUITER_ROLE } from "../utils/constants";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import LoadingComponent from "../components/LoadingComponent";
 import {
   NotificationsQuery,
   NotificationsQueryVariables,
@@ -43,6 +39,11 @@ import {
   SubscribeNotificationsSubscription,
   SubscribeNotificationsSubscriptionVariables
 } from "../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import useForceUpdate from "../hooks/useForceUpdate";
+import { logout } from "../services/authService";
+import { addNotification } from "../services/notificationService";
+import { RECRUITER_ROLE } from "../utils/constants";
 import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
@@ -101,7 +102,6 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   };
 
   const renderNotifications = () => {
-    const now = moment();
     if (loading)
       return (
         <MenuItem>
@@ -137,7 +137,9 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
               color={read ? "inherit" : "primary"}
               className={read ? classes.readNotification : ""}
             >
-              {moment.duration(moment(createdAt).diff(now)).humanize(true)}
+              {formatDistanceToNow(new Date(createdAt), {
+                addSuffix: true
+              })}
             </Typography>
           </div>
         </MenuItem>
@@ -151,7 +153,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
         <Container maxWidth="lg">
           <Grid container justify="space-between" alignItems="center">
             <Grid item>
-              <SiteTitle siteTitle="Matchii" />
+              <SiteTitle signedIn={true} />
             </Grid>
             <Grid item>
               <IconButton

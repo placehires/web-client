@@ -1,145 +1,220 @@
-import React from "react";
-import { Link as GLink } from "gatsby";
-import { makeStyles } from "@material-ui/core/styles";
 import {
-  Typography,
-  Grid,
+  AppBar,
   Button,
+  Collapse,
+  Container,
+  Grid,
   Link,
-  Theme,
-  Drawer,
   List,
   ListItem,
+  ListItemIcon,
   ListItemText,
-  Divider,
-  IconButton,
-  AppBar,
   Toolbar,
-  Container
+  Typography
 } from "@material-ui/core";
-import { ChevronLeft, Menu } from "@material-ui/icons";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { ArrowForwardIos } from "@material-ui/icons";
+import { Link as GLink } from "gatsby";
+import { FluidObject } from "gatsby-image";
+import { Squash as Hamburger } from "hamburger-react";
+import React from "react";
+import Helmet from "react-helmet";
+
+import BackgroundImage from "../components/BackgroundImage";
+import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../styles/variables";
 import SiteTitle from "./SiteTitle";
-import { LAYOUT_PADDING } from "../styles/variables";
+
+const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
 
 const OPTIONS = [
   {
-    name: "DISCOVER RESTAURANTS",
-    to: "/discover-restaurant"
+    name: "Our Story",
+    to: "/our-story"
   },
   {
-    name: "ABOUT",
-    to: "/about"
+    name: "For Restaurants",
+    to: "/restaurants"
   },
   {
-    name: "HOW IT WORKS",
-    to: "/how-it-works"
-  },
-  {
-    name: "OUR TEAM",
-    to: "/our-team"
-  },
-  {
-    name: "PRICING",
-    to: "/pricing"
+    name: "For Applicants",
+    to: "/applicants"
   }
 ];
 
-type SignedOutOptionsProps = {
-  siteTitle?: string;
+const DRAWER_OPTIONS = [
+  ...OPTIONS,
+  {
+    name: "Contact Us",
+    to: "/contact-us"
+  }
+];
+
+type PublicHeaderProps = {
+  fluidImage?: FluidObject;
+  backgroundHeight?: number;
+  color?: string;
+  children?: React.ReactNode;
+  pageTitleOnBackground?: string;
+  hideXl?: boolean;
 };
 
-const SignedOutOptions: React.FC<SignedOutOptionsProps> = ({ siteTitle }) => {
-  const classes = useStyles();
+const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
+  const classes = useStyles({ ...props, open });
 
-  const handleDrawerOpen = () => {
-    setOpen(true);
-  };
+  const mainHeaderSection = (
+    <Toolbar disableGutters className={classes.toolbar}>
+      <Container maxWidth="lg" className={classes.container}>
+        <Grid container justify="space-between" alignItems="center">
+          <Grid item className={classes.title}>
+            <SiteTitle purple={!props.fluidImage} />
+          </Grid>
 
-  const handleDrawerClose = () => {
-    setOpen(false);
-  };
+          <Grid item className={classes.leftLinks}>
+            {OPTIONS.map((option, index) => (
+              <div key={option.to}>
+                <Link
+                  component={GLink}
+                  to={option.to}
+                  underline="none"
+                  color="inherit"
+                  variant="h6"
+                >
+                  {option.name}
+                </Link>
+                {index !== OPTIONS.length - 1 && (
+                  <Typography
+                    display="inline"
+                    color="inherit"
+                    variant="h6"
+                    component="h4"
+                    className={classes.navigationSeparator}
+                  >
+                    |
+                  </Typography>
+                )}
+              </div>
+            ))}
+          </Grid>
+          <Grid item className={classes.rightLinks}>
+            <div className={classes.signInSignUp}>
+              <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+                Sign up
+              </Button>
+              <Button variant="contained" color="primary" component={GLink} to="/login">
+                Sign In
+              </Button>
+            </div>
+            <div className={classes.menuButton}>
+              <Hamburger
+                toggled={open}
+                toggle={setOpen}
+                size={18}
+                label="Matchii Mobile Navigation Drawer Hamburger"
+              />
+            </div>
+          </Grid>
+        </Grid>
+      </Container>
+    </Toolbar>
+  );
 
   return (
-    <>
-      <AppBar position="static" color="inherit">
-        <Toolbar disableGutters>
-          <Container maxWidth="lg" className={classes.container}>
-            <Grid container justify="space-between" alignItems="center">
-              <Grid item className={classes.title}>
-                <IconButton
-                  color="inherit"
-                  onClick={handleDrawerOpen}
-                  edge="start"
-                  size="medium"
-                  className={classes.menuButton}
-                >
-                  <Menu />
-                </IconButton>
-                <SiteTitle siteTitle={siteTitle} />
-              </Grid>
-
-              <Grid item className={classes.leftLinks}>
-                {OPTIONS.map((option, index) => (
-                  <div key={option.to}>
-                    <Link
-                      component={GLink}
-                      to={option.to}
-                      underline="none"
-                      color="inherit"
-                      variant="subtitle2"
-                    >
-                      {option.name}
-                    </Link>
-                    {index !== OPTIONS.length - 1 && (
-                      <Typography
-                        variant="caption"
-                        color="textSecondary"
-                        className={classes.navigationSeparator}
-                      >
-                        |
-                      </Typography>
-                    )}
-                  </div>
-                ))}
-              </Grid>
-              <Grid item className={classes.rightLinks}>
-                <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-                  Sign up
-                </Button>
-                <Button variant="contained" color="primary" component={GLink} to="/login">
-                  Sign In
-                </Button>
-              </Grid>
-            </Grid>
-          </Container>
-        </Toolbar>
+    <div className={props.hideXl ? classes.hideXl : ""}>
+      <Helmet>
+        <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
+      </Helmet>
+      <AppBar position="static" color="inherit" className={classes.appBar} elevation={2}>
+        {props.fluidImage ? (
+          <div className={classes.backgroundWrapper}>
+            <BackgroundImage
+              alt={`Matchii ${props.pageTitleOnBackground} Hero Image`}
+              fluid={props.fluidImage}
+              loading="eager"
+              contentClassName={classes.backgroundContent}
+              fullHeight
+            >
+              {mainHeaderSection}
+              {props.pageTitleOnBackground ? (
+                <div className={classes.pageTitleWrapper}>
+                  <Typography variant="h2" component="h1" className={classes.pageTitle}>
+                    {props.pageTitleOnBackground}
+                  </Typography>
+                </div>
+              ) : (
+                props.children
+              )}
+            </BackgroundImage>
+          </div>
+        ) : (
+          mainHeaderSection
+        )}
       </AppBar>
-
-      <Drawer variant="persistent" anchor="left" open={open}>
-        <div className={classes.drawerHeader}>
-          <IconButton onClick={handleDrawerClose} size="medium">
-            <ChevronLeft />
-          </IconButton>
+      <Collapse in={open} className={classes.drawerWrapper}>
+        <div className={classes.drawer}>
+          <List className={classes.list} disablePadding>
+            {DRAWER_OPTIONS.map((option) => (
+              <Link
+                component={GLink}
+                underline="none"
+                color="inherit"
+                to={option.to}
+                key={option.to}
+              >
+                <ListItem disableGutters className={classes.listItem}>
+                  <ListItemText
+                    primary={option.name}
+                    primaryTypographyProps={{ variant: "h5", component: "h4" }}
+                  />
+                  <ListItemIcon className={classes.listIcon}>
+                    <ArrowForwardIos />
+                  </ListItemIcon>
+                </ListItem>
+              </Link>
+            ))}
+          </List>
+          <div className={classes.mobileSignUpSignIn}>
+            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+              Sign up
+            </Button>
+            <Button variant="contained" color="primary" component={GLink} to="/login">
+              Sign In
+            </Button>
+          </div>
         </div>
-        <Divider />
-        <List>
-          {OPTIONS.map((option) => (
-            <Link component={GLink} underline="none" to={option.to} key={option.to}>
-              <ListItem button>
-                <ListItemText primary={option.name} />
-              </ListItem>
-            </Link>
-          ))}
-        </List>
-      </Drawer>
-    </>
+      </Collapse>
+    </div>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const hideMobile = (theme: Theme) => ({
+  [theme.breakpoints.down("sm")]: {
+    display: "none"
+  }
+});
+
+const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((theme: Theme) => ({
+  appBar: (props) => ({
+    color: props.fluidImage ? "#fff" : props.color
+  }),
+  toolbar: (props) => ({
+    backgroundColor:
+      props.fluidImage && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
+    transitionDelay: props.fluidImage && props.open ? "0s" : "0.3s"
+  }),
+  backgroundWrapper: (props) => ({
+    height: props.backgroundHeight || 500,
+    position: "relative",
+    backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
+  }),
+  backgroundContent: {
+    display: "flex",
+    flexDirection: "column",
+    height: "100%"
+  },
   container: {
-    padding: theme.spacing(0, LAYOUT_PADDING)
+    padding: theme.spacing(0, LAYOUT_PADDING),
+    fontWeight: 500
   },
   root: {
     display: "flex",
@@ -148,7 +223,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   menuButton: {
     [theme.breakpoints.up("md")]: {
       display: "none"
-    }
+    },
+    marginLeft: theme.spacing(2)
   },
   title: {
     display: "flex",
@@ -159,28 +235,67 @@ const useStyles = makeStyles((theme: Theme) => ({
     flex: 1,
     padding: theme.spacing(0, 4),
     alignItems: "center",
-    [theme.breakpoints.down("sm")]: {
-      display: "none"
-    }
+    ...hideMobile(theme)
   },
   navigationSeparator: {
     margin: theme.spacing(0, 2)
   },
   rightLinks: {
     display: "flex",
-    alignItems: "flex-end",
+    alignItems: "center",
     justifyContent: "flex-end"
   },
-  drawerHeader: {
+  signInSignUp: {
+    ...hideMobile(theme)
+  },
+  drawerWrapper: {
+    position: "fixed",
+    top: TOOLBAR_HEIGHT,
+    width: "100%",
+    zIndex: 1200
+  },
+  drawer: (props) => ({
+    color: props.fluidImage ? "#fff" : "inherit",
+    height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
+    position: "relative",
+    backgroundColor: props.fluidImage ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
+  }),
+  mobileSignUpSignIn: {
     display: "flex",
-    justifyContent: "flex-end"
+    justifyContent: "space-evenly",
+    marginTop: theme.spacing(3)
   },
-  searchBar: {
-    width: "25%"
+  list: {
+    width: "100%"
+  },
+  listItem: (props) => ({
+    padding: theme.spacing(2, 0),
+    margin: theme.spacing(0, LAYOUT_PADDING),
+    borderBottom: `2px solid ${props.fluidImage ? "#5c3e7f" : "#e8ebf2"}`,
+    width: "initial"
+  }),
+  listIcon: {
+    minWidth: "unset",
+    color: "inherit"
   },
   signUp: {
     margin: theme.spacing(0, 2)
+  },
+  pageTitleWrapper: {
+    height: "100%",
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  pageTitle: {
+    marginTop: theme.spacing(-2)
+  },
+  hideXl: {
+    [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
+      display: "none"
+    }
   }
 }));
 
-export default SignedOutOptions;
+export default PublicHeader;

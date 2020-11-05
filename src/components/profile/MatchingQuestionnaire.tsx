@@ -1,34 +1,21 @@
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { Card, CardHeader, CardContent, Button, Typography, Theme } from "@material-ui/core";
-import React from "react";
-import { CircularProgress, Box } from "@material-ui/core";
+import { Button, Card, CardContent, CardHeader, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
+import React from "react";
 
-interface MatchingQuestionnaireProps extends AuthInjectedProps {
+import CircularProgressWithLabel from "../CircularProgressWithLabel";
+
+interface MatchingQuestionnaireProps {
   value: number;
 }
 
 const MatchingQuestionnaire: React.FC<MatchingQuestionnaireProps> = ({ value }) => {
   const classes = useStyles();
+
   return (
     <Card className={classes.card}>
       <CardHeader title="Matching Questionnaire" />
       <CardContent>
-        <Box position="relative" display="inline-flex">
-          <CircularProgress variant="static" value={75} thickness={8} size={150} />
-          <Box
-            top={0}
-            left={0}
-            bottom={0}
-            right={0}
-            position="absolute"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-          >
-            <Typography variant="caption" component="div">{`${Math.round(value)}%`}</Typography>
-          </Box>
-        </Box>
+        <CircularProgressWithLabel value={value} />
         <Typography> Complete the Questionnaire for accurate matching </Typography>
         <Button variant="contained"> Continue </Button>
       </CardContent>
@@ -43,4 +30,4 @@ export const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default withAuthentication(MatchingQuestionnaire);
+export default MatchingQuestionnaire;

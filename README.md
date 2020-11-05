@@ -1,5 +1,7 @@
 # Matchii Web Client
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/d951aaed-b6dc-42ad-81cb-20408845ecd2/deploy-status)](https://app.netlify.com/sites/matchii/deploys)
+
 ## Developing
 
 ### Prerequisites

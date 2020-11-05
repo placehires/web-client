@@ -1,8 +1,9 @@
-import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExecutionResult } from "graphql";
-import { TextField, Box } from "@material-ui/core";
+import { Box, TextField } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import Autocomplete from "@material-ui/lab/Autocomplete";
+import { ExecutionResult } from "graphql";
+import React, { useState } from "react";
+
 import { SKILL_MAPPING } from "../utils/constants";
 import ItemOperationDialog from "./ItemOperationDialog";
 

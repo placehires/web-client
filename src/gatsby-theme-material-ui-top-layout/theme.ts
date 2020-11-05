@@ -1,0 +1,99 @@
+import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
+
+import { TOOLBAR_HEIGHT } from "../styles/variables";
+
+const headerFontFamily = {
+  fontFamily: "Raleway"
+};
+
+let theme = createMuiTheme({
+  palette: {
+    primary: {
+      main: "#4a148c"
+    },
+    secondary: {
+      main: "#8d0982"
+    },
+    error: {
+      main: "#d32f2f"
+    },
+    background: {
+      default: "#fff"
+    }
+  },
+  typography: {
+    h1: {
+      ...headerFontFamily,
+      fontSize: "3.75rem",
+      fontWeight: 500
+    },
+    h2: {
+      ...headerFontFamily,
+      fontSize: "3rem",
+      fontWeight: 600
+    },
+    h3: {
+      ...headerFontFamily,
+      fontSize: "2.125rem",
+      fontWeight: 800
+    },
+    h4: {
+      ...headerFontFamily,
+      fontSize: "1.5rem",
+      fontWeight: 800
+    },
+    h5: {
+      ...headerFontFamily,
+      fontSize: "1.25rem",
+      fontWeight: 600
+    },
+    h6: {
+      ...headerFontFamily,
+      fontSize: "1rem",
+      fontWeight: 600
+    },
+    subtitle1: {
+      ...headerFontFamily,
+      fontWeight: 300
+    }
+  },
+  spacing: (factor) => `${0.5 * factor}rem`,
+  overrides: {
+    // global css
+    MuiCssBaseline: {
+      "@global": {
+        body: {
+          overflowWrap: "break-word",
+          overflowX: "hidden"
+        }
+      }
+    },
+    // input
+    MuiInputBase: {
+      input: {
+        "&$disabled": {
+          cursor: "not-allowed"
+        }
+      }
+    },
+    // max-width lg of container
+    MuiContainer: {
+      maxWidthLg: {
+        "@media (min-width:960px)": {
+          maxWidth: 1128
+        }
+      }
+    },
+    // header toolbar height
+    MuiToolbar: {
+      regular: {
+        minHeight: TOOLBAR_HEIGHT,
+        backgroundColor: "inherit",
+        boxShadow: "inherit"
+      }
+    }
+  }
+});
+
+theme = responsiveFontSizes(theme);
+export default theme;

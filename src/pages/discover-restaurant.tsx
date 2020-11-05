@@ -1,13 +1,14 @@
-import React from "react";
-import { Typography, Button, Box, CardContent, CardMedia, Card, Grid } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Box, Button, Card, CardContent, CardMedia, Grid, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import CheckIcon from "@material-ui/icons/Check";
 import ClearIcon from "@material-ui/icons/Clear";
 import Rating from "@material-ui/lab/Rating";
-import Layout from "../layout/Layout";
-import theme from "../theme";
-import { LAYOUT_PADDING } from "../styles/variables";
+import React from "react";
+
 import PreviewCard from "../components/PreviewCard";
+import theme from "../gatsby-theme-material-ui-top-layout/theme";
+import PublicLayout from "../layout/PublicLayout";
+import { LAYOUT_PADDING } from "../styles/variables";
 
 const RESTAURANT = {
   name: "Steak House",
@@ -66,7 +67,7 @@ const DiscoverRestaurant = () => {
   const moreRestaurants = MORE;
 
   return (
-    <Layout noBodyStyle>
+    <PublicLayout>
       <Grid container component="main">
         <Grid item sm={12} md={8} className={classes.main}>
           <div>
@@ -151,7 +152,7 @@ const DiscoverRestaurant = () => {
           ))}
         </Grid>
       </Grid>
-    </Layout>
+    </PublicLayout>
   );
 };
 

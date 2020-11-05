@@ -1,35 +1,34 @@
-import React from "react";
 import { Router } from "@reach/router";
-import Layout from "../layout/Layout";
-import Profile from "../clientPages/Profile";
-import Application from "../clientPages/Applications";
-import Company from "../clientPages/Company";
-import CreateJob from "../clientPages/CreateJob";
-import Job from "../clientPages/Job";
-import Jobs from "../clientPages/Jobs";
-import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import NotFoundComponent from "../components/NotFoundComponent";
-import Questionnaire from "../clientPages/Questionnaire";
-import Dashboard from "../clientPages/Dashboard";
-import UpcomingInterviews from "../clientPages/UpcomingInterviews";
+import React from "react";
 
-const App = () => {
+import NotFoundComponent from "../components/NotFoundComponent";
+import { AuthInjectedProps } from "../hocs/withAuthentication";
+import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
+import Application from "../privatePages/Applications";
+import Company from "../privatePages/Company";
+import CreateJob from "../privatePages/CreateJob";
+import Dashboard from "../privatePages/Dashboard";
+import Job from "../privatePages/Job";
+import Jobs from "../privatePages/Jobs";
+import Profile from "../privatePages/Profile";
+import Questionnaire from "../privatePages/Questionnaire";
+import UpcomingInterviews from "../privatePages/UpcomingInterviews";
+
+const App: React.FC<AuthInjectedProps> = () => {
   return (
-    <Layout signedIn>
-      <Router basepath="/app">
-        <Application path="/applications" />
-        <Dashboard path="/dashboard" />
-        <CreateJob path="/jobs/create" />
-        <Jobs path="/jobs" />
-        <Job path="/jobs/:jobId" />
-        <Questionnaire path="/questionnaire" />
-        <UpcomingInterviews path="/upcoming-interviews" />
-        <Company path="/companies/:cid" />
-        <Profile path="/:uid" />
-        <Profile path="/" />
-        <NotFoundComponent default />
-      </Router>
-    </Layout>
+    <Router basepath="/app">
+      <Application path="/applications" />
+      <Dashboard path="/dashboard" />
+      <CreateJob path="/jobs/create" />
+      <Jobs path="/jobs" />
+      <Job path="/jobs/:jobId" />
+      <Questionnaire path="/questionnaire" />
+      <UpcomingInterviews path="/upcoming-interviews" />
+      <Company path="/companies/:cid" />
+      <Profile path="/:uid" />
+      <Profile path="/" />
+      <NotFoundComponent default />
+    </Router>
   );
 };
 

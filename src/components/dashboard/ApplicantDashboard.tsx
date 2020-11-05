@@ -1,20 +1,23 @@
+import { useQuery } from "@apollo/client";
+import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { Typography, Grid, Button, Hidden } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../styles/variables";
-import BoxLayout from "../BoxLayout";
-import { useQuery } from "@apollo/react-hooks";
-import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
-import LoadingComponent from "../LoadingComponent";
+import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { LAYOUT_PADDING } from "../../styles/variables";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants";
-import MatchCard from "./MatchCard";
+import BoxLayout from "../BoxLayout";
+import CircularProgressWithLabel from "../CircularProgressWithLabel";
+import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
+import MatchCard from "./MatchCard";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
   const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const questionnaireProgressValue = 60;
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
 
@@ -29,7 +32,7 @@ const ApplicantDashboard = () => {
   }
   const [upcomingInterviews, setUpcomingInterviews] = useState(numUpcomingInterviews);
 
-  if (loading) return <LoadingComponent />;
+  if (loading) return <LoadingComponent fixed />;
   if (error) return <h1>{error.message}</h1>;
 
   const addInterview = () => {
@@ -37,25 +40,26 @@ const ApplicantDashboard = () => {
   };
 
   return (
-    <div className={classes.main}>
+    <>
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
-          <BoxLayout>
-            <div className={classes.matchingApplication}>
-              <div>
-                <Typography variant="h6">Matching Application</Typography>
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>
-                    Complete the application for accurate matching. By fulfilling one <br />
-                    application, you can get matched with others.
-                  </Hidden>
-                </Typography>
-              </div>
-              <Button variant="contained" color="primary">
-                <Typography noWrap>Resume </Typography>
-              </Button>
+          <BoxLayout className={classes.matchingApplicationWrapper}>
+            <CircularProgressWithLabel value={questionnaireProgressValue} color="inherit" />
+            <div>
+              <Typography variant="h6">Matching Application</Typography>
+              <Typography variant="body1" color="textSecondary">
+                <Hidden mdDown>
+                  Complete the application for accurate matching. By fulfilling one <br />
+                  application, you can get matched with others.
+                </Hidden>
+              </Typography>
             </div>
+            <Button variant="contained" className={classes.questionnaireButton}>
+              <Typography noWrap color="primary">
+                {questionnaireProgressValue ? "Resume" : "Start"}
+              </Typography>
+            </Button>
           </BoxLayout>
         </Grid>
         <Grid item xs={6}>
@@ -92,20 +96,25 @@ const ApplicantDashboard = () => {
           </BoxLayout>
         </Grid>
       </Grid>
-    </div>
+    </>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  main: {},
   grid: {
-    margin: `${theme.spacing(LAYOUT_PADDING)} auto`,
-    maxWidth: theme.breakpoints.values.md
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
-  matchingApplication: {
+  matchingApplicationWrapper: {
+    backgroundColor: "#513291",
+    border: "1px solid #BCBCBC",
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
+    color: "#fff"
+  },
+  questionnaireButton: {
+    backgroundColor: "#fff",
+    textTransform: "none"
   }
 }));
 

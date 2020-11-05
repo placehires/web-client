@@ -1,8 +1,6 @@
-import React from "react";
-import { useMutation } from "@apollo/react-hooks";
-import { Link } from "gatsby";
+import { useMutation } from "@apollo/client";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   Block,
@@ -11,6 +9,16 @@ import {
   ExpandMore,
   Help
 } from "@material-ui/icons";
+import { Link } from "gatsby";
+import React from "react";
+
+import {
+  APPLICANT_APPLICATIONS,
+  RECRUITER_APPLICATIONS_BY_STATUS,
+  REMOVE_APPLICATION,
+  SEND_APPLICATION,
+  UPDATE_APPLICATION_STATUS
+} from "../../apollo/operations/applicationOperations";
 import {
   Application,
   RemoveApplicationMutation,
@@ -20,18 +28,11 @@ import {
   UpdateApplicationStatusMutation,
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
-import {
-  APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS_BY_STATUS,
-  REMOVE_APPLICATION,
-  SEND_APPLICATION,
-  UPDATE_APPLICATION_STATUS
-} from "../../apollo/operations/applicationOperations";
 import { alertSuccess } from "../../services/notificationService";
+import { LAYOUT_PADDING } from "../../styles/variables";
+import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
 import { updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
-import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE, APPLICANT_ROLE } from "../../utils/constants";
-import { LAYOUT_PADDING } from "../../styles/variables";
 
 type MatchCardProps = {
   application: Application;

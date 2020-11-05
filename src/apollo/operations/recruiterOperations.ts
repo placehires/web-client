@@ -1,4 +1,5 @@
 import gql from "graphql-tag";
+
 import { COMPANY_FIELDS, RECRUITER_FIELDS } from "../fragments";
 
 export const RECRUITER_WITH_COMPANY = gql`

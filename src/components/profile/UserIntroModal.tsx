@@ -1,21 +1,22 @@
+import { useMutation } from "@apollo/client";
+import { Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
-import { Grid, TextField, Dialog, DialogContent } from "@material-ui/core";
-import { updateProfileImage } from "../../services/authService";
-import ThemeImage from "../ThemeImage";
-import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
+
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { APPLICANT_ROLE } from "../../utils/constants";
-import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
-import AvatarIntro from "./AvatarIntro";
+import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import {
   UpdateApplicantIntroMutation,
   UpdateApplicantIntroMutationVariables,
   UpdateRecruiterMutation,
   UpdateRecruiterMutationVariables
 } from "../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
+import { updateProfileImage } from "../../services/authService";
+import { APPLICANT_ROLE } from "../../utils/constants";
+import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
 import DialogTitleWithClose from "../DialogTitleWithClose";
+import ThemeImage from "../ThemeImage";
+import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {
   defaultValues: any;

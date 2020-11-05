@@ -1,14 +1,15 @@
+import { useMutation } from "@apollo/client";
+import { Grid, TextField } from "@material-ui/core";
 import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
-import { TextField, Grid } from "@material-ui/core";
+
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
-import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
-import { isValidURL } from "../../../utils/utils";
 import {
   Company,
   UpdateCompanyMutation,
   UpdateRecruiterMutationVariables
 } from "../../../generated/graphqlTypes";
+import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
+import { isValidURL } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 
 type CompanyOverviewModalProps = {

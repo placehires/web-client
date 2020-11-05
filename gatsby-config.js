@@ -1,11 +1,51 @@
+require("dotenv").config({
+  path: `.env.${process.env.NODE_ENV}`
+});
+
 module.exports = {
   siteMetadata: {
+    siteUrl: `https://matchii.io`,
     title: `Matchii`,
     description: `Matchii is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
   },
   plugins: [
+    `gatsby-plugin-sitemap`,
+    {
+      resolve: `gatsby-theme-material-ui`,
+      options: {
+        webFontsConfig: {
+          fonts: {
+            google: [
+              {
+                family: "Raleway",
+                variants: ["300", "500", "600", "800"],
+                strategy: "cdn"
+              },
+              {
+                family: "Roboto",
+                variants: ["300", "400", "500"],
+                strategy: "cdn"
+              }
+            ]
+          },
+          useMinify: true,
+          usePreload: true,
+          usePreconnect: true
+        }
+      }
+    },
+    {
+      resolve: `gatsby-plugin-manifest`,
+      options: {
+        name: `Matchii`,
+        short_name: `Matchii`,
+        start_url: `/`,
+        icon: `src/images/logoCircle.png`,
+        display: `standalone`
+      }
+    },
     `gatsby-plugin-react-helmet`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
@@ -24,16 +64,15 @@ module.exports = {
       }
     },
     {
-      resolve: `gatsby-plugin-material-ui`,
-      options: {
-        stylesProvider: {
-          injectFirst: true
-        }
-      }
-    },
-    {
       resolve: `gatsby-plugin-create-client-paths`,
       options: { prefixes: [`/app/*`] }
+    },
+    {
+      resolve: "@sentry/gatsby",
+      options: {
+        dsn: process.env.SENTRY_DSN,
+        environment: process.env.NODE_ENV
+      }
     },
     {
       resolve: "gatsby-plugin-webpack-bundle-analyser-v2",

@@ -1,7 +1,6 @@
-import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
+import { useMutation } from "@apollo/client";
 import { Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   Block,
@@ -9,6 +8,13 @@ import {
   ExpandMore,
   Help
 } from "@material-ui/icons";
+import React, { useState } from "react";
+
+import {
+  HIRE_APPLICANT,
+  SELECT_FOR_INTERVIEW,
+  UPDATE_APPLICATION_STATUS
+} from "../../apollo/operations/applicationOperations";
 import {
   Application,
   HireApplicantMutation,
@@ -18,15 +24,10 @@ import {
   UpdateApplicationStatusMutation,
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
-import {
-  HIRE_APPLICANT,
-  SELECT_FOR_INTERVIEW,
-  UPDATE_APPLICATION_STATUS
-} from "../../apollo/operations/applicationOperations";
 import { alertSuccess } from "../../services/notificationService";
-import LoadingButton from "../LoadingButton";
-import { APPLICATION_STATUS_VALUES } from "../../utils/constants";
 import { LAYOUT_PADDING } from "../../styles/variables";
+import { APPLICATION_STATUS_VALUES } from "../../utils/constants";
+import LoadingButton from "../LoadingButton";
 
 type ApplicationPreviewProps = {
   application: Application;

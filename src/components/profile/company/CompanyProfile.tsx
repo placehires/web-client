@@ -1,11 +1,12 @@
-import React from "react";
-import { useQuery } from "@apollo/react-hooks";
+import { useQuery } from "@apollo/client";
 import pick from "lodash/pick";
-import CompanyIntro from "./CompanyIntro";
+import React from "react";
+
 import { COMPANY } from "../../../apollo/operations/companyOperations";
-import CompanyOverview from "./CompanyOverview";
-import LoadingComponent from "../../LoadingComponent";
 import { CompanyQuery, CompanyQueryVariables } from "../../../generated/graphqlTypes";
+import LoadingComponent from "../../LoadingComponent";
+import CompanyIntro from "./CompanyIntro";
+import CompanyOverview from "./CompanyOverview";
 
 type CompanyProfileProps = {
   cid: string;

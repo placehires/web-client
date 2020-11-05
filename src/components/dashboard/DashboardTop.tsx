@@ -1,10 +1,9 @@
-import React from "react";
 import { Avatar, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React from "react";
+
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import Image from "../../images/purple-spectrum.jpg";
-import { LAYOUT_PADDING } from "../../styles/variables";
-import BoxLayout from "../BoxLayout";
+import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../styles/variables";
 
 interface DashboardTopProps extends AuthInjectedProps {
   numNewMatches: number;
@@ -14,7 +13,7 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
   const classes = useStyles();
 
   return (
-    <BoxLayout className={classes.topCard}>
+    <div className={classes.topCard}>
       <div className={classes.topCardFlexBox}>
         <Avatar className={classes.avatar} src={user.photoURL} />
         <div>
@@ -27,7 +26,7 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
           </Typography>
         </div>
       </div>
-    </BoxLayout>
+    </div>
   );
 };
 
@@ -35,18 +34,16 @@ const useStyles = makeStyles((theme: Theme) => ({
   topCard: {
     width: "100vw",
     marginLeft: "calc(-50vw + 50%)",
-    backgroundImage: `url(${Image})`,
-    backgroundSize: "cover",
-    backgroundColor: "purple",
+    backgroundColor: BOX_BACKGROUND_COLOR,
     padding: theme.spacing(LAYOUT_PADDING),
-    marginTop: theme.spacing(-LAYOUT_PADDING),
-    color: "#FFFFFF"
+    marginTop: theme.spacing(-LAYOUT_PADDING)
   },
   topCardFlexBox: {
     display: "flex",
     margin: "auto auto",
     alignItems: "center",
-    maxWidth: theme.breakpoints.values.md
+    maxWidth: theme.breakpoints.values.md,
+    minHeight: 200
   },
   avatar: {
     marginRight: theme.spacing(LAYOUT_PADDING),
