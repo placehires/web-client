@@ -1,11 +1,11 @@
-import React from "react";
+import { Container, Grid, Typography, useMediaQuery } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
-import { Typography, Grid, useMediaQuery, Container } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import ourTeamPic from "../images/ourTeam.jpg";
+import React from "react";
+
+import BackgroundImage from "../components/BackgroundImage";
 import defaultProfile from "../images/defaultProfilePic.jpg";
-import Header from "../layout/Header";
-import BackgroundImage from "gatsby-background-image";
+import PublicHeader from "../layout/PublicHeader";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -21,8 +21,13 @@ const OurTeamPage = () => {
 
   return (
     <>
-      <Header />
-      <BackgroundImage fluid={fluidImage} critical style={{ height: 400 }}>
+      <PublicHeader />
+      <BackgroundImage
+        fluid={fluidImage}
+        loading="eager"
+        style={{ height: 400 }}
+        alt="Matchii Team"
+      >
         <Container maxWidth="lg">
           {/*<Typography className={classes.overlay}>Powered by People</Typography>*/}
         </Container>
@@ -87,7 +92,7 @@ const TeamMember: React.FC<TeamMemberProps> = ({ imageSrc, description, title, n
   return (
     <Grid container spacing={isSmall ? 0 : 5}>
       <Grid item xs={12} sm={5} md={4}>
-        <img src={imageSrc} alt="" style={{ width: "100%" }} />
+        <img src={imageSrc} alt={`Matchii ${title} Avatar`} style={{ width: "100%" }} />
       </Grid>
       <Grid item container direction="column" xs={12} sm={7} md={8}>
         <Grid item>

@@ -1,9 +1,10 @@
-import React, { useState } from "react";
 import { Box } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React, { useState } from "react";
+
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
-import OauthButton from "./OauthButton";
 import { alertError } from "../../services/notificationService";
+import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
   const classes = useStyles();
@@ -24,7 +25,7 @@ const OAuthOptions: React.FC = () => {
   };
 
   return (
-    <Box mt={2} width="100%">
+    <Box width="100%">
       <OauthButton
         backgroundColor="#3b5998"
         providerName="Facebook"
@@ -40,7 +41,7 @@ const OAuthOptions: React.FC = () => {
         onClick={onGoogleClick}
       />
       <div className={classes.divider}>
-        <div className={classes.dividerText}>or</div>
+        <span className={classes.dividerText}>or</span>
       </div>
     </Box>
   );
@@ -57,7 +58,7 @@ const useStyles = makeStyles((theme: Theme) => ({
       left: 0,
       width: "100%",
       borderTop: "1px solid #b7c9cc",
-      content: ""
+      content: "''"
     }
   },
   dividerText: {

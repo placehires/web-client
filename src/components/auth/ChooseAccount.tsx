@@ -1,0 +1,80 @@
+import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link as GLink } from "gatsby";
+import React from "react";
+
+import { useNoAuth } from "../../hooks/authHooks";
+import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
+
+interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
+  signUp?: boolean;
+}
+
+const ChooseAccount: React.FC<ChooseAccountProps> = ({ signUp, ...authLayoutProps }) => {
+  const classes = useStyles();
+  useNoAuth();
+
+  return (
+    <AuthLayout {...authLayoutProps}>
+      <Grid container justify="center" spacing={6}>
+        <Grid item>
+          <Link underline="none" component={GLink} to={`/${signUp ? "signup" : "login"}/business`}>
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../../images/businessChoose.png")}
+                  title="I am a business"
+                />
+                <Typography className={classes.text}> I am a business </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
+        </Grid>
+
+        <Grid item>
+          <Link
+            underline="none"
+            component={GLink}
+            to={`/${signUp ? "signup" : "login"}/applicant`}
+            state={{ personal: true }}
+          >
+            <Card>
+              <CardActionArea className={classes.cardAction}>
+                <CardMedia
+                  component="img"
+                  className={classes.media}
+                  image={require("../../images/applicantChoose.png")}
+                  title="I am a student"
+                />
+                <Typography className={classes.text}> I am a student </Typography>
+              </CardActionArea>
+            </Card>
+          </Link>
+        </Grid>
+      </Grid>
+    </AuthLayout>
+  );
+};
+
+const useStyles = makeStyles((theme: Theme) => ({
+  cardAction: {
+    width: 150,
+    height: 150,
+    padding: theme.spacing(2, 0),
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  },
+  media: {
+    height: 70,
+    width: 90
+  },
+  text: {
+    fontWeight: 500,
+    marginTop: theme.spacing(2)
+  }
+}));
+
+export default ChooseAccount;

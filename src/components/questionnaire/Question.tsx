@@ -1,8 +1,9 @@
-import React from "react";
+import { Divider, FormControl, FormControlLabel, Grid, Radio, RadioGroup } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
+import React from "react";
+
 import BoxLayout from "../BoxLayout";
-import { Divider, Grid, Radio, RadioGroup, FormControl, FormControlLabel } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 
 type QuestionProps = {
   questionNumber: number;

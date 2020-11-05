@@ -1,15 +1,16 @@
+import { useMutation } from "@apollo/client";
 import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
-import ItemOperationDialog from "../../ItemOperationDialog";
+
+import { ADD_APPLICANT_EDUCATION, APPLICANT } from "../../../apollo/operations/applicantOperations";
 import {
   AddApplicantEducationMutation,
   AddApplicantEducationMutationVariables,
   Scalars
 } from "../../../generated/graphqlTypes";
-import { ADD_APPLICANT_EDUCATION, APPLICANT } from "../../../apollo/operations/applicantOperations";
-import EducationForm, { EducationFormType } from "./EducationForm";
-import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
+import { updateCacheAfterAdd, updateCacheAfterRemove } from "../../../utils/utils";
+import ItemOperationDialog from "../../ItemOperationDialog";
+import EducationForm, { EducationFormType } from "./EducationForm";
 
 const initialFormState = ({
   degree: "",

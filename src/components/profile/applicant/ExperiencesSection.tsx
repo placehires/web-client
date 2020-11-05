@@ -1,15 +1,16 @@
-import React, { useState } from "react";
+import { Avatar, Divider, Grid } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
-import { Grid, Divider, Avatar } from "@material-ui/core";
+import AccessTimeIcon from "@material-ui/icons/AccessTime";
+import LocationOnIcon from "@material-ui/icons/LocationOn";
+import React, { useState } from "react";
+
+import { Experience } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import ExperiencesEditModal from "./ExperiencesEditModal";
-import ExperiencesAddModal from "./ExperiencesAddModal";
-import { Experience } from "../../../generated/graphqlTypes";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import LocationOnIcon from "@material-ui/icons/LocationOn";
-import AccessTimeIcon from "@material-ui/icons/AccessTime";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
+import ExperiencesAddModal from "./ExperiencesAddModal";
+import ExperiencesEditModal from "./ExperiencesEditModal";
 
 type ExperiencesSectionProps = {
   experiences: Experience[];

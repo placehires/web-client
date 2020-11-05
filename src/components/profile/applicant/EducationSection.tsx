@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import { Avatar, Divider, Grid } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
-import { Grid, Avatar, Divider } from "@material-ui/core";
+import AccessTimeIcon from "@material-ui/icons/AccessTime";
+import React, { useState } from "react";
+
+import { Education } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import EducationEditModal from "./EducationEditModal";
-import EducationAddModal from "./EducationAddModal";
-import { Education } from "../../../generated/graphqlTypes";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import AccessTimeIcon from "@material-ui/icons/AccessTime";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
+import EducationAddModal from "./EducationAddModal";
+import EducationEditModal from "./EducationEditModal";
 
 type EducationSectionProps = {
   education: Education[];

@@ -1,1 +1,63 @@
+import { Theme } from "@material-ui/core/styles";
+
+export const TOOLBAR_HEIGHT = 64;
+
 export const LAYOUT_PADDING = 3;
+
+export const BOX_BACKGROUND_COLOR = "#ededed";
+
+export const BOX_SHADOW = {
+  boxShadow: "0px 10px 20px #00000029",
+  borderRadius: 10
+};
+
+export const TEXT_CAPITALIZE = {
+  textTransform: "capitalize" as const
+};
+
+export const FULL_SCREEN_WIDTH = {
+  width: "100vw",
+  marginLeft: "calc(-50vw + 50%)"
+};
+
+const headerBottomBorderDefaultOptions = (theme: Theme) => ({
+  borderColor: theme.palette.primary.main,
+  width: 96,
+  position: "left" as "left" | "center",
+  bottomSpacing: -1
+});
+
+// border for header, given width applies to md+ screens, for smaller screens, it's shorter
+export const headerBottomBorder = (
+  theme: Theme,
+  options?: Partial<ReturnType<typeof headerBottomBorderDefaultOptions>>
+) => {
+  const { width, borderColor, position, bottomSpacing } = {
+    ...headerBottomBorderDefaultOptions(theme),
+    ...options
+  };
+  return {
+    position: "relative" as const,
+    marginBottom: theme.spacing(-bottomSpacing),
+    "&::after": {
+      position: "absolute" as const,
+      left: 0,
+      bottom: theme.spacing(bottomSpacing),
+      width: width - 16,
+      borderTop: `6px solid ${borderColor}`,
+      content: "''",
+      ...(position === "center" && { right: 0, margin: "auto" }),
+      [theme.breakpoints.up("md")]: {
+        width: width
+      }
+    }
+  };
+};
+
+export const noBackgroundWrapper = (minHeight = 500) => ({
+  minHeight: minHeight,
+  padding: "32px 0",
+  display: "flex",
+  flexDirection: "column" as const,
+  justifyContent: "center"
+});

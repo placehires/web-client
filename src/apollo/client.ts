@@ -1,19 +1,25 @@
-import ws from "ws";
-import { ApolloClient } from "apollo-client";
-import { InMemoryCache } from "apollo-cache-inmemory";
-import { onError } from "apollo-link-error";
-import { ApolloLink, Observable, split, Operation } from "apollo-link";
+import {
+  ApolloClient,
+  ApolloLink,
+  InMemoryCache,
+  Observable,
+  Operation,
+  split
+} from "@apollo/client";
+import { onError } from "@apollo/client/link/error";
+import { WebSocketLink } from "@apollo/client/link/ws";
+import { getMainDefinition } from "@apollo/client/utilities";
+import * as Sentry from "@sentry/gatsby";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
-import { WebSocketLink } from "apollo-link-ws";
 import { SubscriptionClient } from "subscriptions-transport-ws";
-import { getMainDefinition } from "apollo-utilities";
-import { getUserToken, logout } from "../services/authService";
-import { alertError, alertAction } from "../services/notificationService";
-import { inBrowser } from "../utils/utils";
-import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
 import { ZenObservable } from "zen-observable-ts";
+
+import { getUserToken, logout } from "../services/authService";
+import { alertAction, alertError } from "../services/notificationService";
+import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
+import { inBrowser } from "../utils/utils";
 
 // setting token in the header on each request
 const request = async (operation: Operation) => {
@@ -53,61 +59,64 @@ const httpLinkWithUpload = createUploadLink({
   uri: `${process.env.GATSBY_BACKEND_URL}graphql`,
   credentials: "include",
   fetch
-});
+}) as any; // TODO: update @types/apollo-upload-client when it comes out;
 
 // creating websocket client and link for subscriptions
-const wsClient = new SubscriptionClient(
-  process.env.GATSBY_WEBSOCKET_URI,
-  {
+const wsClient =
+  inBrowser() &&
+  new SubscriptionClient(process.env.GATSBY_WEBSOCKET_URI, {
     lazy: true,
     reconnect: true,
+    minTimeout: 3000,
     connectionParams: async () => {
       const authToken = await getUserToken();
       return { authToken };
     }
-  },
-  inBrowser() ? null : ws
-); // ws implementation needed for ssr
-const wsLink = new WebSocketLink(wsClient);
+  });
+const wsLink = inBrowser() && new WebSocketLink(wsClient);
 
 // creating a link based on operation
-const operationBasedLink = split(
-  // split based on operation type
-  ({ query }) => {
-    const definition = getMainDefinition(query);
-    return definition.kind === "OperationDefinition" && definition.operation === "subscription";
-  },
-  wsLink,
-  httpLinkWithUpload
-);
+const operationBasedLink = inBrowser()
+  ? split(
+      // split based on operation type
+      ({ query }) => {
+        const definition = getMainDefinition(query);
+        return definition.kind === "OperationDefinition" && definition.operation === "subscription";
+      },
+      wsLink,
+      httpLinkWithUpload
+    )
+  : httpLinkWithUpload;
+
+const errorLink = onError(({ graphQLErrors, networkError, response }) => {
+  if (graphQLErrors) {
+    graphQLErrors.map(({ message, extensions }) => {
+      if (extensions) {
+        const { code } = extensions;
+        if (code == "UNAUTHENTICATED") logout();
+        else if (code == "FORBIDDEN") {
+          if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
+          else alertError("You are not authorized to perform that operation");
+        }
+      } else {
+        alertError();
+        console.log(`[GraphQL error]: Message: ${message}`);
+        response.errors = undefined;
+      }
+    });
+  }
+  if (networkError) {
+    if ("statusCode" in networkError && networkError?.statusCode >= 500) {
+      alertError();
+      console.log(`[Network error]: ${networkError}`);
+    }
+    Sentry.captureException(networkError);
+  }
+});
 
 // creating apollo client
 const client = new ApolloClient({
-  link: ApolloLink.from([
-    onError(({ graphQLErrors, networkError }) => {
-      if (graphQLErrors) {
-        graphQLErrors.map(({ message, extensions }) => {
-          if (extensions) {
-            const { code } = extensions;
-            if (code == "UNAUTHENTICATED") logout();
-            else if (code == "FORBIDDEN") {
-              if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
-              else alertError("You are not authorized to perform that operation");
-            } else console.log(`[GraphQL error]: Message: ${message}`);
-          } else {
-            alertError();
-            console.log(`[GraphQL error]: Message: ${message}`);
-          }
-        });
-      }
-      if (networkError && "statusCode" in networkError && networkError?.statusCode >= 500) {
-        alertError();
-        console.log(`[Network error]: ${networkError}`);
-      }
-    }),
-    requestLink,
-    operationBasedLink
-  ]),
+  link: ApolloLink.from([errorLink, requestLink, operationBasedLink]),
   cache: new InMemoryCache()
 });
 

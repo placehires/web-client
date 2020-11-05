@@ -1,6 +1,8 @@
-import firebase from "firebase/app";
 import "firebase/auth";
 import "firebase/storage";
+
+import firebase from "firebase/app";
+
 import { inBrowser } from "../utils/utils";
 
 // initializing firebase config here instead of using firebase plugin in gatsby-config
@@ -19,15 +21,20 @@ const firebaseConfig = {
 
 let firebaseAuth = null;
 let firebaseStorageRef = null;
+let firebaseAnalytics = null;
 
 if (inBrowser()) {
+  require("firebase/analytics");
   firebase.initializeApp(firebaseConfig);
   firebaseAuth = firebase.auth();
   firebaseStorageRef = firebase.storage().ref();
+  firebaseAnalytics = firebase.analytics();
 }
 
 export const auth = firebaseAuth;
 
 export const storageRef = firebaseStorageRef;
+
+export const analytics = firebaseAnalytics;
 
 export default firebase;

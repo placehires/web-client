@@ -1,22 +1,23 @@
-import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { useMutation } from "@apollo/client";
 import {
-  Grid,
-  RadioGroup,
-  Typography,
-  TextField,
-  Slider,
   FormControl,
   FormControlLabel,
-  Radio
+  Grid,
+  Radio,
+  RadioGroup,
+  Slider,
+  TextField,
+  Typography
 } from "@material-ui/core";
-import { useMutation } from "@apollo/react-hooks";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { navigate } from "gatsby";
+import React, { useState } from "react";
+
 import { CREATE_JOB } from "../../apollo/operations/jobOperations";
+import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
+import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";
-import { handleInputChangeWithName, separateString } from "../../utils/utils";
-import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
 
 const CreateJobForm = () => {
   const classes = useStyles();

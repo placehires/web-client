@@ -1,5 +1,6 @@
 import React, { ComponentType } from "react";
 import { Subtract } from "utility-types";
+
 import AuthUserContext, { AuthUser } from "../contexts/AuthUserContext";
 
 export interface AuthInjectedProps {

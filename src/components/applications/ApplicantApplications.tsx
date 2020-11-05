@@ -1,12 +1,13 @@
-import React from "react";
-import Typography from "@material-ui/core/Typography";
+import { useQuery } from "@apollo/client";
 import Box from "@material-ui/core/Box";
-import { useQuery } from "@apollo/react-hooks";
+import Typography from "@material-ui/core/Typography";
+import React from "react";
+
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
+import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./ApplicantApplicationPreivew";
-import BoxLayout from "../BoxLayout";
-import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 
 const ApplicantApplications = () => {
   const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);

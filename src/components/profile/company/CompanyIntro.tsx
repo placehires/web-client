@@ -1,12 +1,13 @@
-import React, { useState } from "react";
-import Typography from "@material-ui/core/Typography";
 import { Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
+import Typography from "@material-ui/core/Typography";
+import React, { useState } from "react";
+
+import { Company } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 import ThemeImage from "../../ThemeImage";
-import CompanyIntroModal from "./CompanyIntroModal";
 import AvatarIntro from "../AvatarIntro";
-import { Company } from "../../../generated/graphqlTypes";
+import CompanyIntroModal from "./CompanyIntroModal";
 
 type CompanyTopInfoProps = {
   companyInfo: Company;

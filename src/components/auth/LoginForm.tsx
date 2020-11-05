@@ -1,16 +1,17 @@
-import React, { useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import Grid from "@material-ui/core/Grid";
-import EmailPasswordForm from "./EmailPasswordForm";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React, { useState } from "react";
+
+import { useNoAuth } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
 import LoadingButton from "../LoadingButton";
-import { useNoAuth } from "../../hooks/authHooks";
+import EmailPasswordForm from "./EmailPasswordForm";
 
 type LoginFormProps = {
-  redirectPath?: string;
+  business?: boolean;
 };
 
-const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
+const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   const classes = useStyles();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,7 +20,6 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [errorPasswordText, setErrorPasswordText] = useState(null);
   const [loading, setLoading] = useState(false);
-  useNoAuth(redirectPath);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     setLoading(true);
@@ -48,6 +48,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ redirectPath }) => {
     <form className={classes.form} onSubmit={onSubmit}>
       <Grid container spacing={2}>
         <EmailPasswordForm
+          business={business}
           email={email}
           password={password}
           setEmail={setEmail}

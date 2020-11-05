@@ -1,7 +1,7 @@
+import { Button, IconButton, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { AddCircleOutline, Edit } from "@material-ui/icons";
 import React from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { IconButton, Typography, Button } from "@material-ui/core";
-import { Edit, AddCircleOutline } from "@material-ui/icons";
 
 type ActionOptions = "edit" | "add" | string; // pass string to have a button
 

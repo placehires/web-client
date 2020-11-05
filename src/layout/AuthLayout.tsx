@@ -1,25 +1,37 @@
-import React from "react";
-import BackgroundImage from "gatsby-background-image";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Paper from "@material-ui/core/Paper";
-import Grid from "@material-ui/core/Grid";
 import Container from "@material-ui/core/Container";
-import Header from "./Header";
+import Grid from "@material-ui/core/Grid";
+import Paper from "@material-ui/core/Paper";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import { FluidObject } from "gatsby-image";
+import React from "react";
 
-type AuthLayoutProps = {
+import BackgroundImage from "../components/BackgroundImage";
+import PublicHeader from "./PublicHeader";
+import SEO from "./SEO";
+
+export type AuthLayoutProps = {
   children: React.ReactNode;
   fluidImage: FluidObject;
+  seoTitle?: string;
 };
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage }) => {
+const AuthLayout: React.FC<AuthLayoutProps> = ({ children, fluidImage, seoTitle }) => {
   const classes = useStyles({});
 
   return (
     <div className={classes.outer}>
-      <Header hideXl />
+      <SEO title={seoTitle} />
+      <PublicHeader hideXl />
       <Grid container component="main" className={classes.root}>
-        <Grid item md={6} xl={7} component={BackgroundImage} fluid={fluidImage} critical />
+        <Grid
+          item
+          md={6}
+          xl={7}
+          component={BackgroundImage}
+          fluid={fluidImage}
+          loading="eager"
+          alt="Matchii Login - Sign Up Image"
+        />
         <Grid
           item
           xs={12}

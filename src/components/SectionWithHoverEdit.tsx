@@ -1,7 +1,7 @@
-import React from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { IconButton } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import EditIcon from "@material-ui/icons/Edit";
+import React from "react";
 
 type SectionWithHoverEditProps = {
   children: React.ReactNode;

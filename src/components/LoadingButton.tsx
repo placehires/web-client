@@ -1,7 +1,7 @@
-import React from "react";
-import CircularProgress from "@material-ui/core/CircularProgress";
 import Button, { ButtonProps } from "@material-ui/core/Button";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import CircularProgress from "@material-ui/core/CircularProgress";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import React from "react";
 
 interface LoadingButtonProps extends ButtonProps {
   hidden?: boolean;

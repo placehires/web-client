@@ -1,5 +1,6 @@
+import { MuiThemeProvider, Theme, createMuiTheme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { makeStyles, Theme, createMuiTheme, MuiThemeProvider } from "@material-ui/core/styles";
+
 import LoadingButton from "../LoadingButton";
 
 type OauthButtonProps = {
@@ -37,9 +38,10 @@ const OauthButton: React.FC<OauthButtonProps> = ({
         classes={{
           startIcon: classes.startIcon
         }}
-        startIcon={<img className={classes.icon} src={iconSrc} alt="" />}
+        startIcon={
+          <img className={classes.icon} src={iconSrc} alt={`${providerName} Authenticate Icon`} />
+        }
         loaderSize={26}
-        type="submit"
         fullWidth
         color="primary"
         variant="contained"
@@ -57,7 +59,7 @@ const useStyles = makeStyles<Theme, Partial<OauthButtonProps>>((theme: Theme) =>
     marginBottom: theme.spacing(2),
     color: props.color,
     textTransform: "none",
-    padding: "7px calc((100% - 195px)/2)",
+    padding: "8px calc((100% - 195px)/2)",
     justifyContent: "flex-start"
   }),
   icon: {
@@ -69,7 +71,7 @@ const useStyles = makeStyles<Theme, Partial<OauthButtonProps>>((theme: Theme) =>
     marginRight: theme.spacing(2)
   },
   text: {
-    paddingTop: 2
+    // paddingTop: 2
   }
 }));
 

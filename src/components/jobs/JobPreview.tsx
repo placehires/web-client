@@ -1,10 +1,11 @@
-import React from "react";
-import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
-import { Link } from "gatsby";
 import Button from "@material-ui/core/Button";
-import BoxLayout from "../BoxLayout";
+import Typography from "@material-ui/core/Typography";
+import { Link } from "gatsby";
+import React from "react";
+
 import { Job } from "../../generated/graphqlTypes";
+import BoxLayout from "../BoxLayout";
 
 type JobPreviewProps = {
   job: Job;

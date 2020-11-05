@@ -1,18 +1,18 @@
+import { useMutation } from "@apollo/client";
 import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
-import ItemOperationDialog from "../../ItemOperationDialog";
-import {
-  AddApplicantExperienceMutation,
-  AddApplicantExperienceMutationVariables,
-  Scalars
-} from "../../../generated/graphqlTypes";
+
 import {
   ADD_APPLICANT_EXPERIENCE,
   APPLICANT
 } from "../../../apollo/operations/applicantOperations";
-import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
-import { updateCacheAfterRemove, updateCacheAfterAdd } from "../../../utils/utils";
+import {
+  AddApplicantExperienceMutation,
+  AddApplicantExperienceMutationVariables
+} from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
+import { updateCacheAfterAdd } from "../../../utils/utils";
+import ItemOperationDialog from "../../ItemOperationDialog";
+import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
 
 const initialFormState = ({
   description: "",
@@ -48,7 +48,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose
         );
       }
     }).then(() => {
-      onClose();
+      handleCancel();
     });
   };
 

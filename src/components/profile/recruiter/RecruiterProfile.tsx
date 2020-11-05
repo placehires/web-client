@@ -1,8 +1,9 @@
 import React from "react";
-import GeneralUserInfo from "../GeneralUserInfo";
-import CompanyProfile from "../company/CompanyProfile";
+
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Recruiter } from "../../../generated/graphqlTypes";
+import CompanyProfile from "../company/CompanyProfile";
+import GeneralUserInfo from "../GeneralUserInfo";
 
 type RecruiterProfileProps = {
   uid: string;

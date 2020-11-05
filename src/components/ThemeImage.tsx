@@ -1,5 +1,6 @@
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useRef, useState } from "react";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+
 import { handleImagePreview } from "../utils/utils";
 
 type ThemeImageProps = {

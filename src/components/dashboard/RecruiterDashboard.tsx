@@ -1,16 +1,17 @@
+import { useQuery } from "@apollo/client";
+import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { Typography, Grid, Button, Hidden } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../styles/variables";
-import BoxLayout from "../BoxLayout";
-import { useQuery } from "@apollo/react-hooks";
-import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
+
 import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
-import LoadingComponent from "../LoadingComponent";
+import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
+import { LAYOUT_PADDING } from "../../styles/variables";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
-import MatchCard from "./MatchCard";
+import BoxLayout from "../BoxLayout";
+import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
+import MatchCard from "./MatchCard";
 
 const RecruiterDashboard = () => {
   const { data: underReviewData, loading: underReviewLoading, error: underReviewError } = useQuery<
@@ -41,7 +42,7 @@ const RecruiterDashboard = () => {
   };
 
   return (
-    <div className={classes.main}>
+    <>
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
@@ -52,7 +53,7 @@ const RecruiterDashboard = () => {
                 <Typography variant="body1" color="textSecondary">
                   <Hidden mdDown>
                     Complete the application for accurate matching. By fulfilling one <br />
-                    application, you can get matched with others.{" "}
+                    application, you can get matched with others.
                   </Hidden>
                 </Typography>
               </div>
@@ -93,15 +94,13 @@ const RecruiterDashboard = () => {
           </BoxLayout>
         </Grid>
       </Grid>
-    </div>
+    </>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  main: {},
   grid: {
-    margin: `${theme.spacing(LAYOUT_PADDING)} auto`,
-    maxWidth: theme.breakpoints.values.md
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
   matchingApplication: {
     display: "flex",

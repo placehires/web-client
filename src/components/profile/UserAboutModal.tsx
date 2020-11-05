@@ -1,16 +1,17 @@
-import React, { useState } from "react";
-import { useMutation } from "@apollo/react-hooks";
+import { useMutation } from "@apollo/client";
 import { TextField } from "@material-ui/core";
-import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
+import React, { useState } from "react";
+
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
-import { RECRUITER_ROLE } from "../../utils/constants";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
+import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import {
   UpdateApplicantIntroMutation,
   UpdateApplicantIntroMutationVariables,
   UpdateRecruiterMutation,
   UpdateRecruiterMutationVariables
 } from "../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
+import { RECRUITER_ROLE } from "../../utils/constants";
 import ItemOperationDialog from "../ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {
