@@ -2,6 +2,8 @@ import { Theme } from "@material-ui/core/styles";
 
 export const TOOLBAR_HEIGHT = 64;
 
+export const EMAIL_BAR_HEIGHT = 45.4;
+
 export const LAYOUT_PADDING = 3;
 
 export const BOX_BACKGROUND_COLOR = "#ededed";
