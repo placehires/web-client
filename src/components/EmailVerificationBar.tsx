@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
 import { alertError, alertSuccess } from "../services/notificationService";
+import { EMAIL_BAR_HEIGHT } from "../styles/variables";
 
 const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
@@ -45,7 +46,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexFlow: "row nowrap",
     justifyContent: "center",
     alignItems: "center",
-    padding: theme.spacing(1, 0)
+    height: EMAIL_BAR_HEIGHT
   },
   resendButton: {
     margin: theme.spacing(0, 1),
