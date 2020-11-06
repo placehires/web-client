@@ -1,8 +1,16 @@
 import throttle from "lodash/throttle";
-import { SyntheticEvent, useCallback, useMemo, useState } from "react";
+import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from "react";
 
 import { VIDEO_EVENT, VIDEO_PROGRESS_EVENTS } from "../constants/analytics";
 import { logVideoEvent } from "../utils/utils";
+
+export type VideoEventProps = {
+  onPlay: (e: SyntheticEvent<HTMLVideoElement>) => void;
+  onEnded: (e: SyntheticEvent<HTMLVideoElement>) => void;
+  onPause: (e: SyntheticEvent<HTMLVideoElement>) => void;
+  onTimeUpdate: (e: SyntheticEvent<HTMLVideoElement>) => void;
+  onDurationChange: (e: SyntheticEvent<HTMLVideoElement>) => void;
+};
 
 type ProgressOptions = typeof VIDEO_PROGRESS_EVENTS[number];
 
@@ -23,8 +31,7 @@ const initialVideoState = {
 };
 
 // hook that returns video event props that tracks the progress of video.
-// Note: remember to set title to the video
-export const useVideoAnalytics = () => {
+export const useVideoAnalytics = (videoTitle: string) => {
   const [videoStats, setVideoStats] = useState(initialVideoState);
 
   const onTimeUpdate = useCallback(
@@ -41,7 +48,10 @@ export const useVideoAnalytics = () => {
           const inRange = currentTime >= curRange[0] && currentTime < curRange[1];
           if (inRange && !videoStats[progressSection]) {
             logVideoEvent(progressSection, { title, duration, currentTime });
-            videoStats[progressSection] = true;
+            setVideoStats((prevState) => ({
+              ...prevState,
+              [progressSection]: true
+            }));
           }
           return inRange;
         });
@@ -53,6 +63,7 @@ export const useVideoAnalytics = () => {
 
   const videoEventProps = useMemo(
     () => ({
+      title: videoTitle,
       onPlay: (e: SyntheticEvent<HTMLVideoElement>) => {
         if (!videoStats.started) {
           logVideoEvent(VIDEO_EVENT.START, e);
@@ -90,5 +101,5 @@ export const useVideoAnalytics = () => {
     [videoStats]
   );
 
-  return videoEventProps;
+  return videoEventProps as VideoEventProps;
 };

@@ -2,7 +2,7 @@ import { Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import { useVideoAnalytics } from "../../hooks/analyticsHooks";
+import { VideoEventProps } from "../../hooks/analyticsHooks";
 import { noBackgroundWrapper } from "../../styles/variables";
 import MiddleHeader from "./MiddleHeader";
 
@@ -11,7 +11,7 @@ type InfoWithVideoProps = {
   header: string;
   headerBorderWidth?: number;
   content: React.ReactNode;
-  videos: { src: string; label: string }[];
+  videos: { src: string; label: string; eventProps: VideoEventProps }[];
 };
 
 const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
@@ -22,7 +22,6 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
   videos
 }) => {
   const classes = useStyles();
-  const videoEventProps = useVideoAnalytics();
 
   return (
     <div className={classes.bodyWrapper}>
@@ -32,10 +31,10 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
         Videos
       </Typography>
       <Grid container spacing={4}>
-        {videos.map(({ label, src }, index) => (
+        {videos.map(({ label, src, eventProps }, index) => (
           <Grid item xs={12} sm={6} key={index}>
             <Typography variant="h5">{label}</Typography>
-            <video controls width="100%" preload="metadata" title={label} {...videoEventProps}>
+            <video controls width="100%" preload="metadata" {...eventProps}>
               <source src={`${src}#t=0.001`} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
