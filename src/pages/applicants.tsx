@@ -3,6 +3,7 @@ import React from "react";
 
 import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
+import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import video from "../images/demo.mp4";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -14,9 +15,14 @@ const IMAGE_QUERY = graphql`
   }
 `;
 
+const VIDEO1_TITLE = "Recruiting candidates";
+const VIDEO2_TITLE = "Find your dream job in seconds";
+
 const ForApplicants = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const videoEventProps1 = useVideoAnalytics(VIDEO1_TITLE);
+  const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
     <PublicLayout headerImage={headerImage} headerPageTitle="For Applicants">
@@ -40,8 +46,8 @@ const ForApplicants = () => {
           </>
         }
         videos={[
-          { label: "Recruiting candidates", src: video },
-          { label: "Find your dream job in seconds", src: video }
+          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 },
+          { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
         ]}
       />
       <ContactUsSection userType="applicant" minHeight={325} />

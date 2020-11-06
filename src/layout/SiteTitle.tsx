@@ -3,7 +3,7 @@ import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
 
-import { PRIVATE_HOME } from "../utils/constants";
+import { PRIVATE_HOME } from "../constants/general";
 
 const LOGO_QUERY = graphql`
   query {

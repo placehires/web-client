@@ -1,8 +1,10 @@
 import axios from "axios";
 
 import { closeWebsocket } from "../apollo/client";
-import { getProfileImageURL } from "../utils/constants";
+import { getProfileImageURL } from "../constants/general";
 import firebase, { analytics, auth, storageRef } from "./firebaseService";
+
+const EventName = firebase.analytics?.EventName;
 
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 
@@ -46,7 +48,7 @@ export const recruiterSignUp = (
 
 const signupWithLog = <T>(signupRequest: Promise<T>) => {
   return signupRequest.then((res) => {
-    analytics.logEvent("sign_up", { method: "email/password" });
+    analytics.logEvent(EventName.SIGN_UP, { method: "email/password" });
     return res;
   });
 };
@@ -54,7 +56,7 @@ const signupWithLog = <T>(signupRequest: Promise<T>) => {
 // login to app
 export const login = (email: string, password: string) => {
   return auth.signInWithEmailAndPassword(email, password).then((userCred) => {
-    analytics.logEvent("login", { method: "email/password" });
+    analytics.logEvent(EventName.LOGIN, { method: "email/password" });
     return userCred;
   });
 };
@@ -126,9 +128,9 @@ const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
   const { user, additionalUserInfo } = await auth.signInWithPopup(provider);
   await createApplicantProfile(user);
   if (additionalUserInfo.isNewUser) {
-    analytics.logEvent("sign_up", { method: additionalUserInfo.providerId });
+    analytics.logEvent(EventName.SIGN_UP, { method: additionalUserInfo.providerId });
   } else {
-    analytics.logEvent("login", { method: additionalUserInfo.providerId });
+    analytics.logEvent(EventName.LOGIN, { method: additionalUserInfo.providerId });
   }
 };
 

@@ -3,9 +3,9 @@ import React from "react";
 
 import CreateJobForm from "../components/jobs/CreateJobForm";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { RECRUITER_ROLE } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
-import { RECRUITER_ROLE } from "../utils/constants";
 
 const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   return (

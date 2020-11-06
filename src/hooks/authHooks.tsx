@@ -2,9 +2,9 @@ import { useLocation } from "@reach/router";
 import { navigate } from "gatsby";
 import { useContext, useEffect } from "react";
 
+import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
 import AuthUserContext from "../contexts/AuthUserContext";
 import { auth } from "../services/firebaseService";
-import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../utils/constants";
 
 export const useNoAuth = (redirectPath?: string) => {
   const location = useLocation() as any;

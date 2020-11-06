@@ -6,9 +6,9 @@ import DescriptionIcon from "@material-ui/icons/Description";
 import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
 import React, { useCallback, useState } from "react";
 
+import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { APPLICANT_ROLE } from "../../utils/constants";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
 import ThemeImage from "../ThemeImage";

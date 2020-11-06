@@ -4,9 +4,9 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
+import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import { LAYOUT_PADDING } from "../../styles/variables";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../utils/constants";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../CircularProgressWithLabel";
 import LoadingComponent from "../LoadingComponent";

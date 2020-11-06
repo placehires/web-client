@@ -3,9 +3,9 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React, { useState } from "react";
 
+import { COMPANY_SIZE_OPTIONS } from "../../constants/general";
 import AuthLayout from "../../layout/AuthLayout";
 import { login, recruiterSignUp } from "../../services/authService";
-import { COMPANY_SIZE_OPTIONS } from "../../utils/constants";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 import EmailPasswordForm from "./EmailPasswordForm";

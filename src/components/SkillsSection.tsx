@@ -5,7 +5,7 @@ import Typography from "@material-ui/core/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
 
-import { SKILL_MAPPING } from "../utils/constants";
+import { SKILL_MAPPING } from "../constants/general";
 import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
 import SkillsAddModal from "./SkillsAddModal";
