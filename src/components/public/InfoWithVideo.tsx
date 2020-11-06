@@ -2,6 +2,7 @@ import { Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
+import { useVideoAnalytics } from "../../hooks/analyticsHooks";
 import { noBackgroundWrapper } from "../../styles/variables";
 import MiddleHeader from "./MiddleHeader";
 
@@ -21,6 +22,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
   videos
 }) => {
   const classes = useStyles();
+  const videoEventProps = useVideoAnalytics();
 
   return (
     <div className={classes.bodyWrapper}>
@@ -33,7 +35,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
         {videos.map(({ label, src }, index) => (
           <Grid item xs={12} sm={6} key={index}>
             <Typography variant="h5">{label}</Typography>
-            <video controls width="100%" preload="metadata">
+            <video controls width="100%" preload="metadata" title={label} {...videoEventProps}>
               <source src={`${src}#t=0.001`} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
