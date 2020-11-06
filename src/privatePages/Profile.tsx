@@ -9,10 +9,10 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { ApplicantQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
-import { APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
   uid?: string;

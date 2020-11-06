@@ -15,6 +15,7 @@ import {
   SELECT_FOR_INTERVIEW,
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
+import { APPLICATION_STATUS_VALUES } from "../../constants/general";
 import {
   Application,
   HireApplicantMutation,
@@ -26,7 +27,6 @@ import {
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { LAYOUT_PADDING } from "../../styles/variables";
-import { APPLICATION_STATUS_VALUES } from "../../utils/constants";
 import LoadingButton from "../LoadingButton";
 
 type ApplicationPreviewProps = {

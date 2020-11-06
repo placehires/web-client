@@ -4,6 +4,7 @@ import React, { useState } from "react";
 
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
+import { RECRUITER_ROLE } from "../../constants/general";
 import {
   UpdateApplicantIntroMutation,
   UpdateApplicantIntroMutationVariables,
@@ -11,7 +12,6 @@ import {
   UpdateRecruiterMutationVariables
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { RECRUITER_ROLE } from "../../utils/constants";
 import ItemOperationDialog from "../ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {

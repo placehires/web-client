@@ -12,6 +12,10 @@ import {
   SEND_APPLICATION
 } from "../../apollo/operations/applicationOperations";
 import {
+  APPLICANT_APPLICATION_STATUS_OPTIONS,
+  APPLICATION_STATUS_VALUES
+} from "../../constants/general";
+import {
   Application,
   RemoveApplicationMutation,
   RemoveApplicationMutationVariables,
@@ -19,10 +23,6 @@ import {
   SendApplicationMutationVariables
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import {
-  APPLICANT_APPLICATION_STATUS_OPTIONS,
-  APPLICATION_STATUS_VALUES
-} from "../../utils/constants";
 import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import LoadingButton from "../LoadingButton";

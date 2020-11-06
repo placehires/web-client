@@ -3,8 +3,8 @@ import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import React, { useState } from "react";
 
+import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company } from "../../../generated/graphqlTypes";
-import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import { validatedLink } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";

@@ -16,9 +16,9 @@ import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { ZenObservable } from "zen-observable-ts";
 
+import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
 import { getUserToken, logout } from "../services/authService";
 import { alertAction, alertError } from "../services/notificationService";
-import { EMAIL_NOT_VERIFIED } from "../utils/graphqlErrors";
 import { inBrowser } from "../utils/utils";
 
 // setting token in the header on each request

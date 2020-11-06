@@ -17,6 +17,7 @@ import {
   RECRUITER_APPLICATIONS_BY_STATUS
 } from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
+import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../constants/general";
 import {
   ApplicantApplicationsQuery,
   Application,
@@ -24,7 +25,6 @@ import {
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { LAYOUT_PADDING } from "../styles/variables";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../utils/constants";
 
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 

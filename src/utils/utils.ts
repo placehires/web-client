@@ -1,7 +1,9 @@
 import { DataProxy } from "@apollo/client";
 import { DocumentNode } from "graphql";
-import { ChangeEvent, Dispatch, SetStateAction } from "react";
+import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent } from "react";
 
+import { VIDEO_EVENT_NAME } from "../constants/analytics";
+import { analytics } from "../services/firebaseService";
 import { alertError } from "../services/notificationService";
 
 export const updateCacheAfterAdd = (
@@ -142,4 +144,26 @@ export const handleInputChangeWithName = <T>(
     ...targetObj,
     [name]: value
   });
+};
+
+export const logVideoEvent = (
+  eventName: string,
+  e:
+    | SyntheticEvent<HTMLVideoElement>
+    | {
+        title: string;
+        duration: number;
+        currentTime: number;
+      }
+) => {
+  const params = "currentTarget" in e ? e.currentTarget : e;
+  const { title, duration, currentTime } = params;
+  /* eslint-disable @typescript-eslint/camelcase */
+  analytics.logEvent(VIDEO_EVENT_NAME, {
+    video_event: eventName,
+    video_title: title,
+    video_duration: duration,
+    video_position: currentTime
+  });
+  /* eslint-enable @typescript-eslint/camelcase */
 };

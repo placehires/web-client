@@ -10,10 +10,10 @@ import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { RECRUITER_ROLE } from "../constants/general";
 import { RecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
-import { RECRUITER_ROLE } from "../utils/constants";
 
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 

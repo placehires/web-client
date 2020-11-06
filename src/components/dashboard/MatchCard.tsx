@@ -19,6 +19,7 @@ import {
   SEND_APPLICATION,
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
+import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
 import {
   Application,
   RemoveApplicationMutation,
@@ -30,7 +31,6 @@ import {
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { LAYOUT_PADDING } from "../../styles/variables";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../utils/constants";
 import { updateCacheAfterRemove } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
 

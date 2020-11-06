@@ -1,5 +1,5 @@
 import { navigate } from "gatsby";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 import React from "react";
 import { ReactNotificationOptions, store } from "react-notifications-component";
 
