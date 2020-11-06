@@ -3,12 +3,12 @@ import { Grid, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 
 import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
+import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import {
   Company,
   UpdateCompanyMutation,
   UpdateRecruiterMutationVariables
 } from "../../../generated/graphqlTypes";
-import { COMPANY_SIZE_OPTIONS } from "../../../utils/constants";
 import { isValidURL } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 

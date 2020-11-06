@@ -3,9 +3,9 @@ import { makeStyles } from "@material-ui/core/styles";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useState } from "react";
 
+import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { APPLICANT_ROLE } from "../../utils/constants";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
 import AvatarIntro from "./AvatarIntro";

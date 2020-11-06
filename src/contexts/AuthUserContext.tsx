@@ -1,6 +1,6 @@
 import React from "react";
 
-import { APPLICANT_ROLE, RECRUITER_ROLE } from "../utils/constants";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 
 export type AuthUser = {
   email: string;

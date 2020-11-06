@@ -31,6 +31,7 @@ import {
   SUBSCRIBE_NOTIFICATIONS
 } from "../apollo/operations/notificationOperations";
 import LoadingComponent from "../components/LoadingComponent";
+import { RECRUITER_ROLE } from "../constants/general";
 import {
   NotificationsQuery,
   NotificationsQueryVariables,
@@ -43,7 +44,6 @@ import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthenticatio
 import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";
 import { addNotification } from "../services/notificationService";
-import { RECRUITER_ROLE } from "../utils/constants";
 import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {

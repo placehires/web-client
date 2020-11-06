@@ -4,7 +4,7 @@ import Autocomplete from "@material-ui/lab/Autocomplete";
 import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
 
-import { SKILL_MAPPING } from "../utils/constants";
+import { SKILL_MAPPING } from "../constants/general";
 import ItemOperationDialog from "./ItemOperationDialog";
 
 type SkillsAddModalProps = {

@@ -4,6 +4,7 @@ import React, { FormEvent, useState } from "react";
 
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
 import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
+import { APPLICANT_ROLE } from "../../constants/general";
 import {
   UpdateApplicantIntroMutation,
   UpdateApplicantIntroMutationVariables,
@@ -12,7 +13,6 @@ import {
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
-import { APPLICANT_ROLE } from "../../utils/constants";
 import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
 import DialogTitleWithClose from "../DialogTitleWithClose";
 import ThemeImage from "../ThemeImage";
