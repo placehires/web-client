@@ -9,10 +9,11 @@ import HeaderWithActions from "../HeaderWithActions";
 import UploadFilesModal from "./UploadFilesModal";
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
+  resumeUrl: string;
   isCurrentUser?: boolean;
 }
 
-const FileSection: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser }) => {
+const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser }) => {
   const [openUploadFile, setOpenUploadFile] = useState(false);
 
   return (
@@ -22,6 +23,7 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser }) =>
         actions={isCurrentUser && ["add"]}
         actionHandlers={[() => setOpenUploadFile(true)]}
       />
+      <a href={resumeUrl}>Resume.pdf</a>
       <UploadFilesModal open={openUploadFile} setOpen={setOpenUploadFile} />
     </BoxLayout>
   );
