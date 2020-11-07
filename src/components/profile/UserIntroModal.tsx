@@ -1,5 +1,5 @@
 import { useMutation } from "@apollo/client";
-import { Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
+import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 
 import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
@@ -30,11 +30,10 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
   const [headline, setHeadline] = useState(" ");
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
-  const [loading, setLoading] = useState(false);
   const [updateRecruiter] = useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(
     UPDATE_RECRUITER
   );
-  const [updateApplicant] = useMutation<
+  const [updateApplicant, { loading }] = useMutation<
     UpdateApplicantIntroMutation,
     UpdateApplicantIntroMutationVariables
   >(UPDATE_APPLICANT_INTRO);
@@ -44,7 +43,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
 
   const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
     if (avatar) await updateProfileImage(avatar);
     const variables = {
       id: defaultValues.id,
@@ -55,7 +53,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     };
     if (isApplicant) await updateApplicant({ variables });
     else await updateRecruiter({ variables });
-    setLoading(false);
     handleClose();
   };
 
@@ -63,8 +60,10 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Edit Intro</DialogTitleWithClose>
-        <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
-        <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
+        {/*<ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />*/}
+        <Box mb={2}>
+          <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
+        </Box>
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>

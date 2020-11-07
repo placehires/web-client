@@ -2,8 +2,8 @@ import { Hidden, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import newInterviewsImg from "../../images/newInterviewsIcon.png";
-import newMatchesImg from "../../images/newMatchesIcon.png";
+import newInterviewsImg from "../../assets/newInterviewsIcon.png";
+import newMatchesImg from "../../assets/newMatchesIcon.png";
 import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 

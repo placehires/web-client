@@ -1,6 +1,7 @@
 import { useMutation } from "@apollo/client";
-import { Avatar, Button, IconButton } from "@material-ui/core";
+import { Avatar, Button, Grid, IconButton, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
+import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
 
 import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
@@ -18,6 +19,9 @@ type AvatarIntroProps = {
   setEditModal?: (open: boolean) => void;
   seekingSwitch?: boolean;
   seeking?: boolean;
+  title?: string;
+  location?: string;
+  headline?: string;
 };
 
 const AvatarIntro: React.FC<AvatarIntroProps> = ({
@@ -26,7 +30,10 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   variant,
   setEditModal,
   seeking,
-  seekingSwitch
+  seekingSwitch,
+  title,
+  location,
+  headline
 }) => {
   const classes = useStyles({ setAvatar, avatarURL });
   const [avatarPreview, setAvatarPreview] = useState(null);
@@ -59,26 +66,42 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         accept="image/*"
         onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
-      <div className={classes.actionArea}>
-        {setEditModal && (
-          <Button
-            variant="outlined"
-            color="primary"
-            onClick={() => setEditModal(true)}
-            className={classes.editButton}
-          >
-            Edit Profile
-          </Button>
-        )}
-      </div>
+      {setEditModal && (
+        <>
+          <div className={classes.infoWrapper}>
+            <Typography variant="h4" className={classes.title}>
+              {title}
+            </Typography>
+            <Grid className={classes.textWithIcon}>
+              <LocationOnIcon color="secondary" />
+              <Typography> {location} </Typography>
+            </Grid>
+            <Grid item xs={12} className={classes.headline}>
+              <Typography>{`${headline || ""}`}</Typography>
+            </Grid>
+          </div>
+
+          <div className={classes.actionArea}>
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={() => setEditModal(true)}
+              className={classes.editButton}
+            >
+              Edit Profile
+            </Button>
+          </div>
+        </>
+      )}
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
+const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) => ({
   header: {
     position: "relative",
     display: "flex",
+    width: "100%",
     justifyContent: "center"
   },
   avatarWrapper: (props) => ({
@@ -95,14 +118,36 @@ const useStyles = makeStyles<Theme, AvatarIntroProps>((theme: Theme) => ({
   seekingSwitch: {
     position: "relative"
   },
+  infoWrapper: {
+    flex: 1,
+    marginLeft: theme.spacing(1),
+    marginTop: theme.spacing(3),
+    [theme.breakpoints.only("sm")]: {
+      marginLeft: theme.spacing(2)
+    },
+    [theme.breakpoints.up("md")]: {
+      marginLeft: theme.spacing(3)
+    }
+  },
+  textWithIcon: {
+    display: "flex",
+    flexWrap: "nowrap",
+    whiteSpace: "nowrap",
+    "& svg": {
+      marginRight: theme.spacing(1)
+    }
+  },
+  headline: {
+    paddingTop: theme.spacing(3)
+  },
   actionArea: {
-    position: "absolute",
-    left: 680,
-    top: theme.spacing(2)
+    marginTop: theme.spacing(3)
   },
   editButton: {
-    width: 150,
-    height: 40
+    height: 40,
+    [theme.breakpoints.up("sm")]: {
+      width: 150
+    }
   }
 }));
 

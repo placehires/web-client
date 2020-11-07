@@ -10,6 +10,7 @@ import {
 } from "../../../generated/graphqlTypes";
 import SkillsSection from "../../SkillsSection";
 import CompleteProfile from "../CompleteProfile";
+import FileSection from "../FilesSection";
 import GeneralUserInfo from "../GeneralUserInfo";
 import EducationSection from "./EducationSection";
 import ExperiencesSection from "./ExperiencesSection";
@@ -45,6 +46,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />
       )}
       <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
+      <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
       <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
       <EducationSection
         education={applicant.education.slice().reverse()}

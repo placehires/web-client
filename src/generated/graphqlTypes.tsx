@@ -32,6 +32,7 @@ export type Applicant = {
   seeking?: Maybe<Scalars['Boolean']>;
   headline?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
+  resumeURL?: Maybe<Scalars['String']>;
   experience?: Maybe<Array<Maybe<Experience>>>;
   projects?: Maybe<Array<Maybe<Project>>>;
   education?: Maybe<Array<Maybe<Education>>>;
@@ -194,6 +195,7 @@ export type MutationUpdateApplicantArgs = {
   lastName?: Maybe<Scalars['String']>;
   headline?: Maybe<Scalars['String']>;
   summary?: Maybe<Scalars['String']>;
+  resumeFile?: Maybe<Scalars['Upload']>;
   experience?: Maybe<Array<Maybe<ExperienceInput>>>;
   projects?: Maybe<Array<Maybe<ProjectInput>>>;
   education?: Maybe<Array<Maybe<EducationInput>>>;
@@ -486,7 +488,7 @@ export type ExperienceFieldsFragment = (
 
 export type ApplicantFieldsFragment = (
   { __typename?: 'Applicant' }
-  & Pick<Applicant, 'seeking' | 'skills' | 'jobCategories'>
+  & Pick<Applicant, 'resumeURL' | 'seeking' | 'skills' | 'jobCategories'>
   & { education?: Maybe<Array<Maybe<(
     { __typename?: 'Education' }
     & EducationFieldsFragment
@@ -545,6 +547,20 @@ export type UpdateApplicantIntroMutation = (
   & { updateApplicant?: Maybe<(
     { __typename?: 'Applicant' }
     & ApplicantIntroFieldsFragment
+  )> }
+);
+
+export type UpdateApplicantResumeMutationVariables = Exact<{
+  id: Scalars['ID'];
+  resumeFile: Scalars['Upload'];
+}>;
+
+
+export type UpdateApplicantResumeMutation = (
+  { __typename?: 'Mutation' }
+  & { updateApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & Pick<Applicant, 'id' | 'resumeURL'>
   )> }
 );
 
@@ -1013,6 +1029,7 @@ export const ExperienceFieldsFragmentDoc = gql`
 export const ApplicantFieldsFragmentDoc = gql`
     fragment applicantFields on Applicant {
   ...applicantIntroFields
+  resumeURL
   seeking
   skills
   jobCategories
@@ -1145,6 +1162,40 @@ export function useUpdateApplicantIntroMutation(baseOptions?: Apollo.MutationHoo
 export type UpdateApplicantIntroMutationHookResult = ReturnType<typeof useUpdateApplicantIntroMutation>;
 export type UpdateApplicantIntroMutationResult = Apollo.MutationResult<UpdateApplicantIntroMutation>;
 export type UpdateApplicantIntroMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
+export const UpdateApplicantResumeDocument = gql`
+    mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
+  updateApplicant(id: $id, resumeFile: $resumeFile) {
+    id
+    resumeURL
+  }
+}
+    `;
+export type UpdateApplicantResumeMutationFn = Apollo.MutationFunction<UpdateApplicantResumeMutation, UpdateApplicantResumeMutationVariables>;
+
+/**
+ * __useUpdateApplicantResumeMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantResumeMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantResumeMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantResumeMutation, { data, loading, error }] = useUpdateApplicantResumeMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      resumeFile: // value for 'resumeFile'
+ *   },
+ * });
+ */
+export function useUpdateApplicantResumeMutation(baseOptions?: Apollo.MutationHookOptions<UpdateApplicantResumeMutation, UpdateApplicantResumeMutationVariables>) {
+        return Apollo.useMutation<UpdateApplicantResumeMutation, UpdateApplicantResumeMutationVariables>(UpdateApplicantResumeDocument, baseOptions);
+      }
+export type UpdateApplicantResumeMutationHookResult = ReturnType<typeof useUpdateApplicantResumeMutation>;
+export type UpdateApplicantResumeMutationResult = Apollo.MutationResult<UpdateApplicantResumeMutation>;
+export type UpdateApplicantResumeMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantResumeMutation, UpdateApplicantResumeMutationVariables>;
 export const UpdateApplicantSkillsDocument = gql`
     mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
   updateApplicant(id: $id, skills: $skills) {

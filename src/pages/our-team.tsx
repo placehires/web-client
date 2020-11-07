@@ -3,8 +3,8 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
+import defaultProfile from "../assets/defaultProfilePic.jpg";
 import BackgroundImage from "../components/BackgroundImage";
-import defaultProfile from "../images/defaultProfilePic.jpg";
 import PublicHeader from "../layout/PublicHeader";
 
 const IMAGE_QUERY = graphql`
