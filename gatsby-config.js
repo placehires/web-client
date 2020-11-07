@@ -42,7 +42,7 @@ module.exports = {
         name: `Matchii`,
         short_name: `Matchii`,
         start_url: `/`,
-        icon: `src/images/logoCircle.png`,
+        icon: `src/assets/logoCircle.png`,
         display: `standalone`
       }
     },
@@ -52,7 +52,7 @@ module.exports = {
     {
       resolve: `gatsby-source-filesystem`,
       options: {
-        path: `${__dirname}/src/images`
+        path: `${__dirname}/src/assets`
       }
     },
     `gatsby-transformer-remark`,

@@ -1,8 +1,7 @@
-import { Theme, Typography } from "@material-ui/core";
+import { Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
-import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";

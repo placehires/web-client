@@ -24,7 +24,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({ signUp, ...authLayoutProp
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../images/businessChoose.png")}
+                  image={require("../../assets/businessChoose.png")}
                   title="I am a business"
                 />
                 <Typography className={classes.text}> I am a business </Typography>
@@ -45,7 +45,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({ signUp, ...authLayoutProp
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../images/applicantChoose.png")}
+                  image={require("../../assets/applicantChoose.png")}
                   title="I am a student"
                 />
                 <Typography className={classes.text}> I am a student </Typography>
