@@ -9,6 +9,7 @@ type Applicant {
   seeking: Boolean
   headline: String
   summary: String
+  resumeURL: String
   experience: [Experience]
   projects: [Project]
   education: [Education]
@@ -120,7 +121,7 @@ type Mutation {
   """
   Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String, experience: [ExperienceInput], projects: [ProjectInput], education: [EducationInput], skills: [String], jobCategories: [String]): Applicant
+  updateApplicant(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String, resumeFile: Upload, experience: [ExperienceInput], projects: [ProjectInput], education: [EducationInput], skills: [String], jobCategories: [String]): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience

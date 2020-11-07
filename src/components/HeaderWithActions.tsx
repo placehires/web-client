@@ -51,15 +51,15 @@ const useStyles = makeStyles((theme: Theme) => ({
   header: {
     position: "relative",
     display: "flex",
-    alignItems: "center",
-    paddingBottom: theme.spacing(3)
+    paddingBottom: theme.spacing(1)
   },
   title: {
     flex: 1
   },
   actionArea: {
     position: "relative",
-    right: theme.spacing(-1)
+    right: theme.spacing(-1),
+    top: -13
   }
 }));
 

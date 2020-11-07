@@ -45,9 +45,9 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
         <LoadingComponent fixed />
       ) : error ? (
         <h1>Oops, something went wrong</h1>
-      ) : applicantData.applicant ? (
+      ) : applicantData?.applicant ? (
         <ApplicantProfile uid={uid} user={user} applicant={applicantData.applicant} />
-      ) : recruiterData.recruiter ? (
+      ) : recruiterData?.recruiter ? (
         <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
       ) : (
         <NotFoundComponent />

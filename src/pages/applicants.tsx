@@ -1,10 +1,10 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
+import video from "../assets/demo.mp4";
 import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
-import video from "../images/demo.mp4";
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`

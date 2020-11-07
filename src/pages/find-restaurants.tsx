@@ -21,43 +21,43 @@ const MORE = [
     name: "Burrito Bros",
     type: "RESTAURANT",
     caption: "We are burrito bros!",
-    image: require("../images/burrito.jpg")
+    image: require("../assets/burrito.jpg")
   },
   {
     name: "Dimsum Door",
     type: "RESTAURANT",
     caption: "We are Dimsum dooor!",
-    image: require("../images/citrus.jpg")
+    image: require("../assets/citrus.jpg")
   },
   {
     name: "Curry Court",
     type: "RESTAURANT",
     caption: "We are Curry court!",
-    image: require("../images/egg.jpg")
+    image: require("../assets/egg.jpg")
   },
   {
     name: "Pizza Palace",
     type: "RESTAURANT",
     caption: "We are Pizza palace!",
-    image: require("../images/sandwich.jpg")
+    image: require("../assets/sandwich.jpg")
   },
   {
     name: "Burrito Bros",
     type: "RESTAURANT",
     caption: "We are burrito bros!",
-    image: require("../images/present.jpg")
+    image: require("../assets/present.jpg")
   },
   {
     name: "Dimsum Door",
     type: "RESTAURANT",
     caption: "We are Dimsum dooor!",
-    image: require("../images/burrito.jpg")
+    image: require("../assets/burrito.jpg")
   },
   {
     name: "Curry Court",
     type: "RESTAURANT",
     caption: "We are Curry court!",
-    image: require("../images/sandwich.jpg")
+    image: require("../assets/sandwich.jpg")
   }
 ];
 
