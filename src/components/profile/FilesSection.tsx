@@ -1,7 +1,8 @@
-import { Theme } from "@material-ui/core";
+import { Link, SvgIcon, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
+import PdfSvg from "../../assets/icons/pdfFile.svg";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
@@ -13,6 +14,7 @@ interface GeneralUserInfoProps extends AuthInjectedProps {
 }
 
 const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser }) => {
+  const classes = useStyles();
   const [openUploadFile, setOpenUploadFile] = useState(false);
 
   return (
@@ -22,42 +24,33 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
         actions={isCurrentUser && ["add"]}
         actionHandlers={[() => setOpenUploadFile(true)]}
       />
-      <a href={resumeUrl}>Resume.pdf</a>
+      <Link
+        href={resumeUrl}
+        target="_blank"
+        className={classes.fileWrapper}
+        color="inherit"
+        underline="none"
+      >
+        <img src={PdfSvg} alt="" className={classes.pdfIcon} />
+        <div>
+          <Typography variant="h6">Resume.pdf</Typography>
+          <Typography variant="subtitle2">Date</Typography>
+        </div>
+      </Link>
       <UploadFilesModal open={openUploadFile} setOpen={setOpenUploadFile} />
     </BoxLayout>
   );
 };
 
 export const useStyles = makeStyles((theme: Theme) => ({
-  container: {
-    display: "flex"
-  },
-  title: {
-    // padding: theme.spacing(3)
-  },
-  editProfile: {
-    height: 100,
-    position: "relative",
-    top: theme.spacing(3),
-    right: theme.spacing(5)
-  },
-  summary: {
-    padding: theme.spacing(3)
-  },
-  infoWrapper: {
-    marginLeft: theme.spacing(3),
-    marginTop: theme.spacing(3)
-  },
-  textWithIcon: {
+  fileWrapper: {
     display: "flex",
-    flexWrap: "nowrap",
-    whiteSpace: "nowrap",
-    "& svg": {
-      marginRight: theme.spacing(1)
-    }
+    alignItems: "center",
+    width: "max-content"
   },
-  headline: {
-    paddingTop: theme.spacing(3)
+  pdfIcon: {
+    width: 50,
+    height: 50
   }
 }));
 
