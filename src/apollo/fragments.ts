@@ -37,6 +37,7 @@ export const EXPERIENCE_FIELDS = gql`
 export const APPLICANT_FIELDS = gql`
   fragment applicantFields on Applicant {
     ...applicantIntroFields
+    resumeURL
     seeking
     skills
     jobCategories

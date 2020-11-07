@@ -39,6 +39,15 @@ export const UPDATE_APPLICANT_INTRO = gql`
   ${APPLICANT_INTRO_FIELDS}
 `;
 
+export const UPDATE_APPLICANT_RESUME = gql`
+  mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
+    updateApplicant(id: $id, resumeFile: $resumeFile) {
+      id
+      resumeURL
+    }
+  }
+`;
+
 export const UPDATE_APPLICANT_SKILLS = gql`
   mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
     updateApplicant(id: $id, skills: $skills) {
