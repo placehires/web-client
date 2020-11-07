@@ -25,7 +25,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen, user }) 
     <ItemOperationDialog
       open={open}
       onClose={handleClose}
-      title="Upload File"
+      title="Upload Resume"
       onSave={handleUpdate}
       loadingSave={loading}
     >

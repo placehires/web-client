@@ -46,7 +46,6 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Edit Company Intro</DialogTitleWithClose>
-        <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
         <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} variant="rounded" />
         <DialogContent>
           <TextField

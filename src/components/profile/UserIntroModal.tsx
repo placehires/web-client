@@ -60,7 +60,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Edit Intro</DialogTitleWithClose>
-        <ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />
+        {/*<ThemeImage imageLink={defaultValues.backgroundURL} setImage={setBackground} />*/}
         <Box mb={2}>
           <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
         </Box>
