@@ -1,3 +1,8 @@
+export enum StatusCode {
+  CONFLICT = 409,
+  TOO_MANY_REQUESTS = 429
+}
+
 export const APPLICANT_ROLE = "applicant";
 
 export const RECRUITER_ROLE = "recruiter";
