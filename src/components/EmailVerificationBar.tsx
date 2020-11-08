@@ -2,6 +2,7 @@ import { AppBar, Button, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
+import { StatusCode } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
 import { alertError, alertSuccess } from "../services/notificationService";
@@ -19,7 +20,13 @@ const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
         setRecentlySent(true);
         setTimeout(() => setRecentlySent(false), 10000);
       })
-      .catch((_) => alertError("Oops, something went wrong"));
+      .catch((e) => {
+        if (e.response?.status === StatusCode.TOO_MANY_REQUESTS) {
+          alertSuccess("Email was recently sent. Please check your mail");
+        } else {
+          alertError("Oops, something went wrong");
+        }
+      });
   };
 
   return user.emailVerified ? (
