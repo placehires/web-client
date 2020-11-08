@@ -24,19 +24,21 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
         actions={isCurrentUser && ["add"]}
         actionHandlers={[() => setOpenUploadFile(true)]}
       />
-      <Link
-        href={resumeUrl}
-        target="_blank"
-        className={classes.fileWrapper}
-        color="inherit"
-        underline="none"
-      >
-        <img src={PdfSvg} alt="" className={classes.pdfIcon} />
-        <div>
-          <Typography variant="h6">Resume.pdf</Typography>
-          <Typography variant="subtitle2">Date</Typography>
-        </div>
-      </Link>
+      {resumeUrl && (
+        <Link
+          href={resumeUrl}
+          target="_blank"
+          className={classes.fileWrapper}
+          color="inherit"
+          underline="none"
+        >
+          <img src={PdfSvg} alt="" className={classes.pdfIcon} />
+          <div>
+            <Typography variant="h6">Resume.pdf</Typography>
+            <Typography variant="subtitle2">Date</Typography>
+          </div>
+        </Link>
+      )}
       <UploadFilesModal open={openUploadFile} setOpen={setOpenUploadFile} />
     </BoxLayout>
   );
