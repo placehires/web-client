@@ -17,7 +17,7 @@ export const applicantSignUp = (
 ) => {
   return signupWithLog(
     axios.post(`${AUTH_URL}applicants/signup`, {
-      email,
+      email: email.trim(),
       password,
       firstName,
       lastName
@@ -36,7 +36,7 @@ export const recruiterSignUp = (
 ) => {
   return signupWithLog(
     axios.post(`${AUTH_URL}recruiters/signup`, {
-      email,
+      email: email.trim(),
       password,
       firstName,
       lastName,
@@ -55,7 +55,7 @@ const signupWithLog = <T>(signupRequest: Promise<T>) => {
 
 // login to app
 export const login = (email: string, password: string) => {
-  return auth.signInWithEmailAndPassword(email, password).then((userCred) => {
+  return auth.signInWithEmailAndPassword(email.trim(), password).then((userCred) => {
     analytics.logEvent(EventName.LOGIN, { method: "email/password" });
     return userCred;
   });

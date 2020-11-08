@@ -1,5 +1,6 @@
 import { Avatar, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import React from "react";
 
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
@@ -15,7 +16,12 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
   return (
     <div className={classes.topCard}>
       <div className={classes.topCardFlexBox}>
-        <Avatar className={classes.avatar} src={user.photoURL} />
+        <Avatar
+          component={Link}
+          className={classes.avatar}
+          src={user.photoURL}
+          to={`/app/${user.uid}`}
+        />
         <div>
           <Typography variant="h4" color="inherit">
             Welcome {user.displayName},<br />
