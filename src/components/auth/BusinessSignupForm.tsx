@@ -3,7 +3,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React, { useState } from "react";
 
-import { COMPANY_SIZE_OPTIONS } from "../../constants/general";
+import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
 import AuthLayout from "../../layout/AuthLayout";
 import { login, recruiterSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
@@ -46,7 +46,7 @@ const BusinessSignupForm = () => {
         login(email, password);
       }
     } catch ({ response }) {
-      if (response.status == 409) {
+      if (response.status == StatusCode.CONFLICT) {
         setErrorEmailText("Email is already in use by another account");
         setErrorEmail(true);
       }

@@ -3,6 +3,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
 
+import { StatusCode } from "../../constants/general";
 import { applicantSignUp, login } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import LoadingButton from "../LoadingButton";
@@ -43,7 +44,7 @@ const ApplicantSignupForm = () => {
         await login(email, password);
       }
     } catch ({ response }) {
-      if (response.status == 409) {
+      if (response?.status == StatusCode.CONFLICT) {
         setErrorEmailText("Email is already in use by another account");
         setErrorEmail(true);
       }
