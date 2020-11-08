@@ -90,7 +90,8 @@ const operationBasedLink = inBrowser()
 
 const errorLink = onError(({ graphQLErrors, networkError, response }) => {
   if (graphQLErrors) {
-    graphQLErrors.map(({ message, extensions }) => {
+    graphQLErrors.map((err) => {
+      const { message, extensions, originalError } = err;
       if (extensions) {
         const { code } = extensions;
         if (code == "UNAUTHENTICATED") logout();
@@ -101,7 +102,8 @@ const errorLink = onError(({ graphQLErrors, networkError, response }) => {
       } else {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);
-        response.errors = undefined;
+        Sentry.captureException(originalError || err);
+        if (response) response.errors = undefined;
       }
     });
   }
