@@ -1,6 +1,8 @@
 import { useMutation } from "@apollo/client";
 import { Avatar, Button, Grid, IconButton, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
+import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
+import { Edit } from "@material-ui/icons";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
 
@@ -36,6 +38,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   headline
 }) => {
   const classes = useStyles({ setAvatar, avatarURL });
+  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
   const [updateSeeking] = useMutation<
@@ -82,14 +85,20 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           </div>
 
           <div className={classes.actionArea}>
-            <Button
-              variant="outlined"
-              color="primary"
-              onClick={() => setEditModal(true)}
-              className={classes.editButton}
-            >
-              Edit Profile
-            </Button>
+            {xsScreen ? (
+              <IconButton onClick={() => setEditModal(true)} className={classes.editIcon}>
+                <Edit color="primary" />
+              </IconButton>
+            ) : (
+              <Button
+                variant="outlined"
+                color="primary"
+                onClick={() => setEditModal(true)}
+                className={classes.editButton}
+              >
+                Edit Profile
+              </Button>
+            )}
           </div>
         </>
       )}
@@ -143,11 +152,12 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
   actionArea: {
     marginTop: theme.spacing(3)
   },
+  editIcon: {
+    marginRight: theme.spacing(-1)
+  },
   editButton: {
     height: 40,
-    [theme.breakpoints.up("sm")]: {
-      width: 150
-    }
+    width: 150
   }
 }));
 
