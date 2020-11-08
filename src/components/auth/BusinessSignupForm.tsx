@@ -46,7 +46,7 @@ const BusinessSignupForm = () => {
         login(email, password);
       }
     } catch ({ response }) {
-      if (response.status == StatusCode.CONFLICT) {
+      if (response?.status == StatusCode.CONFLICT) {
         setErrorEmailText("Email is already in use by another account");
         setErrorEmail(true);
       }
