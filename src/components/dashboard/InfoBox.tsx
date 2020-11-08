@@ -46,10 +46,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "center"
   },
   icon: {
-    fontSize: "400%",
-    width: "1em",
-    height: "1em",
-    marginRight: theme.spacing(LAYOUT_PADDING)
+    width: 56,
+    height: 56,
+    marginRight: theme.spacing(2),
+    [theme.breakpoints.up("sm")]: {
+      marginRight: theme.spacing(3)
+    }
   }
 }));
 
