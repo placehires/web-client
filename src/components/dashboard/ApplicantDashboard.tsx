@@ -52,7 +52,13 @@ const ApplicantDashboard = () => {
               xsSize={135}
             />
             <div>
-              <Typography variant="h6">Matching Application</Typography>
+              <Typography variant="h6">
+                Matching{" "}
+                <Hidden smUp>
+                  <br />
+                </Hidden>
+                Application
+              </Typography>
               <Typography variant="body1" color="textSecondary">
                 <Hidden mdDown>
                   Complete the application for accurate matching. By fulfilling one <br />
