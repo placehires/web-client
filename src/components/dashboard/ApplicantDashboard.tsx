@@ -52,12 +52,8 @@ const ApplicantDashboard = () => {
               xsSize={135}
             />
             <div>
-              <Typography variant="h6">
-                Matching{" "}
-                <Hidden smUp>
-                  <br />
-                </Hidden>
-                Application
+              <Typography variant="h6" className={classes.matchingApplicationText}>
+                Matching Application
               </Typography>
               <Typography variant="body1" color="textSecondary">
                 <Hidden mdDown>
@@ -122,6 +118,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "center",
     justifyContent: "space-between",
     color: "#fff"
+  },
+  matchingApplicationText: {
+    [theme.breakpoints.only("xs")]: {
+      width: "min-content",
+      textAlign: "center"
+    }
   },
   questionnaireButton: {
     backgroundColor: "#fff",

@@ -24,7 +24,7 @@ const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
         if (e.response?.status === StatusCode.TOO_MANY_REQUESTS) {
           alertSuccess("Email was recently sent. Please check your mail");
         } else {
-          alertError("Oops, something went wrong");
+          alertError();
         }
       });
   };
