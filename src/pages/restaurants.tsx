@@ -4,9 +4,9 @@ import React from "react";
 import video from "../assets/demo.mp4";
 import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
+import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
-import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -32,12 +32,17 @@ const ForRestaurants = () => {
         header="TIME SAVING AND COST EFFECTIVE SOLUTION"
         content={
           <>
-            Never worry about finding the perfect candidate that fits anymore. With the Matchii Experience, recruitment no longer feels like a cost and time consuming procedure. Gone are the days of waiting and interviewing individual candidates to see a match in skills and expectations.
+            Never worry about finding the perfect candidate that fits anymore. With the Matchii
+            Experience, recruitment no longer feels like a cost and time consuming procedure. Gone
+            are the days of waiting and interviewing individual candidates to see a match in skills
+            and expectations.
             <br />
             <br />
-            Our matching system helps you find the best talents according to your needs and goals at the latest possible rate. While we only offer junior talents, we will continue to diversify into more roles in the near future. All of this, starts with your support.
-            <br/>
-            <br/>
+            Our matching system helps you find the best talents according to your needs and goals at
+            the latest possible rate. While we only offer junior talents, we will continue to
+            diversify into more roles in the near future. All of this, starts with your support.
+            <br />
+            <br />
             Want to know how it works? Watch a sneak peek of the Matchii Experience below!
           </>
         }

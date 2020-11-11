@@ -6,6 +6,7 @@ import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import ContactUsSection from "../components/public/ContactUsSection";
+import HalfHalfSection from "../components/public/HalfHalfSection";
 import InfoSection from "../components/public/InfoSection";
 import MiddleHeader from "../components/public/MiddleHeader";
 import {
@@ -23,232 +24,96 @@ const IMAGE_QUERY = graphql`
       ...fluidImage
     }
 
-    image2: file(relativePath: { eq: "home2.png" }) {
+    socialMediaBoost: file(relativePath: { eq: "socialMediaBoost.png" }) {
       ...fluidImage
     }
 
-    restaurants: file(relativePath: { eq: "restaurantsIntro.png" }) {
+    modernLook: file(relativePath: { eq: "modernLook.png" }) {
       ...fluidImage
     }
 
-    applicants: file(relativePath: { eq: "applicantsIntro.png" }) {
+    connections: file(relativePath: { eq: "connections.png" }) {
       ...fluidImage
     }
 
-    theHub: file(relativePath: { eq: "theHub.png" }) {
-      ...fluidImage
-    }
-
-    theBridge: file(relativePath: { eq: "theBridge.png" }) {
+    betterProspect: file(relativePath: { eq: "betterProspect.png" }) {
       ...fluidImage
     }
   }
 `;
 
 const CovidRecoveryPlansPage = () => {
-  const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQuery.image1.childImageSharp.fluid;
-  const body2Image = imagesQuery.image2.childImageSharp.fluid;
-  const restaurantsImage = imagesQuery.restaurants.childImageSharp.fluid;
-  const applicantsImage = imagesQuery.applicants.childImageSharp.fluid;
-  const partnershipLogos = [
-    imagesQuery.theHub.childImageSharp.fluid,
-    imagesQuery.theBridge.childImageSharp.fluid
-  ];
+  const socialMediaBoost = imagesQuery.socialMediaBoost.childImageSharp.fluid;
+  const modernLook = imagesQuery.modernLook.childImageSharp.fluid;
+  const betterProspect = imagesQuery.betterProspect.childImageSharp.fluid;
+  const connections = imagesQuery.connections.childImageSharp.fluid;
 
   return (
     <PublicLayout headerPageTitle="Covid Recovery Plans" headerImage={headerImage}>
-      <InfoSection middleHeader subHeader="SAVE TIME WITH ONE WITH JUST ONE APPLICATION" header={<>Strange Times…<br/>But a better tomorrow start with you.</>} buttonText="For restaurants">
-        While we all suffer because of the restrictions of lockdown, there is an opportunity for all of us to redevelop our identities and make the best out of the worst situation.
+      <InfoSection
+        middleHeader
+        subHeader="SAVE TIME WITH ONE WITH JUST ONE APPLICATION"
+        header={
+          <>
+            Strange Times…
+            <br />
+            But a better tomorrow start with you.
+          </>
+        }
+        buttonText="For restaurants"
+      >
+        While we all suffer because of the restrictions of lockdown, there is an opportunity for all
+        of us to redevelop our identities and make the best out of the worst situation.
         <br />
         <br />
-        From the restaurant front, we still wanted to still be able to help you. Although hiring may not be your pertinent issue, there are other services that we still over that will collectively help you to get over this current hump. In need of a quick sales boost but don’t have the marketing tools to do so? Here at Matchii, we have partnered with various marketing groups who are driven to help restaurants promote at times of need.
-
+        From the restaurant front, we still wanted to still be able to help you. Although hiring may
+        not be your pertinent issue, there are other services that we still over that will
+        collectively help you to get over this current hump. In need of a quick sales boost but
+        don’t have the marketing tools to do so? Here at Matchii, we have partnered with various
+        marketing groups who are driven to help restaurants promote at times of need.
       </InfoSection>
-
-      <div className={classes.partnershipWrapper}>
-        <Typography variant="subtitle1" align="center">
-          PARTNERSHIPS
-        </Typography>
-        <Typography variant="h3" component="h2" align="center">
-          Organizations that trust us
-        </Typography>
-        <div className={classes.logosWrapper}>
-          {partnershipLogos.map((fluidImage, index) => (
-            <div className={classes.partnershipLogo} key={index}>
-              <GatsbyImage fluid={fluidImage} loading="eager" />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className={classes.restApplicantWrapper}>
-        <Grid container className={classes.restApplicantContainer}>
-          <HalfImage
-            image={restaurantsImage}
-            subtitle="FOR RESTAURANTS"
-            title={<>Recruit the best talent at the fastest&nbsp;rate</>}
-            buttonText="For Restaurants"
-            to="/restaurants"
-            extraWidth
-          />
-          <HalfImage
-            image={applicantsImage}
-            subtitle="FOR STUDENTS"
-            title={<>Matchii is the game-changer for reaching&nbsp;your career goals</>}
-            buttonText="For Students"
-            to="/applicants"
-          />
-        </Grid>
-      </div>
-      <ContactUsSection />
+      <HalfHalfSection
+        leftSectionProps={{
+          image: socialMediaBoost,
+          subtitle: "SOCIAL MEDIA BOOST",
+          title: <>Improve traction and sales</>,
+          text:
+            "Improve traction and sales volume with a marketing boost. Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness"
+        }}
+        rightSectionProps={{
+          image: modernLook,
+          subtitle: "A MODERN LOOK",
+          title: <>Improve image of your restaurant</>,
+          text:
+            "Say goodbye to old pictures of your menu. Automate and translate your menus with us. A small step but an important step to diversify target audience and improve customer impressions of your restaurant."
+        }}
+      />
+      <InfoSection buttonText="For applicants" minHeight={300}>
+        From the student front, we are offering services to help you improve your resume to appeal
+        to more employers. We have partnered with HR specialists who have a wealth of experience
+        with resume structure and content who are more than experienced enough to help you stand out
+        to the restaurant of your dreams more. Connect with a Matchii Representative here.
+      </InfoSection>
+      <HalfHalfSection
+        leftSectionProps={{
+          image: betterProspect,
+          subtitle: "A BETTER PROSPECT",
+          title: <>Stand out more to your dream&nbsp;job</>,
+          text:
+            "Developing and curating your resumes exemplifies not only effort but professionalism. Let us help by improving the content of your resume for key words to better match you to big restaurants."
+        }}
+        rightSectionProps={{
+          image: connections,
+          subtitle: "A MODERN LOOK",
+          title: <>Connect with more</>,
+          text:
+            "Connect with other applicants who are in the same boat as you. Learn a thing or two from applicants who are in the same position as you. Connect and potentially be friends with more people in your industry. Quarantine can be less lonely if you take the step."
+        }}
+      />
     </PublicLayout>
   );
 };
-
-const HalfImage = ({ image, subtitle, title, buttonText, to, extraWidth }: any) => {
-  const classes = useStyles();
-  return (
-    <Grid item xs={12} md={6}>
-      <BackgroundImage
-        fluid={image}
-        className={classes.restApplImage}
-        contentClassName={classes.restApplContent}
-        style={{
-          width: extraWidth ? "calc(100% + 1px)" : "100%"
-        }}
-      >
-        <Typography variant="subtitle1" align="center">
-          {subtitle}
-        </Typography>
-        <Typography variant="h3" component="h2" align="center" className={classes.restApplTitle}>
-          {title}
-        </Typography>
-        <Button
-          component={Link}
-          to={to}
-          variant="contained"
-          color="primary"
-          className={classes.actionButton}
-        >
-          {buttonText}
-        </Button>
-      </BackgroundImage>
-    </Grid>
-  );
-};
-
-const useStyles = makeStyles((theme: Theme) => ({
-  main: {
-    color: "#fff",
-    height: "100%",
-    alignItems: "center",
-    [theme.breakpoints.down("xs")]: {
-      padding: theme.spacing(4),
-      textAlign: "center"
-    }
-  },
-  content: {
-    width: "100%",
-    display: "flex",
-    flexWrap: "wrap",
-    [theme.breakpoints.down("sm")]: {
-      marginTop: theme.spacing(-6)
-    }
-  },
-  paragraph: {
-    margin: theme.spacing(1, 0, 2)
-  },
-  actionButton: {},
-  body1Wrapper: {
-    ...noBackgroundWrapper()
-  },
-  body1Header: headerBottomBorder(theme),
-  description: {
-    marginTop: theme.spacing(5)
-  },
-  body2Image: {
-    ...FULL_SCREEN_WIDTH,
-    minHeight: 500,
-    color: "#fff"
-  },
-  body2ImageContent: {
-    padding: theme.spacing(6, 0)
-  },
-  body2HeaderWrapper: {
-    marginBottom: theme.spacing(8),
-    [theme.breakpoints.down("md")]: {
-      marginBottom: theme.spacing(6)
-    }
-  },
-  body2Header: {
-    ...headerBottomBorder(theme, { borderColor: "#fff" })
-  },
-  boxContentWrapper: {
-    position: "relative"
-  },
-  boxContentBackground: {
-    position: "absolute",
-    width: "100%",
-    height: "100%",
-    backgroundColor: "#fff",
-    opacity: 0.33
-  },
-  boxContentBody: {
-    padding: theme.spacing(4, 2),
-    [theme.breakpoints.up("lg")]: {
-      padding: theme.spacing(6, 2)
-    }
-  },
-  boxContentNumber: {
-    marginRight: theme.spacing(2)
-  },
-  partnershipWrapper: {
-    ...noBackgroundWrapper(),
-    justifyContent: "normal"
-  },
-  logosWrapper: {
-    display: "flex",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    flex: 1,
-    flexFlow: "wrap",
-    alignContent: "space-evenly",
-    marginTop: theme.spacing(-2)
-  },
-  partnershipLogo: {
-    width: 200,
-    margin: theme.spacing(2)
-  },
-  restApplicantWrapper: {
-    ...FULL_SCREEN_WIDTH,
-    backgroundColor: "rgb(44, 12, 84)"
-  },
-  restApplicantContainer: {
-    maxWidth: `calc(1128px + ${LAYOUT_PADDING}rem)`,
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  restApplImage: {
-    height: 500,
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    color: "#fff"
-  },
-  restApplContent: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  },
-  restApplTitle: {
-    [theme.breakpoints.down("sm")]: {
-      padding: theme.spacing(0, 4)
-    },
-    marginBottom: theme.spacing(1),
-    padding: theme.spacing(0, 1),
-    maxWidth: 550
-  }
-}));
 
 export default CovidRecoveryPlansPage;

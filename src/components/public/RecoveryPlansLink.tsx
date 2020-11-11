@@ -8,7 +8,7 @@ import { noBackgroundWrapper } from "../../constants/styles";
 type RecoveryPlansLinkProps = {
   minHeight?: number;
   subtitle: string;
-  title: string
+  title: string;
 };
 
 const RecoveryPlansLink: React.FC<RecoveryPlansLinkProps> = ({ minHeight, subtitle, title }) => {

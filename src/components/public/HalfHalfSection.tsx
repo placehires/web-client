@@ -21,13 +21,8 @@ const HalfHalfSection: React.FC<HalfHalfSectionProps> = ({
   return (
     <div className={classes.wrapper}>
       <Grid container className={classes.container}>
-        <HalfSection
-          {...leftSectionProps}
-          extraWidth
-        />
-        <HalfSection
-          {...rightSectionProps}
-        />
+        <HalfSection {...leftSectionProps} extraWidth />
+        <HalfSection {...rightSectionProps} />
       </Grid>
     </div>
   );
@@ -37,8 +32,9 @@ type HalfSectionProps = {
   image: FluidObject;
   subtitle: string;
   title: string | React.ReactNode;
-  buttonText: string;
-  to: string;
+  text?: string;
+  buttonText?: string;
+  to?: string;
   extraWidth?: boolean;
 };
 
@@ -46,6 +42,7 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   image,
   subtitle,
   title,
+  text,
   buttonText,
   to,
   extraWidth
@@ -67,9 +64,12 @@ const HalfSection: React.FC<HalfSectionProps> = ({
         <Typography variant="h3" component="h2" align="center" className={classes.halfSectionTitle}>
           {title}
         </Typography>
-        <Button component={Link} to={to} variant="contained" color="primary" size="large">
-          {buttonText}
-        </Button>
+        {text && <Typography className={classes.halfSectionText}>{text}</Typography>}
+        {buttonText && (
+          <Button component={Link} to={to} variant="contained" color="primary" size="large">
+            {buttonText}
+          </Button>
+        )}
       </BackgroundImage>
     </Grid>
   );
@@ -104,6 +104,11 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginBottom: theme.spacing(1),
     padding: theme.spacing(0, 1),
     maxWidth: 550
+  },
+  halfSectionText: {
+    maxWidth: 428,
+    textAlign: "center",
+    margin: theme.spacing(0, 4)
   }
 }));
 

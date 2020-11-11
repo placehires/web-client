@@ -1,4 +1,4 @@
-import { Container, Grid, Typography } from "@material-ui/core";
+import { Container, Grid, Hidden, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
@@ -175,7 +175,15 @@ const IndexPage = () => {
         leftSectionProps={{
           image: restaurantsImage,
           subtitle: "FOR RESTAURANTS",
-          title: <>Low cost, high quality talent solution to&nbsp;recruitment</>,
+          title: (
+            <>
+              Low cost, high quality talent&nbsp;solution to{" "}
+              <Hidden smDown>
+                <br />
+              </Hidden>
+              recruitment
+            </>
+          ),
           buttonText: "For Restaurants",
           to: "/restaurants"
         }}

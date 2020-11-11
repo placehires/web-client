@@ -5,29 +5,7 @@ import Img from "gatsby-image";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
-
-const LINKS = [
-  {
-    name: "Home",
-    to: "/"
-  },
-  {
-    name: "Our Story",
-    to: "/our-story"
-  },
-  {
-    name: "For Restaurants",
-    to: "/restaurants"
-  },
-  {
-    name: "For Applicants",
-    to: "/applicants"
-  },
-  {
-    name: "Contact Us",
-    to: "/contact-us"
-  }
-];
+import { PUBLIC_LINKS } from "../constants/general";
 
 const LOGO_QUERY = graphql`
   query {
@@ -70,9 +48,7 @@ const Footer: React.FC = () => {
                   className={classes.logo}
                   alt=""
                 />
-                <Typography variant="body2">
-                  A brighter tomorrow begins with you
-                </Typography>
+                <Typography variant="body2">A brighter tomorrow begins with you</Typography>
               </Grid>
             </Grid>
           </Grid>
@@ -81,7 +57,7 @@ const Footer: React.FC = () => {
               Quick Links
             </Typography>
             <div className={classes.linksWrapper}>
-              {LINKS.map(({ name, to }) => (
+              {PUBLIC_LINKS.map(({ name, to }) => (
                 <Typography key={to} variant="h6" component={Link} to={to} className={classes.link}>
                   {name}
                 </Typography>

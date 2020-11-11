@@ -8,6 +8,7 @@ import MiddleHeader from "./MiddleHeader";
 
 type InfoSectionProps = {
   children: React.ReactNode;
+  minHeight?: number;
   subHeader?: string;
   header?: string | React.ReactNode;
   headerBorderWidth?: number;
@@ -19,6 +20,7 @@ type InfoSectionProps = {
 
 const InfoSection: React.FC<InfoSectionProps> = ({
   children,
+  minHeight,
   subHeader,
   header,
   headerBorderWidth = 96,
@@ -27,7 +29,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   externalLink,
   to
 }) => {
-  const classes = useStyles({ headerBorderWidth, header });
+  const classes = useStyles({ headerBorderWidth, header, minHeight });
 
   return (
     <div className={classes.wrapper}>
@@ -51,22 +53,22 @@ const InfoSection: React.FC<InfoSectionProps> = ({
       <Typography className={classes.content}>{children}</Typography>
       {buttonText && (
         <div className={classes.actionButton}>
-        <Button
-          {...(externalLink
-            ? {
-                component: "a",
-                href: to
-              }
-            : {
-                component: Link,
-                to
-              })}
-          variant="contained"
-          color="primary"
-          size="large"
-        >
-          {buttonText}
-        </Button>
+          <Button
+            {...(externalLink
+              ? {
+                  component: "a",
+                  href: to
+                }
+              : {
+                  component: Link,
+                  to
+                })}
+            variant="contained"
+            color="primary"
+            size="large"
+          >
+            {buttonText}
+          </Button>
         </div>
       )}
     </div>
@@ -74,9 +76,9 @@ const InfoSection: React.FC<InfoSectionProps> = ({
 };
 
 const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
-  wrapper: {
-    ...noBackgroundWrapper()
-  },
+  wrapper: (props) => ({
+    ...noBackgroundWrapper(props.minHeight)
+  }),
   header: (props) => ({
     ...headerBottomBorder(theme, { width: props.headerBorderWidth })
   }),
