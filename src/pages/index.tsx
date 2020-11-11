@@ -75,7 +75,6 @@ const IndexPage = () => {
   return (
     <PublicLayout
       seoTitle="Modern Day Recruitment Done Right"
-      withoutSiteTitle
       headerImage={headerImage}
       headerContent={
         <Grid container className={classes.main}>

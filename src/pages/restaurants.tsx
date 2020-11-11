@@ -2,7 +2,6 @@ import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
 import video from "../assets/demo.mp4";
-import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
@@ -26,7 +25,11 @@ const ForRestaurants = () => {
   const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
-    <PublicLayout headerImage={headerImage} headerPageTitle="For Restaurants">
+    <PublicLayout
+      headerImage={headerImage}
+      headerPageTitle="For Restaurants"
+      seoTitle="High Quality, Low Cost Applicants"
+    >
       <InfoWithVideo
         subHeader="MODERN DAY RECRUITMENT SIMPLIFIED"
         header="TIME SAVING AND COST EFFECTIVE SOLUTION"

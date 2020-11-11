@@ -25,7 +25,11 @@ const ForApplicants = () => {
   const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
-    <PublicLayout headerImage={headerImage} headerPageTitle="For Applicants">
+    <PublicLayout
+      headerImage={headerImage}
+      headerPageTitle="For Applicants"
+      seoTitle="Success and Ease with One Application"
+    >
       <InfoWithVideo
         subHeader="SAVE TIME WITH JUST ONE APPLICATION"
         header="INNOVATING TO PROVIDE A BETTER JOB HUNTING EXPERIENCE"
