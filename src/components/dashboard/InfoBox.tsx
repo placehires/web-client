@@ -4,7 +4,7 @@ import React from "react";
 
 import newInterviewsImg from "../../assets/newInterviewsIcon.png";
 import newMatchesImg from "../../assets/newMatchesIcon.png";
-import { LAYOUT_PADDING } from "../../styles/variables";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import BoxLayout from "../BoxLayout";
 
 type InfoBoxProps = {

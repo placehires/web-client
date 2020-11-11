@@ -5,8 +5,8 @@ import React, { useState } from "react";
 
 import { RECRUITER_APPLICATIONS_BY_STATUS } from "../../apollo/operations/applicationOperations";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import { RecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
-import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";

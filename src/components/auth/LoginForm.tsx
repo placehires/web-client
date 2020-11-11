@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 import { useNoAuth } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 
 type LoginFormProps = {
@@ -59,7 +59,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
           errorPasswordText={errorPasswordText}
         />
       </Grid>
-      <LoadingButton
+      <ExtendedButton
         loaderSize={25}
         type="submit"
         fullWidth
@@ -69,7 +69,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
         loading={loading}
       >
         Log In
-      </LoadingButton>
+      </ExtendedButton>
     </form>
   );
 };

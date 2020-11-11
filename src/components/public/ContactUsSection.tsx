@@ -3,7 +3,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
-import { TEXT_CAPITALIZE, noBackgroundWrapper } from "../../styles/variables";
+import { TEXT_CAPITALIZE, noBackgroundWrapper } from "../../constants/styles";
 
 type ContactUsSectionProps = {
   userType?: "applicant" | "recruiter";

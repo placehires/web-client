@@ -1,0 +1,115 @@
+import { Button, Grid, Typography } from "@material-ui/core";
+import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link } from "gatsby";
+import { FluidObject } from "gatsby-image";
+import React from "react";
+
+import { FULL_SCREEN_WIDTH, LAYOUT_PADDING } from "../../constants/styles";
+import BackgroundImage from "../BackgroundImage";
+
+type HalfHalfSectionProps = {
+  leftSectionProps: HalfSectionProps;
+  rightSectionProps: HalfSectionProps;
+};
+
+const HalfHalfSection: React.FC<HalfHalfSectionProps> = ({
+  leftSectionProps,
+  rightSectionProps
+}) => {
+  const classes = useStyles();
+
+  return (
+    <div className={classes.wrapper}>
+      <Grid container className={classes.container}>
+        <HalfSection {...leftSectionProps} extraWidth />
+        <HalfSection {...rightSectionProps} />
+      </Grid>
+    </div>
+  );
+};
+
+type HalfSectionProps = {
+  image: FluidObject;
+  subtitle: string;
+  title: string | React.ReactNode;
+  text?: string;
+  buttonText?: string;
+  to?: string;
+  extraWidth?: boolean;
+};
+
+const HalfSection: React.FC<HalfSectionProps> = ({
+  image,
+  subtitle,
+  title,
+  text,
+  buttonText,
+  to,
+  extraWidth
+}) => {
+  const classes = useStyles();
+  return (
+    <Grid item xs={12} md={6}>
+      <BackgroundImage
+        fluid={image}
+        className={classes.halfSectionImage}
+        contentClassName={classes.halfSectionContent}
+        style={{
+          width: extraWidth ? "calc(100% + 1px)" : "100%"
+        }}
+      >
+        <Typography variant="subtitle1" align="center">
+          {subtitle}
+        </Typography>
+        <Typography variant="h3" component="h2" align="center" className={classes.halfSectionTitle}>
+          {title}
+        </Typography>
+        {text && <Typography className={classes.halfSectionText}>{text}</Typography>}
+        {buttonText && (
+          <Button component={Link} to={to} variant="contained" color="primary" size="large">
+            {buttonText}
+          </Button>
+        )}
+      </BackgroundImage>
+    </Grid>
+  );
+};
+
+const useStyles = makeStyles((theme: Theme) => ({
+  wrapper: {
+    ...FULL_SCREEN_WIDTH,
+    backgroundColor: "rgb(44, 12, 84)"
+  },
+  container: {
+    maxWidth: `calc(1128px + ${LAYOUT_PADDING}rem)`,
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  halfSectionImage: {
+    height: 500,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    color: "#fff"
+  },
+  halfSectionContent: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  },
+  halfSectionTitle: {
+    [theme.breakpoints.down("sm")]: {
+      padding: theme.spacing(0, 4)
+    },
+    marginBottom: theme.spacing(1),
+    padding: theme.spacing(0, 1),
+    maxWidth: 550
+  },
+  halfSectionText: {
+    maxWidth: 428,
+    textAlign: "center",
+    margin: theme.spacing(0, 4)
+  }
+}));
+
+export default HalfHalfSection;

@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { StatusCode } from "../../constants/general";
 import { applicantSignUp, login } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 import OAuthOptions from "./OAuthOptions";
 
@@ -92,7 +92,7 @@ const ApplicantSignupForm = () => {
           errorEmailText={errorEmailText}
         />
       </Grid>
-      <LoadingButton
+      <ExtendedButton
         loaderSize={25}
         type="submit"
         fullWidth
@@ -102,7 +102,7 @@ const ApplicantSignupForm = () => {
         loading={loading}
       >
         Sign Up
-      </LoadingButton>
+      </ExtendedButton>
     </form>
   );
 };

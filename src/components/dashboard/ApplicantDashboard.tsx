@@ -5,8 +5,8 @@ import React, { useState } from "react";
 
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
-import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../CircularProgressWithLabel";
 import LoadingComponent from "../LoadingComponent";
@@ -52,7 +52,9 @@ const ApplicantDashboard = () => {
               xsSize={135}
             />
             <div>
-              <Typography variant="h6">Matching Application</Typography>
+              <Typography variant="h6" className={classes.matchingApplicationText}>
+                Matching Application
+              </Typography>
               <Typography variant="body1" color="textSecondary">
                 <Hidden mdDown>
                   Complete the application for accurate matching. By fulfilling one <br />
@@ -116,6 +118,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "center",
     justifyContent: "space-between",
     color: "#fff"
+  },
+  matchingApplicationText: {
+    [theme.breakpoints.only("xs")]: {
+      width: "min-content",
+      textAlign: "center"
+    }
   },
   questionnaireButton: {
     backgroundColor: "#fff",

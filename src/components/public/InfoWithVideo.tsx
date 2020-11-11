@@ -2,8 +2,8 @@ import { Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
+import { noBackgroundWrapper } from "../../constants/styles";
 import { VideoEventProps } from "../../hooks/analyticsHooks";
-import { noBackgroundWrapper } from "../../styles/variables";
 import MiddleHeader from "./MiddleHeader";
 
 type InfoWithVideoProps = {
@@ -30,7 +30,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
       <Typography variant="h4" color="primary" gutterBottom>
         Videos
       </Typography>
-      <Grid container spacing={4}>
+      <Grid container spacing={4} justify="center">
         {videos.map(({ label, src, eventProps }, index) => (
           <Grid item xs={12} sm={6} key={index}>
             <Typography variant="h5">{label}</Typography>
@@ -51,7 +51,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     paddingBottom: 0
   },
   content: {
-    margin: theme.spacing(5, 0, 3)
+    margin: theme.spacing(4, 0, 3)
   }
 }));
 

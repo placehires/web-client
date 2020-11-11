@@ -2,8 +2,8 @@ import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
 import video from "../assets/demo.mp4";
-import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
+import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -25,20 +25,28 @@ const ForRestaurants = () => {
   const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
-    <PublicLayout headerImage={headerImage} headerPageTitle="For Restaurants">
+    <PublicLayout
+      headerImage={headerImage}
+      headerPageTitle="For Restaurants"
+      seoTitle="High Quality, Low Cost Applicants"
+    >
       <InfoWithVideo
-        subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION."
-        header="A COST AND TIME EFFICIENT SOLUTION TO RECRUITMENT"
+        subHeader="MODERN DAY RECRUITMENT SIMPLIFIED"
+        header="TIME SAVING AND COST EFFECTIVE SOLUTION"
         content={
           <>
-            Matchii is a selection tool that will bring the best young talent to your business at
-            the fastest rate. We will minimize your costs and improve your efficiency thanks to our
-            matching system that will help find the talent according to your needs and goals at the
-            fastest rate. No more long waits to find talent for your business, Matchii is here to do
-            it about a week. As mentioned during our initial version, we will focus in the junior
-            talent* and as we grow we will address more roles and different seniority levels. <br />
+            Never worry about finding the perfect candidate that fits anymore. With the Matchii
+            Experience, recruitment no longer feels like a cost and time consuming procedure. Gone
+            are the days of waiting and interviewing individual candidates to see a match in skills
+            and expectations.
             <br />
-            If not convinced on joining Matchii yet, watch the following videos:
+            <br />
+            Our matching system helps you find the best talents according to your needs and goals at
+            the latest possible rate. While we only offer junior talents, we will continue to
+            diversify into more roles in the near future. All of this, starts with your support.
+            <br />
+            <br />
+            Want to know how it works? Watch a sneak peek of the Matchii Experience below!
           </>
         }
         videos={[
@@ -46,7 +54,12 @@ const ForRestaurants = () => {
           { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
         ]}
       />
-      <ContactUsSection userType="recruiter" minHeight={325} />
+      <RecoveryPlansLink
+        subtitle="TAKE THE FIRST STEP WITH MATCHII"
+        title="To keep doing what you love"
+        minHeight={400}
+      />
+      {/*<ContactUsSection userType="recruiter" minHeight={325} />*/}
     </PublicLayout>
   );
 };

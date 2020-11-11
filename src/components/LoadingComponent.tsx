@@ -3,8 +3,8 @@ import { useLocation } from "@reach/router";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
 
+import { EMAIL_BAR_HEIGHT, LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import { useUser } from "../hooks/authHooks";
-import { EMAIL_BAR_HEIGHT, LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../styles/variables";
 
 type LoadingComponentProps = {
   size?: number;

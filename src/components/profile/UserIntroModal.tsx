@@ -99,6 +99,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
                 fullWidth
                 label="Head Line"
                 name="headline"
+                inputProps={{ maxLength: 100 }}
               />
             </Grid>
           </Grid>

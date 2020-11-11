@@ -2,6 +2,28 @@ export enum StatusCode {
   CONFLICT = 409,
   TOO_MANY_REQUESTS = 429
 }
+export const PUBLIC_LINKS = [
+  {
+    name: "Home",
+    to: "/"
+  },
+  {
+    name: "Our Story",
+    to: "/our-story"
+  },
+  {
+    name: "For Restaurants",
+    to: "/restaurants"
+  },
+  {
+    name: "For Applicants",
+    to: "/applicants"
+  },
+  {
+    name: "Covid Recovery Plans",
+    to: "/covid-recovery-plans"
+  }
+];
 
 export const APPLICANT_ROLE = "applicant";
 

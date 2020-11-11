@@ -7,7 +7,7 @@ import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
 import AuthLayout from "../../layout/AuthLayout";
 import { login, recruiterSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 
 const BusinessSignupForm = () => {
@@ -125,7 +125,7 @@ const BusinessSignupForm = () => {
           </TextField>
         </Grid>
       </Grid>
-      <LoadingButton
+      <ExtendedButton
         loaderSize={25}
         type="submit"
         fullWidth
@@ -135,7 +135,7 @@ const BusinessSignupForm = () => {
         loading={loading}
       >
         Sign Up
-      </LoadingButton>
+      </ExtendedButton>
       <Box display="flex" alignItems="center">
         <Checkbox />
         <Typography>&nbsp;I agree with terms and conditions.</Typography>

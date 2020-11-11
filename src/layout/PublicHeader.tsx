@@ -21,33 +21,15 @@ import React from "react";
 import Helmet from "react-helmet";
 
 import BackgroundImage from "../components/BackgroundImage";
-import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../styles/variables";
+import { PUBLIC_LINKS } from "../constants/general";
+import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import SiteTitle from "./SiteTitle";
 
 const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
 
-const OPTIONS = [
-  {
-    name: "Our Story",
-    to: "/our-story"
-  },
-  {
-    name: "For Restaurants",
-    to: "/restaurants"
-  },
-  {
-    name: "For Applicants",
-    to: "/applicants"
-  }
-];
+const OPTIONS = PUBLIC_LINKS.slice(1, -1);
 
-const DRAWER_OPTIONS = [
-  ...OPTIONS,
-  {
-    name: "Contact Us",
-    to: "/contact-us"
-  }
-];
+const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
 type PublicHeaderProps = {
   fluidImage?: FluidObject;
