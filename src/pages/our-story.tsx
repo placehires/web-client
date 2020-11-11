@@ -61,7 +61,7 @@ const OurStory = () => {
             alt="Matchii Designer Mariana Marquez Avatar"
           />
         </Grid>
-        <InfoSection subHeader="OUR IDEA" header="How Matchii was born?" headerBorderWidth={112}>
+        <InfoSection subHeader="OUR IDEA" header="How Matchii was born" headerBorderWidth={112}>
           Applying for jobs can be a very time consuming and taxiing process. After spending over 3
           months on applications and landing only a handful of interviews, I reflected on my job
           hunting experience. I questioned my abilities as a candidate and whether or not I was good

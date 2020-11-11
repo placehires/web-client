@@ -2,8 +2,8 @@ import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
 import video from "../assets/demo.mp4";
-import ContactUsSection from "../components/public/ContactUsSection";
 import InfoWithVideo from "../components/public/InfoWithVideo";
+import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -27,22 +27,18 @@ const ForApplicants = () => {
   return (
     <PublicLayout headerImage={headerImage} headerPageTitle="For Applicants">
       <InfoWithVideo
-        subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION."
+        subHeader="SAVE TIME WITH JUST ONE APPLICATION"
         header="INNOVATING TO PROVIDE A BETTER JOB HUNTING EXPERIENCE"
         content={
           <>
-            Matchii is the dream platform for applicants like you. We want to showcase you to
-            employers as more than just a resume or cover letter, highlighting you for what you are
-            for. We are able to do this through an application system that will measure different
-            personality and performance variables and match you with restaurants that will help you
-            reach your careers together. <br />
-            <br />
-            Traditionally, job searching can take lots of time and we have both/all experienced it.
-            Matchii’s unique system will automatically apply to every job on the platform, only
-            requiring you to do 1 application.
+            Job searching can be a very time consuming process. Gone are the days of filtering every
+            post for a match in skills and experience. Matchii’s one application to all applicable
+            posting is the new way to go! Simply just fill out one dedicated questionnaire and
+            upload your resume. The rest is on us to do the dirty work that you no longer have to
+            worry about.
             <br />
             <br />
-            If not convinced on joining Matchii yet, watch the following videos:
+            Want to know how it works? Watch a sneak peak of the Matchii Experience below!
           </>
         }
         videos={[
@@ -50,7 +46,12 @@ const ForApplicants = () => {
           { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
         ]}
       />
-      <ContactUsSection userType="applicant" minHeight={325} />
+      <RecoveryPlansLink
+        subtitle="LESS TIME ON APPLICATIONS"
+        title="More time for you"
+        minHeight={400}
+      />
+      {/*<ContactUsSection userType="applicant" minHeight={325} />*/}
     </PublicLayout>
   );
 };

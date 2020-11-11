@@ -1,4 +1,4 @@
-import { Button, Container, Grid, Typography } from "@material-ui/core";
+import { Container, Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
@@ -6,14 +6,9 @@ import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
 import ExtendedButton from "../components/ExtendedButton";
-import ContactUsSection from "../components/public/ContactUsSection";
+import HalfHalfSection from "../components/public/HalfHalfSection";
 import InfoSection from "../components/public/InfoSection";
-import {
-  FULL_SCREEN_WIDTH,
-  LAYOUT_PADDING,
-  headerBottomBorder,
-  noBackgroundWrapper
-} from "../constants/styles";
+import { FULL_SCREEN_WIDTH, headerBottomBorder, noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
@@ -90,8 +85,7 @@ const IndexPage = () => {
                 A brighter tomorrow starts with&nbsp;you
               </Typography>
               <Typography className={classes.paragraph}>
-                Connecting young professionals to partnered restaurants with aligned expectations
-                for a successful work environment.
+                And it starts with a better work culture that is embedded in the Matchii Experience.
               </Typography>
               <ExtendedButton
                 component={Link}
@@ -109,20 +103,20 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who we are">
+      <InfoSection subHeader="WHO WE ARE" header="The Matchii Experience">
         Matchii is a selection tool platform aimed at building relations at the workplace between
         employees and employers in the culinary industry. From a restaurant front, it is screening
         and selecting possible candidates for junior jobs at restaurants, including back and front
         house. From an applicant’s front, it is simply creating and filling an application.
         Collectively, our unique matching algorithm tests all candidates in the platform
-        automatically that fundamentally benefits in terms of organisation of application as well as
+        automatically that fundamentally benefits in terms of organization of application as well as
         potentially mitigating the time taken per application.
         <br />
         <br />
-        Our first release will be in January 2021. Initially, Matchii will focus on junior
-        positions* that will require between 0 to up to 3 years of experience. Initially we will aim
-        to position students and recent graduates, however in later versions we will be available
-        for all positions and experience level at restaurants.
+        Our first release will be in January 2021. Initially, Matchii will focus on junior positions
+        that will require between 0 to up to 3 years of experience, and will aim to position
+        students and recent graduates. However, in later versions we will be available for all
+        positions and restaurant experience levels.
       </InfoSection>
       <BackgroundImage
         fluid={body2Image}
@@ -132,7 +126,7 @@ const IndexPage = () => {
         alt="Why Choose Matchii"
       >
         <Container component="div" maxWidth="lg">
-          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE. SATISFACTION.</Typography>
+          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE. SATISFYING.</Typography>
           <div className={classes.body2HeaderWrapper}>
             <Typography
               variant="h3"
@@ -156,7 +150,7 @@ const IndexPage = () => {
             />
             <BoxContent
               number="03"
-              header="Satisfaction"
+              header="Satisfying"
               content="A match according to similarities in expectations for both parties creates a better work environment!"
             />
           </Grid>
@@ -177,59 +171,24 @@ const IndexPage = () => {
           ))}
         </div>
       </div>
-      <div className={classes.restApplicantWrapper}>
-        <Grid container className={classes.restApplicantContainer}>
-          <HalfImage
-            image={restaurantsImage}
-            subtitle="FOR RESTAURANTS"
-            title={<>Recruit the best talent at the fastest&nbsp;rate</>}
-            buttonText="For Restaurants"
-            to="/restaurants"
-            extraWidth
-          />
-          <HalfImage
-            image={applicantsImage}
-            subtitle="FOR STUDENTS"
-            title={<>Matchii is the game-changer for reaching&nbsp;your career goals</>}
-            buttonText="For Students"
-            to="/applicants"
-          />
-        </Grid>
-      </div>
-      <ContactUsSection />
-    </PublicLayout>
-  );
-};
-
-const HalfImage = ({ image, subtitle, title, buttonText, to, extraWidth }: any) => {
-  const classes = useStyles();
-  return (
-    <Grid item xs={12} md={6}>
-      <BackgroundImage
-        fluid={image}
-        className={classes.restApplImage}
-        contentClassName={classes.restApplContent}
-        style={{
-          width: extraWidth ? "calc(100% + 1px)" : "100%"
+      <HalfHalfSection
+        leftSectionProps={{
+          image: restaurantsImage,
+          subtitle: "FOR RESTAURANTS",
+          title: <>Low cost, high quality talent solution to&nbsp;recruitment</>,
+          buttonText: "For Restaurants",
+          to: "/restaurants"
         }}
-      >
-        <Typography variant="subtitle1" align="center">
-          {subtitle}
-        </Typography>
-        <Typography variant="h3" component="h2" align="center" className={classes.restApplTitle}>
-          {title}
-        </Typography>
-        <Button
-          component={Link}
-          to={to}
-          variant="contained"
-          color="primary"
-          className={classes.actionButton}
-        >
-          {buttonText}
-        </Button>
-      </BackgroundImage>
-    </Grid>
+        rightSectionProps={{
+          image: applicantsImage,
+          subtitle: "FOR STUDENTS",
+          title: <>Applications couldn't be done easier and faster with than Matchii</>,
+          buttonText: "For Students",
+          to: "/applicants"
+        }}
+      />
+      {/*<ContactUsSection />*/}
+    </PublicLayout>
   );
 };
 
@@ -314,35 +273,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   partnershipLogo: {
     width: 200,
     margin: theme.spacing(2)
-  },
-  restApplicantWrapper: {
-    ...FULL_SCREEN_WIDTH,
-    backgroundColor: "rgb(44, 12, 84)"
-  },
-  restApplicantContainer: {
-    maxWidth: `calc(1128px + ${LAYOUT_PADDING}rem)`,
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  restApplImage: {
-    height: 500,
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    color: "#fff"
-  },
-  restApplContent: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  },
-  restApplTitle: {
-    [theme.breakpoints.down("sm")]: {
-      padding: theme.spacing(0, 4)
-    },
-    marginBottom: theme.spacing(1),
-    padding: theme.spacing(0, 1),
-    maxWidth: 550
   }
 }));
 

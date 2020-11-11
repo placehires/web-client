@@ -19,7 +19,7 @@ import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
   query {
-    image1: file(relativePath: { eq: "home1.png" }) {
+    image1: file(relativePath: { eq: "covidRecoveryPlan.png" }) {
       ...fluidImage
     }
 
@@ -59,20 +59,12 @@ const CovidRecoveryPlansPage = () => {
 
   return (
     <PublicLayout headerPageTitle="Covid Recovery Plans" headerImage={headerImage}>
-      <InfoSection subHeader="TIME SAVING. COST EFFECTIVE. SATISFACTION." header="Who we are">
-        Matchii is a selection tool platform aimed at building relations at the workplace between
-        employees and employers in the culinary industry. From a restaurant front, it is screening
-        and selecting possible candidates for junior jobs at restaurants, including back and front
-        house. From an applicant’s front, it is simply creating and filling an application.
-        Collectively, our unique matching algorithm tests all candidates in the platform
-        automatically that fundamentally benefits in terms of organisation of application as well as
-        potentially mitigating the time taken per application.
+      <InfoSection middleHeader subHeader="SAVE TIME WITH ONE WITH JUST ONE APPLICATION" header={<>Strange Times…<br/>But a better tomorrow start with you.</>} buttonText="For restaurants">
+        While we all suffer because of the restrictions of lockdown, there is an opportunity for all of us to redevelop our identities and make the best out of the worst situation.
         <br />
         <br />
-        Our first release will be in January 2021. Initially, Matchii will focus on junior
-        positions* that will require between 0 to up to 3 years of experience. Initially we will aim
-        to position students and recent graduates, however in later versions we will be available
-        for all positions and experience level at restaurants.
+        From the restaurant front, we still wanted to still be able to help you. Although hiring may not be your pertinent issue, there are other services that we still over that will collectively help you to get over this current hump. In need of a quick sales boost but don’t have the marketing tools to do so? Here at Matchii, we have partnered with various marketing groups who are driven to help restaurants promote at times of need.
+
       </InfoSection>
 
       <div className={classes.partnershipWrapper}>
