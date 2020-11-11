@@ -84,7 +84,8 @@ const IndexPage = () => {
                 A brighter tomorrow starts with&nbsp;you
               </Typography>
               <Typography className={classes.paragraph}>
-                And it starts with a better work culture that is embedded in the Matchii Experience.
+                And it starts with a better work culture that is embedded in
+                the&nbsp;Matchii&nbsp;Experience.
               </Typography>
               <ExtendedButton
                 component={Link}
@@ -220,7 +221,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   paragraph: {
     margin: theme.spacing(1, 0, 2)
   },
-  actionButton: {},
+  actionButton: {
+    whiteSpace: "nowrap"
+  },
   body1Wrapper: {
     ...noBackgroundWrapper()
   },
