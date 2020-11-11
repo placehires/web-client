@@ -1,7 +1,7 @@
-import { MuiThemeProvider, Theme, createMuiTheme, makeStyles } from "@material-ui/core/styles";
+import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 
 type OauthButtonProps = {
   backgroundColor: string;
@@ -21,10 +21,6 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   const classes = useStyles({ color });
   const [loading, setLoading] = useState(false);
 
-  const oauthTheme = createMuiTheme({
-    palette: { primary: { main: backgroundColor } }
-  });
-
   const handleClick = async () => {
     setLoading(true);
     await onClick();
@@ -32,25 +28,24 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   };
 
   return (
-    <MuiThemeProvider theme={oauthTheme}>
-      <LoadingButton
-        className={classes.button}
-        classes={{
-          startIcon: classes.startIcon
-        }}
-        startIcon={
-          <img className={classes.icon} src={iconSrc} alt={`${providerName} Authenticate Icon`} />
-        }
-        loaderSize={26}
-        fullWidth
-        color="primary"
-        variant="contained"
-        loading={loading}
-        onClick={handleClick}
-      >
-        <span className={classes.text}>Continue with {providerName}</span>
-      </LoadingButton>
-    </MuiThemeProvider>
+    <ExtendedButton
+      className={classes.button}
+      classes={{
+        startIcon: classes.startIcon
+      }}
+      startIcon={
+        <img className={classes.icon} src={iconSrc} alt={`${providerName} Authenticate Icon`} />
+      }
+      loaderSize={26}
+      fullWidth
+      color="primary"
+      variant="contained"
+      loading={loading}
+      onClick={handleClick}
+      backgroundColor={backgroundColor}
+    >
+      <span className={classes.text}>Continue with {providerName}</span>
+    </ExtendedButton>
   );
 };
 

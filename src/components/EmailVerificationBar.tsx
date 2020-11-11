@@ -3,10 +3,10 @@ import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
 import { StatusCode } from "../constants/general";
+import { EMAIL_BAR_HEIGHT } from "../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
 import { alertError, alertSuccess } from "../services/notificationService";
-import { EMAIL_BAR_HEIGHT } from "../styles/variables";
 
 const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
@@ -24,7 +24,7 @@ const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
         if (e.response?.status === StatusCode.TOO_MANY_REQUESTS) {
           alertSuccess("Email was recently sent. Please check your mail");
         } else {
-          alertError("Oops, something went wrong");
+          alertError();
         }
       });
   };

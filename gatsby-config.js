@@ -71,7 +71,8 @@ module.exports = {
       resolve: "@sentry/gatsby",
       options: {
         dsn: process.env.SENTRY_DSN,
-        environment: process.env.NODE_ENV
+        environment: process.env.NODE_ENV,
+        ...(process.env.NODE_ENV === "production" && { release: process.env.npm_package_version })
       }
     },
     {

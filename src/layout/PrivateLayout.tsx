@@ -4,7 +4,7 @@ import classNames from "classnames";
 import React from "react";
 
 import EmailVerificationBar from "../components/EmailVerificationBar";
-import { LAYOUT_PADDING } from "../styles/variables";
+import { LAYOUT_PADDING } from "../constants/styles";
 import PrivateHeader from "./PrivateHeader";
 import SEO from "./SEO";
 

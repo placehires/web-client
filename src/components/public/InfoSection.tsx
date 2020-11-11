@@ -1,46 +1,94 @@
-import { Typography } from "@material-ui/core";
+import { Button, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import React from "react";
 
-import { headerBottomBorder, noBackgroundWrapper } from "../../styles/variables";
+import { headerBottomBorder, noBackgroundWrapper } from "../../constants/styles";
+import MiddleHeader from "./MiddleHeader";
 
 type InfoSectionProps = {
-  subHeader: string;
-  header: string;
-  headerBorderWidth?: number;
   children: React.ReactNode;
+  minHeight?: number;
+  subHeader?: string;
+  header?: string | React.ReactNode;
+  headerBorderWidth?: number;
+  middleHeader?: boolean;
+  buttonText?: string;
+  to?: string;
+  externalLink?: boolean;
 };
 
 const InfoSection: React.FC<InfoSectionProps> = ({
+  children,
+  minHeight,
   subHeader,
   header,
   headerBorderWidth = 96,
-  children
+  middleHeader,
+  buttonText,
+  externalLink,
+  to
 }) => {
-  const classes = useStyles({ headerBorderWidth });
+  const classes = useStyles({ headerBorderWidth, header, minHeight });
 
   return (
     <div className={classes.wrapper}>
-      <Typography variant="subtitle1">{subHeader}</Typography>
-      <div>
-        <Typography variant="h3" component="h2" className={classes.header}>
-          {header}
-        </Typography>
-      </div>
+      {header &&
+        (middleHeader ? (
+          <MiddleHeader
+            subHeader={subHeader}
+            header={header}
+            headerBorderWidth={headerBorderWidth}
+          />
+        ) : (
+          <>
+            <Typography variant="subtitle1">{subHeader}</Typography>
+            <div>
+              <Typography variant="h3" component="h2" className={classes.header}>
+                {header}
+              </Typography>
+            </div>
+          </>
+        ))}
       <Typography className={classes.content}>{children}</Typography>
+      {buttonText && (
+        <div className={classes.actionButton}>
+          <Button
+            {...(externalLink
+              ? {
+                  component: "a",
+                  href: to
+                }
+              : {
+                  component: Link,
+                  to
+                })}
+            variant="contained"
+            color="primary"
+            size="large"
+          >
+            {buttonText}
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
 
 const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
-  wrapper: {
-    ...noBackgroundWrapper()
-  },
+  wrapper: (props) => ({
+    ...noBackgroundWrapper(props.minHeight)
+  }),
   header: (props) => ({
     ...headerBottomBorder(theme, { width: props.headerBorderWidth })
   }),
-  content: {
-    marginTop: theme.spacing(4)
+  content: (props) => ({
+    ...(props.header && { marginTop: theme.spacing(4) })
+  }),
+  actionButton: {
+    marginTop: theme.spacing(4),
+    display: "flex",
+    justifyContent: "center"
   }
 }));
 

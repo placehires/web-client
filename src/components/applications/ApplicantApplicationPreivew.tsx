@@ -25,7 +25,7 @@ import {
 import { alertSuccess } from "../../services/notificationService";
 import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {
   application: Application;
@@ -91,7 +91,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           </Typography>
         </div>
         <div>
-          <LoadingButton
+          <ExtendedButton
             variant="contained"
             className={classes.applyButton}
             color="primary"
@@ -99,7 +99,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
             onClick={handleApply}
           >
             Apply
-          </LoadingButton>
+          </ExtendedButton>
           <IconButton className={classes.closeButton} onClick={handleRemove}>
             <CloseIcon />
           </IconButton>

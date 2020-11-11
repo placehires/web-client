@@ -13,6 +13,7 @@ type PublicLayoutProps = {
   headerColor?: string;
   headerPageTitle?: string;
   seoTitle?: string;
+  withoutSiteTitle?: boolean;
   noFooter?: boolean;
 };
 
@@ -22,11 +23,12 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   headerContent,
   headerPageTitle,
   seoTitle = headerPageTitle,
+  withoutSiteTitle,
   noFooter
 }) => {
   return (
     <div>
-      <SEO title={seoTitle} />
+      <SEO title={seoTitle} withoutSiteTitle={withoutSiteTitle} />
       <PublicHeader fluidImage={headerImage} pageTitleOnBackground={headerPageTitle}>
         {headerContent}
       </PublicHeader>

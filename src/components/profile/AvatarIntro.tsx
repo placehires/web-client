@@ -130,7 +130,7 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
   infoWrapper: {
     flex: 1,
     marginLeft: theme.spacing(1),
-    marginTop: theme.spacing(3),
+    marginTop: theme.spacing(2),
     [theme.breakpoints.only("sm")]: {
       marginLeft: theme.spacing(2)
     },
@@ -147,10 +147,10 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
     }
   },
   headline: {
-    paddingTop: theme.spacing(3)
+    paddingTop: theme.spacing(2)
   },
   actionArea: {
-    marginTop: theme.spacing(3)
+    marginTop: theme.spacing(2)
   },
   editIcon: {
     marginRight: theme.spacing(-1)

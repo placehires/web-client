@@ -16,6 +16,7 @@ import {
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
 import { APPLICATION_STATUS_VALUES } from "../../constants/general";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   Application,
   HireApplicantMutation,
@@ -26,8 +27,7 @@ import {
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import { LAYOUT_PADDING } from "../../styles/variables";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {
   application: Application;
@@ -115,9 +115,9 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
         <Typography variant="h6">Status</Typography>
         <Typography variant="subtitle2">{status}</Typography>
       </div>
-      <LoadingButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
+      <ExtendedButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
         Action <ExpandMore />
-      </LoadingButton>
+      </ExtendedButton>
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}

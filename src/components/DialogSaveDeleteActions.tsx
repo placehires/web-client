@@ -4,7 +4,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import classNames from "classnames";
 import React from "react";
 
-import LoadingButton from "./LoadingButton";
+import ExtendedButton from "./ExtendedButton";
 
 type DialogSaveDeleteActionsProps = {
   className?: string;
@@ -24,16 +24,16 @@ const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
   return (
     <DialogActions className={classNames(classes.actions, className)}>
       {onDelete && (
-        <LoadingButton
+        <ExtendedButton
           onClick={onDelete}
           variant="outlined"
           color="secondary"
           loading={loadingDelete}
         >
           Delete
-        </LoadingButton>
+        </ExtendedButton>
       )}
-      <LoadingButton
+      <ExtendedButton
         loaderSize={25}
         variant="contained"
         color="primary"
@@ -41,7 +41,7 @@ const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
         type="submit"
       >
         Save
-      </LoadingButton>
+      </ExtendedButton>
     </DialogActions>
   );
 };

@@ -15,7 +15,7 @@ import { useLocation } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
 
-import LoadingButton from "../components/LoadingButton";
+import ExtendedButton from "../components/ExtendedButton";
 import PublicLayout from "../layout/PublicLayout";
 import { handleInputChangeWithName } from "../utils/utils";
 
@@ -221,7 +221,7 @@ const ContactUs = () => {
                     label="I would like to receive updates on Matchii."
                   />
                 </FormGroup>
-                <LoadingButton
+                <ExtendedButton
                   type="submit"
                   color="primary"
                   variant="contained"
@@ -230,7 +230,7 @@ const ContactUs = () => {
                   className={classes.submit}
                 >
                   Submit
-                </LoadingButton>
+                </ExtendedButton>
               </Grid>
             )}
           </Grid>

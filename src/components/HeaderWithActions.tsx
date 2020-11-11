@@ -50,8 +50,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
 const useStyles = makeStyles((theme: Theme) => ({
   header: {
     position: "relative",
-    display: "flex",
-    paddingBottom: theme.spacing(1)
+    display: "flex"
   },
   title: {
     flex: 1
