@@ -2,7 +2,7 @@ import { Container, Paper } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import { BOX_BACKGROUND_COLOR, BOX_SHADOW } from "../styles/variables";
+import { BOX_BACKGROUND_COLOR, BOX_SHADOW } from "../constants/styles";
 
 type BoxLayoutProps = {
   children: React.ReactNode;

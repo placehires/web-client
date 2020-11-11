@@ -3,22 +3,25 @@ import CircularProgress from "@material-ui/core/CircularProgress";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-interface LoadingButtonProps extends ButtonProps {
-  hidden?: boolean;
-  children: React.ReactNode;
-  loaderSize?: number;
-  loading: boolean;
-}
+import { customButtonColor } from "../constants/styles";
 
-const LoadingButton: React.FC<LoadingButtonProps> = ({
+type ExtendedButtonProps = {
+  hidden?: boolean;
+  loaderSize?: number;
+  loading?: boolean;
+  backgroundColor?: string; // for contained variant
+};
+
+const ExtendedButton = <C extends React.ElementType>({
   hidden,
   children,
   loaderSize = 25,
   loading,
   className,
+  backgroundColor,
   ...props
-}) => {
-  const classes = useStyles({ hidden, loading });
+}: ButtonProps<C, { component?: C }> & ExtendedButtonProps) => {
+  const classes = useStyles({ hidden, loading, backgroundColor });
   const buttonProps = !loading ? props : { ...props, startIcon: null, endIcon: null };
   const buttonClass = className ? `${className} ${classes.button} ` : classes.button;
 
@@ -30,11 +33,12 @@ const LoadingButton: React.FC<LoadingButtonProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<LoadingButtonProps>>(() => ({
+const useStyles = makeStyles<Theme, Partial<ExtendedButtonProps>>(() => ({
   button: (props) => ({
     display: props.hidden && "none !important",
-    justifyContent: props.loading && "center !important"
+    justifyContent: props.loading && "center !important",
+    ...(props.backgroundColor && customButtonColor(props.backgroundColor))
   })
 }));
 
-export default LoadingButton;
+export default ExtendedButton;

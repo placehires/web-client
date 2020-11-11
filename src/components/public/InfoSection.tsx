@@ -2,31 +2,40 @@ import { Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import { headerBottomBorder, noBackgroundWrapper } from "../../styles/variables";
+import { headerBottomBorder, noBackgroundWrapper } from "../../constants/styles";
+import MiddleHeader from "./MiddleHeader";
 
 type InfoSectionProps = {
+  children: React.ReactNode;
   subHeader: string;
   header: string;
   headerBorderWidth?: number;
-  children: React.ReactNode;
+  middleHeader?: boolean;
 };
 
 const InfoSection: React.FC<InfoSectionProps> = ({
+  children,
   subHeader,
   header,
   headerBorderWidth = 96,
-  children
+  middleHeader
 }) => {
   const classes = useStyles({ headerBorderWidth });
 
   return (
     <div className={classes.wrapper}>
-      <Typography variant="subtitle1">{subHeader}</Typography>
-      <div>
-        <Typography variant="h3" component="h2" className={classes.header}>
-          {header}
-        </Typography>
-      </div>
+      {middleHeader ? (
+        <MiddleHeader subHeader={subHeader} header={header} headerBorderWidth={headerBorderWidth} />
+      ) : (
+        <>
+          <Typography variant="subtitle1">{subHeader}</Typography>
+          <div>
+            <Typography variant="h3" component="h2" className={classes.header}>
+              {header}
+            </Typography>
+          </div>
+        </>
+      )}
       <Typography className={classes.content}>{children}</Typography>
     </div>
   );

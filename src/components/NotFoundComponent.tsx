@@ -5,7 +5,7 @@ import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
 
-import { LAYOUT_PADDING } from "../styles/variables";
+import { LAYOUT_PADDING } from "../constants/styles";
 
 const IMAGE_QUERY = graphql`
   query {

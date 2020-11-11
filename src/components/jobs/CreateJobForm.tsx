@@ -17,7 +17,7 @@ import { CREATE_JOB } from "../../apollo/operations/jobOperations";
 import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
 import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 
 const CreateJobForm = () => {
   const classes = useStyles();
@@ -187,9 +187,9 @@ const CreateJobForm = () => {
           </Grid>
         </Grid>
         <div className={classes.buttonArea}>
-          <LoadingButton variant="contained" color="primary" type="submit" loading={loading}>
+          <ExtendedButton variant="contained" color="primary" type="submit" loading={loading}>
             Publish
-          </LoadingButton>
+          </ExtendedButton>
         </div>
       </form>
     </BoxLayout>

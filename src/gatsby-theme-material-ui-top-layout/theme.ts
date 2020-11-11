@@ -1,6 +1,6 @@
 import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
 
-import { TOOLBAR_HEIGHT } from "../styles/variables";
+import { TOOLBAR_HEIGHT } from "../constants/styles";
 
 const headerFontFamily = {
   fontFamily: "Raleway"

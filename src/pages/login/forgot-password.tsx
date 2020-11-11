@@ -5,7 +5,7 @@ import { navigate } from "gatsby";
 import React, { useState } from "react";
 import Helmet from "react-helmet";
 
-import LoadingButton from "../../components/LoadingButton";
+import ExtendedButton from "../../components/ExtendedButton";
 import { useNoAuth } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
@@ -64,7 +64,7 @@ const PersonalAuth = () => {
             error={errorEmail}
             helperText={errorEmail && "Email does not exist"}
           />
-          <LoadingButton
+          <ExtendedButton
             loaderSize={25}
             type="submit"
             fullWidth
@@ -74,7 +74,7 @@ const PersonalAuth = () => {
             loading={loading}
           >
             Send reset link
-          </LoadingButton>
+          </ExtendedButton>
         </form>
       </Container>
     </PublicLayout>

@@ -2,7 +2,7 @@ import { Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import { headerBottomBorder } from "../../styles/variables";
+import { headerBottomBorder } from "../../constants/styles";
 
 type MiddleHeaderProps = {
   subHeader: string;
@@ -38,7 +38,7 @@ const useStyles = makeStyles<Theme, Partial<MiddleHeaderProps>>((theme: Theme) =
     ...headerBottomBorder(theme, {
       width: props.headerBorderWidth,
       position: "center",
-      bottomSpacing: -5
+      bottomSpacing: -4
     }),
     marginRight: "auto",
     marginLeft: "auto",

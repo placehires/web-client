@@ -3,8 +3,8 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import React from "react";
 
+import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../styles/variables";
 
 interface DashboardTopProps extends AuthInjectedProps {
   numNewMatches: number;

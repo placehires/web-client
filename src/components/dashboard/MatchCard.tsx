@@ -20,6 +20,7 @@ import {
   UPDATE_APPLICATION_STATUS
 } from "../../apollo/operations/applicationOperations";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   Application,
   RemoveApplicationMutation,
@@ -30,9 +31,8 @@ import {
   UpdateApplicationStatusMutationVariables
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import { LAYOUT_PADDING } from "../../styles/variables";
 import { updateCacheAfterRemove } from "../../utils/utils";
-import LoadingButton from "../LoadingButton";
+import ExtendedButton from "../ExtendedButton";
 
 type MatchCardProps = {
   application: Application;
@@ -143,9 +143,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
         <Typography variant="h6">Internship</Typography>
         <Typography variant="subtitle2">Experience Type</Typography>
       </div>
-      <LoadingButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
+      <ExtendedButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
         Action <ExpandMore />
-      </LoadingButton>
+      </ExtendedButton>
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}

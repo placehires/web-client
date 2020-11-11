@@ -21,7 +21,7 @@ import React from "react";
 import Helmet from "react-helmet";
 
 import BackgroundImage from "../components/BackgroundImage";
-import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../styles/variables";
+import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import SiteTitle from "./SiteTitle";
 
 const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";

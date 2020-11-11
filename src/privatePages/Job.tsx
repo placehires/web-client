@@ -9,13 +9,13 @@ import React from "react";
 import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";
 import JobApplications from "../components/applications/JobApplications";
 import BoxLayout from "../components/BoxLayout";
-import LoadingButton from "../components/LoadingButton";
+import ExtendedButton from "../components/ExtendedButton";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { LAYOUT_PADDING } from "../constants/styles";
 import { JobWithCompanyQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
-import { LAYOUT_PADDING } from "../styles/variables";
 
 type JobPostProps = RouteComponentProps<{
   jobId: string;
@@ -94,9 +94,9 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           </div>
           <div>
             {isCurrentUser && (
-              <LoadingButton loading={false} variant="contained" color="primary">
+              <ExtendedButton loading={false} variant="contained" color="primary">
                 Action <ExpandMore />
-              </LoadingButton>
+              </ExtendedButton>
             )}
           </div>
         </div>

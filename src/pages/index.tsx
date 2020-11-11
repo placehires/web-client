@@ -5,17 +5,16 @@ import GatsbyImage from "gatsby-image";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
+import ExtendedButton from "../components/ExtendedButton";
 import ContactUsSection from "../components/public/ContactUsSection";
 import InfoSection from "../components/public/InfoSection";
-import MiddleHeader from "../components/public/MiddleHeader";
-import PublicLayout from "../layout/PublicLayout";
 import {
   FULL_SCREEN_WIDTH,
   LAYOUT_PADDING,
-  TEXT_CAPITALIZE,
   headerBottomBorder,
   noBackgroundWrapper
-} from "../styles/variables";
+} from "../constants/styles";
+import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -80,29 +79,31 @@ const IndexPage = () => {
 
   return (
     <PublicLayout
-      seoTitle="Home"
+      seoTitle="Modern Day Recruitment Done Right"
+      withoutSiteTitle
       headerImage={headerImage}
       headerContent={
         <Grid container className={classes.main}>
           <Container maxWidth="lg" className={classes.content}>
             <Grid item sm={7} md={6} lg={6}>
               <Typography variant="h3" component="h1">
-                Meaningful connections <br />
-                with every match
+                A brighter tomorrow starts with&nbsp;you
               </Typography>
               <Typography className={classes.paragraph}>
                 Connecting young professionals to partnered restaurants with aligned expectations
                 for a successful work environment.
               </Typography>
-              <Button
+              <ExtendedButton
                 component={Link}
-                to="our-story"
+                to="covid-recovery-plans"
                 variant="contained"
                 color="primary"
+                size="large"
                 className={classes.actionButton}
+                backgroundColor="#fdb03f"
               >
-                Discover our story
-              </Button>
+                Discover our covid recovery plans
+              </ExtendedButton>
             </Grid>
           </Container>
         </Grid>
@@ -253,9 +254,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   paragraph: {
     margin: theme.spacing(1, 0, 2)
   },
-  actionButton: {
-    ...TEXT_CAPITALIZE
-  },
+  actionButton: {},
   body1Wrapper: {
     ...noBackgroundWrapper()
   },

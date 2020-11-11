@@ -18,13 +18,13 @@ import {
 } from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../constants/general";
+import { LAYOUT_PADDING } from "../constants/styles";
 import {
   ApplicantApplicationsQuery,
   Application,
   RecruiterApplicationsByStatusQuery
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import { LAYOUT_PADDING } from "../styles/variables";
 
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 

@@ -6,8 +6,8 @@ import React from "react";
 
 import InfoSection from "../components/public/InfoSection";
 import MiddleHeader from "../components/public/MiddleHeader";
+import { noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
-import { noBackgroundWrapper } from "../styles/variables";
 
 const IMAGES_QUERY = graphql`
   query {

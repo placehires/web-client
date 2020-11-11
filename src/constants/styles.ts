@@ -1,5 +1,7 @@
 import { Theme } from "@material-ui/core/styles";
 
+import theme from "../gatsby-theme-material-ui-top-layout/theme";
+
 export const TOOLBAR_HEIGHT = 64;
 
 export const EMAIL_BAR_HEIGHT = 45.4;
@@ -63,3 +65,14 @@ export const noBackgroundWrapper = (minHeight = 500) => ({
   flexDirection: "column" as const,
   justifyContent: "center"
 });
+
+export const customButtonColor = (backgroundColor: string) => {
+  const { dark } = theme.palette.augmentColor({ main: backgroundColor });
+  return {
+    backgroundColor,
+    color: theme.palette.getContrastText(backgroundColor),
+    "&:hover": {
+      backgroundColor: dark
+    }
+  };
+};

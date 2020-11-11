@@ -5,8 +5,8 @@ import React, { useState } from "react";
 
 import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
-import { LAYOUT_PADDING } from "../../styles/variables";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../CircularProgressWithLabel";
 import LoadingComponent from "../LoadingComponent";

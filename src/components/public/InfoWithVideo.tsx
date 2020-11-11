@@ -2,8 +2,8 @@ import { Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
+import { noBackgroundWrapper } from "../../constants/styles";
 import { VideoEventProps } from "../../hooks/analyticsHooks";
-import { noBackgroundWrapper } from "../../styles/variables";
 import MiddleHeader from "./MiddleHeader";
 
 type InfoWithVideoProps = {
@@ -51,7 +51,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     paddingBottom: 0
   },
   content: {
-    margin: theme.spacing(5, 0, 3)
+    margin: theme.spacing(4, 0, 3)
   }
 }));
 
