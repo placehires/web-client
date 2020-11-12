@@ -1,9 +1,7 @@
-import { useQuery } from "@apollo/client";
 import pick from "lodash/pick";
 import React from "react";
 
-import { COMPANY } from "../../../apollo/operations/companyOperations.graphql";
-import { CompanyQuery, CompanyQueryVariables } from "../../../generated/graphqlTypes";
+import { useCompanyQuery } from "../../../generated/graphqlTypes";
 import LoadingComponent from "../../LoadingComponent";
 import CompanyIntro from "./CompanyIntro";
 import CompanyOverview from "./CompanyOverview";
@@ -14,7 +12,7 @@ type CompanyProfileProps = {
 };
 
 const CompanyProfile: React.FC<CompanyProfileProps> = ({ cid, canModify }) => {
-  const { data, loading, error } = useQuery<CompanyQuery, CompanyQueryVariables>(COMPANY, {
+  const { data, loading, error } = useCompanyQuery({
     variables: { id: cid }
   });
 
