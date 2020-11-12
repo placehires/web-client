@@ -1,0 +1,92 @@
+query Applicant($id: ID!) {
+    applicant(id: $id) {
+        ...ApplicantFields
+    }
+}
+
+mutation UpdateApplicantIntro(
+    $id: ID!
+    $firstName: String
+    $lastName: String
+    $summary: String
+    $headline: String
+    $backgroundFile: Upload
+) {
+    updateApplicant(
+        id: $id
+        firstName: $firstName
+        lastName: $lastName
+        summary: $summary
+        headline: $headline
+        backgroundFile: $backgroundFile
+    ) {
+        ...ApplicantIntroFields
+    }
+}
+
+mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
+    updateApplicant(id: $id, resumeFile: $resumeFile) {
+        id
+        resumeURL
+    }
+}
+mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
+    updateApplicant(id: $id, skills: $skills) {
+        id
+        skills
+    }
+}
+
+mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
+    updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
+        ...ExperienceFields
+    }
+}
+
+mutation DeleteApplicantExperience($id: ID!) {
+    deleteApplicantExperience(id: $id) {
+        ...ExperienceFields
+    }
+}
+
+mutation AddApplicantEducation($educationFields: EducationInput!) {
+    addApplicantEducation(educationFields: $educationFields) {
+        ...EducationFields
+    }
+}
+
+mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
+    updateApplicantEducation(id: $id, educationFields: $educationFields) {
+        ...EducationFields
+    }
+}
+
+mutation DeleteApplicantEducation($id: ID!) {
+    deleteApplicantEducation(id: $id) {
+        ...EducationFields
+    }
+}
+
+mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
+    addApplicantExperience(experienceFields: $experienceFields) {
+        ...ExperienceFields
+    }
+}
+
+mutation UpdateSeekingStatus($seeking: Boolean!) {
+    updateSeekingStatus(seeking: $seeking) {
+        id
+        seeking
+    }
+}
+
+mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
+    updateApplicant(id: $id, projects: $projects) {
+        id
+        projects {
+            name
+            link
+            description
+        }
+    }
+}

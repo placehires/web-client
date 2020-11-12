@@ -59,7 +59,7 @@ const CovidRecoveryPlansPage = () => {
           <>
             Strange Times…
             <br />
-            But a better tomorrow start with you.
+            But a better tomorrow starts with you.
           </>
         }
         buttonText="For restaurants"

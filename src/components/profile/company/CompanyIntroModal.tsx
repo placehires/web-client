@@ -1,16 +1,9 @@
-import { useMutation } from "@apollo/client";
 import { Dialog, DialogContent, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 
-import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
-import {
-  Company,
-  UpdateCompanyMutation,
-  UpdateCompanyMutationVariables
-} from "../../../generated/graphqlTypes";
+import { Company, useUpdateCompanyMutation } from "../../../generated/graphqlTypes";
 import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
 import DialogTitleWithClose from "../../DialogTitleWithClose";
-import ThemeImage from "../../ThemeImage";
 import AvatarIntro from "../AvatarIntro";
 
 type CompanyIntroModalProps = {
@@ -23,10 +16,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
   const [name, setName] = useState(defaultValues.name);
   const [avatar, setAvatar] = useState<File>(undefined);
   const [background, setBackground] = useState<File>(undefined);
-  const [updateCompany, { loading }] = useMutation<
-    UpdateCompanyMutation,
-    UpdateCompanyMutationVariables
-  >(UPDATE_COMPANY);
+  const [updateCompany, { loading }] = useUpdateCompanyMutation();
 
   const handleClose = () => setOpen(false);
 

@@ -1,8 +1,8 @@
-import { Link, SvgIcon, Theme, Typography } from "@material-ui/core";
+import { Link, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
-import PdfSvg from "../../assets/icons/pdfFile.svg";
+import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
@@ -32,7 +32,8 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
           color="inherit"
           underline="none"
         >
-          <img src={PdfSvg} alt="" className={classes.pdfIcon} />
+          <PdfSvg className={classes.pdfIcon} />
+          {/*<img src={PdfSvg} alt="" className={classes.pdfIcon} />*/}
           <div>
             <Typography variant="h6">Resume.pdf</Typography>
             <Typography variant="subtitle2">Date</Typography>

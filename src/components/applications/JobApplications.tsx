@@ -1,9 +1,7 @@
-import { useQuery } from "@apollo/client";
 import Typography from "@material-ui/core/Typography";
 import React from "react";
 
-import { RECRUITER_APPLICATIONS } from "../../apollo/operations/applicationOperations";
-import { RecruiterApplicationsQuery } from "../../generated/graphqlTypes";
+import { useRecruiterApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./RecruiterApplicationPreview";
@@ -13,7 +11,7 @@ type JobApplicationsProps = {
 };
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
-  const { data, loading, error } = useQuery<RecruiterApplicationsQuery>(RECRUITER_APPLICATIONS, {
+  const { data, loading, error } = useRecruiterApplicationsQuery({
     variables: { jobId }
   });
 

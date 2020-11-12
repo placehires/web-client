@@ -26,9 +26,8 @@ const RecoveryPlansLink: React.FC<RecoveryPlansLinkProps> = ({ minHeight, subtit
         size="large"
         variant="contained"
         color="primary"
-        className={classes.actionButton}
       >
-        Discover covid emergency plans
+        Discover covid recovery plans
       </Button>
     </div>
   );
@@ -41,8 +40,7 @@ const useStyles = makeStyles<Theme, Partial<RecoveryPlansLinkProps>>((theme: The
   }),
   header: {
     marginBottom: theme.spacing(1)
-  },
-  actionButton: {}
+  }
 }));
 
 export default RecoveryPlansLink;

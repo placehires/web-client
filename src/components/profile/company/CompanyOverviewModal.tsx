@@ -1,14 +1,8 @@
-import { useMutation } from "@apollo/client";
 import { Grid, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 
-import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
-import {
-  Company,
-  UpdateCompanyMutation,
-  UpdateRecruiterMutationVariables
-} from "../../../generated/graphqlTypes";
+import { Company, useUpdateCompanyMutation } from "../../../generated/graphqlTypes";
 import { isValidURL } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 
@@ -25,10 +19,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
 }) => {
   const [formValues, setFormValues] = useState(defaultValues);
   const [errorURL, setErrorURL] = useState("");
-  const [updateCompany, { loading }] = useMutation<
-    UpdateCompanyMutation,
-    UpdateRecruiterMutationVariables
-  >(UPDATE_COMPANY);
+  const [updateCompany, { loading }] = useUpdateCompanyMutation();
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     setFormValues({ ...formValues, [e.target.name]: e.target.value });
