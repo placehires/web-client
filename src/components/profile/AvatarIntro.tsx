@@ -1,4 +1,3 @@
-import { useMutation } from "@apollo/client";
 import { Avatar, Button, Grid, IconButton, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
@@ -6,11 +5,7 @@ import { Edit } from "@material-ui/icons";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
 
-import { UPDATE_SEEKING_STATUS } from "../../apollo/operations/applicantOperations";
-import {
-  UpdateSeekingStatusMutation,
-  UpdateSeekingStatusMutationVariables
-} from "../../generated/graphqlTypes";
+import { useUpdateSeekingStatusMutation } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { handleImagePreview } from "../../utils/utils";
 
@@ -41,10 +36,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
-  const [updateSeeking] = useMutation<
-    UpdateSeekingStatusMutation,
-    UpdateSeekingStatusMutationVariables
-  >(UPDATE_SEEKING_STATUS);
+  const [updateSeeking] = useUpdateSeekingStatusMutation();
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 

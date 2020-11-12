@@ -1,17 +1,10 @@
-import { useMutation } from "@apollo/client";
 import React, { useEffect, useState } from "react";
 
 import {
-  APPLICANT,
-  DELETE_APPLICANT_EDUCATION,
-  UPDATE_APPLICANT_EDUCATION
-} from "../../../apollo/operations/applicantOperations";
-import {
-  DeleteApplicantEducationMutation,
-  DeleteApplicantEducationMutationVariables,
+  ApplicantDocument,
   Education,
-  UpdateApplicantEducationMutation,
-  UpdateApplicantEducationMutationVariables
+  useDeleteApplicantEducationMutation,
+  useUpdateApplicantEducationMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterRemove } from "../../../utils/utils";
@@ -31,14 +24,8 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   user
 }) => {
   const [education, setEducation] = useState(educationFields);
-  const [updateEducation, { loading: loadingUpdate }] = useMutation<
-    UpdateApplicantEducationMutation,
-    UpdateApplicantEducationMutationVariables
-  >(UPDATE_APPLICANT_EDUCATION);
-  const [deleteEducation, { loading: loadingDelete }] = useMutation<
-    DeleteApplicantEducationMutation,
-    DeleteApplicantEducationMutationVariables
-  >(DELETE_APPLICANT_EDUCATION);
+  const [updateEducation, { loading: loadingUpdate }] = useUpdateApplicantEducationMutation();
+  const [deleteEducation, { loading: loadingDelete }] = useDeleteApplicantEducationMutation();
 
   useEffect(() => {
     setEducation(educationFields);
@@ -65,7 +52,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
         id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, APPLICANT, id, { id: user.uid }, "education");
+        updateCacheAfterRemove(cache, ApplicantDocument, id, { id: user.uid }, "education");
       }
     }).then(onClose);
   };

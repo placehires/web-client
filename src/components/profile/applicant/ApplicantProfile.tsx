@@ -1,13 +1,7 @@
-import { useMutation } from "@apollo/client";
 import React, { useState } from "react";
 
-import { UPDATE_APPLICANT_SKILLS } from "../../../apollo/operations/applicantOperations";
 import { AuthUser } from "../../../contexts/AuthUserContext";
-import {
-  Applicant,
-  UpdateApplicantSkillsMutation,
-  UpdateApplicantSkillsMutationVariables
-} from "../../../generated/graphqlTypes";
+import { Applicant, useUpdateApplicantSkillsMutation } from "../../../generated/graphqlTypes";
 import SkillsSection from "../../SkillsSection";
 import CompleteProfile from "../CompleteProfile";
 import FileSection from "../FilesSection";
@@ -26,10 +20,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   const [completeProfileHidden, setCompleteProfileHidden] = useState(
     false
   ); /* TODO: state for hiding complete profile based on needs */
-  const [updateSkills, { loading: loadingSkills }] = useMutation<
-    UpdateApplicantSkillsMutation,
-    UpdateApplicantSkillsMutationVariables
-  >(UPDATE_APPLICANT_SKILLS);
+  const [updateSkills, { loading: loadingSkills }] = useUpdateApplicantSkillsMutation();
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({

@@ -68,7 +68,7 @@ module.exports = {
       options: { prefixes: [`/app/*`] }
     },
     {
-      resolve: "@sentry/gatsby",
+      resolve: `@sentry/gatsby`,
       options: {
         dsn: process.env.SENTRY_DSN,
         environment: process.env.NODE_ENV,
@@ -76,10 +76,11 @@ module.exports = {
       }
     },
     {
-      resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
+      resolve: `gatsby-plugin-webpack-bundle-analyser-v2`,
       options: {
         defaultSizes: "gzip"
       }
-    }
+    },
+    `gatsby-plugin-svgr`
   ]
 };

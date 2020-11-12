@@ -1,4 +1,3 @@
-import { useMutation } from "@apollo/client";
 import { Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import {
@@ -10,21 +9,13 @@ import {
 } from "@material-ui/icons";
 import React, { useState } from "react";
 
-import {
-  HIRE_APPLICANT,
-  SELECT_FOR_INTERVIEW,
-  UPDATE_APPLICATION_STATUS
-} from "../../apollo/operations/applicationOperations";
 import { APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   Application,
-  HireApplicantMutation,
-  HireApplicantMutationVariables,
-  SelectForInterviewMutation,
-  SelectForInterviewMutationVariables,
-  UpdateApplicationStatusMutation,
-  UpdateApplicationStatusMutationVariables
+  useHireApplicantMutation,
+  useSelectForInterviewMutation,
+  useUpdateApplicationStatusMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import ExtendedButton from "../ExtendedButton";
@@ -37,18 +28,12 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   application: { id, status: appStatus, applicant }
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [updateApplicationStatus, { loading: updateLoading }] = useMutation<
-    UpdateApplicationStatusMutation,
-    UpdateApplicationStatusMutationVariables
-  >(UPDATE_APPLICATION_STATUS);
-  const [selectForInterview, { loading: selectLoading }] = useMutation<
-    SelectForInterviewMutation,
-    SelectForInterviewMutationVariables
-  >(SELECT_FOR_INTERVIEW);
-  const [hireApplicant, { loading: hireLoading }] = useMutation<
-    HireApplicantMutation,
-    HireApplicantMutationVariables
-  >(HIRE_APPLICANT);
+  const [
+    updateApplicationStatus,
+    { loading: updateLoading }
+  ] = useUpdateApplicationStatusMutation();
+  const [selectForInterview, { loading: selectLoading }] = useSelectForInterviewMutation();
+  const [hireApplicant, { loading: hireLoading }] = useHireApplicantMutation();
   const [status, setStatus] = useState<string>(appStatus);
   const avatarSRC = applicant.avatarURL;
   const name = applicant.firstName.concat(` ${applicant.lastName}`);

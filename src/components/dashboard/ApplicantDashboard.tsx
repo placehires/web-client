@@ -3,10 +3,12 @@ import { Button, Grid, Hidden, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
-import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import {
+  ApplicantApplicationsQuery,
+  useApplicantApplicationsQuery
+} from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../CircularProgressWithLabel";
 import LoadingComponent from "../LoadingComponent";
@@ -16,7 +18,7 @@ import MatchCard from "./MatchCard";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
-  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const { data, loading, error } = useApplicantApplicationsQuery();
   const questionnaireProgressValue = 60;
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;

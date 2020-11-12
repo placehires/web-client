@@ -1,21 +1,15 @@
-import { useMutation } from "@apollo/client";
 import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 
-import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
-import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import { APPLICANT_ROLE } from "../../constants/general";
 import {
-  UpdateApplicantIntroMutation,
-  UpdateApplicantIntroMutationVariables,
-  UpdateRecruiterMutation,
-  UpdateRecruiterMutationVariables
+  useUpdateApplicantIntroMutation,
+  useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
 import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
 import DialogTitleWithClose from "../DialogTitleWithClose";
-import ThemeImage from "../ThemeImage";
 import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {
@@ -30,13 +24,8 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
   const [headline, setHeadline] = useState(" ");
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
-  const [updateRecruiter] = useMutation<UpdateRecruiterMutation, UpdateRecruiterMutationVariables>(
-    UPDATE_RECRUITER
-  );
-  const [updateApplicant, { loading }] = useMutation<
-    UpdateApplicantIntroMutation,
-    UpdateApplicantIntroMutationVariables
-  >(UPDATE_APPLICANT_INTRO);
+  const [updateRecruiter] = useUpdateRecruiterMutation();
+  const [updateApplicant, { loading }] = useUpdateApplicantIntroMutation();
   const isApplicant = user.role == APPLICANT_ROLE;
 
   const handleClose = () => setOpen(false);

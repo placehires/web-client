@@ -1,4 +1,3 @@
-import { useQuery } from "@apollo/client";
 import { Avatar, Card, Hidden, IconButton, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import {
@@ -12,17 +11,13 @@ import {
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useState } from "react";
 
-import {
-  APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS_BY_STATUS
-} from "../apollo/operations/applicationOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import {
-  ApplicantApplicationsQuery,
   Application,
-  RecruiterApplicationsByStatusQuery
+  useApplicantApplicationsQuery,
+  useRecruiterApplicationsByStatusQuery
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
@@ -113,18 +108,24 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
 
 const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
   const classes = useStyles();
-  const { data: applicantData, loading: applicantLoading, error: applicantError } = useQuery<
-    ApplicantApplicationsQuery
-  >(APPLICANT_APPLICATIONS, { skip: user.role == RECRUITER_ROLE });
-  const { data: selectedData, loading: selectedLoading, error: selectedError } = useQuery<
-    RecruiterApplicationsByStatusQuery
-  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const {
+    data: applicantData,
+    loading: applicantLoading,
+    error: applicantError
+  } = useApplicantApplicationsQuery({ skip: user.role == RECRUITER_ROLE });
+  const {
+    data: selectedData,
+    loading: selectedLoading,
+    error: selectedError
+  } = useRecruiterApplicationsByStatusQuery({
     variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW },
     skip: user.role == APPLICANT_ROLE
   });
-  const { data: interviewedData, loading: interviewedLoading, error: interviewedError } = useQuery<
-    RecruiterApplicationsByStatusQuery
-  >(RECRUITER_APPLICATIONS_BY_STATUS, {
+  const {
+    data: interviewedData,
+    loading: interviewedLoading,
+    error: interviewedError
+  } = useRecruiterApplicationsByStatusQuery({
     variables: { status: APPLICATION_STATUS_VALUES.INTERVIEWED },
     skip: user.role == APPLICANT_ROLE
   });

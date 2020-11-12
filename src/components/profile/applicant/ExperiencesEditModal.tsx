@@ -1,17 +1,10 @@
-import { useMutation } from "@apollo/client";
 import React, { useEffect, useState } from "react";
 
 import {
-  APPLICANT,
-  DELETE_APPLICANT_EXPERIENCES,
-  UPDATE_APPLICANT_EXPERIENCES
-} from "../../../apollo/operations/applicantOperations";
-import {
-  DeleteApplicantExperienceMutation,
-  DeleteApplicantExperienceMutationVariables,
+  ApplicantDocument,
   Experience,
-  UpdateApplicantExperienceMutation,
-  UpdateApplicantExperienceMutationVariables
+  useDeleteApplicantExperienceMutation,
+  useUpdateApplicantExperienceMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterRemove } from "../../../utils/utils";
@@ -31,14 +24,8 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
   user
 }) => {
   const [experience, setExperience] = useState(experienceFields);
-  const [updateExperience, { loading: loadingUpdate }] = useMutation<
-    UpdateApplicantExperienceMutation,
-    UpdateApplicantExperienceMutationVariables
-  >(UPDATE_APPLICANT_EXPERIENCES);
-  const [deleteExperience, { loading: loadingDelete }] = useMutation<
-    DeleteApplicantExperienceMutation,
-    DeleteApplicantExperienceMutationVariables
-  >(DELETE_APPLICANT_EXPERIENCES);
+  const [updateExperience, { loading: loadingUpdate }] = useUpdateApplicantExperienceMutation();
+  const [deleteExperience, { loading: loadingDelete }] = useDeleteApplicantExperienceMutation();
 
   useEffect(() => {
     setExperience(experienceFields);
@@ -65,7 +52,7 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
         id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, APPLICANT, id, { id: user.uid }, "experience");
+        updateCacheAfterRemove(cache, ApplicantDocument, id, { id: user.uid }, "experience");
       }
     }).then(onClose);
   };

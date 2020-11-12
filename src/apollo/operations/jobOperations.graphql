@@ -1,0 +1,50 @@
+query JobBasic($id: ID!) {
+    job(id: $id) {
+        id
+        position
+        location
+    }
+}
+
+query JobWithCompany($id: ID!) {
+    job(id: $id) {
+        ...JobFields
+        company {
+            id
+            avatarURL
+            backgroundURL
+            name
+        }
+        recruiterId
+    }
+}
+
+mutation CreateJob(
+    $position: String
+    $description: String
+    $location: String
+    $qualifications: [String]
+    $skills: [String]
+    $positionType: String
+    $duration: Int
+    $yearsOfExperience: Int
+) {
+    createJob(
+        position: $position
+        description: $description
+        location: $location
+        qualifications: $qualifications
+        skills: $skills
+        positionType: $positionType
+        duration: $duration
+        yearsOfExperience: $yearsOfExperience
+    ) {
+        ...JobFields
+    }
+}
+
+query RecruiterJobs {
+    recruiterJobs {
+        ...JobFields
+    }
+}

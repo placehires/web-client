@@ -1,15 +1,10 @@
-import { useMutation } from "@apollo/client";
 import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
 
-import { UPDATE_APPLICANT_INTRO } from "../../apollo/operations/applicantOperations";
-import { UPDATE_RECRUITER } from "../../apollo/operations/recruiterOperations";
 import { RECRUITER_ROLE } from "../../constants/general";
 import {
-  UpdateApplicantIntroMutation,
-  UpdateApplicantIntroMutationVariables,
-  UpdateRecruiterMutation,
-  UpdateRecruiterMutationVariables
+  useUpdateApplicantIntroMutation,
+  useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import ItemOperationDialog from "../ItemOperationDialog";
@@ -22,14 +17,8 @@ interface UserAboutModalProps extends AuthInjectedProps {
 
 const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [summary, setSummary] = useState(defaultValues.summary || "");
-  const [updateApplicant, { loading: aLoading }] = useMutation<
-    UpdateApplicantIntroMutation,
-    UpdateApplicantIntroMutationVariables
-  >(UPDATE_APPLICANT_INTRO);
-  const [updateRecruiter, { loading: rLoading }] = useMutation<
-    UpdateRecruiterMutation,
-    UpdateRecruiterMutationVariables
-  >(UPDATE_RECRUITER);
+  const [updateApplicant, { loading: aLoading }] = useUpdateApplicantIntroMutation();
+  const [updateRecruiter, { loading: rLoading }] = useUpdateRecruiterMutation();
   const loading = aLoading || rLoading;
   const handleClose = () => setOpen(false);
 

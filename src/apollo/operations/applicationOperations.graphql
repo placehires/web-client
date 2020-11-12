@@ -1,0 +1,80 @@
+query ApplicantApplications {
+    applicantApplications {
+        id
+        status
+        job {
+            id
+            recruiterId
+            position
+            location
+            company {
+                id
+                name
+                avatarURL
+            }
+        }
+    }
+}
+
+query RecruiterApplications($jobId: ID!) {
+    recruiterApplications(jobId: $jobId) {
+        id
+        status
+        applicant {
+            id
+            avatarURL
+            firstName
+            lastName
+        }
+    }
+}
+
+query RecruiterApplicationsByStatus($status: String!) {
+    recruiterApplicationsByStatus(status: $status) {
+        id
+        status
+        applicant {
+            id
+            avatarURL
+            firstName
+            lastName
+        }
+        job {
+            id
+            position
+            location
+            recruiterId
+        }
+    }
+}
+
+mutation SendApplication($id: ID!) {
+    sendApplication(id: $id) {
+        id
+        status
+    }
+}
+
+mutation RemoveApplication($id: ID!) {
+    removeApplication(id: $id) {
+        id
+    }
+}
+
+mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+    updateApplicationStatus(id: $id, status: $status) {
+        id
+    }
+}
+
+mutation SelectForInterview($id: ID!) {
+    selectForInterview(id: $id) {
+        id
+    }
+}
+
+mutation HireApplicant($id: ID!) {
+    hireApplicant(id: $id) {
+        id
+    }
+}

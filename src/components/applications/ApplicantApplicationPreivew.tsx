@@ -1,4 +1,3 @@
-import { useMutation } from "@apollo/client";
 import { Avatar, Box, IconButton } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
@@ -7,20 +6,14 @@ import { Link } from "gatsby";
 import React from "react";
 
 import {
-  APPLICANT_APPLICATIONS,
-  REMOVE_APPLICATION,
-  SEND_APPLICATION
-} from "../../apollo/operations/applicationOperations";
-import {
   APPLICANT_APPLICATION_STATUS_OPTIONS,
   APPLICATION_STATUS_VALUES
 } from "../../constants/general";
 import {
+  ApplicantApplicationsDocument,
   Application,
-  RemoveApplicationMutation,
-  RemoveApplicationMutationVariables,
-  SendApplicationMutation,
-  SendApplicationMutationVariables
+  useRemoveApplicationMutation,
+  useSendApplicationMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
@@ -40,14 +33,8 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 }) => {
   const applied = status != APPLICATION_STATUS_VALUES.CREATED;
   const classes = useStyles({ applied });
-  const [applyToJob, { loading }] = useMutation<
-    SendApplicationMutation,
-    SendApplicationMutationVariables
-  >(SEND_APPLICATION);
-  const [removeApplication] = useMutation<
-    RemoveApplicationMutation,
-    RemoveApplicationMutationVariables
-  >(REMOVE_APPLICATION);
+  const [applyToJob, { loading }] = useSendApplicationMutation();
+  const [removeApplication] = useRemoveApplicationMutation();
 
   const handleApply = async () => {
     await applyToJob({ variables: { id } });
@@ -58,7 +45,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await removeApplication({
       variables: { id },
       update: (cache) => {
-        updateCacheAfterRemove(cache, APPLICANT_APPLICATIONS, id);
+        updateCacheAfterRemove(cache, ApplicantApplicationsDocument, id);
       }
     });
   };
