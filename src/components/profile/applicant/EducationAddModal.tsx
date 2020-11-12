@@ -1,14 +1,8 @@
-import { useMutation } from "@apollo/client";
 import React, { useState } from "react";
 
-import { ADD_APPLICANT_EDUCATION, APPLICANT } from "../../../apollo/operations/applicantOperations";
-import {
-  AddApplicantEducationMutation,
-  AddApplicantEducationMutationVariables,
-  Scalars
-} from "../../../generated/graphqlTypes";
+import { ApplicantDocument, useAddApplicantEducationMutation } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd, updateCacheAfterRemove } from "../../../utils/utils";
+import { updateCacheAfterAdd } from "../../../utils/utils";
 import ItemOperationDialog from "../../ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
@@ -28,10 +22,7 @@ interface EducationAddModalProps extends AuthInjectedProps {
 
 const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, user }) => {
   const [education, setEducation] = useState(initialFormState);
-  const [addEducation, { loading }] = useMutation<
-    AddApplicantEducationMutation,
-    AddApplicantEducationMutationVariables
-  >(ADD_APPLICANT_EDUCATION);
+  const [addEducation, { loading }] = useAddApplicantEducationMutation();
 
   const handleSave = () => {
     addEducation({
@@ -41,7 +32,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, us
       update: (cache, mutationResult) => {
         updateCacheAfterAdd(
           cache,
-          APPLICANT,
+          ApplicantDocument,
           mutationResult.data.addApplicantEducation,
           { id: user.uid },
           "education"

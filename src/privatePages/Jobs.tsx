@@ -5,13 +5,12 @@ import { RouteComponentProps } from "@reach/router";
 import { Link } from "gatsby";
 import React from "react";
 
-import { RECRUITER_JOBS } from "../apollo/operations/jobOperations";
 import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RECRUITER_ROLE } from "../constants/general";
-import { RecruiterJobsQuery } from "../generated/graphqlTypes";
+import { RecruiterJobsQuery, useRecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -19,7 +18,7 @@ interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 
 const Jobs: React.FC<JobsProps> = ({ user }) => {
   if (user.role != RECRUITER_ROLE) return <NotFoundComponent />;
-  const { data, loading, error } = useQuery<RecruiterJobsQuery>(RECRUITER_JOBS);
+  const { data, loading, error } = useRecruiterJobsQuery();
   const classes = useStyles();
 
   if (loading) return <LoadingComponent />;

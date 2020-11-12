@@ -1,0 +1,34 @@
+query RecruiterWithCompany($id: ID!) {
+    recruiter(id: $id) {
+        ...RecruiterFields
+        company {
+            ...CompanyFields
+        }
+    }
+}
+
+query RecruiterWithoutCompany($id: ID!) {
+    recruiter(id: $id) {
+        ...RecruiterFields
+    }
+}
+
+mutation UpdateRecruiter(
+    $id: ID!
+    $backgroundFile: Upload
+    $firstName: String
+    $lastName: String
+    $headline: String
+    $summary: String
+) {
+    updateRecruiter(
+        id: $id
+        backgroundFile: $backgroundFile
+        firstName: $firstName
+        lastName: $lastName
+        headline: $headline
+        summary: $summary
+    ) {
+        ...RecruiterFields
+    }
+}

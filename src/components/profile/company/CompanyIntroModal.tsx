@@ -2,7 +2,7 @@ import { useMutation } from "@apollo/client";
 import { Dialog, DialogContent, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 
-import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations";
+import { UPDATE_COMPANY } from "../../../apollo/operations/companyOperations.graphql";
 import {
   Company,
   UpdateCompanyMutation,

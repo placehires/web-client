@@ -1,16 +1,14 @@
-import { useQuery } from "@apollo/client";
 import Box from "@material-ui/core/Box";
 import Typography from "@material-ui/core/Typography";
 import React from "react";
 
-import { APPLICANT_APPLICATIONS } from "../../apollo/operations/applicationOperations";
-import { ApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./ApplicantApplicationPreivew";
 
 const ApplicantApplications = () => {
-  const { data, loading, error } = useQuery<ApplicantApplicationsQuery>(APPLICANT_APPLICATIONS);
+  const { data, loading, error } = useApplicantApplicationsQuery();
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;

@@ -1,4 +1,3 @@
-import { useMutation } from "@apollo/client";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import {
@@ -12,23 +11,15 @@ import {
 import { Link } from "gatsby";
 import React from "react";
 
-import {
-  APPLICANT_APPLICATIONS,
-  RECRUITER_APPLICATIONS_BY_STATUS,
-  REMOVE_APPLICATION,
-  SEND_APPLICATION,
-  UPDATE_APPLICATION_STATUS
-} from "../../apollo/operations/applicationOperations";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
+  ApplicantApplicationsDocument,
   Application,
-  RemoveApplicationMutation,
-  RemoveApplicationMutationVariables,
-  SendApplicationMutation,
-  SendApplicationMutationVariables,
-  UpdateApplicationStatusMutation,
-  UpdateApplicationStatusMutationVariables
+  RecruiterApplicationsByStatusDocument,
+  useRemoveApplicationMutation,
+  useSendApplicationMutation,
+  useUpdateApplicationStatusMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { updateCacheAfterRemove } from "../../utils/utils";
@@ -51,18 +42,12 @@ const MatchCard: React.FC<MatchCardProps> = ({
   callback
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [applyToJob, { loading: applyLoading }] = useMutation<
-    SendApplicationMutation,
-    SendApplicationMutationVariables
-  >(SEND_APPLICATION);
-  const [removeApplication] = useMutation<
-    RemoveApplicationMutation,
-    RemoveApplicationMutationVariables
-  >(REMOVE_APPLICATION);
-  const [updateApplicationStatus, { loading: updateLoading }] = useMutation<
-    UpdateApplicationStatusMutation,
-    UpdateApplicationStatusMutationVariables
-  >(UPDATE_APPLICATION_STATUS);
+  const [applyToJob, { loading: applyLoading }] = useSendApplicationMutation();
+  const [removeApplication] = useRemoveApplicationMutation();
+  const [
+    updateApplicationStatus,
+    { loading: updateLoading }
+  ] = useUpdateApplicationStatusMutation();
   const avatarSRC = userRole === APPLICANT_ROLE ? company.avatarURL : applicant.avatarURL;
   const name =
     userRole === APPLICANT_ROLE
@@ -81,7 +66,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await removeApplication({
         variables: { id },
         update: (cache) => {
-          updateCacheAfterRemove(cache, APPLICANT_APPLICATIONS, id);
+          updateCacheAfterRemove(cache, ApplicantApplicationsDocument, id);
         }
       });
       alertSuccess("Your match was cancelled.");
@@ -92,7 +77,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
           status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
         },
         update: (cache) => {
-          updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {
+          updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, id, {
             status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
           });
         }
@@ -108,7 +93,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, RECRUITER_APPLICATIONS_BY_STATUS, id, {
+        updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, id, {
           status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
         });
       }

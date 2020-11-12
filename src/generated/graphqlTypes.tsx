@@ -996,7 +996,7 @@ export type UpdateRecruiterMutation = (
 );
 
 export const ApplicantIntroFieldsFragmentDoc = gql`
-    fragment applicantIntroFields on Applicant {
+    fragment ApplicantIntroFields on Applicant {
   id
   firstName
   lastName
@@ -1007,7 +1007,7 @@ export const ApplicantIntroFieldsFragmentDoc = gql`
 }
     `;
 export const EducationFieldsFragmentDoc = gql`
-    fragment educationFields on Education {
+    fragment EducationFields on Education {
   id
   institution
   degree
@@ -1018,7 +1018,7 @@ export const EducationFieldsFragmentDoc = gql`
 }
     `;
 export const ExperienceFieldsFragmentDoc = gql`
-    fragment experienceFields on Experience {
+    fragment ExperienceFields on Experience {
   id
   companyName
   description
@@ -1027,24 +1027,24 @@ export const ExperienceFieldsFragmentDoc = gql`
 }
     `;
 export const ApplicantFieldsFragmentDoc = gql`
-    fragment applicantFields on Applicant {
-  ...applicantIntroFields
+    fragment ApplicantFields on Applicant {
+  ...ApplicantIntroFields
   resumeURL
   seeking
   skills
   jobCategories
   education {
-    ...educationFields
+    ...EducationFields
   }
   experience {
-    ...experienceFields
+    ...ExperienceFields
   }
 }
     ${ApplicantIntroFieldsFragmentDoc}
 ${EducationFieldsFragmentDoc}
 ${ExperienceFieldsFragmentDoc}`;
 export const CompanyFieldsFragmentDoc = gql`
-    fragment companyFields on Company {
+    fragment CompanyFields on Company {
   id
   avatarURL
   backgroundURL
@@ -1058,7 +1058,7 @@ export const CompanyFieldsFragmentDoc = gql`
 }
     `;
 export const RecruiterFieldsFragmentDoc = gql`
-    fragment recruiterFields on Recruiter {
+    fragment RecruiterFields on Recruiter {
   id
   avatarURL
   backgroundURL
@@ -1070,7 +1070,7 @@ export const RecruiterFieldsFragmentDoc = gql`
 }
     `;
 export const NotificationFieldsFragmentDoc = gql`
-    fragment notificationFields on Notification {
+    fragment NotificationFields on Notification {
   id
   message
   read
@@ -1080,7 +1080,7 @@ export const NotificationFieldsFragmentDoc = gql`
 }
     `;
 export const JobFieldsFragmentDoc = gql`
-    fragment jobFields on Job {
+    fragment JobFields on Job {
   id
   position
   description
@@ -1095,7 +1095,7 @@ export const JobFieldsFragmentDoc = gql`
 export const ApplicantDocument = gql`
     query Applicant($id: ID!) {
   applicant(id: $id) {
-    ...applicantFields
+    ...ApplicantFields
   }
 }
     ${ApplicantFieldsFragmentDoc}`;
@@ -1128,7 +1128,7 @@ export type ApplicantQueryResult = Apollo.QueryResult<ApplicantQuery, ApplicantQ
 export const UpdateApplicantIntroDocument = gql`
     mutation UpdateApplicantIntro($id: ID!, $firstName: String, $lastName: String, $summary: String, $headline: String, $backgroundFile: Upload) {
   updateApplicant(id: $id, firstName: $firstName, lastName: $lastName, summary: $summary, headline: $headline, backgroundFile: $backgroundFile) {
-    ...applicantIntroFields
+    ...ApplicantIntroFields
   }
 }
     ${ApplicantIntroFieldsFragmentDoc}`;
@@ -1233,7 +1233,7 @@ export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Up
 export const UpdateApplicantExperienceDocument = gql`
     mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
   updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
-    ...experienceFields
+    ...ExperienceFields
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
@@ -1266,7 +1266,7 @@ export type UpdateApplicantExperienceMutationOptions = Apollo.BaseMutationOption
 export const DeleteApplicantExperienceDocument = gql`
     mutation DeleteApplicantExperience($id: ID!) {
   deleteApplicantExperience(id: $id) {
-    ...experienceFields
+    ...ExperienceFields
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
@@ -1298,7 +1298,7 @@ export type DeleteApplicantExperienceMutationOptions = Apollo.BaseMutationOption
 export const AddApplicantEducationDocument = gql`
     mutation AddApplicantEducation($educationFields: EducationInput!) {
   addApplicantEducation(educationFields: $educationFields) {
-    ...educationFields
+    ...EducationFields
   }
 }
     ${EducationFieldsFragmentDoc}`;
@@ -1330,7 +1330,7 @@ export type AddApplicantEducationMutationOptions = Apollo.BaseMutationOptions<Ad
 export const UpdateApplicantEducationDocument = gql`
     mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
   updateApplicantEducation(id: $id, educationFields: $educationFields) {
-    ...educationFields
+    ...EducationFields
   }
 }
     ${EducationFieldsFragmentDoc}`;
@@ -1363,7 +1363,7 @@ export type UpdateApplicantEducationMutationOptions = Apollo.BaseMutationOptions
 export const DeleteApplicantEducationDocument = gql`
     mutation DeleteApplicantEducation($id: ID!) {
   deleteApplicantEducation(id: $id) {
-    ...educationFields
+    ...EducationFields
   }
 }
     ${EducationFieldsFragmentDoc}`;
@@ -1395,7 +1395,7 @@ export type DeleteApplicantEducationMutationOptions = Apollo.BaseMutationOptions
 export const AddApplicantExperienceDocument = gql`
     mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
   addApplicantExperience(experienceFields: $experienceFields) {
-    ...experienceFields
+    ...ExperienceFields
   }
 }
     ${ExperienceFieldsFragmentDoc}`;
@@ -1790,7 +1790,7 @@ export type HireApplicantMutationOptions = Apollo.BaseMutationOptions<HireApplic
 export const CompanyDocument = gql`
     query Company($id: ID!) {
   company(id: $id) {
-    ...companyFields
+    ...CompanyFields
   }
 }
     ${CompanyFieldsFragmentDoc}`;
@@ -1823,7 +1823,7 @@ export type CompanyQueryResult = Apollo.QueryResult<CompanyQuery, CompanyQueryVa
 export const UpdateCompanyDocument = gql`
     mutation UpdateCompany($id: ID!, $name: String, $avatarFile: Upload, $backgroundFile: Upload, $overview: String, $headquarters: String, $locations: [String], $industry: String, $companySize: Int, $website: URL) {
   updateCompany(id: $id, name: $name, avatarFile: $avatarFile, backgroundFile: $backgroundFile, overview: $overview, headquarters: $headquarters, locations: $locations, industry: $industry, website: $website, companySize: $companySize) {
-    ...companyFields
+    ...CompanyFields
   }
 }
     ${CompanyFieldsFragmentDoc}`;
@@ -1899,7 +1899,7 @@ export type JobBasicQueryResult = Apollo.QueryResult<JobBasicQuery, JobBasicQuer
 export const JobWithCompanyDocument = gql`
     query JobWithCompany($id: ID!) {
   job(id: $id) {
-    ...jobFields
+    ...JobFields
     company {
       id
       avatarURL
@@ -1939,7 +1939,7 @@ export type JobWithCompanyQueryResult = Apollo.QueryResult<JobWithCompanyQuery, 
 export const CreateJobDocument = gql`
     mutation CreateJob($position: String, $description: String, $location: String, $qualifications: [String], $skills: [String], $positionType: String, $duration: Int, $yearsOfExperience: Int) {
   createJob(position: $position, description: $description, location: $location, qualifications: $qualifications, skills: $skills, positionType: $positionType, duration: $duration, yearsOfExperience: $yearsOfExperience) {
-    ...jobFields
+    ...JobFields
   }
 }
     ${JobFieldsFragmentDoc}`;
@@ -1978,7 +1978,7 @@ export type CreateJobMutationOptions = Apollo.BaseMutationOptions<CreateJobMutat
 export const RecruiterJobsDocument = gql`
     query RecruiterJobs {
   recruiterJobs {
-    ...jobFields
+    ...JobFields
   }
 }
     ${JobFieldsFragmentDoc}`;
@@ -2010,7 +2010,7 @@ export type RecruiterJobsQueryResult = Apollo.QueryResult<RecruiterJobsQuery, Re
 export const NotificationsDocument = gql`
     query Notifications($receiver: ID!) {
   notifications(receiver: $receiver) {
-    ...notificationFields
+    ...NotificationFields
   }
 }
     ${NotificationFieldsFragmentDoc}`;
@@ -2076,7 +2076,7 @@ export type ReadNotificationsMutationOptions = Apollo.BaseMutationOptions<ReadNo
 export const SubscribeNotificationsDocument = gql`
     subscription SubscribeNotifications($receiver: ID!) {
   notificationAdded(receiver: $receiver) {
-    ...notificationFields
+    ...NotificationFields
   }
 }
     ${NotificationFieldsFragmentDoc}`;
@@ -2105,9 +2105,9 @@ export type SubscribeNotificationsSubscriptionResult = Apollo.SubscriptionResult
 export const RecruiterWithCompanyDocument = gql`
     query RecruiterWithCompany($id: ID!) {
   recruiter(id: $id) {
-    ...recruiterFields
+    ...RecruiterFields
     company {
-      ...companyFields
+      ...CompanyFields
     }
   }
 }
@@ -2142,7 +2142,7 @@ export type RecruiterWithCompanyQueryResult = Apollo.QueryResult<RecruiterWithCo
 export const RecruiterWithoutCompanyDocument = gql`
     query RecruiterWithoutCompany($id: ID!) {
   recruiter(id: $id) {
-    ...recruiterFields
+    ...RecruiterFields
   }
 }
     ${RecruiterFieldsFragmentDoc}`;
@@ -2175,7 +2175,7 @@ export type RecruiterWithoutCompanyQueryResult = Apollo.QueryResult<RecruiterWit
 export const UpdateRecruiterDocument = gql`
     mutation UpdateRecruiter($id: ID!, $backgroundFile: Upload, $firstName: String, $lastName: String, $headline: String, $summary: String) {
   updateRecruiter(id: $id, backgroundFile: $backgroundFile, firstName: $firstName, lastName: $lastName, headline: $headline, summary: $summary) {
-    ...recruiterFields
+    ...RecruiterFields
   }
 }
     ${RecruiterFieldsFragmentDoc}`;

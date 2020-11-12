@@ -4,18 +4,21 @@ import React from "react";
 import { ReactNotificationOptions, store } from "react-notifications-component";
 
 import client from "../apollo/client";
-import { NOTIFICATIONS, READ_NOTIFICATION } from "../apollo/operations/notificationOperations";
 import NotificationPopup from "../components/NotificationPopup";
-import { Notification } from "../generated/graphqlTypes";
+import {
+  Notification,
+  NotificationsDocument,
+  ReadNotificationsDocument
+} from "../generated/graphqlTypes";
 
 // updates cached notifications (used when user receives a new notification)
 const updateCacheNotifications = (receiver: string, notification: Notification) => {
   const data = client.readQuery({
-    query: NOTIFICATIONS,
+    query: NotificationsDocument,
     variables: { receiver }
   });
   data.notifications = [notification, ...data.notifications];
-  client.writeQuery({ query: NOTIFICATIONS, variables: { receiver }, data });
+  client.writeQuery({ query: NotificationsDocument, variables: { receiver }, data });
 };
 
 // creates a new notification on screen
@@ -54,7 +57,7 @@ export const addNotification = async (notification: Notification & { photoURL?: 
       photoURL,
       onClick: () => {
         redirectLink && navigate(redirectLink);
-        client.mutate({ mutation: READ_NOTIFICATION, variables: { id } });
+        client.mutate({ mutation: ReadNotificationsDocument, variables: { id } });
       }
     })
   });

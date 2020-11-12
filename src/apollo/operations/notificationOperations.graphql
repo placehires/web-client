@@ -1,0 +1,18 @@
+query Notifications($receiver: ID!) {
+    notifications(receiver: $receiver) {
+        ...NotificationFields
+    }
+}
+
+mutation ReadNotifications($id: ID!) {
+    readNotification(id: $id) {
+        id
+        read
+    }
+}
+
+subscription SubscribeNotifications($receiver: ID!) {
+    notificationAdded(receiver: $receiver) {
+        ...NotificationFields
+    }
+}

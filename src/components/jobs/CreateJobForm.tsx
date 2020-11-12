@@ -1,4 +1,3 @@
-import { useMutation } from "@apollo/client";
 import {
   FormControl,
   FormControlLabel,
@@ -13,8 +12,7 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
 
-import { CREATE_JOB } from "../../apollo/operations/jobOperations";
-import { CreateJobMutation, CreateJobMutationVariables } from "../../generated/graphqlTypes";
+import { useCreateJobMutation } from "../../generated/graphqlTypes";
 import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
@@ -24,9 +22,7 @@ const CreateJobForm = () => {
   const [formValues, setFormValues]: any = useState({ yearsOfExperience: 0 });
   const [qualificationsError, setQualificationsError] = useState("");
   const [skillsError, setSkillsError] = useState("");
-  const [createJob, { loading }] = useMutation<CreateJobMutation, CreateJobMutationVariables>(
-    CREATE_JOB
-  );
+  const [createJob, { loading }] = useCreateJobMutation();
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, formValues, setFormValues);

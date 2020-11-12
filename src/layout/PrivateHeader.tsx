@@ -1,4 +1,3 @@
-import { useMutation, useQuery, useSubscription } from "@apollo/client";
 import {
   AppBar,
   Avatar,
@@ -25,20 +24,13 @@ import { formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
 
-import {
-  NOTIFICATIONS,
-  READ_NOTIFICATION,
-  SUBSCRIBE_NOTIFICATIONS
-} from "../apollo/operations/notificationOperations";
 import LoadingComponent from "../components/LoadingComponent";
 import { RECRUITER_ROLE } from "../constants/general";
 import {
   NotificationsQuery,
-  NotificationsQueryVariables,
-  ReadNotificationsMutation,
-  ReadNotificationsMutationVariables,
-  SubscribeNotificationsSubscription,
-  SubscribeNotificationsSubscriptionVariables
+  useNotificationsQuery,
+  useReadNotificationsMutation,
+  useSubscribeNotificationsSubscription
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import useForceUpdate from "../hooks/useForceUpdate";
@@ -61,30 +53,21 @@ type MenuOptions = "profile" | "notifications";
 const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
-  const { data, loading } = useQuery<NotificationsQuery, NotificationsQueryVariables>(
-    NOTIFICATIONS,
-    {
-      variables: { receiver: user.uid }
-    }
-  );
+  const { data, loading } = useNotificationsQuery({
+    variables: { receiver: user.uid }
+  });
   const forceUpdate = useForceUpdate();
-  const [readNotification] = useMutation<
-    ReadNotificationsMutation,
-    ReadNotificationsMutationVariables
-  >(READ_NOTIFICATION);
+  const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
   const classes = useStyles();
 
-  useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(
-    SUBSCRIBE_NOTIFICATIONS,
-    {
-      variables: { receiver: user.uid },
-      onSubscriptionData: ({ subscriptionData }) => {
-        addNotification(subscriptionData.data.notificationAdded);
-        forceUpdate(); // needed because of bug when updating apollo cache
-      }
+  useSubscribeNotificationsSubscription({
+    variables: { receiver: user.uid },
+    onSubscriptionData: ({ subscriptionData }) => {
+      addNotification(subscriptionData.data.notificationAdded);
+      forceUpdate(); // needed because of bug when updating apollo cache
     }
-  );
+  });
 
   const handleAnchorClose = () => setAnchorEl(null);
 

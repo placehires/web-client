@@ -1,13 +1,8 @@
-import { useMutation } from "@apollo/client";
 import React, { useState } from "react";
 
 import {
-  ADD_APPLICANT_EXPERIENCE,
-  APPLICANT
-} from "../../../apollo/operations/applicantOperations";
-import {
-  AddApplicantExperienceMutation,
-  AddApplicantExperienceMutationVariables
+  ApplicantDocument,
+  useAddApplicantExperienceMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterAdd } from "../../../utils/utils";
@@ -28,10 +23,7 @@ interface ExperiencesAddModalProps extends AuthInjectedProps {
 
 const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose, user }) => {
   const [experience, setExperience] = useState(initialFormState);
-  const [addExperience, { loading }] = useMutation<
-    AddApplicantExperienceMutation,
-    AddApplicantExperienceMutationVariables
-  >(ADD_APPLICANT_EXPERIENCE);
+  const [addExperience, { loading }] = useAddApplicantExperienceMutation();
 
   const handleSave = () => {
     addExperience({
@@ -41,7 +33,7 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose
       update: (cache, mutationResult) => {
         updateCacheAfterAdd(
           cache,
-          APPLICANT,
+          ApplicantDocument,
           mutationResult.data.addApplicantExperience,
           { id: user.uid },
           "experience"

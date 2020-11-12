@@ -1,4 +1,3 @@
-import { useQuery } from "@apollo/client";
 import { Avatar, Button, Container, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
@@ -6,14 +5,13 @@ import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import React from "react";
 
-import { JOB_WITH_COMPANY } from "../apollo/operations/jobOperations";
 import JobApplications from "../components/applications/JobApplications";
 import BoxLayout from "../components/BoxLayout";
 import ExtendedButton from "../components/ExtendedButton";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { LAYOUT_PADDING } from "../constants/styles";
-import { JobWithCompanyQuery } from "../generated/graphqlTypes";
+import { useJobWithCompanyQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -23,7 +21,7 @@ type JobPostProps = RouteComponentProps<{
   AuthInjectedProps;
 
 const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
-  const { data, loading, error } = useQuery<JobWithCompanyQuery>(JOB_WITH_COMPANY, {
+  const { data, loading, error } = useJobWithCompanyQuery({
     variables: { id: jobId }
   });
   const classes = useStyles();

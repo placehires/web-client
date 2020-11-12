@@ -2,7 +2,7 @@ import { useQuery } from "@apollo/client";
 import pick from "lodash/pick";
 import React from "react";
 
-import { COMPANY } from "../../../apollo/operations/companyOperations";
+import { COMPANY } from "../../../apollo/operations/companyOperations.graphql";
 import { CompanyQuery, CompanyQueryVariables } from "../../../generated/graphqlTypes";
 import LoadingComponent from "../../LoadingComponent";
 import CompanyIntro from "./CompanyIntro";
