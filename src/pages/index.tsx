@@ -206,7 +206,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: "100%",
     alignItems: "center",
     [theme.breakpoints.down("xs")]: {
-      padding: theme.spacing(4),
       textAlign: "center"
     }
   },
