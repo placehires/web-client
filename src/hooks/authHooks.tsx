@@ -1,6 +1,6 @@
 import { useLocation } from "@reach/router";
 import { navigate } from "gatsby";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef } from "react";
 
 import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
 import AuthUserContext from "../contexts/AuthUserContext";
@@ -40,19 +40,13 @@ export const useEmailPasswordAutofillRef = (
   setEmail: (email: string) => void,
   setPassword: (password: string) => void
 ) => {
-  const [autoFilled, setAutoFilled] = useState(false);
   const formRef = useRef(null);
 
   useEffect(() => {
     const email = formRef?.current.elements.namedItem("email")?.value;
     const password = formRef?.current.elements.namedItem("password")?.value;
-    if (!autoFilled) {
-      if (email) setEmail(email);
-      if (password) setPassword(password);
-      if (email || password) {
-        setAutoFilled(true);
-      }
-    }
+    if (email) setEmail(email);
+    if (password) setPassword(password);
   }, [formRef]);
 
   return formRef;
