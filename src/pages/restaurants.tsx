@@ -1,7 +1,7 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
-import video from "../assets/demo.mp4";
+import demo from "../assets/videos/restaurantsDemo.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
@@ -16,13 +16,11 @@ const IMAGE_QUERY = graphql`
 `;
 
 const VIDEO1_TITLE = "Recruiting Talent that fits";
-const VIDEO2_TITLE = "Fast Service";
 
 const ForRestaurants = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
   const videoEventProps1 = useVideoAnalytics(VIDEO1_TITLE);
-  const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
     <PublicLayout
@@ -49,10 +47,7 @@ const ForRestaurants = () => {
             Want to know how it works? Watch a sneak peek of the Matchii Experience below!
           </>
         }
-        videos={[
-          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 },
-          { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
-        ]}
+        videos={[{ label: VIDEO1_TITLE, src: demo, eventProps: videoEventProps1 }]}
       />
       <RecoveryPlansLink
         subtitle="TAKE THE FIRST STEP WITH MATCHII"

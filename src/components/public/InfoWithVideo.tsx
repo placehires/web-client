@@ -2,6 +2,7 @@ import { Grid, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
+import videoThumbnail from "../../assets/videoThumbnail.png";
 import { noBackgroundWrapper } from "../../constants/styles";
 import { VideoEventProps } from "../../hooks/analyticsHooks";
 import MiddleHeader from "./MiddleHeader";
@@ -27,15 +28,19 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
     <div className={classes.bodyWrapper}>
       <MiddleHeader subHeader={subHeader} header={header} headerBorderWidth={headerBorderWidth} />
       <Typography className={classes.content}>{content}</Typography>
-      <Typography variant="h4" color="primary" gutterBottom>
-        Videos
-      </Typography>
+      {videos.length > 1 && (
+        <Typography variant="h4" color="primary" gutterBottom>
+          Videos
+        </Typography>
+      )}
       <Grid container spacing={4} justify="center">
         {videos.map(({ label, src, eventProps }, index) => (
           <Grid item xs={12} sm={6} key={index}>
-            <Typography variant="h5">{label}</Typography>
-            <video controls width="100%" preload="metadata" {...eventProps}>
-              <source src={`${src}#t=0.001`} type="video/mp4" />
+            <Typography variant="h5" {...(videos.length == 1 && { align: "center" })}>
+              {label}
+            </Typography>
+            <video controls width="100%" preload="metadata" {...eventProps} poster={videoThumbnail}>
+              <source src={src} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </Grid>

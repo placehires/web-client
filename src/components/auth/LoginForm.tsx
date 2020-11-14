@@ -2,7 +2,7 @@ import Grid from "@material-ui/core/Grid";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
-import { useNoAuth } from "../../hooks/authHooks";
+import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
@@ -20,6 +20,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [errorPasswordText, setErrorPasswordText] = useState(null);
   const [loading, setLoading] = useState(false);
+  const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     setLoading(true);
@@ -45,7 +46,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   };
 
   return (
-    <form className={classes.form} onSubmit={onSubmit}>
+    <form ref={formRef} className={classes.form} onSubmit={onSubmit}>
       <Grid container spacing={2}>
         <EmailPasswordForm
           business={business}

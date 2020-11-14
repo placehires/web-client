@@ -1,15 +1,13 @@
-import { Avatar, Tab, Tabs, Typography } from "@material-ui/core";
+import { Avatar, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
-import { graphql, navigate, useStaticQuery } from "gatsby";
-import React, { useEffect } from "react";
+import { graphql, useStaticQuery } from "gatsby";
+import React from "react";
 
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
-import TabPanel from "../../components/TabPanel";
 import { useNoAuth } from "../../hooks/authHooks";
 import AuthLayout from "../../layout/AuthLayout";
-import { auth } from "../../services/firebaseService";
 
 const IMAGE_QUERY = graphql`
   query {

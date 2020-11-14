@@ -1,11 +1,9 @@
 import { Avatar, Box, Button, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
-import { useLocation } from "@reach/router";
 import { Link as GLink, graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
-import ChooseAccount from "../../components/auth/ChooseAccount";
 import LoginForm from "../../components/auth/LoginForm";
 import OAuthOptions from "../../components/auth/OAuthOptions";
 import { useNoAuth } from "../../hooks/authHooks";
