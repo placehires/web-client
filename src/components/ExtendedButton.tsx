@@ -21,23 +21,26 @@ const ExtendedButton = <C extends React.ElementType>({
   backgroundColor,
   ...props
 }: ButtonProps<C, { component?: C }> & ExtendedButtonProps) => {
-  const classes = useStyles({ hidden, loading, backgroundColor });
+  const classes = useStyles({ loading, backgroundColor });
   const buttonProps = !loading ? props : { ...props, startIcon: null, endIcon: null };
   const buttonClass = className ? `${className} ${classes.button} ` : classes.button;
 
   return (
-    <Button disabled={loading} className={buttonClass} {...buttonProps}>
-      {loading && <CircularProgress size={loaderSize} />}
-      {!loading && children}
-    </Button>
+    !hidden && (
+      <Button disabled={loading} className={buttonClass} {...buttonProps}>
+        {loading && <CircularProgress size={loaderSize} />}
+        {!loading && children}
+      </Button>
+    )
   );
 };
 
 const useStyles = makeStyles<Theme, Partial<ExtendedButtonProps>>(() => ({
   button: (props) => ({
-    display: props.hidden && "none !important",
-    justifyContent: props.loading && "center !important",
-    ...(props.backgroundColor && customButtonColor(props.backgroundColor))
+    ...(props.backgroundColor && customButtonColor(props.backgroundColor)),
+    "& .MuiButton-label": {
+      justifyContent: props.loading && "center"
+    }
   })
 }));
 

@@ -1,10 +1,9 @@
 import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Link as GLink } from "gatsby";
 import React, { useState } from "react";
 
 import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
-import AuthLayout from "../../layout/AuthLayout";
+import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, recruiterSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import ExtendedButton from "../ExtendedButton";
@@ -21,6 +20,7 @@ const BusinessSignupForm = () => {
   const [errorEmail, setErrorEmail] = useState(false);
   const [errorPassword, setErrorPassword] = useState(false);
   const [errorEmailText, setErrorEmailText] = useState(null);
+  const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
   const [loading, setLoading] = useState(false);
 
   const validateInput = () => {
@@ -55,7 +55,7 @@ const BusinessSignupForm = () => {
   };
 
   return (
-    <form className={classes.form} onSubmit={handleSubmit}>
+    <form ref={formRef} className={classes.form} onSubmit={handleSubmit}>
       <Grid container spacing={2}>
         <EmailPasswordForm
           newPassword

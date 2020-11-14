@@ -4,6 +4,7 @@ import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
 
 import { StatusCode } from "../../constants/general";
+import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { applicantSignUp, login } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/utils";
 import ExtendedButton from "../ExtendedButton";
@@ -20,6 +21,7 @@ const ApplicantSignupForm = () => {
   const [errorPassword, setErrorPassword] = useState(false);
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [loading, setLoading] = useState(false);
+  const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
 
   const validateInput = () => {
     let result = true;
@@ -53,7 +55,7 @@ const ApplicantSignupForm = () => {
   };
 
   return (
-    <form className={classes.form} onSubmit={handleSubmit}>
+    <form ref={formRef} className={classes.form} onSubmit={handleSubmit}>
       <OAuthOptions />
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
