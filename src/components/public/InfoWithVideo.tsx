@@ -35,7 +35,9 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
       <Grid container spacing={4} justify="center">
         {videos.map(({ label, src, eventProps }, index) => (
           <Grid item xs={12} sm={6} key={index}>
-            <Typography variant="h5" {...(videos.length == 1 && {align: "center"})}>{label}</Typography>
+            <Typography variant="h5" {...(videos.length == 1 && { align: "center" })}>
+              {label}
+            </Typography>
             <video controls width="100%" preload="metadata" {...eventProps}>
               <source src={`${src}#t=0.001`} type="video/mp4" />
               Your browser does not support the video tag.
