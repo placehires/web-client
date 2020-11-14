@@ -16,13 +16,11 @@ const IMAGE_QUERY = graphql`
 `;
 
 const VIDEO1_TITLE = "Recruiting Talent that fits";
-const VIDEO2_TITLE = "Fast Service";
 
 const ForRestaurants = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
   const videoEventProps1 = useVideoAnalytics(VIDEO1_TITLE);
-  const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 
   return (
     <PublicLayout
@@ -50,8 +48,7 @@ const ForRestaurants = () => {
           </>
         }
         videos={[
-          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 },
-          { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
+          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 }
         ]}
       />
       <RecoveryPlansLink

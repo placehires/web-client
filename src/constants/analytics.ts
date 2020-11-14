@@ -1,4 +1,4 @@
-export const VIDEO_EVENT_NAME = "video_event";
+export const VIDEO_EVENT_NAME = "video_playback";
 
 export enum VIDEO_EVENT {
   START = "start",

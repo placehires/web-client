@@ -27,9 +27,10 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
     <div className={classes.bodyWrapper}>
       <MiddleHeader subHeader={subHeader} header={header} headerBorderWidth={headerBorderWidth} />
       <Typography className={classes.content}>{content}</Typography>
+      {videos.length > 1 &&
       <Typography variant="h4" color="primary" gutterBottom>
         Videos
-      </Typography>
+      </Typography>}
       <Grid container spacing={4} justify="center">
         {videos.map(({ label, src, eventProps }, index) => (
           <Grid item xs={12} sm={6} key={index}>

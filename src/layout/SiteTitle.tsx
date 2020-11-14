@@ -4,6 +4,7 @@ import Img from "gatsby-image";
 import React from "react";
 
 import { PRIVATE_HOME } from "../constants/general";
+import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 const LOGO_QUERY = graphql`
   query {
@@ -51,7 +52,10 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
 const useStyles = makeStyles(() => ({
   title: {
     textDecoration: "none",
-    marginTop: -10
+    marginTop: -6,
+    [theme.breakpoints.up("md")]: {
+      marginTop: -10
+    }
   }
 }));
 

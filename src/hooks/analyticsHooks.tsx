@@ -77,6 +77,8 @@ export const useVideoAnalytics = (videoTitle: string) => {
         setVideoStats({ ...videoStats, ended: true });
       },
       onPause: (e: SyntheticEvent<HTMLVideoElement>) => {
+        const { duration, currentTime } = e.currentTarget;
+        if (duration == currentTime) return;
         logVideoEvent(VIDEO_EVENT.PAUSE, e);
         setVideoStats({ ...videoStats, paused: true });
       },
