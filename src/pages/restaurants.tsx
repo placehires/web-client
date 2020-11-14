@@ -1,7 +1,7 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
-import video from "../assets/demo.mp4";
+import demo from "../assets/videos/restaurantsDemo.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
@@ -47,9 +47,7 @@ const ForRestaurants = () => {
             Want to know how it works? Watch a sneak peek of the Matchii Experience below!
           </>
         }
-        videos={[
-          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 }
-        ]}
+        videos={[{ label: VIDEO1_TITLE, src: demo, eventProps: videoEventProps1 }]}
       />
       <RecoveryPlansLink
         subtitle="TAKE THE FIRST STEP WITH MATCHII"

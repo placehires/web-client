@@ -1,6 +1,6 @@
 import Grid from "@material-ui/core/Grid";
 import { Theme, makeStyles } from "@material-ui/core/styles";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { useNoAuth } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
@@ -19,7 +19,17 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   const [errorPassword, setErrorPassword] = useState(false);
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [errorPasswordText, setErrorPasswordText] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false)
+  const [a, setA] = useState(0)
+
+  const ref = useRef(null);
+  useEffect(() => {
+    console.log(ref.current.elements.namedItem("email").value)
+    console.log(ref.current.elements.namedItem("password").value)
+    setTimeout(() => {
+      setA(a + 1);
+    }, 200)
+  }, [ref, a])
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     setLoading(true);
@@ -45,7 +55,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   };
 
   return (
-    <form className={classes.form} onSubmit={onSubmit}>
+    <form ref={ref} className={classes.form} onSubmit={onSubmit}>
       <Grid container spacing={2}>
         <EmailPasswordForm
           business={business}

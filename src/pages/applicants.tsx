@@ -1,7 +1,8 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
-import video from "../assets/demo.mp4";
+import demo1 from "../assets/videos/applicantDemo1.mp4";
+import demo2 from "../assets/videos/applicantDemo2.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
@@ -46,8 +47,8 @@ const ForApplicants = () => {
           </>
         }
         videos={[
-          { label: VIDEO1_TITLE, src: video, eventProps: videoEventProps1 },
-          { label: VIDEO2_TITLE, src: video, eventProps: videoEventProps2 }
+          { label: VIDEO1_TITLE, src: demo1, eventProps: videoEventProps1 },
+          { label: VIDEO2_TITLE, src: demo2, eventProps: videoEventProps2 }
         ]}
       />
       <RecoveryPlansLink
