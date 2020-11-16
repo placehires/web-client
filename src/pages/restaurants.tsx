@@ -52,7 +52,7 @@ const ForRestaurants = () => {
       <RecoveryPlansLink
         subtitle="TAKE THE FIRST STEP WITH MATCHII"
         title="To keep doing what you love"
-        minHeight={400}
+        minHeight={375}
       />
       {/*<ContactUsSection userType="recruiter" minHeight={325} />*/}
     </PublicLayout>
