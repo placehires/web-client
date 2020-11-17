@@ -42,11 +42,18 @@ export const useEmailPasswordAutofillRef = (
 ) => {
   const formRef = useRef(null);
 
+
   useEffect(() => {
-    const email = formRef?.current.elements.namedItem("email")?.value;
-    const password = formRef?.current.elements.namedItem("password")?.value;
-    if (email) setEmail(email);
-    if (password) setPassword(password);
+    const updateForm = () => {
+      const email = formRef?.current.elements.namedItem("email")?.value;
+      const password = formRef?.current.elements.namedItem("password")?.value;
+      if (email) setEmail(email);
+      if (password) setPassword(password);
+      console.log(email);
+      console.log(password);
+    }
+    updateForm();
+    setTimeout(() => updateForm(), 300)
   }, [formRef]);
 
   return formRef;

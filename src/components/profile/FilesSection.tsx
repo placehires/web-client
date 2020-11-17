@@ -33,7 +33,6 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
           underline="none"
         >
           <PdfSvg className={classes.pdfIcon} />
-          {/*<img src={PdfSvg} alt="" className={classes.pdfIcon} />*/}
           <div>
             <Typography variant="h6">Resume.pdf</Typography>
             <Typography variant="subtitle2">Date</Typography>

@@ -1,4 +1,3 @@
-import { useQuery } from "@apollo/client";
 import { Button, Container, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
@@ -10,7 +9,7 @@ import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RECRUITER_ROLE } from "../constants/general";
-import { RecruiterJobsQuery, useRecruiterJobsQuery } from "../generated/graphqlTypes";
+import { useRecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -25,7 +24,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
   if (error) return <h1>{error.message}</h1>;
 
   return (
-    <PrivateLayout>
+    <PrivateLayout disableHorizontalGuttersMobile>
       <Container maxWidth="md" className={classes.container}>
         <Typography component="h1" variant="h4">
           Your Jobs
@@ -49,9 +48,9 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
           </Typography>
         </BoxLayout>
       ) : (
-        data.recruiterJobs.map((job) => {
-          return <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />;
-        })
+        data.recruiterJobs.map((job) => (
+          <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />
+        ))
       )}
     </PrivateLayout>
   );

@@ -9,7 +9,7 @@ import PrivateLayout from "../layout/PrivateLayout";
 
 const Applications: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   return (
-    <PrivateLayout>
+    <PrivateLayout disableHorizontalGuttersMobile>
       {user.role !== APPLICANT_ROLE ? <NotFoundComponent /> : <ApplicantApplications />}
     </PrivateLayout>
   );

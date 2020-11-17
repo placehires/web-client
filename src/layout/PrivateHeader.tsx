@@ -5,6 +5,7 @@ import {
   Container,
   Grid,
   IconButton,
+  IconButtonProps,
   ListItemIcon,
   Menu,
   MenuItem,
@@ -14,8 +15,7 @@ import {
 import { makeStyles } from "@material-ui/core/styles";
 import {
   AccountBox,
-  ExitToApp,
-  Forum,
+  ExitToApp, Home,
   Notifications,
   NotificationsPaused,
   Work
@@ -139,17 +139,22 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
               <SiteTitle signedIn={true} />
             </Grid>
             <Grid item>
-              <IconButton
-                color="inherit"
-                component={Link}
-                to={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
+              <HeaderItem
+                onClick="/app/dashboard"
+                text="Home"
+              >
+                <Home/>
+              </HeaderItem>
+              <HeaderItem
+                onClick={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
+                text="Applications"
               >
                 <Work />
-              </IconButton>
-              <IconButton color="inherit">
-                <Forum />
-              </IconButton>
-              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "notifications")}>
+              </HeaderItem>
+              <HeaderItem
+                onClick={(e) => handleOpenOptions(e, "notifications")}
+                text="Notifications"
+              >
                 <Badge
                   badgeContent={notificationBadgeCount}
                   color="secondary"
@@ -157,7 +162,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                 >
                   <Notifications />
                 </Badge>
-              </IconButton>
+              </HeaderItem>
               <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
                 <Avatar src={user.photoURL} className={classes.avatar} />
               </IconButton>
@@ -193,6 +198,28 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
       </Toolbar>
     </AppBar>
   );
+};
+
+type HeaderProps = {
+  children: React.ReactNode; // for icon itself
+  onClick?: string | ((e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void); // use string for navigation path
+  text: string;
+};
+
+const HeaderItem: React.FC<HeaderProps> = ({ onClick, text, children }) => {
+  const buttonProps = {
+    color: "inherit",
+    ...(typeof onClick === "string"
+      ? {
+          component: Link,
+          to: onClick
+        }
+      : {
+          onClick
+        })
+  } as IconButtonProps;
+
+  return <IconButton {...buttonProps}>{children}</IconButton>;
 };
 
 const useStyles = makeStyles(() => ({
