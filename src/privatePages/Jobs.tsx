@@ -9,6 +9,7 @@ import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RECRUITER_ROLE } from "../constants/general";
+import { LAYOUT_PADDING } from "../constants/styles";
 import { useRecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
@@ -20,37 +21,41 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
   const { data, loading, error } = useRecruiterJobsQuery();
   const classes = useStyles();
 
-  if (loading) return <LoadingComponent />;
-  if (error) return <h1>{error.message}</h1>;
-
   return (
-    <PrivateLayout disableHorizontalGuttersMobile>
-      <Container maxWidth="md" className={classes.container}>
-        <Typography component="h1" variant="h4">
-          Your Jobs
-        </Typography>
-        <Container maxWidth="md" className={classes.button}>
-          <Button
-            type="submit"
-            variant="contained"
-            color="primary"
-            component={Link}
-            to="/app/jobs/create"
-          >
-            Create New
-          </Button>
-        </Container>
-      </Container>
-      {data && !data.recruiterJobs.length ? (
-        <BoxLayout>
-          <Typography variant="h6" align="center">
-            This is where your jobs would appear
-          </Typography>
-        </BoxLayout>
+    <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
+      {loading ? (
+        <LoadingComponent />
+      ) : error ? (
+        <h1>{error.message}</h1>
       ) : (
-        data.recruiterJobs.map((job) => (
-          <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />
-        ))
+        <>
+          <Container maxWidth="md" className={classes.container}>
+            <Typography component="h1" variant="h4">
+              Your Jobs
+            </Typography>
+            <Button
+              type="submit"
+              variant="contained"
+              color="primary"
+              component={Link}
+              to="/app/jobs/create"
+              className={classes.button}
+            >
+              Create New
+            </Button>
+          </Container>
+          {data && !data.recruiterJobs.length ? (
+            <BoxLayout>
+              <Typography variant="h6" align="center">
+                This is where your jobs would appear
+              </Typography>
+            </BoxLayout>
+          ) : (
+            data.recruiterJobs.map((job) => (
+              <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />
+            ))
+          )}
+        </>
       )}
     </PrivateLayout>
   );
@@ -58,14 +63,15 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {
+    position: "relative",
     display: "flex",
     justifyContent: "center",
+    alignItems: "center",
     marginBottom: theme.spacing(2)
   },
   button: {
-    display: "flex",
     position: "absolute",
-    justifyContent: "flex-end"
+    right: theme.spacing(LAYOUT_PADDING)
   }
 }));
 

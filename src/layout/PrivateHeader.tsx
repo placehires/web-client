@@ -2,8 +2,10 @@ import {
   AppBar,
   Avatar,
   Badge,
+  Box,
   Container,
   Grid,
+  Hidden,
   IconButton,
   IconButtonProps,
   ListItemIcon,
@@ -15,7 +17,8 @@ import {
 import { makeStyles } from "@material-ui/core/styles";
 import {
   AccountBox,
-  ExitToApp, Home,
+  ExitToApp,
+  Home,
   Notifications,
   NotificationsPaused,
   Work
@@ -139,15 +142,12 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
               <SiteTitle signedIn={true} />
             </Grid>
             <Grid item>
-              <HeaderItem
-                onClick="/app/dashboard"
-                text="Home"
-              >
-                <Home/>
+              <HeaderItem onClick="/app/dashboard" text="Home">
+                <Home />
               </HeaderItem>
               <HeaderItem
                 onClick={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
-                text="Applications"
+                text={user.role == RECRUITER_ROLE ? "Jobs" : "Applications"}
               >
                 <Work />
               </HeaderItem>
@@ -219,7 +219,16 @@ const HeaderItem: React.FC<HeaderProps> = ({ onClick, text, children }) => {
         })
   } as IconButtonProps;
 
-  return <IconButton {...buttonProps}>{children}</IconButton>;
+  return (
+    <IconButton {...buttonProps} disableRipple>
+      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
+        {children}
+        <Hidden xsDown>
+          <Typography variant="body2">{text}</Typography>
+        </Hidden>
+      </Box>
+    </IconButton>
+  );
 };
 
 const useStyles = makeStyles(() => ({

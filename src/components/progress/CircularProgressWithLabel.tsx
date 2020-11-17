@@ -14,6 +14,7 @@ type CircularProgressWithLabelProps = {
   backgroundColor?: "default" | string; // defaults to gray
 };
 
+// a circular progress with label and background color
 const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   value,
   size = 150,

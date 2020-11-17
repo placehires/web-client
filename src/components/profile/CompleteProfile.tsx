@@ -1,6 +1,5 @@
 import { Button, Grid, Hidden, Theme, Typography } from "@material-ui/core";
-import LinearProgress from "@material-ui/core/LinearProgress";
-import { makeStyles, withStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery";
 import DescriptionIcon from "@material-ui/icons/Description";
 import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
@@ -9,13 +8,13 @@ import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
+import BorderLinearProgress from "../progress/BorderLinearProgress";
 
 interface CompleteProfileProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
-  isCurrentUser?: boolean;
 }
 
-const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, info }) => {
+const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, info }) => {
   const classes = useStyles();
   const [addProfilePicHidden, setAddProfilePicHidden] = useState(false);
   const [addJobDescriptionHidden, setJobDescriptionHidden] = useState(false);
@@ -96,20 +95,6 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
     </Grid>
   );
 };
-
-const BorderLinearProgress = withStyles((theme) => ({
-  root: {
-    height: 10,
-    borderRadius: 7
-  },
-  colorPrimary: {
-    backgroundColor: theme.palette.grey[theme.palette.type === "light" ? 200 : 700]
-  },
-  bar: {
-    borderRadius: 7,
-    backgroundColor: "primary"
-  }
-}))(LinearProgress);
 
 export const useStyles = makeStyles((theme: Theme) => ({
   subtitle: {

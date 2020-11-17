@@ -45,7 +45,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     [theme.breakpoints.up("sm")]: {
       marginTop: theme.spacing(-LAYOUT_PADDING)
     }
-
   },
   topCardFlexBox: {
     display: "flex",
