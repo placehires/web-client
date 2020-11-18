@@ -4,7 +4,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import classNames from "classnames";
 import React from "react";
 
-import ExtendedButton from "./ExtendedButton";
+import ExtendedButton from "../ExtendedButton";
 
 type DialogSaveDeleteActionsProps = {
   className?: string;

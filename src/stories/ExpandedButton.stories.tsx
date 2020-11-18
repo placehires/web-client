@@ -4,7 +4,7 @@ import React from "react";
 import ExtendedButton from "../components/ExtendedButton";
 
 export default {
-  title: "Components/Extended Button",
+  title: "Components/ExtendedButton",
   component: ExtendedButton,
   argTypes: {
     backgroundColor: { control: "color" }
@@ -31,7 +31,7 @@ Loading.args = {
 
 export const LoadingWithBackgroundColor = Template.bind({});
 LoadingWithBackgroundColor.args = {
-  children: "Loading wee",
+  children: "Loading weeeee",
   variant: "contained",
   loading: true,
   backgroundColor: "#228B22"

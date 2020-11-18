@@ -1,10 +1,10 @@
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 
-import BorderLinearProgress from "../components/progress/BorderLinearProgress";
+import BorderLinearProgress from "../../components/progress/BorderLinearProgress";
 
 export default {
-  title: "Components/BorderLinearProgress",
+  title: "Components/Progress/BorderLinearProgress",
   component: BorderLinearProgress
 } as Meta;
 
