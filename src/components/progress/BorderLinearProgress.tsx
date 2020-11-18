@@ -2,12 +2,17 @@ import { LinearProgress, LinearProgressProps } from "@material-ui/core";
 import { withStyles } from "@material-ui/core/styles";
 import React from "react";
 
-type AdditionalLinearProgressProps = {
+export type AdditionalLinearProgressProps = {
   height?: number;
+  /**
+   * Defaults to 70% of height
+   */
   borderRadius?: number;
 };
 
-// a linear progress with custom height and border radius
+/**
+ * A linear progress with custom height and border radius
+ */
 const BorderLinearProgress: React.FC<AdditionalLinearProgressProps & LinearProgressProps> = ({
   height,
   borderRadius,
@@ -19,9 +24,9 @@ const BorderLinearProgress: React.FC<AdditionalLinearProgressProps & LinearProgr
 export default withStyles<any, any, AdditionalLinearProgressProps>(() => ({
   root: (props) => ({
     height: props.height || 10,
-    borderRadius: props.borderRadius || 7
+    borderRadius: props.borderRadius || props.height * 0.7 || 7
   }),
   bar: (props) => ({
-    borderRadius: props.borderRadius || 7
+    borderRadius: props.borderRadius || props.height * 0.7 || 7
   })
 }))(BorderLinearProgress);
