@@ -7,7 +7,7 @@ jobs:
       - checkout
 
       - restore_cache:
-          - keys:
+          keys:
               - v1-dependencies-{{ checksum "package-lock.json" }}
               - v1-dependencies-
 
