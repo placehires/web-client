@@ -20,5 +20,8 @@ jobs:
             - node_modules
       # run tests
       - run: npm test
+      # store test results for fast view in circleci
+      - store_test_results:
+          path: test-results
       # run visual tests with chromatic
       - run: npm run chromatic
