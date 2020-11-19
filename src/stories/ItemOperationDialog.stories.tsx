@@ -8,7 +8,6 @@ import ItemOperationDialog, {
 export default {
   title: "Components/ItemOperationDialog",
   component: ItemOperationDialog,
-  parameters: { actions: { argTypesRegex: "^on.*" } }
 } as Meta;
 
 const Template: Story<ItemOperationDialogProps> = (args) => <ItemOperationDialog {...args} />;
