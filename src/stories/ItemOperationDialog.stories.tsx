@@ -7,7 +7,7 @@ import ItemOperationDialog, {
 
 export default {
   title: "Components/ItemOperationDialog",
-  component: ItemOperationDialog,
+  component: ItemOperationDialog
 } as Meta;
 
 const Template: Story<ItemOperationDialogProps> = (args) => <ItemOperationDialog {...args} />;
