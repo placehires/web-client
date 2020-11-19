@@ -16,7 +16,7 @@
     "test": "jest",
     "storybook": "start-storybook -p 6009",
     "build-storybook": "build-storybook",
-    "chromatic": "chromatic --project-token CHROMATIC_PROJECT_TOKEN"
+    "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN}"
   },
   "importSort": {
     ".js, .jsx, .ts, .tsx": {
