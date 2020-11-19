@@ -1,17 +1,13 @@
-import { useQuery } from "@apollo/client";
 import { Button, Grid, Hidden, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import {
-  ApplicantApplicationsQuery,
-  useApplicantApplicationsQuery
-} from "../../generated/graphqlTypes";
+import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
-import CircularProgressWithLabel from "../CircularProgressWithLabel";
 import LoadingComponent from "../LoadingComponent";
+import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 import MatchCard from "./MatchCard";

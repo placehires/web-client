@@ -54,7 +54,7 @@ const ForApplicants = () => {
       <RecoveryPlansLink
         subtitle="LESS TIME ON APPLICATIONS"
         title="More time for you"
-        minHeight={400}
+        minHeight={375}
       />
       {/*<ContactUsSection userType="applicant" minHeight={325} />*/}
     </PublicLayout>

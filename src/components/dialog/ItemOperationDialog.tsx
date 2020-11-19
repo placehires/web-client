@@ -1,21 +1,44 @@
-import { Dialog, DialogContent } from "@material-ui/core";
+import { Dialog, DialogContent, DialogProps } from "@material-ui/core";
 import React, { FormEvent } from "react";
 
 import DialogSaveDeleteActions from "./DialogSaveDeleteActions";
 import DialogTitleWithClose from "./DialogTitleWithClose";
 
-interface ItemOperationDialogProps {
+export type ItemOperationDialogProps = Pick<DialogProps, "open"> & {
   children: React.ReactNode;
-  open: boolean;
+  /**
+   * Close callback
+   */
   onClose: () => void;
+  /**
+   * Title of Dialog
+   */
   title: string;
+  /**
+   * Save callback
+   */
   onSave: () => void;
+  /**
+   * Delete callback
+   */
   onDelete?: () => void;
+  /**
+   * Save loading indicator
+   */
   loadingSave?: boolean;
+  /**
+   * Delete loading indicator
+   */
   loadingDelete?: boolean;
-  maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false; // default "xs"
-}
+  /**
+   * Max width for dialog. Defaults to "sm"
+   */
+  maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
+};
 
+/**
+ * A custom dialog with (optional) save and delete buttons
+ */
 const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
   children,
   onClose,
