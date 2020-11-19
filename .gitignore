@@ -2,9 +2,11 @@
 .cache/
 /public/
 
+# storybook build
+storybook-static
+
 # Local Netlify folder
 .netlify
-
 
 # Logs
 logs

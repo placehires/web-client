@@ -23,5 +23,7 @@ jobs:
       # store test results for fast view in circleci
       - store_test_results:
           path: test-results
+      # build
+      - run: npm run build
       # run visual tests with chromatic
       - run: npm run chromatic
