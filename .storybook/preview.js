@@ -17,8 +17,12 @@ window.___navigate = pathname => {
   action("NavigateTo:")(pathname)
 }
 
+// inject theme, adjust generateClassName to always generate same className for snapshot testing
+const generateClassName = (rule, styleSheet) =>
+  `${styleSheet.options.classNamePrefix}-${rule.key}`;
+
 const StylesDecorator = (storyFn) => (
-  <StylesProvider injectFirst>
+  <StylesProvider injectFirst generateClassName={generateClassName}>
     <CssBaseline />
     <MuiThemeProvider theme={theme}>{storyFn()}</MuiThemeProvider>
   </StylesProvider>
