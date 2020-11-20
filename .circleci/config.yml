@@ -16,6 +16,10 @@ jobs:
           key: v1-dependencies-{{ checksum "package-lock.json" }}
           paths:
             - node_modules
+      # lint and commit
+      - run: npm run lint
+      - run: git commit -am "Lint and format [ci skip]
+      - run: git push
       # run tests
       - run: npm test
       # store test results for fast view in circleci
