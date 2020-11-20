@@ -32,12 +32,12 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     variables: { id: uid },
     skip: !uid || user.role !== RECRUITER_ROLE
   });
-  const loading = applicantLoading || recruiterLoading;
-  const error = applicantError || recruiterError;
+  const loading = applicantLoading || recruiterLoading
+  const error = applicantError || recruiterError
 
   if (!uid) {
     navigate(`/app/${user.uid}`, { replace: true });
-    return <div />;
+    return <div />
   }
 
   return (

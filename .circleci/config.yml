@@ -1,6 +1,11 @@
 version: 2.1
+workflows:
+  main:
+    jobs:
+      - setup_and_lint
+      - build
 jobs:
-  build:
+  setup_and_lint:
     docker:
       - image: circleci/node:14.15.1
     steps:
@@ -9,8 +14,8 @@ jobs:
       # get cached modules, install, and restore cache
       - restore_cache:
           keys:
-              - v1-dependencies-{{ checksum "package-lock.json" }}
-              - v1-dependencies-
+            - v1-dependencies-{{ checksum "package-lock.json" }}
+            - v1-dependencies-
       - run: npm install
       - save_cache:
           key: v1-dependencies-{{ checksum "package-lock.json" }}
@@ -21,6 +26,18 @@ jobs:
       - run: git config --global user.email "support@matchii.io"
       - run: git config --global user.name "$CIRCLE_USERNAME"
       - run: '(git commit -am "Lint and format [ci skip]" && git push) || :'
+      # save workspace
+      - persist_to_workspace:
+          root: .
+          paths:
+            - .
+  build:
+    docker:
+      - image: cimg/node:current
+    steps:
+      # Reuse the workspace from the build job
+      - attach_workspace:
+          at: .
       # run tests
       - run: npm test
       # store test results for fast view in circleci
