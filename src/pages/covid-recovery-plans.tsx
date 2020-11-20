@@ -80,7 +80,7 @@ const CovidRecoveryPlansPage = () => {
           subtitle: "SOCIAL MEDIA BOOST",
           title: <>Improve traction and sales</>,
           text:
-            "Improve traction and sales volume with a marketing boost. Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness"
+            "Improve traction and sales volume with a marketing boost. Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness."
         }}
         rightSectionProps={{
           image: modernLook,
