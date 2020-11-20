@@ -20,8 +20,7 @@ jobs:
       - run: npm run lint
       - run: git config --global user.email "support@matchii.io"
       - run: git config --global user.name "$CIRCLE_USERNAME"
-      - run: git commit -am "Lint and format [ci skip]"
-      - run: git push
+      - run: '(git commit -am "Lint and format [ci skip]" && git push) || :'
       # run tests
       - run: npm test
       # store test results for fast view in circleci
