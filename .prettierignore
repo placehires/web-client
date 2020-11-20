@@ -4,3 +4,4 @@ package-lock.json
 /public
 src/generated
 .netlify/
+test-results
