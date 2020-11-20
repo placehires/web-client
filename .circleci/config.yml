@@ -24,10 +24,10 @@ jobs:
       # get cache, build and restore cache
       - restore_cache:
           keys:
-            - v1-gatsby-cache
+            - v1-gatsby-cache-
       - run: npm run build
       - save_cache:
-          key: v1-gatsby-cache
+          key: v1-gatsby-cache-{{ epoch }}
           paths:
             - .cache
             - public
