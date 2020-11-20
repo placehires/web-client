@@ -15,7 +15,7 @@ const Template: Story = (args) => <ExtendedButton {...args} />;
 
 export const BackgroundColor = Template.bind({});
 BackgroundColor.args = {
-  children: "Custom background color weeee",
+  children: "Custom background color",
   variant: "contained",
   backgroundColor: "#228B22"
 };
