@@ -21,6 +21,8 @@ jobs:
       # store test results for fast view in circleci
       - store_test_results:
           path: test-results
+      - store_artifacts:
+          path: test-results
       # get cache, build and restore cache
       - restore_cache:
           keys:
