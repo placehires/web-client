@@ -2,10 +2,9 @@ version: 2.1
 workflows:
   main:
     jobs:
-      - setup_and_lint
-      - build
+      - lint_and_build
 jobs:
-  setup_and_lint:
+  lint_and_build:
     docker:
       - image: circleci/node:14.15.1
     steps:
@@ -25,19 +24,7 @@ jobs:
       - run: npm run lint
       - run: git config --global user.email "support@matchii.io"
       - run: git config --global user.name "$CIRCLE_USERNAME"
-      - run: '(git commit -am "Lint and format [ci skip]" && git push) || :'
-      # save workspace
-      - persist_to_workspace:
-          root: .
-          paths:
-            - .
-  build:
-    docker:
-      - image: cimg/node:current
-    steps:
-      # Reuse the workspace from the build job
-      - attach_workspace:
-          at: .
+      - run: '(git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :'
       # run tests
       - run: npm test
       # store test results for fast view in circleci
