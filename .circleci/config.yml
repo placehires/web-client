@@ -22,8 +22,8 @@ jobs:
             - node_modules
       # lint and commit
       - run: npm run lint
-      - run: git config --global user.email "support@matchii.io"
-      - run: git config --global user.name "$CIRCLE_USERNAME"
+      - run: git config --global user.email "minh.hoang1297@gmail.com"
+      - run: git config --global user.name "Hoang Nguyen"
       - run: '(git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :'
       # run tests
       - run: npm test
@@ -44,3 +44,5 @@ jobs:
             - public
       # run visual tests with chromatic
       - run: npm run chromatic
+      # send a request to build in netlify staging
+      - run: curl -X POST -d {} https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=triggered+by+circleci
