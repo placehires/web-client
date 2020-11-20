@@ -3,6 +3,7 @@ require("dotenv").config({
   path: `.env.${env}`
 });
 
+console.log(env);
 module.exports = {
   siteMetadata: {
     siteUrl: `https://matchii.io`,
