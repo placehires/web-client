@@ -13,7 +13,7 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "generate": "graphql-codegen",
-    "test": "mkdir -p test-results test-results/jest && jest --json --outputFile=test-results/jest/results.json ",
+    "test": "jest",
     "storybook": "start-storybook -p 6009",
     "build-storybook": "build-storybook",
     "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-zero-on-changes"
