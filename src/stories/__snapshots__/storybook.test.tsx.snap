@@ -36,7 +36,7 @@ exports[`Storyshots Components/ExtendedButton Background Color 1`] = `
     <div
       className="makeStyles-contentWrapper makeStyles-contentWrapper"
     >
-      Custom background color
+      Custom background color weeee
     </div>
   </span>
 </button>
