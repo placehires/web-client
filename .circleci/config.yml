@@ -6,14 +6,12 @@ jobs:
     steps:
       # code checkout
       - checkout
-      # restore cache
+      # get cached modules, install, and restore cache
       - restore_cache:
           keys:
               - v1-dependencies-{{ checksum "package-lock.json" }}
               - v1-dependencies-
-      # install modules
       - run: npm install
-      # save cache
       - save_cache:
           key: v1-dependencies-{{ checksum "package-lock.json" }}
           paths:
@@ -21,10 +19,16 @@ jobs:
       # run tests
       - run: npm test
       # store test results for fast view in circleci
-      - run: mkdir test-results
       - store_test_results:
           path: test-results
-      # build
+      # get cache, build and restore cache
+      - restore_cache:
+          keys:
+            - v1-gatsby-cache
       - run: npm run build
+      - save_cache:
+          key: v1-gatsby-cache
+          paths:
+            - .cache
       # run visual tests with chromatic
       - run: npm run chromatic

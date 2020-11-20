@@ -13,10 +13,10 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "generate": "graphql-codegen",
-    "test": "jest",
+    "test": "mkdir -p test-results && jest --json --outputFile=test-results/jest.json ",
     "storybook": "start-storybook -p 6009",
     "build-storybook": "build-storybook",
-    "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN}"
+    "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-zero-on-changes"
   },
   "importSort": {
     ".js, .jsx, .ts, .tsx": {
