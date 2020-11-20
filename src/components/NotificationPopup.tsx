@@ -38,7 +38,7 @@ const NotificationPopup: React.FC<NotificationPopupProps> = ({
   );
 };
 
-const styles: StyleRulesCallback<Theme, {}> = (theme: Theme) => ({
+const styles: StyleRulesCallback<Theme, any> = (theme: Theme) => ({
   paperWrapper: {
     display: "flex",
     flexDirection: "column",

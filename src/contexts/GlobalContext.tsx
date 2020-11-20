@@ -1,6 +1,6 @@
 import React from "react";
 
-export type GlobalState = {};
+export type GlobalState = Record<string, unknown>; // no state needed yet
 
 export type GlobalContextType = {
   state: GlobalState;

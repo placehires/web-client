@@ -33,7 +33,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 
   return (
     <>
-      {!completeProfile && <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />}
+      {isCurrentUser && !completeProfile && <CompleteProfile info={applicant} />}
       <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
       <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
       <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
