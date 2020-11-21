@@ -3,46 +3,50 @@ workflows:
   main:
     jobs:
       - lint_and_build
+      - hold:
+          type: approval
+          requires:
+            - lint_and_build
 jobs:
   lint_and_build:
     docker:
       - image: circleci/node:14.15.1
     steps:
-      # code checkout
-      - checkout
-      # get cached modules, install, and restore cache
-      - restore_cache:
-          keys:
-            - v1-dependencies-{{ checksum "package-lock.json" }}
-            - v1-dependencies-
-      - run: npm install
-      - save_cache:
-          key: v1-dependencies-{{ checksum "package-lock.json" }}
-          paths:
-            - node_modules
-      # lint and commit
-      - run: npm run lint
-      - run: git config --global user.email "minh.hoang1297@gmail.com"
-      - run: git config --global user.name "Hoang Nguyen"
-      - run: '(git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :'
-      # run tests
-      - run: npm test
-      # store test results for fast view in circleci
-      - store_test_results:
-          path: test-results
-      - store_artifacts:
-          path: test-results
-      # get cache, build and restore cache
-      - restore_cache:
-          keys:
-            - v1-gatsby-cache-
-      - run: npm run build
-      - save_cache:
-          key: v1-gatsby-cache-{{ epoch }}
-          paths:
-            - .cache
-            - public
-      # run visual tests with chromatic
-      - run: npm run chromatic
+#      # code checkout
+#      - checkout
+#      # get cached modules, install, and restore cache
+#      - restore_cache:
+#          keys:
+#            - v1-dependencies-{{ checksum "package-lock.json" }}
+#            - v1-dependencies-
+#      - run: npm install
+#      - save_cache:
+#          key: v1-dependencies-{{ checksum "package-lock.json" }}
+#          paths:
+#            - node_modules
+#      # lint and commit
+#      - run: npm run lint
+#      - run: git config --global user.email "minh.hoang1297@gmail.com"
+#      - run: git config --global user.name "Hoang Nguyen"
+#      - run: '(git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :'
+#      # run tests
+#      - run: npm test
+#      # store test results for fast view in circleci
+#      - store_test_results:
+#          path: test-results
+#      - store_artifacts:
+#          path: test-results
+#      # get cache, build and restore cache
+#      - restore_cache:
+#          keys:
+#            - v1-gatsby-cache-
+#      - run: npm run build
+#      - save_cache:
+#          key: v1-gatsby-cache-{{ epoch }}
+#          paths:
+#            - .cache
+#            - public
+#      # run visual tests with chromatic
+#      - run: npm run chromatic
       # send a request to build in netlify staging
-      - run: curl -X POST -d '{}' "https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+1234"
+      - run: curl -X POST -d '{}' "https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}:${CIRCLE_WORKFLOW_JOB_ID}"
