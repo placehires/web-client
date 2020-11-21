@@ -45,4 +45,4 @@ jobs:
       # run visual tests with chromatic
       - run: npm run chromatic
       # send a request to build in netlify staging
-      - run: curl -X POST -d {} https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=triggered+by+circleci
+      - run: curl -X POST -d '{}' "https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+1234"
