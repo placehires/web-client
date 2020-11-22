@@ -13,9 +13,11 @@ type InfoSectionProps = {
   header?: string | React.ReactNode;
   headerBorderWidth?: number;
   middleHeader?: boolean;
-  buttonText?: string;
-  to?: string;
-  externalLink?: boolean;
+  buttons?: Array<{
+    buttonText: string;
+    to?: string;
+    externalLink?: "new-window" | "same-window";
+  }>;
 };
 
 const InfoSection: React.FC<InfoSectionProps> = ({
@@ -25,9 +27,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   header,
   headerBorderWidth = 96,
   middleHeader,
-  buttonText,
-  externalLink,
-  to
+  buttons,
 }) => {
   const classes = useStyles({ headerBorderWidth, header, minHeight });
 
@@ -51,24 +51,27 @@ const InfoSection: React.FC<InfoSectionProps> = ({
           </>
         ))}
       <Typography className={classes.content}>{children}</Typography>
-      {buttonText && (
+      {buttons && (
         <div className={classes.actionButton}>
-          <Button
-            {...(externalLink
-              ? {
-                  component: "a",
-                  href: to
-                }
-              : {
-                  component: Link,
-                  to
-                })}
-            variant="contained"
-            color="primary"
-            size="large"
-          >
-            {buttonText}
-          </Button>
+          {buttons.map(({ buttonText, to, externalLink }) => (
+            <Button
+              {...(externalLink
+                ? {
+                    component: "a",
+                    href: to,
+                    target: externalLink === "new-window" && "_blank"
+                  }
+                : {
+                    component: Link,
+                    to
+                  })}
+              variant="contained"
+              color="primary"
+              size="large"
+            >
+              {buttonText}
+            </Button>
+          ))}
         </div>
       )}
     </div>
@@ -88,7 +91,7 @@ const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) =>
   actionButton: {
     marginTop: theme.spacing(4),
     display: "flex",
-    justifyContent: "center"
+    justifyContent: "space-around"
   }
 }));
 

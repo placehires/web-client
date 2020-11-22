@@ -35,12 +35,11 @@ const ForRestaurants = () => {
           <>
             Never worry about finding the perfect candidate that fits anymore. With the Matchii
             Experience, recruitment no longer feels like a cost and time consuming procedure. Gone
-            are the days of waiting and interviewing individual candidates to see a match in skills
-            and expectations.
+            are the days of waiting and filtering through individual candidates for the right fit in skills and expectations.
             <br />
             <br />
             Our matching system helps you find the best talents according to your needs and goals at
-            the latest possible rate. While we only offer junior talents, we will continue to
+            the fastest possible rate. While we only offer junior talents, we will continue to
             diversify into more roles in the near future. All of this, starts with your support.
             <br />
             <br />

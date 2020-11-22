@@ -1,4 +1,6 @@
 version: 2.1
+orbs:
+  slack: circleci/slack@4.1.1
 workflows:
   main:
     jobs:
@@ -64,3 +66,8 @@ jobs:
       - image: circleci/node:14.15.1
     steps:
       - run: echo "Integration Testing will happen on this workflow"
+#  notify_slack_staging_deploy:
+#    docker:
+#      - image: 'cimg/base:stable'
+#      - steps:
+

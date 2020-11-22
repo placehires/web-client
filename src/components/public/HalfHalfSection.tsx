@@ -36,6 +36,7 @@ type HalfSectionProps = {
   buttonText?: string;
   to?: string;
   extraWidth?: boolean;
+  externalLink?: "new-window" | "same-window";
 };
 
 const HalfSection: React.FC<HalfSectionProps> = ({
@@ -45,6 +46,7 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   text,
   buttonText,
   to,
+  externalLink,
   extraWidth
 }) => {
   const classes = useStyles();
@@ -66,7 +68,21 @@ const HalfSection: React.FC<HalfSectionProps> = ({
         </Typography>
         {text && <Typography className={classes.halfSectionText}>{text}</Typography>}
         {buttonText && (
-          <Button component={Link} to={to} variant="contained" color="primary" size="large">
+          <Button
+            {...(externalLink
+              ? {
+                  component: "a",
+                  href: to,
+                  target: externalLink === "new-window" && "_blank"
+                }
+              : {
+                  component: Link,
+                  to
+                })}
+            variant="contained"
+            color="primary"
+            size="large"
+          >
             {buttonText}
           </Button>
         )}
@@ -108,7 +124,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   halfSectionText: {
     maxWidth: 428,
     textAlign: "center",
-    margin: theme.spacing(0, 4)
+    margin: theme.spacing(0, 4, 1)
   }
 }));
 

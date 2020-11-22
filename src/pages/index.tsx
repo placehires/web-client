@@ -113,10 +113,12 @@ const IndexPage = () => {
         potentially mitigating the time taken per application.
         <br />
         <br />
+        <em>
         Our first release will be in January 2021. Initially, Matchii will focus on junior positions
         that will require between 0 to up to 3 years of experience, and will aim to position
         students and recent graduates. However, in later versions we will be available for all
         positions and restaurant experience levels.
+        </em>
       </InfoSection>
       <BackgroundImage
         fluid={body2Image}
@@ -177,11 +179,7 @@ const IndexPage = () => {
           subtitle: "FOR RESTAURANTS",
           title: (
             <>
-              Low cost, high quality talent&nbsp;solution to{" "}
-              <Hidden smDown>
-                <br />
-              </Hidden>
-              recruitment
+              Quality talent that fits your&nbsp;work culture
             </>
           ),
           buttonText: "For Restaurants",
@@ -190,12 +188,11 @@ const IndexPage = () => {
         rightSectionProps={{
           image: applicantsImage,
           subtitle: "FOR STUDENTS",
-          title: <>Applications couldn't be done easier and faster with than Matchii</>,
+          title: <>Fast and Easy <br/>Applications</>,
           buttonText: "For Students",
           to: "/applicants"
         }}
       />
-      {/*<ContactUsSection />*/}
     </PublicLayout>
   );
 };
