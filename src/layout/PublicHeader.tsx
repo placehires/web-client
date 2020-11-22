@@ -82,18 +82,17 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
           </Grid>
           <Grid item className={classes.rightLinks}>
             {RIGHT_LINK.map((option) => (
-                <Link
-                  key={option.to}
-                  component={GLink}
-
-                  to={option.to}
-                  underline="none"
-                  color="inherit"
-                  variant="h6"
-                  className={classes.rightTextLink}
-                >
-                  {option.name}
-                </Link>
+              <Link
+                key={option.to}
+                component={GLink}
+                to={option.to}
+                underline="none"
+                color="inherit"
+                variant="h6"
+                className={classes.rightTextLink}
+              >
+                {option.name}
+              </Link>
             ))}
             <div className={classes.menuButton}>
               <Hamburger

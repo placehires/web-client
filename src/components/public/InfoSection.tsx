@@ -27,7 +27,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   header,
   headerBorderWidth = 96,
   middleHeader,
-  buttons,
+  buttons
 }) => {
   const classes = useStyles({ headerBorderWidth, header, minHeight });
 
