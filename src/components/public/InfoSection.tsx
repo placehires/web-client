@@ -53,8 +53,9 @@ const InfoSection: React.FC<InfoSectionProps> = ({
       <Typography className={classes.content}>{children}</Typography>
       {buttons && (
         <div className={classes.actionButton}>
-          {buttons.map(({ buttonText, to, externalLink }) => (
+          {buttons.map(({ buttonText, to, externalLink }, index) => (
             <Button
+              key={index}
               {...(externalLink
                 ? {
                     component: "a",
