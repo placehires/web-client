@@ -85,7 +85,6 @@ jobs:
           command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
       - slack/notify:
           event: fail
-          mentions: "@${CIRCLE_USERNAME}"
           template: basic_fail_1
   integration_testing:
     docker:
@@ -94,5 +93,4 @@ jobs:
       - run: echo "Integration Testing will happen on this workflow"
       - slack/notify:
           event: fail
-          mentions: "@${CIRCLE_USERNAME}"
           template: basic_fail_1
