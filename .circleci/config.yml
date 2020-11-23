@@ -12,55 +12,6 @@ workflows:
       - integration_testing:
           requires:
             - hold_for_deploy
-commands:
-  notify_slack_fail:
-    description: Notifying slack of failure
-    parameters:
-      text:
-        type: string
-      mentions:
-        type: string
-        default: ''
-      branch_pattern:
-        type: string
-        default: .+
-    steps:
-      - slack/notify:
-          branch_pattern: <<parameters.branch_pattern>>
-          event: fail
-          custom: |
-            {
-              "blocks": [
-                {
-                  "type": "section",
-                  "fields": [
-                    {
-                      "type": "mrkdwn",
-                      "text": <<parameters.text>>,
-                      "fields": [
-                        {
-                          "type": "mrkdwn",
-                          "text": "*Mentions*:\\n<<parameters.mentions>>}"
-                        }
-                      ],
-                    }
-                  ]
-                },
-                {
-                  "type": "actions",
-                  "elements": [
-                      {
-                        "type": "button",
-                        "text": {
-                          "type": "plain_text",
-                          "text": "View Pull Request"
-                        },
-                        "url": "${CIRCLE_PULL_REQUEST}"
-                      }
-                  ]
-                }
-              ]
-            }
 jobs:
   lint_build_test_locally:
     docker:
@@ -70,13 +21,11 @@ jobs:
       - run:
           name: Checking only 1 PR present
           command: |
-            echo $CIRCLE_PULL_REQUEST
-            echo $CIRCLE_PULL_REQUESTS
-            if [ "$CIRCLE_PULL_REQUEST" = "$CIRCLE_PULL_REQUESTS" ];
+            if [ "$CIRCLE_PULL_REQUEST" != "$CIRCLE_PULL_REQUESTS" ];
             then
-              echo "equal"
-            else
-              echo "not equal"
+              echo "There should be 1 PR with ${CIRCLE_BRANCH} is the source branch"
+              echo "Please remove on of ${$CIRCLE_PULL_REQUESTS}"
+              exit 1
             fi
       - restore_cache:
           keys:
@@ -92,9 +41,6 @@ jobs:
       - run:
           name: Linting sourcecode
           command: npm run lint
-      - notify_slack_fail:
-          text: "*Lint Failed!*. Please fix lint errors."
-          mentions: ${CIRCLE_USERNAME}
       - run:
           name: Commiting and pushing changes (if any)
           command: |
@@ -114,9 +60,6 @@ jobs:
             git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
             git push --set-upstream origin ${CIRCLE_BRANCH}
             fi
-      - notify_slack_fail:
-          text: "*Merge Failed!* - conflicts detected. Manual merge required."
-          mentions: ${CIRCLE_USERNAME}
       - run:
           name: Running local tests
           command: npm test
@@ -140,8 +83,16 @@ jobs:
       - run:
           name: Send request to build staging app in netlify
           command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
+      - slack/notify:
+          event: fail
+          mentions: "@${CIRCLE_USERNAME}"
+          template: basic_fail_1
   integration_testing:
     docker:
       - image: circleci/node:14.15.1
     steps:
       - run: echo "Integration Testing will happen on this workflow"
+      - slack/notify:
+          event: fail
+          mentions: "@${CIRCLE_USERNAME}"
+          template: basic_fail_1
