@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company, useUpdateCompanyMutation } from "../../../generated/graphqlTypes";
 import { isValidURL } from "../../../utils/utils";
-import ItemOperationDialog from "../../ItemOperationDialog";
+import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 
 type CompanyOverviewModalProps = {
   defaultValues: Company;

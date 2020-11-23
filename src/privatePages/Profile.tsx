@@ -16,17 +16,13 @@ interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
 }
 
 const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
-  if (!uid) {
-    navigate(`/app/${user.uid}`, { replace: true });
-    return <div />;
-  }
   const {
     data: applicantData,
     loading: applicantLoading,
     error: applicantError
   } = useApplicantQuery({
     variables: { id: uid },
-    skip: user.role !== APPLICANT_ROLE
+    skip: !uid || user.role !== APPLICANT_ROLE
   });
   const {
     data: recruiterData,
@@ -34,10 +30,15 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     error: recruiterError
   } = useRecruiterWithoutCompanyQuery({
     variables: { id: uid },
-    skip: user.role !== RECRUITER_ROLE
+    skip: !uid || user.role !== RECRUITER_ROLE
   });
   const loading = applicantLoading || recruiterLoading;
   const error = applicantError || recruiterError;
+
+  if (!uid) {
+    navigate(`/app/${user.uid}`, { replace: true });
+    return <div />;
+  }
 
   return (
     <PrivateLayout maxWidth="md" disableGuttersMobile>

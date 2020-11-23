@@ -25,7 +25,7 @@ type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 
 type InterviewCardProps = {
   application: Application;
-  setAtLeastOne: Function;
+  setAtLeastOne: (atLeastOne: boolean) => void;
   userRole: string;
 };
 

@@ -5,7 +5,7 @@ import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
 
 import { SKILL_MAPPING } from "../constants/general";
-import ItemOperationDialog from "./ItemOperationDialog";
+import ItemOperationDialog from "./dialog/ItemOperationDialog";
 
 type SkillsAddModalProps = {
   existingSkills: string[];

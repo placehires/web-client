@@ -13,6 +13,7 @@ type PrivateLayoutProps = {
   disableGutters?: boolean;
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
+  disableHorizontalGuttersMobile?: boolean;
   maxWidth?: "md" | "lg"; // default "lg"
 };
 
@@ -20,10 +21,11 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   children,
   disableGutters,
   disableGuttersMobile,
+  disableHorizontalGuttersMobile,
   fullHeight,
-  maxWidth = "lg"
+  maxWidth = "md"
 }) => {
-  const classes = useStyles({ disableGuttersMobile });
+  const classes = useStyles({ disableGuttersMobile, disableHorizontalGuttersMobile });
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
@@ -57,6 +59,10 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
     [theme.breakpoints.down("xs")]: {
       ...(props.disableGuttersMobile && {
         padding: 0
+      }),
+      ...(props.disableHorizontalGuttersMobile && {
+        paddingLeft: 0,
+        paddingRight: 0
       })
     }
   }),

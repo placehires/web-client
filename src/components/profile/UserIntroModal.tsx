@@ -8,8 +8,8 @@ import {
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
-import DialogSaveDeleteActions from "../DialogSaveDeleteActions";
-import DialogTitleWithClose from "../DialogTitleWithClose";
+import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
+import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
 import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {
