@@ -67,6 +67,17 @@ jobs:
       - image: circleci/node:14.15.1
     steps:
       - checkout
+      - run:
+          name: Checking only 1 PR present
+          command: |
+            echo $CIRCLE_PULL_REQUEST
+            echo $CIRCLE_PULL_REQUESTS
+            if [ "$CIRCLE_PULL_REQUEST" = "$CIRCLE_PULL_REQUESTS" ];
+            then
+              echo "equal"
+            else
+              echo "not equal"
+            fi
       - restore_cache:
           keys:
             - v1-dependencies-{{ checksum "package-lock.json" }}
