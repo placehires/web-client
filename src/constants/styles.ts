@@ -6,7 +6,7 @@ export const TOOLBAR_HEIGHT = 64;
 
 export const EMAIL_BAR_HEIGHT = 45.4;
 
-export const LAYOUT_PADDING = 3;
+export const LAYOUT_PADDING = 3; // do not change
 
 export const BOX_BACKGROUND_COLOR = "#ededed";
 

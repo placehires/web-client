@@ -2,7 +2,7 @@ import { Button, Card, CardContent, CardHeader, Theme, Typography } from "@mater
 import { makeStyles } from "@material-ui/core/styles";
 import React from "react";
 
-import CircularProgressWithLabel from "../CircularProgressWithLabel";
+import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 
 interface MatchingQuestionnaireProps {
   value: number;
