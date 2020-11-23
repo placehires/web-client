@@ -117,7 +117,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
             <BackgroundImage
-              alt={`Matchii ${props.pageTitleOnBackground} Hero Image`}
+              alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
               fluid={props.fluidImage}
               loading="eager"
               contentClassName={classes.backgroundContent}

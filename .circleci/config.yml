@@ -12,6 +12,55 @@ workflows:
       - integration_testing:
           requires:
             - hold_for_deploy
+commands:
+  notify_slack_fail:
+    description: Notifying slack of failure
+    parameters:
+      text:
+        type: string
+      mentions:
+        type: string
+        default: ''
+      branch_pattern:
+        type: string
+        default: .+
+    steps:
+      - slack/notify:
+          branch_pattern: <<parameters.branch_pattern>>
+          event: fail
+          custom: |
+            {
+              "blocks": [
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": <<parameters.text>>,
+                      "fields": [
+                        {
+                          "type": "mrkdwn",
+                          "text": "*Mentions*:\\n<<parameters.mentions>>}"
+                        }
+                      ],
+                    }
+                  ]
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                      {
+                        "type": "button",
+                        "text": {
+                          "type": "plain_text",
+                          "text": "View Pull Request"
+                        },
+                        "url": "${CIRCLE_PULL_REQUEST}"
+                      }
+                  ]
+                }
+              ]
+            }
 jobs:
   lint_build_test_locally:
     docker:
@@ -32,12 +81,31 @@ jobs:
       - run:
           name: Linting sourcecode
           command: npm run lint
+      - notify_slack_fail:
+          text: "*Lint Failed!*. Please fix lint errors."
+          mentions: ${CIRCLE_USERNAME}
       - run:
           name: Commiting and pushing changes (if any)
           command: |
             git config --global user.email "minh.hoang1297@gmail.com"
             git config --global user.name "Hoang Nguyen"
             (git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :
+      - run:
+          name: Merging target branch into current branch
+          command: |
+            if [[ -n ${CIRCLE_PR_NUMBER} ]]
+            then
+            curl -L "https://github.com/stedolan/jq/releases/download/jq-1.6/jq-osx64" -o jq
+            chmod +x jq
+            target_branch=$(
+              curl https://api.github.com/repos/matchii-dev/web-client/pulls/${CIRCLE_PR_NUMBER} --header "Authorization: token $GITHUB_TOKEN" | ./jq '.base.ref' | tr -d '"'
+            )
+            git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
+            git push --set-upstream origin ${CIRCLE_BRANCH}
+            fi
+      - notify_slack_fail:
+          text: "*Merge Failed!* - conflicts detected. Manual merge required."
+          mentions: ${CIRCLE_USERNAME}
       - run:
           name: Running local tests
           command: npm test
@@ -60,14 +128,9 @@ jobs:
           command: npm run chromatic
       - run:
           name: Send request to build staging app in netlify
-          command: curl -X POST -d '{}' "https://api.netlify.com/build_hooks/5fb7e0e5bbfbda00991f96f5?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
+          command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
   integration_testing:
     docker:
       - image: circleci/node:14.15.1
     steps:
       - run: echo "Integration Testing will happen on this workflow"
-#  notify_slack_staging_deploy:
-#    docker:
-#      - image: 'cimg/base:stable'
-#      - steps:
-
