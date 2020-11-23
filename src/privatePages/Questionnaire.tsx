@@ -1,10 +1,10 @@
-import { Button, Grid, LinearProgress, Typography } from "@material-ui/core";
+import { Box, Button, Grid, Typography } from "@material-ui/core";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@material-ui/icons";
-import { withStyles } from "@material-ui/styles";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useRef, useState } from "react";
 
 import BoxLayout from "../components/BoxLayout";
+import BorderLinearProgress from "../components/progress/BorderLinearProgress";
 import Question from "../components/questionnaire/Question";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -136,7 +136,9 @@ const QuestionnaireTopBar: React.FC<QuestionnaireTopBarProps> = ({ sectionNumber
 
   return (
     <BoxLayout>
-      <BorderLinearProgress color={"secondary"} variant="determinate" value={roundedProgress} />
+      <Box mb={2}>
+        <BorderLinearProgress color="secondary" variant="determinate" value={roundedProgress} />
+      </Box>
       <Typography variant="h4" align="center">
         Section {sectionNumber}
       </Typography>
@@ -146,20 +148,5 @@ const QuestionnaireTopBar: React.FC<QuestionnaireTopBarProps> = ({ sectionNumber
     </BoxLayout>
   );
 };
-
-const BorderLinearProgress = withStyles((theme) => ({
-  root: {
-    height: 10,
-    borderRadius: 7,
-    marginBottom: theme.spacing(2)
-  },
-  colorPrimary: {
-    backgroundColor: theme.palette.grey[theme.palette.type === "light" ? 200 : 700]
-  },
-  bar: {
-    borderRadius: 7,
-    backgroundColor: "primary"
-  }
-}))(LinearProgress);
 
 export default Questionnaire;

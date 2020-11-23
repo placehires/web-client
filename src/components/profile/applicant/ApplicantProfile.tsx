@@ -17,7 +17,7 @@ type ApplicantProfileProps = {
 
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const isCurrentUser = user.uid == uid;
-  const [completeProfileHidden, setCompleteProfileHidden] = useState(
+  const [completeProfile, setCompleteProfile] = useState(
     false
   ); /* TODO: state for hiding complete profile based on needs */
   const [updateSkills, { loading: loadingSkills }] = useUpdateApplicantSkillsMutation();
@@ -33,9 +33,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 
   return (
     <>
-      {completeProfileHidden ? null : (
-        <CompleteProfile info={applicant} isCurrentUser={isCurrentUser} />
-      )}
+      {isCurrentUser && !completeProfile && <CompleteProfile info={applicant} />}
       <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
       <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
       <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />

@@ -1,27 +1,20 @@
-import { Box, Hidden, Theme, Typography } from "@material-ui/core";
-import { Button, Container, Grid } from "@material-ui/core";
-import LinearProgress from "@material-ui/core/LinearProgress";
-import { makeStyles, withStyles } from "@material-ui/core/styles";
+import { Button, Grid, Hidden, Theme, Typography } from "@material-ui/core";
+import { makeStyles } from "@material-ui/core/styles";
+import useMediaQuery from "@material-ui/core/useMediaQuery";
 import DescriptionIcon from "@material-ui/icons/Description";
 import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
-import React, { useCallback, useState } from "react";
+import React, { useState } from "react";
 
-import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
-import HeaderWithActions from "../HeaderWithActions";
-import ThemeImage from "../ThemeImage";
-import AvatarIntro from "./AvatarIntro";
-import UserAboutModal from "./UserAboutModal";
-import UserIntroModal from "./UserIntroModal";
+import BorderLinearProgress from "../progress/BorderLinearProgress";
 
 interface CompleteProfileProps extends AuthInjectedProps {
   info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
-  isCurrentUser?: boolean;
 }
 
-const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, info }) => {
+const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, info }) => {
   const classes = useStyles();
   const [addProfilePicHidden, setAddProfilePicHidden] = useState(false);
   const [addJobDescriptionHidden, setJobDescriptionHidden] = useState(false);
@@ -40,7 +33,7 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
           icon={<PhotoLibraryIcon fontSize="large" />}
           title="Set a profile picture"
           description="Your photo will help recruiters recognize you"
-          button={<Button variant="outlined"> Upload a Picture </Button>}
+          buttonText="Upload a Picture"
         />
       )}
 
@@ -49,7 +42,7 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
           icon={<DescriptionIcon fontSize="large" />}
           title="Complete your Experience Record"
           description="Write about your experience working in Bar Burrito"
-          button={<Button variant="outlined"> Add job Description </Button>}
+          buttonText="Add job Description"
         />
       )}
     </BoxLayout>
@@ -59,19 +52,28 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, isCurrentUser, 
 type IncompleteSectionProps = {
   icon: React.ReactNode;
   description: string;
-  button?: React.ReactNode;
+  buttonText?: string;
+  buttonAction?: () => void;
   title: string;
 };
 
 const IncompleteSection: React.FC<IncompleteSectionProps> = ({
   icon,
   description,
-  button,
+  buttonText,
+  buttonAction = () => console.log("WA"),
   title
 }) => {
   const classes = useStyles();
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+
   return (
-    <Grid container className={classes.textWithIcon} alignItems="center">
+    <Grid
+      container
+      className={classes.textWithIcon}
+      alignItems="center"
+      {...(smDown && { onClick: buttonAction })}
+    >
       <Grid item>{icon}</Grid>
       <Grid item container direction="column">
         <Grid item>
@@ -80,29 +82,19 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
           </Typography>
         </Grid>
         <Grid>
-          <Hidden xsDown>
-            <Typography variant="subtitle2"> {description}</Typography>
-          </Hidden>
+          <Typography variant="subtitle2"> {description}</Typography>
         </Grid>
       </Grid>
-      <Grid item>{button}</Grid>
+      <Hidden smDown>
+        <Grid item>
+          <Button variant="outlined" onClick={buttonAction}>
+            {buttonText}
+          </Button>
+        </Grid>
+      </Hidden>
     </Grid>
   );
 };
-
-const BorderLinearProgress = withStyles((theme) => ({
-  root: {
-    height: 10,
-    borderRadius: 7
-  },
-  colorPrimary: {
-    backgroundColor: theme.palette.grey[theme.palette.type === "light" ? 200 : 700]
-  },
-  bar: {
-    borderRadius: 7,
-    backgroundColor: "primary"
-  }
-}))(LinearProgress);
 
 export const useStyles = makeStyles((theme: Theme) => ({
   subtitle: {
@@ -117,6 +109,9 @@ export const useStyles = makeStyles((theme: Theme) => ({
     whiteSpace: "nowrap",
     "& svg": {
       marginRight: theme.spacing(1)
+    },
+    [theme.breakpoints.down("sm")]: {
+      cursor: "pointer"
     }
   }
 }));

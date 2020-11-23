@@ -28,7 +28,7 @@ import ExtendedButton from "../ExtendedButton";
 type MatchCardProps = {
   application: Application;
   userRole: string;
-  callback?: Function;
+  callback?: () => void;
 };
 
 const MatchCard: React.FC<MatchCardProps> = ({

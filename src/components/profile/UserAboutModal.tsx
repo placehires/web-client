@@ -7,7 +7,7 @@ import {
   useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import ItemOperationDialog from "../ItemOperationDialog";
+import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {
   defaultValues: any;

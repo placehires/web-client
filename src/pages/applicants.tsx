@@ -36,11 +36,11 @@ const ForApplicants = () => {
         header="INNOVATING TO PROVIDE A BETTER JOB HUNTING EXPERIENCE"
         content={
           <>
-            Job searching can be a very time consuming process. Gone are the days of filtering every
-            post for a match in skills and experience. Matchii’s one application to all applicable
-            posting is the new way to go! Simply just fill out one dedicated questionnaire and
-            upload your resume. The rest is on us to do the dirty work that you no longer have to
-            worry about.
+            Job searching can be a very time consuming process. Gone are the days of filtering
+            through every post for a match in skills and experience. Matchii’s one application to
+            all applicable posting is the new way to go! Simply just fill out one dedicated
+            questionnaire and upload your resume. The rest is on us to do the dirty work that you no
+            longer have to worry about.
             <br />
             <br />
             Want to know how it works? Watch a sneak peak of the Matchii Experience below!
@@ -54,7 +54,7 @@ const ForApplicants = () => {
       <RecoveryPlansLink
         subtitle="LESS TIME ON APPLICATIONS"
         title="More time for you"
-        minHeight={400}
+        minHeight={375}
       />
       {/*<ContactUsSection userType="applicant" minHeight={325} />*/}
     </PublicLayout>

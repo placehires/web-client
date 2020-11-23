@@ -1,0 +1,251 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Storyshots Components/BoxLayout Box 1`] = `
+<div
+  className="MuiContainer-root makeStyles-container MuiContainer-maxWidthMd"
+>
+  <div
+    className="MuiPaper-root makeStyles-paper makeStyles-paper undefined MuiPaper-elevation5"
+  >
+    Hello there
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/ExtendedButton Background Color 1`] = `
+<button
+  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button makeStyles-button"
+  disabled={false}
+  onBlur={[Function]}
+  onDragLeave={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onKeyUp={[Function]}
+  onMouseDown={[Function]}
+  onMouseLeave={[Function]}
+  onMouseUp={[Function]}
+  onTouchEnd={[Function]}
+  onTouchMove={[Function]}
+  onTouchStart={[Function]}
+  tabIndex={0}
+  type="button"
+>
+  <span
+    className="MuiButton-label"
+  >
+    <div
+      className="makeStyles-contentWrapper makeStyles-contentWrapper"
+    >
+      Custom background color
+    </div>
+  </span>
+</button>
+`;
+
+exports[`Storyshots Components/ExtendedButton Hidden 1`] = `null`;
+
+exports[`Storyshots Components/ExtendedButton Loading 1`] = `
+<button
+  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button makeStyles-button MuiButton-containedPrimary MuiButton-disabled MuiButtonBase-disabled"
+  disabled={true}
+  onBlur={[Function]}
+  onDragLeave={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onKeyUp={[Function]}
+  onMouseDown={[Function]}
+  onMouseLeave={[Function]}
+  onMouseUp={[Function]}
+  onTouchEnd={[Function]}
+  onTouchMove={[Function]}
+  onTouchStart={[Function]}
+  tabIndex={-1}
+  type="button"
+>
+  <span
+    className="MuiButton-label"
+  >
+    <div
+      className="MuiCircularProgress-root makeStyles-spinner makeStyles-spinner MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
+      role="progressbar"
+      style={
+        Object {
+          "height": 26,
+          "width": 26,
+        }
+      }
+    >
+      <svg
+        className="MuiCircularProgress-svg"
+        viewBox="22 22 44 44"
+      >
+        <circle
+          className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
+          cx={44}
+          cy={44}
+          fill="none"
+          r={20.2}
+          strokeWidth={3.6}
+          style={Object {}}
+        />
+      </svg>
+    </div>
+    <div
+      className="makeStyles-contentWrapper makeStyles-contentWrapper"
+    >
+      Loading Button
+    </div>
+  </span>
+</button>
+`;
+
+exports[`Storyshots Components/ExtendedButton Loading With Background Color 1`] = `
+<button
+  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button makeStyles-button MuiButton-disabled MuiButtonBase-disabled"
+  disabled={true}
+  onBlur={[Function]}
+  onDragLeave={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onKeyUp={[Function]}
+  onMouseDown={[Function]}
+  onMouseLeave={[Function]}
+  onMouseUp={[Function]}
+  onTouchEnd={[Function]}
+  onTouchMove={[Function]}
+  onTouchStart={[Function]}
+  tabIndex={-1}
+  type="button"
+>
+  <span
+    className="MuiButton-label"
+  >
+    <div
+      className="MuiCircularProgress-root makeStyles-spinner makeStyles-spinner MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
+      role="progressbar"
+      style={
+        Object {
+          "height": 25,
+          "width": 25,
+        }
+      }
+    >
+      <svg
+        className="MuiCircularProgress-svg"
+        viewBox="22 22 44 44"
+      >
+        <circle
+          className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
+          cx={44}
+          cy={44}
+          fill="none"
+          r={20.2}
+          strokeWidth={3.6}
+          style={Object {}}
+        />
+      </svg>
+    </div>
+    <div
+      className="makeStyles-contentWrapper makeStyles-contentWrapper"
+    >
+      Loading weeeee
+    </div>
+  </span>
+</button>
+`;
+
+exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And Radius 1`] = `
+<div
+  className="MuiLinearProgress-root BorderLinearProgress-root BorderLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
+  role="progressbar"
+>
+  <div
+    className="MuiLinearProgress-bar BorderLinearProgress-bar BorderLinearProgress-bar MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
+    style={Object {}}
+  />
+  <div
+    className="MuiLinearProgress-bar BorderLinearProgress-bar BorderLinearProgress-bar MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
+    style={Object {}}
+  />
+</div>
+`;
+
+exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And Default Background Color 1`] = `
+<div
+  className="makeStyles-wrapper"
+>
+  <div
+    aria-valuenow={40}
+    className="MuiCircularProgress-root makeStyles-progress MuiCircularProgress-colorPrimary MuiCircularProgress-static"
+    role="progressbar"
+    style={
+      Object {
+        "height": 150,
+        "transform": "rotate(-90deg)",
+        "width": 150,
+      }
+    }
+  >
+    <svg
+      className="MuiCircularProgress-svg"
+      viewBox="22 22 44 44"
+    >
+      <circle
+        className="MuiCircularProgress-circle MuiCircularProgress-circleStatic"
+        cx={44}
+        cy={44}
+        fill="none"
+        r={18}
+        strokeWidth={8}
+        style={
+          Object {
+            "strokeDasharray": "113.097",
+            "strokeDashoffset": "67.858px",
+          }
+        }
+      />
+    </svg>
+  </div>
+  <div
+    className="makeStyles-label"
+  >
+    <div
+      className="MuiTypography-root MuiTypography-h6"
+    >
+      40%
+    </div>
+  </div>
+  <div
+    aria-valuenow={100}
+    className="MuiCircularProgress-root makeStyles-backgroundCircle makeStyles-backgroundCircle MuiCircularProgress-colorPrimary MuiCircularProgress-static"
+    role="progressbar"
+    style={
+      Object {
+        "height": 150,
+        "transform": "rotate(-90deg)",
+        "width": 150,
+      }
+    }
+  >
+    <svg
+      className="MuiCircularProgress-svg"
+      viewBox="22 22 44 44"
+    >
+      <circle
+        className="MuiCircularProgress-circle MuiCircularProgress-circleStatic"
+        cx={44}
+        cy={44}
+        fill="none"
+        r={18}
+        strokeWidth={8}
+        style={
+          Object {
+            "strokeDasharray": "113.097",
+            "strokeDashoffset": "0.000px",
+          }
+        }
+      />
+    </svg>
+  </div>
+</div>
+`;

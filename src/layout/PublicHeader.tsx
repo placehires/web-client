@@ -29,6 +29,8 @@ const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
 
 const OPTIONS = PUBLIC_LINKS.slice(1, -1);
 
+const RIGHT_LINK = PUBLIC_LINKS.slice(-1);
+
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
 type PublicHeaderProps = {
@@ -79,14 +81,19 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             ))}
           </Grid>
           <Grid item className={classes.rightLinks}>
-            <div className={classes.signInSignUp}>
-              <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-                Sign up
-              </Button>
-              <Button variant="contained" color="primary" component={GLink} to="/login">
-                Sign In
-              </Button>
-            </div>
+            {RIGHT_LINK.map((option) => (
+              <Link
+                key={option.to}
+                component={GLink}
+                to={option.to}
+                underline="none"
+                color="inherit"
+                variant="h6"
+                className={classes.rightTextLink}
+              >
+                {option.name}
+              </Link>
+            ))}
             <div className={classes.menuButton}>
               <Hamburger
                 toggled={open}
@@ -110,7 +117,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         {props.fluidImage ? (
           <div className={classes.backgroundWrapper}>
             <BackgroundImage
-              alt={`Matchii ${props.pageTitleOnBackground} Hero Image`}
+              alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
               fluid={props.fluidImage}
               loading="eager"
               contentClassName={classes.backgroundContent}
@@ -226,6 +233,9 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((them
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end"
+  },
+  rightTextLink: {
+    ...hideMobile(theme)
   },
   signInSignUp: {
     ...hideMobile(theme)

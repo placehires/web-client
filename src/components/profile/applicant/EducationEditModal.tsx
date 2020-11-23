@@ -8,7 +8,7 @@ import {
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterRemove } from "../../../utils/utils";
-import ItemOperationDialog from "../../ItemOperationDialog";
+import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm from "./EducationForm";
 
 interface EducationEditModalProps extends AuthInjectedProps {
