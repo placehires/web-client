@@ -6,7 +6,7 @@ import {
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterAdd } from "../../../utils/utils";
-import ItemOperationDialog from "../../ItemOperationDialog";
+import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
 const initialFormState = ({

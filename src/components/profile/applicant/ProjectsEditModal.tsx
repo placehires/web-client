@@ -8,7 +8,7 @@ import { ExecutionResult } from "graphql";
 import React, { useEffect, useState } from "react";
 
 import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
-import DialogSaveDeleteActions from "../../DialogSaveDeleteActions";
+import DialogSaveDeleteActions from "../../dialog/DialogSaveDeleteActions";
 
 type ProjectsEditModalProps = {
   defaultProjects: Project[];

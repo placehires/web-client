@@ -159,12 +159,10 @@ export const logVideoEvent = (
   const params = "currentTarget" in e ? e.currentTarget : e;
   const { title, duration, currentTime } = params;
   if (!title) return;
-  /* eslint-disable @typescript-eslint/camelcase */
   analytics.logEvent(VIDEO_EVENT_NAME, {
     video_event: eventName,
     video_title: title,
     video_duration: duration,
     video_position: currentTime
   });
-  /* eslint-enable @typescript-eslint/camelcase */
 };

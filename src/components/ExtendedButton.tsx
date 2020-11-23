@@ -5,13 +5,19 @@ import React from "react";
 
 import { customButtonColor } from "../constants/styles";
 
-type ExtendedButtonProps = {
+export type ExtendedButtonProps = {
   hidden?: boolean;
   loaderSize?: number;
   loading?: boolean;
-  backgroundColor?: string; // for contained variant
+  /**
+   * Custom background color for contained variant
+   */
+  backgroundColor?: string;
 };
 
+/**
+ * An extended Material UI button.
+ */
 const ExtendedButton = <C extends React.ElementType>({
   hidden,
   children,
@@ -28,8 +34,8 @@ const ExtendedButton = <C extends React.ElementType>({
   return (
     !hidden && (
       <Button disabled={loading} className={buttonClass} {...buttonProps}>
-        {loading && <CircularProgress size={loaderSize} />}
-        {!loading && children}
+        {loading && <CircularProgress size={loaderSize} className={classes.spinner} />}
+        <div className={classes.contentWrapper}>{children}</div>
       </Button>
     )
   );
@@ -41,6 +47,15 @@ const useStyles = makeStyles<Theme, Partial<ExtendedButtonProps>>(() => ({
     "& .MuiButton-label": {
       justifyContent: props.loading && "center"
     }
+  }),
+  contentWrapper: (props) => ({
+    opacity: props.loading ? 0 : 1
+  }),
+  spinner: (props) => ({
+    position: "absolute",
+    ...(props.backgroundColor && {
+      color: props.backgroundColor
+    })
   })
 }));
 

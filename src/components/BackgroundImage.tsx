@@ -4,9 +4,9 @@ import Img, { GatsbyImageProps } from "gatsby-image";
 import React from "react";
 
 interface BackgroundImageProps extends GatsbyImageProps {
-  className?: string | object;
+  className?: string;
   fullHeight?: boolean;
-  contentClassName?: string | object;
+  contentClassName?: string;
   children?: React.ReactNode;
 }
 

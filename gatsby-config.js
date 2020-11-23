@@ -1,7 +1,9 @@
+const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
 require("dotenv").config({
-  path: `.env.${process.env.NODE_ENV}`
+  path: `.env.${env}`
 });
 
+console.log(env);
 module.exports = {
   siteMetadata: {
     siteUrl: `https://matchii.io`,
@@ -71,8 +73,8 @@ module.exports = {
       resolve: `@sentry/gatsby`,
       options: {
         dsn: process.env.SENTRY_DSN,
-        environment: process.env.NODE_ENV,
-        ...(process.env.NODE_ENV === "production" && { release: process.env.npm_package_version })
+        environment: env,
+        ...(env === "production" && { release: process.env.npm_package_version })
       }
     },
     {
