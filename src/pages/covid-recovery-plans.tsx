@@ -72,7 +72,7 @@ const CovidRecoveryPlansPage = () => {
           subtitle: "SOCIAL MEDIA BOOST",
           title: <>Improve traction and sales</>,
           text:
-            "Improve traction and sales volume with a marketing boost. Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness.",
+            "Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness.",
           buttonText: "Restaurant form",
           to: "https://forms.gle/fm7a6UHgKPo4VT1q9",
           externalLink: "new-window"
@@ -80,7 +80,7 @@ const CovidRecoveryPlansPage = () => {
         rightSectionProps={{
           image: betterProspect,
           subtitle: "A BETTER PROSPECT",
-          title: <>Stand out more to your dream&nbsp;job</>,
+          title: <>Stand out more</>,
           text:
             "Developing and curating your resumes exemplifies not only effort but professionalism. Let us help by improving the content of your resume for key words to better match you to big restaurants.",
           buttonText: "Applicant Form",
