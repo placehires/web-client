@@ -17,4 +17,4 @@
     pretty = true
     checkExternal = true
     followSourceMaps = true
-    skipPatterns = ["public/sw.js", "https://fonts.googleapis.com", "https://forms.gle/F4ucZxkmpLbJ3qa59"]
+    skipPatterns = ["public/sw.js", "https://fonts.googleapis.com", "https://forms.gle/F4ucZxkmpLbJ3qa59", "https://forms.gle/fm7a6UHgKPo4VT1q9"]
