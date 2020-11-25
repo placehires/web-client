@@ -37,6 +37,7 @@ type HalfSectionProps = {
   to?: string;
   extraWidth?: boolean;
   externalLink?: "new-window" | "same-window";
+  imageStyle?: Record<string, unknown>;
 };
 
 const HalfSection: React.FC<HalfSectionProps> = ({
@@ -47,13 +48,15 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   buttonText,
   to,
   externalLink,
-  extraWidth
+  extraWidth,
+  imageStyle
 }) => {
   const classes = useStyles();
   return (
     <Grid item xs={12} md={6}>
       <BackgroundImage
         fluid={image}
+        imgStyle={imageStyle}
         className={classes.halfSectionImage}
         contentClassName={classes.halfSectionContent}
         style={{
