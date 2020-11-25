@@ -48,7 +48,7 @@ const Footer: React.FC = () => {
                   className={classes.logo}
                   alt=""
                 />
-                <Typography>A brighter tomorrow begins with you</Typography>
+                <Typography>A brighter tomorrow starts with you</Typography>
               </Grid>
             </Grid>
           </Grid>
