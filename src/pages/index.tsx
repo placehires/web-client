@@ -115,8 +115,8 @@ const IndexPage = () => {
         <br />
         <em>
           Our first release will be in January 2021. Initially, Matchii will focus on junior
-          positions that will require between 0 to up to 3 years of experience, and will aim to
-          position students and recent graduates. However, in later versions we will be available
+          positions that will require between 0 to up to 3 years of experience and will aim to
+          position students and recent graduates. However, in later versions, we will be available
           for all positions and restaurant experience levels.
         </em>
       </InfoSection>
@@ -177,7 +177,7 @@ const IndexPage = () => {
         leftSectionProps={{
           image: restaurantsImage,
           subtitle: "FOR RESTAURANTS",
-          title: <>Quality talent that fits your&nbsp;work culture</>,
+          title: <>Quality talents that fit your&nbsp;work culture</>,
           buttonText: "For Restaurants",
           to: "/restaurants"
         }}
