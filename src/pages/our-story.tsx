@@ -62,7 +62,7 @@ const OurStory = () => {
           />
         </Grid>
         <InfoSection subHeader="OUR IDEA" header="How Matchii was born" headerBorderWidth={112}>
-          Applying for jobs can be a very time consuming and taxiing process. After spending over 3
+          Applying for jobs can be a very time consuming and taxing process. After spending over 3
           months on applications and landing only a handful of interviews, I reflected on my job
           hunting experience. I questioned my abilities as a candidate and whether or not I was good
           enough for any role. How many applications have I made? Well, over 60 different
@@ -71,15 +71,15 @@ const OurStory = () => {
           other activities. I was frustrated by how monotonous the job application process was.
           While I had landed a few interviews and been happy about being close to securing a
           potential placement, I always came up short in the end. On top of my school
-          responsibilities, the job application process with all its empty promises, can be very
-          time consuming and rather inefficient in terms of the amount of time put in and the
-          eventual outcome being not as favorable. <br />
+          responsibilities, the job application process with all its empty promises can be very time
+          consuming and rather inefficient in terms of the amount of time put in and the eventual
+          outcome being not as favourable. <br />
           <br />
           While talking to fellow peers, we were discussing how demanding this process was and how
           it could affect your grades. It was annoying how we had to repeat the same process over
-          and over in each application. Also, how likely it was to miss out in potential
+          and over in each application. Also, how likely it was to miss out on potential
           opportunities if we did not vary our search words. <br />
-          <br />I went around my school asking people about it and how their job seeking experience
+          <br />I went around my school asking people about it and how their job-seeking experience
           was. Most people agreed that it was not enjoyable. We wanted a solution that would
           minimize the time spent to allow us to spend time on ourselves. That's how Matchii was
           born, a solution for job seekers by job seekers.
@@ -92,7 +92,7 @@ const OurStory = () => {
           Although this struggle is common in different fields for job seekers, we wanted to start
           with the hospitality industry because it’s an industry with high turnover and we believe
           we can start the change here. Also, it is an industry where hiring is usually through
-          referrals so we want to give a better chance for those job seekers who are new to the city
+          referrals so we want to give a better chance to those job seekers who are new to the city
           or just don’t know many people in the industry. Our goal is to offer our service in other
           industries in the upcoming years and help other job seekers like you make the most of your
           time. <br />
@@ -106,14 +106,14 @@ const OurStory = () => {
           employees are going through the same issue of a lack of culture fit but did they have a
           choice? To put into perspective, the root problem starts with applying to as many
           applications as possible and when 1 in however many applications was successful, the
-          applicant is blinded by desperation more than the prospect of long term placements. In the
+          applicant is blinded by desperation more than the prospect of long-term placements. In the
           end, it is the employers like yourselves who suffer from unmotivated employees but we as a
           company, wanted to bring a solution to this persistent problem. <br />
           <br />
-          Our goal is to create more long term connections with your potential employees. We wanted
+          Our goal is to create more long-term connections with your potential employees. We wanted
           to make your job recruitment as convenient and as efficient as possible. That’s why we
           have tackled into the many problems employers face to curate a platform that fits just for
-          you. A meaningful long term connection saves time and money required to consistently train
+          you. A meaningful long-term connection saves time and money required to consistently train
           new employees for your restaurant.
         </InfoSection>
       </div>

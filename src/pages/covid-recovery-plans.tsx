@@ -54,17 +54,18 @@ const CovidRecoveryPlansPage = () => {
         of us to redevelop our identities and make the best out of the worst situation.
         <br />
         <br />
-        From the restaurant front, we still wanted to still be able to help you. Although hiring may
-        not be your pertinent issue, there are other services that we still over that will
-        collectively help you to get over this current hump. In need of a quick sales boost but
-        don’t have the marketing tools to do so? Here at Matchii, we have partnered with various
-        marketing groups who are driven to help restaurants promote at times of need.
+        From the restaurant front, because hiring may not be your pertinent issue, we offer other
+        services that will collectively help you get over this current hump. In need of a quick
+        sales boost but don’t have the marketing tools to do so? Here at Matchii, we have partnered
+        with various marketing groups who are driven to help restaurants promote at times of need.
         <br />
         <br />
         From the student front, we are offering services to help you improve your resume to appeal
-        to more employers. We have partnered with HR specialists who have a wealth of experience
-        with resume structure and content who are more than experienced enough to help you stand out
-        to the restaurant of your dreams more. Connect with a Matchii Representative here.
+        to more employers. We have partnered with HR specialists with a wealth of experience in
+        resume structure and content to help you stand out to the restaurant of your dreams.
+        <br />
+        <br />
+        Connect with a Matchii Representative here
       </InfoSection>
       <HalfHalfSection
         leftSectionProps={{
@@ -72,7 +73,7 @@ const CovidRecoveryPlansPage = () => {
           subtitle: "SOCIAL MEDIA BOOST",
           title: <>Improve traction and sales</>,
           text:
-            "Improve traction and sales volume with a marketing boost. Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for a gain in brand awareness.",
+            "Take the first step by developing a social media presence. Let us help you with our marketing specialists to promote your restaurants to a wider target audience for gain in brand awareness.",
           buttonText: "Restaurant form",
           to: "https://forms.gle/fm7a6UHgKPo4VT1q9",
           externalLink: "new-window"
@@ -80,9 +81,9 @@ const CovidRecoveryPlansPage = () => {
         rightSectionProps={{
           image: betterProspect,
           subtitle: "A BETTER PROSPECT",
-          title: <>Stand out more to your dream&nbsp;job</>,
+          title: <>Stand out more</>,
           text:
-            "Developing and curating your resumes exemplifies not only effort but professionalism. Let us help by improving the content of your resume for key words to better match you to big restaurants.",
+            "Developing and curating your resumes exemplifies not only effort but professionalism. Let us help by improving the content of your resume for keywords to better match you to big restaurants.",
           buttonText: "Applicant Form",
           to: "https://forms.gle/F4ucZxkmpLbJ3qa59",
           externalLink: "new-window"
