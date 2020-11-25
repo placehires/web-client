@@ -192,7 +192,7 @@ const IndexPage = () => {
           ),
           buttonText: "For Students",
           to: "/applicants",
-          imageStyle:{objectPosition: 'center top'}
+          imageStyle: { objectPosition: "center top" }
         }}
       />
     </PublicLayout>

@@ -37,7 +37,7 @@ type HalfSectionProps = {
   to?: string;
   extraWidth?: boolean;
   externalLink?: "new-window" | "same-window";
-  imageStyle?: object
+  imageStyle?: Record<string, unknown>;
 };
 
 const HalfSection: React.FC<HalfSectionProps> = ({
