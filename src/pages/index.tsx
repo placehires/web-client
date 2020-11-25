@@ -128,7 +128,7 @@ const IndexPage = () => {
         alt="Why Choose Matchii"
       >
         <Container component="div" maxWidth="lg">
-          <Typography variant="subtitle1">TIME SAVING. COST EFFECTIVE. SATISFYING.</Typography>
+          <Typography variant="subtitle1">WHY CHOOSE US?</Typography>
           <div className={classes.body2HeaderWrapper}>
             <Typography
               variant="h3"
@@ -136,7 +136,7 @@ const IndexPage = () => {
               display="inline"
               className={classes.body2Header}
             >
-              Why choose us?
+              Benefits of Matchii Experience
             </Typography>
           </div>
           <Grid container spacing={3}>
@@ -191,7 +191,8 @@ const IndexPage = () => {
             </>
           ),
           buttonText: "For Students",
-          to: "/applicants"
+          to: "/applicants",
+          imageStyle:{objectPosition: 'center top'}
         }}
       />
     </PublicLayout>
