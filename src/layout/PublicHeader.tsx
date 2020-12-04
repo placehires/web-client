@@ -162,14 +162,14 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               </Link>
             ))}
           </List>
-          <div className={classes.mobileSignUpSignIn}>
-            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
-              Sign up
-            </Button>
-            <Button variant="contained" color="primary" component={GLink} to="/login">
-              Sign In
-            </Button>
-          </div>
+          {/*<div className={classes.mobileSignUpSignIn}>*/}
+          {/*  <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>*/}
+          {/*    Sign up*/}
+          {/*  </Button>*/}
+          {/*  <Button variant="contained" color="primary" component={GLink} to="/login">*/}
+          {/*    Sign In*/}
+          {/*  </Button>*/}
+          {/*</div>*/}
         </div>
       </Collapse>
     </div>

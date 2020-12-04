@@ -3,7 +3,7 @@
 #### Build status
 ###### Production
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d951aaed-b6dc-42ad-81cb-20408845ecd2/deploy-status)](https://app.netlify.com/sites/matchii/deploys)
-######Staging
+###### Staging
 [![Netlify Status](https://api.netlify.com/api/v1/badges/f1a338c1-feff-4422-9de0-0635597383b9/deploy-status)](https://app.netlify.com/sites/matchii-staging/deploys)
 
 ## Developing
