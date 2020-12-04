@@ -68,13 +68,13 @@ const OurStory = () => {
           minHeight={0}
         >
           As a job seeker, I was incredibly frustrated by how time consuming and monotonous the job
-          seeking process was. On average, I would spend about 40 minutes per application and at the
+          seeking process was. On average, I would spend about 40 minutes per application, and at the
           end of the process, it would amount to 10-20 hours. Those are the hours that could have
-          been spent on other activities. The most frustrating part of the process is not hearing
-          back from the employers. Having spent so much time on applications, I would have wanted to
-          land some interviews. While I had received a small portion of interviews, I needed to
-          anxiously wait over 2 weeks for a response. For the other applications, I had never heard
-          a response back.
+          been spent on other activities. However, the most frustrating part of the process is not
+          hearing back from the employers. Having spent so much time on applications, I would have
+          wanted to land some interviews. It was only two weeks later that I had heard back from one
+          of the employers while others had not even responded. Given the low success rate from my
+          applications, I had questioned my abilities as a candidate.
           <br />
           <br />
           The truth is, that problem does not only resonate with me, but with a lot of my fellow
@@ -89,12 +89,12 @@ const OurStory = () => {
           headerBorderWidth={112}
           minHeight={0}
         >
-          Matchii's vision is to target small to medium sized restaurants across the GTA. We did our
-          research and found out that the high turnover rate is most prominent among these
-          restaurants. Without dedicated HR teams, there is a dire issue for restaurants when
-          filtering for the ideal candidate. As this process continues, the long term costs become
-          very high. In the near future, we will integrate our services into other industries to
-          help more fellow job seekers, make the most of their time. <br />
+          Matchii's vision is to target small to medium sized restaurants across the GTA. Having
+          done our research, we found out that the high turnover rate is most prominent among these
+          restaurants. Without dedicated HR teams, filtering for the ideal candidates becomes
+          problematic. As the process continues, the long term costs of hiring become very high. In
+          the near future, we will integrate our services into other industries to help more fellow
+          job seekers, make the most of their time. <br />
           <br />
           Our end goal is to create more meaningful and lasting connections with the employees that
           you hire through Matchii. We strongly believe that the root of a great culture, starts
