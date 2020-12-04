@@ -4,7 +4,7 @@ import NotFoundComponent from "../components/NotFoundComponent";
 import PublicLayout from "../layout/PublicLayout";
 
 const NotFoundPage = () => (
-  <PublicLayout>
+  <PublicLayout noFooter>
     <NotFoundComponent />
   </PublicLayout>
 );
