@@ -36,7 +36,7 @@
     "@sentry/gatsby": "^5.27.0",
     "acorn": "^6.4.1",
     "apollo-upload-client": "^14.1.2",
-    "axios": "^0.19.2",
+    "axios": "^0.21.1",
     "classnames": "^2.2.6",
     "date-fns": "^2.16.1",
     "firebase": "^7.22.0",
