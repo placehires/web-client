@@ -12,6 +12,9 @@ module.exports = {
     author: `@hoang-nguyen`,
     lang: `en`
   },
+  flags: {
+    DEV_SSR: false
+  },
   plugins: [
     `gatsby-plugin-sitemap`,
     {
