@@ -42,6 +42,9 @@ jobs:
           name: Linting sourcecode
           command: npm run lint
       - run:
+          name: Optimizing images
+          command: npm run optimize
+      - run:
           name: Commiting and pushing changes (if any)
           command: |
             git config --global user.email "minh.hoang1297@gmail.com"
