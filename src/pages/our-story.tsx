@@ -61,60 +61,45 @@ const OurStory = () => {
             alt="Matchii Designer Mariana Marquez Avatar"
           />
         </Grid>
-        <InfoSection subHeader="OUR IDEA" header="How Matchii was born" headerBorderWidth={112}>
-          Applying for jobs can be a very time consuming and taxing process. After spending over 3
-          months on applications and landing only a handful of interviews, I reflected on my job
-          hunting experience. I questioned my abilities as a candidate and whether or not I was good
-          enough for any role. How many applications have I made? Well, over 60 different
-          applications and roughly spending 40 minutes on each application which amounts to an
-          estimated 40 hours just for applications. That is 40 hours that could have been spent on
-          other activities. I was frustrated by how monotonous the job application process was.
-          While I had landed a few interviews and been happy about being close to securing a
-          potential placement, I always came up short in the end. On top of my school
-          responsibilities, the job application process with all its empty promises can be very time
-          consuming and rather inefficient in terms of the amount of time put in and the eventual
-          outcome being not as favourable. <br />
+        <InfoSection
+          subHeader="OUR IDEA"
+          header="How Matchii was born"
+          headerBorderWidth={112}
+          minHeight={0}
+        >
+          As university students and future (and current) job seekers ourselves, we have experienced
+          first-hand how the process can be time-consuming, monotonous and overall not efficient for
+          our already-busy lives. On average, we would spend 40 minutes per application, amounting
+          close to 20 hours by the time we are done - time that could be spent to further our
+          knowledge, skill sets, or just simply to unwind (we all deserve breaks!).
           <br />
-          While talking to fellow peers, we were discussing how demanding this process was and how
-          it could affect your grades. It was annoying how we had to repeat the same process over
-          and over in each application. Also, how likely it was to miss out on potential
-          opportunities if we did not vary our search words. <br />
-          <br />I went around my school asking people about it and how their job-seeking experience
-          was. Most people agreed that it was not enjoyable. We wanted a solution that would
-          minimize the time spent to allow us to spend time on ourselves. That's how Matchii was
-          born, a solution for job seekers by job seekers.
+          <br />
+          The most frustrating part, though, is not hearing back from employers. It is anyone’s and
+          everyone’s goal to land interviews for jobs they have applied to, so not getting any
+          responses, whether it be good news or bad, is very discouraging, and makes us question our
+          abilities and values as candidates.
+          <br />
+          <br />
+          This is how Matchii is born - we want to redefine the job application process to make it
+          the most efficient and convenient, all the while maintaining candidates’ enthusiasm and
+          passion throughout the journey.
         </InfoSection>
         <InfoSection
           subHeader="INDUSTRY"
           header="Why the restaurant industry?"
           headerBorderWidth={112}
+          minHeight={0}
         >
-          Although this struggle is common in different fields for job seekers, we wanted to start
-          with the hospitality industry because it’s an industry with high turnover and we believe
-          we can start the change here. Also, it is an industry where hiring is usually through
-          referrals so we want to give a better chance to those job seekers who are new to the city
-          or just don’t know many people in the industry. Our goal is to offer our service in other
-          industries in the upcoming years and help other job seekers like you make the most of your
-          time. <br />
+          Matchii's vision is to target small to medium sized restaurants across the GTA. Having
+          done our research, we found out that the high turnover rate is most prominent among these
+          restaurants. Without dedicated HR teams, filtering for the ideal candidates becomes
+          problematic. As the process continues, the long term costs of hiring become very high. In
+          the near future, we will integrate our services into other industries to help more fellow
+          job seekers, make the most of their time. <br />
           <br />
-          While different industries also have similar struggles, we wanted to start with the
-          hospitality industry. Outside of the core reason that the industry has a high turnover
-          rate, we also have a deep connection with peers who have experienced the rough end of
-          their job experience. A friend of mine had been in and out of his work through an
-          externship program. While he was fortunate to have secured a lot of these placements, a
-          key problem that he had highlighted was a lack of culture fit. In many ways, a lot of
-          employees are going through the same issue of a lack of culture fit but did they have a
-          choice? To put into perspective, the root problem starts with applying to as many
-          applications as possible and when 1 in however many applications was successful, the
-          applicant is blinded by desperation more than the prospect of long-term placements. In the
-          end, it is the employers like yourselves who suffer from unmotivated employees but we as a
-          company, wanted to bring a solution to this persistent problem. <br />
-          <br />
-          Our goal is to create more long-term connections with your potential employees. We wanted
-          to make your job recruitment as convenient and as efficient as possible. That’s why we
-          have tackled into the many problems employers face to curate a platform that fits just for
-          you. A meaningful long-term connection saves time and money required to consistently train
-          new employees for your restaurant.
+          Our end goal is to create more meaningful and lasting connections with the employees that
+          you hire through Matchii. We strongly believe that the root of a great culture, starts
+          with an efficient recruitment process. Let us help you with that step.
         </InfoSection>
       </div>
     </PublicLayout>
