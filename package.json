@@ -1,28 +1,23 @@
 {
   "name": "matchii",
+  "version": "0.1.0",
   "private": true,
   "description": "A platform that helps connect applicants with business owners and companies, who are seeking new professionals.",
-  "version": "0.1.0",
   "author": "Hoang Nguyen <me@hoangbn.com>",
   "scripts": {
     "build": "gatsby build",
-    "develop": "gatsby develop",
-    "lint": "tsc --noEmit && eslint \"./src/**/*.{js,jsx,ts,tsx}\" --quiet --fix",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "generate": "graphql-codegen",
-    "test": "jest",
-    "storybook": "start-storybook -p 6009",
     "build-storybook": "build-storybook",
-    "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-once-uploaded"
-  },
-  "importSort": {
-    ".js, .jsx, .ts, .tsx": {
-      "style": "module",
-      "parser": "typescript"
-    }
+    "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-once-uploaded",
+    "clean": "gatsby clean",
+    "develop": "gatsby develop",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "generate": "graphql-codegen",
+    "lint": "tsc --noEmit && eslint \"./src/**/*.{js,jsx,ts,tsx}\" --quiet --fix",
+    "optimize": "node scripts/optimize-images.js",
+    "serve": "gatsby serve",
+    "start": "npm run develop",
+    "storybook": "start-storybook -p 6009",
+    "test": "jest"
   },
   "dependencies": {
     "@apollo/client": "^3.2.5",
@@ -107,6 +102,8 @@
     "babel-plugin-import": "^1.13.0",
     "babel-preset-gatsby": "^0.4.12",
     "babel-preset-react-app": "^10.0.0",
+    "boxen": "^4.2.0",
+    "chalk": "^2.4.2",
     "chromatic": "^5.4.0",
     "core-js": "^3.7.0",
     "eslint": "^7.13.0",
@@ -114,8 +111,17 @@
     "eslint-plugin-prettier": "^3.1.4",
     "eslint-plugin-react": "^7.21.5",
     "eslint-plugin-react-hooks": "^4.2.0",
+    "filesize": "^6.1.0",
     "gatsby-plugin-svgr": "^2.0.2",
+    "globby": "^10.0.2",
     "identity-obj-proxy": "^3.0.0",
+    "imagemin": "^7.0.1",
+    "imagemin-gifsicle": "^6.0.1",
+    "imagemin-jpegtran": "^6.0.0",
+    "imagemin-keep-folder": "^5.3.2",
+    "imagemin-optipng": "^7.1.0",
+    "imagemin-pngquant": "^8.0.0",
+    "imagemin-svgo": "^7.1.0",
     "import-sort-style-module": "^6.0.0",
     "jest": "^26.6.3",
     "netlify-plugin-checklinks": "^4.1.1",
@@ -123,8 +129,15 @@
     "prettier": "^2.0.5",
     "react-is": "^16.13.1",
     "react-test-renderer": "^16.14.0",
+    "table": "^5.4.6",
     "ts-jest": "^26.4.4",
     "typescript": "^4.0.5",
     "typestyle": "^1.5.1"
+  },
+  "importSort": {
+    ".js, .jsx, .ts, .tsx": {
+      "style": "module",
+      "parser": "typescript"
+    }
   }
 }
