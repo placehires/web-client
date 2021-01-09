@@ -115,7 +115,7 @@ const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername }) => {
 
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
-      <a target="_blank" href={`https://www.linkedin.com/in/${linkedInUsername}/`}>
+      <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/in/${linkedInUsername}/`}>
         <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} alt={alt} />
       </a>
     </Grid>

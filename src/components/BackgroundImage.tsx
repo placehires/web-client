@@ -3,12 +3,12 @@ import classNames from "classnames";
 import Img, { GatsbyImageProps } from "gatsby-image";
 import React from "react";
 
-interface BackgroundImageProps extends GatsbyImageProps {
+type BackgroundImageProps = GatsbyImageProps & {
   className?: string;
   fullHeight?: boolean;
   contentClassName?: string;
   children?: React.ReactNode;
-}
+};
 
 const BackgroundImage: React.FC<BackgroundImageProps> = ({
   className,
