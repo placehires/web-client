@@ -14,7 +14,6 @@ import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
-import { ZenObservable } from "zen-observable-ts";
 
 import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
 import { getUserToken, logout } from "../services/authService";
