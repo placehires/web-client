@@ -1,11 +1,10 @@
-import { Button, Grid, Typography } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
-import { Link as GLink, graphql, useStaticQuery } from "gatsby";
-import Img from "gatsby-image";
+import { graphql, useStaticQuery } from "gatsby";
+import GatsbyImage from "gatsby-image";
 import React from "react";
-
-import { LAYOUT_PADDING } from "../constants/styles";
+import Helmet from "react-helmet";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -20,60 +19,38 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
   return (
-    <Grid container className={classes.wrapper}>
-      <Grid item container xs={5}>
-        <Grid item>
-          <Typography variant="h2"> OOPS!</Typography>
-        </Grid>
-        <Grid item>
-          <Typography variant="h2" gutterBottom>
-            Page Not Found
-          </Typography>
-        </Grid>
-        <Grid item>
-          <Typography variant="h6" className={classes.text}>
-            The page you are looking for does not exist or has been removed.
-          </Typography>
-        </Grid>
-        <Grid item xs={12}>
-          <Button
-            component={GLink}
-            to="/"
-            variant="contained"
-            color="primary"
-            className={classes.button}
-          >
-            Go Home
-          </Button>
-        </Grid>
-      </Grid>
-      <Img fluid={fluidImage} loading="eager" className={classes.img} alt="Not Found Image" />
-    </Grid>
+    <>
+      <Helmet>
+        <style>{`body { overflow-y: hidden; }`}</style>
+      </Helmet>
+      <div className={classes.wrapper}>
+        <Typography variant="h1" className={classes.title}>
+          Page not found
+        </Typography>
+        <Typography align="center">
+          Oops! Something went wrong. <br /> Looks like the link is broken or the page has been
+          removed.
+        </Typography>
+        <div className={classes.img}>
+          <GatsbyImage fluid={fluidImage} loading="eager" />
+        </div>
+      </div>
+    </>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
-    height: "100%",
+    display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    position: "relative",
-    paddingLeft: theme.spacing(LAYOUT_PADDING)
+    marginTop: theme.spacing(4)
   },
-  button: {
-    marginTop: theme.spacing(3),
-    [theme.breakpoints.down("xs")]: {
-      fontSize: "0.8125rem"
-    }
+  title: {
+    fontWeight: 700
   },
   img: {
-    position: "absolute !important" as any,
-    top: 0,
-    right: 0,
-    bottom: 0,
-    width: "66%"
-  },
-  text: {
-    fontWeight: 400
+    width: 500
   }
 }));
 

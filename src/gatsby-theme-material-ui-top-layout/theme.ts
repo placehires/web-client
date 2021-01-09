@@ -25,12 +25,12 @@ let theme = createMuiTheme({
     h1: {
       ...headerFontFamily,
       fontSize: "3.75rem",
-      fontWeight: 500
+      fontWeight: 600
     },
     h2: {
       ...headerFontFamily,
       fontSize: "3rem",
-      fontWeight: 600
+      fontWeight: 700
     },
     h3: {
       ...headerFontFamily,
