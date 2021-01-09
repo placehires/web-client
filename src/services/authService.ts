@@ -74,7 +74,7 @@ export const getUserToken = (): Promise<string> => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       unsubscribe();
       if (user) resolve(user.getIdToken());
-      else resolve();
+      else resolve(null);
     }, reject);
   });
 };
