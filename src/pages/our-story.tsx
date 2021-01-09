@@ -67,21 +67,22 @@ const OurStory = () => {
           headerBorderWidth={112}
           minHeight={0}
         >
-          As a job seeker, I was incredibly frustrated by how time consuming and monotonous the job
-          seeking process was. On average, I would spend about 40 minutes per application, and at the
-          end of the process, it would amount to 10-20 hours. Those are the hours that could have
-          been spent on other activities. However, the most frustrating part of the process is not
-          hearing back from the employers. Having spent so much time on applications, I would have
-          wanted to land some interviews. It was only two weeks later that I had heard back from one
-          of the employers while others had not even responded. Given the low success rate from my
-          applications, I had questioned my abilities as a candidate.
+          As university students and future (and current) job seekers ourselves, we have experienced
+          first-hand how the process can be time-consuming, monotonous and overall not efficient for
+          our already-busy lives. On average, we would spend 40 minutes per application, amounting
+          close to 20 hours by the time we are done - time that could be spent to further our
+          knowledge, skill sets, or just simply to unwind (we all deserve breaks!).
           <br />
           <br />
-          The truth is, that problem does not only resonate with me, but with a lot of my fellow
-          peers as well. The anxiety from the job application process really takes a toll on mental
-          health and school grades. That's why the Matchii Experience was founded. We want to
-          redefine the job application process to make it quick yet convenient for the average job
-          seekers.
+          The most frustrating part, though, is not hearing back from employers. It is anyone’s and
+          everyone’s goal to land interviews for jobs they have applied to, so not getting any
+          responses, whether it be good news or bad, is very discouraging, and makes us question our
+          abilities and values as candidates.
+          <br />
+          <br />
+          This is how Matchii is born - we want to redefine the job application process to make it
+          the most efficient and convenient, all the while maintaining candidates’ enthusiasm and
+          passion throughout the journey.
         </InfoSection>
         <InfoSection
           subHeader="INDUSTRY"
