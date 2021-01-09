@@ -2,7 +2,7 @@ import { Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
-import {ReactComponent as NotFoundSvg} from "../assets/notFound.svg"
+import GatsbyImage from "gatsby-image";
 import React from "react";
 import Helmet from "react-helmet";
 
@@ -24,18 +24,15 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
         <style>{`body { overflow-y: hidden; }`}</style>
       </Helmet>
       <div className={classes.wrapper}>
-        <Typography variant="h1" className={classes.title}>Page not found</Typography>
-        <Typography align="center">
-          Oops! Something went wrong. <br/> Looks like the link is broken or the page has been removed.
+        <Typography variant="h1" className={classes.title}>
+          Page not found
         </Typography>
-        <div style={{
-          backgroundColor: 'lightpink',
-          resize: 'horizontal',
-          overflow: 'hidden',
-          width: '1000px',
-          height: 'auto',
-        }}>
-          <NotFoundSvg/>
+        <Typography align="center">
+          Oops! Something went wrong. <br /> Looks like the link is broken or the page has been
+          removed.
+        </Typography>
+        <div className={classes.img}>
+          <GatsbyImage fluid={fluidImage} loading="eager" />
         </div>
       </div>
     </>
@@ -53,9 +50,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     fontWeight: 700
   },
   img: {
-    height: 500
-  },
-
+    width: 500
+  }
 }));
 
 export default NotFoundComponent;

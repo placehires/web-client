@@ -183,14 +183,14 @@ const IndexPage = () => {
         }}
         rightSectionProps={{
           image: applicantsImage,
-          subtitle: "FOR STUDENTS",
+          subtitle: "FOR APPLICANTS",
           title: (
             <>
               Fast and Easy <br />
               Applications
             </>
           ),
-          buttonText: "For Students",
+          buttonText: "For Applicants",
           to: "/applicants",
           imageStyle: { objectPosition: "center top" }
         }}
