@@ -1,7 +1,6 @@
 version: 2.1
 
 backend:
-  name: git-gateway
   branch: feature/privacy-policy
   commit_messages:
     create: 'Create {{collection}} “{{slug}}”'
@@ -14,11 +13,13 @@ media_folder: static/uploads
 public_folder: /uploads
 
 collections:
-  - name: "privacy-policy"
-    label: "Privacy Policy"
-    folder: "src/markdown-pages/privacy-policy.md"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy"}
-      - {label: Title, name: title, widget: string}
-      - {label: "Body", name: "body", widget: "markdown"}
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "src/markdown-pages/privacy-policy.md"
+        label: "Privacy Policy"
+        name: "privacy-policy"
+        fields:
+          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
