@@ -11,12 +11,12 @@ type PrivacyPolicyTemplateProps = {
 
 export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ content }) => {
   return (
-    <PublicLayout seoTitle="Privacy Policy" bodyPadding>
+    <>
       <Typography variant="h2" component="h1" align="center" gutterBottom>
         Privacy Policy
       </Typography>
       <MDXRenderer>{content}</MDXRenderer>
-    </PublicLayout>
+    </>
   );
 };
 
@@ -25,7 +25,11 @@ type PrivacyPolicyProps = {
 };
 
 const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ data }) => {
-  return <PrivacyPolicyTemplate content={data.mdx.body} />;
+  return (
+    <PublicLayout seoTitle="Privacy Policy" bodyPadding>
+      <PrivacyPolicyTemplate content={data.mdx.body} />
+    </PublicLayout>
+  );
 };
 
 export const privacyPageQuery = graphql`
