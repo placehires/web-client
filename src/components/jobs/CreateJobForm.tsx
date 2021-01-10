@@ -8,10 +8,9 @@ import {
   TextField,
   Typography
 } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
-
 import { useCreateJobMutation } from "../../generated/graphqlTypes";
 import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";

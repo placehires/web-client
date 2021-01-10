@@ -1,6 +1,5 @@
 import {
   AppBar,
-  Button,
   Collapse,
   Container,
   Grid,
@@ -12,14 +11,13 @@ import {
   Toolbar,
   Typography
 } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ArrowForwardIos } from "@material-ui/icons";
 import { Link as GLink } from "gatsby";
 import { FluidObject } from "gatsby-image";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import Helmet from "react-helmet";
-
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";

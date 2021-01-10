@@ -1,9 +1,8 @@
 import { Grid } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
 import React from "react";
-
 import InfoSection from "../components/public/InfoSection";
 import MiddleHeader from "../components/public/MiddleHeader";
 import { noBackgroundWrapper } from "../constants/styles";

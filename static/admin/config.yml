@@ -1,0 +1,25 @@
+version: 2.1
+
+backend:
+  branch: feature/privacy-policy
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: '[skip ci] Upload “{{path}}”'
+    deleteMedia: '[skip ci] Delete “{{path}}”'
+
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "src/markdown-pages/privacy-policy.md"
+        label: "Privacy Policy"
+        name: "privacy-policy"
+        fields:
+          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }

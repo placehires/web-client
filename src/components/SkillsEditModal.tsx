@@ -3,7 +3,6 @@ import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useState } from "react";
-
 import ItemOperationDialog from "./dialog/ItemOperationDialog";
 
 type SkillsEditModalProps = {

@@ -1,18 +1,17 @@
 import { Router } from "@reach/router";
 import React from "react";
-
 import NotFoundComponent from "../components/NotFoundComponent";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import Application from "../privatePages/Applications";
-import Company from "../privatePages/Company";
-import CreateJob from "../privatePages/CreateJob";
-import Dashboard from "../privatePages/Dashboard";
-import Job from "../privatePages/Job";
-import Jobs from "../privatePages/Jobs";
-import Profile from "../privatePages/Profile";
-import Questionnaire from "../privatePages/Questionnaire";
-import UpcomingInterviews from "../privatePages/UpcomingInterviews";
+import Application from "../private-pages/Applications";
+import Company from "../private-pages/Company";
+import CreateJob from "../private-pages/CreateJob";
+import Dashboard from "../private-pages/Dashboard";
+import Job from "../private-pages/Job";
+import Jobs from "../private-pages/Jobs";
+import Profile from "../private-pages/Profile";
+import Questionnaire from "../private-pages/Questionnaire";
+import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 
 const App: React.FC<AuthInjectedProps> = () => {
   return (

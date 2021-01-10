@@ -2,7 +2,6 @@ import { Grid, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import React, { useState } from "react";
-
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company } from "../../../generated/graphqlTypes";
 import { validatedLink } from "../../../utils/utils";

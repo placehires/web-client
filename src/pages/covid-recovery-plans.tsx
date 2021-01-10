@@ -1,6 +1,5 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
-
 import HalfHalfSection from "../components/public/HalfHalfSection";
 import InfoSection from "../components/public/InfoSection";
 import PublicLayout from "../layout/PublicLayout";

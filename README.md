@@ -35,3 +35,12 @@ $ npm run storybook
 ```
 
 You can read the guide in the introduction.
+
+## CMS
+
+We're using Netlify CMS as our CMS: https://www.netlifycms.org/docs/intro/. Directories for CMS are:
+
+- `static/admin`
+- `src/cms`
+- `src/templates`
+- `src/markdown-pages`

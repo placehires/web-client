@@ -1,5 +1,4 @@
 import React from "react";
-
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Recruiter } from "../../../generated/graphqlTypes";
 import CompanyProfile from "../company/CompanyProfile";

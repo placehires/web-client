@@ -1,8 +1,7 @@
 import { makeStyles } from "@material-ui/core/styles";
-import { Link as GLink, graphql, useStaticQuery } from "gatsby";
+import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
-
 import { PRIVATE_HOME } from "../constants/general";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 

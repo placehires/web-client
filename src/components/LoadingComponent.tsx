@@ -1,8 +1,7 @@
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { useLocation } from "@reach/router";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
-
 import { EMAIL_BAR_HEIGHT, LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import { useUser } from "../hooks/authHooks";
 

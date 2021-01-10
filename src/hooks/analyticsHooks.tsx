@@ -1,6 +1,5 @@
 import throttle from "lodash/throttle";
-import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from "react";
-
+import { SyntheticEvent, useCallback, useMemo, useState } from "react";
 import { VIDEO_EVENT, VIDEO_PROGRESS_EVENTS } from "../constants/analytics";
 import { logVideoEvent } from "../utils/utils";
 
@@ -100,7 +99,7 @@ export const useVideoAnalytics = (videoTitle: string) => {
         });
       }
     }),
-    [videoStats]
+    [videoStats, videoTitle]
   );
 
   return videoEventProps as VideoEventProps;

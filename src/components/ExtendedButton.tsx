@@ -1,8 +1,7 @@
 import Button, { ButtonProps } from "@material-ui/core/Button";
 import CircularProgress from "@material-ui/core/CircularProgress";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
-
 import { customButtonColor } from "../constants/styles";
 
 export type ExtendedButtonProps = {
