@@ -20,4 +20,5 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy"}
+      - {label: Title, name: title, widget: string}
       - {label: "Body", name: "body", widget: "markdown"}
