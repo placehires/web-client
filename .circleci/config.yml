@@ -4,16 +4,16 @@ orbs:
 workflows:
   main:
     jobs:
-      - lint_build_test_locally
-      - hold_for_deploy:
-          type: approval
-          requires:
-            - lint_build_test_locally
-      - integration_testing:
-          requires:
-            - hold_for_deploy
+      - lint_build_test_deploy
+#      - hold_for_deploy:
+#          type: approval
+#          requires:
+#            - lint_build_test_locally
+#      - integration_testing:
+#          requires:
+#            - hold_for_deploy
 jobs:
-  lint_build_test_locally:
+  lint_build_test_deploy:
     docker:
       - image: circleci/node:14.15.1
     steps:
@@ -74,8 +74,8 @@ jobs:
           keys:
             - v2-gatsby-cache-
       - run:
-          name: Building
-          command: npm run build
+          name: Building with Netlify settings
+          command: npx netlify build
       - save_cache:
           key: v2-gatsby-cache-{{ epoch }}
           paths:
@@ -84,8 +84,11 @@ jobs:
           name: Uploading storybook to Chromatic and running visual tests
           command: npm run chromatic
       - run:
-          name: Send request to build staging preview app in netlify
-          command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
+          name: Deploying to staging
+          command: npx netlify deploy -p
+#      - run:
+#          name: Send request to build staging preview app in netlify
+#          command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
 #      - slack/notify:
 #          event: fail
 #          template: basic_fail_1
