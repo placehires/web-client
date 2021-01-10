@@ -17,4 +17,5 @@ CMS.init({
 // CMS.registerMediaLibrary(uploadcare)
 // CMS.registerMediaLibrary(cloudinary)
 
-CMS.registerPreviewTemplate("privacy-policy", PrivacyPolicyPreview);
+// currently has a bug with MDX renderer when preview
+// CMS.registerPreviewTemplate("privacy-policy", PrivacyPolicyPreview);

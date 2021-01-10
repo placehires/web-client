@@ -9,7 +9,7 @@ type PrivacyPolicyTemplateProps = {
   content: string;
 };
 
-export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ content }) => {
+export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ content = "" }) => {
   return (
     <>
       <Typography variant="h2" component="h1" align="center" gutterBottom>
