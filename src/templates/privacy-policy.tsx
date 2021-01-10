@@ -1,8 +1,6 @@
 import { Typography } from "@material-ui/core";
 import { graphql } from "gatsby";
-import { MDXRenderer } from "gatsby-plugin-mdx";
 import React from "react";
-
 import RenderMarkdown from "../cms/RenderMarkdown";
 import PublicLayout from "../layout/PublicLayout";
 

@@ -1,8 +1,7 @@
 import Grid from "@material-ui/core/Grid";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
-
 import { StatusCode } from "../../constants/general";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { applicantSignUp, login } from "../../services/authService";

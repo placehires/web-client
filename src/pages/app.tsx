@@ -1,6 +1,5 @@
 import { Router } from "@reach/router";
 import React from "react";
-
 import NotFoundComponent from "../components/NotFoundComponent";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";

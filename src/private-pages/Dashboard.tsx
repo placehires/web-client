@@ -1,6 +1,5 @@
 import { RouteComponentProps } from "@reach/router";
 import React from "react";
-
 import ApplicantDashboard from "../components/dashboard/ApplicantDashboard";
 import RecruiterDashboard from "../components/dashboard/RecruiterDashboard";
 import NotFoundComponent from "../components/NotFoundComponent";

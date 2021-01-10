@@ -1,6 +1,5 @@
 import { MDXRenderer } from "gatsby-plugin-mdx";
 import React from "react";
-
 import { CatchError } from "./CatchError";
 
 type RenderMarkdownProps = {

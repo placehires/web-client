@@ -1,10 +1,9 @@
 import { Container, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
 import Helmet from "react-helmet";
-
 import ExtendedButton from "../../components/ExtendedButton";
 import { useNoAuth } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";

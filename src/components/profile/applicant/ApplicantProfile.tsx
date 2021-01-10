@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { Applicant, useUpdateApplicantSkillsMutation } from "../../../generated/graphqlTypes";
 import SkillsSection from "../../SkillsSection";

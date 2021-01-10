@@ -1,6 +1,5 @@
 import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
-
 import { RECRUITER_ROLE } from "../../constants/general";
 import {
   useUpdateApplicantIntroMutation,

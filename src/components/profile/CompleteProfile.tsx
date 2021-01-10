@@ -4,7 +4,6 @@ import useMediaQuery from "@material-ui/core/useMediaQuery";
 import DescriptionIcon from "@material-ui/icons/Description";
 import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
 import React, { useState } from "react";
-
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";

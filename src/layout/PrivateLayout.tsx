@@ -1,8 +1,7 @@
 import Container from "@material-ui/core/Container";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import classNames from "classnames";
 import React from "react";
-
 import EmailVerificationBar from "../components/EmailVerificationBar";
 import { LAYOUT_PADDING } from "../constants/styles";
 import PrivateHeader from "./PrivateHeader";

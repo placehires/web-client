@@ -1,6 +1,5 @@
 import { Meta, Story } from "@storybook/react";
 import React from "react";
-
 import ExtendedButton from "../components/ExtendedButton";
 
 export default {

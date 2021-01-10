@@ -2,7 +2,6 @@ import Grid from "@material-ui/core/Grid";
 import Typography from "@material-ui/core/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
-
 import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 import { validatedLink } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";

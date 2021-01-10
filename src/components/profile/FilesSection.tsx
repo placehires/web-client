@@ -1,7 +1,6 @@
 import { Link, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";

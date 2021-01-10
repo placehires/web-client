@@ -1,10 +1,8 @@
 import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Link, graphql, useStaticQuery } from "gatsby";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { graphql, Link, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
-import { GatsbyLink } from "gatsby-theme-material-ui";
 import React from "react";
-
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 

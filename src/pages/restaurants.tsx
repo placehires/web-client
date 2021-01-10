@@ -1,6 +1,5 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
-
 import demo from "../assets/videos/restaurantsDemo.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import RecoveryPlansLink from "../components/public/RecoveryPlansLink";

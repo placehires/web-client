@@ -1,6 +1,5 @@
 import { Grid, TextField } from "@material-ui/core";
 import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
-
 import { Education } from "../../../generated/graphqlTypes";
 import { handleInputChangeWithName } from "../../../utils/utils";
 

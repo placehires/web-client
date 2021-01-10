@@ -1,8 +1,7 @@
 import { Container } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { FluidObject } from "gatsby-image";
 import React from "react";
-
 import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";
 import PublicHeader from "./PublicHeader";

@@ -1,6 +1,5 @@
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
-
 import ChooseAccount from "../../components/auth/ChooseAccount";
 
 const IMAGE_QUERY = graphql`

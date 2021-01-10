@@ -1,7 +1,6 @@
 import { AppBar, Button, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { StatusCode } from "../constants/general";
 import { EMAIL_BAR_HEIGHT } from "../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";

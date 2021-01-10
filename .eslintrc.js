@@ -36,6 +36,8 @@ module.exports = {
     "no-underscore-dangle": [1, { allow: ["_id"] }],
     "import/prefer-default-export": "off",
     "@typescript-eslint/no-use-before-define": "off",
-    "react/display-name": "warn"
+    "react/display-name": "warn",
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-explicit-any": "off"
   }
 };

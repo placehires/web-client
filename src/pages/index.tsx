@@ -1,9 +1,8 @@
-import { Container, Grid, Hidden, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Link, graphql, useStaticQuery } from "gatsby";
+import { Container, Grid, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { graphql, Link, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
 import React from "react";
-
 import BackgroundImage from "../components/BackgroundImage";
 import ExtendedButton from "../components/ExtendedButton";
 import HalfHalfSection from "../components/public/HalfHalfSection";
