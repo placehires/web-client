@@ -16,7 +16,7 @@ public_folder: /uploads
 collections:
   - name: "privacy-policy"
     label: "Privacy Policy"
-    folder: "src/markdown-pages/privacy-policy"
+    folder: "src/markdown-pages/privacy-policy.md"
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy"}
