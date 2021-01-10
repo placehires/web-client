@@ -1,7 +1,8 @@
-import { Container, Grid, Typography } from "@material-ui/core";
+import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { Theme, makeStyles } from "@material-ui/core/styles";
 import { Link, graphql, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
+import { GatsbyLink } from "gatsby-theme-material-ui";
 import React from "react";
 
 import BackgroundImage from "../components/BackgroundImage";
@@ -67,6 +68,17 @@ const Footer: React.FC = () => {
           <Grid item xs={12}>
             <Typography align="center" className={classes.copyright}>
               &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
+            </Typography>
+            <Typography variant="h3" color="inherit" align="center">
+              <MLink
+                component={Link}
+                to="/privacy-policy"
+                variant="body1"
+                underline="none"
+                color="inherit"
+              >
+                Privacy Policy
+              </MLink>
             </Typography>
           </Grid>
         </Grid>
