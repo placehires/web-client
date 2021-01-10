@@ -1,7 +1,4 @@
-import { Avatar, Box, Button, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
-import { Link as GLink, graphql, useStaticQuery } from "gatsby";
+import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 
 import ChooseAccount from "../../components/auth/ChooseAccount";

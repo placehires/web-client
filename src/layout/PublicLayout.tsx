@@ -3,11 +3,19 @@ import { Theme, makeStyles } from "@material-ui/core/styles";
 import { FluidObject } from "gatsby-image";
 import React from "react";
 
+import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";
 import PublicHeader from "./PublicHeader";
 import SEO from "./SEO";
 
-type PublicLayoutProps = {
+type StyleProps = {
+  // make max height of entire page the full screen height
+  fullHeight?: boolean;
+  // add top and bottom padding for body
+  bodyPadding?: boolean;
+};
+
+type PublicLayoutProps = StyleProps & {
   children: React.ReactNode;
   headerImage?: FluidObject;
   headerContent?: React.ReactNode;
@@ -16,8 +24,6 @@ type PublicLayoutProps = {
   seoTitle?: string;
   withoutSiteTitle?: boolean;
   noFooter?: boolean;
-  // max height of entire page is full screen height
-  fullHeight?: boolean;
 };
 
 const PublicLayout: React.FC<PublicLayoutProps> = ({
@@ -28,14 +34,19 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   seoTitle = headerPageTitle,
   withoutSiteTitle,
   noFooter,
-  fullHeight
+  headerColor,
+  ...styleProps
 }) => {
-  const classes = useStyles({ fullHeight });
+  const classes = useStyles(styleProps);
 
   return (
     <div className={classes.wrapper}>
       <SEO title={seoTitle} withoutSiteTitle={withoutSiteTitle} />
-      <PublicHeader fluidImage={headerImage} pageTitleOnBackground={headerPageTitle}>
+      <PublicHeader
+        fluidImage={headerImage}
+        pageTitleOnBackground={headerPageTitle}
+        color={headerColor}
+      >
         {headerContent}
       </PublicHeader>
       <Container component="div" maxWidth="lg" className={classes.body}>
@@ -46,7 +57,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Pick<PublicLayoutProps, "fullHeight">>((theme: Theme) => ({
+const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   wrapper: (props) => ({
     ...(props.fullHeight && {
       display: "flex",
@@ -61,6 +72,10 @@ const useStyles = makeStyles<Theme, Pick<PublicLayoutProps, "fullHeight">>((them
   body: (props) => ({
     ...(props.fullHeight && {
       flex: 1
+    }),
+    ...(props.bodyPadding && {
+      paddingTop: theme.spacing(LAYOUT_PADDING),
+      paddingBottom: theme.spacing(LAYOUT_PADDING)
     })
   })
 }));

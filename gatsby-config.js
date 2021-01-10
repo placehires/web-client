@@ -3,7 +3,6 @@ require("dotenv").config({
   path: `.env.${env}`
 });
 
-console.log(env);
 module.exports = {
   siteMetadata: {
     siteUrl: `https://matchii.io`,
@@ -13,7 +12,8 @@ module.exports = {
     lang: `en`
   },
   flags: {
-    DEV_SSR: false
+    DEV_SSR: false,
+    PRESERVE_WEBPACK_CACHE: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -55,13 +55,6 @@ module.exports = {
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        path: `${__dirname}/src/assets`
-      }
-    },
-    `gatsby-transformer-remark`,
-    {
       resolve: `gatsby-plugin-typescript`,
       options: {
         isTSX: true,
@@ -86,6 +79,48 @@ module.exports = {
         defaultSizes: "gzip"
       }
     },
-    `gatsby-plugin-svgr`
+    `gatsby-plugin-svgr`,
+    // source filesystem
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        path: `${__dirname}/src/assets`,
+        name: "assets"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/src/pages`,
+        name: "pages"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/src/markdown-pages`,
+        name: "markdown-pages"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/static/uploads`,
+        name: "uploads"
+      }
+    },
+    {
+      resolve: `gatsby-plugin-mdx`,
+      options: {
+        extensions: [`.md`, `.mdx`]
+      }
+    },
+    {
+      resolve: "gatsby-plugin-netlify-cms",
+      options: {
+        modulePath: `${__dirname}/src/cms/cms.ts`
+      }
+    },
+    `gatsby-plugin-netlify`
   ]
 };
