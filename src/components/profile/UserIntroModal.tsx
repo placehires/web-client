@@ -1,6 +1,5 @@
 import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
-
 import { APPLICANT_ROLE } from "../../constants/general";
 import {
   useUpdateApplicantIntroMutation,

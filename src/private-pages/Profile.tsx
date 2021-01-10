@@ -1,7 +1,6 @@
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import React from "react";
-
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";

@@ -1,14 +1,13 @@
 import { Button, Container, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { Link } from "gatsby";
 import React from "react";
-
 import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
-import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
+import { RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import { useRecruiterJobsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";

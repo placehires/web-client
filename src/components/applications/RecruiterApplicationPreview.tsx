@@ -1,5 +1,5 @@
 import { Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   Block,
@@ -8,7 +8,6 @@ import {
   Help
 } from "@material-ui/icons";
 import React, { useState } from "react";
-
 import { APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {

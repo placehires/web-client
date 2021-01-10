@@ -1,7 +1,6 @@
 import { DataProxy } from "@apollo/client";
 import { DocumentNode } from "graphql";
 import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent } from "react";
-
 import { VIDEO_EVENT_NAME } from "../constants/analytics";
 import { analytics } from "../services/firebaseService";
 import { alertError } from "../services/notificationService";
@@ -96,7 +95,8 @@ export const handleImagePreview = (
   maxSize = 5242880
 ) => {
   if (file.size > maxSize) {
-    return alertError("Please choose an image smaller than 5MB");
+    alertError("Please choose an image smaller than 5MB");
+    return;
   }
   setImage(file);
   const reader = new FileReader();
@@ -135,7 +135,7 @@ export const handleInputChangeWithName = <T>(
   setTargetObj: Dispatch<SetStateAction<T>>
 ) => {
   const { name, type } = e.target;
-  let value: any = e.target.value;
+  let value = e.target.value as any;
   if (type === "number") {
     if (value === "" && keyInObj(targetObj, name) && targetObj[name]) return;
     value = parseInt(value);

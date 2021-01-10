@@ -1,9 +1,8 @@
 import { Box, TextField } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import Autocomplete from "@material-ui/lab/Autocomplete";
 import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
-
 import { SKILL_MAPPING } from "../constants/general";
 import ItemOperationDialog from "./dialog/ItemOperationDialog";
 

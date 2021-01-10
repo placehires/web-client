@@ -1,7 +1,6 @@
 import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, recruiterSignUp } from "../../services/authService";

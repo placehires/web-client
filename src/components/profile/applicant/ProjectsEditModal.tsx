@@ -1,14 +1,9 @@
-import { IconButton, Theme } from "@material-ui/core";
+import { Theme } from "@material-ui/core";
 import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
 import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
-import DeleteIcon from "@material-ui/icons/Delete";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useState } from "react";
-
 import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
-import DialogSaveDeleteActions from "../../dialog/DialogSaveDeleteActions";
 
 type ProjectsEditModalProps = {
   defaultProjects: Project[];

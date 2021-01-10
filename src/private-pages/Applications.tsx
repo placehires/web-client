@@ -1,6 +1,5 @@
 import { RouteComponentProps } from "@reach/router";
 import React from "react";
-
 import ApplicantApplications from "../components/applications/ApplicantApplications";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APPLICANT_ROLE } from "../constants/general";

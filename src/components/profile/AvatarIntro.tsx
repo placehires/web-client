@@ -1,10 +1,9 @@
 import { Avatar, Button, Grid, IconButton, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
-
 import { useUpdateSeekingStatusMutation } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { handleImagePreview } from "../../utils/utils";
@@ -41,7 +40,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const handleClick = () => setAvatar && avatarInput.current.click();
 
   const handleSeekingClick = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = e.target.checked;
+    const { checked } = e.target;
     updateSeeking({ variables: { seeking: checked } }).then(() =>
       checked
         ? alertSuccess("You are now seeking for jobs!")

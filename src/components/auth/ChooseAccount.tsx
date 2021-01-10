@@ -1,8 +1,7 @@
 import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React from "react";
-
 import { useNoAuth } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 

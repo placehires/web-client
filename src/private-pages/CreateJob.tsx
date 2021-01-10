@@ -1,6 +1,5 @@
 import { RouteComponentProps } from "@reach/router";
 import React from "react";
-
 import CreateJobForm from "../components/jobs/CreateJobForm";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { RECRUITER_ROLE } from "../constants/general";

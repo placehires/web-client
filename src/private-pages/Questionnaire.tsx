@@ -2,7 +2,6 @@ import { Box, Button, Grid, Typography } from "@material-ui/core";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@material-ui/icons";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useRef, useState } from "react";
-
 import BoxLayout from "../components/BoxLayout";
 import BorderLinearProgress from "../components/progress/BorderLinearProgress";
 import Question from "../components/questionnaire/Question";
@@ -91,7 +90,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
         startQuestion + QUESTIONS_PER_SECTION
       )
     );
-  }, [sectionNumber]);
+  }, [sectionNumber, questions]);
 
   return (
     <PrivateLayout>

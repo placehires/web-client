@@ -1,9 +1,8 @@
-import { Button, Container, Grid, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
-import { Link, graphql, useStaticQuery } from "gatsby";
+import { Button, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import React from "react";
-
-import { TEXT_CAPITALIZE, noBackgroundWrapper } from "../../constants/styles";
+import { noBackgroundWrapper, TEXT_CAPITALIZE } from "../../constants/styles";
 
 type ContactUsSectionProps = {
   userType?: "applicant" | "recruiter";

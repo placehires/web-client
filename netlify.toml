@@ -8,6 +8,9 @@
   status = 200
 
 [[plugins]]
+  package = "netlify-plugin-gatsby-cache"
+
+[[plugins]]
   package = "netlify-plugin-checklinks"
   [plugins.inputs]
     entryPoints = [
