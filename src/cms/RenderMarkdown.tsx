@@ -4,12 +4,12 @@ import React from "react";
 import { CatchError } from "./CatchError";
 
 type RenderMarkdownProps = {
-  md: string;
+  children: string;
 };
 
-const RenderMarkdown: React.FC<RenderMarkdownProps> = ({ md = "" }) => (
+const RenderMarkdown: React.FC<RenderMarkdownProps> = ({ children = "" }) => (
   <CatchError>
-    <MDXRenderer>{md}</MDXRenderer>
+    <MDXRenderer>{children}</MDXRenderer>
   </CatchError>
 );
 

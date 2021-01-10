@@ -135,7 +135,7 @@ export const handleInputChangeWithName = <T>(
   setTargetObj: Dispatch<SetStateAction<T>>
 ) => {
   const { name, type } = e.target;
-  let value: any = e.target.value;
+  let { value } = e.target;
   if (type === "number") {
     if (value === "" && keyInObj(targetObj, name) && targetObj[name]) return;
     value = parseInt(value);

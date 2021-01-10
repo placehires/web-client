@@ -3,6 +3,7 @@ import { graphql } from "gatsby";
 import { MDXRenderer } from "gatsby-plugin-mdx";
 import React from "react";
 
+import RenderMarkdown from "../cms/RenderMarkdown";
 import PublicLayout from "../layout/PublicLayout";
 
 type PrivacyPolicyTemplateProps = {
@@ -15,7 +16,7 @@ export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ co
       <Typography variant="h2" component="h1" align="center" gutterBottom>
         Privacy Policy
       </Typography>
-      <MDXRenderer>{content}</MDXRenderer>
+      <RenderMarkdown>{content}</RenderMarkdown>
     </>
   );
 };

@@ -28,7 +28,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
   const handleCompanySizeChange = (
     e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
   ) => {
-    const value = e.target.value;
+    const { value } = e.target;
     let size = defaultValues.companySize;
     if (value) size = parseInt(value);
     setFormValues({ ...formValues, companySize: size });

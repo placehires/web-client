@@ -41,7 +41,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const handleClick = () => setAvatar && avatarInput.current.click();
 
   const handleSeekingClick = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = e.target.checked;
+    const { checked } = e.target;
     updateSeeking({ variables: { seeking: checked } }).then(() =>
       checked
         ? alertSuccess("You are now seeking for jobs!")
