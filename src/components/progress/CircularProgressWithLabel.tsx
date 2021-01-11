@@ -1,5 +1,5 @@
 import { CircularProgress, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery";
 import React from "react";
 

@@ -3,7 +3,6 @@ require("dotenv").config({
   path: `.env.${env}`
 });
 
-console.log(env);
 module.exports = {
   siteMetadata: {
     siteUrl: `https://matchii.io`,
@@ -11,6 +10,10 @@ module.exports = {
     description: `Matchii is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
+  },
+  flags: {
+    DEV_SSR: false,
+    PRESERVE_WEBPACK_CACHE: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -52,13 +55,6 @@ module.exports = {
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        path: `${__dirname}/src/assets`
-      }
-    },
-    `gatsby-transformer-remark`,
-    {
       resolve: `gatsby-plugin-typescript`,
       options: {
         isTSX: true,
@@ -83,6 +79,49 @@ module.exports = {
         defaultSizes: "gzip"
       }
     },
-    `gatsby-plugin-svgr`
+    `gatsby-plugin-svgr`,
+    // source filesystem
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        path: `${__dirname}/src/assets`,
+        name: "assets"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/src/pages`,
+        name: "pages"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/src/markdown-pages`,
+        name: "markdown-pages"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        path: `${__dirname}/static/uploads`,
+        name: "uploads"
+      }
+    },
+    {
+      resolve: `gatsby-plugin-mdx`,
+      options: {
+        extensions: [`.md`, `.mdx`]
+      }
+    },
+    {
+      resolve: "gatsby-plugin-netlify-cms",
+      options: {
+        manualInit: true,
+        modulePath: `${__dirname}/src/cms/cms.ts`
+      }
+    },
+    `gatsby-plugin-netlify`
   ]
 };

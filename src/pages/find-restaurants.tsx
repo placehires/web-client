@@ -9,10 +9,9 @@ import {
   TextField,
   Typography
 } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@material-ui/icons";
 import React from "react";
-
 import PreviewCard from "../components/PreviewCard";
 import PublicLayout from "../layout/PublicLayout";
 

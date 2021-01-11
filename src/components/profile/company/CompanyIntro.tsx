@@ -1,7 +1,4 @@
-import { Theme } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { Company } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 import AvatarIntro from "../AvatarIntro";

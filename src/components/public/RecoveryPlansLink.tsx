@@ -1,8 +1,7 @@
 import { Button, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import React from "react";
-
 import { noBackgroundWrapper } from "../../constants/styles";
 
 type RecoveryPlansLinkProps = {

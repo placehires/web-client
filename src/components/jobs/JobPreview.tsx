@@ -3,7 +3,6 @@ import Button from "@material-ui/core/Button";
 import Typography from "@material-ui/core/Typography";
 import { Link } from "gatsby";
 import React from "react";
-
 import { Job } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 

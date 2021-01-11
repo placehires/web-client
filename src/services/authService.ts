@@ -1,5 +1,4 @@
 import axios from "axios";
-
 import { closeWebsocket } from "../apollo/client";
 import { getProfileImageURL } from "../constants/general";
 import firebase, { analytics, auth, storageRef } from "./firebaseService";
@@ -74,7 +73,7 @@ export const getUserToken = (): Promise<string> => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       unsubscribe();
       if (user) resolve(user.getIdToken());
-      else resolve();
+      else resolve(null);
     }, reject);
   });
 };

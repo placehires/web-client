@@ -1,8 +1,7 @@
 import Dialog from "@material-ui/core/Dialog";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExecutionResult } from "graphql";
 import React, { useState } from "react";
-
 import { Project, UpdateApplicantProjectsMutation } from "../../../generated/graphqlTypes";
 
 type ProjectsAddModalProps = {

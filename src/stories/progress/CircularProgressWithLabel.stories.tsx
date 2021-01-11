@@ -1,6 +1,5 @@
 import { Meta, Story } from "@storybook/react";
 import React from "react";
-
 import CircularProgressWithLabel, {
   CircularProgressWithLabelProps
 } from "../../components/progress/CircularProgressWithLabel";

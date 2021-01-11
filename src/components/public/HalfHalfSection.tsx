@@ -1,9 +1,8 @@
 import { Button, Grid, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import { FluidObject } from "gatsby-image";
 import React from "react";
-
 import { FULL_SCREEN_WIDTH, LAYOUT_PADDING } from "../../constants/styles";
 import BackgroundImage from "../BackgroundImage";
 

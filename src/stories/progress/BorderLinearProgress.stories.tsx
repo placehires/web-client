@@ -1,6 +1,5 @@
 import { Meta, Story } from "@storybook/react";
 import React from "react";
-
 import BorderLinearProgress from "../../components/progress/BorderLinearProgress";
 
 export default {

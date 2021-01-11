@@ -1,8 +1,7 @@
 import { Container, Grid, Typography, useMediaQuery } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
-
 import defaultProfile from "../assets/defaultProfilePic.jpg";
 import BackgroundImage from "../components/BackgroundImage";
 import PublicHeader from "../layout/PublicHeader";

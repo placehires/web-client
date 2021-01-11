@@ -1,6 +1,5 @@
 import { Grid } from "@material-ui/core";
 import React, { useState } from "react";
-
 import { useUpdateApplicantResumeMutation } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";

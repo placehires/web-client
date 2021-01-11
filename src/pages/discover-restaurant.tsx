@@ -1,10 +1,8 @@
-import { Box, Button, Card, CardContent, CardMedia, Grid, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { Box, Button, Grid, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import CheckIcon from "@material-ui/icons/Check";
 import ClearIcon from "@material-ui/icons/Clear";
-import Rating from "@material-ui/lab/Rating";
 import React from "react";
-
 import PreviewCard from "../components/PreviewCard";
 import { LAYOUT_PADDING } from "../constants/styles";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
