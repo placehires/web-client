@@ -12,14 +12,13 @@ const pngquant = require("imagemin-pngquant");
 const svgo = require("imagemin-svgo");
 const jpegtran = require("imagemin-jpegtran");
 
-const ASSET_DIR = "src/assets";
+const ASSET_DIRS = ["src/assets", "static/uploads"];
 
 (async () => {
   const t0 = performance.now();
   const files = {};
-  const glob = `${ASSET_DIR}/**/*.{gif,jpg,jpeg,png,svg}`;
-  const paths = await globby(glob);
-
+  const globs = ASSET_DIRS.map((ASSET_DIR) => `${ASSET_DIR}/**/*.{gif,jpg,jpeg,png,svg}`);
+  const paths = await globby(globs);
   paths.map((path) => {
     const stats = fs.statSync(path);
 
@@ -30,7 +29,7 @@ const ASSET_DIR = "src/assets";
     return null;
   });
 
-  const optimizedFiles = await imagemin([glob], {
+  const optimizedFiles = await imagemin(globs, {
     plugins: [gifsicle(), optipng(), pngquant(), svgo(), jpegtran()]
   });
 
@@ -48,25 +47,40 @@ const ASSET_DIR = "src/assets";
     return files[filename].diff + total;
   }, 0);
 
-  const formattedData = Object.keys(files).map((filename) => {
-    return [
-      filename.replace(ASSET_DIR, ""),
-      red(filesize(files[filename].pre)),
-      green(filesize(files[filename].post)),
-      green.bold(filesize(files[filename].diff))
-    ];
-  });
-
-  const data = [[bold("File"), bold("Before"), bold("After"), bold("Reduction")], ...formattedData];
-
-  console.log(
-    table(data, {
-      border: getBorderCharacters(`norc`),
-      drawHorizontalLine: (index) => {
-        return index === 1;
+  ASSET_DIRS.forEach((ASSET_DIR) => {
+    const formattedData = Object.keys(files).reduce((prev, filename) => {
+      if (filename.startsWith(ASSET_DIR)) {
+        prev.push([
+          filename.replace(ASSET_DIR, ""),
+          red(filesize(files[filename].pre)),
+          green(filesize(files[filename].post)),
+          green.bold(filesize(files[filename].diff))
+        ]);
       }
-    })
-  );
+      return prev;
+    }, []);
+
+    const data = [
+      [bold("File"), bold("Before"), bold("After"), bold("Reduction")],
+      ...formattedData
+    ];
+    console.log(
+      boxen(bold(`Directory ${ASSET_DIR}:`), {
+        padding: {
+          left: 1,
+          right: 1
+        }
+      })
+    );
+    console.log(
+      table(data, {
+        border: getBorderCharacters(`norc`),
+        drawHorizontalLine: (index) => {
+          return index === 1;
+        }
+      })
+    );
+  });
 
   const t1 = performance.now();
   const secondsTaken = ((t1 - t0) / 1000).toFixed(0);
