@@ -1,6 +1,5 @@
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import ExtendedButton from "../ExtendedButton";
 
 type OauthButtonProps = {

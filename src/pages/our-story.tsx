@@ -1,9 +1,8 @@
 import { Grid } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import GatsbyImage from "gatsby-image";
 import React from "react";
-
 import InfoSection from "../components/public/InfoSection";
 import MiddleHeader from "../components/public/MiddleHeader";
 import { noBackgroundWrapper } from "../constants/styles";
@@ -47,18 +46,22 @@ const OurStory = () => {
           <AvatarItem
             fluid={imagesQueryResult.seb.childImageSharp.fluid}
             alt="Matchii CEO Sebastian Rosas Avatar"
+            linkedInUsername="sebastian-gustavo-rosas"
           />
           <AvatarItem
             fluid={imagesQueryResult.dylan.childImageSharp.fluid}
             alt="Matchii COO Dylan Koordi Avatar"
+            linkedInUsername="dylan-koordi-950576137"
           />
           <AvatarItem
             fluid={imagesQueryResult.hoang.childImageSharp.fluid}
             alt="Matchii CTO Hoang Nguyen Avatar"
+            linkedInUsername="hoangbn"
           />
           <AvatarItem
             fluid={imagesQueryResult.mariana.childImageSharp.fluid}
             alt="Matchii Designer Mariana Marquez Avatar"
+            linkedInUsername="mariana-marquez-fransi-763780118"
           />
         </Grid>
         <InfoSection
@@ -106,12 +109,14 @@ const OurStory = () => {
   );
 };
 
-const AvatarItem: React.FC<any> = ({ fluid, alt }) => {
+const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername }) => {
   const classes = useStyles();
 
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
-      <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} alt={alt} />
+      <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/in/${linkedInUsername}/`}>
+        <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} alt={alt} />
+      </a>
     </Grid>
   );
 };

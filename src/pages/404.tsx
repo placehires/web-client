@@ -1,5 +1,4 @@
 import React from "react";
-
 import NotFoundComponent from "../components/NotFoundComponent";
 import PublicLayout from "../layout/PublicLayout";
 

@@ -1,7 +1,6 @@
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
-
 import AuthUserContext, { AuthUser } from "../contexts/AuthUserContext";
 import { auth } from "../services/firebaseService";
 

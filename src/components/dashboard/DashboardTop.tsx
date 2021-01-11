@@ -1,8 +1,7 @@
 import { Avatar, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import React from "react";
-
 import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 

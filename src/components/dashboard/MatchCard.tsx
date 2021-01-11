@@ -1,5 +1,5 @@
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   Block,
@@ -10,7 +10,6 @@ import {
 } from "@material-ui/icons";
 import { Link } from "gatsby";
 import React from "react";
-
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {

@@ -1,10 +1,9 @@
 import { Avatar, Button, Container, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import React from "react";
-
 import JobApplications from "../components/applications/JobApplications";
 import BoxLayout from "../components/BoxLayout";
 import ExtendedButton from "../components/ExtendedButton";

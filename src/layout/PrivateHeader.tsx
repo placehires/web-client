@@ -26,7 +26,6 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
-
 import LoadingComponent from "../components/LoadingComponent";
 import { RECRUITER_ROLE } from "../constants/general";
 import {

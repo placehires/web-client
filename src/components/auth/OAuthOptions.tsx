@@ -1,7 +1,6 @@
 import { Box } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import { alertError } from "../../services/notificationService";
 import OauthButton from "./OauthButton";

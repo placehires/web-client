@@ -1,10 +1,9 @@
 import Container from "@material-ui/core/Container";
 import Grid from "@material-ui/core/Grid";
 import Paper from "@material-ui/core/Paper";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import { FluidObject } from "gatsby-image";
 import React from "react";
-
 import BackgroundImage from "../components/BackgroundImage";
 import PublicHeader from "./PublicHeader";
 import SEO from "./SEO";

@@ -1,7 +1,6 @@
 import { Grid, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
-
 import videoThumbnail from "../../assets/videoThumbnail.png";
 import { noBackgroundWrapper } from "../../constants/styles";
 import { VideoEventProps } from "../../hooks/analyticsHooks";

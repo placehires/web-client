@@ -1,7 +1,6 @@
 import { useLocation } from "@reach/router";
 import { navigate } from "gatsby";
 import { useContext, useEffect, useRef } from "react";
-
 import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
 import AuthUserContext from "../contexts/AuthUserContext";
 import { auth } from "../services/firebaseService";
@@ -10,6 +9,7 @@ export const useUser = () => useContext(AuthUserContext);
 
 export const useNoAuth = (redirectPath?: string) => {
   const location = useLocation() as any;
+
   useEffect(() => {
     const unsubscribe = auth.onIdTokenChanged((user) => {
       if (user) {
@@ -53,7 +53,7 @@ export const useEmailPasswordAutofillRef = (
     };
     updateForm();
     setTimeout(() => updateForm(), 300);
-  }, [formRef]);
+  }, [formRef, setEmail, setPassword]);
 
   return formRef;
 };

@@ -1,8 +1,6 @@
-import { Grid, Theme, Typography } from "@material-ui/core";
+import { Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useState } from "react";
-
 import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";

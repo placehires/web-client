@@ -1,5 +1,5 @@
 import { Avatar, Card, Hidden, IconButton, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   DateRange,
@@ -10,7 +10,6 @@ import {
 } from "@material-ui/icons";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useState } from "react";
-
 import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";

@@ -1,7 +1,6 @@
 import { Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
-
 import { headerBottomBorder } from "../../constants/styles";
 
 type MiddleHeaderProps = {

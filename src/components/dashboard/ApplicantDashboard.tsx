@@ -1,7 +1,6 @@
 import { Button, Grid, Hidden, Typography } from "@material-ui/core";
-import { Theme, makeStyles } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
