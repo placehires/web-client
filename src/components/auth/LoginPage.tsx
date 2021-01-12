@@ -17,14 +17,15 @@ const IMAGE_QUERY = graphql`
 `;
 
 type LoginPageProps = {
+  redirectLink?: string;
   business?: boolean;
 };
 
-const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
+const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
   const classes = useStyles({ business });
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
   const seoTitle = "Login as " + (business ? "Business" : "Applicant");
-  useNoAuth();
+  useNoAuth(redirectLink);
 
   return (
     <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>
