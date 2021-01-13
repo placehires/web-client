@@ -48,8 +48,6 @@ export const useEmailPasswordAutofillRef = (
       const password = formRef?.current.elements.namedItem("password")?.value;
       if (email) setEmail(email);
       if (password) setPassword(password);
-      console.log(email);
-      console.log(password);
     };
     updateForm();
     setTimeout(() => updateForm(), 300);

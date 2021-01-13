@@ -5,7 +5,6 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { useApplicantQuery, useRecruiterWithoutCompanyQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
@@ -21,7 +20,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     error: applicantError
   } = useApplicantQuery({
     variables: { id: uid },
-    skip: !uid || user.role !== APPLICANT_ROLE
+    skip: !uid
   });
   const {
     data: recruiterData,
@@ -29,7 +28,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     error: recruiterError
   } = useRecruiterWithoutCompanyQuery({
     variables: { id: uid },
-    skip: !uid || user.role !== RECRUITER_ROLE
+    skip: !uid
   });
   const loading = applicantLoading || recruiterLoading;
   const error = applicantError || recruiterError;
