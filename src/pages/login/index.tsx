@@ -12,7 +12,7 @@ const IMAGE_QUERY = graphql`
 `;
 
 const Login = () => {
-  const { redirectPath } = useLocation().state as any;
+  const { redirectPath } = useLocation().state as any || {};
 
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
 
