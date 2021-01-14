@@ -1,4 +1,10 @@
 # This file was generated based on "codegen.yml". Do not edit manually.
+"""Exposes a URL that specifies the behaviour of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behaviour of this scalar."""
+  url: String!
+) on SCALAR
+
 """An applicant user on the platform"""
 type Applicant {
   id: ID!
@@ -105,8 +111,10 @@ type Issue {
 """A job posting on the platform"""
 type Job {
   id: ID!
-  recruiterId: String!
+  recruiterId: ID!
+  companyId: ID!
   company: Company
+  active: Boolean
   position: String
   description: String
   location: String
@@ -164,11 +172,14 @@ type Mutation {
   """Update the profile details of a specific recruiter user"""
   updateRecruiter(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String): Recruiter
 
+  """Update verified status, only allowed by admins"""
+  verifyRecruiter(id: ID!): Recruiter
+
   """Create a new job"""
-  createJob(position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+  createJob(active: Boolean, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
 
   """Update the details of a specific job posting"""
-  updateJob(id: ID!, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
+  updateJob(id: ID!, active: Boolean, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
 
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification
@@ -198,6 +209,15 @@ type Mutation {
 
   """Mark issue as resolved"""
   resolveIssue(id: ID!): Issue
+
+  """Create Stripe checkout session. Returns a Stripe session id"""
+  createCheckoutSession(quantity: PositiveInt): ID!
+
+  """
+  Post-process successful checkout . Returns the customer stripe id of the session.
+        Note: this may update user's custom claims, so refresh firebase token!
+  """
+  processSuccessfulCheckoutSession(sessionId: ID): ID!
 }
 
 """A notification sent on the platform"""
@@ -233,15 +253,26 @@ type Query {
   """Get a specific applicant user of the platform"""
   applicant(id: ID!): Applicant
 
+  """
+  Get seeking applicants who pass "must have" requirements for a job (for admins)
+  """
+  qualifiedJobApplicants(jobId: ID!): [Applicant]
+
   """Get a specific company on the platform"""
   company(id: ID!): Company
 
   """Get a specific recruiter user on the platform"""
   recruiter(id: ID!): Recruiter
 
+  """Get unverified recruiters on the platform. Admin users allowed only."""
+  unverifiedRecruiters: [Recruiter]
+
   """Get a specific job posting"""
   job(id: ID!): Job
   recruiterJobs: [Job]
+
+  """Get all active jobs. Only admin users can do this."""
+  activeJobs: [Job]
 
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification]
@@ -272,6 +303,7 @@ type Query {
 """Recruiter user of the platform"""
 type Recruiter {
   id: ID!
+  verified: Boolean
   avatarURL: String
   backgroundURL: String
   firstName: String

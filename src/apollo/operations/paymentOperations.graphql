@@ -1,0 +1,7 @@
+mutation CreateCheckoutSession($quantity: PositiveInt) {
+    createCheckoutSession(quantity: $quantity)
+}
+
+mutation ProcessSuccessfulCheckoutSession($sessionId: ID!) {
+    processSuccessfulCheckoutSession(sessionId: $sessionId)
+}
