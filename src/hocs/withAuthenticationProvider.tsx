@@ -14,7 +14,7 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
       const unsubscribe = auth.onIdTokenChanged((user) => {
         setAuthUser((prev) => {
           if (user) {
-            user.getIdTokenResult(true).then(({ claims }) => {
+            user.getIdTokenResult(!prev).then(({ claims }) => {
               const { email, uid, emailVerified, displayName, photoURL } = user;
               setAuthUser({
                 email,

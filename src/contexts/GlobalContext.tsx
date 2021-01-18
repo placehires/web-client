@@ -1,6 +1,6 @@
 import { Stripe } from "@stripe/stripe-js";
-import React from "react";
 import { loadStripe } from "@stripe/stripe-js/pure";
+import React from "react";
 
 export type GlobalState = {
   stripePromise: Promise<Stripe | null>;
@@ -13,7 +13,7 @@ export type GlobalContextType = {
 
 export const initialGlobalState = {
   stripePromise: loadStripe(process.env.GATSBY_STRIPE_KEY)
-}
+};
 
 const GlobalContext: React.Context<GlobalContextType> = React.createContext(null);
 

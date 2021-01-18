@@ -5,7 +5,7 @@ import { navigate } from "gatsby";
 import React, { useState } from "react";
 import Helmet from "react-helmet";
 import ExtendedButton from "../../components/ExtendedButton";
-import { useNoAuth } from "../../hooks/authHooks";
+import { useAuthRedirect } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
 import { alertError, alertSuccess } from "../../services/notificationService";
@@ -15,7 +15,7 @@ const PersonalAuth = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [errorEmail, setErrorEmail] = useState(false);
-  useNoAuth();
+  useAuthRedirect();
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
