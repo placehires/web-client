@@ -1,5 +1,9 @@
-mutation CreateCheckoutSession($quantity: PositiveInt) {
-    createCheckoutSession(quantity: $quantity)
+mutation CreatePaymentCheckoutSession($quantity: PositiveInt) {
+    createPaymentCheckoutSession(quantity: $quantity)
+}
+
+mutation CreateSubscriptionCheckoutSession($priceId: String!) {
+    createSubscriptionCheckoutSession(priceId: $priceId)
 }
 
 mutation ProcessSuccessfulCheckoutSession($sessionId: ID!) {

@@ -210,8 +210,15 @@ type Mutation {
   """Mark issue as resolved"""
   resolveIssue(id: ID!): Issue
 
-  """Create Stripe checkout session. Returns a Stripe session id"""
-  createCheckoutSession(quantity: PositiveInt): ID!
+  """
+  Create Stripe direct payment checkout session. Returns a Stripe session id
+  """
+  createPaymentCheckoutSession(quantity: PositiveInt): ID!
+
+  """
+  Create Stripe subscription checkout session. Returns a Stripe session id
+  """
+  createSubscriptionCheckoutSession(priceId: String!): ID!
 
   """
   Post-process successful checkout . Returns the customer stripe id of the session.

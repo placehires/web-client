@@ -1,22 +1,24 @@
-import React,{ useEffect } from "react";
+import React, { useEffect } from "react";
 import {
-useCreateCheckoutSessionMutation,
-useProcessSuccessfulCheckoutSessionMutation
+  useCreatePaymentCheckoutSessionMutation,
+  useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlTypes";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
-import { alertInfo, alertSuccess } from "../../services/notificationService";
+import { auth } from "../../services/firebaseService";
+import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
+import { useUser } from "../../hooks/authHooks";
 
-type PreviewProps = {
-  handleClick: () => void;
-};
+type PreviewProps = {};
 
-const PreviewPage: React.FC<PreviewProps> = ({ handleClick }) => {
+const PreviewPage: React.FC<PreviewProps> = () => {
   const query = useQueryParams();
+  const user = useUser();
+  console.log(user)
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
 
-  const [createCheckoutSession] = useCreateCheckoutSessionMutation({
+  const [createCheckoutSession] = useCreatePaymentCheckoutSessionMutation({
     variables: {
       quantity: 1
     }
@@ -55,7 +57,7 @@ const PreviewPage: React.FC<PreviewProps> = ({ handleClick }) => {
           const stripe = await stripePromise;
           const { data } = await createCheckoutSession();
           const result = await stripe.redirectToCheckout({
-            sessionId: data.createCheckoutSession
+            sessionId: data.createPaymentCheckoutSession
           });
           if (result.error) {
             alertError(result.error.message);
