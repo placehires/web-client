@@ -48,13 +48,11 @@ const Articles = () => {
       headerImage={headerImage}
       headerPageTitle="Articles"
     >
-      <div className={classes.panelRow}>
-        <Typography variant="h4">Featured </Typography>
-      </div>
-      <Divider variant="middle" />
+      <Typography variant="h4" className={classes.panelRow}>Featured </Typography>
+      <Divider />
       <Grid container  className={classes.panel} spacing={3}>
         {ARTICLES.map(({ author, title, img, summary, date }) =>
-          <Grid item xs>
+          <Grid item xs={12} sm={6} md={4}>
             <NewsArticle imageSrc={img} title={title} author={author} date={date} summary={summary}/>
           </Grid>)}
       </Grid>
@@ -65,8 +63,7 @@ const Articles = () => {
 
 export default Articles;
 
-const useStyles = makeStyles((theme: Theme) =>
-  createStyles({
+const useStyles = makeStyles((theme: Theme) => ({
     root: {
       flexGrow: 1,
       marginTop: 20, 
@@ -74,10 +71,10 @@ const useStyles = makeStyles((theme: Theme) =>
       marginBottom: 20,
     },
     panelRow:{
-      margin:15,
+      margin: theme.spacing(3, 0, 2),
     },
     panel:{
-      padding: theme.spacing(3)
+      padding: theme.spacing(3, 0)
     }
   }),
 );

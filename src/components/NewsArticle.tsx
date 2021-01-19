@@ -57,13 +57,7 @@ const NewsArticle: React.FC<NewsArticleProps> = ({ imageSrc, summary, title, aut
 
 const useStyles = makeStyles({
   root: {
-    maxWidth: 345,
-    borderWidth: 0,
-    shadowColor: "rgba(0,0,0, 0.0)",
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0,
-    shadowRadius: 0,
-    elevation: 0
+    width: "100%",
   },
   title: {
     fontsize: 11
