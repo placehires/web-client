@@ -92,7 +92,10 @@ const errorLink = onError(({ graphQLErrors, networkError, response }) => {
       const { message, extensions, originalError } = err;
       if (extensions) {
         const { code } = extensions;
-        if (code == "UNAUTHENTICATED") logout();
+        if (code == "UNAUTHENTICATED") {
+          logout();
+          alertError("You are not logged in");
+        }
         else if (code == "FORBIDDEN") {
           if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
           else alertError("You are not authorized to perform that operation");
@@ -101,7 +104,6 @@ const errorLink = onError(({ graphQLErrors, networkError, response }) => {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);
         Sentry.captureException(originalError || err);
-        if (response) response.errors = undefined;
       }
     });
   }

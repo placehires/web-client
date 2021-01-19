@@ -15,7 +15,7 @@ const SubscriptionPage: React.FC<SubscriptionPageProps> = () => {
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
 
-  const [createCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation({
+  const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation({
     variables: {
       priceId: "price_1IALipGyLfuuK38wahPNhNj4"
     }
@@ -52,7 +52,7 @@ const SubscriptionPage: React.FC<SubscriptionPageProps> = () => {
         role="link"
         onClick={async () => {
           const stripe = await stripePromise;
-          const { data } = await createCheckoutSession();
+          const { data } = await createSubscriptionCheckoutSession();
           const result = await stripe.redirectToCheckout({
             sessionId: data.createSubscriptionCheckoutSession
           });
