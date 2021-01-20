@@ -7,7 +7,6 @@ import ThemeTopLayout from "gatsby-theme-material-ui-top-layout/src/components/t
 import React, { useMemo } from "react";
 import ReactNotification from "react-notifications-component";
 
-import withGlobalContextProvider from "../../hocs/withGlobalContextProvider";
 import * as Sentry from "@sentry/gatsby";
 
 const TopLayout = ({ children, theme }) => {
@@ -54,4 +53,4 @@ const useStyles = makeStyles({
   }
 });
 
-export default withGlobalContextProvider(TopLayout);
+export default TopLayout;

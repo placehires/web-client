@@ -7,6 +7,7 @@ import client from "../apollo/client";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
+import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
 import Application from "../private-pages/Applications";
 import DirectPayment from "../private-pages/checkout/DirectPayment";
 import Subscription from "../private-pages/checkout/Subscription";
@@ -43,4 +44,4 @@ const App: React.FC<AuthInjectedProps> = () => {
   );
 };
 
-export default withAuthenticationProvider(App);
+export default withGlobalContextProvider(withAuthenticationProvider(App));
