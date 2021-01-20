@@ -1,3 +1,4 @@
+import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
   useCreateSubscriptionCheckoutSessionMutation,
@@ -8,9 +9,9 @@ import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
 import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
 
-type SubscriptionPageProps = {};
+type SubscriptionProps = RouteComponentProps;
 
-const SubscriptionPage: React.FC<SubscriptionPageProps> = () => {
+const Subscription: React.FC<SubscriptionProps> = () => {
   const query = useQueryParams();
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
@@ -67,4 +68,4 @@ const SubscriptionPage: React.FC<SubscriptionPageProps> = () => {
   );
 };
 
-export default SubscriptionPage;
+export default Subscription;

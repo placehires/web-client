@@ -1,3 +1,4 @@
+import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
   useCreatePaymentCheckoutSessionMutation,
@@ -9,9 +10,9 @@ import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
 import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
 
-type PreviewProps = {};
+type DirectPaymentProps = RouteComponentProps;
 
-const PreviewPage: React.FC<PreviewProps> = () => {
+const DirectPayment: React.FC<DirectPaymentProps> = () => {
   const query = useQueryParams();
   const user = useUser();
   console.log(user);
@@ -70,4 +71,4 @@ const PreviewPage: React.FC<PreviewProps> = () => {
   );
 };
 
-export default PreviewPage;
+export default DirectPayment;
