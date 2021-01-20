@@ -17,5 +17,14 @@
       },
       "icons"
     ]],
-  "presets": ["babel-preset-gatsby"]
+  "presets": [
+    [
+      "babel-preset-gatsby",
+      {
+        "targets": {
+          "browsers": [">0.5%", "not dead"]
+        }
+      }
+    ]
+  ]
 }
