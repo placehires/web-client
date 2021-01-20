@@ -95,8 +95,7 @@ const errorLink = onError(({ graphQLErrors, networkError, response }) => {
         if (code == "UNAUTHENTICATED") {
           logout();
           alertError("You are not logged in");
-        }
-        else if (code == "FORBIDDEN") {
+        } else if (code == "FORBIDDEN") {
           if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
           else alertError("You are not authorized to perform that operation");
         }
