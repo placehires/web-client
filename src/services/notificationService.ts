@@ -78,7 +78,11 @@ export const alertError = debounce(
 );
 
 export const alertSuccess = (message: string) => {
-  createNotification({ type: "info", message, title: null });
+  createNotification({ type: "success", message, title: null });
+};
+
+export const alertInfo = (message: string, title?: string) => {
+  createNotification({ type: "info", message, title: title });
 };
 
 export const alertAction = (message: string) => {

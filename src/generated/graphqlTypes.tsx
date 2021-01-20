@@ -4,6 +4,8 @@ import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 export type Maybe<T> = T | null;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: string;
@@ -20,6 +22,7 @@ export type Scalars = {
   /** The `Upload` scalar type represents a file upload. */
   Upload: File;
 };
+
 
 /** An applicant user on the platform */
 export type Applicant = {
@@ -129,8 +132,10 @@ export type Issue = {
 export type Job = {
   __typename?: 'Job';
   id: Scalars['ID'];
-  recruiterId: Scalars['String'];
+  recruiterId: Scalars['ID'];
+  companyId: Scalars['ID'];
   company?: Maybe<Company>;
+  active?: Maybe<Scalars['Boolean']>;
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
@@ -163,6 +168,8 @@ export type Mutation = {
   updateCompany?: Maybe<Company>;
   /** Update the profile details of a specific recruiter user */
   updateRecruiter?: Maybe<Recruiter>;
+  /** Update verified status, only allowed by admins */
+  verifyRecruiter?: Maybe<Recruiter>;
   /** Create a new job */
   createJob?: Maybe<Job>;
   /** Update the details of a specific job posting */
@@ -185,6 +192,15 @@ export type Mutation = {
   createIssue?: Maybe<Issue>;
   /** Mark issue as resolved */
   resolveIssue?: Maybe<Issue>;
+  /** Create Stripe direct payment checkout session. Returns a Stripe session id */
+  createPaymentCheckoutSession: Scalars['ID'];
+  /** Create Stripe subscription checkout session. Returns a Stripe session id */
+  createSubscriptionCheckoutSession: Scalars['ID'];
+  /**
+   * Post-process successful checkout . Returns the customer stripe id of the session.
+   *       Note: this may update user's custom claims, so refresh firebase token!
+   */
+  processSuccessfulCheckoutSession: Scalars['ID'];
 };
 
 
@@ -265,7 +281,13 @@ export type MutationUpdateRecruiterArgs = {
 };
 
 
+export type MutationVerifyRecruiterArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type MutationCreateJobArgs = {
+  active?: Maybe<Scalars['Boolean']>;
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
@@ -279,6 +301,7 @@ export type MutationCreateJobArgs = {
 
 export type MutationUpdateJobArgs = {
   id: Scalars['ID'];
+  active?: Maybe<Scalars['Boolean']>;
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
@@ -335,6 +358,21 @@ export type MutationResolveIssueArgs = {
   id: Scalars['ID'];
 };
 
+
+export type MutationCreatePaymentCheckoutSessionArgs = {
+  quantity?: Maybe<Scalars['PositiveInt']>;
+};
+
+
+export type MutationCreateSubscriptionCheckoutSessionArgs = {
+  priceId: Scalars['String'];
+};
+
+
+export type MutationProcessSuccessfulCheckoutSessionArgs = {
+  sessionId?: Maybe<Scalars['ID']>;
+};
+
 /** A notification sent on the platform */
 export type Notification = {
   __typename?: 'Notification';
@@ -368,13 +406,19 @@ export type Query = {
   __typename?: 'Query';
   /** Get a specific applicant user of the platform */
   applicant?: Maybe<Applicant>;
+  /** Get seeking applicants who pass "must have" requirements for a job (for admins) */
+  qualifiedJobApplicants?: Maybe<Array<Maybe<Applicant>>>;
   /** Get a specific company on the platform */
   company?: Maybe<Company>;
   /** Get a specific recruiter user on the platform */
   recruiter?: Maybe<Recruiter>;
+  /** Get unverified recruiters on the platform. Admin users allowed only. */
+  unverifiedRecruiters?: Maybe<Array<Maybe<Recruiter>>>;
   /** Get a specific job posting */
   job?: Maybe<Job>;
   recruiterJobs?: Maybe<Array<Maybe<Job>>>;
+  /** Get all active jobs. Only admin users can do this. */
+  activeJobs?: Maybe<Array<Maybe<Job>>>;
   /** Get all notifications of the current user (limited at 20) */
   notifications?: Maybe<Array<Maybe<Notification>>>;
   /** Get a specific job application */
@@ -394,6 +438,11 @@ export type Query = {
 
 export type QueryApplicantArgs = {
   id: Scalars['ID'];
+};
+
+
+export type QueryQualifiedJobApplicantsArgs = {
+  jobId: Scalars['ID'];
 };
 
 
@@ -448,6 +497,7 @@ export type QueryIssuesArgs = {
 export type Recruiter = {
   __typename?: 'Recruiter';
   id: Scalars['ID'];
+  verified?: Maybe<Scalars['Boolean']>;
   avatarURL?: Maybe<Scalars['String']>;
   backgroundURL?: Maybe<Scalars['String']>;
   firstName?: Maybe<Scalars['String']>;
@@ -516,7 +566,7 @@ export type NotificationFieldsFragment = (
 
 export type JobFieldsFragment = (
   { __typename?: 'Job' }
-  & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience'>
+  & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience' | 'companyId'>
 );
 
 export type ApplicantQueryVariables = Exact<{
@@ -566,7 +616,7 @@ export type UpdateApplicantResumeMutation = (
 
 export type UpdateApplicantSkillsMutationVariables = Exact<{
   id: Scalars['ID'];
-  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>> | Maybe<Scalars['String']>>;
 }>;
 
 
@@ -673,7 +723,7 @@ export type UpdateSeekingStatusMutation = (
 
 export type UpdateApplicantProjectsMutationVariables = Exact<{
   id: Scalars['ID'];
-  projects?: Maybe<Array<Maybe<ProjectInput>>>;
+  projects?: Maybe<Array<Maybe<ProjectInput>> | Maybe<ProjectInput>>;
 }>;
 
 
@@ -699,7 +749,7 @@ export type ApplicantApplicationsQuery = (
     & Pick<Application, 'id' | 'status'>
     & { job?: Maybe<(
       { __typename?: 'Job' }
-      & Pick<Job, 'id' | 'recruiterId' | 'position' | 'location'>
+      & Pick<Job, 'id' | 'recruiterId' | 'position' | 'companyId'>
       & { company?: Maybe<(
         { __typename?: 'Company' }
         & Pick<Company, 'id' | 'name' | 'avatarURL'>
@@ -740,7 +790,7 @@ export type RecruiterApplicationsByStatusQuery = (
       & Pick<Applicant, 'id' | 'avatarURL' | 'firstName' | 'lastName'>
     )>, job?: Maybe<(
       { __typename?: 'Job' }
-      & Pick<Job, 'id' | 'position' | 'location' | 'recruiterId'>
+      & Pick<Job, 'id' | 'position' | 'location' | 'recruiterId' | 'companyId'>
     )> }
   )>>> }
 );
@@ -831,7 +881,7 @@ export type UpdateCompanyMutationVariables = Exact<{
   backgroundFile?: Maybe<Scalars['Upload']>;
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
-  locations?: Maybe<Array<Maybe<Scalars['String']>>>;
+  locations?: Maybe<Array<Maybe<Scalars['String']>> | Maybe<Scalars['String']>>;
   industry?: Maybe<Scalars['String']>;
   companySize?: Maybe<Scalars['Int']>;
   website?: Maybe<Scalars['URL']>;
@@ -881,8 +931,8 @@ export type CreateJobMutationVariables = Exact<{
   position?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
-  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
-  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>> | Maybe<Scalars['String']>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>> | Maybe<Scalars['String']>>;
   positionType?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
   yearsOfExperience?: Maybe<Scalars['Int']>;
@@ -945,6 +995,36 @@ export type SubscribeNotificationsSubscription = (
     { __typename?: 'Notification' }
     & NotificationFieldsFragment
   )> }
+);
+
+export type CreatePaymentCheckoutSessionMutationVariables = Exact<{
+  quantity?: Maybe<Scalars['PositiveInt']>;
+}>;
+
+
+export type CreatePaymentCheckoutSessionMutation = (
+  { __typename?: 'Mutation' }
+  & Pick<Mutation, 'createPaymentCheckoutSession'>
+);
+
+export type CreateSubscriptionCheckoutSessionMutationVariables = Exact<{
+  priceId: Scalars['String'];
+}>;
+
+
+export type CreateSubscriptionCheckoutSessionMutation = (
+  { __typename?: 'Mutation' }
+  & Pick<Mutation, 'createSubscriptionCheckoutSession'>
+);
+
+export type ProcessSuccessfulCheckoutSessionMutationVariables = Exact<{
+  sessionId: Scalars['ID'];
+}>;
+
+
+export type ProcessSuccessfulCheckoutSessionMutation = (
+  { __typename?: 'Mutation' }
+  & Pick<Mutation, 'processSuccessfulCheckoutSession'>
 );
 
 export type RecruiterWithCompanyQueryVariables = Exact<{
@@ -1090,6 +1170,7 @@ export const JobFieldsFragmentDoc = gql`
   positionType
   duration
   yearsOfExperience
+  companyId
 }
     `;
 export const ApplicantDocument = gql`
@@ -1116,7 +1197,7 @@ export const ApplicantDocument = gql`
  *   },
  * });
  */
-export function useApplicantQuery(baseOptions?: Apollo.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
+export function useApplicantQuery(baseOptions: Apollo.QueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
         return Apollo.useQuery<ApplicantQuery, ApplicantQueryVariables>(ApplicantDocument, baseOptions);
       }
 export function useApplicantLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ApplicantQuery, ApplicantQueryVariables>) {
@@ -1504,7 +1585,7 @@ export const ApplicantApplicationsDocument = gql`
       id
       recruiterId
       position
-      location
+      companyId
       company {
         id
         name
@@ -1570,7 +1651,7 @@ export const RecruiterApplicationsDocument = gql`
  *   },
  * });
  */
-export function useRecruiterApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
+export function useRecruiterApplicationsQuery(baseOptions: Apollo.QueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
         return Apollo.useQuery<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>(RecruiterApplicationsDocument, baseOptions);
       }
 export function useRecruiterApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>) {
@@ -1595,6 +1676,7 @@ export const RecruiterApplicationsByStatusDocument = gql`
       position
       location
       recruiterId
+      companyId
     }
   }
 }
@@ -1616,7 +1698,7 @@ export const RecruiterApplicationsByStatusDocument = gql`
  *   },
  * });
  */
-export function useRecruiterApplicationsByStatusQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
+export function useRecruiterApplicationsByStatusQuery(baseOptions: Apollo.QueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
         return Apollo.useQuery<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>(RecruiterApplicationsByStatusDocument, baseOptions);
       }
 export function useRecruiterApplicationsByStatusLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterApplicationsByStatusQuery, RecruiterApplicationsByStatusQueryVariables>) {
@@ -1811,7 +1893,7 @@ export const CompanyDocument = gql`
  *   },
  * });
  */
-export function useCompanyQuery(baseOptions?: Apollo.QueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
+export function useCompanyQuery(baseOptions: Apollo.QueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
         return Apollo.useQuery<CompanyQuery, CompanyQueryVariables>(CompanyDocument, baseOptions);
       }
 export function useCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<CompanyQuery, CompanyQueryVariables>) {
@@ -1887,7 +1969,7 @@ export const JobBasicDocument = gql`
  *   },
  * });
  */
-export function useJobBasicQuery(baseOptions?: Apollo.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
+export function useJobBasicQuery(baseOptions: Apollo.QueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
         return Apollo.useQuery<JobBasicQuery, JobBasicQueryVariables>(JobBasicDocument, baseOptions);
       }
 export function useJobBasicLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<JobBasicQuery, JobBasicQueryVariables>) {
@@ -1927,7 +2009,7 @@ export const JobWithCompanyDocument = gql`
  *   },
  * });
  */
-export function useJobWithCompanyQuery(baseOptions?: Apollo.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
+export function useJobWithCompanyQuery(baseOptions: Apollo.QueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
         return Apollo.useQuery<JobWithCompanyQuery, JobWithCompanyQueryVariables>(JobWithCompanyDocument, baseOptions);
       }
 export function useJobWithCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<JobWithCompanyQuery, JobWithCompanyQueryVariables>) {
@@ -2031,7 +2113,7 @@ export const NotificationsDocument = gql`
  *   },
  * });
  */
-export function useNotificationsQuery(baseOptions?: Apollo.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
+export function useNotificationsQuery(baseOptions: Apollo.QueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
         return Apollo.useQuery<NotificationsQuery, NotificationsQueryVariables>(NotificationsDocument, baseOptions);
       }
 export function useNotificationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<NotificationsQuery, NotificationsQueryVariables>) {
@@ -2097,11 +2179,101 @@ export const SubscribeNotificationsDocument = gql`
  *   },
  * });
  */
-export function useSubscribeNotificationsSubscription(baseOptions?: Apollo.SubscriptionHookOptions<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>) {
+export function useSubscribeNotificationsSubscription(baseOptions: Apollo.SubscriptionHookOptions<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>) {
         return Apollo.useSubscription<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>(SubscribeNotificationsDocument, baseOptions);
       }
 export type SubscribeNotificationsSubscriptionHookResult = ReturnType<typeof useSubscribeNotificationsSubscription>;
 export type SubscribeNotificationsSubscriptionResult = Apollo.SubscriptionResult<SubscribeNotificationsSubscription>;
+export const CreatePaymentCheckoutSessionDocument = gql`
+    mutation CreatePaymentCheckoutSession($quantity: PositiveInt) {
+  createPaymentCheckoutSession(quantity: $quantity)
+}
+    `;
+export type CreatePaymentCheckoutSessionMutationFn = Apollo.MutationFunction<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>;
+
+/**
+ * __useCreatePaymentCheckoutSessionMutation__
+ *
+ * To run a mutation, you first call `useCreatePaymentCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreatePaymentCheckoutSessionMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createPaymentCheckoutSessionMutation, { data, loading, error }] = useCreatePaymentCheckoutSessionMutation({
+ *   variables: {
+ *      quantity: // value for 'quantity'
+ *   },
+ * });
+ */
+export function useCreatePaymentCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>) {
+        return Apollo.useMutation<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>(CreatePaymentCheckoutSessionDocument, baseOptions);
+      }
+export type CreatePaymentCheckoutSessionMutationHookResult = ReturnType<typeof useCreatePaymentCheckoutSessionMutation>;
+export type CreatePaymentCheckoutSessionMutationResult = Apollo.MutationResult<CreatePaymentCheckoutSessionMutation>;
+export type CreatePaymentCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>;
+export const CreateSubscriptionCheckoutSessionDocument = gql`
+    mutation CreateSubscriptionCheckoutSession($priceId: String!) {
+  createSubscriptionCheckoutSession(priceId: $priceId)
+}
+    `;
+export type CreateSubscriptionCheckoutSessionMutationFn = Apollo.MutationFunction<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>;
+
+/**
+ * __useCreateSubscriptionCheckoutSessionMutation__
+ *
+ * To run a mutation, you first call `useCreateSubscriptionCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateSubscriptionCheckoutSessionMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createSubscriptionCheckoutSessionMutation, { data, loading, error }] = useCreateSubscriptionCheckoutSessionMutation({
+ *   variables: {
+ *      priceId: // value for 'priceId'
+ *   },
+ * });
+ */
+export function useCreateSubscriptionCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>) {
+        return Apollo.useMutation<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>(CreateSubscriptionCheckoutSessionDocument, baseOptions);
+      }
+export type CreateSubscriptionCheckoutSessionMutationHookResult = ReturnType<typeof useCreateSubscriptionCheckoutSessionMutation>;
+export type CreateSubscriptionCheckoutSessionMutationResult = Apollo.MutationResult<CreateSubscriptionCheckoutSessionMutation>;
+export type CreateSubscriptionCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>;
+export const ProcessSuccessfulCheckoutSessionDocument = gql`
+    mutation ProcessSuccessfulCheckoutSession($sessionId: ID!) {
+  processSuccessfulCheckoutSession(sessionId: $sessionId)
+}
+    `;
+export type ProcessSuccessfulCheckoutSessionMutationFn = Apollo.MutationFunction<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>;
+
+/**
+ * __useProcessSuccessfulCheckoutSessionMutation__
+ *
+ * To run a mutation, you first call `useProcessSuccessfulCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useProcessSuccessfulCheckoutSessionMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [processSuccessfulCheckoutSessionMutation, { data, loading, error }] = useProcessSuccessfulCheckoutSessionMutation({
+ *   variables: {
+ *      sessionId: // value for 'sessionId'
+ *   },
+ * });
+ */
+export function useProcessSuccessfulCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>) {
+        return Apollo.useMutation<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>(ProcessSuccessfulCheckoutSessionDocument, baseOptions);
+      }
+export type ProcessSuccessfulCheckoutSessionMutationHookResult = ReturnType<typeof useProcessSuccessfulCheckoutSessionMutation>;
+export type ProcessSuccessfulCheckoutSessionMutationResult = Apollo.MutationResult<ProcessSuccessfulCheckoutSessionMutation>;
+export type ProcessSuccessfulCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>;
 export const RecruiterWithCompanyDocument = gql`
     query RecruiterWithCompany($id: ID!) {
   recruiter(id: $id) {
@@ -2130,7 +2302,7 @@ ${CompanyFieldsFragmentDoc}`;
  *   },
  * });
  */
-export function useRecruiterWithCompanyQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
+export function useRecruiterWithCompanyQuery(baseOptions: Apollo.QueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
         return Apollo.useQuery<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>(RecruiterWithCompanyDocument, baseOptions);
       }
 export function useRecruiterWithCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>) {
@@ -2163,7 +2335,7 @@ export const RecruiterWithoutCompanyDocument = gql`
  *   },
  * });
  */
-export function useRecruiterWithoutCompanyQuery(baseOptions?: Apollo.QueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
+export function useRecruiterWithoutCompanyQuery(baseOptions: Apollo.QueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {
         return Apollo.useQuery<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>(RecruiterWithoutCompanyDocument, baseOptions);
       }
 export function useRecruiterWithoutCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>) {

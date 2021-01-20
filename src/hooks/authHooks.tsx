@@ -7,7 +7,11 @@ import { auth } from "../services/firebaseService";
 
 export const useUser = () => useContext(AuthUserContext);
 
-export const useNoAuth = (redirectPath?: string) => {
+/**
+ * Redirects user to redirectedPath (or private home path) if user is logged in
+ * @param redirectPath
+ */
+export const useAuthRedirect = (redirectPath?: string) => {
   const location = useLocation() as any;
 
   useEffect(() => {
@@ -24,10 +28,6 @@ export const useNoAuth = (redirectPath?: string) => {
     return () => unsubscribe();
   }, []);
 };
-
-/**
- *
- */
 
 /**
  * Hook for email password autofill bug fix (when autofill doesn't fire onChange event).
