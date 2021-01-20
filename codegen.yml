@@ -1,6 +1,11 @@
 schema: http://localhost:3999/graphql
 overwrite: true
 generates:
+  backend-schema.graphql:
+    plugins:
+      - add:
+          content: '# This file was generated based on "codegen.yml". Do not edit manually.'
+      - schema-ast
   ./src/generated/graphqlTypes.tsx:
     documents: ./src/apollo/**/*.{ts,graphql}
     plugins:
@@ -19,8 +24,3 @@ generates:
         Date: Date
         DateTime: Date
         Upload: File
-  backend-schema.graphql:
-    plugins:
-      - add:
-          content: '# This file was generated based on "codegen.yml". Do not edit manually.'
-      - schema-ast

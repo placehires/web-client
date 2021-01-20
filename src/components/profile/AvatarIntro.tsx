@@ -60,38 +60,36 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         accept="image/*"
         onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
-      {setEditModal && (
-        <>
-          <div className={classes.infoWrapper}>
-            <Typography variant="h4" className={classes.title}>
-              {title}
-            </Typography>
-            <Grid className={classes.textWithIcon}>
-              <LocationOnIcon color="secondary" />
-              <Typography> {location} </Typography>
-            </Grid>
-            <Grid item xs={12} className={classes.headline}>
-              <Typography>{`${headline || ""}`}</Typography>
-            </Grid>
-          </div>
 
-          <div className={classes.actionArea}>
-            {xsScreen ? (
-              <IconButton onClick={() => setEditModal(true)} className={classes.editIcon}>
-                <Edit color="primary" />
-              </IconButton>
-            ) : (
-              <Button
-                variant="outlined"
-                color="primary"
-                onClick={() => setEditModal(true)}
-                className={classes.editButton}
-              >
-                Edit Profile
-              </Button>
-            )}
-          </div>
-        </>
+      <div className={classes.infoWrapper}>
+        <Typography variant="h4" className={classes.title}>
+          {title}
+        </Typography>
+        <Grid className={classes.textWithIcon}>
+          <LocationOnIcon color="secondary" />
+          <Typography> {location} </Typography>
+        </Grid>
+        <Grid item xs={12} className={classes.headline}>
+          <Typography>{`${headline || ""}`}</Typography>
+        </Grid>
+      </div>
+      {setEditModal && (
+        <div className={classes.actionArea}>
+          {xsScreen ? (
+            <IconButton onClick={() => setEditModal(true)} className={classes.editIcon}>
+              <Edit color="primary" />
+            </IconButton>
+          ) : (
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={() => setEditModal(true)}
+              className={classes.editButton}
+            >
+              Edit Profile
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );
