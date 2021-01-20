@@ -5,7 +5,7 @@ import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import React from "react";
 import LoginForm from "../../components/auth/LoginForm";
 import OAuthOptions from "../../components/auth/OAuthOptions";
-import { useNoAuth } from "../../hooks/authHooks";
+import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout from "../../layout/AuthLayout";
 
 const IMAGE_QUERY = graphql`
@@ -17,14 +17,15 @@ const IMAGE_QUERY = graphql`
 `;
 
 type LoginPageProps = {
+  redirectLink?: string;
   business?: boolean;
 };
 
-const LoginPage: React.FC<LoginPageProps> = ({ business }) => {
+const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
   const classes = useStyles({ business });
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
   const seoTitle = "Login as " + (business ? "Business" : "Applicant");
-  useNoAuth();
+  useAuthRedirect(redirectLink);
 
   return (
     <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>

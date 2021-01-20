@@ -5,7 +5,7 @@ import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
 import BusinessSignupForm from "../../components/auth/BusinessSignupForm";
-import { useNoAuth } from "../../hooks/authHooks";
+import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout from "../../layout/AuthLayout";
 
 const IMAGE_QUERY = graphql`
@@ -24,7 +24,7 @@ const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
   const classes = useStyles({ business });
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
   const seoTitle = "Sign Up as " + (business ? "Business" : "Applicant");
-  useNoAuth();
+  useAuthRedirect();
 
   return (
     <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>
