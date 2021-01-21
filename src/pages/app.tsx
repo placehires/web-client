@@ -1,9 +1,7 @@
-import { ApolloProvider } from "@apollo/client";
 import DateFnsUtils from "@date-io/date-fns";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import { Router } from "@reach/router";
 import React from "react";
-import client from "../apollo/client";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
@@ -23,23 +21,21 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 const App: React.FC<AuthInjectedProps> = () => {
   return (
     <MuiPickersUtilsProvider utils={DateFnsUtils}>
-      <ApolloProvider client={client}>
-        <Router basepath="/app">
-          <Application path="/applications" />
-          <Dashboard path="/dashboard" />
-          <CreateJob path="/jobs/create" />
-          <Jobs path="/jobs" />
-          <Job path="/jobs/:jobId" />
-          <Questionnaire path="/questionnaire" />
-          <UpcomingInterviews path="/upcoming-interviews" />
-          <Company path="/companies/:cid" />
-          <Subscription path="/subscribe" />
-          <DirectPayment path="/subscribe" />
-          <Profile path="/:uid" />
-          <Profile path="/" />
-          <NotFoundComponent default />
-        </Router>
-      </ApolloProvider>
+      <Router basepath="/app">
+        <Application path="/applications" />
+        <Dashboard path="/dashboard" />
+        <CreateJob path="/jobs/create" />
+        <Jobs path="/jobs" />
+        <Job path="/jobs/:jobId" />
+        <Questionnaire path="/questionnaire" />
+        <UpcomingInterviews path="/upcoming-interviews" />
+        <Company path="/companies/:cid" />
+        <Subscription path="/subscribe" />
+        <DirectPayment path="/subscribe" />
+        <Profile path="/:uid" />
+        <Profile path="/" />
+        <NotFoundComponent default />
+      </Router>
     </MuiPickersUtilsProvider>
   );
 };

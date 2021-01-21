@@ -8,6 +8,8 @@ import React, { useMemo } from "react";
 import ReactNotification from "react-notifications-component";
 
 import * as Sentry from "@sentry/gatsby";
+import { ApolloProvider } from "@apollo/client";
+import client from "../../apollo/client";
 
 const TopLayout = ({ children, theme }) => {
   const classes = useStyles();
@@ -32,17 +34,19 @@ const TopLayout = ({ children, theme }) => {
 
   return (
     <Sentry.ErrorBoundary>
-      <ThemeTopLayout theme={theme}>
-        <ReactNotification />
-        <MDXProvider
-          components={{
-            ...headerComponents,
-            p: (props) => <Typography {...props} className={classes.typography} />
-          }}
-        >
-          {children}
-        </MDXProvider>
-      </ThemeTopLayout>
+      <ApolloProvider client={client}>
+        <ThemeTopLayout theme={theme}>
+          <ReactNotification />
+          <MDXProvider
+            components={{
+              ...headerComponents,
+              p: (props) => <Typography {...props} className={classes.typography} />
+            }}
+          >
+            {children}
+          </MDXProvider>
+        </ThemeTopLayout>
+      </ApolloProvider>
     </Sentry.ErrorBoundary>
   );
 };
