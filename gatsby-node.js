@@ -9,6 +9,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
         edges {
           node {
             id
+            slug
             frontmatter {
               templateKey
             }
