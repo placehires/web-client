@@ -6,13 +6,7 @@ import Grid, { GridSpacing } from '@material-ui/core/Grid';
 import { makeStyles, createStyles, Theme } from '@material-ui/core/styles';
 import Typography from "@material-ui/core/Typography";
 import NewsArticle from "../components/NewsArticle";
-const IMAGE_QUERY = graphql`
-    query {
-        headerImage: file(relativePath: { eq: "forRestaurants.png" }) {
-            ...fluidImage
-        }
-    }
-`;
+
 const ARTICLES = [{
   img: require("../assets/articleThumbnail.png"),
   summary: "Hoang la mot chu be noi doi",
@@ -38,22 +32,22 @@ const ARTICLES = [{
     readTime: "1min"
   }];
 
+
 const Articles = () => {
-  const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const {allMdx, headerImage} = useStaticQuery(MyQuery)
   const classes = useStyles();
 
   return (
     <PublicLayout
-      headerImage={headerImage}
+      headerImage={headerImage.childImageSharp.fluidImage}
       headerPageTitle="Articles"
     >
       <Typography variant="h4" className={classes.panelRow}>Featured </Typography>
       <Divider />
       <Grid container  className={classes.panel} spacing={3}>
-        {ARTICLES.map(({ author, title, img, summary, date }) =>
+        {allMdx.nodes.map(({frontmatter}) =>
           <Grid item xs={12} sm={6} md={4}>
-            <NewsArticle imageSrc={img} title={title} author={author} date={date} summary={summary}/>
+            <NewsArticle imageSrc={frontmatter.img} title={frontmatter.title} author={frontmatter.author} date={frontmatter.date} summary={frontmatter.summary}/>
           </Grid>)}
       </Grid>
 
@@ -79,27 +73,23 @@ const useStyles = makeStyles((theme: Theme) => ({
   }),
 );
 
-// export const pageQuery = graphql`
-// query indexPageQuery {
-//   site {
-//     siteMetadata {
-//       title
-//       description
-//     }
-//   }
-//   allMarkdownRemark(sort: { order: DESC, fields: [frontmatter___date] }) {
-//     edges {
-//       node {
-//         id
-//         excerpt(pruneLength: 250)
-//         frontmatter {
-//           date(formatString: "MMMM DD, YYYY")
-//           path
-//           title
-//           thumbnail
-//         }
-//       }
-//     }
-//   }
-// }
-// `
+const MyQuery = graphql`
+    query {
+      allMdx(filter: {frontmatter: {templateKey: {eq: "blog-post"}}}) {
+        nodes {
+          slug
+          frontmatter {
+            author
+            date
+            summary
+            title
+          }
+        }
+        }
+
+        headerImage: file(relativePath: { eq: "forRestaurants.png" }) {
+            ...fluidImage
+        }
+    }
+  
+`
