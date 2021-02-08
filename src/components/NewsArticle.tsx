@@ -7,7 +7,7 @@ import CardActions from "@material-ui/core/CardActions";
 import CardContent from "@material-ui/core/CardContent";
 import CardMedia from "@material-ui/core/CardMedia";
 import Button from "@material-ui/core/Button";
-
+import { validatedLink } from "../utils/utils";
 
 
 type NewsArticleProps = {
@@ -15,10 +15,11 @@ type NewsArticleProps = {
   summary: string;
   title: string;
   author: string;
-  date: string
+  date: string;
+  slug: string;
 }
 
-const NewsArticle: React.FC<NewsArticleProps> = ({ imageSrc, summary, title, author, date }) => {
+const NewsArticle: React.FC<NewsArticleProps> = ({ imageSrc, summary, title, author, date, slug }) => {
   const classes = useStyles();
   return (
     <Card className={classes.root}>
@@ -47,7 +48,7 @@ const NewsArticle: React.FC<NewsArticleProps> = ({ imageSrc, summary, title, aut
         </CardContent>
       </CardActionArea>
       <CardActions>
-        <Button size="small" color="primary">
+        <Button size="small" color="primary" href={slug}>
           Read More
         </Button>
       </CardActions>

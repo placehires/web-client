@@ -45,9 +45,9 @@ const Articles = () => {
       <Typography variant="h4" className={classes.panelRow}>Featured </Typography>
       <Divider />
       <Grid container  className={classes.panel} spacing={3}>
-        {allMdx.nodes.map(({frontmatter}) =>
+        {allMdx.nodes.map(({slug, frontmatter}) =>
           <Grid item xs={12} sm={6} md={4}>
-            <NewsArticle imageSrc={frontmatter.img} title={frontmatter.title} author={frontmatter.author} date={frontmatter.date} summary={frontmatter.summary}/>
+            <NewsArticle imageSrc={frontmatter.img} title={frontmatter.title} author={frontmatter.author} date={frontmatter.date} summary={frontmatter.summary} slug={slug}/>
           </Grid>)}
       </Grid>
 
