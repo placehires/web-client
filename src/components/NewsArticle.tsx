@@ -6,6 +6,7 @@ import CardContent from "@material-ui/core/CardContent";
 import CardMedia from "@material-ui/core/CardMedia";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
+import { Link } from "gatsby";
 import React from "react";
 
 type NewsArticleProps = {
@@ -48,7 +49,7 @@ const NewsArticle: React.FC<NewsArticleProps> = ({
         </CardContent>
       </CardActionArea>
       <CardActions>
-        <Button size="small" color="primary" href={slug}>
+        <Button size="small" color="primary" component={Link} to={`/${slug}`}>
           Read More
         </Button>
       </CardActions>

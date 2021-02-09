@@ -1,7 +1,7 @@
 version: 2.1
 
 backend:
-  branch: feature/privacy-policy
+  branch: feature/articles
   commit_messages:
     create: 'Create {{collection}} “{{slug}}”'
     update: 'Update {{collection}} “{{slug}}”'
@@ -27,13 +27,13 @@ collections:
 
   - name: "blog-post"
     label: "Blog"
-    folder: "src/markdown-pages/blog"
+    folder: "src/markdown-pages/articles"
     create: true
     slug: "/articles/{{title}}"
     fields:
-      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "blog-post"}
+      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "article"}
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Publish Date", name: "date"}
-      - {label: "Summary", name: "descripsummarytion", widget: "text"}
+      - {label: "Featured Image", name: "featuredImage", widget: "image"}
+      - {label: "Summary", name: "summary", widget: "text"}
       - {label: "Body", name: "body", widget: "markdown"}
-      - {label: "Featured Image", name: "featuredimage", widget: "image"}

@@ -1,6 +1,5 @@
 ---
-templateKey: "blog-post"
-path: /blog-post
+templateKey: "article"
 title: "Just in: small batch of Jamaican Blue Mountain in store next week"
 date: "12-05-2"
 featuredimage: ../assets/articleThumbnail.png

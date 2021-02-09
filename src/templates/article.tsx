@@ -27,11 +27,10 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
   return (
     <section>
       <div className={classes.intro}>
-        <Typography variant="h3" align="center" className={classes.title}>
+        <Typography variant="h2" align="center" className={classes.title}>
           {title}
         </Typography>
         <Typography color="textSecondary" className={classes.summary}>
-          {" "}
           {summary}
         </Typography>
         <div className={classes.authorDate}>

@@ -1,6 +1,5 @@
 ---
-templateKey: blog-post
-path: /blog-post
+templateKey: article
 title: A beginners’ guide to brewing with Chemex
 date: 12-01-2020
 author: John Doe
