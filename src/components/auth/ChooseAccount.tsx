@@ -2,7 +2,7 @@ import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@materi
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React from "react";
-import { useNoAuth } from "../../hooks/authHooks";
+import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 
 interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
@@ -16,7 +16,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
   ...authLayoutProps
 }) => {
   const classes = useStyles();
-  useNoAuth();
+  useAuthRedirect();
 
   return (
     <AuthLayout {...authLayoutProps}>

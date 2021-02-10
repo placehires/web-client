@@ -13,7 +13,8 @@ module.exports = {
   },
   flags: {
     DEV_SSR: false,
-    PRESERVE_WEBPACK_CACHE: true
+    PRESERVE_WEBPACK_CACHE: true,
+    FAST_REFRESH: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -119,7 +120,9 @@ module.exports = {
       resolve: "gatsby-plugin-netlify-cms",
       options: {
         manualInit: true,
-        modulePath: `${__dirname}/src/cms/cms.ts`
+        modulePath: `${__dirname}/src/cms/cms.ts`,
+        publicPath: "cms",
+        htmlFavicon: "src/assets/logoCircle.png"
       }
     },
     `gatsby-plugin-netlify`

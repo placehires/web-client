@@ -6,7 +6,7 @@ query ApplicantApplications {
             id
             recruiterId
             position
-            location
+            companyId
             company {
                 id
                 name
@@ -44,6 +44,7 @@ query RecruiterApplicationsByStatus($status: String!) {
             position
             location
             recruiterId
+            companyId
         }
     }
 }
