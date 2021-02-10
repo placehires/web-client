@@ -6,15 +6,19 @@ import PublicLayout from "../layout/PublicLayout";
 
 type TermsOfServiceTemplateProps = {
   content: string;
+  preview?: boolean;
 };
 
-export const TermsOfServiceTemplate: React.FC<TermsOfServiceTemplateProps> = ({ content = "" }) => {
+export const TermsOfServiceTemplate: React.FC<TermsOfServiceTemplateProps> = ({
+  content = "",
+  preview
+}) => {
   return (
     <>
       <Typography variant="h2" component="h1" align="center" gutterBottom>
         Terms of Service
       </Typography>
-      <RenderMarkdown>{content}</RenderMarkdown>
+      <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
     </>
   );
 };

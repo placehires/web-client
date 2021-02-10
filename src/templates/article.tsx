@@ -14,20 +14,27 @@ type ArticleTemplateProps = {
   author: string;
   title: string;
   date: string;
-  featuredImage: FluidObject;
+  preview?: boolean;
+  // used when not in preview
+  featuredImage?: FluidObject;
+  // used when in preview
+  imgSrc?: string;
 };
 
 export const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
-  content,
+  content = "",
   summary,
   author,
   title,
   date,
-  featuredImage
+  preview,
+  featuredImage,
+  imgSrc
 }) => {
   const classes = useStyles();
+
   return (
-    <section>
+    <>
       <div className={classes.intro}>
         <Typography variant="h2" align="center" className={classes.title}>
           {title}
@@ -48,11 +55,16 @@ export const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
           </Typography>
         </div>
       </div>
-      <GatsbyImage fluid={featuredImage} loading="eager" />
+
+      {!preview ? (
+        <GatsbyImage fluid={featuredImage} loading="eager" />
+      ) : (
+        <img src={imgSrc} alt="preview" className={classes.img} />
+      )}
       <div className={classes.body}>
-        <RenderMarkdown>{content}</RenderMarkdown>
+        <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
       </div>
-    </section>
+    </>
   );
 };
 
@@ -113,6 +125,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   author: {
     marginRight: theme.spacing(1.5)
+  },
+  img: {
+    width: "100%"
   },
   body: {
     paddingTop: theme.spacing(0.5)

@@ -6,17 +6,19 @@ import PublicLayout from "../layout/PublicLayout";
 
 type PrivacyPolicyTemplateProps = {
   content: string;
+  preview?: boolean;
 };
 
-export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ content = "" }) => {
-  console.log(typeof content);
-  console.log(content);
+export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({
+  preview,
+  content = ""
+}) => {
   return (
     <>
       <Typography variant="h2" component="h1" align="center" gutterBottom>
         Privacy Policy
       </Typography>
-      <RenderMarkdown>{content}</RenderMarkdown>
+      <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
     </>
   );
 };
