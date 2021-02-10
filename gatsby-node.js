@@ -1,6 +1,14 @@
 const path = require("path");
 const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
+exports.onCreateWebpackConfig = ({ actions }) => {
+  actions.setWebpackConfig({
+    node: {
+      fs: "empty"
+    },
+  })
+}
+
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
 

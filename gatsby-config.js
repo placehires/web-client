@@ -122,7 +122,15 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoCircle.png"
+        htmlFavicon: "src/assets/logoCircle.png",
+        customizeWebpackConfig: (config) => {
+          config.node = {
+            ...config.node,
+            fs: "empty",
+            child_process: "empty",
+            module: "empty"
+          };
+        }
       }
     },
     `gatsby-plugin-netlify`

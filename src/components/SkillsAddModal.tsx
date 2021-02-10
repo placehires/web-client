@@ -27,7 +27,6 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
   const skills = Object.keys(SKILL_MAPPING);
 
   const handleAddSkill = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    console.log("KE DOWN");
     if (e.keyCode === 13) {
       e.preventDefault();
       if (skill && !addedSkills.includes(skill)) {
