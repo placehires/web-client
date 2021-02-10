@@ -109,7 +109,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   authorDate: {
     display: "flex",
-    margin: theme.spacing(2, 0, 3)
+    margin: theme.spacing(2, 0, 2.5)
   },
   author: {
     marginRight: theme.spacing(1.5)
