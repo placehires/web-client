@@ -13,9 +13,13 @@ const query = graphql`
       ...fluidImage
     }
 
-    allMdx(filter: { frontmatter: { templateKey: { eq: "article" } } }) {
+    allMdx(
+      filter: { frontmatter: { templateKey: { eq: "article" }, featuredPost: { eq: true } } }
+      sort: { order: DESC, fields: [frontmatter___date] }
+    ) {
       nodes {
         slug
+        body
         frontmatter {
           author
           date
@@ -41,7 +45,7 @@ const Articles = () => {
       </Typography>
       <Divider />
       <Grid container className={classes.panel} spacing={3}>
-        {allMdx.nodes.map(({ slug, frontmatter }: any) => (
+        {allMdx.nodes.map(({ slug, frontmatter, body }: any) => (
           <Grid item xs={12} sm={6} md={4} key={slug}>
             <NewsArticle
               fluidImage={frontmatter.featuredImage?.childImageSharp?.fluid}
@@ -50,6 +54,7 @@ const Articles = () => {
               date={frontmatter.date}
               summary={frontmatter.summary}
               slug={slug}
+              content={body}
             />
           </Grid>
         ))}
