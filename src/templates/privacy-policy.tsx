@@ -9,6 +9,8 @@ type PrivacyPolicyTemplateProps = {
 };
 
 export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({ content = "" }) => {
+  console.log(typeof content);
+  console.log(content);
   return (
     <>
       <Typography variant="h2" component="h1" align="center" gutterBottom>
@@ -35,9 +37,6 @@ export const privacyPageQuery = graphql`
   query PrivacyPolicyPage($id: String!) {
     mdx(id: { eq: $id }) {
       body
-      frontmatter {
-        title
-      }
     }
   }
 `;

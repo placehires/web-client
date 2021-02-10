@@ -6,10 +6,12 @@ type RenderMarkdownProps = {
   children: string;
 };
 
-const RenderMarkdown: React.FC<RenderMarkdownProps> = ({ children = "" }) => (
-  <CatchError>
+const RenderMarkdown: React.FC<RenderMarkdownProps> = ({ children }) => {
+  if (!children) children = ""
+  console.log(children);
+  return <CatchError>
     <MDXRenderer>{children}</MDXRenderer>
-  </CatchError>
-);
+  </CatchError>;
+};
 
 export default RenderMarkdown;

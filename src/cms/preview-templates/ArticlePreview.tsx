@@ -3,7 +3,7 @@ import { ArticleTemplate } from "../../templates/article";
 
 const ArticlePreview = ({ entry, widgetFor }: any) => (
   <ArticleTemplate
-    content={widgetFor("body")}
+    content={""}
     author={entry.getIn(["data", "author"])}
     date={entry.getIn(["data", "date"])}
     summary={entry.getIn(["data", "summary"])}
