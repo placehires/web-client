@@ -1,8 +1,9 @@
 ---
 templateKey: article
 title: A beginners’ guide to brewing with Chemex
-date: 2017-01-04T15:04:10.000Z
+date: 2021-02-10T03:54:12.529Z
 author: John Doe
+featuredPost: true
 featuredImage: /uploads/chemex.jpg
 summary: Brewing with a Chemex probably seems like a complicated, time-consuming ordeal, but once you get used to the process, it becomes a soothing ritual that's worth the effort every time.
 ---

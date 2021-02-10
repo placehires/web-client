@@ -1,5 +1,4 @@
 import CMS from "netlify-cms-app";
-import ArticlePreview from "./preview-templates/ArticlePreview";
 
 // import uploadcare from 'netlify-cms-media-library-uploadcare'
 // import cloudinary from 'netlify-cms-media-library-cloudinary'

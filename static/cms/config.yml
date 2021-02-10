@@ -33,6 +33,7 @@ collections:
       - {label: "Template Key", name: "templateKey", widget: "hidden", default: "article"}
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Post", name: "featuredPost", widget: "boolean"}
       - {label: "Featured Image", name: "featuredImage", widget: "image"}
       - {label: "Summary", name: "summary", widget: "text"}
       - {label: "Body", name: "body", widget: "markdown", hint: "Title is Heading 2, so use smaller headings in here (>2)"}
