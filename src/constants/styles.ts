@@ -23,6 +23,14 @@ export const FULL_SCREEN_WIDTH = {
   marginLeft: "calc(-50vw + 50%)"
 };
 
+export const MULTI_LINE_TRIM = (lines: number) => ({
+  display: "-webkit-box",
+  "-webkit-line-clamp": lines,
+  "-webkit-box-orient": "vertical",
+  overflow: "hidden",
+  textOverflow: "ellipsis"
+});
+
 const headerBottomBorderDefaultOptions = (theme: Theme) => ({
   borderColor: theme.palette.primary.main,
   width: 96,

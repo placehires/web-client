@@ -4,10 +4,12 @@ import CardActions from "@material-ui/core/CardActions";
 import CardContent from "@material-ui/core/CardContent";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
+import { format, isSameYear } from "date-fns";
 import { Link } from "gatsby";
 import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
-import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
+import readingTime from "reading-time";
+import { MULTI_LINE_TRIM } from "../constants/styles";
 
 type NewsArticleProps = {
   fluidImage: FluidObject;
@@ -16,6 +18,7 @@ type NewsArticleProps = {
   author: string;
   date: string;
   slug: string;
+  content: string;
 };
 
 const NewsArticle: React.FC<NewsArticleProps> = ({
@@ -24,27 +27,27 @@ const NewsArticle: React.FC<NewsArticleProps> = ({
   title,
   author,
   date,
-  slug
+  slug,
+  content
 }) => {
   const classes = useStyles();
-  console.log(date);
+  const articleDate = new Date(date);
+  const dateFormat = `MMM d${isSameYear(new Date(), articleDate) ? "" : ", yyy'"}`;
+
   return (
     <Card>
       <CardContent className={classes.author}>
         <Typography color="primary">{author}</Typography>
         <Typography className={classes.date} color="textSecondary">
-          Updated{" "}
-          {formatDistanceToNowWithoutApproximation(new Date(date), {
-            addSuffix: true
-          })}
+          {format(new Date(date), dateFormat)} &middot; {readingTime(content).text}
         </Typography>
       </CardContent>
       <GatsbyImage fluid={fluidImage} className={classes.media} />
       <CardContent>
-        <Typography gutterBottom variant="h5" component="h2">
+        <Typography gutterBottom variant="h5" component="h2" className={classes.title}>
           {title}
         </Typography>
-        <Typography variant="body2" color="textSecondary" component="p">
+        <Typography variant="body2" color="textSecondary" className={classes.summary}>
           {summary}
         </Typography>
       </CardContent>
@@ -63,7 +66,14 @@ const useStyles = makeStyles((theme) => ({
   },
   author: {
     display: "flex",
-    justifyContent: "flex-start"
+    justifyContent: "flex-start",
+    whiteSpace: "nowrap"
+  },
+  title: {
+    ...MULTI_LINE_TRIM(2)
+  },
+  summary: {
+    ...MULTI_LINE_TRIM(3)
   },
   date: {
     marginLeft: theme.spacing(2)
