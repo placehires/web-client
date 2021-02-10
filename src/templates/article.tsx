@@ -68,7 +68,7 @@ const Article: React.FC<ArticleProps> = ({ data }) => {
     }
   } = data;
   return (
-    <PublicLayout bodyPadding>
+    <PublicLayout seoTitle={title} bodyPadding>
       <ArticleTemplate
         content={body}
         author={author}
