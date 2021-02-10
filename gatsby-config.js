@@ -91,6 +91,13 @@ module.exports = {
     {
       resolve: "gatsby-source-filesystem",
       options: {
+        path: `${__dirname}/static/uploads`,
+        name: "uploads"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
         path: `${__dirname}/src/pages`,
         name: "pages"
       }
@@ -100,13 +107,6 @@ module.exports = {
       options: {
         path: `${__dirname}/src/markdown-pages`,
         name: "markdown-pages"
-      }
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        path: `${__dirname}/static/uploads`,
-        name: "uploads"
       }
     },
     {

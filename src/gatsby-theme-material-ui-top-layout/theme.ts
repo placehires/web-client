@@ -67,7 +67,8 @@ let theme = createMuiTheme({
       "@global": {
         body: {
           overflowWrap: "break-word",
-          overflowX: "hidden"
+          overflowX: "hidden",
+          fontSize: "1rem"
         }
       }
     },

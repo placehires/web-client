@@ -1,16 +1,16 @@
 import Button from "@material-ui/core/Button";
 import Card from "@material-ui/core/Card";
-import CardActionArea from "@material-ui/core/CardActionArea";
 import CardActions from "@material-ui/core/CardActions";
 import CardContent from "@material-ui/core/CardContent";
-import CardMedia from "@material-ui/core/CardMedia";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { Link } from "gatsby";
+import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
+import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
 
 type NewsArticleProps = {
-  imageSrc: string;
+  fluidImage: FluidObject;
   summary: string;
   title: string;
   author: string;
@@ -19,7 +19,7 @@ type NewsArticleProps = {
 };
 
 const NewsArticle: React.FC<NewsArticleProps> = ({
-  imageSrc,
+  fluidImage,
   summary,
   title,
   author,
@@ -27,27 +27,27 @@ const NewsArticle: React.FC<NewsArticleProps> = ({
   slug
 }) => {
   const classes = useStyles();
+  console.log(date);
   return (
-    <Card className={classes.root}>
-      <CardActionArea>
-        <CardContent className={classes.author}>
-          <Typography className={classes.title} color="primary" gutterBottom>
-            {author}
-          </Typography>
-          <Typography className={classes.date} color="textSecondary" gutterBottom>
-            {date}
-          </Typography>
-        </CardContent>
-        <CardMedia className={classes.media} image={imageSrc} title="Contemplative Reptile" />
-        <CardContent>
-          <Typography gutterBottom variant="h5" component="h2">
-            {title}
-          </Typography>
-          <Typography variant="body2" color="textSecondary" component="p">
-            {summary}
-          </Typography>
-        </CardContent>
-      </CardActionArea>
+    <Card>
+      <CardContent className={classes.author}>
+        <Typography color="primary">{author}</Typography>
+        <Typography className={classes.date} color="textSecondary">
+          Updated{" "}
+          {formatDistanceToNowWithoutApproximation(new Date(date), {
+            addSuffix: true
+          })}
+        </Typography>
+      </CardContent>
+      <GatsbyImage fluid={fluidImage} className={classes.media} />
+      <CardContent>
+        <Typography gutterBottom variant="h5" component="h2">
+          {title}
+        </Typography>
+        <Typography variant="body2" color="textSecondary" component="p">
+          {summary}
+        </Typography>
+      </CardContent>
       <CardActions>
         <Button size="small" color="primary" component={Link} to={`/${slug}`}>
           Read More
@@ -57,23 +57,17 @@ const NewsArticle: React.FC<NewsArticleProps> = ({
   );
 };
 
-const useStyles = makeStyles({
-  root: {
-    width: "100%"
-  },
-  title: {
-    fontsize: 11
-  },
+const useStyles = makeStyles((theme) => ({
   media: {
-    height: 140
+    height: 200
   },
   author: {
     display: "flex",
     justifyContent: "flex-start"
   },
   date: {
-    marginLeft: 10
+    marginLeft: theme.spacing(2)
   }
-});
+}));
 
 export default NewsArticle;

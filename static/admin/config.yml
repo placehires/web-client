@@ -25,15 +25,15 @@ collections:
           - { label: "Body", name: "body", widget: "markdown" }
           
 
-  - name: "blog-post"
-    label: "Blog"
+  - name: "articles"
+    label: "Articles"
     folder: "src/markdown-pages/articles"
     create: true
     slug: "/articles/{{title}}"
     fields:
       - {label: "Template Key", name: "templateKey", widget: "hidden", default: "article"}
       - {label: "Title", name: "title", widget: "string"}
-      - {label: "Publish Date", name: "date"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
       - {label: "Featured Image", name: "featuredImage", widget: "image"}
       - {label: "Summary", name: "summary", widget: "text"}
       - {label: "Body", name: "body", widget: "markdown"}

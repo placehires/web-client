@@ -9,6 +9,10 @@ import PublicLayout from "../layout/PublicLayout";
 
 const query = graphql`
   query {
+    headerImage: file(relativePath: { eq: "forRestaurants.png" }) {
+      ...fluidImage
+    }
+
     allMdx(filter: { frontmatter: { templateKey: { eq: "article" } } }) {
       nodes {
         slug
@@ -17,12 +21,11 @@ const query = graphql`
           date
           summary
           title
+          featuredImage {
+            ...fluidImage
+          }
         }
       }
-    }
-
-    headerImage: file(relativePath: { eq: "forRestaurants.png" }) {
-      ...fluidImage
     }
   }
 `;
@@ -39,9 +42,9 @@ const Articles = () => {
       <Divider />
       <Grid container className={classes.panel} spacing={3}>
         {allMdx.nodes.map(({ slug, frontmatter }: any) => (
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid item xs={12} sm={6} md={4} key={slug}>
             <NewsArticle
-              imageSrc={frontmatter.img}
+              fluidImage={frontmatter.featuredImage?.childImageSharp?.fluid}
               title={frontmatter.title}
               author={frontmatter.author}
               date={frontmatter.date}

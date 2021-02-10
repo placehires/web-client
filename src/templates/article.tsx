@@ -3,10 +3,12 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql } from "gatsby";
 import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
+import readingTime from "reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
 import PublicLayout from "../layout/PublicLayout";
+import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
 
-type BlogPostTemplateProps = {
+type ArticleTemplateProps = {
   content: string;
   summary: string;
   author: string;
@@ -15,7 +17,7 @@ type BlogPostTemplateProps = {
   image: FluidObject;
 };
 
-export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
+export const ArticlePostTemplate: React.FC<ArticleTemplateProps> = ({
   content,
   summary,
   author,
@@ -37,7 +39,13 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
           <Typography color="primary" className={classes.author}>
             {author}
           </Typography>
-          <Typography color="textSecondary">{date}</Typography>
+          <Typography color="textSecondary">
+            Updated{" "}
+            {formatDistanceToNowWithoutApproximation(new Date(date), {
+              addSuffix: true
+            })}{" "}
+            &middot; {readingTime(content).text}
+          </Typography>
         </div>
       </div>
       <GatsbyImage fluid={image} loading="eager" />
@@ -48,27 +56,32 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
   );
 };
 
-type BlogProps = {
+type ArticleProps = {
   data: any;
 };
 
-const Blog: React.FC<BlogProps> = ({ data }) => {
-  const { mdx, image1 } = data;
+const Article: React.FC<ArticleProps> = ({ data }) => {
+  const {
+    mdx: {
+      body,
+      frontmatter: { author, title, date, summary, featuredImage }
+    }
+  } = data;
   return (
-    <PublicLayout>
-      <BlogPostTemplate
-        content={mdx.body}
-        author={mdx.frontmatter.author}
-        title={mdx.frontmatter.title}
-        date={mdx.frontmatter.date}
-        summary={mdx.frontmatter.summary}
-        image={image1.childImageSharp.fluid}
-      ></BlogPostTemplate>
+    <PublicLayout bodyPadding>
+      <ArticlePostTemplate
+        content={body}
+        author={author}
+        title={title}
+        date={date}
+        summary={summary}
+        image={featuredImage.childImageSharp.fluid}
+      />
     </PublicLayout>
   );
 };
 
-export default Blog;
+export default Article;
 
 export const pageQuery = graphql`
   query MyQuery($id: String!) {
@@ -80,40 +93,28 @@ export const pageQuery = graphql`
         author
         date
         summary
+        featuredImage {
+          ...fluidImage
+        }
       }
-    }
-
-    image1: file(relativePath: { eq: "home1.png" }) {
-      ...fluidImage
     }
   }
 `;
 
 const useStyles = makeStyles((theme: Theme) => ({
   intro: {},
-  title: {
-    marginTop: 40
-  },
-
+  title: {},
   summary: {
-    marginTop: 20
+    marginTop: theme.spacing(2)
   },
-
   authorDate: {
     display: "flex",
-    marginTop: 20,
-    marginBottom: 30
+    margin: theme.spacing(2, 0, 3)
   },
   author: {
-    marginRight: 10
+    marginRight: theme.spacing(1.5)
   },
   body: {
-    marginBottom: 100
-  },
-
-  content: {
-    marginTop: 30,
-    marginLeft: 60,
-    marginRight: 60
+    paddingTop: theme.spacing(0.5)
   }
 }));

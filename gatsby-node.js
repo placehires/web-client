@@ -1,4 +1,5 @@
 const path = require("path");
+const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
@@ -32,5 +33,12 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
         id
       }
     });
+  });
+};
+
+exports.onCreateNode = ({ node, getNodes }) => {
+  fmImagesToRelative(node, getNodes, {
+    staticFolderName: "static",
+    exclude: ["path"]
   });
 };

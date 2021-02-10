@@ -74,7 +74,11 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     }),
     ...(props.bodyPadding && {
       paddingTop: theme.spacing(LAYOUT_PADDING),
-      paddingBottom: theme.spacing(LAYOUT_PADDING)
+      paddingBottom: theme.spacing(LAYOUT_PADDING),
+      [theme.breakpoints.up("md")]: {
+        paddingTop: theme.spacing(LAYOUT_PADDING + 1),
+        paddingBottom: theme.spacing(LAYOUT_PADDING + 1)
+      }
     })
   })
 }));
