@@ -1,4 +1,5 @@
 import CMS from "netlify-cms-app";
+import ArticlePreview from "./preview-templates/ArticlePreview";
 
 // import uploadcare from 'netlify-cms-media-library-uploadcare'
 // import cloudinary from 'netlify-cms-media-library-cloudinary'
@@ -17,3 +18,4 @@ CMS.init({
 
 // currently has a bug with MDX renderer when preview
 // CMS.registerPreviewTemplate("privacy-policy", PrivacyPolicyPreview);
+// CMS.registerPreviewTemplate("articles", ArticlePreview);

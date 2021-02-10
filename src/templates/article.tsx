@@ -14,16 +14,16 @@ type ArticleTemplateProps = {
   author: string;
   title: string;
   date: string;
-  image: FluidObject;
+  featuredImage: FluidObject;
 };
 
-export const ArticlePostTemplate: React.FC<ArticleTemplateProps> = ({
+export const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
   content,
   summary,
   author,
   title,
   date,
-  image
+  featuredImage
 }) => {
   const classes = useStyles();
   return (
@@ -48,7 +48,7 @@ export const ArticlePostTemplate: React.FC<ArticleTemplateProps> = ({
           </Typography>
         </div>
       </div>
-      <GatsbyImage fluid={image} loading="eager" />
+      <GatsbyImage fluid={featuredImage} loading="eager" />
       <div className={classes.body}>
         <RenderMarkdown>{content}</RenderMarkdown>
       </div>
@@ -69,13 +69,13 @@ const Article: React.FC<ArticleProps> = ({ data }) => {
   } = data;
   return (
     <PublicLayout bodyPadding>
-      <ArticlePostTemplate
+      <ArticleTemplate
         content={body}
         author={author}
         title={title}
         date={date}
         summary={summary}
-        image={featuredImage.childImageSharp.fluid}
+        featuredImage={featuredImage.childImageSharp.fluid}
       />
     </PublicLayout>
   );
