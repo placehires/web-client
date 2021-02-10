@@ -20,6 +20,10 @@ export const PUBLIC_LINKS = [
     to: "/applicants"
   },
   {
+    name: "Articles",
+    to: "/articles"
+  },
+  {
     name: "Covid Recovery Plans",
     to: "/covid-recovery-plans"
   }
