@@ -74,8 +74,19 @@ const Footer: React.FC = () => {
                 variant="body1"
                 underline="none"
                 color="inherit"
+                className={classes.legalLink}
               >
                 Privacy Policy
+              </MLink>
+              <MLink
+                component={Link}
+                to="/terms-of-service"
+                variant="body1"
+                underline="none"
+                color="inherit"
+                className={classes.legalLink}
+              >
+                Terms of Service
               </MLink>
             </Typography>
           </Grid>
@@ -107,6 +118,9 @@ const useStyles = makeStyles((theme: Theme) => ({
     [theme.breakpoints.up("md")]: {
       marginTop: theme.spacing(2)
     }
+  },
+  legalLink: {
+    margin: theme.spacing(0, 2)
   }
 }));
 
