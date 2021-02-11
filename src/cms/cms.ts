@@ -1,7 +1,6 @@
 import CMS from "netlify-cms-app";
 import ArticlePreview from "./preview-templates/ArticlePreview";
-import PrivacyPolicyPreview from "./preview-templates/PrivacyPolicyPreview";
-import TermsOfServicePreview from "./preview-templates/TermsOfServicePreview";
+import MarkdownBodyPreview from "./preview-templates/MarkdownBodyPreview";
 import withAppStyle from "./withAppStyle";
 
 const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
@@ -14,6 +13,6 @@ CMS.init({
   } as any
 });
 
-CMS.registerPreviewTemplate("privacy-policy", withAppStyle(PrivacyPolicyPreview));
-CMS.registerPreviewTemplate("terms-of-service", withAppStyle(TermsOfServicePreview));
+CMS.registerPreviewTemplate("privacy-policy", withAppStyle(MarkdownBodyPreview));
+CMS.registerPreviewTemplate("terms-of-service", withAppStyle(MarkdownBodyPreview));
 CMS.registerPreviewTemplate("articles", withAppStyle(ArticlePreview));
