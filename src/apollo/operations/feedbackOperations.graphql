@@ -1,0 +1,11 @@
+mutation CreateFeedback(
+    $message: String!
+    $rating: Int!
+) {
+    createFeedback(
+        message: $message
+        rating: $rating
+    ){
+        ...FeedbackFields
+    }
+}
