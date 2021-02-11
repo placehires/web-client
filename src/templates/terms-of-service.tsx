@@ -1,4 +1,3 @@
-import { Typography } from "@material-ui/core";
 import { graphql } from "gatsby";
 import React from "react";
 import RenderMarkdown from "../cms/RenderMarkdown";
@@ -13,14 +12,7 @@ export const TermsOfServiceTemplate: React.FC<TermsOfServiceTemplateProps> = ({
   content = "",
   preview
 }) => {
-  return (
-    <>
-      <Typography variant="h2" component="h1" align="center" gutterBottom>
-        Terms of Service
-      </Typography>
-      <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
-    </>
-  );
+  return <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>;
 };
 
 type TermsOfServiceProps = {
@@ -29,7 +21,7 @@ type TermsOfServiceProps = {
 
 const TermsOfService: React.FC<TermsOfServiceProps> = ({ data }) => {
   return (
-    <PublicLayout seoTitle="Terms of Service" bodyPadding>
+    <PublicLayout headerPageTitle="Terms of Service" contentHeavy>
       <TermsOfServiceTemplate content={data.mdx.body} />
     </PublicLayout>
   );

@@ -1,4 +1,3 @@
-import { Typography } from "@material-ui/core";
 import { graphql } from "gatsby";
 import React from "react";
 import RenderMarkdown from "../cms/RenderMarkdown";
@@ -13,14 +12,7 @@ export const PrivacyPolicyTemplate: React.FC<PrivacyPolicyTemplateProps> = ({
   preview,
   content = ""
 }) => {
-  return (
-    <>
-      <Typography variant="h2" component="h1" align="center" gutterBottom>
-        Privacy Policy
-      </Typography>
-      <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
-    </>
-  );
+  return <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>;
 };
 
 type PrivacyPolicyProps = {
@@ -29,7 +21,7 @@ type PrivacyPolicyProps = {
 
 const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ data }) => {
   return (
-    <PublicLayout seoTitle="Privacy Policy" bodyPadding>
+    <PublicLayout headerPageTitle="Privacy Policy" contentHeavy>
       <PrivacyPolicyTemplate content={data.mdx.body} />
     </PublicLayout>
   );
