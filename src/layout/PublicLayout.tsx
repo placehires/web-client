@@ -12,6 +12,8 @@ type StyleProps = {
   fullHeight?: boolean;
   // add top and bottom padding for body
   bodyPadding?: boolean;
+  // limit width for text content oriented pages (such as articles, privacy...)
+  contentHeavy?: boolean;
 };
 
 type PublicLayoutProps = StyleProps & {
@@ -49,7 +51,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
         {headerContent}
       </PublicHeader>
       <Container component="div" maxWidth="lg" className={classes.body}>
-        <main>{children}</main>
+        <main className={classes.bodyMain}>{children}</main>
       </Container>
       {!noFooter && <Footer />}
     </div>
@@ -72,13 +74,19 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     ...(props.fullHeight && {
       flex: 1
     }),
-    ...(props.bodyPadding && {
+    ...((props.bodyPadding || props.contentHeavy) && {
       paddingTop: theme.spacing(LAYOUT_PADDING),
       paddingBottom: theme.spacing(LAYOUT_PADDING),
       [theme.breakpoints.up("md")]: {
         paddingTop: theme.spacing(LAYOUT_PADDING + 1),
         paddingBottom: theme.spacing(LAYOUT_PADDING + 1)
       }
+    })
+  }),
+  bodyMain: (props) => ({
+    ...(props.contentHeavy && {
+      maxWidth: 900,
+      margin: "auto"
     })
   })
 }));

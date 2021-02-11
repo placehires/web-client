@@ -80,7 +80,7 @@ const Article: React.FC<ArticleProps> = ({ data }) => {
     }
   } = data;
   return (
-    <PublicLayout seoTitle={title} bodyPadding>
+    <PublicLayout seoTitle={title} contentHeavy>
       <ArticleTemplate
         content={body}
         author={author}
