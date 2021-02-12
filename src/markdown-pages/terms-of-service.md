@@ -45,7 +45,7 @@ You are only permitted to use the content as expressly authorized by us or the s
 
 These other websites and parties are not under our control, and you acknowledge that we are not responsible for the accuracy, copyright compliance, legality, decency, or any other aspect of the content of such sites, nor are we responsible for errors or omissions in any references to other parties or their products and services. The inclusion of such a link or reference is provided merely as a convenience and does not imply endorsement of, or association with, the Website or party by us, or any warranty of any kind, either express or implied.
 
-#### **Term and Terminations:**
+#### **Term and Terminations**
 
 These Terms and Conditions will become effective in relation to you when you create a Matchii account or when you start using the Matchii and will remain effective until terminated by you or by us.
 
