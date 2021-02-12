@@ -4,7 +4,14 @@ orbs:
 workflows:
   main:
     jobs:
+      - check_branch_needs_testing:
+          filters:
+            branches:
+              ignore:
+                - /cms\/.*/
       - lint_build_test_deploy
+        - requires:
+          - check_branch_needs_testing
 #      - hold_for_deploy:
 #          type: approval
 #          requires:
