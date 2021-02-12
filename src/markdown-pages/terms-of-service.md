@@ -25,7 +25,7 @@ Matchii has a privacy policy available on site, which can be applied to any use 
 
 Users of Matchii’s services for him/her personal and non-commercial use will be subject to termination of use if the user is found to have used the service commercially. Any intention of commercial use must be subject to permission from Matchii’s representative.
 
-User agrees not to be involved with any of the following practices that include**:**  Unlawful, threatening, abusive, harassing, defamatory, libelous, deceptive, fraudulent, invasive of another's privacy, tortious, contains explicit or graphic descriptions or accounts of sexual acts (including but not limited to sexual language of a violent or threatening nature directed at another individual or group of individuals), or otherwise violates our rules or policies
+User agrees not to be involved with any of the following practices that include**:**  Unlawful, threatening, abusive, harassing, defamatory, libelous, deceptive, fraudulent, invasive of another's privacy, tortious, contains explicit or graphic descriptions or accounts of sexual acts (including but not limited to sexual language of a violent or threatening nature directed at another individual or group of individuals), or otherwise visadolates our rules or policies
 
 * Victimizes, harasses, degrades, or intimidates an individual or group of individuals on the basis of religion, gender, sexual orientation, race, ethnicity, age, or disability
 * Infringes on any patent, trademark, trade secret, copyright, right of publicity, or other proprietary rights of any party
@@ -35,7 +35,7 @@ User agrees not to be involved with any of the following practices that include*
 
 **You agree that we may at any time, and at our sole discretion, terminate your affiliation, account, with our site without prior notice to you for violating any of the above provisions.** 
 
-#### **Intellectual Property** 
+#### **Intellectual Property**
 
 By accepting these Terms and Conditions, you acknowledge and agree that all content presented to you on this site is protected by copyrights, trademarks, service marks, patents, or other proprietary rights and laws, and is the sole property of Matchii Inc. 
 
