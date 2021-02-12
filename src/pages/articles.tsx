@@ -9,7 +9,7 @@ import PublicLayout from "../layout/PublicLayout";
 
 const query = graphql`
   query {
-    headerImage: file(relativePath: { eq: "forRestaurants.png" }) {
+    headerImage: file(relativePath: { eq: "articles.png" }) {
       ...fluidImage
     }
 
