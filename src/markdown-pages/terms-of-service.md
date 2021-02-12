@@ -26,15 +26,15 @@ Failure to accept all of these terms of service means that you are strictly not 
 
   **You agree that we may at any time, and at our sole discretion, terminate your affiliation, account, with our site without prior notice to you for violating any of the above provisions.** 
 
-###  \
-**Intellectual Property By accepting these Terms and Conditions, you acknowledge and agree that all content presented to you on this site is protected by copyrights, trademarks, service marks, patents or other proprietary rights and laws, and is the sole property of Matchii Inc.** 
+###  
+**Intellectual Property By accepting these Terms and Conditions, you acknowledge and agree that all content presented to you on this site is protected by copyrights, trademarks, service marks, patents, or other proprietary rights and laws, and is the sole property of Matchii Inc.** 
 
 You are only permitted to use the content as expressly authorized by us or the specific content provider. Except for a single copy made for personal use only, you may not copy, reproduce, modify, republish, upload, post, transmit, or distribute any documents or information from this site in any form or by any means without prior written permission from us or the specific content provider, and you are solely responsible for obtaining permission before reusing any copyrighted material that is available on this Website.
 
 * ***Third Party Websites:*** This Website may link you to other sites on the Internet or otherwise include references to information, documents, software, materials and/or services provided by other parties. These websites may contain information or material that some people may find inappropriate or offensive.
 
-These other websites and parties are not under our control, and you acknowledge that we are not responsible for the accuracy, copyright compliance, legality, decency, or any other aspect of the content of such sites, nor are we responsible for errors or omissions in any references to other parties or their products and services. The inclusion of such a link or reference is provided merely as a convenience and does not imply endorsement of, or association with, the Website or party by us, or any warranty of any kind, either express or implied.\
-\
+These other websites and parties are not under our control, and you acknowledge that we are not responsible for the accuracy, copyright compliance, legality, decency, or any other aspect of the content of such sites, nor are we responsible for errors or omissions in any references to other parties or their products and services. The inclusion of such a link or reference is provided merely as a convenience and does not imply endorsement of, or association with, the Website or party by us, or any warranty of any kind, either express or implied.
+
 ***Term and Terminations:***  These Terms and Conditions will become effective in relation to you when you create a Matchii account or when you start using the Matchii and will remain effective until terminated by you or by us.
 
-Matchii reserves the right to terminate this Terms and Conditions or suspend your account at any time in case of unauthorized, or suspected unauthorized use of the Website whether in contravention of these Terms and Conditions or otherwise. If Matchii terminates these Terms and Conditions, or suspends your account for any of the reasons set out in this section, Matchii shall have no liability or responsibility to you.
+Matchii reserves the right to terminate this Terms and Conditions or suspend your account at any time in case of unauthorized, or suspected unauthorized use of the Website whether in contravention of these Terms and Conditions or otherwise. If Matchii terminates these Terms and Conditions or suspends your account for any of the reasons set out in this section, Matchii shall have no liability or responsibility to you.
