@@ -30,13 +30,13 @@ collections:
           - { label: "Template Key", name: "templateKey", widget: "hidden", default: "terms-of-service" }
           - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "articles"
-    label: "Articles"
-    folder: "src/markdown-pages/articles"
+  - name: "blog"
+    label: "Blog"
+    folder: "src/markdown-pages/blog"
     create: true
     slug: "{{title}}"
     fields:
-      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "article"}
+      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "blog-post"}
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Author", name: "author", widget: "string"}
       - {label: "Publish Date", name: "date", widget: "datetime"}

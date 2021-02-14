@@ -4,17 +4,17 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
-import NewsArticle from "../components/NewsArticle";
+import BlogPostCard from "../components/public/BlogPostCard";
 import PublicLayout from "../layout/PublicLayout";
 
 const query = graphql`
   query {
-    headerImage: file(relativePath: { eq: "articles.png" }) {
+    headerImage: file(relativePath: { eq: "blog.png" }) {
       ...fluidImage
     }
 
     allMdx(
-      filter: { frontmatter: { templateKey: { eq: "article" }, featuredPost: { eq: true } } }
+      filter: { frontmatter: { templateKey: { eq: "blog-post" }, featuredPost: { eq: true } } }
       sort: { order: DESC, fields: [frontmatter___date] }
     ) {
       nodes {
@@ -34,12 +34,12 @@ const query = graphql`
   }
 `;
 
-const Articles = () => {
+const Blog = () => {
   const { allMdx, headerImage } = useStaticQuery(query);
   const classes = useStyles();
 
   return (
-    <PublicLayout headerImage={headerImage.childImageSharp.fluid} headerPageTitle="Articles">
+    <PublicLayout headerImage={headerImage.childImageSharp.fluid} headerPageTitle="Blog">
       <Typography variant="h4" className={classes.panelRow}>
         Featured
       </Typography>
@@ -47,7 +47,7 @@ const Articles = () => {
       <Grid container className={classes.panel} spacing={3}>
         {allMdx.nodes.map(({ slug, frontmatter, body }: any) => (
           <Grid item xs={12} sm={6} md={4} key={slug}>
-            <NewsArticle
+            <BlogPostCard
               fluidImage={frontmatter.featuredImage?.childImageSharp?.fluid}
               title={frontmatter.title}
               author={frontmatter.author}
@@ -63,7 +63,7 @@ const Articles = () => {
   );
 };
 
-export default Articles;
+export default Blog;
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {

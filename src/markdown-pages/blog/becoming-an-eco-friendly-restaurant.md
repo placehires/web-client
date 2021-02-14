@@ -1,5 +1,5 @@
 ---
-templateKey: article
+templateKey: blog-post
 title: Becoming an Eco-Friendly Restaurant
 author: "Mirary Montero "
 date: 2021-02-11T16:54:40.236Z

@@ -1,11 +1,11 @@
 import React from "react";
-import { ArticleTemplate } from "../../templates/article";
+import { BlogPostTemplate } from "../../templates/blog-post";
 
-const ArticlePreview = ({ entry, getAsset }: any) => {
+const BlogPostPreview = ({ entry, getAsset }: any) => {
   const image = entry.getIn(["data", "featuredImage"]);
   const src = getAsset(image);
   return (
-    <ArticleTemplate
+    <BlogPostTemplate
       preview
       content={entry.getIn(["data", "body"])}
       author={entry.getIn(["data", "author"])}
@@ -17,4 +17,4 @@ const ArticlePreview = ({ entry, getAsset }: any) => {
   );
 };
 
-export default ArticlePreview;
+export default BlogPostPreview;

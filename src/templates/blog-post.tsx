@@ -8,7 +8,7 @@ import RenderMarkdown from "../cms/RenderMarkdown";
 import PublicLayout from "../layout/PublicLayout";
 import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
 
-type ArticleTemplateProps = {
+type BlogPostTemplateProps = {
   content: string;
   summary: string;
   author: string;
@@ -21,7 +21,7 @@ type ArticleTemplateProps = {
   imgSrc?: string;
 };
 
-export const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
+export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
   content = "",
   summary,
   author,
@@ -68,11 +68,11 @@ export const ArticleTemplate: React.FC<ArticleTemplateProps> = ({
   );
 };
 
-type ArticleProps = {
+type BlogPostProps = {
   data: any;
 };
 
-const Article: React.FC<ArticleProps> = ({ data }) => {
+const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
   const {
     mdx: {
       body,
@@ -81,7 +81,7 @@ const Article: React.FC<ArticleProps> = ({ data }) => {
   } = data;
   return (
     <PublicLayout seoTitle={title} contentHeavy>
-      <ArticleTemplate
+      <BlogPostTemplate
         content={body}
         author={author}
         title={title}
@@ -93,7 +93,7 @@ const Article: React.FC<ArticleProps> = ({ data }) => {
   );
 };
 
-export default Article;
+export default BlogPost;
 
 export const pageQuery = graphql`
   query MyQuery($id: String!) {

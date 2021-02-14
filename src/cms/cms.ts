@@ -1,5 +1,5 @@
 import CMS from "netlify-cms-app";
-import ArticlePreview from "./preview-templates/ArticlePreview";
+import BlogPostPreview from "./preview-templates/BlogPostPreview";
 import MarkdownBodyPreview from "./preview-templates/MarkdownBodyPreview";
 import withAppStyle from "./withAppStyle";
 
@@ -15,4 +15,4 @@ CMS.init({
 
 CMS.registerPreviewTemplate("privacy-policy", withAppStyle(MarkdownBodyPreview));
 CMS.registerPreviewTemplate("terms-of-service", withAppStyle(MarkdownBodyPreview));
-CMS.registerPreviewTemplate("articles", withAppStyle(ArticlePreview));
+CMS.registerPreviewTemplate("blog", withAppStyle(BlogPostPreview));

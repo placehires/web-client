@@ -12,7 +12,7 @@ type StyleProps = {
   fullHeight?: boolean;
   // add top and bottom padding for body
   bodyPadding?: boolean;
-  // limit width for text content oriented pages (such as articles, privacy...)
+  // limit width for text content oriented pages (such as blog, privacy...)
   contentHeavy?: boolean;
 };
 

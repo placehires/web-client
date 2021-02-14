@@ -9,9 +9,9 @@ import { Link } from "gatsby";
 import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
 import readingTime from "reading-time";
-import { MULTI_LINE_TRIM } from "../constants/styles";
+import { MULTI_LINE_TRIM } from "../../constants/styles";
 
-type NewsArticleProps = {
+type BlogPostCardProps = {
   fluidImage: FluidObject;
   summary: string;
   title: string;
@@ -21,7 +21,7 @@ type NewsArticleProps = {
   content: string;
 };
 
-const NewsArticle: React.FC<NewsArticleProps> = ({
+const BlogPostCard: React.FC<BlogPostCardProps> = ({
   fluidImage,
   summary,
   title,
@@ -31,8 +31,8 @@ const NewsArticle: React.FC<NewsArticleProps> = ({
   content
 }) => {
   const classes = useStyles();
-  const articleDate = new Date(date);
-  const dateFormat = `MMM d${isSameYear(new Date(), articleDate) ? "" : ", yyy'"}`;
+  const publishedDate = new Date(date);
+  const dateFormat = `MMM d${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
 
   return (
     <Card>
@@ -80,4 +80,4 @@ const useStyles = makeStyles((theme) => ({
   }
 }));
 
-export default NewsArticle;
+export default BlogPostCard;
