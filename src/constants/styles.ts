@@ -1,4 +1,5 @@
 import { Theme } from "@material-ui/core/styles";
+import { CSSProperties } from "@material-ui/styles/withStyles/withStyles";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
@@ -85,4 +86,38 @@ export const customButtonColor = (backgroundColor: string) => {
       backgroundColor: dark
     }
   };
+};
+
+const defaultDividerWithContentOptions = {
+  borderWidth: 1,
+  borderColor: "#b7c9cc",
+  contentHorizontalPadding: 3
+};
+
+export const dividerWithContent = (
+  theme: Theme,
+  options?: Partial<typeof defaultDividerWithContentOptions>
+) => {
+  options = {
+    ...defaultDividerWithContentOptions,
+    ...options
+  };
+  return {
+    position: "relative",
+    textAlign: "center",
+    "&::before": {
+      position: "absolute",
+      top: "50%",
+      left: 0,
+      width: "100%",
+      borderTop: `${options.borderWidth}px solid ${options.borderColor}`,
+      content: "''"
+    },
+    "& :first-child": {
+      position: "relative",
+      zIndex: 1,
+      padding: theme.spacing(0, options.contentHorizontalPadding),
+      background: "#fff"
+    }
+  } as CSSProperties;
 };
