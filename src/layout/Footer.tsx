@@ -1,11 +1,11 @@
 import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Instagram, LinkedIn } from "@material-ui/icons";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
-import InstagramIcon from '@material-ui/icons/Instagram';
 
 const LOGO_QUERY = graphql`
   query {
@@ -15,14 +15,6 @@ const LOGO_QUERY = graphql`
           ...GatsbyImageSharpFixed_withWebp
         }
       }
-    }
-
-    instagram: file(relativePath: { eq: "icons/instagram.png" }) {
-        childImageSharp {
-            fixed(width: 29, height: 29, quality: 100) {
-                ...GatsbyImageSharpFixed_withWebp
-            }
-        }
     }
 
     footer: file(relativePath: { eq: "footer.png" }) {
@@ -35,77 +27,99 @@ const Footer: React.FC = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(LOGO_QUERY);
   const logoFixed = imagesQuery.logo.childImageSharp.fixed;
-  const instagram = imagesQuery.instagram.childImageSharp.fixed;
   const footer = imagesQuery.footer.childImageSharp.fluid;
 
   return (
-    <BackgroundImage
-      fullHeight
-      fluid={footer}
-      contentClassName={classes.wrapper}
-      alt="Matchii Footer Purple Image"
-    >
-      <Container component="div" maxWidth="lg">
-        <Grid container spacing={4}>
-          <Grid item sm={7}>
-            <Grid container>
-              <Grid item sm={10}>
-                <Img
-                  fixed={logoFixed}
-                  loading="eager"
-                  fadeIn={false}
-                  className={classes.logo}
-                  alt=""
-                />
-                <Typography>A brighter tomorrow starts with you</Typography>
+    <footer>
+      <BackgroundImage
+        fullHeight
+        fluid={footer}
+        contentClassName={classes.wrapper}
+        alt="Matchii Footer Purple Image"
+      >
+        <Container component="div" maxWidth="lg">
+          <Grid container spacing={4}>
+            <Grid item sm={7}>
+              <Grid container>
+                <Grid item sm={10}>
+                  <Img
+                    fixed={logoFixed}
+                    loading="eager"
+                    fadeIn={false}
+                    className={classes.logo}
+                    alt=""
+                  />
+                  <Typography>A brighter tomorrow starts with you.</Typography>
+                </Grid>
               </Grid>
             </Grid>
+            <Grid item sm={5}>
+              <Typography variant="h4" component="h3">
+                Quick Links
+              </Typography>
+              <div className={classes.linksWrapper}>
+                {PUBLIC_LINKS.map(({ name, to }) => (
+                  <Typography
+                    key={to}
+                    variant="h6"
+                    component={Link}
+                    to={to}
+                    className={classes.link}
+                  >
+                    {name}
+                  </Typography>
+                ))}
+              </div>
+            </Grid>
+            <Grid item xs={12} className={classes.socialMediaWrapper}>
+              <div className={classes.halfSeparator} />
+              <div className={classes.socialMediaLogoWrapper}>
+                <SocialMediaLogo href="https://linkedin.com/company/matchii" Icon={LinkedIn} />
+                <SocialMediaLogo href="https://www.instagram.com/matchii.io/" Icon={Instagram} />
+              </div>
+              <div className={classes.halfSeparator} />
+            </Grid>
+            <Grid item xs={12}>
+              <Typography align="center" className={classes.copyright}>
+                &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
+              </Typography>
+              <Typography variant="h3" color="inherit" align="center">
+                <MLink
+                  component={Link}
+                  to="/privacy-policy"
+                  variant="body1"
+                  underline="none"
+                  color="inherit"
+                  className={classes.legalLink}
+                >
+                  Privacy Policy
+                </MLink>
+                <MLink
+                  component={Link}
+                  to="/terms-of-service"
+                  variant="body1"
+                  underline="none"
+                  color="inherit"
+                  className={classes.legalLink}
+                >
+                  Terms of Service
+                </MLink>
+              </Typography>
+            </Grid>
           </Grid>
-          <Grid item sm={5}>
-            <Typography variant="h4" component="h3">
-              Quick Links
-            </Typography>
-            <div className={classes.linksWrapper}>
-              {PUBLIC_LINKS.map(({ name, to }) => (
-                <Typography key={to} variant="h6" component={Link} to={to} className={classes.link}>
-                  {name}
-                </Typography>
-              ))}
-            </div>
-          </Grid>
-          {/*<Grid item xs={12} className={classes.socialMediaWrapper}>*/}
-          {/*  <InstagramIcon fontSize="large"/>*/}
-          {/*</Grid>*/}
-          <Grid item xs={12}>
-            <Typography align="center" className={classes.copyright}>
-              &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
-            </Typography>
-            <Typography variant="h3" color="inherit" align="center">
-              <MLink
-                component={Link}
-                to="/privacy-policy"
-                variant="body1"
-                underline="none"
-                color="inherit"
-                className={classes.legalLink}
-              >
-                Privacy Policy
-              </MLink>
-              <MLink
-                component={Link}
-                to="/terms-of-service"
-                variant="body1"
-                underline="none"
-                color="inherit"
-                className={classes.legalLink}
-              >
-                Terms of Service
-              </MLink>
-            </Typography>
-          </Grid>
-        </Grid>
-      </Container>
-    </BackgroundImage>
+        </Container>
+      </BackgroundImage>
+    </footer>
+  );
+};
+
+const SocialMediaLogo = ({ href, Icon }: any) => {
+  const classes = useStyles();
+
+  return (
+    <MLink href={href} className={classes.socialMediaLogo} color="inherit" target="_blank">
+      <Icon fontSize="large" />
+    </MLink>
   );
 };
 
@@ -118,12 +132,37 @@ const useStyles = makeStyles((theme: Theme) => ({
     top: -12
   },
   socialMediaWrapper: {
-    padding: 0,
-
+    display: "flex",
+    justifyContent: "center",
+    padding: "0 !important"
+  },
+  halfSeparator: {
+    [theme.breakpoints.down("xs")]: {
+      display: "none"
+    },
+    flex: 1,
+    position: "relative",
+    textAlign: "center",
+    "&::before": {
+      position: "absolute",
+      top: "50%",
+      left: 0,
+      width: "100%",
+      borderTop: `1px solid white`,
+      content: "''"
+    }
+  },
+  socialMediaLogoWrapper: {
+    display: "flex",
+    margin: theme.spacing(0, 2)
   },
   socialMediaLogo: {
-    top: -10,
-    marginLeft: theme.spacing(2)
+    margin: theme.spacing(0, 1),
+    display: "flex",
+    alignSelf: "center",
+    "& :hover": {
+      color: "#9A64DD"
+    }
   },
   linksWrapper: {
     marginTop: 14,
