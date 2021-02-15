@@ -60,10 +60,11 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   wrapper: (props) => ({
+    display: "flex",
+    flexDirection: "column",
+    minHeight: "100%",
     ...(props.fullHeight && {
-      display: "flex",
       position: "fixed",
-      flexDirection: "column",
       top: 0,
       bottom: 0,
       left: 0,
@@ -71,9 +72,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     })
   }),
   body: (props) => ({
-    ...(props.fullHeight && {
-      flex: 1
-    }),
+    flex: 1,
     ...((props.bodyPadding || props.contentHeavy) && {
       paddingTop: theme.spacing(LAYOUT_PADDING),
       paddingBottom: theme.spacing(LAYOUT_PADDING),

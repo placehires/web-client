@@ -1,12 +1,12 @@
-import { Button,Hidden,Typography } from "@material-ui/core";
-import { makeStyles,Theme } from "@material-ui/core/styles";
+import { Button, Hidden, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 
 type QuestionnaireBoxProps = {
-  progressValue: number
-}
+  progressValue: number;
+};
 
 const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) => {
   const classes = useStyles();

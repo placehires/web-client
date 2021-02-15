@@ -2,7 +2,9 @@ import DateFnsUtils from "@date-io/date-fns";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import { Router } from "@reach/router";
 import React from "react";
+import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { appBackground } from "../constants/styles";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
@@ -17,8 +19,6 @@ import Jobs from "../private-pages/Jobs";
 import Profile from "../private-pages/Profile";
 import Questionnaire from "../private-pages/Questionnaire";
 import UpcomingInterviews from "../private-pages/UpcomingInterviews";
-import Helmet from "react-helmet";
-import { appBackground } from "../constants/styles";
 
 const App: React.FC<AuthInjectedProps> = () => {
   return (

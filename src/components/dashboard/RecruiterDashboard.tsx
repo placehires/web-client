@@ -1,4 +1,4 @@
-import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
@@ -49,7 +49,7 @@ const RecruiterDashboard = () => {
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
-          <QuestionnaireBox progressValue={questionnaireProgressValue}/>
+          <QuestionnaireBox progressValue={questionnaireProgressValue} />
         </Grid>
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />

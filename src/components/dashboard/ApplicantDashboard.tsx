@@ -1,4 +1,4 @@
-import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
@@ -6,7 +6,6 @@ import { LAYOUT_PADDING } from "../../constants/styles";
 import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
-import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 import MatchCard from "./MatchCard";
@@ -42,7 +41,7 @@ const ApplicantDashboard = () => {
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
-          <QuestionnaireBox progressValue={questionnaireProgressValue}/>
+          <QuestionnaireBox progressValue={questionnaireProgressValue} />
         </Grid>
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />
