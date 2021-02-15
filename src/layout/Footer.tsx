@@ -5,6 +5,7 @@ import Img from "gatsby-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
+import InstagramIcon from '@material-ui/icons/Instagram';
 
 const LOGO_QUERY = graphql`
   query {
@@ -14,6 +15,14 @@ const LOGO_QUERY = graphql`
           ...GatsbyImageSharpFixed_withWebp
         }
       }
+    }
+
+    instagram: file(relativePath: { eq: "icons/instagram.png" }) {
+        childImageSharp {
+            fixed(width: 29, height: 29, quality: 100) {
+                ...GatsbyImageSharpFixed_withWebp
+            }
+        }
     }
 
     footer: file(relativePath: { eq: "footer.png" }) {
@@ -26,6 +35,7 @@ const Footer: React.FC = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(LOGO_QUERY);
   const logoFixed = imagesQuery.logo.childImageSharp.fixed;
+  const instagram = imagesQuery.instagram.childImageSharp.fixed;
   const footer = imagesQuery.footer.childImageSharp.fluid;
 
   return (
@@ -63,6 +73,9 @@ const Footer: React.FC = () => {
               ))}
             </div>
           </Grid>
+          {/*<Grid item xs={12} className={classes.socialMediaWrapper}>*/}
+          {/*  <InstagramIcon fontSize="large"/>*/}
+          {/*</Grid>*/}
           <Grid item xs={12}>
             <Typography align="center" className={classes.copyright}>
               &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
@@ -103,6 +116,14 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   logo: {
     top: -12
+  },
+  socialMediaWrapper: {
+    padding: 0,
+
+  },
+  socialMediaLogo: {
+    top: -10,
+    marginLeft: theme.spacing(2)
   },
   linksWrapper: {
     marginTop: 14,
