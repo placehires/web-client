@@ -1,4 +1,5 @@
 import { DataProxy } from "@apollo/client";
+import { formatDistanceToNow } from "date-fns";
 import { DocumentNode } from "graphql";
 import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent } from "react";
 import { VIDEO_EVENT_NAME } from "../constants/analytics";
@@ -165,4 +166,10 @@ export const logVideoEvent = (
     video_duration: duration,
     video_position: currentTime
   });
+};
+
+export const formatDistanceToNowWithoutApproximation = (
+  ...args: Parameters<typeof formatDistanceToNow>
+) => {
+  return formatDistanceToNow(...args).replace(/(about|over|almost|less than) /g, "");
 };

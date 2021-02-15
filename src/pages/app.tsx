@@ -2,7 +2,9 @@ import DateFnsUtils from "@date-io/date-fns";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import { Router } from "@reach/router";
 import React from "react";
+import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
+import { appBackground } from "../constants/styles";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
 import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
@@ -21,6 +23,9 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 const App: React.FC<AuthInjectedProps> = () => {
   return (
     <MuiPickersUtilsProvider utils={DateFnsUtils}>
+      <Helmet>
+        <style>{`body { background-color: ${appBackground};`}</style>
+      </Helmet>
       <Router basepath="/app">
         <Application path="/applications" />
         <Dashboard path="/dashboard" />

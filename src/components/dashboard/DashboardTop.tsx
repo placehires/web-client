@@ -2,7 +2,7 @@ import { Avatar, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import React from "react";
-import { BOX_BACKGROUND_COLOR, LAYOUT_PADDING } from "../../constants/styles";
+import { LAYOUT_PADDING } from "../../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 
 interface DashboardTopProps extends AuthInjectedProps {
@@ -39,7 +39,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   topCard: {
     width: "100vw",
     marginLeft: "calc(-50vw + 50%)",
-    backgroundColor: BOX_BACKGROUND_COLOR,
+    backgroundColor: "#4A148B1A",
     padding: theme.spacing(LAYOUT_PADDING),
     [theme.breakpoints.up("sm")]: {
       marginTop: theme.spacing(-LAYOUT_PADDING)
