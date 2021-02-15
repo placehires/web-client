@@ -1,10 +1,12 @@
 import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ThemeProvider } from "@material-ui/styles";
 import { graphql } from "gatsby";
 import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
 import readingTime from "reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
+import { blogTheme } from "../gatsby-theme-material-ui-top-layout/theme";
 import PublicLayout from "../layout/PublicLayout";
 import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
 
@@ -34,7 +36,7 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
   const classes = useStyles();
 
   return (
-    <>
+    <ThemeProvider theme={blogTheme}>
       <div className={classes.intro}>
         <Typography variant="h2" align="center" className={classes.title}>
           {title}
@@ -64,7 +66,7 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
       <div className={classes.body}>
         <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
       </div>
-    </>
+    </ThemeProvider>
   );
 };
 
@@ -80,7 +82,7 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
     }
   } = data;
   return (
-    <PublicLayout seoTitle={title} contentHeavy>
+    <PublicLayout seoTitle={title} bodyPadding>
       <BlogPostTemplate
         content={body}
         author={author}
@@ -113,8 +115,15 @@ export const pageQuery = graphql`
   }
 `;
 
+const postWidth = {
+  maxWidth: 750,
+  margin: "auto"
+};
+
 const useStyles = makeStyles((theme: Theme) => ({
-  intro: {},
+  intro: {
+    ...postWidth
+  },
   title: {},
   summary: {
     marginTop: theme.spacing(2)
@@ -130,6 +139,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     width: "100%"
   },
   body: {
-    paddingTop: theme.spacing(0.5)
+    paddingTop: theme.spacing(0.5),
+    ...postWidth
   }
 }));
