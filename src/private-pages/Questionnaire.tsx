@@ -6,7 +6,7 @@ import BoxLayout from "../components/BoxLayout";
 import BorderLinearProgress from "../components/progress/BorderLinearProgress";
 import Question from "../components/questionnaire/Question";
 import PrivateLayout from "../layout/PrivateLayout";
-
+// TODO: BUGGY - needs updating
 const QUESTIONS_PER_SECTION = 3;
 
 interface QuestionData {
@@ -17,50 +17,51 @@ interface QuestionData {
 
 type QuestionnaireProps = RouteComponentProps;
 
+const q1: QuestionData = {
+  description:
+    "On a Saturday at 3pm, you have been working on an assignment " +
+    "and finished earlier than expected.",
+  guidingQuestion: "What would you do",
+  options: [
+    "Arrange a night out with your friends(Most Extrovert)",
+    "Call a friend and go to the movies",
+    "Stay at home watching a movie or reading a book" + "Going on a Walk(most introvert)"
+  ]
+};
+const q2: QuestionData = {
+  description: "Question Description2",
+  guidingQuestion: "Guiding Question2",
+  options: ["opt1", "opt2", "opt3"]
+};
+const q3: QuestionData = {
+  description: "Question Description3",
+  guidingQuestion: "Guiding Question3",
+  options: ["opt1", "opt2", "opt3"]
+};
+const q4: QuestionData = {
+  description: "Question Description4",
+  guidingQuestion: "Guiding Question3",
+  options: ["opt1", "opt2", "opt3"]
+};
+const q5: QuestionData = {
+  description: "Question Description5",
+  guidingQuestion: "Guiding Question3",
+  options: ["opt1", "opt2", "opt3"]
+};
+const q6: QuestionData = {
+  description: "Question Description6",
+  guidingQuestion: "Guiding Question3",
+  options: ["opt1", "opt2", "opt3"]
+};
+const q7: QuestionData = {
+  description: "Question Description7",
+  guidingQuestion: "Guiding Question3",
+  options: ["opt1", "opt2", "opt3"]
+};
+const questions = [q1, q2, q3, q4, q5, q6, q7];
+
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
   //mock data TODO: Replace with Real Data
-  const q1: QuestionData = {
-    description:
-      "On a Saturday at 3pm, you have been working on an assignment " +
-      "and finished earlier than expected.",
-    guidingQuestion: "What would you do",
-    options: [
-      "Arrange a night out with your friends(Most Extrovert)",
-      "Call a friend and go to the movies",
-      "Stay at home watching a movie or reading a book" + "Going on a Walk(most introvert)"
-    ]
-  };
-  const q2: QuestionData = {
-    description: "Question Description2",
-    guidingQuestion: "Guiding Question2",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const q3: QuestionData = {
-    description: "Question Description3",
-    guidingQuestion: "Guiding Question3",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const q4: QuestionData = {
-    description: "Question Description4",
-    guidingQuestion: "Guiding Question3",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const q5: QuestionData = {
-    description: "Question Description5",
-    guidingQuestion: "Guiding Question3",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const q6: QuestionData = {
-    description: "Question Description6",
-    guidingQuestion: "Guiding Question3",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const q7: QuestionData = {
-    description: "Question Description7",
-    guidingQuestion: "Guiding Question3",
-    options: ["opt1", "opt2", "opt3"]
-  };
-  const questions = [q1, q2, q3, q4, q5, q6, q7];
   const [sectionNumber, setSectionNumber] = useState(1);
   const [questionsToRender, setQuestionsToRender] = useState(
     questions.slice(

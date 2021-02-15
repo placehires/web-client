@@ -1,4 +1,5 @@
 import { Theme } from "@material-ui/core/styles";
+import { CSSProperties } from "@material-ui/styles/withStyles/withStyles";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
@@ -7,7 +8,10 @@ export const EMAIL_BAR_HEIGHT = 45.4;
 
 export const LAYOUT_PADDING = 3; // do not change
 
-export const BOX_BACKGROUND_COLOR = "#ededed";
+// background for the App (/app)
+export const appBackground = "#f3f2ef";
+
+export const BOX_BACKGROUND_COLOR = "#fff";
 
 export const BOX_SHADOW = {
   boxShadow: "0px 10px 20px #00000029",
@@ -22,6 +26,14 @@ export const FULL_SCREEN_WIDTH = {
   width: "100vw",
   marginLeft: "calc(-50vw + 50%)"
 };
+
+export const MULTI_LINE_TRIM = (lines: number) => ({
+  display: "-webkit-box",
+  "-webkit-line-clamp": lines,
+  "-webkit-box-orient": "vertical",
+  overflow: "hidden",
+  textOverflow: "ellipsis"
+});
 
 const headerBottomBorderDefaultOptions = (theme: Theme) => ({
   borderColor: theme.palette.primary.main,
@@ -74,4 +86,38 @@ export const customButtonColor = (backgroundColor: string) => {
       backgroundColor: dark
     }
   };
+};
+
+const defaultDividerWithContentOptions = {
+  borderWidth: 1,
+  borderColor: "#b7c9cc",
+  contentHorizontalPadding: 3
+};
+
+export const dividerWithContent = (
+  theme: Theme,
+  options?: Partial<typeof defaultDividerWithContentOptions>
+) => {
+  options = {
+    ...defaultDividerWithContentOptions,
+    ...options
+  };
+  return {
+    position: "relative",
+    textAlign: "center",
+    "&::before": {
+      position: "absolute",
+      top: "50%",
+      left: 0,
+      width: "100%",
+      borderTop: `${options.borderWidth}px solid ${options.borderColor}`,
+      content: "''"
+    },
+    "& :first-child": {
+      position: "relative",
+      zIndex: 1,
+      padding: theme.spacing(0, options.contentHorizontalPadding),
+      background: "#fff"
+    }
+  } as CSSProperties;
 };

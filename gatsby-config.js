@@ -13,7 +13,8 @@ module.exports = {
   },
   flags: {
     DEV_SSR: false,
-    PRESERVE_WEBPACK_CACHE: true
+    PRESERVE_WEBPACK_CACHE: true,
+    FAST_REFRESH: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -25,7 +26,7 @@ module.exports = {
             google: [
               {
                 family: "Raleway",
-                variants: ["300", "500", "600", "800"],
+                variants: ["300", "600", "800"],
                 strategy: "cdn"
               },
               {
@@ -91,6 +92,13 @@ module.exports = {
     {
       resolve: "gatsby-source-filesystem",
       options: {
+        path: `${__dirname}/static/uploads`,
+        name: "uploads"
+      }
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
         path: `${__dirname}/src/pages`,
         name: "pages"
       }
@@ -100,13 +108,6 @@ module.exports = {
       options: {
         path: `${__dirname}/src/markdown-pages`,
         name: "markdown-pages"
-      }
-    },
-    {
-      resolve: "gatsby-source-filesystem",
-      options: {
-        path: `${__dirname}/static/uploads`,
-        name: "uploads"
       }
     },
     {
@@ -121,7 +122,15 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoCircle.png"
+        htmlFavicon: "src/assets/logoCircle.png",
+        customizeWebpackConfig: (config) => {
+          config.node = {
+            ...config.node,
+            fs: "empty",
+            child_process: "empty",
+            module: "empty"
+          };
+        }
       }
     },
     `gatsby-plugin-netlify`

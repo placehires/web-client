@@ -57,7 +57,7 @@ let theme = createMuiTheme({
     },
     subtitle2: {
       ...headerFontFamily,
-      fontWeight: 300
+      fontWeight: 600
     }
   },
   spacing: (factor) => `${0.5 * factor}rem`,
@@ -65,9 +65,20 @@ let theme = createMuiTheme({
     // global css
     MuiCssBaseline: {
       "@global": {
+        html: {
+          height: "100%"
+        },
         body: {
           overflowWrap: "break-word",
-          overflowX: "hidden"
+          overflowX: "hidden",
+          fontSize: "1rem",
+          height: "100%",
+          "& #___gatsby": {
+            height: "100%"
+          },
+          "& #gatsby-focus-wrapper": {
+            height: "100%"
+          }
         }
       }
     },
