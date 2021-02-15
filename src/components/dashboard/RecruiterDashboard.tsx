@@ -9,6 +9,7 @@ import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 import MatchCard from "./MatchCard";
+import QuestionnaireBox from "./QuestionnaireBox";
 
 const RecruiterDashboard = () => {
   const {
@@ -28,6 +29,7 @@ const RecruiterDashboard = () => {
   const [numInterviews, setNumInterviews] = useState(
     selectedData?.recruiterApplicationsByStatus.length || 0
   );
+  const questionnaireProgressValue = 40; // TODO: get value
   const classes = useStyles();
 
   const loading = underReviewLoading || selectedLoading;
@@ -47,22 +49,7 @@ const RecruiterDashboard = () => {
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
-          <BoxLayout>
-            <div className={classes.matchingApplication}>
-              <div>
-                <Typography variant="h6">Matching Application</Typography>
-                <Typography variant="body1" color="textSecondary">
-                  <Hidden mdDown>
-                    Complete the application for accurate matching. By fulfilling one <br />
-                    application, you can get matched with others.
-                  </Hidden>
-                </Typography>
-              </div>
-              <Button variant="contained" color="primary">
-                <Typography noWrap>Resume </Typography>
-              </Button>
-            </div>
-          </BoxLayout>
+          <QuestionnaireBox progressValue={questionnaireProgressValue}/>
         </Grid>
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />

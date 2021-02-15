@@ -7,7 +7,10 @@ export const EMAIL_BAR_HEIGHT = 45.4;
 
 export const LAYOUT_PADDING = 3; // do not change
 
-export const BOX_BACKGROUND_COLOR = "#ededed";
+// background for the App (/app)
+export const appBackground = "#f3f2ef";
+
+export const BOX_BACKGROUND_COLOR = "#fff";
 
 export const BOX_SHADOW = {
   boxShadow: "0px 10px 20px #00000029",

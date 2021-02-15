@@ -17,10 +17,15 @@ import Jobs from "../private-pages/Jobs";
 import Profile from "../private-pages/Profile";
 import Questionnaire from "../private-pages/Questionnaire";
 import UpcomingInterviews from "../private-pages/UpcomingInterviews";
+import Helmet from "react-helmet";
+import { appBackground } from "../constants/styles";
 
 const App: React.FC<AuthInjectedProps> = () => {
   return (
     <MuiPickersUtilsProvider utils={DateFnsUtils}>
+      <Helmet>
+        <style>{`body { background-color: ${appBackground};`}</style>
+      </Helmet>
       <Router basepath="/app">
         <Application path="/applications" />
         <Dashboard path="/dashboard" />
