@@ -1,7 +1,7 @@
 ---
 templateKey: terms-of-service
 ---
-#### **Acceptance of Terms**
+#### Acceptance of Terms
 
 Matchii Inc. has the sole responsibility for the website [www.matchii.io](https://matchii.io/) including associated applications (mobile sites and apps), services and technology accessible by Matchii together with content, tools, information and transactions deemed as “services”. These terms of service govern your access to and the use of the Services. These terms of service can and will include all other operating rules, procedures and policies that are published by Matchii on a routine basis.
 
@@ -9,19 +9,19 @@ Under the purposes of these Terms of Services, any user including you as an indi
 
 **Failure to accept all of these terms of service means that you are strictly not eligible to download and or use any of the exclusive content on Matchii.** 
 
-#### **Changes to Terms of Services**
+#### Changes to Terms of Services
 
 Matchii inc. has the right to modify or replace the terms of services including any policies at any time. Any relevant changes to the terms of services will be efficiently communicated to set users via email or preferred mode of communication. Under no circumstance can the terms of services be modified by the user unless presented with written consent. 
 
-#### **Eligibility**
+#### Eligibility
 
 You as a user, are at least 18 years of age to visit the site and use any of Matchii’s services. If you are under the age of 18, you are required to submit a supporting document from a guardian supporting your use of the service. Matchii Inc. will reserve the right to terminate any user’s access to the site if found to have violated the eligibility requirement.
 
-#### **Privacy**
+#### Privacy
 
 Matchii has a privacy policy available on site, which can be applied to any use of the service and can also be modified by Matchii Inc. at any point in time.
 
-#### **User Conduct**
+#### User Conduct
 
 Users of Matchii’s services for him/her personal and non-commercial use will be subject to termination of use if the user is found to have used the service commercially. Any intention of commercial use must be subject to permission from Matchii’s representative.
 
@@ -35,7 +35,7 @@ User agrees not to be involved with any of the following practices that include*
 
 **You agree that we may at any time, and at our sole discretion, terminate your affiliation, account, with our site without prior notice to you for violating any of the above provisions.** 
 
-#### **Intellectual Property** 
+#### Intellectual Property 
 
 By accepting these Terms and Conditions, you acknowledge and agree that all content presented to you on this site is protected by copyrights, trademarks, service marks, patents, or other proprietary rights and laws, and is the sole property of Matchii Inc. 
 
@@ -45,7 +45,7 @@ You are only permitted to use the content as expressly authorized by us or the s
 
 These other websites and parties are not under our control, and you acknowledge that we are not responsible for the accuracy, copyright compliance, legality, decency, or any other aspect of the content of such sites, nor are we responsible for errors or omissions in any references to other parties or their products and services. The inclusion of such a link or reference is provided merely as a convenience and does not imply endorsement of, or association with, the Website or party by us, or any warranty of any kind, either express or implied.
 
-#### **Term and Terminations**
+#### Term and Terminations
 
 These Terms and Conditions will become effective in relation to you when you create a Matchii account or when you start using the Matchii and will remain effective until terminated by you or by us.
 
