@@ -117,7 +117,13 @@ const SocialMediaLogo = ({ href, Icon }: any) => {
   const classes = useStyles();
 
   return (
-    <MLink href={href} className={classes.socialMediaLogo} color="inherit" target="_blank">
+    <MLink
+      href={href}
+      className={classes.socialMediaLogo}
+      color="inherit"
+      target="_blank"
+      rel="noopener"
+    >
       <Icon fontSize="large" />
     </MLink>
   );

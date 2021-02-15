@@ -110,4 +110,16 @@ let theme = createMuiTheme({
 });
 
 theme = responsiveFontSizes(theme);
+export const blogTheme = createMuiTheme(
+  {
+    typography: {
+      body1: {
+        [theme.breakpoints.up("sm")]: {
+          fontSize: "1.125rem"
+        }
+      }
+    }
+  },
+  theme
+);
 export default theme;

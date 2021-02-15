@@ -9,7 +9,7 @@ export const EMAIL_BAR_HEIGHT = 45.4;
 export const LAYOUT_PADDING = 3; // do not change
 
 // background for the App (/app)
-export const appBackground = "#f3f2ef";
+export const APP_BACKGROUND = "#f3f2ef";
 
 export const BOX_BACKGROUND_COLOR = "#fff";
 

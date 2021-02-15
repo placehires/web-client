@@ -1,11 +1,8 @@
 import "react-notifications-component/dist/theme.css";
 
-import { Typography } from "@material-ui/core";
-import { MDXProvider } from "@mdx-js/react";
 import ThemeTopLayout from "gatsby-theme-material-ui-top-layout/src/components/top-layout";
-import React, { useMemo } from "react";
+import React from "react";
 import ReactNotification from "react-notifications-component";
-
 import * as Sentry from "@sentry/gatsby";
 import { ApolloProvider } from "@apollo/client";
 import client from "../../apollo/client";
