@@ -1,0 +1,46 @@
+import { Typography } from "@material-ui/core";
+import { makeStyles } from "@material-ui/core/styles";
+import { MDXProvider, MDXProviderProps } from "@mdx-js/react";
+import React, { useMemo } from "react";
+
+const MDXProviderWithComponents: React.FC<Omit<MDXProviderProps, "components">> = ({
+  children
+}) => {
+  const classes = useStyles();
+
+  const headerComponents = useMemo(() => {
+    const result = {} as any;
+    Array(6)
+      .fill(0)
+      .forEach((_, i) => {
+        const curHeader = `h${i + 1}`;
+        result[curHeader] = (props: any) => (
+          <Typography
+            component={curHeader}
+            variant={curHeader}
+            className={classes.typography}
+            {...props}
+          />
+        );
+      });
+    return result;
+  }, [classes.typography]);
+  return (
+    <MDXProvider
+      components={{
+        ...headerComponents,
+        p: (props) => <Typography {...props} className={classes.typography} />
+      }}
+    >
+      {children}
+    </MDXProvider>
+  );
+};
+
+const useStyles = makeStyles({
+  typography: {
+    margin: "revert"
+  }
+});
+
+export default MDXProviderWithComponents;

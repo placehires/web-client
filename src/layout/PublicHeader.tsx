@@ -42,14 +42,15 @@ type PublicHeaderProps = {
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
-  const classes = useStyles({ ...props, open });
+  const withBackground = !!(props.fluidImage || props.pageTitleOnBackground);
+  const classes = useStyles({ ...props, open, withBackground });
 
   const mainHeaderSection = (
     <Toolbar disableGutters className={classes.toolbar}>
       <Container maxWidth="lg" className={classes.container}>
         <Grid container justify="space-between" alignItems="center">
           <Grid item className={classes.title}>
-            <SiteTitle purple={!props.fluidImage} />
+            <SiteTitle purple={!props.fluidImage && !props.pageTitleOnBackground} />
           </Grid>
 
           <Grid item className={classes.leftLinks}>
@@ -106,32 +107,45 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
     </Toolbar>
   );
 
+  const headerChildren = (
+    <>
+      {props.pageTitleOnBackground ? (
+        <div className={classes.pageTitleWrapper}>
+          <Typography variant="h2" component="h1" className={classes.pageTitle}>
+            {props.pageTitleOnBackground}
+          </Typography>
+        </div>
+      ) : (
+        props.children
+      )}
+    </>
+  );
+
   return (
     <div className={props.hideXl ? classes.hideXl : ""}>
       <Helmet>
         <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
       </Helmet>
       <AppBar position="static" color="inherit" className={classes.appBar} elevation={2}>
-        {props.fluidImage ? (
+        {withBackground ? (
           <div className={classes.backgroundWrapper}>
-            <BackgroundImage
-              alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
-              fluid={props.fluidImage}
-              loading="eager"
-              contentClassName={classes.backgroundContent}
-              fullHeight
-            >
-              {mainHeaderSection}
-              {props.pageTitleOnBackground ? (
-                <div className={classes.pageTitleWrapper}>
-                  <Typography variant="h2" component="h1" className={classes.pageTitle}>
-                    {props.pageTitleOnBackground}
-                  </Typography>
-                </div>
-              ) : (
-                props.children
-              )}
-            </BackgroundImage>
+            {props.fluidImage ? (
+              <BackgroundImage
+                alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
+                fluid={props.fluidImage}
+                loading="eager"
+                contentClassName={classes.backgroundContent}
+                fullHeight
+              >
+                {mainHeaderSection}
+                {headerChildren}
+              </BackgroundImage>
+            ) : (
+              <>
+                {mainHeaderSection}
+                {headerChildren}
+              </>
+            )}
           </div>
         ) : (
           mainHeaderSection
@@ -180,112 +194,114 @@ const hideMobile = (theme: Theme) => ({
   }
 });
 
-const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean }>((theme: Theme) => ({
-  appBar: (props) => ({
-    color: props.fluidImage ? "#fff" : props.color
-  }),
-  toolbar: (props) => ({
-    backgroundColor:
-      props.fluidImage && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
-    transitionDelay: props.fluidImage && props.open ? "0s" : "0.3s"
-  }),
-  backgroundWrapper: (props) => ({
-    height: props.backgroundHeight || 500,
-    position: "relative",
-    backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
-  }),
-  backgroundContent: {
-    display: "flex",
-    flexDirection: "column",
-    height: "100%"
-  },
-  container: {
-    padding: theme.spacing(0, LAYOUT_PADDING),
-    fontWeight: 500
-  },
-  root: {
-    display: "flex",
-    alignItems: "flex-end"
-  },
-  menuButton: {
-    [theme.breakpoints.up("md")]: {
-      display: "none"
+const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean; withBackground: boolean }>(
+  (theme: Theme) => ({
+    appBar: (props) => ({
+      color: props.withBackground ? "#fff" : props.color
+    }),
+    toolbar: (props) => ({
+      backgroundColor:
+        props.withBackground && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
+      transitionDelay: props.withBackground && props.open ? "0s" : "0.3s"
+    }),
+    backgroundWrapper: (props) => ({
+      height: props.backgroundHeight || props.fluidImage ? 500 : 250,
+      position: "relative",
+      backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
+    }),
+    backgroundContent: {
+      display: "flex",
+      flexDirection: "column",
+      height: "100%"
     },
-    marginLeft: theme.spacing(2)
-  },
-  title: {
-    display: "flex",
-    alignItems: "center"
-  },
-  leftLinks: {
-    display: "flex",
-    flex: 1,
-    padding: theme.spacing(0, 4),
-    alignItems: "center",
-    ...hideMobile(theme)
-  },
-  navigationSeparator: {
-    margin: theme.spacing(0, 2)
-  },
-  rightLinks: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-end"
-  },
-  rightTextLink: {
-    ...hideMobile(theme)
-  },
-  signInSignUp: {
-    ...hideMobile(theme)
-  },
-  drawerWrapper: {
-    position: "fixed",
-    top: TOOLBAR_HEIGHT,
-    width: "100%",
-    zIndex: 1200
-  },
-  drawer: (props) => ({
-    color: props.fluidImage ? "#fff" : "inherit",
-    height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
-    position: "relative",
-    backgroundColor: props.fluidImage ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
-  }),
-  mobileSignUpSignIn: {
-    display: "flex",
-    justifyContent: "space-evenly",
-    marginTop: theme.spacing(3)
-  },
-  list: {
-    width: "100%"
-  },
-  listItem: (props) => ({
-    padding: theme.spacing(2, 0),
-    margin: theme.spacing(0, LAYOUT_PADDING),
-    borderBottom: `2px solid ${props.fluidImage ? "#5c3e7f" : "#e8ebf2"}`,
-    width: "initial"
-  }),
-  listIcon: {
-    minWidth: "unset",
-    color: "inherit"
-  },
-  signUp: {
-    margin: theme.spacing(0, 2)
-  },
-  pageTitleWrapper: {
-    height: "100%",
-    flex: 1,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  pageTitle: {
-    marginTop: theme.spacing(-2)
-  },
-  hideXl: {
-    [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
-      display: "none"
+    container: {
+      padding: theme.spacing(0, LAYOUT_PADDING),
+      fontWeight: 500
+    },
+    root: {
+      display: "flex",
+      alignItems: "flex-end"
+    },
+    menuButton: {
+      [theme.breakpoints.up("md")]: {
+        display: "none"
+      },
+      marginLeft: theme.spacing(2)
+    },
+    title: {
+      display: "flex",
+      alignItems: "center"
+    },
+    leftLinks: {
+      display: "flex",
+      flex: 1,
+      padding: theme.spacing(0, 4),
+      alignItems: "center",
+      ...hideMobile(theme)
+    },
+    navigationSeparator: {
+      margin: theme.spacing(0, 2)
+    },
+    rightLinks: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "flex-end"
+    },
+    rightTextLink: {
+      ...hideMobile(theme)
+    },
+    signInSignUp: {
+      ...hideMobile(theme)
+    },
+    drawerWrapper: {
+      position: "fixed",
+      top: TOOLBAR_HEIGHT,
+      width: "100%",
+      zIndex: 1200
+    },
+    drawer: (props) => ({
+      color: props.withBackground ? "#fff" : "inherit",
+      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
+      position: "relative",
+      backgroundColor: props.withBackground ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
+    }),
+    mobileSignUpSignIn: {
+      display: "flex",
+      justifyContent: "space-evenly",
+      marginTop: theme.spacing(3)
+    },
+    list: {
+      width: "100%"
+    },
+    listItem: (props) => ({
+      padding: theme.spacing(2, 0),
+      margin: theme.spacing(0, LAYOUT_PADDING),
+      borderBottom: `2px solid ${props.withBackground ? "#5c3e7f" : "#e8ebf2"}`,
+      width: "initial"
+    }),
+    listIcon: {
+      minWidth: "unset",
+      color: "inherit"
+    },
+    signUp: {
+      margin: theme.spacing(0, 2)
+    },
+    pageTitleWrapper: {
+      height: `calc(100% - ${TOOLBAR_HEIGHT}px)`,
+      flex: 1,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center"
+    },
+    pageTitle: {
+      marginTop: theme.spacing(-2)
+    },
+    hideXl: {
+      [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
+        display: "none"
+      }
     }
-  }
-}));
+  })
+);
 
 export default PublicHeader;
