@@ -8,6 +8,7 @@ workflows:
           filters:
             branches:
               ignore:
+                - master
                 - /cms\/.*/
 #      - hold_for_deploy:
 #          type: approval

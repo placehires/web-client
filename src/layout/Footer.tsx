@@ -122,7 +122,7 @@ const SocialMediaLogo = ({ href, Icon }: any) => {
       className={classes.socialMediaLogo}
       color="inherit"
       target="_blank"
-      rel="noopener"
+      rel="noreferrer"
     >
       <Icon fontSize="large" />
     </MLink>
