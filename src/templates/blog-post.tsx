@@ -82,7 +82,7 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
     }
   } = data;
   return (
-    <PublicLayout seoTitle={title} bodyPadding>
+    <PublicLayout seoTitle={title} stickyHeader bodyPadding>
       <BlogPostTemplate
         content={body}
         author={author}

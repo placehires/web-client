@@ -25,15 +25,14 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 role: claims.role
               });
             });
-            return prev;
-          }
-          if (prev) navigate("/login", { replace: true });
+          } else if (prev) navigate("/login", { replace: true });
           else
             navigate("/login", { state: { redirectPath: props.location.pathname }, replace: true });
+          return prev;
         });
       });
       return () => unsubscribe();
-    }, []);
+    }, [props.location.pathname]);
 
     return (
       <AuthUserContext.Provider value={authUser}>

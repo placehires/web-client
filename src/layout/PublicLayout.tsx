@@ -22,6 +22,7 @@ type PublicLayoutProps = StyleProps & {
   headerContent?: React.ReactNode;
   headerColor?: string;
   headerPageTitle?: string;
+  stickyHeader?: boolean;
   seoTitle?: string;
   withoutSiteTitle?: boolean;
   noFooter?: boolean;
@@ -32,6 +33,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   headerImage,
   headerContent,
   headerPageTitle,
+  stickyHeader,
   seoTitle = headerPageTitle,
   withoutSiteTitle,
   noFooter,
@@ -47,6 +49,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
         fluidImage={headerImage}
         pageTitleOnBackground={headerPageTitle}
         color={headerColor}
+        sticky={stickyHeader}
       >
         {headerContent}
       </PublicHeader>
