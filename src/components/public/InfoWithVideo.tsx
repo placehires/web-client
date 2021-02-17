@@ -51,7 +51,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
 
 const useStyles = makeStyles((theme: Theme) => ({
   bodyWrapper: {
-    ...noBackgroundWrapper(),
+    ...noBackgroundWrapper(0),
     paddingBottom: 0
   },
   content: {

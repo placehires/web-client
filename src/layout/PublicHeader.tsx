@@ -214,7 +214,7 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean; withBac
       transitionDelay: props.withBackground && props.open ? "0s" : "0.3s"
     }),
     backgroundWrapper: (props) => ({
-      height: props.backgroundHeight || props.fluidImage ? 500 : 250,
+      height: props.backgroundHeight || props.children ? 500 : 250,
       position: "relative",
       backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
     }),
