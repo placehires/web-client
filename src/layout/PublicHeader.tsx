@@ -13,6 +13,7 @@ import {
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ArrowForwardIos } from "@material-ui/icons";
+import classNames from "classnames";
 import { Link as GLink } from "gatsby";
 import { FluidObject } from "gatsby-image";
 import { Squash as Hamburger } from "hamburger-react";
@@ -38,6 +39,7 @@ type PublicHeaderProps = {
   children?: React.ReactNode;
   pageTitleOnBackground?: string;
   hideXl?: boolean;
+  sticky?: boolean;
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
@@ -122,11 +124,18 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   );
 
   return (
-    <div className={props.hideXl ? classes.hideXl : ""}>
+    <>
       <Helmet>
         <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
       </Helmet>
-      <AppBar position="static" color="inherit" className={classes.appBar} elevation={2}>
+      <AppBar
+        position={props.sticky ? "sticky" : "static"}
+        color="inherit"
+        className={classNames(classes.appBar, {
+          [classes.hideXl]: props.hideXl
+        })}
+        elevation={1}
+      >
         {withBackground ? (
           <div className={classes.backgroundWrapper}>
             {props.fluidImage ? (
@@ -184,7 +193,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
           {/*</div>*/}
         </div>
       </Collapse>
-    </div>
+    </>
   );
 };
 
