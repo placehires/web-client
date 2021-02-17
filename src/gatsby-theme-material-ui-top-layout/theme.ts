@@ -69,15 +69,22 @@ let theme = createMuiTheme({
           height: "100%"
         },
         body: {
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100%",
           overflowWrap: "break-word",
           overflowX: "hidden",
           fontSize: "1rem",
-          height: "100%",
+          // work around for because height:100% on body is not allowed
           "& #___gatsby": {
-            height: "100%"
+            display: "flex",
+            flexDirection: "column",
+            flex: 1
           },
           "& #gatsby-focus-wrapper": {
-            height: "100%"
+            display: "flex",
+            flexDirection: "column",
+            flex: 1
           }
         }
       }

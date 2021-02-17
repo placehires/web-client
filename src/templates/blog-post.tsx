@@ -6,6 +6,7 @@ import GatsbyImage, { FluidObject } from "gatsby-image";
 import React from "react";
 import readingTime from "reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
+import PageProgress from "../components/progress/PageProgress";
 import { blogTheme } from "../gatsby-theme-material-ui-top-layout/theme";
 import PublicLayout from "../layout/PublicLayout";
 import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
@@ -83,6 +84,7 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
   } = data;
   return (
     <PublicLayout seoTitle={title} stickyHeader bodyPadding>
+      <PageProgress />
       <BlogPostTemplate
         content={body}
         author={author}
