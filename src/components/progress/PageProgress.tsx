@@ -25,8 +25,8 @@ const PageProgress: React.FC<PageProgressProps> = (props) => {
 
   useEffect(() => {
     const updateContentHeight = () => {
-      const bodyHeight = document.body.offsetHeight;
-      const footerHeight = document.querySelector("footer").offsetHeight;
+      const bodyHeight = document.body.clientHeight;
+      const footerHeight = document.querySelector("footer")?.offsetHeight || 0;
       setContentHeight(bodyHeight - footerHeight - window.innerHeight);
     };
     updateContentHeight();
