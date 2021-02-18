@@ -19,7 +19,7 @@ const PageProgress: React.FC<PageProgressProps> = (props) => {
     ...defaultPageProgressProps,
     ...props
   };
-  const [contentHeight, setContentHeight] = useState(0);
+  const [contentHeight, setContentHeight] = useState(10000);
   const { scrollY } = useViewportScroll();
   const scaleX = useTransform(scrollY, (y) => y / contentHeight);
 
