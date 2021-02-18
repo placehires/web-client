@@ -1,6 +1,4 @@
-import Button from "@material-ui/core/Button";
 import Card from "@material-ui/core/Card";
-import CardActions from "@material-ui/core/CardActions";
 import CardContent from "@material-ui/core/CardContent";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
@@ -35,32 +33,37 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
   const dateFormat = `MMM d${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
 
   return (
-    <Card>
-      <CardContent className={classes.author}>
-        <Typography color="primary">{author}</Typography>
-        <Typography className={classes.date} color="textSecondary">
-          {format(new Date(date), dateFormat)} &middot; {readingTime(content).text}
-        </Typography>
-      </CardContent>
-      <GatsbyImage fluid={fluidImage} className={classes.media} />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="h2" className={classes.title}>
-          {title}
-        </Typography>
-        <Typography variant="body2" color="textSecondary" className={classes.summary}>
-          {summary}
-        </Typography>
-      </CardContent>
-      <CardActions>
-        <Button size="small" color="primary" component={Link} to={`/${slug}`}>
-          Read More
-        </Button>
-      </CardActions>
-    </Card>
+    <Link to={`/${slug}`} className={classes.link}>
+      <Card className={classes.card}>
+        <CardContent className={classes.author}>
+          <Typography color="primary">{author}</Typography>
+          <Typography className={classes.date} color="textSecondary">
+            {format(new Date(date), dateFormat)} &middot; {readingTime(content).text}
+          </Typography>
+        </CardContent>
+        <GatsbyImage fluid={fluidImage} className={classes.media} />
+        <CardContent>
+          <Typography gutterBottom variant="h5" component="h2" className={classes.title}>
+            {title}
+          </Typography>
+          <Typography variant="body2" color="textSecondary" className={classes.summary}>
+            {summary}
+          </Typography>
+        </CardContent>
+      </Card>
+    </Link>
   );
 };
 
 const useStyles = makeStyles((theme) => ({
+  link: {
+    textDecoration: "none"
+  },
+  card: {
+    "&:hover": {
+      boxShadow: theme.shadows[8]
+    }
+  },
   media: {
     height: 200
   },
