@@ -5,7 +5,7 @@ exports[`Storyshots Components/BoxLayout Box 1`] = `
   className="MuiContainer-root makeStyles-container MuiContainer-maxWidthMd"
 >
   <div
-    className="MuiPaper-root makeStyles-paper makeStyles-paper undefined MuiPaper-elevation5"
+    className="MuiPaper-root makeStyles-paper makeStyles-paper undefined MuiPaper-outlined MuiPaper-rounded"
   >
     Hello there
   </div>
