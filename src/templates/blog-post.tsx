@@ -118,7 +118,7 @@ export const pageQuery = graphql`
 `;
 
 const postWidth = {
-  maxWidth: 750,
+  maxWidth: 780,
   margin: "auto"
 };
 

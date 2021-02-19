@@ -52,7 +52,7 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   return (
     <div className={classes.wrapper}>
       <CircularProgress
-        variant="static"
+        variant="determinate"
         value={value}
         thickness={thickness}
         size={size}
@@ -63,7 +63,7 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
         <Typography variant="h6" component="div">{`${Math.round(value)}%`}</Typography>
       </div>
       <CircularProgress
-        variant="static"
+        variant="determinate"
         thickness={thickness}
         size={size}
         value={100}
