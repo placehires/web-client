@@ -1,7 +1,7 @@
 import { Container, Paper } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
-import { BOX_BACKGROUND_COLOR, BOX_SHADOW } from "../constants/styles";
+import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
 export type BoxLayoutProps = {
   children: React.ReactNode;
@@ -31,7 +31,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   const classes = useStyles({ withoutPadding, minHeight });
   return (
     <Container className={classes.container} maxWidth="md">
-      <Paper className={`${classes.paper} ${className}`} elevation={5} square>
+      <Paper className={`${classes.paper} ${className}`} variant="outlined">
         {children}
       </Paper>
     </Container>
@@ -58,8 +58,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     padding: props.withoutPadding ? 0 : theme.spacing(3),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
-    ...BOX_SHADOW,
-    border: "1px solid #bfbfbf"
+    borderRadius: 10
   })
 }));
 
