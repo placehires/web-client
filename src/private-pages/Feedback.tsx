@@ -1,35 +1,24 @@
+import { Container, Grid, TextField, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import Tooltip from "@material-ui/core/Tooltip";
+import Rating from "@material-ui/lab/Rating";
 import { RouteComponentProps } from "@reach/router";
 import React, { useState } from "react";
-import PrivateLayout from "../layout/PrivateLayout";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import {
-  Container,
-  FormControl,
-  FormControlLabel,
-  Grid, Radio,
-  RadioGroup,
-  TextField,
-  Typography
-} from "@material-ui/core";
-import Rating from '@material-ui/lab/Rating';
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import ExtendedButton from "../components/ExtendedButton";
 import BoxLayout from "../components/BoxLayout";
-import Button from '@material-ui/core/Button';
-import Tooltip from '@material-ui/core/Tooltip';
-import { handleInputChangeWithName, separateString } from "../utils/utils";
-import { navigate } from "gatsby";
+import ExtendedButton from "../components/ExtendedButton";
 import { useCreateFeedbackMutation, useLastFeedbackQuery } from "../generated/graphqlTypes";
-
+import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import PrivateLayout from "../layout/PrivateLayout";
+import { handleInputChangeWithName } from "../utils/utils";
 
 const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
   const [formValues, setFormValues]: any = useState({ rating: 0 });
   const [createFeedback, { loading }] = useCreateFeedbackMutation();
-  const {data} = useLastFeedbackQuery();
+  const { data } = useLastFeedbackQuery();
 
-  const now = new Date()
-  const timeDif = now.getTime() - data?.lastFeedback[0].createdAt.getTime()
+  const now = new Date();
+  const timeDif = now.getTime() - data?.lastFeedback[0].createdAt.getTime();
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, formValues, setFormValues);
@@ -42,8 +31,8 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const message = formValues.message
-    const rating = parseInt(formValues.rating)
+    const { message } = formValues;
+    const rating = parseInt(formValues.rating);
 
     await createFeedback({
       variables: {
@@ -59,7 +48,7 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
         <Typography component="h1" variant="h4">
           Give us your feed back
         </Typography>
-      </Container >
+      </Container>
 
       <BoxLayout>
         <Typography variant="h4" align="center">
@@ -97,7 +86,13 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
           <div className={classes.buttonArea}>
             <Tooltip title="You can only feedback every 4 months">
               <span>
-                <ExtendedButton disabled={(timeDif >= 10713600) ? false : true} variant="contained" color="primary" type="submit" loading={loading}>
+                <ExtendedButton
+                  disabled={timeDif >= 10713600 ? false : true}
+                  variant="contained"
+                  color="primary"
+                  type="submit"
+                  loading={loading}
+                >
                   Send
                 </ExtendedButton>
               </span>
@@ -105,12 +100,9 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
           </div>
         </form>
       </BoxLayout>
-
-
     </PrivateLayout>
   );
 };
-
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {
@@ -130,9 +122,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   ratingContainer: {
     display: "flex",
-    justifyContent: "center",
-  },
+    justifyContent: "center"
+  }
 }));
-
 
 export default withAuthentication(Feedback);

@@ -26,7 +26,7 @@ const App: React.FC<AuthInjectedProps> = () => {
         <Application path="/applications" />
         <Dashboard path="/dashboard" />
         <CreateJob path="/jobs/create" />
-        <Feedback path="/feedback"/>
+        <Feedback path="/feedback" />
         <Jobs path="/jobs" />
         <Job path="/jobs/:jobId" />
         <Questionnaire path="/questionnaire" />

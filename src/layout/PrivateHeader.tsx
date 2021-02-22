@@ -27,6 +27,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
+import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { RECRUITER_ROLE } from "../constants/general";
 import {
   NotificationsQuery,
@@ -39,7 +40,6 @@ import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";
 import { addNotification } from "../services/notificationService";
 import SiteTitle from "./SiteTitle";
-import ReportIssueModal from "../components/profile/ReportIssueModal";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -90,8 +90,8 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
 
   const handleFeedbackClick = () => {
     handleAnchorClose();
-    navigate('/app/feedback');
-  }
+    navigate("/app/feedback");
+  };
 
   const renderNotifications = () => {
     if (loading)
@@ -202,7 +202,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                         Report an issue
                       </MenuItem>,
                       <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
-                  ]
+                    ]
                   : renderNotifications()}
               </Menu>
             </Grid>

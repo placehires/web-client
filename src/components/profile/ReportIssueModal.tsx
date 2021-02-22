@@ -1,8 +1,6 @@
 import { Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
-import {
-  useCreateIssueMutation
-} from "../../generated/graphqlTypes";
+import { useCreateIssueMutation } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
 import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
@@ -13,16 +11,14 @@ interface ReportIssueModalProps extends AuthInjectedProps {
 }
 
 const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen, user }) => {
-
   const handleClose = () => setOpen(false);
   const [issue, setIssue] = useState(" ");
 
-  const [createIssue, {loading}] = useCreateIssueMutation();
-
+  const [createIssue, { loading }] = useCreateIssueMutation();
 
   const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const message = issue
+    const message = issue;
 
     await createIssue({
       variables: {
