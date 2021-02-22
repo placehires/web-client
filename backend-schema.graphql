@@ -96,6 +96,7 @@ type Feedback {
   id: ID!
   sender: String
   message: String
+  rating: Int
   createdAt: DateTime
 }
 
@@ -202,13 +203,16 @@ type Mutation {
   hireApplicant(id: ID!): Application
 
   """Create a new feedback"""
-  createFeedback(message: String!): Feedback
+  createFeedback(message: String!, rating: Int!): Feedback
 
   """Create (report) a new issue"""
   createIssue(message: String!): Issue
 
   """Mark issue as resolved"""
   resolveIssue(id: ID!): Issue
+
+  """Mark issue as unresolved"""
+  unresolveIssue(id: ID!): Issue
 
   """
   Create Stripe direct payment checkout session. Returns a Stripe session id
@@ -303,8 +307,17 @@ type Query {
   """Get user feedback (paginated)"""
   feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback]
 
+  """Get last user feedback"""
+  lastFeedback: [Feedback]
+
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue]
+
+  """Get unresolved issues on the platform. Admin users allowed only."""
+  unresolvedIssues: [Issue]
+
+  """Get resolved issues on the platform. Admin users allowed only."""
+  resolvedIssues: [Issue]
 }
 
 """Recruiter user of the platform"""

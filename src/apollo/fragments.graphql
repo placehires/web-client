@@ -85,3 +85,17 @@ fragment JobFields on Job {
     yearsOfExperience
     companyId
 }
+
+
+fragment FeedbackFields on Feedback {
+    id
+    sender
+    message
+    rating
+}
+
+fragment IssueFileds on Issue {
+    id
+    sender
+    message
+}

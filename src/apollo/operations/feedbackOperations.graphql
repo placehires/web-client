@@ -1,3 +1,9 @@
+query LastFeedback{
+    lastFeedback{
+        createdAt
+    }
+}
+
 mutation CreateFeedback(
     $message: String!
     $rating: Int!

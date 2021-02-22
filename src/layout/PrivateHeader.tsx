@@ -39,6 +39,7 @@ import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";
 import { addNotification } from "../services/notificationService";
 import SiteTitle from "./SiteTitle";
+import ReportIssueModal from "../components/profile/ReportIssueModal";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -55,6 +56,7 @@ type MenuOptions = "profile" | "notifications";
 const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
+  const [openIssue, setOpenIssue] = useState(false);
   const { data, loading } = useNotificationsQuery({
     variables: { receiver: user.uid }
   });
@@ -85,6 +87,11 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
     handleAnchorClose();
     navigate(`/app/${user.uid}`);
   };
+
+  const handleFeedbackClick = () => {
+    handleAnchorClose();
+    navigate('/app/feedback');
+  }
 
   const renderNotifications = () => {
     if (loading)
@@ -187,8 +194,15 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                           <ExitToApp />
                         </ListItemIcon>
                         Log Out
-                      </MenuItem>
-                    ]
+                      </MenuItem>,
+                      <MenuItem key="feedback" onClick={handleFeedbackClick}>
+                        Give us feedback
+                      </MenuItem>,
+                      <MenuItem key="issues" onClick={() => setOpenIssue(true)}>
+                        Report an issue
+                      </MenuItem>,
+                      <ReportIssueModal open={openIssue} setOpen={setOpenIssue} />
+                  ]
                   : renderNotifications()}
               </Menu>
             </Grid>

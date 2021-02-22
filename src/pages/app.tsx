@@ -12,6 +12,7 @@ import Subscription from "../private-pages/checkout/Subscription";
 import Company from "../private-pages/Company";
 import CreateJob from "../private-pages/CreateJob";
 import Dashboard from "../private-pages/Dashboard";
+import Feedback from "../private-pages/Feedback";
 import Job from "../private-pages/Job";
 import Jobs from "../private-pages/Jobs";
 import Profile from "../private-pages/Profile";
@@ -25,6 +26,7 @@ const App: React.FC<AuthInjectedProps> = () => {
         <Application path="/applications" />
         <Dashboard path="/dashboard" />
         <CreateJob path="/jobs/create" />
+        <Feedback path="/feedback"/>
         <Jobs path="/jobs" />
         <Job path="/jobs/:jobId" />
         <Questionnaire path="/questionnaire" />

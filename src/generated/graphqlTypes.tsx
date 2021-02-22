@@ -115,6 +115,7 @@ export type Feedback = {
   id: Scalars['ID'];
   sender?: Maybe<Scalars['String']>;
   message?: Maybe<Scalars['String']>;
+  rating?: Maybe<Scalars['Int']>;
   createdAt?: Maybe<Scalars['DateTime']>;
 };
 
@@ -192,6 +193,8 @@ export type Mutation = {
   createIssue?: Maybe<Issue>;
   /** Mark issue as resolved */
   resolveIssue?: Maybe<Issue>;
+  /** Mark issue as unresolved */
+  unresolveIssue?: Maybe<Issue>;
   /** Create Stripe direct payment checkout session. Returns a Stripe session id */
   createPaymentCheckoutSession: Scalars['ID'];
   /** Create Stripe subscription checkout session. Returns a Stripe session id */
@@ -346,6 +349,7 @@ export type MutationHireApplicantArgs = {
 
 export type MutationCreateFeedbackArgs = {
   message: Scalars['String'];
+  rating: Scalars['Int'];
 };
 
 
@@ -355,6 +359,11 @@ export type MutationCreateIssueArgs = {
 
 
 export type MutationResolveIssueArgs = {
+  id: Scalars['ID'];
+};
+
+
+export type MutationUnresolveIssueArgs = {
   id: Scalars['ID'];
 };
 
@@ -431,8 +440,14 @@ export type Query = {
   recruiterApplicationsByStatus?: Maybe<Array<Maybe<Application>>>;
   /** Get user feedback (paginated) */
   feedback?: Maybe<Array<Maybe<Feedback>>>;
+  /** Get last user feedback */
+  lastFeedback?: Maybe<Array<Maybe<Feedback>>>;
   /** Get reported issues (paginated) */
   issues?: Maybe<Array<Maybe<Issue>>>;
+  /** Get unresolved issues on the platform. Admin users allowed only. */
+  unresolvedIssues?: Maybe<Array<Maybe<Issue>>>;
+  /** Get resolved issues on the platform. Admin users allowed only. */
+  resolvedIssues?: Maybe<Array<Maybe<Issue>>>;
 };
 
 
@@ -567,6 +582,16 @@ export type NotificationFieldsFragment = (
 export type JobFieldsFragment = (
   { __typename?: 'Job' }
   & Pick<Job, 'id' | 'position' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience' | 'companyId'>
+);
+
+export type FeedbackFieldsFragment = (
+  { __typename?: 'Feedback' }
+  & Pick<Feedback, 'id' | 'sender' | 'message' | 'rating'>
+);
+
+export type IssueFiledsFragment = (
+  { __typename?: 'Issue' }
+  & Pick<Issue, 'id' | 'sender' | 'message'>
 );
 
 export type ApplicantQueryVariables = Exact<{
@@ -896,6 +921,44 @@ export type UpdateCompanyMutation = (
   )> }
 );
 
+export type LastFeedbackQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type LastFeedbackQuery = (
+  { __typename?: 'Query' }
+  & { lastFeedback?: Maybe<Array<Maybe<(
+    { __typename?: 'Feedback' }
+    & Pick<Feedback, 'createdAt'>
+  )>>> }
+);
+
+export type CreateFeedbackMutationVariables = Exact<{
+  message: Scalars['String'];
+  rating: Scalars['Int'];
+}>;
+
+
+export type CreateFeedbackMutation = (
+  { __typename?: 'Mutation' }
+  & { createFeedback?: Maybe<(
+    { __typename?: 'Feedback' }
+    & FeedbackFieldsFragment
+  )> }
+);
+
+export type CreateIssueMutationVariables = Exact<{
+  message: Scalars['String'];
+}>;
+
+
+export type CreateIssueMutation = (
+  { __typename?: 'Mutation' }
+  & { createIssue?: Maybe<(
+    { __typename?: 'Issue' }
+    & IssueFiledsFragment
+  )> }
+);
+
 export type JobBasicQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
@@ -1171,6 +1234,21 @@ export const JobFieldsFragmentDoc = gql`
   duration
   yearsOfExperience
   companyId
+}
+    `;
+export const FeedbackFieldsFragmentDoc = gql`
+    fragment FeedbackFields on Feedback {
+  id
+  sender
+  message
+  rating
+}
+    `;
+export const IssueFiledsFragmentDoc = gql`
+    fragment IssueFileds on Issue {
+  id
+  sender
+  message
 }
     `;
 export const ApplicantDocument = gql`
@@ -1943,6 +2021,103 @@ export function useUpdateCompanyMutation(baseOptions?: Apollo.MutationHookOption
 export type UpdateCompanyMutationHookResult = ReturnType<typeof useUpdateCompanyMutation>;
 export type UpdateCompanyMutationResult = Apollo.MutationResult<UpdateCompanyMutation>;
 export type UpdateCompanyMutationOptions = Apollo.BaseMutationOptions<UpdateCompanyMutation, UpdateCompanyMutationVariables>;
+export const LastFeedbackDocument = gql`
+    query LastFeedback {
+  lastFeedback {
+    createdAt
+  }
+}
+    `;
+
+/**
+ * __useLastFeedbackQuery__
+ *
+ * To run a query within a React component, call `useLastFeedbackQuery` and pass it any options that fit your needs.
+ * When your component renders, `useLastFeedbackQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useLastFeedbackQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useLastFeedbackQuery(baseOptions?: Apollo.QueryHookOptions<LastFeedbackQuery, LastFeedbackQueryVariables>) {
+        return Apollo.useQuery<LastFeedbackQuery, LastFeedbackQueryVariables>(LastFeedbackDocument, baseOptions);
+      }
+export function useLastFeedbackLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<LastFeedbackQuery, LastFeedbackQueryVariables>) {
+          return Apollo.useLazyQuery<LastFeedbackQuery, LastFeedbackQueryVariables>(LastFeedbackDocument, baseOptions);
+        }
+export type LastFeedbackQueryHookResult = ReturnType<typeof useLastFeedbackQuery>;
+export type LastFeedbackLazyQueryHookResult = ReturnType<typeof useLastFeedbackLazyQuery>;
+export type LastFeedbackQueryResult = Apollo.QueryResult<LastFeedbackQuery, LastFeedbackQueryVariables>;
+export const CreateFeedbackDocument = gql`
+    mutation CreateFeedback($message: String!, $rating: Int!) {
+  createFeedback(message: $message, rating: $rating) {
+    ...FeedbackFields
+  }
+}
+    ${FeedbackFieldsFragmentDoc}`;
+export type CreateFeedbackMutationFn = Apollo.MutationFunction<CreateFeedbackMutation, CreateFeedbackMutationVariables>;
+
+/**
+ * __useCreateFeedbackMutation__
+ *
+ * To run a mutation, you first call `useCreateFeedbackMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateFeedbackMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createFeedbackMutation, { data, loading, error }] = useCreateFeedbackMutation({
+ *   variables: {
+ *      message: // value for 'message'
+ *      rating: // value for 'rating'
+ *   },
+ * });
+ */
+export function useCreateFeedbackMutation(baseOptions?: Apollo.MutationHookOptions<CreateFeedbackMutation, CreateFeedbackMutationVariables>) {
+        return Apollo.useMutation<CreateFeedbackMutation, CreateFeedbackMutationVariables>(CreateFeedbackDocument, baseOptions);
+      }
+export type CreateFeedbackMutationHookResult = ReturnType<typeof useCreateFeedbackMutation>;
+export type CreateFeedbackMutationResult = Apollo.MutationResult<CreateFeedbackMutation>;
+export type CreateFeedbackMutationOptions = Apollo.BaseMutationOptions<CreateFeedbackMutation, CreateFeedbackMutationVariables>;
+export const CreateIssueDocument = gql`
+    mutation CreateIssue($message: String!) {
+  createIssue(message: $message) {
+    ...IssueFileds
+  }
+}
+    ${IssueFiledsFragmentDoc}`;
+export type CreateIssueMutationFn = Apollo.MutationFunction<CreateIssueMutation, CreateIssueMutationVariables>;
+
+/**
+ * __useCreateIssueMutation__
+ *
+ * To run a mutation, you first call `useCreateIssueMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateIssueMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createIssueMutation, { data, loading, error }] = useCreateIssueMutation({
+ *   variables: {
+ *      message: // value for 'message'
+ *   },
+ * });
+ */
+export function useCreateIssueMutation(baseOptions?: Apollo.MutationHookOptions<CreateIssueMutation, CreateIssueMutationVariables>) {
+        return Apollo.useMutation<CreateIssueMutation, CreateIssueMutationVariables>(CreateIssueDocument, baseOptions);
+      }
+export type CreateIssueMutationHookResult = ReturnType<typeof useCreateIssueMutation>;
+export type CreateIssueMutationResult = Apollo.MutationResult<CreateIssueMutation>;
+export type CreateIssueMutationOptions = Apollo.BaseMutationOptions<CreateIssueMutation, CreateIssueMutationVariables>;
 export const JobBasicDocument = gql`
     query JobBasic($id: ID!) {
   job(id: $id) {
