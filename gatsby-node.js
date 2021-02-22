@@ -46,7 +46,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 
 exports.onCreateNode = ({ node, getNodes }) => {
   fmImagesToRelative(node, getNodes, {
-    staticFolderName: "static",
+    staticFolderName: "/static",
     exclude: ["path"]
   });
 };
