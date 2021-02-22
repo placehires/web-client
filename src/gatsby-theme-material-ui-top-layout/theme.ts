@@ -38,6 +38,8 @@ let theme = createMuiTheme({
     },
     h4: {
       ...headerFontFamily,
+      // h4 responsiveness is manually handled below
+      // if this value is changed, changed below too
       fontSize: "1.5rem",
       fontWeight: 800
     },
@@ -57,7 +59,7 @@ let theme = createMuiTheme({
     },
     subtitle2: {
       ...headerFontFamily,
-      fontWeight: 300
+      fontWeight: 600
     }
   },
   spacing: (factor) => `${0.5 * factor}rem`,
@@ -65,9 +67,27 @@ let theme = createMuiTheme({
     // global css
     MuiCssBaseline: {
       "@global": {
+        html: {
+          height: "100%"
+        },
         body: {
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100%",
           overflowWrap: "break-word",
-          overflowX: "hidden"
+          overflowX: "hidden",
+          fontSize: "1rem",
+          // work around for because height:100% on body is not allowed
+          "& #___gatsby": {
+            display: "flex",
+            flexDirection: "column",
+            flex: 1
+          },
+          "& #gatsby-focus-wrapper": {
+            display: "flex",
+            flexDirection: "column",
+            flex: 1
+          }
         }
       }
     },
@@ -99,4 +119,33 @@ let theme = createMuiTheme({
 });
 
 theme = responsiveFontSizes(theme);
+// manually handle h4 responsiveness
+theme.typography.h4 = {
+  ...theme.typography.h4,
+  "@media (min-width:600px)": {
+    fontSize: "1.3118rem"
+  },
+  "@media (min-width:960px)": {
+    fontSize: "1.5rem"
+  },
+  "@media (min-width:1280px)": {
+    fontSize: "1.5rem"
+  }
+};
+export const blogTheme = createMuiTheme(
+  {
+    typography: {
+      body1: {
+        [theme.breakpoints.up("sm")]: {
+          fontSize: "1.125rem",
+          fontWeight: 300
+        },
+        [theme.breakpoints.up("md")]: {
+          fontSize: "1.25rem"
+        }
+      }
+    }
+  },
+  theme
+);
 export default theme;

@@ -5,7 +5,7 @@ exports[`Storyshots Components/BoxLayout Box 1`] = `
   className="MuiContainer-root makeStyles-container MuiContainer-maxWidthMd"
 >
   <div
-    className="MuiPaper-root makeStyles-paper makeStyles-paper undefined MuiPaper-elevation5"
+    className="MuiPaper-root makeStyles-paper makeStyles-paper undefined MuiPaper-outlined MuiPaper-rounded"
   >
     Hello there
   </div>
@@ -176,7 +176,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
 >
   <div
     aria-valuenow={40}
-    className="MuiCircularProgress-root makeStyles-progress MuiCircularProgress-colorPrimary MuiCircularProgress-static"
+    className="MuiCircularProgress-root makeStyles-progress MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -191,7 +191,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
       viewBox="22 22 44 44"
     >
       <circle
-        className="MuiCircularProgress-circle MuiCircularProgress-circleStatic"
+        className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
         cx={44}
         cy={44}
         fill="none"
@@ -217,7 +217,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
   </div>
   <div
     aria-valuenow={100}
-    className="MuiCircularProgress-root makeStyles-backgroundCircle makeStyles-backgroundCircle MuiCircularProgress-colorPrimary MuiCircularProgress-static"
+    className="MuiCircularProgress-root makeStyles-backgroundCircle makeStyles-backgroundCircle MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -232,7 +232,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
       viewBox="22 22 44 44"
     >
       <circle
-        className="MuiCircularProgress-circle MuiCircularProgress-circleStatic"
+        className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
         cx={44}
         cy={44}
         fill="none"

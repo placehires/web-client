@@ -1,0 +1,148 @@
+import { Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ThemeProvider } from "@material-ui/styles";
+import { graphql } from "gatsby";
+import GatsbyImage, { FluidObject } from "gatsby-image";
+import React from "react";
+import readingTime from "reading-time";
+import RenderMarkdown from "../cms/RenderMarkdown";
+import PageProgress from "../components/progress/PageProgress";
+import { blogTheme } from "../gatsby-theme-material-ui-top-layout/theme";
+import PublicLayout from "../layout/PublicLayout";
+import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
+
+type BlogPostTemplateProps = {
+  content: string;
+  summary: string;
+  author: string;
+  title: string;
+  date: string;
+  preview?: boolean;
+  // used when not in preview
+  featuredImage?: FluidObject;
+  // used when in preview
+  imgSrc?: string;
+};
+
+export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
+  content = "",
+  summary,
+  author,
+  title,
+  date,
+  preview,
+  featuredImage,
+  imgSrc
+}) => {
+  const classes = useStyles();
+
+  return (
+    <ThemeProvider theme={blogTheme}>
+      <div className={classes.intro}>
+        <Typography variant="h2" align="center" className={classes.title}>
+          {title}
+        </Typography>
+        <Typography color="textSecondary" className={classes.summary}>
+          {summary}
+        </Typography>
+        <div className={classes.authorDate}>
+          <Typography color="primary" className={classes.author}>
+            {author}
+          </Typography>
+          <Typography color="textSecondary">
+            Updated{" "}
+            {formatDistanceToNowWithoutApproximation(new Date(date), {
+              addSuffix: true
+            })}{" "}
+            &middot; {readingTime(content).text}
+          </Typography>
+        </div>
+      </div>
+
+      {!preview ? (
+        <GatsbyImage fluid={featuredImage} loading="eager" />
+      ) : (
+        <img src={imgSrc} alt="preview" className={classes.img} />
+      )}
+      <div className={classes.body}>
+        <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
+      </div>
+    </ThemeProvider>
+  );
+};
+
+type BlogPostProps = {
+  data: any;
+};
+
+const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
+  const {
+    mdx: {
+      body,
+      frontmatter: { author, title, date, summary, featuredImage }
+    }
+  } = data;
+  return (
+    <PublicLayout seoTitle={title} stickyHeader bodyPadding>
+      <PageProgress />
+      <BlogPostTemplate
+        content={body}
+        author={author}
+        title={title}
+        date={date}
+        summary={summary}
+        featuredImage={featuredImage.childImageSharp.fluid}
+      />
+    </PublicLayout>
+  );
+};
+
+export default BlogPost;
+
+export const pageQuery = graphql`
+  query MyQuery($id: String!) {
+    mdx(id: { eq: $id }) {
+      body
+      slug
+      frontmatter {
+        title
+        author
+        date
+        summary
+        featuredImage {
+          ...fluidImage
+        }
+      }
+    }
+  }
+`;
+
+const postWidth = {
+  maxWidth: 780,
+  margin: "auto"
+};
+
+const useStyles = makeStyles((theme: Theme) => ({
+  intro: {
+    ...postWidth
+  },
+  title: {},
+  summary: {
+    marginTop: theme.spacing(2)
+  },
+  authorDate: {
+    display: "flex",
+    margin: theme.spacing(2, 0, 2.5)
+  },
+  author: {
+    marginRight: theme.spacing(1.5),
+    fontWeight: 400
+  },
+  img: {
+    width: "100%"
+  },
+  body: {
+    paddingTop: theme.spacing(0.5),
+    ...postWidth
+  }
+}));

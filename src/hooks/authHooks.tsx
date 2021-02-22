@@ -26,7 +26,7 @@ export const useAuthRedirect = (redirectPath?: string) => {
       }
     });
     return () => unsubscribe();
-  }, []);
+  }, [redirectPath, location.state?.redirectPath]);
 };
 
 /**

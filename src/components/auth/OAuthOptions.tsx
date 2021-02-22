@@ -1,6 +1,7 @@
 import { Box } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
+import { dividerWithContent } from "../../constants/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import { alertError } from "../../services/notificationService";
 import OauthButton from "./OauthButton";
@@ -40,7 +41,7 @@ const OAuthOptions: React.FC = () => {
         onClick={onGoogleClick}
       />
       <div className={classes.divider}>
-        <span className={classes.dividerText}>or</span>
+        <span>or</span>
       </div>
     </Box>
   );
@@ -48,23 +49,8 @@ const OAuthOptions: React.FC = () => {
 
 const useStyles = makeStyles((theme: Theme) => ({
   divider: {
-    position: "relative",
     margin: theme.spacing(1, 0, 3),
-    textAlign: "center",
-    "&::before": {
-      position: "absolute",
-      top: "50%",
-      left: 0,
-      width: "100%",
-      borderTop: "1px solid #b7c9cc",
-      content: "''"
-    }
-  },
-  dividerText: {
-    position: "relative",
-    zIndex: 1,
-    padding: theme.spacing(0, 3),
-    background: "#fff"
+    ...dividerWithContent(theme)
   }
 }));
 

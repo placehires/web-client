@@ -12,6 +12,8 @@ type StyleProps = {
   fullHeight?: boolean;
   // add top and bottom padding for body
   bodyPadding?: boolean;
+  // limit width for text content oriented pages (such as blog, privacy...)
+  contentHeavy?: boolean;
 };
 
 type PublicLayoutProps = StyleProps & {
@@ -20,6 +22,7 @@ type PublicLayoutProps = StyleProps & {
   headerContent?: React.ReactNode;
   headerColor?: string;
   headerPageTitle?: string;
+  stickyHeader?: boolean;
   seoTitle?: string;
   withoutSiteTitle?: boolean;
   noFooter?: boolean;
@@ -30,6 +33,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   headerImage,
   headerContent,
   headerPageTitle,
+  stickyHeader,
   seoTitle = headerPageTitle,
   withoutSiteTitle,
   noFooter,
@@ -45,11 +49,12 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
         fluidImage={headerImage}
         pageTitleOnBackground={headerPageTitle}
         color={headerColor}
+        sticky={stickyHeader}
       >
         {headerContent}
       </PublicHeader>
       <Container component="div" maxWidth="lg" className={classes.body}>
-        <main>{children}</main>
+        <main className={classes.bodyMain}>{children}</main>
       </Container>
       {!noFooter && <Footer />}
     </div>
@@ -58,10 +63,12 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   wrapper: (props) => ({
+    display: "flex",
+    flexDirection: "column",
+    flex: 1,
+    minHeight: "100%",
     ...(props.fullHeight && {
-      display: "flex",
       position: "fixed",
-      flexDirection: "column",
       top: 0,
       bottom: 0,
       left: 0,
@@ -69,12 +76,20 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
     })
   }),
   body: (props) => ({
-    ...(props.fullHeight && {
-      flex: 1
-    }),
-    ...(props.bodyPadding && {
+    flex: 1,
+    ...((props.bodyPadding || props.contentHeavy) && {
       paddingTop: theme.spacing(LAYOUT_PADDING),
-      paddingBottom: theme.spacing(LAYOUT_PADDING)
+      paddingBottom: theme.spacing(LAYOUT_PADDING),
+      [theme.breakpoints.up("md")]: {
+        paddingTop: theme.spacing(LAYOUT_PADDING + 1),
+        paddingBottom: theme.spacing(LAYOUT_PADDING + 1)
+      }
+    })
+  }),
+  bodyMain: (props) => ({
+    ...(props.contentHeavy && {
+      maxWidth: 900,
+      margin: "auto"
     })
   })
 }));

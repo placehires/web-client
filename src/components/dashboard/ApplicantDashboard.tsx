@@ -1,4 +1,4 @@
-import { Button, Grid, Hidden, Typography } from "@material-ui/core";
+import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
@@ -6,15 +6,15 @@ import { LAYOUT_PADDING } from "../../constants/styles";
 import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
-import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
 import MatchCard from "./MatchCard";
+import QuestionnaireBox from "./QuestionnaireBox";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
   const { data, loading, error } = useApplicantApplicationsQuery();
-  const questionnaireProgressValue = 60;
+  const questionnaireProgressValue = 60; // TODO: get progress
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
 
@@ -41,30 +41,7 @@ const ApplicantDashboard = () => {
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
         <Grid item xs={12}>
-          <BoxLayout className={classes.matchingApplicationWrapper}>
-            <CircularProgressWithLabel
-              value={questionnaireProgressValue}
-              color="inherit"
-              backgroundColor="default"
-              xsSize={135}
-            />
-            <div>
-              <Typography variant="h6" className={classes.matchingApplicationText}>
-                Matching Application
-              </Typography>
-              <Typography variant="body1" color="textSecondary">
-                <Hidden mdDown>
-                  Complete the application for accurate matching. By fulfilling one <br />
-                  application, you can get matched with others.
-                </Hidden>
-              </Typography>
-            </div>
-            <Button variant="contained" className={classes.questionnaireButton}>
-              <Typography noWrap color="primary">
-                {questionnaireProgressValue ? "Resume" : "Start"}
-              </Typography>
-            </Button>
-          </BoxLayout>
+          <QuestionnaireBox progressValue={questionnaireProgressValue} />
         </Grid>
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />
@@ -107,24 +84,6 @@ const ApplicantDashboard = () => {
 const useStyles = makeStyles((theme: Theme) => ({
   grid: {
     marginTop: theme.spacing(LAYOUT_PADDING)
-  },
-  matchingApplicationWrapper: {
-    backgroundColor: "#513291",
-    border: "1px solid #BCBCBC",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    color: "#fff"
-  },
-  matchingApplicationText: {
-    [theme.breakpoints.only("xs")]: {
-      width: "min-content",
-      textAlign: "center"
-    }
-  },
-  questionnaireButton: {
-    backgroundColor: "#fff",
-    textTransform: "none"
   }
 }));
 
