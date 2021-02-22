@@ -201,7 +201,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                       <MenuItem key="issues" onClick={() => setOpenIssue(true)}>
                         Report an issue
                       </MenuItem>,
-                      <ReportIssueModal open={openIssue} setOpen={setOpenIssue} />
+                      <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
                   ]
                   : renderNotifications()}
               </Menu>
