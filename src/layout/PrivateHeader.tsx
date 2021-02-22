@@ -43,6 +43,7 @@ import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
+import ReportIssueModal from "../components/profile/ReportIssueModal";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -97,6 +98,11 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
     handleAnchorClose();
     navigate(`/app/${user.uid}`);
   };
+
+  const handleFeedbackClick = () => {
+    handleAnchorClose();
+    navigate('/app/feedback');
+  }
 
   const renderNotifications = () => {
     if (loading)
