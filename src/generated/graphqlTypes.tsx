@@ -16,7 +16,7 @@ export type Scalars = {
   /** A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c */
   ObjectID: any;
   /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
-  DateTime: Date;
+  DateTime: string;
   /** A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt. */
   URL: any;
   /** Integers that will have a value greater than 0. */
@@ -426,7 +426,7 @@ export type Query = {
   /** Get user feedback (paginated) */
   feedback?: Maybe<Array<Feedback>>;
   /** Get last user feedback */
-  lastFeedback?: Maybe<Array<Feedback>>;
+  lastFeedback?: Maybe<Feedback>;
   /** Get reported issues (paginated) */
   issues?: Maybe<Array<Issue>>;
   /** Get unresolved issues on the platform. Admin users allowed only */
@@ -894,10 +894,10 @@ export type LastFeedbackQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type LastFeedbackQuery = (
   { __typename?: 'Query' }
-  & { lastFeedback?: Maybe<Array<(
+  & { lastFeedback?: Maybe<(
     { __typename?: 'Feedback' }
     & Pick<Feedback, 'createdAt'>
-  )>> }
+  )> }
 );
 
 export type CreateFeedbackMutationVariables = Exact<{
