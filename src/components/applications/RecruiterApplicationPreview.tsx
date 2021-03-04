@@ -20,11 +20,11 @@ import { alertSuccess } from "../../services/notificationService";
 import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {
-  application: Application;
+  application: Pick<Application, "_id" | "status" | "applicant">;
 };
 
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
-  application: { id, status: appStatus, applicant }
+  application: { _id, status: appStatus, applicant }
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [
@@ -43,7 +43,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const handleCancel = async () => {
     await updateApplicationStatus({
       variables: {
-        id,
+        id: _id,
         status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
       }
     });
@@ -54,7 +54,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const handleSelectInterview = async () => {
     await selectForInterview({
       variables: {
-        id
+        id: _id
       }
     });
     alertSuccess("Applicant selected for interview!");
@@ -64,7 +64,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const handleHire = async () => {
     await hireApplicant({
       variables: {
-        id
+        id: _id
       }
     });
     alertSuccess("Applicant status changed to hired!");

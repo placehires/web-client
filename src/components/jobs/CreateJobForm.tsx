@@ -50,16 +50,18 @@ const CreateJobForm = () => {
     setQualificationsError("");
     const result = await createJob({
       variables: {
-        position,
-        description,
-        location,
-        qualifications,
-        skills,
-        yearsOfExperience,
-        duration
+        jobFields: {
+          position,
+          description,
+          location,
+          qualifications,
+          skills,
+          yearsOfExperience,
+          duration
+        }
       }
     });
-    navigate(`/app/jobs/${result.data.createJob.id}`);
+    navigate(`/app/jobs/${result.data.createJob._id}`);
   };
 
   const valuetext = (value: number) => `${value}°C`;

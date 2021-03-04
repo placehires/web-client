@@ -6,7 +6,7 @@ query Notifications($receiver: ID!) {
 
 mutation ReadNotifications($id: ID!) {
     readNotification(id: $id) {
-        id
+        _id
         read
     }
 }

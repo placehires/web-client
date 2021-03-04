@@ -157,7 +157,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
                 <InterviewCard
-                  key={application.id}
+                  key={application._id}
                   application={application}
                   setAtLeastOne={() => setAtLeastOne(true)}
                   userRole={user.role}
@@ -170,7 +170,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
               (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
                 application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
                 <InterviewCard
-                  key={application.id}
+                  key={application._id}
                   application={application}
                   setAtLeastOne={() => setAtLeastOne(true)}
                   userRole={user.role}

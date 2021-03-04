@@ -5,7 +5,7 @@ import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Experience } from "../../../generated/graphqlTypes";
 import { handleInputChangeWithName } from "../../../utils/utils";
 
-export type ExperiencesFormType = Omit<Experience, "__typename" | "id">;
+export type ExperiencesFormType = Omit<Experience, "__typename" | "_id">;
 
 type ExperiencesFormProps = {
   experience: ExperiencesFormType;

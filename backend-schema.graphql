@@ -7,43 +7,65 @@ directive @specifiedBy(
 
 """An applicant user on the platform"""
 type Applicant {
-  id: ID!
-  avatarURL: String
-  backgroundURL: String
-  firstName: String
-  lastName: String
-  seeking: Boolean
+  _id: ID!
+  firstName: String!
+  lastName: String!
   headline: String
   summary: String
+  backgroundURL: String
+  avatarURL: String
+  seeking: Boolean
   resumeURL: String
-  experience: [Experience]
-  projects: [Project]
-  education: [Education]
-  skills: [String]
-  jobCategories: [String]
+  experience: [Experience!]
+  projects: [Project!]
+  education: [Education!]
+  skills: [String!]
+  jobCategories: [String!]
+}
+
+"""Intro fields of applicant and recruiters"""
+input ApplicantRecruiterIntroInput {
+  headline: String
+  summary: String
+  firstName: String
+  lastName: String
+  backgroundFile: Upload
 }
 
 """A job application sent on the platform"""
 type Application {
-  id: ID!
+  _id: ObjectID!
   status: String
+  applicantId: ID
+  jobId: ObjectID
   applicant: Applicant
   job: Job
 }
 
 """A company on the platform"""
 type Company {
-  id: ID!
-  name: String
+  _id: ObjectID!
   avatarURL: String
   backgroundURL: String
+  name: String
   overview: String
   headquarters: String
   locations: [String]
   industry: String
   website: URL
   companySize: Int
-  images: [String]
+  images: [URL!]
+}
+
+input CompanyBasicInfoInput {
+  name: String
+  overview: String
+  headquarters: String
+  locations: [String]
+  industry: String
+  website: URL
+  companySize: Int
+  images: [URL!]
 }
 
 """
@@ -55,7 +77,7 @@ scalar DateTime
 
 """Education details"""
 type Education {
-  id: ID!
+  _id: ObjectID!
   institution: String!
   degree: String!
   startYear: Int!
@@ -76,7 +98,7 @@ input EducationInput {
 
 """Work experience details"""
 type Experience {
-  id: ID!
+  _id: ObjectID!
   companyName: String!
   description: String!
   startDate: DateTime!
@@ -93,16 +115,16 @@ input ExperienceInput {
 
 """User feedback"""
 type Feedback {
-  id: ID!
+  _id: ObjectID!
   sender: String
   message: String
-  rating: Int
   createdAt: DateTime
+  rating: PositiveInt
 }
 
 """Issues reported by users"""
 type Issue {
-  id: ID!
+  _id: ObjectID!
   sender: String
   message: String
   createdAt: DateTime
@@ -111,10 +133,22 @@ type Issue {
 
 """A job posting on the platform"""
 type Job {
-  id: ID!
+  _id: ObjectID!
   recruiterId: ID!
-  companyId: ID!
+  companyId: ObjectID!
   company: Company
+  active: Boolean
+  position: String
+  description: String
+  location: String
+  qualifications: [String]
+  skills: [String]
+  positionType: String
+  duration: Int
+  yearsOfExperience: Int
+}
+
+input JobFieldsInput {
   active: Boolean
   position: String
   description: String
@@ -130,7 +164,7 @@ type Mutation {
   """
   Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String, resumeFile: Upload, experience: [ExperienceInput], projects: [ProjectInput], education: [EducationInput], skills: [String], jobCategories: [String]): Applicant
+  updateApplicant(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [String!]): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
@@ -139,51 +173,19 @@ type Mutation {
   addApplicantEducation(educationFields: EducationInput!): Education
 
   """Update an existing experience record from an applicant"""
-  updateApplicantExperience(
-    """Experience ID"""
-    id: ID!
-    experienceFields: ExperienceInput!
-  ): Experience
+  updateApplicantExperience(id: ID!, experienceFields: ExperienceInput!): Experience
 
   """Update an existing education record from an applicant"""
-  updateApplicantEducation(
-    """Education ID"""
-    id: ID!
-    educationFields: EducationInput!
-  ): Education
+  updateApplicantEducation(id: ID!, educationFields: EducationInput!): Education
 
   """Delete an existing experience record from an applicant"""
-  deleteApplicantExperience(
-    """Experience ID"""
-    id: ID!
-  ): Experience
+  deleteApplicantExperience(id: ID!): Experience
 
   """Delete an existing education record from an applicant"""
-  deleteApplicantEducation(
-    """Education ID"""
-    id: ID!
-  ): Education
+  deleteApplicantEducation(id: ID!): Education
 
   """Update seeking status of an applicant"""
   updateSeekingStatus(seeking: Boolean!): Applicant
-
-  """Update a company's profile details"""
-  updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, name: String, overview: String, headquarters: String, locations: [String], industry: String, website: URL, companySize: Int): Company
-
-  """Update the profile details of a specific recruiter user"""
-  updateRecruiter(id: ID!, backgroundFile: Upload, firstName: String, lastName: String, headline: String, summary: String): Recruiter
-
-  """Update verified status, only allowed by admins"""
-  verifyRecruiter(id: ID!): Recruiter
-
-  """Create a new job"""
-  createJob(active: Boolean, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
-
-  """Update the details of a specific job posting"""
-  updateJob(id: ID!, active: Boolean, position: String, description: String, location: String, qualifications: [String], skills: [String], positionType: String, duration: Int, yearsOfExperience: Int): Job
-
-  """Update the read status of a notification to true"""
-  readNotification(id: ID!): Notification
 
   """Send application, change application status to under review"""
   sendApplication(id: ID!): Application
@@ -199,20 +201,34 @@ type Mutation {
   """Update application status to selectedForInterview"""
   selectForInterview(id: ID!): Application
 
-  """Update application status to selectedForInterview"""
+  """Update application status to hired"""
   hireApplicant(id: ID!): Application
 
-  """Create a new feedback"""
-  createFeedback(message: String!, rating: Int!): Feedback
+  """Update a company's profile details"""
+  updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput): Company
+
+  """
+  Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago
+  """
+  createFeedback(message: String!, rating: PositiveInt!): Feedback
 
   """Create (report) a new issue"""
-  createIssue(message: String!): Issue
+  createIssue(message: String!): Issue!
 
   """Mark issue as resolved"""
-  resolveIssue(id: ID!): Issue
+  resolveIssue(id: ID!): Issue!
 
   """Mark issue as unresolved"""
-  unresolveIssue(id: ID!): Issue
+  unresolveIssue(id: ID!): Issue!
+
+  """Create a new job"""
+  createJob(jobFields: JobFieldsInput!): Job
+
+  """Update the details of a specific job posting"""
+  updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Update the read status of a notification to true"""
+  readNotification(id: ID!): Notification!
 
   """
   Create Stripe direct payment checkout session. Returns a Stripe session id
@@ -228,12 +244,18 @@ type Mutation {
   Post-process successful checkout . Returns the customer stripe id of the session.
         Note: this may update user's custom claims, so refresh firebase token!
   """
-  processSuccessfulCheckoutSession(sessionId: ID): ID!
+  processSuccessfulCheckoutSession(sessionId: ID!): ID!
+
+  """Update the profile details of a specific recruiter user"""
+  updateRecruiter(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
+
+  """Update verified status, only allowed by admins"""
+  verifyRecruiter(id: ID!): Recruiter
 }
 
 """A notification sent on the platform"""
 type Notification {
-  id: ID!
+  _id: ObjectID!
   receiver: String
   sender: String
   message: String
@@ -242,21 +264,21 @@ type Notification {
   read: Boolean
 }
 
+"""
+A field whose value conforms with the standard mongodb object ID as described
+here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId.
+Example: 5e5677d71bdc2ae76344968c
+"""
+scalar ObjectID
+
 """Integers that will have a value greater than 0."""
 scalar PositiveInt
 
 """Project details"""
 type Project {
-  id: ID!
-  name: String
-  description: String
-  link: URL
-}
-
-"""User's project details"""
-input ProjectInput {
-  name: String
-  description: String
+  _id: ObjectID!
+  name: String!
+  description: String!
   link: URL
 }
 
@@ -267,70 +289,71 @@ type Query {
   """
   Get seeking applicants who pass "must have" requirements for a job (for admins)
   """
-  qualifiedJobApplicants(jobId: ID!): [Applicant]
-
-  """Get a specific company on the platform"""
-  company(id: ID!): Company
-
-  """Get a specific recruiter user on the platform"""
-  recruiter(id: ID!): Recruiter
-
-  """Get unverified recruiters on the platform. Admin users allowed only."""
-  unverifiedRecruiters: [Recruiter]
-
-  """Get a specific job posting"""
-  job(id: ID!): Job
-  recruiterJobs: [Job]
-
-  """Get all active jobs. Only admin users can do this."""
-  activeJobs: [Job]
-
-  """Get all notifications of the current user (limited at 20)"""
-  notifications(receiver: ID!): [Notification]
+  qualifiedJobApplicants(jobId: ID!): [Applicant!]
 
   """Get a specific job application"""
   application(id: ID!): Application
 
   """Get applications of the applicant"""
-  applicantApplications: [Application]
+  applicantApplications: [Application!]
 
   """
   Get all job applications of a job posted by this current recruiter user
   """
-  recruiterApplications(jobId: ID!): [Application]
+  recruiterApplications(jobId: ID!): [Application!]
 
   """
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
-  recruiterApplicationsByStatus(status: String!): [Application]
+  recruiterApplicationsByStatus(status: String!): [Application!]
+
+  """Get a specific company on the platform"""
+  company(id: ID!): Company
 
   """Get user feedback (paginated)"""
-  feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback]
+  feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
 
   """Get last user feedback"""
-  lastFeedback: [Feedback]
+  lastFeedback: [Feedback!]
 
   """Get reported issues (paginated)"""
-  issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue]
+  issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
 
-  """Get unresolved issues on the platform. Admin users allowed only."""
-  unresolvedIssues: [Issue]
+  """Get unresolved issues on the platform. Admin users allowed only"""
+  unresolvedIssues: [Issue!]
 
-  """Get resolved issues on the platform. Admin users allowed only."""
-  resolvedIssues: [Issue]
+  """Get resolved issues on the platform. Admin users allowed only"""
+  resolvedIssues: [Issue!]
+
+  """Get a specific job posting"""
+  job(id: ID!): Job
+
+  """Get current recruiter's jobs"""
+  recruiterJobs: [Job!]
+
+  """Get all active jobs. Only admin users can do this"""
+  activeJobs: [Job!]
+
+  """Get all notifications of the current user (limited at 20)"""
+  notifications(receiver: ID!): [Notification!]
+
+  """Get a specific recruiter user on the platform"""
+  recruiter(id: ID!): Recruiter
+
+  """Get unverified recruiters on the platform. Admin users allowed only."""
+  unverifiedRecruiters: [Recruiter!]
 }
 
 """Recruiter user of the platform"""
 type Recruiter {
-  id: ID!
-  verified: Boolean
-  avatarURL: String
-  backgroundURL: String
-  firstName: String
-  lastName: String
-  summary: String
+  _id: ID!
+  firstName: String!
+  lastName: String!
   headline: String
-  companyId: String
+  summary: String
+  backgroundURL: String
+  avatarURL: String
+  companyId: ObjectID!
   company: Company
 }
 

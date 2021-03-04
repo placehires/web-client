@@ -3,7 +3,7 @@ import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Education } from "../../../generated/graphqlTypes";
 import { handleInputChangeWithName } from "../../../utils/utils";
 
-export type EducationFormType = Omit<Education, "__typename" | "id">;
+export type EducationFormType = Omit<Education, "__typename" | "_id">;
 
 type EducationFormProps = {
   education: EducationFormType;

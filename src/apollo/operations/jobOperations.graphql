@@ -1,6 +1,6 @@
 query JobBasic($id: ID!) {
     job(id: $id) {
-        id
+        _id
         position
         location
     }
@@ -10,7 +10,7 @@ query JobWithCompany($id: ID!) {
     job(id: $id) {
         ...JobFields
         company {
-            id
+            _id
             avatarURL
             backgroundURL
             name
@@ -20,24 +20,10 @@ query JobWithCompany($id: ID!) {
 }
 
 mutation CreateJob(
-    $position: String
-    $description: String
-    $location: String
-    $qualifications: [String]
-    $skills: [String]
-    $positionType: String
-    $duration: Int
-    $yearsOfExperience: Int
+    $jobFields: JobFieldsInput!
 ) {
     createJob(
-        position: $position
-        description: $description
-        location: $location
-        qualifications: $qualifications
-        skills: $skills
-        positionType: $positionType
-        duration: $duration
-        yearsOfExperience: $yearsOfExperience
+    jobFields: $jobFields
     ) {
         ...JobFields
     }

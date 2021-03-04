@@ -6,6 +6,7 @@ generates:
       - add:
           content: '# This file was generated based on "codegen.yml". Do not edit manually.'
       - schema-ast
+    overwrite: true
   ./src/generated/graphqlTypes.tsx:
     documents: ./src/apollo/**/*.{ts,graphql}
     plugins:
