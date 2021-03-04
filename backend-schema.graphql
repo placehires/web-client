@@ -314,7 +314,7 @@ type Query {
   feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
 
   """Get last user feedback"""
-  lastFeedback: [Feedback!]
+  lastFeedback: Feedback
 
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
