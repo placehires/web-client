@@ -15,19 +15,11 @@ query RecruiterWithoutCompany($id: ID!) {
 
 mutation UpdateRecruiter(
     $id: ID!
-    $backgroundFile: Upload
-    $firstName: String
-    $lastName: String
-    $headline: String
-    $summary: String
+    $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
 ) {
     updateRecruiter(
         id: $id
-        backgroundFile: $backgroundFile
-        firstName: $firstName
-        lastName: $lastName
-        headline: $headline
-        summary: $summary
+        applicantRecruiterIntroInput: $applicantRecruiterIntroInput
     ) {
         ...RecruiterFields
     }

@@ -4,6 +4,7 @@ import { useCreateIssueMutation } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
 import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
+import { alertSuccess } from "../../services/notificationService";
 
 interface ReportIssueModalProps extends AuthInjectedProps {
   open: boolean;
@@ -25,6 +26,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen, user
         message
       }
     });
+    alertSuccess("Issue submitted")
 
     handleClose();
   };

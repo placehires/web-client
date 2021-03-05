@@ -6,7 +6,7 @@ query LastFeedback{
 
 mutation CreateFeedback(
     $message: String!
-    $rating: Int!
+    $rating: PositiveInt!
 ) {
     createFeedback(
         message: $message

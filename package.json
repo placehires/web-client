@@ -18,7 +18,8 @@
     "start": "npm run develop",
     "storybook": "start-storybook -p 6009",
     "test": "jest",
-    "upgrade": "npm-check --update"
+    "upgrade": "npm-check --update",
+    "prestart": "npm run generate"
   },
   "dependencies": {
     "@apollo/client": "^3.3.9",

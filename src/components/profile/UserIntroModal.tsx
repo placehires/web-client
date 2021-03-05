@@ -2,6 +2,8 @@ import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import {
+  Applicant,
+  Recruiter,
   useUpdateApplicantIntroMutation,
   useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
@@ -12,7 +14,7 @@ import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
 import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {
-  defaultValues: any;
+  defaultValues: Applicant | Recruiter;
   open: boolean;
   setOpen: (open: boolean) => void;
 }
@@ -33,11 +35,13 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     e.preventDefault();
     if (avatar) await updateProfileImage(avatar);
     const variables = {
-      id: defaultValues.id,
-      firstName,
-      lastName,
-      headline,
-      backgroundFile: background
+      id: defaultValues._id,
+      backgroundFile: background,
+      applicantRecruiterIntroInput: {
+        firstName,
+        lastName,
+        headline
+      }
     };
     if (isApplicant) await updateApplicant({ variables });
     else await updateRecruiter({ variables });

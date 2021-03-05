@@ -53,7 +53,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
             </BoxLayout>
           ) : (
             data.recruiterJobs.map((job) => (
-              <JobPreview job={{ ...job, recruiterId: user.uid }} key={job.id} />
+              <JobPreview job={{ ...job, recruiterId: user.uid }} key={job._id} />
             ))
           )}
         </>

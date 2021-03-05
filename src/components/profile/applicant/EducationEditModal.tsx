@@ -17,7 +17,7 @@ interface EducationEditModalProps extends AuthInjectedProps {
 }
 
 const EducationEditModal: React.FC<EducationEditModalProps> = ({
-  defaultEducation: { __typename, id, ...educationFields },
+  defaultEducation: { __typename, _id, ...educationFields },
   open,
   onClose,
   user
@@ -28,7 +28,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
 
   useEffect(() => {
     setEducation(educationFields);
-  }, [id]);
+  }, [_id]);
 
   // to reset the changes if not saved
   const handleCancel = () => {
@@ -39,7 +39,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   const handleUpdate = () => {
     updateEducation({
       variables: {
-        id,
+        id: _id,
         educationFields: education
       }
     }).then(onClose);
@@ -48,10 +48,10 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   const handleDelete = () => {
     deleteEducation({
       variables: {
-        id
+        id: _id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantDocument, id, { id: user.uid }, "education");
+        updateCacheAfterRemove(cache, ApplicantDocument, _id, { id: user.uid }, "education");
       }
     }).then(onClose);
   };

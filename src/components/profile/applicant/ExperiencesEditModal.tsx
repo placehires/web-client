@@ -17,7 +17,7 @@ interface ExperiencesEditModalProps extends AuthInjectedProps {
 }
 
 const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
-  defaultExperience: { __typename, id, ...experienceFields },
+  defaultExperience: { __typename, _id, ...experienceFields },
   open,
   onClose,
   user
@@ -28,7 +28,7 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
 
   useEffect(() => {
     setExperience(experienceFields);
-  }, [id]);
+  }, [_id]);
 
   // to reset the changes if not saved
   const handleCancel = () => {
@@ -39,7 +39,7 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
   const handleUpdate = () => {
     updateExperience({
       variables: {
-        id,
+        id: _id,
         experienceFields: experience
       }
     }).then(onClose);
@@ -48,10 +48,10 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
   const handleDelete = () => {
     deleteExperience({
       variables: {
-        id
+        id: _id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantDocument, id, { id: user.uid }, "experience");
+        updateCacheAfterRemove(cache, ApplicantDocument, _id, { id: user.uid }, "experience");
       }
     }).then(onClose);
   };

@@ -108,13 +108,13 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
         You have no notifications
       </MenuItem>
     ) : (
-      data.notifications.map(({ id, createdAt, read, message, redirectLink }) => (
+      data.notifications.map(({ _id, createdAt, read, message, redirectLink }) => (
         <MenuItem
-          key={id}
+          key={_id}
           className={classes.notificationItem}
           onClick={() => {
             redirectLink && navigate(redirectLink);
-            readNotification({ variables: { id } }).then(handleAnchorClose);
+            readNotification({ variables: { id: _id } }).then(handleAnchorClose);
           }}
         >
           <Avatar className={classes.menuImage}>

@@ -3,6 +3,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Tooltip from "@material-ui/core/Tooltip";
 import Rating from "@material-ui/lab/Rating";
 import { RouteComponentProps } from "@reach/router";
+import { differenceInMonths } from "date-fns";
 import React, { useState } from "react";
 import BoxLayout from "../components/BoxLayout";
 import ExtendedButton from "../components/ExtendedButton";
@@ -13,12 +14,10 @@ import { handleInputChangeWithName } from "../utils/utils";
 
 const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
-  const [formValues, setFormValues]: any = useState({ rating: 0 });
+  const [formValues, setFormValues] = useState({ rating: 0, message: ""});
   const [createFeedback, { loading }] = useCreateFeedbackMutation();
   const { data } = useLastFeedbackQuery();
-
-  const now = new Date();
-  const timeDif = now.getTime() - data?.lastFeedback[0].createdAt.getTime();
+  const canSubmitFeedback = differenceInMonths(new Date(), new Date(data?.lastFeedback?.createdAt)) >= 4;
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, formValues, setFormValues);
@@ -32,7 +31,7 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
     e.preventDefault();
 
     const { message } = formValues;
-    const rating = parseInt(formValues.rating);
+    const rating = formValues.rating;
 
     await createFeedback({
       variables: {
@@ -59,24 +58,25 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
         </Typography>
         <form className={classes.form} onSubmit={handleSubmit}>
           <Grid container spacing={3}>
-            <Grid item xs={12} alignContent="center">
+            <Grid item xs={12}>
               <Typography align="center"> Please give us your rating ! </Typography>
-              <Rating
-                className={classes.ratingContainer}
-                defaultValue={0}
-                name="simple-controlled"
-                onChange={handleRatingChange}
-                size="large"
-              />
+              <div className={classes.ratingContainer}>
+                <Rating
+                  name="feedback-rating"
+                  value={formValues.rating}
+                  onChange={handleRatingChange}
+                  size="large"
+                />
+              </div>
             </Grid>
             <Grid item xs={12} sm={12}>
               <TextField
+                name="message"
                 required
                 variant="outlined"
                 multiline
                 rows={4}
                 rowsMax={6}
-                name="description"
                 onChange={handleFormChange}
                 label="Tell us your experience"
                 fullWidth
@@ -87,7 +87,7 @@ const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) =
             <Tooltip title="You can only feedback every 4 months">
               <span>
                 <ExtendedButton
-                  disabled={timeDif >= 10713600 ? false : true}
+                  disabled={!canSubmitFeedback}
                   variant="contained"
                   color="primary"
                   type="submit"

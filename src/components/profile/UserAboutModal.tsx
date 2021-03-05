@@ -2,6 +2,8 @@ import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { RECRUITER_ROLE } from "../../constants/general";
 import {
+  Applicant,
+  Recruiter,
   useUpdateApplicantIntroMutation,
   useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
@@ -9,7 +11,7 @@ import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentica
 import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {
-  defaultValues: any;
+  defaultValues: Applicant | Recruiter;
   open: boolean;
   setOpen: (open: boolean) => void;
 }
@@ -23,8 +25,10 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
 
   const handleUpdate = async () => {
     const variables = {
-      id: defaultValues.id,
-      summary
+      id: defaultValues._id,
+      applicantRecruiterIntroInput: {
+        summary
+      }
     };
     if (user.role == RECRUITER_ROLE) await updateRecruiter({ variables });
     else await updateApplicant({ variables });

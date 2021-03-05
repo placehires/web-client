@@ -39,8 +39,9 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
     if (formValues.website && !isValidURL(formValues.website)) {
       return setErrorURL("Please provide a valid URL");
     }
+    const { _id, ...basicInfo } = formValues;
     updateCompany({
-      variables: formValues
+      variables: { id: _id, basicInfo }
     }).then(handleClose);
     setErrorURL("");
   };

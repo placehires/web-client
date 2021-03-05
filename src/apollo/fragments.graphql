@@ -1,5 +1,5 @@
 fragment ApplicantIntroFields on Applicant {
-    id
+    _id
     firstName
     lastName
     summary
@@ -9,7 +9,7 @@ fragment ApplicantIntroFields on Applicant {
 }
 
 fragment EducationFields on Education {
-    id
+    _id
     institution
     degree
     startYear
@@ -19,7 +19,7 @@ fragment EducationFields on Education {
 }
 
 fragment ExperienceFields on Experience {
-    id
+    _id
     companyName
     description
     startDate
@@ -41,7 +41,7 @@ fragment ApplicantFields on Applicant {
 }
 
 fragment CompanyFields on Company {
-    id
+    _id
     avatarURL
     backgroundURL
     name
@@ -54,7 +54,7 @@ fragment CompanyFields on Company {
 }
 
 fragment RecruiterFields on Recruiter {
-    id
+    _id
     avatarURL
     backgroundURL
     firstName
@@ -65,7 +65,7 @@ fragment RecruiterFields on Recruiter {
 }
 
 fragment NotificationFields on Notification {
-    id
+    _id
     message
     read
     sender
@@ -74,7 +74,7 @@ fragment NotificationFields on Notification {
 }
 
 fragment JobFields on Job {
-    id
+    _id
     position
     description
     location
@@ -88,14 +88,14 @@ fragment JobFields on Job {
 
 
 fragment FeedbackFields on Feedback {
-    id
+    _id
     sender
     message
     rating
 }
 
 fragment IssueFileds on Issue {
-    id
+    _id
     sender
     message
 }
