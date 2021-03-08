@@ -34,7 +34,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     setFirstName(defaultValues.firstName);
     setLastName(defaultValues.lastName);
     setHeadline(defaultValues.headline);
-  }
+  };
 
   const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

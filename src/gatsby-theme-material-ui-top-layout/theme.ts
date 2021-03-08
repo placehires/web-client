@@ -5,7 +5,7 @@ const headerFontFamily = {
   fontFamily: "Raleway"
 };
 
-const h5FontWeight = 600;
+const h5FontWeight = 500;
 
 const pickersIndividualSelected = {
   fontWeight: h5FontWeight,
