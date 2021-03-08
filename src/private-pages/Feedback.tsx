@@ -14,10 +14,11 @@ import { handleInputChangeWithName } from "../utils/utils";
 
 const Feedback: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
-  const [formValues, setFormValues] = useState({ rating: 0, message: ""});
+  const [formValues, setFormValues] = useState({ rating: 0, message: "" });
   const [createFeedback, { loading }] = useCreateFeedbackMutation();
   const { data } = useLastFeedbackQuery();
-  const canSubmitFeedback = differenceInMonths(new Date(), new Date(data?.lastFeedback?.createdAt)) >= 4;
+  const canSubmitFeedback =
+    differenceInMonths(new Date(), new Date(data?.lastFeedback?.createdAt)) >= 4;
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleInputChangeWithName(e, formValues, setFormValues);
