@@ -1,14 +1,14 @@
 query ApplicantApplications {
     applicantApplications {
-        id
+        _id
         status
         job {
-            id
+            _id
             recruiterId
             position
             companyId
             company {
-                id
+                _id
                 name
                 avatarURL
             }
@@ -18,10 +18,10 @@ query ApplicantApplications {
 
 query RecruiterApplications($jobId: ID!) {
     recruiterApplications(jobId: $jobId) {
-        id
+        _id
         status
         applicant {
-            id
+            _id
             avatarURL
             firstName
             lastName
@@ -31,16 +31,16 @@ query RecruiterApplications($jobId: ID!) {
 
 query RecruiterApplicationsByStatus($status: String!) {
     recruiterApplicationsByStatus(status: $status) {
-        id
+        _id
         status
         applicant {
-            id
+            _id
             avatarURL
             firstName
             lastName
         }
         job {
-            id
+            _id
             position
             location
             recruiterId
@@ -51,31 +51,31 @@ query RecruiterApplicationsByStatus($status: String!) {
 
 mutation SendApplication($id: ID!) {
     sendApplication(id: $id) {
-        id
+        _id
         status
     }
 }
 
 mutation RemoveApplication($id: ID!) {
     removeApplication(id: $id) {
-        id
+        _id
     }
 }
 
 mutation UpdateApplicationStatus($id: ID!, $status: String!) {
     updateApplicationStatus(id: $id, status: $status) {
-        id
+        _id
     }
 }
 
 mutation SelectForInterview($id: ID!) {
     selectForInterview(id: $id) {
-        id
+        _id
     }
 }
 
 mutation HireApplicant($id: ID!) {
     hireApplicant(id: $id) {
-        id
+        _id
     }
 }

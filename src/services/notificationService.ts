@@ -43,7 +43,7 @@ const createNotification = (options: Partial<ReactNotificationOptions>) => {
 // Note: alternative would be to track the type of notification, and update all
 // data related to it, which gets harder and messier as the types of notifications grow
 export const addNotification = async (notification: Notification & { photoURL?: string }) => {
-  const { id, message, photoURL, redirectLink } = notification;
+  const { _id, message, photoURL, redirectLink } = notification;
   // used instead of client.resetStore() as a workaround of the
   // "Store reset while query was in flight" issue
   // if somehow multiple notifications come at exact same time
@@ -56,7 +56,7 @@ export const addNotification = async (notification: Notification & { photoURL?: 
       photoURL,
       onClick: () => {
         redirectLink && navigate(redirectLink);
-        client.mutate({ mutation: ReadNotificationsDocument, variables: { id } });
+        client.mutate({ mutation: ReadNotificationsDocument, variables: { id: _id } });
       }
     })
   });

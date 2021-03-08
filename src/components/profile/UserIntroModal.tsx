@@ -2,6 +2,8 @@ import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import {
+  Applicant,
+  Recruiter,
   useUpdateApplicantIntroMutation,
   useUpdateRecruiterMutation
 } from "../../generated/graphqlTypes";
@@ -12,7 +14,7 @@ import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
 import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {
-  defaultValues: any;
+  defaultValues: Applicant | Recruiter;
   open: boolean;
   setOpen: (open: boolean) => void;
 }
@@ -20,24 +22,31 @@ interface UserIntroModalProps extends AuthInjectedProps {
 const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, setOpen, user }) => {
   const [firstName, setFirstName] = useState(defaultValues.firstName);
   const [lastName, setLastName] = useState(defaultValues.lastName);
-  const [headline, setHeadline] = useState(" ");
+  const [headline, setHeadline] = useState(defaultValues.headline);
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
   const [updateRecruiter] = useUpdateRecruiterMutation();
   const [updateApplicant, { loading }] = useUpdateApplicantIntroMutation();
   const isApplicant = user.role == APPLICANT_ROLE;
 
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setOpen(false);
+    setFirstName(defaultValues.firstName);
+    setLastName(defaultValues.lastName);
+    setHeadline(defaultValues.headline);
+  };
 
   const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (avatar) await updateProfileImage(avatar);
     const variables = {
-      id: defaultValues.id,
-      firstName,
-      lastName,
-      headline,
-      backgroundFile: background
+      id: defaultValues._id,
+      backgroundFile: background,
+      applicantRecruiterIntroInput: {
+        firstName,
+        lastName,
+        headline: headline.replace(/\r?\n|\r/g, " ")
+      }
     };
     if (isApplicant) await updateApplicant({ variables });
     else await updateRecruiter({ variables });
@@ -88,6 +97,8 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
                 label="Head Line"
                 name="headline"
                 inputProps={{ maxLength: 100 }}
+                multiline
+                rows={2}
               />
             </Grid>
           </Grid>

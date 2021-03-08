@@ -21,7 +21,7 @@ module.exports = {
     "prettier/@typescript-eslint",
     "plugin:prettier/recommended"
   ],
-  plugins: ["@typescript-eslint", "react"],
+  plugins: ["@typescript-eslint", "react", "mui-unused-classes"],
   settings: {
     react: {
       version: "detect"
@@ -38,6 +38,7 @@ module.exports = {
     "@typescript-eslint/no-use-before-define": "off",
     "react/display-name": "warn",
     "@typescript-eslint/explicit-module-boundary-types": "off",
-    "@typescript-eslint/no-explicit-any": "off"
+    "@typescript-eslint/no-explicit-any": "off",
+    "mui-unused-classes/unused-classes": "warn"
   }
 };

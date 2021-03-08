@@ -32,9 +32,9 @@ type MatchCardProps = {
 
 const MatchCard: React.FC<MatchCardProps> = ({
   application: {
-    id,
+    _id,
     status,
-    job: { id: jobId, position, location, company },
+    job: { _id: jobId, position, location, company },
     applicant
   },
   userRole,
@@ -56,27 +56,27 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const classes = useStyles();
 
   const handleApply = async () => {
-    await applyToJob({ variables: { id } });
+    await applyToJob({ variables: { id: _id } });
     alertSuccess("You applied to the job!");
   };
 
   const handleCancel = async () => {
     if (userRole === APPLICANT_ROLE) {
       await removeApplication({
-        variables: { id },
+        variables: { id: _id },
         update: (cache) => {
-          updateCacheAfterRemove(cache, ApplicantApplicationsDocument, id);
+          updateCacheAfterRemove(cache, ApplicantApplicationsDocument, _id);
         }
       });
       alertSuccess("Your match was cancelled.");
     } else {
       await updateApplicationStatus({
         variables: {
-          id,
+          id: _id,
           status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
         },
         update: (cache) => {
-          updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, id, {
+          updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
             status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
           });
         }
@@ -88,11 +88,11 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const handleSelectInterview = async () => {
     await updateApplicationStatus({
       variables: {
-        id,
+        id: _id,
         status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, id, {
+        updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
           status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
         });
       }

@@ -20,14 +20,14 @@ import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {
-  application: Application;
+  application: Pick<Application, "_id" | "status" | "job">;
 };
 
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   application: {
-    id,
+    _id,
     status,
-    job: { id: jobId, position, location, company }
+    job: { _id: jobId, position, location, company }
   }
 }) => {
   const applied = status != APPLICATION_STATUS_VALUES.CREATED;
@@ -36,15 +36,15 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const [removeApplication] = useRemoveApplicationMutation();
 
   const handleApply = async () => {
-    await applyToJob({ variables: { id } });
+    await applyToJob({ variables: { id: _id } });
     alertSuccess("You applied to the job!");
   };
 
   const handleRemove = async () => {
     await removeApplication({
-      variables: { id },
+      variables: { id: _id },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantApplicationsDocument, id);
+        updateCacheAfterRemove(cache, ApplicantApplicationsDocument, _id);
       }
     });
   };
@@ -57,7 +57,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           className={classes.avatar}
           variant="square"
           component={Link}
-          to={`/app/companies/${company.id}`}
+          to={`/app/companies/${company._id}`}
         />
         <div className={classes.mainInfo}>
           <Typography

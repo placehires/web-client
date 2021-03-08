@@ -19,7 +19,7 @@ const CompanyProfile: React.FC<CompanyProfileProps> = ({ cid, canModify }) => {
   if (error) return <h1>Oops, something went wrong</h1>;
   if (!data.company) return <h1>Company not found</h1>;
   const overviewInfo = pick(data.company, [
-    "id",
+    "_id",
     "overview",
     "website",
     "industry",

@@ -23,8 +23,10 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
     e.preventDefault();
     updateCompany({
       variables: {
-        id: defaultValues.id,
-        name,
+        id: defaultValues._id,
+        basicInfo: {
+          name
+        },
         avatarFile: avatar,
         backgroundFile: background
       }

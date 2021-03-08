@@ -73,7 +73,7 @@ const RecruiterDashboard = () => {
                   <MatchCard
                     application={application}
                     userRole={RECRUITER_ROLE}
-                    key={application.id}
+                    key={application._id}
                     callback={addInterview}
                   />
                 ))

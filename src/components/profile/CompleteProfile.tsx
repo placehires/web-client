@@ -100,7 +100,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
     color: "grey"
   },
   spacing: {
-    margin: theme.spacing(2)
+    margin: theme.spacing(2, 0)
   },
   textWithIcon: {
     display: "flex",
