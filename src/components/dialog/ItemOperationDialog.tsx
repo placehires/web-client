@@ -33,6 +33,10 @@ export type ItemOperationDialogProps = Pick<DialogProps, "open"> & {
    * Max width for dialog. Defaults to "sm"
    */
   maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
+  /**
+   * Text for save button. Defaults to "Save"
+   */
+  saveText?: string;
 };
 
 /**
@@ -47,7 +51,8 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
   onDelete,
   loadingSave,
   loadingDelete,
-  maxWidth = "sm"
+  maxWidth = "sm",
+  saveText
 }) => {
   const handleSaveSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -63,6 +68,7 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
           loadingSave={loadingSave}
           onDelete={onDelete}
           loadingDelete={loadingDelete}
+          saveText={saveText}
         />
       </form>
     </Dialog>

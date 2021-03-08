@@ -1,63 +1,54 @@
-import { Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
-import React, { FormEvent, useState } from "react";
+import { TextField } from "@material-ui/core";
+import React, { useState } from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { alertSuccess } from "../../services/notificationService";
-import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
-import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
+import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
-interface ReportIssueModalProps extends AuthInjectedProps {
+interface ReportIssueModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen, user }) => {
-  const handleClose = () => setOpen(false);
-  const [issue, setIssue] = useState(" ");
+const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) => {
+  const [message, setMessage] = useState(" ");
 
   const [createIssue, { loading }] = useCreateIssueMutation();
 
-  const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const message = issue;
+  const handleClose = () => setOpen(false);
 
+  const handleUpdate = async () => {
     await createIssue({
       variables: {
         message
       }
     });
     alertSuccess("Issue submitted");
-
     handleClose();
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
-      <form onSubmit={handleUpdate}>
-        <DialogTitleWithClose onClose={handleClose}>Report Issue</DialogTitleWithClose>
-        <DialogContent dividers>
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                value={issue}
-                onChange={(e) => setIssue(e.target.value)}
-                variant="outlined"
-                required
-                fullWidth
-                multiline
-                rows={4}
-                rowsMax={6}
-                label="Report Issue"
-                name="reportissue"
-                inputProps={{ maxLength: 100 }}
-              />
-            </Grid>
-          </Grid>
-        </DialogContent>
-        {<DialogSaveDeleteActions loadingSave={loading} />}
-      </form>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleClose}
+      title="Report Issue"
+      onSave={handleUpdate}
+      loadingSave={loading}
+      saveText="Submit"
+    >
+      <TextField
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        variant="outlined"
+        required
+        fullWidth
+        multiline
+        rows={4}
+        rowsMax={6}
+        label="Details"
+        name="message"
+      />
+    </ItemOperationDialog>
   );
 };
 
-export default withAuthentication(ReportIssueModal);
+export default ReportIssueModal;

@@ -102,11 +102,6 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
     navigate(`/app/${user.uid}`);
   };
 
-  const handleFeedbackClick = () => {
-    handleAnchorClose();
-    navigate("/app/feedback");
-  };
-
   const renderNotifications = () => {
     if (loading)
       return (

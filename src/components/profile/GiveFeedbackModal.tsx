@@ -1,22 +1,18 @@
-import { Container, Dialog, Grid, TextField, Typography } from "@material-ui/core";
+import { TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { alertSuccess } from "../../services/notificationService";
 import { handleInputChangeWithName } from "../../utils/utils";
-import BoxLayout from "../BoxLayout";
-import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
-import ExtendedButton from "../ExtendedButton";
+import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
-interface GiveFeedbackModalProps extends AuthInjectedProps {
+interface GiveFeedbackModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, user }) => {
-  const handleClose = () => setOpen(false);
+const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) => {
   const classes = useStyles();
 
   const [formValues, setFormValues] = useState({ rating: 0, message: "" });
@@ -30,11 +26,10 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
     setFormValues({ ...formValues, rating: value });
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleClose = () => setOpen(false);
 
-    const { message } = formValues;
-    const { rating } = formValues;
+  const handleSubmit = async () => {
+    const { message, rating } = formValues;
 
     await createFeedback({
       variables: {
@@ -43,85 +38,48 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
       }
     });
     alertSuccess("Feedback submitted");
+    handleClose();
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
-      <Container maxWidth="md" className={classes.container}>
-        <DialogTitleWithClose onClose={handleClose}>
-          <Typography component="h1" variant="h4">
-            Give us your feedback
-          </Typography>
-        </DialogTitleWithClose>
-      </Container>
-
-      <BoxLayout>
-        <Typography variant="h4" align="center">
-          <strong> Feedback </strong>
-        </Typography>
-        <Typography variant="subtitle2" align="center">
-          Give us a rating and your feedback
-        </Typography>
-        <form className={classes.form} onSubmit={handleSubmit}>
-          <Grid container spacing={3}>
-            <Grid item xs={12}>
-              <Typography align="center"> Please give us your rating ! </Typography>
-              <div className={classes.ratingContainer}>
-                <Rating
-                  name="feedback-rating"
-                  value={formValues.rating}
-                  onChange={handleRatingChange}
-                  size="large"
-                />
-              </div>
-            </Grid>
-            <Grid item xs={12} sm={12}>
-              <TextField
-                name="message"
-                required
-                variant="outlined"
-                multiline
-                rows={4}
-                rowsMax={6}
-                onChange={handleFormChange}
-                label="Tell us your experience"
-                fullWidth
-              />
-            </Grid>
-          </Grid>
-          <div className={classes.buttonArea}>
-            <span>
-              <ExtendedButton variant="contained" color="primary" type="submit" loading={loading}>
-                Save
-              </ExtendedButton>
-            </span>
-          </div>
-        </form>
-      </BoxLayout>
-    </Dialog>
+    <ItemOperationDialog
+      open={open}
+      onClose={handleClose}
+      title="Leave Feedback"
+      onSave={handleSubmit}
+      loadingSave={loading}
+      saveText="Submit"
+    >
+      <Typography align="center"> Please give us your rating!</Typography>
+      <div className={classes.ratingContainer}>
+        <Rating
+          name="feedback-rating"
+          value={formValues.rating}
+          onChange={handleRatingChange}
+          size="large"
+        />
+      </div>
+      <TextField
+        name="message"
+        required
+        variant="outlined"
+        multiline
+        rows={4}
+        rowsMax={6}
+        onChange={handleFormChange}
+        label="Details"
+        fullWidth
+      />
+    </ItemOperationDialog>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  container: {
-    position: "relative",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: theme.spacing(2)
-  },
-  form: {
-    marginTop: theme.spacing(3)
-  },
-  buttonArea: {
-    display: "flex",
-    justifyContent: "flex-end",
-    marginTop: theme.spacing(3)
-  },
   ratingContainer: {
     display: "flex",
-    justifyContent: "center"
+    justifyContent: "center",
+    marginBottom: theme.spacing(2)
   }
 }));
 
-export default withAuthentication(GiveFeedbackModal);
+export default GiveFeedbackModal;

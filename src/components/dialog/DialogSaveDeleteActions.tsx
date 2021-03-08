@@ -10,13 +10,15 @@ type DialogSaveDeleteActionsProps = {
   onDelete?: () => void;
   loadingSave?: boolean;
   loadingDelete?: boolean;
+  saveText?: string;
 };
 
 const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
   className = "",
   onDelete,
   loadingSave,
-  loadingDelete
+  loadingDelete,
+  saveText = "Save"
 }) => {
   const classes = useStyles({ onDelete });
 
@@ -39,7 +41,7 @@ const DialogSaveDeleteActions: React.FC<DialogSaveDeleteActionsProps> = ({
         loading={loadingSave}
         type="submit"
       >
-        Save
+        {saveText}
       </ExtendedButton>
     </DialogActions>
   );

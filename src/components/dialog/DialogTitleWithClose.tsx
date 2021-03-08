@@ -13,7 +13,7 @@ const DialogTitleWithClose: React.FC<DialogTitleWithCloseProps> = ({ children, o
 
   return (
     <DialogTitle disableTypography className={classes.root}>
-      <Typography variant="h6">{children}</Typography>
+      <Typography variant="h5">{children}</Typography>
       <IconButton aria-label="close" className={classes.closeButton} onClick={onClose}>
         <CloseIcon />
       </IconButton>
