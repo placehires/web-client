@@ -60,8 +60,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         accept="image/*"
         onChange={(e) => handleImagePreview(e.target.files[0], setAvatar, setAvatarPreview)}
       />
-
-      <div className={classes.infoWrapper}>
+      {!setAvatar && <div className={classes.infoWrapper}>
         <Typography variant="h4" className={classes.title}>
           {title}
         </Typography>
@@ -72,7 +71,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         <Grid item xs={12} className={classes.headline}>
           <Typography>{`${headline || ""}`}</Typography>
         </Grid>
-      </div>
+      </div>}
       {setEditModal && (
         <div className={classes.actionArea}>
           {xsScreen ? (

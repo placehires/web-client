@@ -34,7 +34,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
           location={location}
           headline={headline}
         />
-        <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <BoxLayout>

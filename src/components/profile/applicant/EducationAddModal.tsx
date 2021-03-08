@@ -8,14 +8,14 @@ import { updateCacheAfterAdd } from "../../../utils/utils";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
-const initialFormState = ({
+const initialFormState = {
   degree: "",
-  endYear: "",
   field: "",
   grade: "",
   institution: "",
-  startYear: ""
-} as unknown) as EducationFormType;
+  startYear: new Date().getFullYear(),
+  endYear: new Date().getFullYear()
+} as EducationFormType;
 
 interface EducationAddModalProps extends AuthInjectedProps {
   open: boolean;
