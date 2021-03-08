@@ -1,0 +1,9 @@
+mutation CreateIssue(
+    $message: String!
+) {
+    createIssue(
+        message: $message
+    ){
+        ...IssueFileds
+    }
+}

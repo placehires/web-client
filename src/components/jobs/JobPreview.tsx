@@ -10,7 +10,7 @@ type JobPreviewProps = {
   job: Job;
 };
 
-const JobPreview: React.FC<JobPreviewProps> = ({ job: { id, position, location } }) => {
+const JobPreview: React.FC<JobPreviewProps> = ({ job: { _id, position, location } }) => {
   return (
     <BoxLayout>
       <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -18,10 +18,10 @@ const JobPreview: React.FC<JobPreviewProps> = ({ job: { id, position, location }
           Position: <strong>{position}</strong>
         </Typography>
         <Typography>Location: {location}</Typography>
-        <Button color="primary" size="small" component={Link} to={`/app/jobs/${id}`}>
+        <Button color="primary" size="small" component={Link} to={`/app/jobs/${_id}`}>
           View Job
         </Button>
-        <Button color="primary" size="small" component={Link} to={`/app/jobs/${id}/applications`}>
+        <Button color="primary" size="small" component={Link} to={`/app/jobs/${_id}/applications`}>
           View Applications
         </Button>
       </Box>

@@ -5,6 +5,15 @@ const headerFontFamily = {
   fontFamily: "Raleway"
 };
 
+const h5FontWeight = 500;
+
+const pickersIndividualSelected = {
+  fontWeight: h5FontWeight,
+  "&:focus": {
+    fontWeight: h5FontWeight
+  }
+};
+
 let theme = createMuiTheme({
   palette: {
     primary: {
@@ -46,7 +55,7 @@ let theme = createMuiTheme({
     h5: {
       ...headerFontFamily,
       fontSize: "1.25rem",
-      fontWeight: 600
+      fontWeight: h5FontWeight
     },
     h6: {
       ...headerFontFamily,
@@ -113,6 +122,17 @@ let theme = createMuiTheme({
         minHeight: TOOLBAR_HEIGHT,
         backgroundColor: "inherit",
         boxShadow: "inherit"
+      }
+    },
+    // pickers
+    MuiPickersYear: {
+      yearSelected: {
+        ...pickersIndividualSelected
+      }
+    },
+    MuiPickersMonth: {
+      monthSelected: {
+        ...pickersIndividualSelected
       }
     }
   }

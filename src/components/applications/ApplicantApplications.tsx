@@ -27,7 +27,7 @@ const ApplicantApplications = () => {
         </BoxLayout>
       ) : (
         data.applicantApplications.map((application) => (
-          <ApplicationPreview application={application} key={application.id} />
+          <ApplicationPreview application={application} key={application._id} />
         ))
       )}
     </>

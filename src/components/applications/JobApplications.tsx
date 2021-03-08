@@ -27,7 +27,7 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
         </BoxLayout>
       ) : (
         data.recruiterApplications.map((application) => (
-          <ApplicationPreview application={application} key={application.id} />
+          <ApplicationPreview application={application} key={application._id} />
         ))
       )}
     </>

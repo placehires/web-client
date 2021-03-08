@@ -5,20 +5,13 @@ query Applicant($id: ID!) {
 }
 
 mutation UpdateApplicantIntro(
-    $id: ID!
-    $firstName: String
-    $lastName: String
-    $summary: String
-    $headline: String
-    $backgroundFile: Upload
+    $id: ID!,
+$applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
+
 ) {
     updateApplicant(
         id: $id
-        firstName: $firstName
-        lastName: $lastName
-        summary: $summary
-        headline: $headline
-        backgroundFile: $backgroundFile
+    applicantRecruiterIntroInput: $applicantRecruiterIntroInput
     ) {
         ...ApplicantIntroFields
     }
@@ -26,13 +19,13 @@ mutation UpdateApplicantIntro(
 
 mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
     updateApplicant(id: $id, resumeFile: $resumeFile) {
-        id
+        _id
         resumeURL
     }
 }
-mutation UpdateApplicantSkills($id: ID!, $skills: [String]) {
+mutation UpdateApplicantSkills($id: ID!, $skills: [String!]) {
     updateApplicant(id: $id, skills: $skills) {
-        id
+        _id
         skills
     }
 }
@@ -75,18 +68,18 @@ mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
 
 mutation UpdateSeekingStatus($seeking: Boolean!) {
     updateSeekingStatus(seeking: $seeking) {
-        id
+        _id
         seeking
     }
 }
 
-mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
-    updateApplicant(id: $id, projects: $projects) {
-        id
-        projects {
-            name
-            link
-            description
-        }
-    }
-}
+#mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
+#    updateApplicant(id: $id, projects: $projects) {
+#        _id
+#        projects {
+#            name
+#            link
+#            description
+#        }
+#    }
+#}
