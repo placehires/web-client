@@ -32,22 +32,24 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen, user
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Report Issue</DialogTitleWithClose>
         <DialogContent dividers>
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid item xs={12} sm={12}>
               <TextField
                 value={issue}
                 onChange={(e) => setIssue(e.target.value)}
                 variant="outlined"
                 required
                 fullWidth
+                multiline
+                rows={4}
+                rowsMax={6}
                 label="Report Issue"
                 name="reportissue"
                 inputProps={{ maxLength: 100 }}
-                rows={6}
               />
             </Grid>
           </Grid>

@@ -11,7 +11,7 @@ import {
   ListItemIcon,
   Menu,
   MenuItem,
-  Toolbar,
+  Toolbar, Tooltip,
   Typography
 } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
@@ -23,17 +23,19 @@ import {
   NotificationsPaused,
   Work
 } from "@material-ui/icons";
-import { formatDistanceToNow } from "date-fns";
+import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
+import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import { RECRUITER_ROLE } from "../constants/general";
 import {
   NotificationsQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
-  useSubscribeNotificationsSubscription
+  useSubscribeNotificationsSubscription,
+  useLastFeedbackQuery
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import useForceUpdate from "../hooks/useForceUpdate";
@@ -57,9 +59,20 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const [openIssue, setOpenIssue] = useState(false);
+  const [openFeedback, setOpenFeedback] = useState(false);
+
   const { data, loading } = useNotificationsQuery({
     variables: { receiver: user.uid }
   });
+
+  const { data: lastFeedbackData } = useLastFeedbackQuery();
+  let canSubmitFeedback = differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) >= 4;
+
+  if(lastFeedbackData?.lastFeedback == null){
+    canSubmitFeedback = true;
+  }
+
+
   const forceUpdate = useForceUpdate();
   const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
@@ -195,9 +208,14 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                         </ListItemIcon>
                         Log Out
                       </MenuItem>,
-                      <MenuItem key="feedback" onClick={handleFeedbackClick}>
-                        Give us feedback
-                      </MenuItem>,
+                      <Tooltip title="You can only feedback every 4 months">
+                        <span>
+                          <MenuItem key="feedback" disabled={!canSubmitFeedback} onClick={() => setOpenFeedback(true)}>
+                            Give us feedback
+                          </MenuItem>
+                        </span>
+                      </Tooltip>,
+                      <GiveFeedbackModal  key="feedbackModal" open={openFeedback} setOpen={ setOpenFeedback}/>,
                       <MenuItem key="issues" onClick={() => setOpenIssue(true)}>
                         Report an issue
                       </MenuItem>,
