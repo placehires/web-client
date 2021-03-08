@@ -1,15 +1,14 @@
-import { Container, Dialog, DialogContent, Grid, TextField, Typography } from "@material-ui/core";
-import React, { FormEvent, useState } from "react";
-import {  useCreateFeedbackMutation } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
-import { differenceInMonths } from "date-fns";
-import BoxLayout from "../BoxLayout";
-import Rating from "@material-ui/lab/Rating";
-import ExtendedButton from "../ExtendedButton";
+import { Container, Dialog, Grid, TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { handleInputChangeWithName } from "../../utils/utils";
+import Rating from "@material-ui/lab/Rating";
+import React, { useState } from "react";
+import { useCreateFeedbackMutation } from "../../generated/graphqlTypes";
+import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { alertSuccess } from "../../services/notificationService";
+import { handleInputChangeWithName } from "../../utils/utils";
+import BoxLayout from "../BoxLayout";
+import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
+import ExtendedButton from "../ExtendedButton";
 
 interface GiveFeedbackModalProps extends AuthInjectedProps {
   open: boolean;
@@ -20,8 +19,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
   const handleClose = () => setOpen(false);
   const classes = useStyles();
 
-
-  const [formValues, setFormValues] = useState({ rating: 0, message: ""});
+  const [formValues, setFormValues] = useState({ rating: 0, message: "" });
   const [createFeedback, { loading }] = useCreateFeedbackMutation();
 
   const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
@@ -36,7 +34,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
     e.preventDefault();
 
     const { message } = formValues;
-    const rating = formValues.rating;
+    const { rating } = formValues;
 
     await createFeedback({
       variables: {
@@ -44,7 +42,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
         rating
       }
     });
-    alertSuccess("Feedback submitted")
+    alertSuccess("Feedback submitted");
   };
 
   return (
@@ -68,43 +66,38 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen, us
           <Grid container spacing={3}>
             <Grid item xs={12}>
               <Typography align="center"> Please give us your rating ! </Typography>
-                <div className={classes.ratingContainer}>
-                  <Rating
-                    name="feedback-rating"
-                    value={formValues.rating}
-                    onChange={handleRatingChange}
-                    size="large"
-                  />
-                </div>
-              </Grid>
-              <Grid item xs={12} sm={12}>
-                <TextField
-                  name="message"
-                  required
-                  variant="outlined"
-                  multiline
-                  rows={4}
-                  rowsMax={6}
-                  onChange={handleFormChange}
-                  label="Tell us your experience"
-                  fullWidth
+              <div className={classes.ratingContainer}>
+                <Rating
+                  name="feedback-rating"
+                  value={formValues.rating}
+                  onChange={handleRatingChange}
+                  size="large"
                 />
-              </Grid>
+              </div>
             </Grid>
-            <div className={classes.buttonArea}>
-              <span>
-                <ExtendedButton
-                  variant="contained"
-                  color="primary"
-                  type="submit"
-                  loading={loading}
-                >
-                  Save
-                </ExtendedButton>
-              </span>
-            </div>
-          </form>
-        </BoxLayout>
+            <Grid item xs={12} sm={12}>
+              <TextField
+                name="message"
+                required
+                variant="outlined"
+                multiline
+                rows={4}
+                rowsMax={6}
+                onChange={handleFormChange}
+                label="Tell us your experience"
+                fullWidth
+              />
+            </Grid>
+          </Grid>
+          <div className={classes.buttonArea}>
+            <span>
+              <ExtendedButton variant="contained" color="primary" type="submit" loading={loading}>
+                Save
+              </ExtendedButton>
+            </span>
+          </div>
+        </form>
+      </BoxLayout>
     </Dialog>
   );
 };

@@ -2,9 +2,9 @@ import { Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
+import { alertSuccess } from "../../services/notificationService";
 import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
 import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
-import { alertSuccess } from "../../services/notificationService";
 
 interface ReportIssueModalProps extends AuthInjectedProps {
   open: boolean;
@@ -26,7 +26,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen, user
         message
       }
     });
-    alertSuccess("Issue submitted")
+    alertSuccess("Issue submitted");
 
     handleClose();
   };

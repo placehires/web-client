@@ -11,7 +11,8 @@ import {
   ListItemIcon,
   Menu,
   MenuItem,
-  Toolbar, Tooltip,
+  Toolbar,
+  Tooltip,
   Typography
 } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
@@ -27,15 +28,15 @@ import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
-import ReportIssueModal from "../components/profile/ReportIssueModal";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
+import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { RECRUITER_ROLE } from "../constants/general";
 import {
   NotificationsQuery,
+  useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
-  useSubscribeNotificationsSubscription,
-  useLastFeedbackQuery
+  useSubscribeNotificationsSubscription
 } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import useForceUpdate from "../hooks/useForceUpdate";
@@ -66,12 +67,12 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   });
 
   const { data: lastFeedbackData } = useLastFeedbackQuery();
-  let canSubmitFeedback = differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) >= 4;
+  let canSubmitFeedback =
+    differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) >= 4;
 
-  if(lastFeedbackData?.lastFeedback == null){
+  if (lastFeedbackData?.lastFeedback == null) {
     canSubmitFeedback = true;
   }
-
 
   const forceUpdate = useForceUpdate();
   const [readNotification] = useReadNotificationsMutation();
@@ -208,14 +209,22 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                         </ListItemIcon>
                         Log Out
                       </MenuItem>,
-                      <Tooltip title="You can only feedback every 4 months">
+                      <Tooltip key="errorToolTip" title="You can only feedback every 4 months">
                         <span>
-                          <MenuItem key="feedback" disabled={!canSubmitFeedback} onClick={() => setOpenFeedback(true)}>
+                          <MenuItem
+                            key="feedback"
+                            disabled={!canSubmitFeedback}
+                            onClick={() => setOpenFeedback(true)}
+                          >
                             Give us feedback
                           </MenuItem>
                         </span>
                       </Tooltip>,
-                      <GiveFeedbackModal  key="feedbackModal" open={openFeedback} setOpen={ setOpenFeedback}/>,
+                      <GiveFeedbackModal
+                        key="feedbackModal"
+                        open={openFeedback}
+                        setOpen={setOpenFeedback}
+                      />,
                       <MenuItem key="issues" onClick={() => setOpenIssue(true)}>
                         Report an issue
                       </MenuItem>,
