@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { StatusCode } from "../../constants/general";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { applicantSignUp, login } from "../../services/authService";
-import { isValidEmail, isValidPassword } from "../../utils/utils";
+import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 import OAuthOptions from "./OAuthOptions";

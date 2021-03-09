@@ -1,13 +1,18 @@
+import { Button } from "@material-ui/core";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
+  SubscriptionPlan,
+  useCreateBillingPortalSessionMutation,
   useCreateSubscriptionCheckoutSessionMutation,
   useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlTypes";
+import { useUser } from "../../hooks/authHooks";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
 import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
+import { navigateOut } from "../../utils/browser";
 
 type SubscriptionProps = RouteComponentProps;
 
@@ -15,13 +20,15 @@ const Subscription: React.FC<SubscriptionProps> = () => {
   const query = useQueryParams();
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
-  console.log(process.env.GATSBY_BASIC_PLAN_ID);
+  const user = useUser();
+
   const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation({
     variables: {
-      priceId: process.env.GATSBY_BASIC_PLAN_ID
+      plan: SubscriptionPlan.Basic
     }
   });
   const [processSuccessfulCheckoutSession] = useProcessSuccessfulCheckoutSessionMutation();
+  const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
 
   useEffect(() => {
     if (query.get("success")) {
@@ -48,7 +55,7 @@ const Subscription: React.FC<SubscriptionProps> = () => {
           <h5>$10.00</h5>
         </div>
       </div>
-      <button
+      <Button
         id="checkout-button"
         role="link"
         onClick={async () => {
@@ -63,7 +70,18 @@ const Subscription: React.FC<SubscriptionProps> = () => {
         }}
       >
         Checkout
-      </button>
+      </Button>
+      <Button
+        onClick={async () => {
+          console.log("BOOm");
+          createBillingPortalSessionMutation().then(({ data }) => {
+            console.log(data.createBillingPortalSession);
+            navigateOut(data.createBillingPortalSession);
+          });
+        }}
+      >
+        Billing Portal
+      </Button>
     </section>
   );
 };

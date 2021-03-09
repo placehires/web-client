@@ -238,13 +238,19 @@ type Mutation {
   """
   Create Stripe subscription checkout session. Returns a Stripe session id
   """
-  createSubscriptionCheckoutSession(priceId: String!): ID!
+  createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
 
   """
   Post-process successful checkout . Returns the customer stripe id of the session.
         Note: this may update user's custom claims, so refresh firebase token!
   """
   processSuccessfulCheckoutSession(sessionId: ID!): ID!
+
+  """
+  Create a billing portal session for a customer. Returns url of customer's
+  billing portal. Only users with stripe id allowed
+  """
+  createBillingPortalSession: String!
 
   """Update the profile details of a specific recruiter user"""
   updateRecruiter(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
@@ -354,12 +360,18 @@ type Recruiter {
   backgroundURL: String
   avatarURL: String
   companyId: ObjectID!
+  verified: Boolean
   company: Company
 }
 
 type Subscription {
   """Add a new notification for a specific user."""
   notificationAdded(receiver: ID!): Notification
+}
+
+"""Recruiter subscription plans"""
+enum SubscriptionPlan {
+  BASIC
 }
 
 """The `Upload` scalar type represents a file upload."""

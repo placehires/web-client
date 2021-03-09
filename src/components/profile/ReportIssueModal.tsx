@@ -10,7 +10,7 @@ interface ReportIssueModalProps {
 }
 
 const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) => {
-  const [message, setMessage] = useState(" ");
+  const [message, setMessage] = useState("");
 
   const [createIssue, { loading }] = useCreateIssueMutation();
 

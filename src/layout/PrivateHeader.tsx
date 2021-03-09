@@ -67,12 +67,8 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   });
 
   const { data: lastFeedbackData } = useLastFeedbackQuery();
-  let canSubmitFeedback =
-    differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) >= 4;
-
-  if (lastFeedbackData?.lastFeedback == null) {
-    canSubmitFeedback = true;
-  }
+  let cantSubmitFeedback =
+    differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
   const forceUpdate = useForceUpdate();
   const [readNotification] = useReadNotificationsMutation();
@@ -204,29 +200,42 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
                         </ListItemIcon>
                         Log Out
                       </MenuItem>,
-                      <Tooltip key="errorToolTip" title="You can only feedback every 4 months">
+                      <Tooltip
+                        key="errorToolTip"
+                        title={"You can only submit feedback once every 4 months"}
+                      >
                         <span>
                           <MenuItem
                             key="feedback"
-                            disabled={!canSubmitFeedback}
-                            onClick={() => setOpenFeedback(true)}
+                            disabled={cantSubmitFeedback}
+                            onClick={() => {
+                              handleAnchorClose();
+                              setOpenFeedback(true);
+                            }}
                           >
                             Give us feedback
                           </MenuItem>
                         </span>
                       </Tooltip>,
-                      <GiveFeedbackModal
-                        key="feedbackModal"
-                        open={openFeedback}
-                        setOpen={setOpenFeedback}
-                      />,
-                      <MenuItem key="issues" onClick={() => setOpenIssue(true)}>
+
+                      <MenuItem
+                        key="issues"
+                        onClick={() => {
+                          handleAnchorClose();
+                          setOpenIssue(true);
+                        }}
+                      >
                         Report an issue
-                      </MenuItem>,
-                      <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
+                      </MenuItem>
                     ]
                   : renderNotifications()}
               </Menu>
+              <GiveFeedbackModal
+                key="feedbackModal"
+                open={openFeedback}
+                setOpen={setOpenFeedback}
+              />
+              <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
             </Grid>
           </Grid>
         </Container>

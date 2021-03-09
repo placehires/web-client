@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, recruiterSignUp } from "../../services/authService";
-import { isValidEmail, isValidPassword } from "../../utils/utils";
+import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 

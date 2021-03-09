@@ -1,5 +1,5 @@
 import axios from "axios";
-import { closeWebsocket } from "../apollo/client";
+import { logoutApollo } from "../apollo/client";
 import { getProfileImageURL } from "../constants/general";
 import firebase, { analytics, auth, storageRef } from "./firebaseService";
 
@@ -63,7 +63,7 @@ export const login = (email: string, password: string) => {
 // logout, closing websocket connection and clearing cache
 export const logout = () => {
   auth.signOut().then(() => {
-    closeWebsocket();
+    logoutApollo();
   });
 };
 

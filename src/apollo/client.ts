@@ -17,7 +17,7 @@ import { SubscriptionClient } from "subscriptions-transport-ws";
 import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
 import { getUserToken, logout } from "../services/authService";
 import { alertAction, alertError } from "../services/notificationService";
-import { inBrowser } from "../utils/utils";
+import { inBrowser } from "../utils/browser";
 
 // setting token in the header on each request
 const request = async (operation: Operation) => {
@@ -121,9 +121,10 @@ const client = new ApolloClient({
   cache: new InMemoryCache()
 });
 
-// export function close websocket connection (for logout)
-export const closeWebsocket = () => {
+// export function for logout: closes websocket connection and clears cache
+export const logoutApollo = () => {
   wsClient.close();
+  client.clearStore();
 };
 
 export default client;

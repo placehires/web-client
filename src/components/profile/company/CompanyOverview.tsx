@@ -4,7 +4,7 @@ import Typography from "@material-ui/core/Typography";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company } from "../../../generated/graphqlTypes";
-import { validatedLink } from "../../../utils/utils";
+import { validatedLink } from "../../../utils/validate";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import CompanyOverviewModal from "./CompanyOverviewModal";
