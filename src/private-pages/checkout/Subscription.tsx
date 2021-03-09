@@ -15,10 +15,10 @@ const Subscription: React.FC<SubscriptionProps> = () => {
   const query = useQueryParams();
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
-
+  console.log(process.env.GATSBY_BASIC_PLAN_ID);
   const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation({
     variables: {
-      priceId: "price_1IALipGyLfuuK38wahPNhNj4"
+      priceId: process.env.GATSBY_BASIC_PLAN_ID
     }
   });
   const [processSuccessfulCheckoutSession] = useProcessSuccessfulCheckoutSessionMutation();
