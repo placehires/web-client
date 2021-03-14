@@ -1,6 +1,6 @@
 import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Instagram, LinkedIn } from "@material-ui/icons";
+import { Instagram, LinkedIn, Facebook } from "@material-ui/icons";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
@@ -76,6 +76,7 @@ const Footer: React.FC = () => {
               <div className={classes.socialMediaLogoWrapper}>
                 <SocialMediaLogo href="https://linkedin.com/company/matchii" Icon={LinkedIn} />
                 <SocialMediaLogo href="https://www.instagram.com/matchii.io/" Icon={Instagram} />
+                <SocialMediaLogo href="https://www.facebook.com/matchii.io/" Icon={Facebook} />
               </div>
               <div className={classes.halfSeparator} />
             </Grid>
