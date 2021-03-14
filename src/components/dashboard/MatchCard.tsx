@@ -10,11 +10,12 @@ import {
 } from "@material-ui/icons";
 import { Link } from "gatsby";
 import React from "react";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   ApplicantApplicationsDocument,
   Application,
+  ApplicationStatus,
   RecruiterApplicationsByStatusDocument,
   useRemoveApplicationMutation,
   useSendApplicationMutation,
@@ -73,11 +74,11 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await updateApplicationStatus({
         variables: {
           id: _id,
-          status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
+          status: ApplicationStatus.NO_LONGER_UNDER_CONSIDERATION
         },
         update: (cache) => {
           updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-            status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
+            status: ApplicationStatus.UNDER_REVIEW
           });
         }
       });
@@ -89,11 +90,11 @@ const MatchCard: React.FC<MatchCardProps> = ({
     await updateApplicationStatus({
       variables: {
         id: _id,
-        status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW
+        status: ApplicationStatus.SELECTED_FOR_INTERVIEW
       },
       update: (cache) => {
         updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-          status: APPLICATION_STATUS_VALUES.UNDER_REVIEW
+          status: ApplicationStatus.UNDER_REVIEW
         });
       }
     });
@@ -145,7 +146,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         }}
       >
         {userRole === APPLICANT_ROLE && (
-          <MenuItem onClick={handleApply} disabled={status != APPLICATION_STATUS_VALUES.CREATED}>
+          <MenuItem onClick={handleApply} disabled={status != ApplicationStatus.CREATED}>
             <ListItemIcon>
               <AssignmentTurnedInOutlined color="primary" />
             </ListItemIcon>
@@ -155,7 +156,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         {userRole === RECRUITER_ROLE && (
           <MenuItem
             onClick={handleSelectInterview}
-            disabled={status != APPLICATION_STATUS_VALUES.UNDER_REVIEW}
+            disabled={status != ApplicationStatus.UNDER_REVIEW}
           >
             <ListItemIcon>
               <AssignmentTurnedInOutlined color="primary" />

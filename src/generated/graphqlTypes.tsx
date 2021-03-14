@@ -58,12 +58,22 @@ export type ApplicantRecruiterIntroInput = {
 export type Application = {
   __typename?: 'Application';
   _id: Scalars['ObjectID'];
-  status?: Maybe<Scalars['String']>;
+  status?: Maybe<ApplicationStatus>;
   applicantId?: Maybe<Scalars['ID']>;
   jobId?: Maybe<Scalars['ObjectID']>;
   applicant?: Maybe<Applicant>;
   job?: Maybe<Job>;
 };
+
+/** Status of an application */
+export enum ApplicationStatus {
+  CREATED = 'CREATED',
+  UNDER_REVIEW = 'UNDER_REVIEW',
+  SELECTED_FOR_INTERVIEW = 'SELECTED_FOR_INTERVIEW',
+  INTERVIEWED = 'INTERVIEWED',
+  HIRED = 'HIRED',
+  NO_LONGER_UNDER_CONSIDERATION = 'NO_LONGER_UNDER_CONSIDERATION'
+}
 
 /** A company on the platform */
 export type Company = {
@@ -236,6 +246,11 @@ export type Mutation = {
    *       Note: this may update user's custom claims, so refresh firebase token!
    */
   processSuccessfulCheckoutSession: Scalars['ID'];
+  /**
+   * Create a billing portal session for a customer. Returns url of customer's
+   * billing portal. Only users with stripe id allowed
+   */
+  createBillingPortalSession: Scalars['String'];
   /** Update the profile details of a specific recruiter user */
   updateRecruiter?: Maybe<Recruiter>;
   /** Update verified status, only allowed by admins */
@@ -300,7 +315,7 @@ export type MutationRemoveApplicationArgs = {
 
 export type MutationUpdateApplicationStatusArgs = {
   id: Scalars['ID'];
-  status?: Maybe<Scalars['String']>;
+  status: ApplicationStatus;
 };
 
 
@@ -365,7 +380,7 @@ export type MutationCreatePaymentCheckoutSessionArgs = {
 
 
 export type MutationCreateSubscriptionCheckoutSessionArgs = {
-  priceId: Scalars['String'];
+  plan: SubscriptionPlan;
 };
 
 
@@ -469,7 +484,7 @@ export type QueryRecruiterApplicationsArgs = {
 
 
 export type QueryRecruiterApplicationsByStatusArgs = {
-  status: Scalars['String'];
+  status: ApplicationStatus;
 };
 
 
@@ -516,6 +531,7 @@ export type Recruiter = {
   backgroundURL?: Maybe<Scalars['String']>;
   avatarURL?: Maybe<Scalars['String']>;
   companyId: Scalars['ObjectID'];
+  verified?: Maybe<Scalars['Boolean']>;
   company?: Maybe<Company>;
 };
 
@@ -529,6 +545,12 @@ export type Subscription = {
 export type SubscriptionNotificationAddedArgs = {
   receiver: Scalars['ID'];
 };
+
+/** Recruiter subscription plans */
+export enum SubscriptionPlan {
+  BASIC = 'BASIC',
+  PREMIUM = 'PREMIUM'
+}
 
 
 
@@ -775,7 +797,7 @@ export type RecruiterApplicationsQuery = (
 );
 
 export type RecruiterApplicationsByStatusQueryVariables = Exact<{
-  status: Scalars['String'];
+  status: ApplicationStatus;
 }>;
 
 
@@ -822,7 +844,7 @@ export type RemoveApplicationMutation = (
 
 export type UpdateApplicationStatusMutationVariables = Exact<{
   id: Scalars['ID'];
-  status: Scalars['String'];
+  status: ApplicationStatus;
 }>;
 
 
@@ -1032,7 +1054,7 @@ export type CreatePaymentCheckoutSessionMutation = (
 );
 
 export type CreateSubscriptionCheckoutSessionMutationVariables = Exact<{
-  priceId: Scalars['String'];
+  plan: SubscriptionPlan;
 }>;
 
 
@@ -1049,6 +1071,14 @@ export type ProcessSuccessfulCheckoutSessionMutationVariables = Exact<{
 export type ProcessSuccessfulCheckoutSessionMutation = (
   { __typename?: 'Mutation' }
   & Pick<Mutation, 'processSuccessfulCheckoutSession'>
+);
+
+export type CreateBillingPortalSessionMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CreateBillingPortalSessionMutation = (
+  { __typename?: 'Mutation' }
+  & Pick<Mutation, 'createBillingPortalSession'>
 );
 
 export type RecruiterWithCompanyQueryVariables = Exact<{
@@ -1654,7 +1684,7 @@ export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruite
 export type RecruiterApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsLazyQuery>;
 export type RecruiterApplicationsQueryResult = Apollo.QueryResult<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>;
 export const RecruiterApplicationsByStatusDocument = gql`
-    query RecruiterApplicationsByStatus($status: String!) {
+    query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
   recruiterApplicationsByStatus(status: $status) {
     _id
     status
@@ -1766,7 +1796,7 @@ export type RemoveApplicationMutationHookResult = ReturnType<typeof useRemoveApp
 export type RemoveApplicationMutationResult = Apollo.MutationResult<RemoveApplicationMutation>;
 export type RemoveApplicationMutationOptions = Apollo.BaseMutationOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 export const UpdateApplicationStatusDocument = gql`
-    mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+    mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
   updateApplicationStatus(id: $id, status: $status) {
     _id
   }
@@ -2292,8 +2322,8 @@ export type CreatePaymentCheckoutSessionMutationHookResult = ReturnType<typeof u
 export type CreatePaymentCheckoutSessionMutationResult = Apollo.MutationResult<CreatePaymentCheckoutSessionMutation>;
 export type CreatePaymentCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>;
 export const CreateSubscriptionCheckoutSessionDocument = gql`
-    mutation CreateSubscriptionCheckoutSession($priceId: String!) {
-  createSubscriptionCheckoutSession(priceId: $priceId)
+    mutation CreateSubscriptionCheckoutSession($plan: SubscriptionPlan!) {
+  createSubscriptionCheckoutSession(plan: $plan)
 }
     `;
 export type CreateSubscriptionCheckoutSessionMutationFn = Apollo.MutationFunction<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>;
@@ -2311,7 +2341,7 @@ export type CreateSubscriptionCheckoutSessionMutationFn = Apollo.MutationFunctio
  * @example
  * const [createSubscriptionCheckoutSessionMutation, { data, loading, error }] = useCreateSubscriptionCheckoutSessionMutation({
  *   variables: {
- *      priceId: // value for 'priceId'
+ *      plan: // value for 'plan'
  *   },
  * });
  */
@@ -2351,6 +2381,35 @@ export function useProcessSuccessfulCheckoutSessionMutation(baseOptions?: Apollo
 export type ProcessSuccessfulCheckoutSessionMutationHookResult = ReturnType<typeof useProcessSuccessfulCheckoutSessionMutation>;
 export type ProcessSuccessfulCheckoutSessionMutationResult = Apollo.MutationResult<ProcessSuccessfulCheckoutSessionMutation>;
 export type ProcessSuccessfulCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>;
+export const CreateBillingPortalSessionDocument = gql`
+    mutation CreateBillingPortalSession {
+  createBillingPortalSession
+}
+    `;
+export type CreateBillingPortalSessionMutationFn = Apollo.MutationFunction<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>;
+
+/**
+ * __useCreateBillingPortalSessionMutation__
+ *
+ * To run a mutation, you first call `useCreateBillingPortalSessionMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateBillingPortalSessionMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createBillingPortalSessionMutation, { data, loading, error }] = useCreateBillingPortalSessionMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useCreateBillingPortalSessionMutation(baseOptions?: Apollo.MutationHookOptions<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>) {
+        return Apollo.useMutation<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>(CreateBillingPortalSessionDocument, baseOptions);
+      }
+export type CreateBillingPortalSessionMutationHookResult = ReturnType<typeof useCreateBillingPortalSessionMutation>;
+export type CreateBillingPortalSessionMutationResult = Apollo.MutationResult<CreateBillingPortalSessionMutation>;
+export type CreateBillingPortalSessionMutationOptions = Apollo.BaseMutationOptions<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>;
 export const RecruiterWithCompanyDocument = gql`
     query RecruiterWithCompany($id: ID!) {
   recruiter(id: $id) {

@@ -29,7 +29,7 @@ query RecruiterApplications($jobId: ID!) {
     }
 }
 
-query RecruiterApplicationsByStatus($status: String!) {
+query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
     recruiterApplicationsByStatus(status: $status) {
         _id
         status
@@ -62,7 +62,7 @@ mutation RemoveApplication($id: ID!) {
     }
 }
 
-mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
     updateApplicationStatus(id: $id, status: $status) {
         _id
     }

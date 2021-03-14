@@ -35,11 +35,21 @@ input ApplicantRecruiterIntroInput {
 """A job application sent on the platform"""
 type Application {
   _id: ObjectID!
-  status: String
+  status: ApplicationStatus
   applicantId: ID
   jobId: ObjectID
   applicant: Applicant
   job: Job
+}
+
+"""Status of an application"""
+enum ApplicationStatus {
+  CREATED
+  UNDER_REVIEW
+  SELECTED_FOR_INTERVIEW
+  INTERVIEWED
+  HIRED
+  NO_LONGER_UNDER_CONSIDERATION
 }
 
 """A company on the platform"""
@@ -196,7 +206,7 @@ type Mutation {
   removeApplication(id: ID!): Application
 
   """Update application status accordingly"""
-  updateApplicationStatus(id: ID!, status: String): Application
+  updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
   """Update application status to selectedForInterview"""
   selectForInterview(id: ID!): Application
@@ -238,13 +248,19 @@ type Mutation {
   """
   Create Stripe subscription checkout session. Returns a Stripe session id
   """
-  createSubscriptionCheckoutSession(priceId: String!): ID!
+  createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
 
   """
   Post-process successful checkout . Returns the customer stripe id of the session.
         Note: this may update user's custom claims, so refresh firebase token!
   """
   processSuccessfulCheckoutSession(sessionId: ID!): ID!
+
+  """
+  Create a billing portal session for a customer. Returns url of customer's
+  billing portal. Only users with stripe id allowed
+  """
+  createBillingPortalSession: String!
 
   """Update the profile details of a specific recruiter user"""
   updateRecruiter(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
@@ -305,7 +321,7 @@ type Query {
   """
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
-  recruiterApplicationsByStatus(status: String!): [Application!]
+  recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
   """Get a specific company on the platform"""
   company(id: ID!): Company
@@ -354,12 +370,19 @@ type Recruiter {
   backgroundURL: String
   avatarURL: String
   companyId: ObjectID!
+  verified: Boolean
   company: Company
 }
 
 type Subscription {
   """Add a new notification for a specific user."""
   notificationAdded(receiver: ID!): Notification
+}
+
+"""Recruiter subscription plans"""
+enum SubscriptionPlan {
+  BASIC
+  PREMIUM
 }
 
 """The `Upload` scalar type represents a file upload."""

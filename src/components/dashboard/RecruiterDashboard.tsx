@@ -1,9 +1,12 @@
 import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../../constants/general";
+import { RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import { useRecruiterApplicationsByStatusQuery } from "../../generated/graphqlTypes";
+import {
+  ApplicationStatus,
+  useRecruiterApplicationsByStatusQuery
+} from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
@@ -17,14 +20,14 @@ const RecruiterDashboard = () => {
     loading: underReviewLoading,
     error: underReviewError
   } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: APPLICATION_STATUS_VALUES.UNDER_REVIEW }
+    variables: { status: ApplicationStatus.UNDER_REVIEW }
   });
   const {
     data: selectedData,
     loading: selectedLoading,
     error: selectedError
   } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW }
+    variables: { status: ApplicationStatus.SELECTED_FOR_INTERVIEW }
   });
   const [numInterviews, setNumInterviews] = useState(
     selectedData?.recruiterApplicationsByStatus.length || 0
