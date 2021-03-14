@@ -67,7 +67,7 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
   });
 
   const { data: lastFeedbackData } = useLastFeedbackQuery();
-  let cantSubmitFeedback =
+  const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
   const forceUpdate = useForceUpdate();

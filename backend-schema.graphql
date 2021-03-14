@@ -35,11 +35,21 @@ input ApplicantRecruiterIntroInput {
 """A job application sent on the platform"""
 type Application {
   _id: ObjectID!
-  status: String
+  status: ApplicationStatus
   applicantId: ID
   jobId: ObjectID
   applicant: Applicant
   job: Job
+}
+
+"""Status of an application"""
+enum ApplicationStatus {
+  CREATED
+  UNDER_REVIEW
+  SELECTED_FOR_INTERVIEW
+  INTERVIEWED
+  HIRED
+  NO_LONGER_UNDER_CONSIDERATION
 }
 
 """A company on the platform"""
@@ -196,7 +206,7 @@ type Mutation {
   removeApplication(id: ID!): Application
 
   """Update application status accordingly"""
-  updateApplicationStatus(id: ID!, status: String): Application
+  updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
   """Update application status to selectedForInterview"""
   selectForInterview(id: ID!): Application
@@ -311,7 +321,7 @@ type Query {
   """
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
-  recruiterApplicationsByStatus(status: String!): [Application!]
+  recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
   """Get a specific company on the platform"""
   company(id: ID!): Company
@@ -372,6 +382,7 @@ type Subscription {
 """Recruiter subscription plans"""
 enum SubscriptionPlan {
   BASIC
+  PREMIUM
 }
 
 """The `Upload` scalar type represents a file upload."""

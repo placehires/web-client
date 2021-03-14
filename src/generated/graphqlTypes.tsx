@@ -58,12 +58,22 @@ export type ApplicantRecruiterIntroInput = {
 export type Application = {
   __typename?: 'Application';
   _id: Scalars['ObjectID'];
-  status?: Maybe<Scalars['String']>;
+  status?: Maybe<ApplicationStatus>;
   applicantId?: Maybe<Scalars['ID']>;
   jobId?: Maybe<Scalars['ObjectID']>;
   applicant?: Maybe<Applicant>;
   job?: Maybe<Job>;
 };
+
+/** Status of an application */
+export enum ApplicationStatus {
+  CREATED = 'CREATED',
+  UNDER_REVIEW = 'UNDER_REVIEW',
+  SELECTED_FOR_INTERVIEW = 'SELECTED_FOR_INTERVIEW',
+  INTERVIEWED = 'INTERVIEWED',
+  HIRED = 'HIRED',
+  NO_LONGER_UNDER_CONSIDERATION = 'NO_LONGER_UNDER_CONSIDERATION'
+}
 
 /** A company on the platform */
 export type Company = {
@@ -305,7 +315,7 @@ export type MutationRemoveApplicationArgs = {
 
 export type MutationUpdateApplicationStatusArgs = {
   id: Scalars['ID'];
-  status?: Maybe<Scalars['String']>;
+  status: ApplicationStatus;
 };
 
 
@@ -474,7 +484,7 @@ export type QueryRecruiterApplicationsArgs = {
 
 
 export type QueryRecruiterApplicationsByStatusArgs = {
-  status: Scalars['String'];
+  status: ApplicationStatus;
 };
 
 
@@ -538,7 +548,8 @@ export type SubscriptionNotificationAddedArgs = {
 
 /** Recruiter subscription plans */
 export enum SubscriptionPlan {
-  Basic = 'BASIC'
+  BASIC = 'BASIC',
+  PREMIUM = 'PREMIUM'
 }
 
 
@@ -786,7 +797,7 @@ export type RecruiterApplicationsQuery = (
 );
 
 export type RecruiterApplicationsByStatusQueryVariables = Exact<{
-  status: Scalars['String'];
+  status: ApplicationStatus;
 }>;
 
 
@@ -833,7 +844,7 @@ export type RemoveApplicationMutation = (
 
 export type UpdateApplicationStatusMutationVariables = Exact<{
   id: Scalars['ID'];
-  status: Scalars['String'];
+  status: ApplicationStatus;
 }>;
 
 
@@ -1673,7 +1684,7 @@ export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruite
 export type RecruiterApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsLazyQuery>;
 export type RecruiterApplicationsQueryResult = Apollo.QueryResult<RecruiterApplicationsQuery, RecruiterApplicationsQueryVariables>;
 export const RecruiterApplicationsByStatusDocument = gql`
-    query RecruiterApplicationsByStatus($status: String!) {
+    query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
   recruiterApplicationsByStatus(status: $status) {
     _id
     status
@@ -1785,7 +1796,7 @@ export type RemoveApplicationMutationHookResult = ReturnType<typeof useRemoveApp
 export type RemoveApplicationMutationResult = Apollo.MutationResult<RemoveApplicationMutation>;
 export type RemoveApplicationMutationOptions = Apollo.BaseMutationOptions<RemoveApplicationMutation, RemoveApplicationMutationVariables>;
 export const UpdateApplicationStatusDocument = gql`
-    mutation UpdateApplicationStatus($id: ID!, $status: String!) {
+    mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
   updateApplicationStatus(id: $id, status: $status) {
     _id
   }

@@ -1,6 +1,6 @@
 import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Instagram, LinkedIn, Facebook } from "@material-ui/icons";
+import { Facebook, Instagram, LinkedIn } from "@material-ui/icons";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import Img from "gatsby-image";
 import React from "react";
