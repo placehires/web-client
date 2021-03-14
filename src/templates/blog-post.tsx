@@ -58,12 +58,13 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
           </Typography>
         </div>
       </div>
-
-      {!preview ? (
-        <GatsbyImage fluid={featuredImage} loading="eager" />
-      ) : (
-        <img src={imgSrc} alt="preview" className={classes.img} />
-      )}
+      <div className={classes.featuredImage}>
+        {!preview ? (
+          <GatsbyImage fluid={featuredImage} loading="eager" />
+        ) : (
+          <img src={imgSrc} alt="preview" className={classes.img} />
+        )}
+      </div>
       <div className={classes.body}>
         <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
       </div>
@@ -137,6 +138,10 @@ const useStyles = makeStyles((theme: Theme) => ({
   author: {
     marginRight: theme.spacing(1.5),
     fontWeight: 400
+  },
+  featuredImage: {
+    maxWidth: 930,
+    margin: "auto"
   },
   img: {
     width: "100%"
