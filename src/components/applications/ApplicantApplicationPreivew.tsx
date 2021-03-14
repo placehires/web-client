@@ -4,13 +4,11 @@ import Typography from "@material-ui/core/Typography";
 import CloseIcon from "@material-ui/icons/Close";
 import { Link } from "gatsby";
 import React from "react";
-import {
-  APPLICANT_APPLICATION_STATUS_OPTIONS,
-  APPLICATION_STATUS_VALUES
-} from "../../constants/general";
+import { APPLICANT_APPLICATION_STATUS_OPTIONS } from "../../constants/general";
 import {
   ApplicantApplicationsDocument,
   Application,
+  ApplicationStatus,
   useRemoveApplicationMutation,
   useSendApplicationMutation
 } from "../../generated/graphqlTypes";
@@ -30,7 +28,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     job: { _id: jobId, position, location, company }
   }
 }) => {
-  const applied = status != APPLICATION_STATUS_VALUES.CREATED;
+  const applied = status != ApplicationStatus.CREATED;
   const classes = useStyles({ applied });
   const [applyToJob, { loading }] = useSendApplicationMutation();
   const [removeApplication] = useRemoveApplicationMutation();

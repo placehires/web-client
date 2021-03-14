@@ -1,9 +1,9 @@
 import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES } from "../../constants/general";
+import { APPLICANT_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { ApplicationStatus, useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
@@ -20,9 +20,9 @@ const ApplicantDashboard = () => {
 
   if (data) {
     data.applicantApplications.forEach(({ status }) => {
-      if (status == APPLICATION_STATUS_VALUES.CREATED) {
+      if (status == ApplicationStatus.CREATED) {
         numNewMatches++;
-      } else if (status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW) {
+      } else if (status == ApplicationStatus.SELECTED_FOR_INTERVIEW) {
         numUpcomingInterviews++;
       }
     });
@@ -63,7 +63,7 @@ const ApplicantDashboard = () => {
               ) : (
                 data.applicantApplications.map(
                   (application) =>
-                    application.status == APPLICATION_STATUS_VALUES.CREATED && (
+                    application.status == ApplicationStatus.CREATED && (
                       <MatchCard
                         application={application}
                         userRole={APPLICANT_ROLE}

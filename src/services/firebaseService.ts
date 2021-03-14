@@ -1,7 +1,7 @@
 import firebase from "firebase/app";
 import "firebase/auth";
 import "firebase/storage";
-import { inBrowser } from "../utils/utils";
+import { inBrowser } from "../utils/browser";
 
 // initializing firebase config here instead of using firebase plugin in gatsby-config
 // so that firebase.auth() doesn't fail at build time

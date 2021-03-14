@@ -8,10 +8,10 @@ import {
   Help
 } from "@material-ui/icons";
 import React, { useState } from "react";
-import { APPLICATION_STATUS_VALUES } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   Application,
+  ApplicationStatus,
   useHireApplicantMutation,
   useSelectForInterviewMutation,
   useUpdateApplicationStatusMutation
@@ -33,7 +33,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   ] = useUpdateApplicationStatusMutation();
   const [selectForInterview, { loading: selectLoading }] = useSelectForInterviewMutation();
   const [hireApplicant, { loading: hireLoading }] = useHireApplicantMutation();
-  const [status, setStatus] = useState<string>(appStatus);
+  const [status, setStatus] = useState<ApplicationStatus>(appStatus);
   const avatarSRC = applicant.avatarURL;
   const name = applicant.firstName.concat(` ${applicant.lastName}`);
   const classes = useStyles();
@@ -44,11 +44,11 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await updateApplicationStatus({
       variables: {
         id: _id,
-        status: APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED
+        status: ApplicationStatus.NO_LONGER_UNDER_CONSIDERATION
       }
     });
     alertSuccess("Applicant no longer considered.");
-    setStatus(APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED);
+    setStatus(ApplicationStatus.NO_LONGER_UNDER_CONSIDERATION);
   };
 
   const handleSelectInterview = async () => {
@@ -58,7 +58,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
       }
     });
     alertSuccess("Applicant selected for interview!");
-    setStatus(APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW);
+    setStatus(ApplicationStatus.SELECTED_FOR_INTERVIEW);
   };
 
   const handleHire = async () => {
@@ -68,7 +68,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
       }
     });
     alertSuccess("Applicant status changed to hired!");
-    setStatus(APPLICATION_STATUS_VALUES.HIRED);
+    setStatus(ApplicationStatus.HIRED);
   };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -116,7 +116,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           horizontal: "center"
         }}
       >
-        {status == APPLICATION_STATUS_VALUES.UNDER_REVIEW && (
+        {status == ApplicationStatus.UNDER_REVIEW && (
           <MenuItem onClick={handleSelectInterview}>
             <ListItemIcon>
               <AssignmentTurnedInOutlined color="primary" />
@@ -124,7 +124,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
             Select for Interview
           </MenuItem>
         )}
-        {status == APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW && (
+        {status == ApplicationStatus.SELECTED_FOR_INTERVIEW && (
           <MenuItem onClick={handleHire}>
             <ListItemIcon>
               <AssignmentTurnedInOutlined color="primary" />
@@ -133,7 +133,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           </MenuItem>
         )}
 
-        {status != APPLICATION_STATUS_VALUES.NO_LONGER_CONSIDERED && (
+        {status != ApplicationStatus.NO_LONGER_UNDER_CONSIDERATION && (
           <MenuItem onClick={handleCancel}>
             <ListItemIcon>
               <Block color="primary" />

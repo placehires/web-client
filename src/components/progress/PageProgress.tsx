@@ -1,12 +1,14 @@
+import { Theme } from "@material-ui/core/styles";
+import useMediaQuery from "@material-ui/core/useMediaQuery";
 import { m as motion, useTransform, useViewportScroll } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import theme from "../../gatsby-theme-material-ui-top-layout/theme";
 
 const defaultPageProgressProps = {
-  height: 4,
   background: theme.palette.primary.main,
-  borderRadius: "0 0 4px 0"
+  // this is xs height (non-xs height is 1px bigger)
+  height: 4
 };
 
 export type PageProgressProps = Partial<typeof defaultPageProgressProps>;
@@ -19,9 +21,11 @@ const PageProgress: React.FC<PageProgressProps> = (props) => {
     ...defaultPageProgressProps,
     ...props
   };
-  const [contentHeight, setContentHeight] = useState(10000);
+  const [contentHeight, setContentHeight] = useState(0);
   const { scrollY } = useViewportScroll();
-  const scaleX = useTransform(scrollY, (y) => y / contentHeight);
+  const scaleX = useTransform(scrollY, (y) => contentHeight && y / contentHeight);
+  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.only("xs"));
+  const height = xsScreen ? props.height : props.height + 1;
 
   useEffect(() => {
     const updateContentHeight = () => {
@@ -44,7 +48,9 @@ const PageProgress: React.FC<PageProgressProps> = (props) => {
         scaleX,
         zIndex: 5,
         transformOrigin: "left center",
-        ...props
+        borderRadius: `0 0 ${height}px 0`,
+        height,
+        background: props.background
       }}
     />
   );

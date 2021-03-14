@@ -25,3 +25,5 @@ generates:
         Date: Date
         DateTime: string
         Upload: File
+      namingConvention:
+        enumValues: keep

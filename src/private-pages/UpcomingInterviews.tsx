@@ -11,10 +11,11 @@ import {
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
-import { APPLICANT_ROLE, APPLICATION_STATUS_VALUES, RECRUITER_ROLE } from "../constants/general";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import {
   Application,
+  ApplicationStatus,
   useApplicantApplicationsQuery,
   useRecruiterApplicationsByStatusQuery
 } from "../generated/graphqlTypes";
@@ -75,7 +76,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
           </div>
         </div>
         <div className={classes.optionsContainer}>
-          {status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ? (
+          {status === ApplicationStatus.SELECTED_FOR_INTERVIEW ? (
             <div className={classes.details}>
               <Hidden mdDown>
                 <Typography color="textSecondary">Selected for Interview</Typography>
@@ -117,7 +118,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
     loading: selectedLoading,
     error: selectedError
   } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW },
+    variables: { status: ApplicationStatus.SELECTED_FOR_INTERVIEW },
     skip: user.role == APPLICANT_ROLE
   });
   const {
@@ -125,7 +126,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
     loading: interviewedLoading,
     error: interviewedError
   } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: APPLICATION_STATUS_VALUES.INTERVIEWED },
+    variables: { status: ApplicationStatus.INTERVIEWED },
     skip: user.role == APPLICANT_ROLE
   });
   const recruiterData =
@@ -154,8 +155,8 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
         ? applicantData &&
           applicantData.applicantApplications.map(
             (application) =>
-              (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
-                application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
+              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
+                application.status === ApplicationStatus.INTERVIEWED) && (
                 <InterviewCard
                   key={application._id}
                   application={application}
@@ -167,8 +168,8 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
         : recruiterData &&
           recruiterData.map(
             (application) =>
-              (application.status === APPLICATION_STATUS_VALUES.SELECTED_FOR_INTERVIEW ||
-                application.status === APPLICATION_STATUS_VALUES.INTERVIEWED) && (
+              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
+                application.status === ApplicationStatus.INTERVIEWED) && (
                 <InterviewCard
                   key={application._id}
                   application={application}

@@ -36,7 +36,7 @@ const App: React.FC<AuthInjectedProps> = () => {
         <UpcomingInterviews path="/upcoming-interviews" />
         <Company path="/companies/:cid" />
         <Subscription path="/subscribe" />
-        <DirectPayment path="/subscribe" />
+        <DirectPayment path="/direct-payment" />
         <Profile path="/:uid" />
         <Profile path="/" />
         <NotFoundComponent default />

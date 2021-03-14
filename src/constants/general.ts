@@ -1,3 +1,5 @@
+import { ApplicationStatus } from "../generated/graphqlTypes";
+
 export enum StatusCode {
   CONFLICT = 409,
   TOO_MANY_REQUESTS = 429
@@ -67,23 +69,14 @@ export const SKILL_MAPPING: Record<string, string> = {
   "asian food": "HARDSKILL"
 };
 
-export const APPLICATION_STATUS_VALUES = {
-  CREATED: "created",
-  UNDER_REVIEW: "underReview",
-  SELECTED_FOR_INTERVIEW: "selectedForInterview",
-  INTERVIEWED: "interviewed",
-  HIRED: "hired",
-  NO_LONGER_CONSIDERED: "noLongerUnderConsideration"
-};
-
 const {
   CREATED,
   UNDER_REVIEW,
   SELECTED_FOR_INTERVIEW,
   INTERVIEWED,
   HIRED,
-  NO_LONGER_CONSIDERED
-} = APPLICATION_STATUS_VALUES;
+  NO_LONGER_UNDER_CONSIDERATION
+} = ApplicationStatus;
 
 export const RECRUITER_APPLICATION_STATUS_OPTIONS = [
   {
@@ -103,7 +96,7 @@ export const RECRUITER_APPLICATION_STATUS_OPTIONS = [
     label: "Hired"
   },
   {
-    value: NO_LONGER_CONSIDERED,
+    value: NO_LONGER_UNDER_CONSIDERATION,
     label: "No Longer Under Consideration"
   }
 ];
