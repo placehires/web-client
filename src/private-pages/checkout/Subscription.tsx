@@ -7,7 +7,6 @@ import {
   useCreateSubscriptionCheckoutSessionMutation,
   useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlTypes";
-import { useUser } from "../../hooks/authHooks";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
@@ -20,15 +19,25 @@ const Subscription: React.FC<SubscriptionProps> = () => {
   const query = useQueryParams();
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
-  const user = useUser();
 
-  const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation({
-    variables: {
-      plan: SubscriptionPlan.Basic
-    }
-  });
+  const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation();
   const [processSuccessfulCheckoutSession] = useProcessSuccessfulCheckoutSessionMutation();
   const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
+
+  const selectPlan = async (plan: SubscriptionPlan) => {
+    const stripe = await stripePromise;
+    const { data } = await createSubscriptionCheckoutSession({
+      variables: {
+        plan
+      }
+    });
+    const result = await stripe.redirectToCheckout({
+      sessionId: data.createSubscriptionCheckoutSession
+    });
+    if (result.error) {
+      alertError(result.error.message);
+    }
+  };
 
   useEffect(() => {
     if (query.get("success")) {
@@ -55,27 +64,15 @@ const Subscription: React.FC<SubscriptionProps> = () => {
           <h5>$10.00</h5>
         </div>
       </div>
-      <Button
-        id="checkout-button"
-        role="link"
-        onClick={async () => {
-          const stripe = await stripePromise;
-          const { data } = await createSubscriptionCheckoutSession();
-          const result = await stripe.redirectToCheckout({
-            sessionId: data.createSubscriptionCheckoutSession
-          });
-          if (result.error) {
-            alertError(result.error.message);
-          }
-        }}
-      >
+      <Button color="primary" onClick={() => selectPlan(SubscriptionPlan.BASIC)}>
+        Basic Plan
+      </Button>
+      <Button color="secondary" onClick={() => selectPlan(SubscriptionPlan.PREMIUM)}>
         Checkout
       </Button>
       <Button
         onClick={async () => {
-          console.log("BOOm");
           createBillingPortalSessionMutation().then(({ data }) => {
-            console.log(data.createBillingPortalSession);
             navigateOut(data.createBillingPortalSession);
           });
         }}
