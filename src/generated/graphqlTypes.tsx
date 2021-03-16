@@ -217,10 +217,6 @@ export type Mutation = {
   removeApplication?: Maybe<Application>;
   /** Update application status accordingly */
   updateApplicationStatus?: Maybe<Application>;
-  /** Update application status to selectedForInterview */
-  selectForInterview?: Maybe<Application>;
-  /** Update application status to hired */
-  hireApplicant?: Maybe<Application>;
   /** Update a company's profile details */
   updateCompany?: Maybe<Company>;
   /** Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago */
@@ -316,16 +312,6 @@ export type MutationRemoveApplicationArgs = {
 export type MutationUpdateApplicationStatusArgs = {
   id: Scalars['ID'];
   status: ApplicationStatus;
-};
-
-
-export type MutationSelectForInterviewArgs = {
-  id: Scalars['ID'];
-};
-
-
-export type MutationHireApplicantArgs = {
-  id: Scalars['ID'];
 };
 
 
@@ -863,7 +849,7 @@ export type SelectForInterviewMutationVariables = Exact<{
 
 export type SelectForInterviewMutation = (
   { __typename?: 'Mutation' }
-  & { selectForInterview?: Maybe<(
+  & { updateApplicationStatus?: Maybe<(
     { __typename?: 'Application' }
     & Pick<Application, '_id'>
   )> }
@@ -876,7 +862,7 @@ export type HireApplicantMutationVariables = Exact<{
 
 export type HireApplicantMutation = (
   { __typename?: 'Mutation' }
-  & { hireApplicant?: Maybe<(
+  & { updateApplicationStatus?: Maybe<(
     { __typename?: 'Application' }
     & Pick<Application, '_id'>
   )> }
@@ -1830,7 +1816,7 @@ export type UpdateApplicationStatusMutationResult = Apollo.MutationResult<Update
 export type UpdateApplicationStatusMutationOptions = Apollo.BaseMutationOptions<UpdateApplicationStatusMutation, UpdateApplicationStatusMutationVariables>;
 export const SelectForInterviewDocument = gql`
     mutation SelectForInterview($id: ID!) {
-  selectForInterview(id: $id) {
+  updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
     _id
   }
 }
@@ -1862,7 +1848,7 @@ export type SelectForInterviewMutationResult = Apollo.MutationResult<SelectForIn
 export type SelectForInterviewMutationOptions = Apollo.BaseMutationOptions<SelectForInterviewMutation, SelectForInterviewMutationVariables>;
 export const HireApplicantDocument = gql`
     mutation HireApplicant($id: ID!) {
-  hireApplicant(id: $id) {
+  updateApplicationStatus(id: $id, status: HIRED) {
     _id
   }
 }

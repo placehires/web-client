@@ -69,13 +69,13 @@ mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
 }
 
 mutation SelectForInterview($id: ID!) {
-    selectForInterview(id: $id) {
+    updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
         _id
     }
 }
 
 mutation HireApplicant($id: ID!) {
-    hireApplicant(id: $id) {
+    updateApplicationStatus(id: $id, status: HIRED) {
         _id
     }
 }

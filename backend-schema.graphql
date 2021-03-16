@@ -208,12 +208,6 @@ type Mutation {
   """Update application status accordingly"""
   updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
-  """Update application status to selectedForInterview"""
-  selectForInterview(id: ID!): Application
-
-  """Update application status to hired"""
-  hireApplicant(id: ID!): Application
-
   """Update a company's profile details"""
   updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput): Company
 
