@@ -39,6 +39,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
   const handleUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (avatar) await updateProfileImage(avatar);
+    // TODO: id variable remove
     const variables = {
       id: defaultValues._id,
       backgroundFile: background,

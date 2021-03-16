@@ -1,18 +1,17 @@
 import { Grid } from "@material-ui/core";
 import React, { useState } from "react";
 import { useUpdateApplicantResumeMutation } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
-interface UserAboutModalProps extends AuthInjectedProps {
+interface UserAboutModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen, user }) => {
+const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen }) => {
   const [resumeFile, setResumeFile] = useState(null as File);
   const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation({
-    variables: { id: user.uid, resumeFile }
+    variables: { resumeFile }
   });
   const handleClose = () => setOpen(false);
 
@@ -42,4 +41,4 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen, user }) 
   );
 };
 
-export default withAuthentication(UserAboutModal);
+export default UserAboutModal;

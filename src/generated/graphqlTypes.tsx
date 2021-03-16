@@ -255,7 +255,6 @@ export type Mutation = {
 
 
 export type MutationUpdateApplicantArgs = {
-  id: Scalars['ID'];
   applicantRecruiterIntroInput?: Maybe<ApplicantRecruiterIntroInput>;
   resumeFile?: Maybe<Scalars['Upload']>;
   skills?: Maybe<Array<Scalars['String']>>;
@@ -612,7 +611,6 @@ export type ApplicantQuery = (
 );
 
 export type UpdateApplicantIntroMutationVariables = Exact<{
-  id: Scalars['ID'];
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 }>;
 
@@ -626,7 +624,6 @@ export type UpdateApplicantIntroMutation = (
 );
 
 export type UpdateApplicantResumeMutationVariables = Exact<{
-  id: Scalars['ID'];
   resumeFile: Scalars['Upload'];
 }>;
 
@@ -640,7 +637,6 @@ export type UpdateApplicantResumeMutation = (
 );
 
 export type UpdateApplicantSkillsMutationVariables = Exact<{
-  id: Scalars['ID'];
   skills?: Maybe<Array<Scalars['String']> | Scalars['String']>;
 }>;
 
@@ -1258,8 +1254,8 @@ export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
 export type ApplicantQueryResult = Apollo.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
 export const UpdateApplicantIntroDocument = gql`
-    mutation UpdateApplicantIntro($id: ID!, $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
-  updateApplicant(id: $id, applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
+    mutation UpdateApplicantIntro($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
+  updateApplicant(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
     ...ApplicantIntroFields
   }
 }
@@ -1279,7 +1275,6 @@ export type UpdateApplicantIntroMutationFn = Apollo.MutationFunction<UpdateAppli
  * @example
  * const [updateApplicantIntroMutation, { data, loading, error }] = useUpdateApplicantIntroMutation({
  *   variables: {
- *      id: // value for 'id'
  *      applicantRecruiterIntroInput: // value for 'applicantRecruiterIntroInput'
  *   },
  * });
@@ -1291,8 +1286,8 @@ export type UpdateApplicantIntroMutationHookResult = ReturnType<typeof useUpdate
 export type UpdateApplicantIntroMutationResult = Apollo.MutationResult<UpdateApplicantIntroMutation>;
 export type UpdateApplicantIntroMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantIntroMutation, UpdateApplicantIntroMutationVariables>;
 export const UpdateApplicantResumeDocument = gql`
-    mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
-  updateApplicant(id: $id, resumeFile: $resumeFile) {
+    mutation UpdateApplicantResume($resumeFile: Upload!) {
+  updateApplicant(resumeFile: $resumeFile) {
     _id
     resumeURL
   }
@@ -1313,7 +1308,6 @@ export type UpdateApplicantResumeMutationFn = Apollo.MutationFunction<UpdateAppl
  * @example
  * const [updateApplicantResumeMutation, { data, loading, error }] = useUpdateApplicantResumeMutation({
  *   variables: {
- *      id: // value for 'id'
  *      resumeFile: // value for 'resumeFile'
  *   },
  * });
@@ -1325,8 +1319,8 @@ export type UpdateApplicantResumeMutationHookResult = ReturnType<typeof useUpdat
 export type UpdateApplicantResumeMutationResult = Apollo.MutationResult<UpdateApplicantResumeMutation>;
 export type UpdateApplicantResumeMutationOptions = Apollo.BaseMutationOptions<UpdateApplicantResumeMutation, UpdateApplicantResumeMutationVariables>;
 export const UpdateApplicantSkillsDocument = gql`
-    mutation UpdateApplicantSkills($id: ID!, $skills: [String!]) {
-  updateApplicant(id: $id, skills: $skills) {
+    mutation UpdateApplicantSkills($skills: [String!]) {
+  updateApplicant(skills: $skills) {
     _id
     skills
   }
@@ -1347,7 +1341,6 @@ export type UpdateApplicantSkillsMutationFn = Apollo.MutationFunction<UpdateAppl
  * @example
  * const [updateApplicantSkillsMutation, { data, loading, error }] = useUpdateApplicantSkillsMutation({
  *   variables: {
- *      id: // value for 'id'
  *      skills: // value for 'skills'
  *   },
  * });
