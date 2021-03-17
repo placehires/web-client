@@ -77,12 +77,12 @@ jobs:
           path: test-results
       - restore_cache:
           keys:
-            - v2-gatsby-cache-
+            - v3-gatsby-cache-
       - run:
           name: Building with Netlify settings
           command: npx netlify build
       - save_cache:
-          key: v2-gatsby-cache-{{ epoch }}
+          key: v3-gatsby-cache-{{ epoch }}
           paths:
             - .cache
       - run:
