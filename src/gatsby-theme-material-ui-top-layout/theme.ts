@@ -158,7 +158,7 @@ export const blogTheme = createMuiTheme(
       body1: {
         [theme.breakpoints.up("sm")]: {
           fontSize: "1.125rem",
-          fontWeight: 300
+          fontWeight: 400
         },
         [theme.breakpoints.up("md")]: {
           fontSize: "1.25rem"
