@@ -34,8 +34,13 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 
   result.data.allMdx.edges.forEach(({ node }) => {
     const id = node.id;
+    let pagePath = node.slug.replace(/-$/);
+    const len = pagePath.length;
+    if (pagePath[len - 1] !== "/") {
+      pagePath = pagePath + "/"
+    }
     createPage({
-      path: node.slug,
+      path: pagePath,
       component: path.resolve(`src/templates/${String(node.frontmatter.templateKey)}.tsx`),
       context: {
         id
