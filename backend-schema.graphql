@@ -278,7 +278,7 @@ type Mutation {
   createBillingPortalSession: String!
 
   """Update the profile details of a specific recruiter user"""
-  updateRecruiter(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
+  updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
 
   """Update verified status, only allowed by admins"""
   verifyRecruiter(id: ID!): Recruiter

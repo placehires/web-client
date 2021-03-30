@@ -33,7 +33,7 @@ To view GraphQL schema and docs, go to http://localhost:3999/graphq
 Isolate reusable components, and develop them using StoryBook. To run StoryBook, use the following command:
 
 ```bash
-$ yarn storybook
+$ npm run storybook
 ```
 
 You can read the guide in the introduction.

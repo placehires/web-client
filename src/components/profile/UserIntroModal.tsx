@@ -41,7 +41,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
     if (avatar) await updateProfileImage(avatar);
     // TODO: id variable remove
     const variables = {
-      id: defaultValues._id,
       backgroundFile: background,
       applicantRecruiterIntroInput: {
         firstName,

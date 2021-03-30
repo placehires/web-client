@@ -402,7 +402,6 @@ export type MutationProcessSuccessfulCheckoutSessionArgs = {
 
 
 export type MutationUpdateRecruiterArgs = {
-  id: Scalars['ID'];
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 };
 
@@ -1150,7 +1149,6 @@ export type RecruiterWithoutCompanyQuery = (
 );
 
 export type UpdateRecruiterMutationVariables = Exact<{
-  id: Scalars['ID'];
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 }>;
 
@@ -2583,8 +2581,8 @@ export type RecruiterWithoutCompanyQueryHookResult = ReturnType<typeof useRecrui
 export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyLazyQuery>;
 export type RecruiterWithoutCompanyQueryResult = Apollo.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
 export const UpdateRecruiterDocument = gql`
-    mutation UpdateRecruiter($id: ID!, $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
-  updateRecruiter(id: $id, applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
+    mutation UpdateRecruiter($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
+  updateRecruiter(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
     ...RecruiterFields
   }
 }
@@ -2604,7 +2602,6 @@ export type UpdateRecruiterMutationFn = Apollo.MutationFunction<UpdateRecruiterM
  * @example
  * const [updateRecruiterMutation, { data, loading, error }] = useUpdateRecruiterMutation({
  *   variables: {
- *      id: // value for 'id'
  *      applicantRecruiterIntroInput: // value for 'applicantRecruiterIntroInput'
  *   },
  * });

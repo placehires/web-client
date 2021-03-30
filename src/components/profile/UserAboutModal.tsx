@@ -25,7 +25,6 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, se
 
   const handleUpdate = async () => {
     const variables = {
-      id: defaultValues._id,
       applicantRecruiterIntroInput: {
         summary
       }
