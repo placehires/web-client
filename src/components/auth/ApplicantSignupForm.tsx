@@ -4,7 +4,7 @@ import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
 import { ErrorCode, useSignUpApplicantMutation } from "../../generated/graphqlTypes";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
-import { login } from "../../services/authService";
+import { login, logSignUp } from "../../services/authService";
 import { isApolloErrorWithCode } from "../../utils/graphql";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
@@ -46,12 +46,15 @@ const ApplicantSignupForm = () => {
       if (validateInput()) {
         await signUpApplicant({
           variables: {
-            email: email.trim(),
-            password,
-            firstName,
-            lastName
+            signUpInput: {
+              email,
+              password,
+              firstName,
+              lastName
+            }
           }
         });
+        logSignUp();
         await login(email, password);
       }
     } catch (err) {

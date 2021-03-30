@@ -104,6 +104,12 @@ export type CompanyBasicInfoInput = {
   images?: Maybe<Array<Scalars['URL']>>;
 };
 
+/** Input to create a Company (when signing up a recruiter) */
+export type CompanySignUpInput = {
+  name: Scalars['String'];
+  size: Scalars['PositiveInt'];
+};
+
 
 /** Education details */
 export type Education = {
@@ -261,6 +267,8 @@ export type Mutation = {
    * billing portal. Only users with stripe id allowed
    */
   createBillingPortalSession: Scalars['String'];
+  /** Sign up an Recruiter user */
+  signUpRecruiter?: Maybe<Recruiter>;
   /** Update the profile details of a specific recruiter user */
   updateRecruiter?: Maybe<Recruiter>;
   /** Update verified status, only allowed by admins */
@@ -269,10 +277,7 @@ export type Mutation = {
 
 
 export type MutationSignUpApplicantArgs = {
-  email: Scalars['EmailAddress'];
-  password: Scalars['String'];
-  firstName: Scalars['String'];
-  lastName: Scalars['String'];
+  signUpInput: UserSignUpInput;
 };
 
 
@@ -398,6 +403,12 @@ export type MutationCreateSubscriptionCheckoutSessionArgs = {
 
 export type MutationProcessSuccessfulCheckoutSessionArgs = {
   sessionId: Scalars['ID'];
+};
+
+
+export type MutationSignUpRecruiterArgs = {
+  userInput: UserSignUpInput;
+  companyInput: CompanySignUpInput;
 };
 
 
@@ -565,6 +576,14 @@ export enum SubscriptionPlan {
 
 
 
+/** Sign up fields to create a User */
+export type UserSignUpInput = {
+  email: Scalars['EmailAddress'];
+  password: Scalars['String'];
+  firstName: Scalars['String'];
+  lastName: Scalars['String'];
+};
+
 export type ApplicantIntroFieldsFragment = (
   { __typename?: 'Applicant' }
   & Pick<Applicant, '_id' | 'firstName' | 'lastName' | 'summary' | 'avatarURL' | 'headline' | 'backgroundURL'>
@@ -637,10 +656,7 @@ export type ApplicantQuery = (
 );
 
 export type SignUpApplicantMutationVariables = Exact<{
-  email: Scalars['EmailAddress'];
-  password: Scalars['String'];
-  firstName: Scalars['String'];
-  lastName: Scalars['String'];
+  signUpInput: UserSignUpInput;
 }>;
 
 
@@ -1148,6 +1164,20 @@ export type RecruiterWithoutCompanyQuery = (
   )> }
 );
 
+export type SignUpRecruiterMutationVariables = Exact<{
+  userInput: UserSignUpInput;
+  companyInput: CompanySignUpInput;
+}>;
+
+
+export type SignUpRecruiterMutation = (
+  { __typename?: 'Mutation' }
+  & { signUpRecruiter?: Maybe<(
+    { __typename?: 'Recruiter' }
+    & RecruiterFieldsFragment
+  )> }
+);
+
 export type UpdateRecruiterMutationVariables = Exact<{
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 }>;
@@ -1308,8 +1338,8 @@ export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
 export type ApplicantQueryResult = Apollo.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
 export const SignUpApplicantDocument = gql`
-    mutation SignUpApplicant($email: EmailAddress!, $password: String!, $firstName: String!, $lastName: String!) {
-  signUpApplicant(email: $email, password: $password, firstName: $firstName, lastName: $lastName) {
+    mutation SignUpApplicant($signUpInput: UserSignUpInput!) {
+  signUpApplicant(signUpInput: $signUpInput) {
     ...ApplicantIntroFields
   }
 }
@@ -1329,10 +1359,7 @@ export type SignUpApplicantMutationFn = Apollo.MutationFunction<SignUpApplicantM
  * @example
  * const [signUpApplicantMutation, { data, loading, error }] = useSignUpApplicantMutation({
  *   variables: {
- *      email: // value for 'email'
- *      password: // value for 'password'
- *      firstName: // value for 'firstName'
- *      lastName: // value for 'lastName'
+ *      signUpInput: // value for 'signUpInput'
  *   },
  * });
  */
@@ -2580,6 +2607,39 @@ export function useRecruiterWithoutCompanyLazyQuery(baseOptions?: Apollo.LazyQue
 export type RecruiterWithoutCompanyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyQuery>;
 export type RecruiterWithoutCompanyLazyQueryHookResult = ReturnType<typeof useRecruiterWithoutCompanyLazyQuery>;
 export type RecruiterWithoutCompanyQueryResult = Apollo.QueryResult<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
+export const SignUpRecruiterDocument = gql`
+    mutation SignUpRecruiter($userInput: UserSignUpInput!, $companyInput: CompanySignUpInput!) {
+  signUpRecruiter(userInput: $userInput, companyInput: $companyInput) {
+    ...RecruiterFields
+  }
+}
+    ${RecruiterFieldsFragmentDoc}`;
+export type SignUpRecruiterMutationFn = Apollo.MutationFunction<SignUpRecruiterMutation, SignUpRecruiterMutationVariables>;
+
+/**
+ * __useSignUpRecruiterMutation__
+ *
+ * To run a mutation, you first call `useSignUpRecruiterMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSignUpRecruiterMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [signUpRecruiterMutation, { data, loading, error }] = useSignUpRecruiterMutation({
+ *   variables: {
+ *      userInput: // value for 'userInput'
+ *      companyInput: // value for 'companyInput'
+ *   },
+ * });
+ */
+export function useSignUpRecruiterMutation(baseOptions?: Apollo.MutationHookOptions<SignUpRecruiterMutation, SignUpRecruiterMutationVariables>) {
+        return Apollo.useMutation<SignUpRecruiterMutation, SignUpRecruiterMutationVariables>(SignUpRecruiterDocument, baseOptions);
+      }
+export type SignUpRecruiterMutationHookResult = ReturnType<typeof useSignUpRecruiterMutation>;
+export type SignUpRecruiterMutationResult = Apollo.MutationResult<SignUpRecruiterMutation>;
+export type SignUpRecruiterMutationOptions = Apollo.BaseMutationOptions<SignUpRecruiterMutation, SignUpRecruiterMutationVariables>;
 export const UpdateRecruiterDocument = gql`
     mutation UpdateRecruiter($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
   updateRecruiter(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {

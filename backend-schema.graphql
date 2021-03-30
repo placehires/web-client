@@ -78,6 +78,12 @@ input CompanyBasicInfoInput {
   images: [URL!]
 }
 
+"""Input to create a Company (when signing up a recruiter)"""
+input CompanySignUpInput {
+  name: String!
+  size: PositiveInt!
+}
+
 """
 A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the
 `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO
@@ -185,7 +191,7 @@ input JobFieldsInput {
 
 type Mutation {
   """Sign up an Applicant user"""
-  signUpApplicant(email: EmailAddress!, password: String!, firstName: String!, lastName: String!): Applicant
+  signUpApplicant(signUpInput: UserSignUpInput!): Applicant
 
   """
   Create applicant profile for existing firebase user (used with third party sign up)
@@ -276,6 +282,9 @@ type Mutation {
   billing portal. Only users with stripe id allowed
   """
   createBillingPortalSession: String!
+
+  """Sign up an Recruiter user"""
+  signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
 
   """Update the profile details of a specific recruiter user"""
   updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
@@ -407,3 +416,11 @@ scalar Upload
 A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
 """
 scalar URL
+
+"""Sign up fields to create a User"""
+input UserSignUpInput {
+  email: EmailAddress!
+  password: String!
+  firstName: String!
+  lastName: String!
+}

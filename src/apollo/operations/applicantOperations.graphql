@@ -5,12 +5,9 @@ query Applicant($id: ID!) {
 }
 
 mutation SignUpApplicant(
-    $email: EmailAddress!
-    $password: String!
-    $firstName: String!
-    $lastName: String!
+    $signUpInput: UserSignUpInput!
 ) {
-    signUpApplicant(email: $email, password: $password, firstName: $firstName, lastName: $lastName) {
+    signUpApplicant(signUpInput: $signUpInput) {
         ...ApplicantIntroFields
     }
 }

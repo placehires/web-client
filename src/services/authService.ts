@@ -8,32 +8,8 @@ const EventName = firebase.analytics?.EventName;
 
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
 
-// sign up a recruiter
-export const recruiterSignUp = (
-  email: string,
-  password: string,
-  firstName: string,
-  lastName: string,
-  companyName: string,
-  companySize: string | number
-) => {
-  return signupWithLog(
-    axios.post(`${AUTH_URL}recruiters/signup`, {
-      email: email.trim(),
-      password,
-      firstName,
-      lastName,
-      companyName,
-      companySize
-    })
-  );
-};
-
-const signupWithLog = <T>(signupRequest: Promise<T>) => {
-  return signupRequest.then((res) => {
-    analytics.logEvent(EventName.SIGN_UP, { method: "email/password" });
-    return res;
-  });
+export const logSignUp = () => {
+  analytics.logEvent(EventName.SIGN_UP, { method: "email/password" });
 };
 
 // login to app
