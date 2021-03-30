@@ -4,6 +4,25 @@ query Applicant($id: ID!) {
     }
 }
 
+mutation SignUpApplicant(
+    $email: EmailAddress!
+    $password: String!
+    $firstName: String!
+    $lastName: String!
+) {
+    signUpApplicant(email: $email, password: $password, firstName: $firstName, lastName: $lastName) {
+        ...ApplicantIntroFields
+    }
+}
+
+mutation CreateApplicantProfile(
+   $uid: String!
+) {
+    createApplicantProfile(uid: $uid) {
+    ...ApplicantIntroFields
+    }
+}
+
 mutation UpdateApplicantIntro(
     $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
 ) {

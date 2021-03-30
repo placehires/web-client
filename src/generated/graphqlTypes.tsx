@@ -18,9 +18,11 @@ export type Scalars = {
   /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
   DateTime: string;
   /** A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt. */
-  URL: any;
+  URL: string;
   /** Integers that will have a value greater than 0. */
-  PositiveInt: any;
+  PositiveInt: number;
+  /** A field whose value conforms to the standard internet email address format as specified in RFC822: https://www.w3.org/Protocols/rfc822/. */
+  EmailAddress: string;
   /** The `Upload` scalar type represents a file upload. */
   Upload: File;
 };
@@ -125,6 +127,14 @@ export type EducationInput = {
   grade?: Maybe<Scalars['String']>;
 };
 
+
+/** Error codes for Apollo Errors */
+export enum ErrorCode {
+  NOT_FOUND = 'NOT_FOUND',
+  CONFLICT = 'CONFLICT',
+  TOO_MANY_REQUESTS = 'TOO_MANY_REQUESTS'
+}
+
 /** Work experience details */
 export type Experience = {
   __typename?: 'Experience';
@@ -195,6 +205,10 @@ export type JobFieldsInput = {
 
 export type Mutation = {
   __typename?: 'Mutation';
+  /** Sign up an Applicant user */
+  signUpApplicant?: Maybe<Applicant>;
+  /** Create applicant profile for existing firebase user (used with third party sign up) */
+  createApplicantProfile?: Maybe<Applicant>;
   /** Update a specific applicant user profile details. Only provided fields will be updated */
   updateApplicant?: Maybe<Applicant>;
   /** Add a new experience record to applicant */
@@ -251,6 +265,19 @@ export type Mutation = {
   updateRecruiter?: Maybe<Recruiter>;
   /** Update verified status, only allowed by admins */
   verifyRecruiter?: Maybe<Recruiter>;
+};
+
+
+export type MutationSignUpApplicantArgs = {
+  email: Scalars['EmailAddress'];
+  password: Scalars['String'];
+  firstName: Scalars['String'];
+  lastName: Scalars['String'];
+};
+
+
+export type MutationCreateApplicantProfileArgs = {
+  uid: Scalars['String'];
 };
 
 
@@ -607,6 +634,35 @@ export type ApplicantQuery = (
   & { applicant?: Maybe<(
     { __typename?: 'Applicant' }
     & ApplicantFieldsFragment
+  )> }
+);
+
+export type SignUpApplicantMutationVariables = Exact<{
+  email: Scalars['EmailAddress'];
+  password: Scalars['String'];
+  firstName: Scalars['String'];
+  lastName: Scalars['String'];
+}>;
+
+
+export type SignUpApplicantMutation = (
+  { __typename?: 'Mutation' }
+  & { signUpApplicant?: Maybe<(
+    { __typename?: 'Applicant' }
+    & ApplicantIntroFieldsFragment
+  )> }
+);
+
+export type CreateApplicantProfileMutationVariables = Exact<{
+  uid: Scalars['String'];
+}>;
+
+
+export type CreateApplicantProfileMutation = (
+  { __typename?: 'Mutation' }
+  & { createApplicantProfile?: Maybe<(
+    { __typename?: 'Applicant' }
+    & ApplicantIntroFieldsFragment
   )> }
 );
 
@@ -1253,6 +1309,73 @@ export function useApplicantLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<
 export type ApplicantQueryHookResult = ReturnType<typeof useApplicantQuery>;
 export type ApplicantLazyQueryHookResult = ReturnType<typeof useApplicantLazyQuery>;
 export type ApplicantQueryResult = Apollo.QueryResult<ApplicantQuery, ApplicantQueryVariables>;
+export const SignUpApplicantDocument = gql`
+    mutation SignUpApplicant($email: EmailAddress!, $password: String!, $firstName: String!, $lastName: String!) {
+  signUpApplicant(email: $email, password: $password, firstName: $firstName, lastName: $lastName) {
+    ...ApplicantIntroFields
+  }
+}
+    ${ApplicantIntroFieldsFragmentDoc}`;
+export type SignUpApplicantMutationFn = Apollo.MutationFunction<SignUpApplicantMutation, SignUpApplicantMutationVariables>;
+
+/**
+ * __useSignUpApplicantMutation__
+ *
+ * To run a mutation, you first call `useSignUpApplicantMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSignUpApplicantMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [signUpApplicantMutation, { data, loading, error }] = useSignUpApplicantMutation({
+ *   variables: {
+ *      email: // value for 'email'
+ *      password: // value for 'password'
+ *      firstName: // value for 'firstName'
+ *      lastName: // value for 'lastName'
+ *   },
+ * });
+ */
+export function useSignUpApplicantMutation(baseOptions?: Apollo.MutationHookOptions<SignUpApplicantMutation, SignUpApplicantMutationVariables>) {
+        return Apollo.useMutation<SignUpApplicantMutation, SignUpApplicantMutationVariables>(SignUpApplicantDocument, baseOptions);
+      }
+export type SignUpApplicantMutationHookResult = ReturnType<typeof useSignUpApplicantMutation>;
+export type SignUpApplicantMutationResult = Apollo.MutationResult<SignUpApplicantMutation>;
+export type SignUpApplicantMutationOptions = Apollo.BaseMutationOptions<SignUpApplicantMutation, SignUpApplicantMutationVariables>;
+export const CreateApplicantProfileDocument = gql`
+    mutation CreateApplicantProfile($uid: String!) {
+  createApplicantProfile(uid: $uid) {
+    ...ApplicantIntroFields
+  }
+}
+    ${ApplicantIntroFieldsFragmentDoc}`;
+export type CreateApplicantProfileMutationFn = Apollo.MutationFunction<CreateApplicantProfileMutation, CreateApplicantProfileMutationVariables>;
+
+/**
+ * __useCreateApplicantProfileMutation__
+ *
+ * To run a mutation, you first call `useCreateApplicantProfileMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateApplicantProfileMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createApplicantProfileMutation, { data, loading, error }] = useCreateApplicantProfileMutation({
+ *   variables: {
+ *      uid: // value for 'uid'
+ *   },
+ * });
+ */
+export function useCreateApplicantProfileMutation(baseOptions?: Apollo.MutationHookOptions<CreateApplicantProfileMutation, CreateApplicantProfileMutationVariables>) {
+        return Apollo.useMutation<CreateApplicantProfileMutation, CreateApplicantProfileMutationVariables>(CreateApplicantProfileDocument, baseOptions);
+      }
+export type CreateApplicantProfileMutationHookResult = ReturnType<typeof useCreateApplicantProfileMutation>;
+export type CreateApplicantProfileMutationResult = Apollo.MutationResult<CreateApplicantProfileMutation>;
+export type CreateApplicantProfileMutationOptions = Apollo.BaseMutationOptions<CreateApplicantProfileMutation, CreateApplicantProfileMutationVariables>;
 export const UpdateApplicantIntroDocument = gql`
     mutation UpdateApplicantIntro($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
   updateApplicant(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {

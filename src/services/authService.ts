@@ -1,28 +1,12 @@
 import axios from "axios";
-import { logoutApollo } from "../apollo/client";
+import client, { logoutApollo } from "../apollo/client";
 import { getProfileImageURL } from "../constants/general";
+import { CreateApplicantProfileDocument } from "../generated/graphqlTypes";
 import firebase, { analytics, auth, storageRef } from "./firebaseService";
 
 const EventName = firebase.analytics?.EventName;
 
 const AUTH_URL = `${process.env.GATSBY_BACKEND_URL}auth/`;
-
-// sign up an applicant
-export const applicantSignUp = (
-  email: string,
-  password: string,
-  firstName: string,
-  lastName: string
-) => {
-  return signupWithLog(
-    axios.post(`${AUTH_URL}applicants/signup`, {
-      email: email.trim(),
-      password,
-      firstName,
-      lastName
-    })
-  );
-};
 
 // sign up a recruiter
 export const recruiterSignUp = (
@@ -138,6 +122,11 @@ const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
 export const createApplicantProfile = async (user: firebase.User) => {
   const { claims } = await user.getIdTokenResult();
   if (claims.role) return;
-  await axios.post(`${AUTH_URL}applicants/profile`, { uid: user.uid });
+  await client.mutate({
+    mutation: CreateApplicantProfileDocument,
+    variables: {
+      uid: user.uid
+    }
+  });
   await user.getIdToken(true);
 };

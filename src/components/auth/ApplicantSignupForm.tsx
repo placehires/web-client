@@ -2,9 +2,10 @@ import Grid from "@material-ui/core/Grid";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
 import React, { useState } from "react";
-import { StatusCode } from "../../constants/general";
+import { ErrorCode, useSignUpApplicantMutation } from "../../generated/graphqlTypes";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
-import { applicantSignUp, login } from "../../services/authService";
+import { login } from "../../services/authService";
+import { isApolloErrorWithCode } from "../../utils/graphql";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
@@ -21,6 +22,8 @@ const ApplicantSignupForm = () => {
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [loading, setLoading] = useState(false);
   const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
+
+  const [signUpApplicant] = useSignUpApplicantMutation();
 
   const validateInput = () => {
     let result = true;
@@ -41,11 +44,18 @@ const ApplicantSignupForm = () => {
     setLoading(true);
     try {
       if (validateInput()) {
-        await applicantSignUp(email, password, firstName, lastName);
+        await signUpApplicant({
+          variables: {
+            email: email.trim(),
+            password,
+            firstName,
+            lastName
+          }
+        });
         await login(email, password);
       }
-    } catch ({ response }) {
-      if (response?.status == StatusCode.CONFLICT) {
+    } catch (err) {
+      if (isApolloErrorWithCode(err, ErrorCode.CONFLICT)) {
         setErrorEmailText("Email is already in use by another account");
         setErrorEmail(true);
       }
