@@ -28,6 +28,14 @@ export type Scalars = {
 };
 
 
+/** Admin user of the platform */
+export type Admin = {
+  __typename?: 'Admin';
+  _id: Scalars['ID'];
+  firstName: Scalars['String'];
+  lastName: Scalars['String'];
+};
+
 /** An applicant user on the platform */
 export type Applicant = {
   __typename?: 'Applicant';
@@ -169,6 +177,14 @@ export type Feedback = {
   rating?: Maybe<Scalars['PositiveInt']>;
 };
 
+/** Industry that the app supports */
+export type Industry = {
+  __typename?: 'Industry';
+  _id: Scalars['ObjectID'];
+  name?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+};
+
 /** Issues reported by users */
 export type Issue = {
   __typename?: 'Issue';
@@ -209,8 +225,31 @@ export type JobFieldsInput = {
   yearsOfExperience?: Maybe<Scalars['Int']>;
 };
 
+/** A job template on the platform */
+export type JobTemplate = {
+  __typename?: 'JobTemplate';
+  _id: Scalars['ObjectID'];
+  position?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+  responsibilities?: Maybe<Array<Maybe<Scalars['String']>>>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  certifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+};
+
+export type JobTemplateFieldsInput = {
+  position?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+  responsibilities?: Maybe<Array<Maybe<Scalars['String']>>>;
+  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  certifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['String']>>>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
+  /** Sign up an Admin user. Only another admin can do this. */
+  signUpAdmin?: Maybe<Admin>;
   /** Sign up an Applicant user */
   signUpApplicant?: Maybe<Applicant>;
   /** Create applicant profile for existing firebase user (used with third party sign up) */
@@ -241,6 +280,12 @@ export type Mutation = {
   updateCompany?: Maybe<Company>;
   /** Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago */
   createFeedback?: Maybe<Feedback>;
+  /** Create a new industry */
+  createIndustry?: Maybe<Industry>;
+  /** Update industry information */
+  updateIndustry?: Maybe<Industry>;
+  /** Delete a an industry by id */
+  deleteIndustry?: Maybe<Industry>;
   /** Create (report) a new issue */
   createIssue: Issue;
   /** Mark issue as resolved */
@@ -251,6 +296,12 @@ export type Mutation = {
   createJob?: Maybe<Job>;
   /** Update the details of a specific job posting */
   updateJob?: Maybe<Job>;
+  /** Create a new job template */
+  createJobTemplate?: Maybe<JobTemplate>;
+  /** Update the details of a specific job template */
+  updateJobTemplate?: Maybe<JobTemplate>;
+  /** Delete a specific job template */
+  deleteJobTemplate?: Maybe<JobTemplate>;
   /** Update the read status of a notification to true */
   readNotification: Notification;
   /** Create Stripe direct payment checkout session. Returns a Stripe session id */
@@ -267,12 +318,17 @@ export type Mutation = {
    * billing portal. Only users with stripe id allowed
    */
   createBillingPortalSession: Scalars['String'];
-  /** Sign up an Recruiter user */
+  /** Sign up a Recruiter user */
   signUpRecruiter?: Maybe<Recruiter>;
   /** Update the profile details of a specific recruiter user */
   updateRecruiter?: Maybe<Recruiter>;
   /** Update verified status, only allowed by admins */
   verifyRecruiter?: Maybe<Recruiter>;
+};
+
+
+export type MutationSignUpAdminArgs = {
+  userInput: UserSignUpInput;
 };
 
 
@@ -360,6 +416,24 @@ export type MutationCreateFeedbackArgs = {
 };
 
 
+export type MutationCreateIndustryArgs = {
+  name: Scalars['String'];
+  description: Scalars['String'];
+};
+
+
+export type MutationUpdateIndustryArgs = {
+  id: Scalars['ID'];
+  name?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+};
+
+
+export type MutationDeleteIndustryArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type MutationCreateIssueArgs = {
   message: Scalars['String'];
 };
@@ -383,6 +457,22 @@ export type MutationCreateJobArgs = {
 export type MutationUpdateJobArgs = {
   id: Scalars['ID'];
   jobFields: JobFieldsInput;
+};
+
+
+export type MutationCreateJobTemplateArgs = {
+  jobTemplateFields: JobTemplateFieldsInput;
+};
+
+
+export type MutationUpdateJobTemplateArgs = {
+  id: Scalars['ID'];
+  updateFields: JobTemplateFieldsInput;
+};
+
+
+export type MutationDeleteJobTemplateArgs = {
+  id: Scalars['ID'];
 };
 
 
@@ -464,6 +554,10 @@ export type Query = {
   feedback?: Maybe<Array<Feedback>>;
   /** Get last user feedback */
   lastFeedback?: Maybe<Feedback>;
+  /** Get a specific industry */
+  industry?: Maybe<Industry>;
+  /** Get all industries */
+  industries?: Maybe<Array<Industry>>;
   /** Get reported issues (paginated) */
   issues?: Maybe<Array<Issue>>;
   /** Get unresolved issues on the platform. Admin users allowed only */
@@ -476,6 +570,10 @@ export type Query = {
   recruiterJobs?: Maybe<Array<Job>>;
   /** Get all active jobs. Only admin users can do this */
   activeJobs?: Maybe<Array<Job>>;
+  /** Get a specific job template */
+  jobTemplate?: Maybe<JobTemplate>;
+  /** Get all job templates. Only admin users can do this. */
+  jobTemplates?: Maybe<Array<JobTemplate>>;
   /** Get all notifications of the current user (limited at 20) */
   notifications?: Maybe<Array<Notification>>;
   /** Get a specific recruiter user on the platform */
@@ -521,6 +619,11 @@ export type QueryFeedbackArgs = {
 };
 
 
+export type QueryIndustryArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type QueryIssuesArgs = {
   itemsPerPage: Scalars['PositiveInt'];
   page: Scalars['PositiveInt'];
@@ -529,6 +632,11 @@ export type QueryIssuesArgs = {
 
 
 export type QueryJobArgs = {
+  id: Scalars['ID'];
+};
+
+
+export type QueryJobTemplateArgs = {
   id: Scalars['ID'];
 };
 

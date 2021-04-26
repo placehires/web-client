@@ -7,6 +7,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import MDXProviderWithComponents from "../components/MDXProviderWithComponents";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
+/** HOC to provide cms preview with App style */
 const withAppStyle = (WrappedComponent: ComponentType<PreviewTemplateComponentProps>) => {
   const WithAppStyle: React.FC<PreviewTemplateComponentProps> = (props) => {
     const [state, setState] = useState({

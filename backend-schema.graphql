@@ -5,6 +5,13 @@ directive @specifiedBy(
   url: String!
 ) on SCALAR
 
+"""Admin user of the platform"""
+type Admin {
+  _id: ID!
+  firstName: String!
+  lastName: String!
+}
+
 """An applicant user on the platform"""
 type Applicant {
   _id: ID!
@@ -151,6 +158,13 @@ type Feedback {
   rating: PositiveInt
 }
 
+"""Industry that the app supports"""
+type Industry {
+  _id: ObjectID!
+  name: String
+  description: String
+}
+
 """Issues reported by users"""
 type Issue {
   _id: ObjectID!
@@ -189,7 +203,30 @@ input JobFieldsInput {
   yearsOfExperience: Int
 }
 
+"""A job template on the platform"""
+type JobTemplate {
+  _id: ObjectID!
+  position: String
+  description: String
+  responsibilities: [String]
+  qualifications: [String]
+  certifications: [String]
+  skills: [String]
+}
+
+input JobTemplateFieldsInput {
+  position: String
+  description: String
+  responsibilities: [String]
+  qualifications: [String]
+  certifications: [String]
+  skills: [String]
+}
+
 type Mutation {
+  """Sign up an Admin user. Only another admin can do this."""
+  signUpAdmin(userInput: UserSignUpInput!): Admin
+
   """Sign up an Applicant user"""
   signUpApplicant(signUpInput: UserSignUpInput!): Applicant
 
@@ -243,6 +280,15 @@ type Mutation {
   """
   createFeedback(message: String!, rating: PositiveInt!): Feedback
 
+  """Create a new industry"""
+  createIndustry(name: String!, description: String!): Industry
+
+  """Update industry information"""
+  updateIndustry(id: ID!, name: String, description: String): Industry
+
+  """Delete a an industry by id"""
+  deleteIndustry(id: ID!): Industry
+
   """Create (report) a new issue"""
   createIssue(message: String!): Issue!
 
@@ -257,6 +303,15 @@ type Mutation {
 
   """Update the details of a specific job posting"""
   updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Create a new job template"""
+  createJobTemplate(jobTemplateFields: JobTemplateFieldsInput!): JobTemplate
+
+  """Update the details of a specific job template"""
+  updateJobTemplate(id: ID!, updateFields: JobTemplateFieldsInput!): JobTemplate
+
+  """Delete a specific job template"""
+  deleteJobTemplate(id: ID!): JobTemplate
 
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification!
@@ -283,7 +338,7 @@ type Mutation {
   """
   createBillingPortalSession: String!
 
-  """Sign up an Recruiter user"""
+  """Sign up a Recruiter user"""
   signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
 
   """Update the profile details of a specific recruiter user"""
@@ -356,6 +411,12 @@ type Query {
   """Get last user feedback"""
   lastFeedback: Feedback
 
+  """Get a specific industry"""
+  industry(id: ID!): Industry
+
+  """Get all industries"""
+  industries: [Industry!]
+
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
 
@@ -373,6 +434,12 @@ type Query {
 
   """Get all active jobs. Only admin users can do this"""
   activeJobs: [Job!]
+
+  """Get a specific job template"""
+  jobTemplate(id: ID!): JobTemplate
+
+  """Get all job templates. Only admin users can do this."""
+  jobTemplates: [JobTemplate!]
 
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification!]

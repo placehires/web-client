@@ -31,7 +31,7 @@ module.exports = {
   rules: {
     "react/prop-types": "off",
     "react/no-unescaped-entities": "off",
-    "consistent-return": [1, { treatUndefinedAsUnspecified: true }],
+    "consistent-return": "off",
     "prefer-destructuring": [1, { object: true, array: false }],
     "no-underscore-dangle": [1, { allow: ["_id"] }],
     "import/prefer-default-export": "off",
