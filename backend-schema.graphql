@@ -5,6 +5,13 @@ directive @specifiedBy(
   url: String!
 ) on SCALAR
 
+"""Admin user of the platform"""
+type Admin {
+  _id: ID!
+  firstName: String!
+  lastName: String!
+}
+
 """An applicant user on the platform"""
 type Applicant {
   _id: ID!
@@ -78,6 +85,12 @@ input CompanyBasicInfoInput {
   images: [URL!]
 }
 
+"""Input to create a Company (when signing up a recruiter)"""
+input CompanySignUpInput {
+  name: String!
+  size: PositiveInt!
+}
+
 """
 A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the
 `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO
@@ -106,6 +119,19 @@ input EducationInput {
   grade: String
 }
 
+"""
+A field whose value conforms to the standard internet email address format as
+specified in RFC822: https://www.w3.org/Protocols/rfc822/.
+"""
+scalar EmailAddress
+
+"""Error codes for Apollo Errors"""
+enum ErrorCode {
+  NOT_FOUND
+  CONFLICT
+  TOO_MANY_REQUESTS
+}
+
 """Work experience details"""
 type Experience {
   _id: ObjectID!
@@ -130,6 +156,13 @@ type Feedback {
   message: String
   createdAt: DateTime
   rating: PositiveInt
+}
+
+"""Industry that the app supports"""
+type Industry {
+  _id: ObjectID!
+  name: String
+  description: String
 }
 
 """Issues reported by users"""
@@ -170,11 +203,42 @@ input JobFieldsInput {
   yearsOfExperience: Int
 }
 
+"""A job template on the platform"""
+type JobTemplate {
+  _id: ObjectID!
+  position: String
+  description: String
+  responsibilities: [String]
+  qualifications: [String]
+  certifications: [String]
+  skills: [String]
+}
+
+input JobTemplateFieldsInput {
+  position: String
+  description: String
+  responsibilities: [String]
+  qualifications: [String]
+  certifications: [String]
+  skills: [String]
+}
+
 type Mutation {
+  """Sign up an Admin user. Only another admin can do this."""
+  signUpAdmin(userInput: UserSignUpInput!): Admin
+
+  """Sign up an Applicant user"""
+  signUpApplicant(signUpInput: UserSignUpInput!): Applicant
+
+  """
+  Create applicant profile for existing firebase user (used with third party sign up)
+  """
+  createApplicantProfile(uid: String!): Applicant
+
   """
   Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [String!]): Applicant
+  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [String!]): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
@@ -208,12 +272,6 @@ type Mutation {
   """Update application status accordingly"""
   updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
-  """Update application status to selectedForInterview"""
-  selectForInterview(id: ID!): Application
-
-  """Update application status to hired"""
-  hireApplicant(id: ID!): Application
-
   """Update a company's profile details"""
   updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput): Company
 
@@ -221,6 +279,15 @@ type Mutation {
   Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago
   """
   createFeedback(message: String!, rating: PositiveInt!): Feedback
+
+  """Create a new industry"""
+  createIndustry(name: String!, description: String!): Industry
+
+  """Update industry information"""
+  updateIndustry(id: ID!, name: String, description: String): Industry
+
+  """Delete a an industry by id"""
+  deleteIndustry(id: ID!): Industry
 
   """Create (report) a new issue"""
   createIssue(message: String!): Issue!
@@ -236,6 +303,15 @@ type Mutation {
 
   """Update the details of a specific job posting"""
   updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Create a new job template"""
+  createJobTemplate(jobTemplateFields: JobTemplateFieldsInput!): JobTemplate
+
+  """Update the details of a specific job template"""
+  updateJobTemplate(id: ID!, updateFields: JobTemplateFieldsInput!): JobTemplate
+
+  """Delete a specific job template"""
+  deleteJobTemplate(id: ID!): JobTemplate
 
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification!
@@ -262,8 +338,11 @@ type Mutation {
   """
   createBillingPortalSession: String!
 
+  """Sign up a Recruiter user"""
+  signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
+
   """Update the profile details of a specific recruiter user"""
-  updateRecruiter(id: ID!, applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
+  updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
 
   """Update verified status, only allowed by admins"""
   verifyRecruiter(id: ID!): Recruiter
@@ -332,6 +411,12 @@ type Query {
   """Get last user feedback"""
   lastFeedback: Feedback
 
+  """Get a specific industry"""
+  industry(id: ID!): Industry
+
+  """Get all industries"""
+  industries: [Industry!]
+
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
 
@@ -349,6 +434,12 @@ type Query {
 
   """Get all active jobs. Only admin users can do this"""
   activeJobs: [Job!]
+
+  """Get a specific job template"""
+  jobTemplate(id: ID!): JobTemplate
+
+  """Get all job templates. Only admin users can do this."""
+  jobTemplates: [JobTemplate!]
 
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification!]
@@ -392,3 +483,11 @@ scalar Upload
 A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
 """
 scalar URL
+
+"""Sign up fields to create a User"""
+input UserSignUpInput {
+  email: EmailAddress!
+  password: String!
+  firstName: String!
+  lastName: String!
+}
