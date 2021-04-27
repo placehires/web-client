@@ -4,13 +4,13 @@ import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { format, isSameYear } from "date-fns";
 import { Link } from "gatsby";
-import GatsbyImage, { FluidObject } from "gatsby-image";
+import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import readingTime from "reading-time";
 import { MULTI_LINE_TRIM } from "../../constants/styles";
 
 type BlogPostCardProps = {
-  fluidImage: FluidObject;
+  image: IGatsbyImageData;
   summary: string;
   title: string;
   author: string;
@@ -20,7 +20,7 @@ type BlogPostCardProps = {
 };
 
 const BlogPostCard: React.FC<BlogPostCardProps> = ({
-  fluidImage,
+  image,
   summary,
   title,
   author,
@@ -41,7 +41,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
             {format(new Date(date), dateFormat)} &middot; {readingTime(content).text}
           </Typography>
         </CardContent>
-        <GatsbyImage fluid={fluidImage} className={classes.media} />
+        <GatsbyImage image={image} className={classes.media} alt="" />
         <CardContent>
           <Typography gutterBottom variant="h5" component="h2" className={classes.title}>
             {title}

@@ -1,7 +1,7 @@
 import { Grid } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
-import GatsbyImage from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import InfoSection from "../components/public/InfoSection";
 import MiddleHeader from "../components/public/MiddleHeader";
@@ -32,7 +32,7 @@ const IMAGES_QUERY = graphql`
 const OurStory = () => {
   const classes = useStyles();
   const imagesQueryResult = useStaticQuery(IMAGES_QUERY);
-  const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const headerImage = imagesQueryResult.headerImage.childImageSharp.gatsbyImageData;
 
   return (
     <PublicLayout headerImage={headerImage} headerPageTitle="Our Story">
@@ -44,22 +44,22 @@ const OurStory = () => {
         />
         <Grid container className={classes.avatarsWrapper}>
           <AvatarItem
-            fluid={imagesQueryResult.seb.childImageSharp.fluid}
+            fluid={imagesQueryResult.seb.childImageSharp.gatsbyImageData}
             alt="Matchii CEO Sebastian Rosas Avatar"
             linkedInUsername="sebastian-gustavo-rosas"
           />
           <AvatarItem
-            fluid={imagesQueryResult.dylan.childImageSharp.fluid}
+            fluid={imagesQueryResult.dylan.childImageSharp.gatsbyImageData}
             alt="Matchii COO Dylan Koordi Avatar"
             linkedInUsername="dylan-koordi-950576137"
           />
           <AvatarItem
-            fluid={imagesQueryResult.hoang.childImageSharp.fluid}
+            fluid={imagesQueryResult.hoang.childImageSharp.gatsbyImageData}
             alt="Matchii CTO Hoang Nguyen Avatar"
             linkedInUsername="hoangbn"
           />
           <AvatarItem
-            fluid={imagesQueryResult.mariana.childImageSharp.fluid}
+            fluid={imagesQueryResult.mariana.childImageSharp.gatsbyImageData}
             alt="Matchii Designer Mariana Marquez Avatar"
             linkedInUsername="mariana-marquez-fransi-763780118"
           />
@@ -115,7 +115,7 @@ const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername }) => {
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
       <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/in/${linkedInUsername}/`}>
-        <GatsbyImage fluid={fluid} loading="eager" className={classes.avatar} alt={alt} />
+        <GatsbyImage image={fluid} loading="eager" className={classes.avatar} alt={alt} />
       </a>
     </Grid>
   );

@@ -11,9 +11,9 @@ const IMAGE_QUERY = graphql`
 `;
 
 const SignupPage = () => {
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
-  return <ChooseAccount fluidImage={fluidImage} signUp seoTitle="Sign Up" />;
+  return <ChooseAccount image={image} signUp seoTitle="Sign Up" />;
 };
 
 export default SignupPage;

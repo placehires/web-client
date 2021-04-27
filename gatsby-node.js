@@ -3,8 +3,13 @@ const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
 exports.onCreateWebpackConfig = ({ actions }) => {
   actions.setWebpackConfig({
-    node: {
-      fs: "empty"
+    resolve: {
+      alias: {
+        path: require.resolve("path-browserify")
+      },
+      fallback: {
+        fs: false
+      }
     }
   });
 };
@@ -37,7 +42,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     let pagePath = node.slug.replace(/-$/);
     const len = pagePath.length;
     if (pagePath[len - 1] !== "/") {
-      pagePath = pagePath + "/"
+      pagePath = pagePath + "/";
     }
     createPage({
       path: pagePath,

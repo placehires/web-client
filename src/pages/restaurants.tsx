@@ -18,7 +18,7 @@ const VIDEO1_TITLE = "Recruiting Talent that fits";
 
 const ForRestaurants = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const headerImage = imagesQueryResult.headerImage.childImageSharp.gatsbyImageData;
   const videoEventProps1 = useVideoAnalytics(VIDEO1_TITLE);
 
   return (

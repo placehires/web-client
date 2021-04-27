@@ -1,7 +1,7 @@
 import { Container, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, Link, useStaticQuery } from "gatsby";
-import GatsbyImage from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import ExtendedButton from "../components/ExtendedButton";
@@ -62,13 +62,13 @@ const BoxContent: React.FC<any> = ({ number, header, content }) => {
 const IndexPage = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQuery.image1.childImageSharp.fluid;
-  const body2Image = imagesQuery.image2.childImageSharp.fluid;
-  const restaurantsImage = imagesQuery.restaurants.childImageSharp.fluid;
-  const applicantsImage = imagesQuery.applicants.childImageSharp.fluid;
+  const headerImage = imagesQuery.image1.childImageSharp.gatsbyImageData;
+  const body2Image = imagesQuery.image2.childImageSharp.gatsbyImageData;
+  const restaurantsImage = imagesQuery.restaurants.childImageSharp.gatsbyImageData;
+  const applicantsImage = imagesQuery.applicants.childImageSharp.gatsbyImageData;
   const partnershipLogos = [
-    imagesQuery.theHub.childImageSharp.fluid,
-    imagesQuery.theBridge.childImageSharp.fluid
+    imagesQuery.theHub.childImageSharp.gatsbyImageData,
+    imagesQuery.theBridge.childImageSharp.gatsbyImageData
   ];
 
   return (
@@ -120,7 +120,7 @@ const IndexPage = () => {
         </em>
       </InfoSection>
       <BackgroundImage
-        fluid={body2Image}
+        image={body2Image}
         className={classes.body2Image}
         loading="eager"
         contentClassName={classes.body2ImageContent}
@@ -167,7 +167,7 @@ const IndexPage = () => {
         <div className={classes.logosWrapper}>
           {partnershipLogos.map((fluidImage, index) => (
             <div className={classes.partnershipLogo} key={index}>
-              <GatsbyImage fluid={fluidImage} loading="eager" />
+              <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
             </div>
           ))}
         </div>

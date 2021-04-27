@@ -30,11 +30,11 @@ const IMAGE_QUERY = graphql`
 
 const CovidRecoveryPlansPage = () => {
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQuery.image1.childImageSharp.fluid;
-  const socialMediaBoost = imagesQuery.socialMediaBoost.childImageSharp.fluid;
-  const modernLook = imagesQuery.modernLook.childImageSharp.fluid;
-  const betterProspect = imagesQuery.betterProspect.childImageSharp.fluid;
-  const connections = imagesQuery.connections.childImageSharp.fluid;
+  const headerImage = imagesQuery.image1.childImageSharp.gatsbyImageData;
+  const socialMediaBoost = imagesQuery.socialMediaBoost.childImageSharp.gatsbyImageData;
+  const modernLook = imagesQuery.modernLook.childImageSharp.gatsbyImageData;
+  const betterProspect = imagesQuery.betterProspect.childImageSharp.gatsbyImageData;
+  const connections = imagesQuery.connections.childImageSharp.gatsbyImageData;
 
   return (
     <PublicLayout headerPageTitle="Covid Recovery Plans" headerImage={headerImage}>
