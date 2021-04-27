@@ -4,27 +4,38 @@ query Applicant($id: ID!) {
     }
 }
 
-mutation UpdateApplicantIntro(
-    $id: ID!,
-$applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
-
+mutation SignUpApplicant(
+    $signUpInput: UserSignUpInput!
 ) {
-    updateApplicant(
-        id: $id
-    applicantRecruiterIntroInput: $applicantRecruiterIntroInput
-    ) {
+    signUpApplicant(signUpInput: $signUpInput) {
         ...ApplicantIntroFields
     }
 }
 
-mutation UpdateApplicantResume($id: ID!, $resumeFile: Upload!) {
-    updateApplicant(id: $id, resumeFile: $resumeFile) {
+mutation CreateApplicantProfile(
+   $uid: String!
+) {
+    createApplicantProfile(uid: $uid) {
+    ...ApplicantIntroFields
+    }
+}
+
+mutation UpdateApplicantIntro(
+    $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
+) {
+    updateApplicant(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
+        ...ApplicantIntroFields
+    }
+}
+
+mutation UpdateApplicantResume($resumeFile: Upload!) {
+    updateApplicant(resumeFile: $resumeFile) {
         _id
         resumeURL
     }
 }
-mutation UpdateApplicantSkills($id: ID!, $skills: [String!]) {
-    updateApplicant(id: $id, skills: $skills) {
+mutation UpdateApplicantSkills($skills: [String!]) {
+    updateApplicant(skills: $skills) {
         _id
         skills
     }

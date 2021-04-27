@@ -24,7 +24,6 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
       variables: {
-        id: uid,
         skills
       }
     });

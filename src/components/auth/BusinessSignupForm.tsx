@@ -2,8 +2,9 @@ import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
+import { useSignUpRecruiterMutation } from "../../generated/graphqlTypes";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
-import { login, recruiterSignUp } from "../../services/authService";
+import { login, logSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
@@ -21,6 +22,8 @@ const BusinessSignupForm = () => {
   const [errorEmailText, setErrorEmailText] = useState(null);
   const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
   const [loading, setLoading] = useState(false);
+
+  const [signUpRecruiter] = useSignUpRecruiterMutation();
 
   const validateInput = () => {
     let result = true;
@@ -41,8 +44,22 @@ const BusinessSignupForm = () => {
     setLoading(true);
     try {
       if (validateInput()) {
-        await recruiterSignUp(email, password, firstName, lastName, companyName, companySize);
-        login(email, password);
+        await signUpRecruiter({
+          variables: {
+            userInput: {
+              email,
+              password,
+              firstName,
+              lastName
+            },
+            companyInput: {
+              name: companyName,
+              size: companySize as number
+            }
+          }
+        });
+        logSignUp();
+        await login(email, password);
       }
     } catch ({ response }) {
       if (response?.status == StatusCode.CONFLICT) {

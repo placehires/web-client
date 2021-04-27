@@ -25,5 +25,8 @@ generates:
         Date: Date
         DateTime: string
         Upload: File
+        PositiveInt: number
+        URL: string
+        EmailAddress: string
       namingConvention:
         enumValues: keep
