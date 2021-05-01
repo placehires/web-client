@@ -12,9 +12,9 @@ module.exports = {
     lang: `en`
   },
   flags: {
-    DEV_SSR: false,
+    DEV_SSR: true,
     PRESERVE_WEBPACK_CACHE: true,
-    FAST_REFRESH: true
+    PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
