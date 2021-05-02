@@ -4,6 +4,9 @@ import { Link as GLink } from "gatsby";
 import React from "react";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
+import businessImage from "../../assets/businessChoose.png";
+import applicantImage from "../../assets/applicantChoose.png";
+
 
 interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
   redirectLink?: string;
@@ -28,7 +31,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../assets/businessChoose.png")}
+                  image={businessImage}
                   title="I am a business"
                 />
                 <Typography className={classes.text}> I am a business </Typography>
@@ -49,7 +52,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../assets/applicantChoose.png")}
+                  image={applicantImage}
                   title="I am a student"
                 />
                 <Typography className={classes.text}> I am a student </Typography>
