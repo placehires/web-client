@@ -1,7 +1,7 @@
 const path = require("path");
 const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
-exports.onCreateWebpackConfig = ({ actions }) => {
+exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
   actions.setWebpackConfig({
     resolve: {
       alias: {
@@ -10,7 +10,12 @@ exports.onCreateWebpackConfig = ({ actions }) => {
       fallback: {
         fs: false
       }
-    }
+    },
+    ...(stage === 'build-javascript' || stage === 'develop' && {
+      plugins: [
+        plugins.provide({ process: 'process/browser' })
+      ]
+    })
   });
 };
 
