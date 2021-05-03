@@ -34,13 +34,13 @@ jobs:
             fi
       - restore_cache:
           keys:
-            - v3-dependencies-{{ checksum "package-lock.json" }}
-            - v3-dependencies-
+            - v4-dependencies-{{ checksum "package-lock.json" }}
+            - v4-dependencies-
       - run:
           name: Installing dependencies
           command: npm install
       - save_cache:
-          key: v3-dependencies-{{ checksum "package-lock.json" }}
+          key: v4-dependencies-{{ checksum "package-lock.json" }}
           paths:
             - node_modules
       - run:
@@ -77,12 +77,12 @@ jobs:
           path: test-results
       - restore_cache:
           keys:
-            - v3-gatsby-cache-
+            - v4-gatsby-cache-
       - run:
           name: Building with Netlify settings
           command: npx netlify build
       - save_cache:
-          key: v3-gatsby-cache-{{ epoch }}
+          key: v4-gatsby-cache-{{ epoch }}
           paths:
             - .cache
       - run:
