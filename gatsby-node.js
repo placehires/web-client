@@ -11,11 +11,10 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
         fs: false
       }
     },
-    ...(stage === 'build-javascript' || stage === 'develop' && {
-      plugins: [
-        plugins.provide({ process: 'process/browser' })
-      ]
-    })
+    ...(stage === "build-javascript" ||
+      (stage === "develop" && {
+        plugins: [plugins.provide({ process: "process/browser" })]
+      }))
   });
 };
 

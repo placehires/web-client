@@ -2,11 +2,10 @@ import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@materi
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React from "react";
+import applicantImage from "../../assets/applicantChoose.png";
+import businessImage from "../../assets/businessChoose.png";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
-import businessImage from "../../assets/businessChoose.png";
-import applicantImage from "../../assets/applicantChoose.png";
-
 
 interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
   redirectLink?: string;
