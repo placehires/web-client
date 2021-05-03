@@ -16,17 +16,12 @@ const IMAGE_QUERY = graphql`
 
 const OurTeamPage = () => {
   const classes = useStyles();
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
   return (
     <>
       <PublicHeader />
-      <BackgroundImage
-        fluid={fluidImage}
-        loading="eager"
-        style={{ height: 400 }}
-        alt="Matchii Team"
-      >
+      <BackgroundImage image={image} loading="eager" style={{ height: 400 }} alt="Matchii Team">
         <Container maxWidth="lg">
           {/*<Typography className={classes.overlay}>Powered by People</Typography>*/}
         </Container>

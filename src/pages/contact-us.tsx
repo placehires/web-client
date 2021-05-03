@@ -37,7 +37,7 @@ const ContactUs = () => {
   const classes = useStyles();
   const userType = ((useLocation().state as any)?.userType || "") as "applicant" | "recruiter";
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const headerImage = imagesQueryResult.headerImage.childImageSharp.gatsbyImageData;
   const [contactInfo, setContactInfo] = useState({ userType });
 
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {

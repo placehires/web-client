@@ -2,21 +2,18 @@ import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Facebook, Instagram, LinkedIn } from "@material-ui/icons";
 import { graphql, Link, useStaticQuery } from "gatsby";
-import Img from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 
 const LOGO_QUERY = graphql`
-  query {
+  {
     logo: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
-        fixed(width: 35, height: 40, quality: 100) {
-          ...GatsbyImageSharpFixed_withWebp
-        }
+        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED)
       }
     }
-
     footer: file(relativePath: { eq: "footer.png" }) {
       ...fluidImage
     }
@@ -26,14 +23,14 @@ const LOGO_QUERY = graphql`
 const Footer: React.FC = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(LOGO_QUERY);
-  const logoFixed = imagesQuery.logo.childImageSharp.fixed;
-  const footer = imagesQuery.footer.childImageSharp.fluid;
+  const logoFixed = imagesQuery.logo.childImageSharp.gatsbyImageData;
+  const footer = imagesQuery.footer.childImageSharp.gatsbyImageData;
 
   return (
     <footer>
       <BackgroundImage
         fullHeight
-        fluid={footer}
+        image={footer}
         contentClassName={classes.wrapper}
         alt="Matchii Footer Purple Image"
       >
@@ -42,13 +39,7 @@ const Footer: React.FC = () => {
             <Grid item sm={7}>
               <Grid container>
                 <Grid item sm={10}>
-                  <Img
-                    fixed={logoFixed}
-                    loading="eager"
-                    fadeIn={false}
-                    className={classes.logo}
-                    alt=""
-                  />
+                  <GatsbyImage image={logoFixed} loading="eager" className={classes.logo} alt="" />
                   <Typography>A brighter tomorrow starts with you.</Typography>
                 </Grid>
               </Grid>

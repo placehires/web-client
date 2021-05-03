@@ -2,6 +2,8 @@ import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@materi
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link as GLink } from "gatsby";
 import React from "react";
+import applicantImage from "../../assets/applicantChoose.png";
+import businessImage from "../../assets/businessChoose.png";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 
@@ -28,7 +30,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../assets/businessChoose.png")}
+                  image={businessImage}
                   title="I am a business"
                 />
                 <Typography className={classes.text}> I am a business </Typography>
@@ -49,7 +51,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                 <CardMedia
                   component="img"
                   className={classes.media}
-                  image={require("../../assets/applicantChoose.png")}
+                  image={applicantImage}
                   title="I am a student"
                 />
                 <Typography className={classes.text}> I am a student </Typography>
