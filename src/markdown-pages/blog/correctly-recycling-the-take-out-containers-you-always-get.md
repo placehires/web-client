@@ -1,12 +1,11 @@
 ---
 templateKey: blog-post
-title: '"Correctly recycling the take-out containers you always get"'
+title: '"Can we recycle the black takeout container?"'
 author: Dylan Koordi
 date: 2021-05-05T16:00:14.433Z
 featuredPost: false
 featuredImage: /uploads/blackcontainer-1.jpg
-summary: "Well, it certainly doesn't go in the recycling bin if that is what you
-  thought... "
+summary: "Well, it does not end up in the recycling bin if that is what you thought... "
 ---
 #### Existing Problem
 
