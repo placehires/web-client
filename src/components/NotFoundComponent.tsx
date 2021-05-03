@@ -2,7 +2,7 @@ import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
-import GatsbyImage from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import Helmet from "react-helmet";
 
@@ -16,7 +16,7 @@ const IMAGE_QUERY = graphql`
 
 const NotFoundComponent: React.FC<RouteComponentProps> = () => {
   const classes = useStyles();
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
   return (
     <>
@@ -32,7 +32,7 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
           removed.
         </Typography>
         <div className={classes.img}>
-          <GatsbyImage fluid={fluidImage} loading="eager" />
+          <GatsbyImage image={fluidImage} loading="eager" alt="Not Found" />
         </div>
       </div>
     </>

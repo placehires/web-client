@@ -22,12 +22,12 @@ type SignUpPageProps = {
 
 const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
   const classes = useStyles({ business });
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
   const seoTitle = "Sign Up as " + (business ? "Business" : "Applicant");
   useAuthRedirect();
 
   return (
-    <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>
+    <AuthLayout image={image} seoTitle={seoTitle}>
       <Avatar className={classes.avatar}>
         <LockOutlinedIcon />
       </Avatar>

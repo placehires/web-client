@@ -15,7 +15,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ArrowForwardIos } from "@material-ui/icons";
 import classNames from "classnames";
 import { Link as GLink } from "gatsby";
-import { FluidObject } from "gatsby-image";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import Helmet from "react-helmet";
@@ -33,7 +33,7 @@ const RIGHT_LINK = PUBLIC_LINKS.slice(-1);
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
 type PublicHeaderProps = {
-  fluidImage?: FluidObject;
+  image?: IGatsbyImageData;
   backgroundHeight?: number;
   color?: string;
   children?: React.ReactNode;
@@ -44,7 +44,7 @@ type PublicHeaderProps = {
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
-  const withBackground = !!(props.fluidImage || props.pageTitleOnBackground);
+  const withBackground = !!(props.image || props.pageTitleOnBackground);
   const classes = useStyles({ ...props, open, withBackground });
 
   const mainHeaderSection = (
@@ -52,7 +52,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <Container maxWidth="lg" className={classes.container}>
         <Grid container justify="space-between" alignItems="center">
           <Grid item className={classes.title}>
-            <SiteTitle purple={!props.fluidImage && !props.pageTitleOnBackground} />
+            <SiteTitle purple={!props.image && !props.pageTitleOnBackground} />
           </Grid>
 
           <Grid item className={classes.leftLinks}>
@@ -138,10 +138,10 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       >
         {withBackground ? (
           <div className={classes.backgroundWrapper}>
-            {props.fluidImage ? (
+            {props.image ? (
               <BackgroundImage
                 alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
-                fluid={props.fluidImage}
+                image={props.image}
                 loading="eager"
                 contentClassName={classes.backgroundContent}
                 fullHeight

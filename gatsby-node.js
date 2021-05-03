@@ -1,11 +1,20 @@
 const path = require("path");
 const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
-exports.onCreateWebpackConfig = ({ actions }) => {
+exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
   actions.setWebpackConfig({
-    node: {
-      fs: "empty"
-    }
+    resolve: {
+      alias: {
+        path: require.resolve("path-browserify")
+      },
+      fallback: {
+        fs: false
+      }
+    },
+    ...(stage === "build-javascript" ||
+      (stage === "develop" && {
+        plugins: [plugins.provide({ process: "process/browser" })]
+      }))
   });
 };
 
@@ -37,7 +46,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     let pagePath = node.slug.replace(/-$/);
     const len = pagePath.length;
     if (pagePath[len - 1] !== "/") {
-      pagePath = pagePath + "/"
+      pagePath = pagePath + "/";
     }
     createPage({
       path: pagePath,

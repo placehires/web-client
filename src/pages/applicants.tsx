@@ -20,7 +20,7 @@ const VIDEO2_TITLE = "Find your dream job in seconds";
 
 const ForApplicants = () => {
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
-  const headerImage = imagesQueryResult.headerImage.childImageSharp.fluid;
+  const headerImage = imagesQueryResult.headerImage.childImageSharp.gatsbyImageData;
   const videoEventProps1 = useVideoAnalytics(VIDEO1_TITLE);
   const videoEventProps2 = useVideoAnalytics(VIDEO2_TITLE);
 

@@ -12,9 +12,9 @@ module.exports = {
     lang: `en`
   },
   flags: {
-    DEV_SSR: false,
+    DEV_SSR: true,
     PRESERVE_WEBPACK_CACHE: true,
-    FAST_REFRESH: true
+    PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -53,8 +53,9 @@ module.exports = {
       }
     },
     `gatsby-plugin-react-helmet`,
-    `gatsby-transformer-sharp`,
+    `gatsby-plugin-image`,
     `gatsby-plugin-sharp`,
+    `gatsby-transformer-sharp`,
     {
       resolve: `gatsby-plugin-typescript`,
       options: {
@@ -132,11 +133,18 @@ module.exports = {
         publicPath: "cms",
         htmlFavicon: "src/assets/logoCircle.png",
         customizeWebpackConfig: (config) => {
-          config.node = {
-            ...config.node,
-            fs: "empty",
-            child_process: "empty",
-            module: "empty"
+          config.resolve = {
+            ...config.resolve,
+            alias: {
+              ...config.resolve.alias,
+              path: require.resolve("path-browserify")
+            },
+            fallback: {
+              ...config.resolve.fallback,
+              fs: false,
+              child_process: false,
+              module: false
+            }
           };
         }
       }

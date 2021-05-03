@@ -1,7 +1,7 @@
 import { Button, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
-import { FluidObject } from "gatsby-image";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { FULL_SCREEN_WIDTH, LAYOUT_PADDING } from "../../constants/styles";
 import BackgroundImage from "../BackgroundImage";
@@ -28,7 +28,7 @@ const HalfHalfSection: React.FC<HalfHalfSectionProps> = ({
 };
 
 type HalfSectionProps = {
-  image: FluidObject;
+  image: IGatsbyImageData;
   subtitle: string;
   title: string | React.ReactNode;
   text?: string;
@@ -54,8 +54,9 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   return (
     <Grid item xs={12} md={6}>
       <BackgroundImage
-        fluid={image}
+        image={image}
         imgStyle={imageStyle}
+        alt=""
         className={classes.halfSectionImage}
         contentClassName={classes.halfSectionContent}
         style={{

@@ -1,6 +1,6 @@
 import { Container } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { FluidObject } from "gatsby-image";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";
@@ -18,7 +18,7 @@ type StyleProps = {
 
 type PublicLayoutProps = StyleProps & {
   children: React.ReactNode;
-  headerImage?: FluidObject;
+  headerImage?: IGatsbyImageData;
   headerContent?: React.ReactNode;
   headerColor?: string;
   headerPageTitle?: string;
@@ -46,7 +46,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
     <div className={classes.wrapper}>
       <SEO title={seoTitle} withoutSiteTitle={withoutSiteTitle} />
       <PublicHeader
-        fluidImage={headerImage}
+        image={headerImage}
         pageTitleOnBackground={headerPageTitle}
         color={headerColor}
         sticky={stickyHeader}
