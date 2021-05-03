@@ -133,11 +133,18 @@ module.exports = {
         publicPath: "cms",
         htmlFavicon: "src/assets/logoCircle.png",
         customizeWebpackConfig: (config) => {
-          config.node = {
-            ...config.node,
-            fs: "empty",
-            child_process: "empty",
-            module: "empty"
+          config.resolve = {
+            ...config.resolve,
+            alias: {
+              ...config.resolve.alias,
+              path: require.resolve("path-browserify")
+            },
+            fallback: {
+              ...config.resolve.fallback,
+              fs: false,
+              child_process: false,
+              module: false
+            }
           };
         }
       }
