@@ -9,12 +9,12 @@ const LOGO_QUERY = graphql`
   {
     logoWhite: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
-        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED)
+        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
       }
     }
     logoPurple: file(relativePath: { eq: "logoFillPurple.png" }) {
       childImageSharp {
-        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED)
+        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
       }
     }
   }
