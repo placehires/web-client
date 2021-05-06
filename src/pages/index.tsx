@@ -83,7 +83,7 @@ const IndexPage = () => {
                 A brighter tomorrow starts with&nbsp;you
               </Typography>
               <Typography className={classes.paragraph}>
-                And it starts with a better work culture that is embedded in
+                Smart recruiting service to enhance the work culture that is embedded in
                 the&nbsp;Matchii&nbsp;Experience.
               </Typography>
               <ExtendedButton
