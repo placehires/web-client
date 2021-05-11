@@ -33,17 +33,23 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
   if (signedIn) purple = false;
 
   return (
-    <GLink
-      to={signedIn ? PRIVATE_HOME : "/"}
-      className={classes.title}
-      aria-label="Matchii Home Link"
-    >
-      <GatsbyImage image={purple ? logoPurple : logoWhite} loading="eager" alt="" />
-    </GLink>
+    <div className={classes.wrapper}>
+      <GLink
+        to={signedIn ? PRIVATE_HOME : "/"}
+        className={classes.title}
+        aria-label="Matchii Home Link"
+      >
+        <GatsbyImage image={purple ? logoPurple : logoWhite} loading="eager" alt="" />
+      </GLink>
+    </div>
   );
 };
 
 const useStyles = makeStyles(() => ({
+  wrapper: {
+    display: "flex",
+    alignItems: "center"
+  },
   title: {
     textDecoration: "none",
     marginTop: -6,
