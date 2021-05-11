@@ -65,7 +65,6 @@
     "isomorphic-fetch": "^3.0.0",
     "lodash": "^4.17.21",
     "netlify-cms-app": "^2.14.48",
-    "netlify-cms-media-library-uploadcare": "^0.5.10",
     "omit-deep-lodash": "^1.1.5",
     "process": "^0.11.10",
     "react": "^17.0.2",
