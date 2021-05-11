@@ -78,7 +78,7 @@ const IndexPage = () => {
       headerContent={
         <Grid container className={classes.main}>
           <Container maxWidth="lg" className={classes.content}>
-            <Grid item sm={7} md={6} lg={6}>
+            <Grid item sm={7} md={5} lg={5}>
               <Typography variant="h3" component="h1">
                 A brighter tomorrow starts with&nbsp;you
               </Typography>
