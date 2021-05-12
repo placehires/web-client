@@ -2,6 +2,10 @@ const path = require("path");
 const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
 exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
+  const additionalPlugins = [plugins.provide({ Buffer: ["buffer", "Buffer"] })];
+  if (stage === "build-javascript" || stage === "develop") {
+    additionalPlugins.push(plugins.provide({ process: "process/browser" }));
+  }
   actions.setWebpackConfig({
     resolve: {
       alias: {
@@ -11,10 +15,7 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
         fs: false
       }
     },
-    ...(stage === "build-javascript" ||
-      (stage === "develop" && {
-        plugins: [plugins.provide({ process: "process/browser" })]
-      }))
+    plugins: additionalPlugins
   });
 };
 

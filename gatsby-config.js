@@ -132,7 +132,7 @@ module.exports = {
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
         htmlFavicon: "src/assets/logoCircle.png",
-        customizeWebpackConfig: (config, {stage, plugins}) => {
+        customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,
             alias: {
@@ -146,11 +146,10 @@ module.exports = {
               module: false
             }
           };
-          if (stage === "build-javascript" || stage === "develop" ) {
-            config.plugins.push(
-              plugins.provide({ process: "process/browser" })
-            )
+          if (stage === "build-javascript" || stage === "develop") {
+            config.plugins.push(plugins.provide({ process: "process/browser" }));
           }
+          config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
         }
       }
     },
