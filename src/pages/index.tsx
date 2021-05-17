@@ -1,13 +1,13 @@
-import { Container, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { graphql, Link, useStaticQuery } from "gatsby";
+import { Container,Grid,Typography } from "@material-ui/core";
+import { makeStyles,Theme } from "@material-ui/core/styles";
+import { graphql,useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import ExtendedButton from "../components/ExtendedButton";
-import HalfHalfSection from "../components/public/HalfHalfSection";
+import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
 import InfoSection from "../components/public/InfoSection";
-import { FULL_SCREEN_WIDTH, headerBottomBorder, noBackgroundWrapper } from "../constants/styles";
+import { FULL_SCREEN_WIDTH, GOLDEN_BACKGROUND, headerBottomBorder, noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
@@ -84,18 +84,18 @@ const IndexPage = () => {
               </Typography>
               <Typography className={classes.paragraph}>
                 Smart recruiting service to enhance the work culture that is embedded in
-                the&nbsp;Matchii&nbsp;Experience.
+                the&nbsp;Matchii&nbsp;Experience. Coming soon.
               </Typography>
               <ExtendedButton
-                component={Link}
-                to="covid-recovery-plans"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSct95NBo7RaPJphQQqRlFr__WkzCfQVJB8umkP-Yg9QJSJDug/viewform?usp=sf_link"
+                target="_blank"
                 variant="contained"
                 color="primary"
                 size="large"
                 className={classes.actionButton}
-                backgroundColor="#fdb03f"
+                backgroundColor={GOLDEN_BACKGROUND}
               >
-                Discover our covid recovery plans
+                Sign Up for launch
               </ExtendedButton>
             </Grid>
           </Container>
@@ -172,7 +172,7 @@ const IndexPage = () => {
           ))}
         </div>
       </div>
-      <HalfHalfSection
+      <HalfHalfImageSection
         leftSectionProps={{
           image: restaurantsImage,
           subtitle: "FOR RESTAURANTS",

@@ -25,10 +25,8 @@ export const PUBLIC_LINKS = [
     name: "Blog",
     to: "/blog"
   },
-  {
-    name: "Covid Recovery Plans",
-    to: "/covid-recovery-plans"
-  }
+  {name: "Social",
+  to: "/social"}
 ];
 
 export const APPLICANT_ROLE = "applicant";

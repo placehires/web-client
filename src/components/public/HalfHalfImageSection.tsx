@@ -11,7 +11,7 @@ type HalfHalfSectionProps = {
   rightSectionProps: HalfSectionProps;
 };
 
-const HalfHalfSection: React.FC<HalfHalfSectionProps> = ({
+const HalfHalfImageSection: React.FC<HalfHalfSectionProps> = ({
   leftSectionProps,
   rightSectionProps
 }) => {
@@ -131,4 +131,4 @@ const useStyles = makeStyles((theme: Theme) => ({
   }
 }));
 
-export default HalfHalfSection;
+export default HalfHalfImageSection;

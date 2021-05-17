@@ -13,6 +13,8 @@ export const APP_BACKGROUND = "#f3f2ef";
 
 export const BOX_BACKGROUND_COLOR = "#fff";
 
+export const GOLDEN_BACKGROUND = "#fdb03f"
+
 export const TEXT_CAPITALIZE = {
   textTransform: "capitalize" as const
 };
