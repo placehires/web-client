@@ -2,7 +2,7 @@ import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 import demo from "../assets/videos/restaurantsDemo.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
-import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
+import SignUpFormLink from "../components/public/SignUpFormLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -28,7 +28,6 @@ const ForRestaurants = () => {
       seoTitle="High Quality, Low Cost Applicants"
     >
       <InfoWithVideo
-        subHeader="MODERN DAY RECRUITMENT SIMPLIFIED"
         header="TIME SAVING AND COST EFFECTIVE SOLUTION"
         content={
           <>
@@ -48,7 +47,7 @@ const ForRestaurants = () => {
         }
         videos={[{ label: VIDEO1_TITLE, src: demo, eventProps: videoEventProps1 }]}
       />
-      <RecoveryPlansLink
+      <SignUpFormLink
         subtitle="TAKE THE FIRST STEP WITH MATCHII"
         title="To keep doing what you love"
         minHeight={375}

@@ -3,7 +3,7 @@ import React from "react";
 import demo1 from "../assets/videos/applicantDemo1.mp4";
 import demo2 from "../assets/videos/applicantDemo2.mp4";
 import InfoWithVideo from "../components/public/InfoWithVideo";
-import RecoveryPlansLink from "../components/public/RecoveryPlansLink";
+import SignUpFormLink from "../components/public/SignUpFormLink";
 import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -31,7 +31,6 @@ const ForApplicants = () => {
       seoTitle="Success and Ease with One Application"
     >
       <InfoWithVideo
-        subHeader="SAVE TIME WITH JUST ONE APPLICATION"
         header="INNOVATING TO PROVIDE A BETTER JOB HUNTING EXPERIENCE"
         content={
           <>
@@ -50,7 +49,7 @@ const ForApplicants = () => {
           { label: VIDEO2_TITLE, src: demo2, eventProps: videoEventProps2 }
         ]}
       />
-      <RecoveryPlansLink
+      <SignUpFormLink
         subtitle="LESS TIME ON APPLICATIONS"
         title="More time for you"
         minHeight={375}

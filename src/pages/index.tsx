@@ -1,22 +1,22 @@
-import { Container,Grid,Typography } from "@material-ui/core";
-import { makeStyles,Theme } from "@material-ui/core/styles";
-import { graphql,useStaticQuery } from "gatsby";
-import { GatsbyImage } from "gatsby-plugin-image";
+import { Container, Grid, Typography } from "@material-ui/core";
+import { makeStyles, Theme } from "@material-ui/core/styles";
+import { graphql, useStaticQuery } from "gatsby";
+import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import BackgroundImage from "../components/BackgroundImage";
+import handshakeIcon from "../assets/icons/handshake.png";
+import moneyIcon from "../assets/icons/money.png";
+import watchIcon from "../assets/icons/watch.png";
 import ExtendedButton from "../components/ExtendedButton";
 import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
+import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";
-import { FULL_SCREEN_WIDTH, GOLDEN_BACKGROUND, headerBottomBorder, noBackgroundWrapper } from "../constants/styles";
+import { signUpFormUrl } from "../constants/general";
+import { GOLDEN_BACKGROUND, noBackgroundWrapper, PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
   query {
     image1: file(relativePath: { eq: "home1.png" }) {
-      ...fluidImage
-    }
-
-    image2: file(relativePath: { eq: "home2.png" }) {
       ...fluidImage
     }
 
@@ -38,21 +38,18 @@ const IMAGE_QUERY = graphql`
   }
 `;
 
-const BoxContent: React.FC<any> = ({ number, header, content }) => {
+const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   const classes = useStyles();
 
   return (
     <Grid item xs={12} md={4}>
       <div className={classes.boxContentWrapper}>
-        <div className={classes.boxContentBackground} />
-        <Grid container wrap="nowrap" className={classes.boxContentBody}>
-          <Grid item className={classes.boxContentNumber}>
-            <Typography variant="h3">{number}</Typography>
-          </Grid>
-          <Grid>
-            <Typography variant="h3">{header}</Typography>
-            <Typography>{content}</Typography>
-          </Grid>
+        <Grid container direction="column" className={classes.boxContentBody}>
+          <img src={iconSrc} alt="" width={40} height={40} />
+          <Typography variant="h4" className={classes.boxContentHeader}>
+            {header}
+          </Typography>
+          <Typography className={classes.boxContentText}>{content}</Typography>
         </Grid>
       </div>
     </Grid>
@@ -63,7 +60,6 @@ const IndexPage = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQuery.image1.childImageSharp.gatsbyImageData;
-  const body2Image = imagesQuery.image2.childImageSharp.gatsbyImageData;
   const restaurantsImage = imagesQuery.restaurants.childImageSharp.gatsbyImageData;
   const applicantsImage = imagesQuery.applicants.childImageSharp.gatsbyImageData;
   const partnershipLogos = [
@@ -87,7 +83,7 @@ const IndexPage = () => {
                 the&nbsp;Matchii&nbsp;Experience. Coming soon.
               </Typography>
               <ExtendedButton
-                href="https://docs.google.com/forms/d/e/1FAIpQLSct95NBo7RaPJphQQqRlFr__WkzCfQVJB8umkP-Yg9QJSJDug/viewform?usp=sf_link"
+                href={signUpFormUrl}
                 target="_blank"
                 variant="contained"
                 color="primary"
@@ -102,68 +98,34 @@ const IndexPage = () => {
         </Grid>
       }
     >
-      <InfoSection subHeader="WHO WE ARE" header="The Matchii Experience">
-        Matchii is a selection tool platform aimed at building relations at the workplace between
-        employees and employers in the culinary industry. From a restaurant front, it is screening
-        and selecting possible candidates for junior jobs at restaurants, including back and front
-        house. From an applicant’s front, it is simply creating and filling an application.
-        Collectively, our unique matching algorithm tests all candidates in the platform
-        automatically that fundamentally benefits in terms of organization of application as well as
-        potentially mitigating the time taken per application.
-        <br />
-        <br />
-        <em>
-          Our first release will be in August 2021. Initially, Matchii will focus on junior
-          positions that will require between 0 to up to 3 years of experience and will aim to
-          position students and recent graduates. However, in later versions, we will be available
-          for all positions and restaurant experience levels.
-        </em>
-      </InfoSection>
-      <BackgroundImage
-        image={body2Image}
-        className={classes.body2Image}
-        loading="eager"
-        contentClassName={classes.body2ImageContent}
-        alt="Why Choose Matchii"
+      <HalfHalfInfoSection
+        header="The Matchii Experience"
+        content="Matchii is a selection tool platform catered towards building relations between employees and employers in the culinary and warehousing industry. Across a multitude of job roles, we wanted to streamline the job searching experience for the applicant, while ensuring that the quality of the service is not jeopardized for the recruiters."
       >
-        <Container component="div" maxWidth="lg">
-          <Typography variant="subtitle1">WHY CHOOSE US?</Typography>
-          <div className={classes.body2HeaderWrapper}>
-            <Typography
-              variant="h3"
-              component="h2"
-              display="inline"
-              className={classes.body2Header}
-            >
-              Benefits of Matchii Experience
-            </Typography>
-          </div>
-          <Grid container spacing={3}>
-            <BoxContent
-              number="01"
-              header="Time Saving"
-              content="Simply create your profile and let our algorithm match you to all available and relevant positions!"
-            />
-            <BoxContent
-              number="02"
-              header="Cost Saving"
-              content="A more advanced match implies lower time and money spent on selection processes"
-            />
-            <BoxContent
-              number="03"
-              header="Satisfying"
-              content="A match according to similarities in expectations for both parties creates a better work environment!"
-            />
-          </Grid>
-        </Container>
-      </BackgroundImage>
-      <div className={classes.partnershipWrapper}>
-        <Typography variant="subtitle1" align="center">
-          PARTNERSHIPS
-        </Typography>
-        <Typography variant="h3" component="h2" align="center">
-          Organizations that trust us
-        </Typography>
+        <div className={classes.experienceWrapper}>
+          <StaticImage src="../assets/home2.png" alt="" placeholder="blurred" height={300} />
+        </div>
+      </HalfHalfInfoSection>
+      <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>
+        <Grid container spacing={6}>
+          <BoxContent
+            iconSrc={watchIcon}
+            header="Time Saving"
+            content="Simply create your profile and let our algorithm match you to all available and relevant positions!"
+          />
+          <BoxContent
+            iconSrc={moneyIcon}
+            header="Cost Saving"
+            content="A more advanced match implies lower time and money spent on selection processes"
+          />
+          <BoxContent
+            iconSrc={handshakeIcon}
+            header="Unity"
+            content="A dream work culture that keeps your business functioning efficiently"
+          />
+        </Grid>
+      </InfoSection>
+      <InfoSection header=" Organizations that trust us">
         <div className={classes.logosWrapper}>
           {partnershipLogos.map((fluidImage, index) => (
             <div className={classes.partnershipLogo} key={index}>
@@ -171,7 +133,7 @@ const IndexPage = () => {
             </div>
           ))}
         </div>
-      </div>
+      </InfoSection>
       <HalfHalfImageSection
         leftSectionProps={{
           image: restaurantsImage,
@@ -221,48 +183,28 @@ const useStyles = makeStyles((theme: Theme) => ({
   actionButton: {
     whiteSpace: "nowrap"
   },
-  body1Wrapper: {
-    ...noBackgroundWrapper()
-  },
-  body1Header: headerBottomBorder(theme),
-  description: {
-    marginTop: theme.spacing(5)
-  },
-  body2Image: {
-    ...FULL_SCREEN_WIDTH,
-    minHeight: 500,
-    color: "#fff"
-  },
-  body2ImageContent: {
-    padding: theme.spacing(6, 0)
-  },
-  body2HeaderWrapper: {
-    marginBottom: theme.spacing(8),
-    [theme.breakpoints.down("md")]: {
-      marginBottom: theme.spacing(6)
+  experienceWrapper: {
+    display: "flex",
+    width: "100%",
+    justifyContent: "flex-end",
+    [theme.breakpoints.down("sm")]: {
+      justifyContent: "center"
     }
-  },
-  body2Header: {
-    ...headerBottomBorder(theme, { borderColor: "#fff" })
   },
   boxContentWrapper: {
-    position: "relative"
-  },
-  boxContentBackground: {
-    position: "absolute",
-    width: "100%",
-    height: "100%",
-    backgroundColor: "#fff",
-    opacity: 0.33
+    position: "relative",
+    backgroundColor: "#fff"
   },
   boxContentBody: {
-    padding: theme.spacing(4, 2),
-    [theme.breakpoints.up("lg")]: {
-      padding: theme.spacing(6, 2)
-    }
+    padding: theme.spacing(3, 2)
   },
-  boxContentNumber: {
-    marginRight: theme.spacing(2)
+  boxContentHeader: {
+    padding: theme.spacing(1, 0)
+  },
+  boxContentText: {
+    [theme.breakpoints.up("md")]: {
+      height: 72
+    }
   },
   partnershipWrapper: {
     ...noBackgroundWrapper(),

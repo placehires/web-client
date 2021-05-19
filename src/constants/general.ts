@@ -25,8 +25,7 @@ export const PUBLIC_LINKS = [
     name: "Blog",
     to: "/blog"
   },
-  {name: "Social",
-  to: "/social"}
+  { name: "Social", to: "/social" }
 ];
 
 export const APPLICANT_ROLE = "applicant";
@@ -127,3 +126,6 @@ export const APPLICANT_APPLICATION_STATUS_OPTIONS = [
 ];
 
 export const getProfileImageURL = (uid: string) => `users/${uid}/profile-image.jpg`;
+
+export const signUpFormUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSct95NBo7RaPJphQQqRlFr__WkzCfQVJB8umkP-Yg9QJSJDug/viewform?usp=sf_link";
