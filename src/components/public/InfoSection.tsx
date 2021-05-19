@@ -1,15 +1,15 @@
-import { Button, Typography } from "@material-ui/core";
+import { Button, Container, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Link } from "gatsby";
 import React from "react";
-import { headerBottomBorder, noBackgroundWrapper } from "../../constants/styles";
-import MiddleHeader from "./MiddleHeader";
+import { FULL_SCREEN_WIDTH, noBackgroundWrapper } from "../../constants/styles";
+import InfoHeader from "./InfoHeader";
 
-type InfoSectionProps = {
-  children: React.ReactNode;
+export type InfoSectionProps = {
   minHeight?: number;
-  subHeader?: string;
   header?: string | React.ReactNode;
+  content?: string;
+  children?: React.ReactNode;
   headerBorderWidth?: number;
   middleHeader?: boolean;
   buttons?: Array<{
@@ -17,62 +17,66 @@ type InfoSectionProps = {
     to?: string;
     externalLink?: "new-window" | "same-window";
   }>;
+  backgroundColor?: string;
 };
 
 const InfoSection: React.FC<InfoSectionProps> = ({
   children,
   minHeight,
-  subHeader,
   header,
   headerBorderWidth = 96,
   middleHeader,
-  buttons
+  buttons,
+  backgroundColor,
+  content
 }) => {
-  const classes = useStyles({ headerBorderWidth, header, minHeight });
+  const classes = useStyles({ headerBorderWidth, header, minHeight, backgroundColor });
+  const body = (
+    <>
+      {header && (
+        <InfoHeader header={header} headerBorderWidth={headerBorderWidth} center={middleHeader} />
+      )}
+      <div className={classes.body}>
+        {content && <Typography>{content.replace(/(\\n)/g, "\n")}</Typography>}
+        {children}
+        {buttons && (
+          <div className={classes.actionButton}>
+            {buttons.map(({ buttonText, to, externalLink }, index) => (
+              <Button
+                key={index}
+                {...(externalLink
+                  ? {
+                      component: "a",
+                      href: to,
+                      target: externalLink === "new-window" && "_blank"
+                    }
+                  : {
+                      component: Link,
+                      to
+                    })}
+                variant="contained"
+                color="primary"
+                size="large"
+              >
+                {buttonText}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
 
   return (
     <div className={classes.wrapper}>
-      {header &&
-        (middleHeader ? (
-          <MiddleHeader
-            subHeader={subHeader}
-            header={header}
-            headerBorderWidth={headerBorderWidth}
-          />
-        ) : (
-          <>
-            <Typography variant="subtitle1">{subHeader}</Typography>
-            <div>
-              <Typography variant="h3" component="h2" className={classes.header}>
-                {header}
-              </Typography>
-            </div>
-          </>
-        ))}
-      <Typography className={classes.content}>{children}</Typography>
-      {buttons && (
-        <div className={classes.actionButton}>
-          {buttons.map(({ buttonText, to, externalLink }, index) => (
-            <Button
-              key={index}
-              {...(externalLink
-                ? {
-                    component: "a",
-                    href: to,
-                    target: externalLink === "new-window" && "_blank"
-                  }
-                : {
-                    component: Link,
-                    to
-                  })}
-              variant="contained"
-              color="primary"
-              size="large"
-            >
-              {buttonText}
-            </Button>
-          ))}
-        </div>
+      {backgroundColor ? (
+        <>
+          <Container component="div" maxWidth="lg">
+            {body}
+          </Container>
+        </>
+      ) : (
+        body
       )}
     </div>
   );
@@ -80,13 +84,15 @@ const InfoSection: React.FC<InfoSectionProps> = ({
 
 const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
   wrapper: (props) => ({
-    ...noBackgroundWrapper(props.minHeight)
+    ...noBackgroundWrapper(props.minHeight),
+    ...(props.backgroundColor && {
+      ...FULL_SCREEN_WIDTH,
+      backgroundColor: props.backgroundColor
+    })
   }),
-  header: (props) => ({
-    ...headerBottomBorder(theme, { width: props.headerBorderWidth })
-  }),
-  content: (props) => ({
-    ...(props.header && { marginTop: theme.spacing(4) })
+  body: (props) => ({
+    ...(props.header && { marginTop: theme.spacing(4) }),
+    whiteSpace: "pre-line"
   }),
   actionButton: {
     marginTop: theme.spacing(4),

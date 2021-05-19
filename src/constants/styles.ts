@@ -13,7 +13,9 @@ export const APP_BACKGROUND = "#f3f2ef";
 
 export const BOX_BACKGROUND_COLOR = "#fff";
 
-export const GOLDEN_BACKGROUND = "#fdb03f"
+export const GOLDEN_BACKGROUND = "#fdb03f";
+
+export const PUBLIC_GREY_COLOR = "#F0F0EF";
 
 export const TEXT_CAPITALIZE = {
   textTransform: "capitalize" as const
@@ -24,13 +26,21 @@ export const FULL_SCREEN_WIDTH = {
   marginLeft: "calc(-50vw + 50%)"
 };
 
-export const MULTI_LINE_TRIM = (lines: number) => ({
+export const multiLineTrim = (lines: number) => ({
   display: "-webkit-box",
   "-webkit-line-clamp": lines,
   "-webkit-box-orient": "vertical",
   overflow: "hidden",
   textOverflow: "ellipsis"
 });
+
+export const addExtraLines = (lines: number) =>
+  ({
+    "&::after": {
+      content: `"${"\\a".repeat(lines + 1)}"`,
+      whiteSpace: "pre"
+    }
+  } as CSSProperties);
 
 const headerBottomBorderDefaultOptions = (theme: Theme) => ({
   borderColor: theme.palette.primary.main,

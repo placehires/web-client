@@ -1,16 +1,16 @@
 import { Button, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Link } from "gatsby";
 import React from "react";
+import { signUpFormUrl } from "../../constants/general";
 import { noBackgroundWrapper } from "../../constants/styles";
 
-type RecoveryPlansLinkProps = {
+type SignUpFormLinkProps = {
   minHeight?: number;
   subtitle: string;
   title: string;
 };
 
-const RecoveryPlansLink: React.FC<RecoveryPlansLinkProps> = ({ minHeight, subtitle, title }) => {
+const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ minHeight, subtitle, title }) => {
   const classes = useStyles({ minHeight });
 
   return (
@@ -19,20 +19,14 @@ const RecoveryPlansLink: React.FC<RecoveryPlansLinkProps> = ({ minHeight, subtit
       <Typography variant="h3" component="h2" display="inline" className={classes.header}>
         {title}
       </Typography>
-      <Button
-        component={Link}
-        to="/covid-recovery-plans"
-        size="large"
-        variant="contained"
-        color="primary"
-      >
-        Discover covid recovery plans
+      <Button href={signUpFormUrl} target="_blank" size="large" variant="contained" color="primary">
+        Sign up for launch
       </Button>
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<RecoveryPlansLinkProps>>((theme: Theme) => ({
+const useStyles = makeStyles<Theme, Partial<SignUpFormLinkProps>>((theme: Theme) => ({
   wrapper: (props) => ({
     ...noBackgroundWrapper(props.minHeight),
     alignItems: "center"
@@ -42,4 +36,4 @@ const useStyles = makeStyles<Theme, Partial<RecoveryPlansLinkProps>>((theme: The
   }
 }));
 
-export default RecoveryPlansLink;
+export default SignUpFormLink;
