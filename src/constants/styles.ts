@@ -76,9 +76,9 @@ export const headerBottomBorder = (
   };
 };
 
-export const noBackgroundWrapper = (minHeight = 500) => ({
+export const noBackgroundWrapper = (minHeight = 500, noPadding = false) => ({
   minHeight: minHeight,
-  padding: "32px 0",
+  padding: noPadding ? 0 : "40px 0",
   display: "flex",
   flexDirection: "column" as const,
   justifyContent: "center"

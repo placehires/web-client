@@ -19,7 +19,7 @@ const HalfHalfInfoSection: React.FC<HalfHalfInfoSectionProps> = (props) => {
   const classes = useStyles(props);
   const infoHalf = (
     <Grid item xs={12} md={6} container alignItems="center">
-      <InfoSection header={header} minHeight={0} content={content} />
+      <InfoSection header={header} minHeight={0} content={content} noPadding />
     </Grid>
   );
 

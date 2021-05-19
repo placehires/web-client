@@ -125,7 +125,7 @@ const IndexPage = () => {
           />
         </Grid>
       </InfoSection>
-      <InfoSection header=" Organizations that trust us">
+      <InfoSection header="How it works">
         <div className={classes.logosWrapper}>
           {partnershipLogos.map((fluidImage, index) => (
             <div className={classes.partnershipLogo} key={index}>
@@ -134,6 +134,16 @@ const IndexPage = () => {
           ))}
         </div>
       </InfoSection>
+      <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
+        <div className={classes.logosWrapper}>
+          {partnershipLogos.map((fluidImage, index) => (
+            <div className={classes.partnershipLogo} key={index}>
+              <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
+            </div>
+          ))}
+        </div>
+      </InfoSection>
+
       <HalfHalfImageSection
         leftSectionProps={{
           image: restaurantsImage,

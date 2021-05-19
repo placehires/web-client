@@ -18,6 +18,7 @@ export type InfoSectionProps = {
     externalLink?: "new-window" | "same-window";
   }>;
   backgroundColor?: string;
+  noPadding?: boolean;
 };
 
 const InfoSection: React.FC<InfoSectionProps> = ({
@@ -28,9 +29,10 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   middleHeader,
   buttons,
   backgroundColor,
-  content
+  content,
+  noPadding
 }) => {
-  const classes = useStyles({ headerBorderWidth, header, minHeight, backgroundColor });
+  const classes = useStyles({ headerBorderWidth, header, minHeight, backgroundColor, noPadding });
   const body = (
     <>
       {header && (
@@ -84,7 +86,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
 
 const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
   wrapper: (props) => ({
-    ...noBackgroundWrapper(props.minHeight),
+    ...noBackgroundWrapper(props.minHeight, props.noPadding),
     ...(props.backgroundColor && {
       ...FULL_SCREEN_WIDTH,
       backgroundColor: props.backgroundColor
