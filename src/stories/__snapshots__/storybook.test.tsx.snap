@@ -249,3 +249,182 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
   </div>
 </div>
 `;
+
+exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div
+    className="MuiGrid-root MuiGrid-container"
+  >
+    <div
+      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+    >
+      <div
+        className="makeStyles-wrapper makeStyles-wrapper"
+      >
+        <div>
+          <h2
+            className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+          >
+            I'm on the left
+          </h2>
+        </div>
+        <div
+          className="makeStyles-body makeStyles-body"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1"
+          >
+            ABUBU 
+ AHIHI
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+    >
+      <p>
+        Waaaa
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div
+    className="MuiGrid-root MuiGrid-container"
+  >
+    <div
+      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+    >
+      <p>
+        Waaaa
+      </p>
+    </div>
+    <div
+      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+    >
+      <div
+        className="makeStyles-wrapper makeStyles-wrapper"
+      >
+        <div>
+          <h2
+            className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+          >
+            I'm in the middle
+          </h2>
+        </div>
+        <div
+          className="makeStyles-body makeStyles-body"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1"
+          >
+            ABUBU
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
+<div>
+  <h2
+    className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3 MuiTypography-alignCenter"
+  >
+    I'm in the middle
+  </h2>
+</div>
+`;
+
+exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
+<div>
+  <h2
+    className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+  >
+    I'm on the left
+  </h2>
+</div>
+`;
+
+exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div>
+    <h2
+      className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+    >
+      I can have any children components
+    </h2>
+  </div>
+  <div
+    className="makeStyles-body makeStyles-body"
+  >
+    <h1
+      className="MuiTypography-root MuiTypography-h1"
+    >
+      I'm a big text component
+    </h1>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/InfoSection With Background 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div
+    className="MuiContainer-root MuiContainer-maxWidthLg"
+  >
+    <div>
+      <h2
+        className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+      >
+        With background
+      </h2>
+    </div>
+    <div
+      className="makeStyles-body makeStyles-body"
+    >
+      <p
+        className="MuiTypography-root MuiTypography-body1"
+      >
+        I can have a gray background that spans full width of screen
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div>
+    <h2
+      className="MuiTypography-root makeStyles-header makeStyles-header MuiTypography-h3"
+    >
+      I have text
+    </h2>
+  </div>
+  <div
+    className="makeStyles-body makeStyles-body"
+  >
+    <p
+      className="MuiTypography-root MuiTypography-body1"
+    >
+      Weeeeee 
+ I'm freeeee
+    </p>
+  </div>
+</div>
+`;

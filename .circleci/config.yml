@@ -50,12 +50,6 @@ jobs:
           name: Optimizing images
           command: npm run optimize
       - run:
-          name: Commiting and pushing changes (if any)
-          command: |
-            git config --global user.email "minh.hoang1297@gmail.com"
-            git config --global user.name "Hoang Nguyen"
-            (git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :
-      - run:
           name: Merging target branch into current branch
           command: |
             if [[ -n ${CIRCLE_PR_NUMBER} ]]
@@ -91,6 +85,12 @@ jobs:
       - run:
           name: Deploying to staging
           command: npx netlify deploy -p
+      - run:
+          name: Commiting and pushing changes (if any)
+          command: |
+            git config --global user.email "minh.hoang1297@gmail.com"
+            git config --global user.name "Hoang Nguyen"
+            (git commit -am "Lint and format [ci skip]" && git push --set-upstream origin ${CIRCLE_BRANCH}) || :
 #      - run:
 #          name: Send request to build staging preview app in netlify
 #          command: curl -X POST -d '{}' "${STAGING_BUILD_HOOK}?trigger_branch=${CIRCLE_BRANCH}&trigger_title=Triggered+by+CircleCI+workflow+${CIRCLE_WORKFLOW_ID}"
