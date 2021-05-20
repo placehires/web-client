@@ -22,6 +22,26 @@ collections:
   - name: "pages"
     label: "Pages"
     files:
+      - file: "src/markdown-pages/index.md"
+        label: "Landing Page"
+        name: "index"
+        fields:
+          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "index" }
+          - { name: "mastheadTitle", widget: "string" }
+          - { name: "mastheadContent", widget: "text" }
+          - { name: "experienceContent", widget: "text" }
+          - { name: "benefit1Title", widget: "string" }
+          - { name: "benefit1Content", widget: "text" }
+          - { name: "benefit2Title", widget: "string" }
+          - { name: "benefit2Content", widget: "text" }
+          - { name: "benefit3Title", widget: "string" }
+          - { name: "benefit3Content", widget: "text" }
+          - { name: "step1Title", widget: "string" }
+          - { name: "step1Content", widget: "text" }
+          - { name: "step2Title", widget: "string" }
+          - { name: "step2Content", widget: "text" }
+          - { name: "step3Title", widget: "string" }
+          - { name: "step3Content", widget: "text" }
       - file: "src/markdown-pages/privacy-policy.md"
         label: "Privacy Policy"
         name: "privacy-policy"

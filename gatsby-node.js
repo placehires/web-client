@@ -60,8 +60,21 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 };
 
 exports.onCreateNode = ({ node, getNodes }) => {
+  // Change image paths in markdown files to relative paths to cms static folder
   fmImagesToRelative(node, getNodes, {
     staticFolderName: "/static",
     exclude: ["path"]
   });
+  // Replace new line and non-breaking space characters for markdown files
+  if (node.internal.type === `MarkdownRemark` || node.internal.type === `Mdx`) {
+    const { frontmatter } = node;
+    if (frontmatter) {
+      Object.keys(frontmatter).forEach((key) => {
+        const value = frontmatter[key];
+        if (typeof value === "string") {
+          frontmatter[key] = value.replace(/&nbsp;/g, "\u00a0").replace(/\\n/g, "\u0085");
+        }
+      });
+    }
+  }
 };

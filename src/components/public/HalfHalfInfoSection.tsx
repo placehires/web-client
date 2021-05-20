@@ -1,5 +1,5 @@
 import { Grid } from "@material-ui/core";
-import { makeStyles,Theme } from "@material-ui/core/styles";
+import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
 import { noBackgroundWrapper } from "../../constants/styles";
 import InfoSection from "./InfoSection";
@@ -40,23 +40,23 @@ const hideMdUp = (theme: Theme) => ({
   [theme.breakpoints.up("md")]: {
     display: "none"
   }
-})
+});
 
 const useStyles = makeStyles<Theme, Partial<HalfHalfInfoSectionProps>>((theme: Theme) => ({
   wrapper: (props) => ({
     ...noBackgroundWrapper(props.minHeight)
   }),
-  leftInfoSide: props => ({
+  leftInfoSide: (props) => ({
     ...(props.infoSide !== "left" && hideMdUp(theme)),
     [theme.breakpoints.down("sm")]: {
       marginBottom: theme.spacing(4)
     }
   }),
-  rightInfoSide: props => ({
-  ...(props.infoSide !== "right" && hideMdUp(theme)),
-  [theme.breakpoints.down("sm")]: {
-    display: "none"
-  }
+  rightInfoSide: (props) => ({
+    ...(props.infoSide !== "right" && hideMdUp(theme)),
+    [theme.breakpoints.down("sm")]: {
+      display: "none"
+    }
   })
 }));
 
