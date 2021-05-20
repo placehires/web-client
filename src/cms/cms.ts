@@ -5,6 +5,7 @@ import withAppStyle from "./withAppStyle";
 
 const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
 const baseBranch = process.env.GATSBY_BASE_BRANCH;
+console.log(baseBranch)
 
 CMS.init({
   config: {
