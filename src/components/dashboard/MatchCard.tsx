@@ -44,10 +44,8 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [applyToJob, { loading: applyLoading }] = useSendApplicationMutation();
   const [removeApplication] = useRemoveApplicationMutation();
-  const [
-    updateApplicationStatus,
-    { loading: updateLoading }
-  ] = useUpdateApplicationStatusMutation();
+  const [updateApplicationStatus, { loading: updateLoading }] =
+    useUpdateApplicationStatusMutation();
   const avatarSRC = userRole === APPLICANT_ROLE ? company.avatarURL : applicant.avatarURL;
   const name =
     userRole === APPLICANT_ROLE

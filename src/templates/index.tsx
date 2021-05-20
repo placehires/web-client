@@ -18,30 +18,6 @@ import { signUpFormUrl } from "../constants/general";
 import { PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
-const IMAGE_QUERY = graphql`
-  query {
-    image1: file(relativePath: { eq: "home1.png" }) {
-      ...fluidImage
-    }
-
-    restaurants: file(relativePath: { eq: "restaurantsIntro.png" }) {
-      ...fluidImage
-    }
-
-    applicants: file(relativePath: { eq: "applicantsIntro.png" }) {
-      ...fluidImage
-    }
-
-    theHub: file(relativePath: { eq: "theHub.png" }) {
-      ...fluidImage
-    }
-
-    theBridge: file(relativePath: { eq: "theBridge.png" }) {
-      ...fluidImage
-    }
-  }
-`;
-
 const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   const classes = useStyles();
 

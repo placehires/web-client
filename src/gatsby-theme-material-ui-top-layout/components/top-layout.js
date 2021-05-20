@@ -1,10 +1,9 @@
-import "react-notifications-component/dist/theme.css";
-
+import { ApolloProvider } from "@apollo/client";
+import * as Sentry from "@sentry/gatsby";
 import ThemeTopLayout from "gatsby-theme-material-ui-top-layout/src/components/top-layout";
 import React from "react";
 import ReactNotification from "react-notifications-component";
-import * as Sentry from "@sentry/gatsby";
-import { ApolloProvider } from "@apollo/client";
+import "react-notifications-component/dist/theme.css";
 import client from "../../apollo/client";
 import MDXProviderWithComponents from "../../components/MDXProviderWithComponents";
 

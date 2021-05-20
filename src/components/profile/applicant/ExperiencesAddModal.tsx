@@ -8,12 +8,12 @@ import { updateCacheAfterAdd } from "../../../utils/utils";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
 
-const initialFormState = ({
+const initialFormState = {
   description: "",
   companyName: "",
   startDate: new Date(),
   endDate: new Date()
-} as unknown) as ExperiencesFormType;
+} as unknown as ExperiencesFormType;
 
 interface ExperiencesAddModalProps extends AuthInjectedProps {
   open: boolean;
