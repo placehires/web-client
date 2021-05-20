@@ -3,7 +3,6 @@ import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import { PRIVATE_HOME } from "../constants/general";
-import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 const LOGO_QUERY = graphql`
   {
@@ -45,7 +44,7 @@ const useStyles = makeStyles(() => ({
     alignItems: "center"
   },
   title: {
-    textDecoration: "none",
+    textDecoration: "none"
   }
 }));
 

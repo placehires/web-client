@@ -15,7 +15,7 @@ import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";
 import StaticStepper from "../components/public/StaticStepper";
 import { signUpFormUrl } from "../constants/general";
-import { GOLDEN_BACKGROUND, noBackgroundWrapper, PUBLIC_GREY_COLOR } from "../constants/styles";
+import { PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const IMAGE_QUERY = graphql`
@@ -42,6 +42,26 @@ const IMAGE_QUERY = graphql`
   }
 `;
 
+const howItWorksItems = [
+  {
+    img: profileStep,
+    title: "Questionnaire/Profile",
+    bodyText:
+      "Students and restaurant recruiters will first create their profile, which includes the questionnaire. This questionnaire will allow students to show off their strengths!"
+  },
+  {
+    img: matchingStep,
+    title: "Matching",
+    bodyText:
+      "Once students have finished creating their profile, they will automatically apply to all applicable job postings using our algorithm."
+  },
+  {
+    img: interviewStep,
+    title: "Job Interviews",
+    bodyText:
+      "Upon a successful match, the student will be able to review the description of the job as well as the role. From then, it will be a matter of scheduling that interview through our platform!"
+  }
+];
 const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   const classes = useStyles();
 
@@ -145,23 +165,9 @@ const IndexPage = () => {
           responsiveBreakpointOrWidth={760}
           verticalFullWidth
           numberLabelSpace={2}
-          items={[
-            <Step
-              img={profileStep}
-              title="Questionnaire/Profile"
-              bodyText="Students and restaurant recruiters will first create their profile, which includes the questionnaire. This questionnaire will allow students to show off their strengths!"
-            />,
-            <Step
-              img={matchingStep}
-              title="Matching"
-              bodyText="Once students have finished creating their profile, they will automatically apply to all applicable job postings using our algorithm."
-            />,
-            <Step
-              img={interviewStep}
-              title="Job Interviews"
-              bodyText="Upon a successful match, the student will be able to review the description of the job as well as the role. From then, it will be a matter of scheduling that interview through our platform!"
-            />
-          ]}
+          items={howItWorksItems.map(({ img, title, bodyText }, index) => (
+            <Step key={index} img={img} title={title} bodyText={bodyText} />
+          ))}
         />
       </InfoSection>
       <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
@@ -245,10 +251,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     [theme.breakpoints.up("md")]: {
       height: 72
     }
-  },
-  partnershipWrapper: {
-    ...noBackgroundWrapper(),
-    justifyContent: "normal"
   },
   logosWrapper: {
     display: "flex",
