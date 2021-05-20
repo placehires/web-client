@@ -1,5 +1,5 @@
 import { Grid } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles,Theme } from "@material-ui/core/styles";
 import React from "react";
 import { noBackgroundWrapper } from "../../constants/styles";
 import InfoSection from "./InfoSection";
@@ -15,10 +15,10 @@ export type HalfHalfInfoSectionProps = {
 };
 
 const HalfHalfInfoSection: React.FC<HalfHalfInfoSectionProps> = (props) => {
-  const { header, content, children, infoSide = "left" } = props;
-  const classes = useStyles(props);
-  const infoHalf = (
-    <Grid item xs={12} md={6} container alignItems="center">
+  const { header, content, children, infoSide = "left", minHeight } = props;
+  const classes = useStyles({ infoSide, minHeight });
+  const infoHalf = (side: "left" | "right") => (
+    <Grid item xs={12} md={6} container alignItems="center" className={classes[`${side}InfoSide`]}>
       <InfoSection header={header} minHeight={0} content={content} noPadding />
     </Grid>
   );
@@ -26,19 +26,37 @@ const HalfHalfInfoSection: React.FC<HalfHalfInfoSectionProps> = (props) => {
   return (
     <div className={classes.wrapper}>
       <Grid container>
-        {infoSide === "left" && infoHalf}
+        {infoHalf("left")}
         <Grid item xs={12} md={6} container alignItems="center">
           {children}
         </Grid>
-        {infoSide === "right" && infoHalf}
+        {infoHalf("right")}
       </Grid>
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, HalfHalfInfoSectionProps>((theme: Theme) => ({
+const hideMdUp = (theme: Theme) => ({
+  [theme.breakpoints.up("md")]: {
+    display: "none"
+  }
+})
+
+const useStyles = makeStyles<Theme, Partial<HalfHalfInfoSectionProps>>((theme: Theme) => ({
   wrapper: (props) => ({
     ...noBackgroundWrapper(props.minHeight)
+  }),
+  leftInfoSide: props => ({
+    ...(props.infoSide !== "left" && hideMdUp(theme)),
+    [theme.breakpoints.down("sm")]: {
+      marginBottom: theme.spacing(4)
+    }
+  }),
+  rightInfoSide: props => ({
+  ...(props.infoSide !== "right" && hideMdUp(theme)),
+  [theme.breakpoints.down("sm")]: {
+    display: "none"
+  }
   })
 }));
 

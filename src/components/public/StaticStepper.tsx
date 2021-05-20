@@ -117,7 +117,7 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
     border: `1px solid ${props.borderColor}`,
     width: numberDimensionLength,
     height: numberDimensionLength,
-    lineHeight: `${numberDimensionLength}px`,
+    lineHeight: `${numberDimensionLength - 3}px`,
     borderRadius: "50%",
     textAlign: "center",
     color: props.borderColor,
