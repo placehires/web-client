@@ -1,18 +1,9 @@
 import { makeStyles } from "@material-ui/core/styles";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
-import { GatsbyImage } from "gatsby-plugin-image";
+import { Link as GLink } from "gatsby";
+import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
+import { staticImageDefaultProps } from "../constants/gatsby";
 import { PRIVATE_HOME } from "../constants/general";
-
-const LOGO_QUERY = graphql`
-  {
-    logo: file(relativePath: { eq: "logoCircle.png" }) {
-      childImageSharp {
-        gatsbyImageData(width: 50, height: 50, quality: 100, layout: FIXED, placeholder: BLURRED)
-      }
-    }
-  }
-`;
 
 type SiteTitleProps = {
   signedIn?: boolean;
@@ -21,8 +12,6 @@ type SiteTitleProps = {
 
 const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false }) => {
   const classes = useStyles();
-  const queryResult = useStaticQuery(LOGO_QUERY);
-  const logo = queryResult.logo.childImageSharp.gatsbyImageData;
   if (signedIn) purple = false;
 
   return (
@@ -32,7 +21,14 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
         className={classes.title}
         aria-label="Matchii Home Link"
       >
-        <GatsbyImage image={logo} loading="eager" alt="" />
+        <StaticImage
+          src="../assets/logoCircle.png"
+          loading="eager"
+          alt=""
+          width={50}
+          height={50}
+          {...staticImageDefaultProps}
+        />
       </GLink>
     </div>
   );
