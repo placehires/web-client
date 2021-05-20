@@ -14,7 +14,6 @@ import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
 import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";
 import StaticStepper from "../components/public/StaticStepper";
-import { staticImageDefaultProps } from "../constants/gatsby";
 import { signUpFormUrl } from "../constants/general";
 import { PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
@@ -122,6 +121,7 @@ const IndexPage = () => {
               <ExtendedButton
                 href={signUpFormUrl}
                 target="_blank"
+                rel="noreferrer"
                 variant="contained"
                 color="primary"
                 size="large"
@@ -139,7 +139,7 @@ const IndexPage = () => {
         content="Matchii is a selection tool platform catered towards building relations between employees and employers in the culinary and warehousing industry. Across a multitude of job roles, we wanted to streamline the job searching experience for the applicant, while ensuring that the quality of the service is not jeopardized for the recruiters."
       >
         <div className={classes.experienceWrapper}>
-          <StaticImage src="../assets/home2.png" alt="" height={300} {...staticImageDefaultProps} />
+          <StaticImage src="../assets/home2.png" alt="" height={300} />
         </div>
       </HalfHalfInfoSection>
       <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>

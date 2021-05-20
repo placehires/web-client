@@ -19,7 +19,14 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ minHeight, subtitle, ti
       <Typography variant="h3" component="h2" display="inline" className={classes.header}>
         {title}
       </Typography>
-      <Button href={signUpFormUrl} target="_blank" size="large" variant="contained" color="primary">
+      <Button
+        href={signUpFormUrl}
+        target="_blank"
+        rel="noreferrer"
+        size="large"
+        variant="contained"
+        color="primary"
+      >
         Sign up for launch
       </Button>
     </div>
