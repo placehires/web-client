@@ -1,7 +1,6 @@
 version: 2.1
 
 backend:
-  branch: master
   squash_merges: true
   commit_messages:
     create: 'Create {{collection}} “{{slug}}”'

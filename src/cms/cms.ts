@@ -8,7 +8,8 @@ const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
 CMS.init({
   config: {
     backend: {
-      name: env === "production" ? "git-gateway" : "test-repo"
+      name: env === "production" ? "git-gateway" : "test-repo",
+      branch: env === "production" ? "master" : "develop"
     }
   } as any
 });
