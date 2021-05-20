@@ -1,4 +1,4 @@
-import { Grid } from "@material-ui/core";
+import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
@@ -43,21 +43,29 @@ const OurStory = () => {
             fluid={imagesQueryResult.seb.childImageSharp.gatsbyImageData}
             alt="Matchii CEO Sebastian Rosas Avatar"
             linkedInUsername="sebastian-gustavo-rosas"
+            title="CEO"
+            name="Sebastian Rosas"
           />
           <AvatarItem
             fluid={imagesQueryResult.dylan.childImageSharp.gatsbyImageData}
             alt="Matchii COO Dylan Koordi Avatar"
             linkedInUsername="dylan-koordi-950576137"
+            title="COO"
+            name="Dylan Koordi"
           />
           <AvatarItem
             fluid={imagesQueryResult.hoang.childImageSharp.gatsbyImageData}
             alt="Matchii CTO Hoang Nguyen Avatar"
             linkedInUsername="hoangbn"
+            title="CTO"
+            name="Hoang Nguyen"
           />
           <AvatarItem
             fluid={imagesQueryResult.mariana.childImageSharp.gatsbyImageData}
             alt="Matchii Designer Mariana Marquez Avatar"
             linkedInUsername="mariana-marquez-fransi-763780118"
+            title="UX/UI Designer"
+            name="Mariana Marquez"
           />
         </Grid>
         <InfoSection
@@ -97,13 +105,26 @@ const OurStory = () => {
   );
 };
 
-const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername }) => {
+const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }) => {
   const classes = useStyles();
 
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
-      <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/in/${linkedInUsername}/`}>
+      <a
+        className={classes.link}
+        target="_blank"
+        rel="noreferrer"
+        href={`https://www.linkedin.com/in/${linkedInUsername}/`}
+      >
         <GatsbyImage image={fluid} loading="eager" className={classes.avatar} alt={alt} />
+        <div className={classes.label}>
+          <Typography variant="h6" align="center" color="textSecondary">
+            {title}
+          </Typography>
+          <Typography variant="h6" align="center">
+            {name}
+          </Typography>
+        </div>
       </a>
     </Grid>
   );
@@ -135,7 +156,17 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   avatarWrapper: {},
   avatar: {
-    width: "100%"
+    width: "100%",
+    marginBottom: theme.spacing(0.5)
+  },
+  link: {
+    textDecoration: "none",
+    color: "inherit"
+  },
+  label: {
+    [theme.breakpoints.down("xs")]: {
+      display: "none"
+    }
   }
 }));
 

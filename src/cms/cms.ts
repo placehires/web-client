@@ -4,12 +4,13 @@ import MarkdownBodyPreview from "./preview-templates/MarkdownBodyPreview";
 import withAppStyle from "./withAppStyle";
 
 const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
+const baseBranch = process.env.GATSBY_BASE_BRANCH;
 
 CMS.init({
   config: {
     backend: {
       name: env === "production" ? "git-gateway" : "test-repo",
-      branch: env === "production" ? "master" : "develop"
+      branch: baseBranch || env === "production" ? "master" : "develop"
     }
   } as any
 });
