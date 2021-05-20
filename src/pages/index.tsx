@@ -6,10 +6,14 @@ import React from "react";
 import handshakeIcon from "../assets/icons/handshake.png";
 import moneyIcon from "../assets/icons/money.png";
 import watchIcon from "../assets/icons/watch.png";
+import interviewStep from "../assets/interviewStep.svg";
+import matchingStep from "../assets/matchingStep.svg";
+import profileStep from "../assets/profileStep.png";
 import ExtendedButton from "../components/ExtendedButton";
 import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
 import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";
+import StaticStepper from "../components/public/StaticStepper";
 import { signUpFormUrl } from "../constants/general";
 import { GOLDEN_BACKGROUND, noBackgroundWrapper, PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
@@ -56,6 +60,18 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   );
 };
 
+const Step: React.FC<any> = ({ img, title, bodyText }) => {
+  return (
+    <>
+      <img src={img} alt={title} height={150} />
+      <Typography variant="h4" gutterBottom>
+        {title}
+      </Typography>
+      <Typography align="center">{bodyText}</Typography>
+    </>
+  );
+};
+
 const IndexPage = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(IMAGE_QUERY);
@@ -80,7 +96,7 @@ const IndexPage = () => {
               </Typography>
               <Typography className={classes.paragraph}>
                 Smart recruiting service to enhance the work culture that is embedded in
-                the&nbsp;Matchii&nbsp;Experience. Coming soon.
+                the&nbsp;Matchii&nbsp;Experience. Coming&nbsp;soon.
               </Typography>
               <ExtendedButton
                 href={signUpFormUrl}
@@ -126,13 +142,28 @@ const IndexPage = () => {
         </Grid>
       </InfoSection>
       <InfoSection header="How it works">
-        <div className={classes.logosWrapper}>
-          {partnershipLogos.map((fluidImage, index) => (
-            <div className={classes.partnershipLogo} key={index}>
-              <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
-            </div>
-          ))}
-        </div>
+        <StaticStepper
+          responsiveBreakpointOrWidth={760}
+          verticalFullWidth
+          numberLabelSpace={2}
+          items={[
+            <Step
+              img={profileStep}
+              title="Questionnaire/Profile"
+              bodyText="Students and restaurant recruiters will first create their profile, which includes the questionnaire. This questionnaire will allow students to show off their strengths!"
+            />,
+            <Step
+              img={matchingStep}
+              title="Matching"
+              bodyText="Once students have finished creating their profile, they will automatically apply to all applicable job postings using our algorithm."
+            />,
+            <Step
+              img={interviewStep}
+              title="Job Interviews"
+              bodyText="Upon a successful match, the student will be able to review the description of the job as well as the role. From then, it will be a matter of scheduling that interview through our platform!"
+            />
+          ]}
+        />
       </InfoSection>
       <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
         <div className={classes.logosWrapper}>

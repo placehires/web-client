@@ -1,11 +1,13 @@
-import { Typography } from "@material-ui/core";
+import { Typography, useMediaQuery } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
 import classNames from "classnames";
 import React from "react";
 
 const defaultStyleOptions = {
   borderColor: "#757575",
-  numberLabelSpace: 0
+  numberLabelSpace: 0,
+  verticalFullWidth: false
 };
 
 const numberDimensionLength = 50;
@@ -15,10 +17,23 @@ type StepStyleProps = Partial<typeof defaultStyleOptions>;
 export interface StaticStepperProps extends StepStyleProps {
   items: React.ReactNode[];
   vertical?: boolean;
+  /**
+   * Breakpoint or screen width to switch from horizontal to vertical (from that breakpoint/width down)
+   */
+  responsiveBreakpointOrWidth?: Breakpoint | number;
 }
 
-const StaticStepper: React.FC<StaticStepperProps> = ({ items, vertical, ...styleProps }) => {
+const StaticStepper: React.FC<StaticStepperProps> = ({
+  items,
+  vertical,
+  responsiveBreakpointOrWidth,
+  ...styleProps
+}) => {
   const classes = useStyles(styleProps);
+  const smDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down(responsiveBreakpointOrWidth)
+  );
+  if (responsiveBreakpointOrWidth) vertical = smDown;
 
   return (
     <div
@@ -43,7 +58,7 @@ interface StepProps extends StepStyleProps {
 }
 
 const Step: React.FC<StepProps> = ({ stepNumber, children, vertical, ...styleProps }) => {
-  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
+  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps, vertical));
 
   return (
     <div className={classes.step}>
@@ -76,7 +91,6 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
     alignItems: "flex-start"
   },
   horizontalWrapper: {
-    padding: theme.spacing(3),
     "& $step": {
       flexDirection: "column",
       padding: theme.spacing(0, 1)
@@ -87,6 +101,7 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
   },
   verticalWrapper: {
     flexDirection: "column",
+    marginLeft: theme.spacing(2),
     "& $step": {
       width: "100%",
       padding: theme.spacing(2, 0)
@@ -133,17 +148,17 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
       top: "-50%"
     }
   },
-  labelInfo: (props) => ({
+  labelInfo: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center"
-  }),
+  },
   horizontalLabelInfo: (props) => ({
     marginTop: theme.spacing(props.numberLabelSpace)
   }),
   verticalLabelInfo: (props) => ({
-    marginLeft: theme.spacing(props.numberLabelSpace)
-    // flex: 1
+    margin: theme.spacing(0, props.numberLabelSpace),
+    flex: props.verticalFullWidth ? 1 : 0
   })
 }));
 

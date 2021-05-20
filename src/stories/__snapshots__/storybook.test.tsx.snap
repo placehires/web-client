@@ -428,3 +428,180 @@ exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
   </div>
 </div>
 `;
+
+exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-horizontalWrapper"
+>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      1
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      <SvgrURL />
+      <h4
+        className="MuiTypography-root MuiTypography-h4"
+      >
+        Questionnaire
+      </h4>
+      <p
+        className="MuiTypography-root MuiTypography-body1"
+      >
+        Students need
+      </p>
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      2
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      <SvgrURL />
+      <h4
+        className="MuiTypography-root MuiTypography-h4"
+      >
+        Recruit
+      </h4>
+      <p
+        className="MuiTypography-root MuiTypography-body1"
+      >
+        What is going on
+      </p>
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      3
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      <SvgrURL />
+      <h4
+        className="MuiTypography-root MuiTypography-h4"
+      >
+        Bee
+      </h4>
+      <p
+        className="MuiTypography-root MuiTypography-body1"
+      >
+        I'm a bee
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-horizontalWrapper"
+>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      1
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      I become vertical when screen size is &lt; 'sm'
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      2
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      Step 2
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-horizontalConnector MuiTypography-h4"
+    >
+      3
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-horizontalLabelInfo makeStyles-horizontalLabelInfo"
+    >
+      Step 3
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-verticalWrapper"
+>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-verticalConnector MuiTypography-h4"
+    >
+      1
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-verticalLabelInfo makeStyles-verticalLabelInfo"
+    >
+      Step 1
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-verticalConnector MuiTypography-h4"
+    >
+      2
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-verticalLabelInfo makeStyles-verticalLabelInfo"
+    >
+      Step 2
+    </div>
+  </div>
+  <div
+    className="makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector makeStyles-verticalConnector MuiTypography-h4"
+    >
+      3
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-verticalLabelInfo makeStyles-verticalLabelInfo"
+    >
+      Step 3
+    </div>
+  </div>
+</div>
+`;
