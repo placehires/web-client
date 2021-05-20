@@ -105,7 +105,6 @@ const IndexPage = () => {
                 color="primary"
                 size="large"
                 className={classes.actionButton}
-                backgroundColor={GOLDEN_BACKGROUND}
               >
                 Sign Up for launch
               </ExtendedButton>

@@ -7,14 +7,9 @@ import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 const LOGO_QUERY = graphql`
   {
-    logoWhite: file(relativePath: { eq: "logoFillWhite.png" }) {
+    logo: file(relativePath: { eq: "logoCircle.png" }) {
       childImageSharp {
-        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
-      }
-    }
-    logoPurple: file(relativePath: { eq: "logoFillPurple.png" }) {
-      childImageSharp {
-        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
+        gatsbyImageData(width: 50, height: 50, quality: 100, layout: FIXED, placeholder: BLURRED)
       }
     }
   }
@@ -28,8 +23,7 @@ type SiteTitleProps = {
 const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false }) => {
   const classes = useStyles();
   const queryResult = useStaticQuery(LOGO_QUERY);
-  const logoWhite = queryResult.logoWhite.childImageSharp.gatsbyImageData;
-  const logoPurple = queryResult.logoPurple.childImageSharp.gatsbyImageData;
+  const logo = queryResult.logo.childImageSharp.gatsbyImageData;
   if (signedIn) purple = false;
 
   return (
@@ -39,7 +33,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false 
         className={classes.title}
         aria-label="Matchii Home Link"
       >
-        <GatsbyImage image={purple ? logoPurple : logoWhite} loading="eager" alt="" />
+        <GatsbyImage image={logo} loading="eager" alt="" />
       </GLink>
     </div>
   );
@@ -52,10 +46,6 @@ const useStyles = makeStyles(() => ({
   },
   title: {
     textDecoration: "none",
-    marginTop: -6,
-    [theme.breakpoints.up("md")]: {
-      marginTop: -10
-    }
   }
 }));
 
