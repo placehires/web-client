@@ -1,4 +1,4 @@
-const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
+const env = process.env.GATSBY_ACTIVE_ENV || process.env.NODE_ENV;
 require("dotenv").config({
   path: `.env.${env}`
 });

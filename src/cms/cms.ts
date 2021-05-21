@@ -3,15 +3,14 @@ import BlogPostPreview from "./preview-templates/BlogPostPreview";
 import MarkdownBodyPreview from "./preview-templates/MarkdownBodyPreview";
 import withAppStyle from "./withAppStyle";
 
-const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
+const env = process.env.GATSBY_ACTIVE_ENV || process.env.NODE_ENV;
 const baseBranch = process.env.GATSBY_BASE_BRANCH;
-console.log(baseBranch)
 
 CMS.init({
   config: {
     backend: {
-      name: env === "production" ? "git-gateway" : "test-repo",
-      branch: baseBranch || env === "production" ? "master" : "develop"
+      name: env === "production" || env === "staging" ? "git-gateway" : "test-repo",
+      branch: baseBranch || (env === "production" ? "master" : "develop")
     }
   } as any
 });
