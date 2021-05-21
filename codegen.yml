@@ -13,7 +13,7 @@ generates:
       - add:
           content: '/* This file was generated based on "codegen.yml". Do not edit manually. */'
       - add:
-          content: '/* eslint-disable */'
+          content: "/* eslint-disable */"
       - typescript
       - typescript-operations
       - typescript-react-apollo

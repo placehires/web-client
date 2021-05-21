@@ -1,4 +1,5 @@
 import CMS from "netlify-cms-app";
+import { CmsConfig } from "netlify-cms-core";
 import BlogPostPreview from "./preview-templates/BlogPostPreview";
 import MarkdownBodyPreview from "./preview-templates/MarkdownBodyPreview";
 import withAppStyle from "./withAppStyle";
@@ -9,10 +10,11 @@ const baseBranch = process.env.GATSBY_BASE_BRANCH;
 CMS.init({
   config: {
     backend: {
-      name: env === "production" || env === "staging" ? "git-gateway" : "test-repo",
+      name: ["production", "staging"].includes(env) ? "git-gateway" : "test-repo",
       branch: baseBranch || (env === "production" ? "master" : "develop")
-    }
-  } as any
+    },
+    publish_mode: ["master", "develop"].includes(baseBranch) ? "editorial_workflow" : "simple"
+  } as CmsConfig
 });
 
 CMS.registerPreviewTemplate("privacy-policy", withAppStyle(MarkdownBodyPreview));

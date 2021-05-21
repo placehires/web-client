@@ -10,7 +10,7 @@
     "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-once-uploaded",
     "clean": "gatsby clean",
     "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml}\"",
     "generate": "graphql-codegen",
     "lint": "tsc --noEmit && eslint \"./src/**/*.{js,jsx,ts,tsx}\" --fix",
     "optimize": "node scripts/optimize-images.js",
