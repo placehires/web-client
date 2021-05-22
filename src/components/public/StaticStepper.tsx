@@ -9,7 +9,7 @@ import { mergeTwoConditionalStylesResponsively } from "../../utils/styles-utils"
 const defaultStyleOptions = {
   borderColor: "#757575",
   numberLabelSpace: 0,
-  verticalFullWidth: false,
+  verticalFullWidth: false
 };
 
 const numberDimensionLength = 50;
@@ -24,7 +24,7 @@ type StepStyleProps = Partial<typeof defaultStyleOptions> & {
    * By default the stepper is horizontal. If this is true, it will be vertical.
    * This does not matter if *responsiveBreakpointOrWidth* is set
    */
-  vertical?: boolean
+  vertical?: boolean;
 };
 
 export interface StaticStepperProps extends StepStyleProps {
@@ -32,7 +32,7 @@ export interface StaticStepperProps extends StepStyleProps {
 }
 
 const StaticStepper: React.FC<StaticStepperProps> = ({ items, ...styleProps }) => {
-  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
+  const classes = useStyles({ ...defaultStyleOptions, ...styleProps });
 
   return (
     <div className={classes.wrapper}>
@@ -51,7 +51,7 @@ interface StepProps extends StepStyleProps {
 }
 
 const Step: React.FC<StepProps> = ({ stepNumber, children, ...styleProps }) => {
-  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
+  const classes = useStyles({ ...defaultStyleOptions, ...styleProps });
 
   return (
     <div className={classes.step}>

@@ -43,6 +43,7 @@
     "gatsby": "^3.5.1",
     "gatsby-plugin-create-client-paths": "^3.5.0",
     "gatsby-plugin-image": "^1.5.0",
+    "gatsby-plugin-lodash": "^4.5.0",
     "gatsby-plugin-manifest": "^3.5.0",
     "gatsby-plugin-mdx": "^2.5.1",
     "gatsby-plugin-netlify": "^3.5.0",

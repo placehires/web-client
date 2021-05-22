@@ -133,6 +133,7 @@ module.exports = {
         ]
       }
     },
+    `gatsby-plugin-lodash`,
     {
       resolve: "gatsby-plugin-netlify-cms",
       options: {

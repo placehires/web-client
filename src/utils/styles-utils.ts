@@ -2,7 +2,9 @@ import { Theme } from "@material-ui/core/styles";
 import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
 import { Styles } from "@material-ui/styles/withStyles";
 import { StyleRules } from "@material-ui/styles/withStyles/withStyles";
-import { mergeWith } from "lodash";
+import { mergeAllWith } from "lodash/fp";
+
+// TODO: issue when rendering multiple components that have merged conditional styles
 
 /**
  * (Deep) Merges 2 Styles into one.
@@ -12,12 +14,10 @@ export const mergeStyles = <Props extends Record<string, unknown>>(
   ...mergeStyles: Styles<Theme, Props>[]
 ): Styles<Theme, Props> => {
   return (theme: Theme) =>
-    mergeWith(
-      {},
+    mergeAllWith(styleRulesMergeCustomizer, [
       getStyleRules(theme, baseStyle),
-      ...mergeStyles.map((style) => getStyleRules(theme, style)),
-      styleRulesMergeCustomizer
-    );
+      ...mergeStyles.map((style) => getStyleRules(theme, style))
+    ]);
 };
 
 /**
@@ -31,14 +31,12 @@ export const mergeStylesConditionally = <Props extends Record<string, unknown>>(
   ...conditionalStyles: ConditionalStyles<Theme, Props>[]
 ): Styles<Theme, Props> => {
   return (theme: Theme) =>
-    mergeWith(
-      {},
+    mergeAllWith(styleRulesMergeCustomizer, [
       getStyleRules(theme, commonStyle),
       ...conditionalStyles.map((conditionalStyle) =>
         transformStyleRuleConditionally(theme, conditionalStyle)
-      ),
-      styleRulesMergeCustomizer
-    );
+      )
+    ]);
 };
 
 /**
@@ -91,12 +89,10 @@ const getStyleRules = <P extends Record<string, unknown>>(
 const styleRulesMergeCustomizer = (objValue: unknown, srcValue: unknown) => {
   if (typeof objValue === "function" || typeof srcValue === "function") {
     return (props: unknown) =>
-      mergeWith(
-        {},
+      mergeAllWith(styleRulesMergeCustomizer, [
         typeof objValue === "function" ? objValue(props) : objValue,
-        typeof srcValue === "function" ? srcValue(props) : srcValue,
-        styleRulesMergeCustomizer
-      );
+        typeof srcValue === "function" ? srcValue(props) : srcValue
+      ]);
   }
 };
 

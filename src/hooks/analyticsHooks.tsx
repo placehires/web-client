@@ -1,4 +1,4 @@
-import throttle from "lodash/throttle";
+import { throttle } from "lodash";
 import { SyntheticEvent, useCallback, useMemo, useState } from "react";
 import { VIDEO_EVENT, VIDEO_PROGRESS_EVENTS } from "../constants/analytics";
 import { logVideoEvent } from "../utils/utils";
