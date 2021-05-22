@@ -138,3 +138,8 @@ export const formatDistanceToNowWithoutApproximation = (
 ) => {
   return formatDistanceToNow(...args).replace(/(about|over|almost|less than) /g, "");
 };
+
+export const logPassThrough = <P>(logItem: P) => {
+  console.log(logItem);
+  return logItem;
+};

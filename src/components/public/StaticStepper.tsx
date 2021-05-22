@@ -33,7 +33,6 @@ export interface StaticStepperProps extends StepStyleProps {
 
 const StaticStepper: React.FC<StaticStepperProps> = ({ items, ...styleProps }) => {
   const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
-  console.log(Object.assign(defaultStyleOptions, styleProps))
 
   return (
     <div className={classes.wrapper}>
@@ -53,7 +52,7 @@ interface StepProps extends StepStyleProps {
 
 const Step: React.FC<StepProps> = ({ stepNumber, children, ...styleProps }) => {
   const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
-  console.log(Object.assign(defaultStyleOptions, styleProps))
+
   return (
     <div className={classes.step}>
       <Typography

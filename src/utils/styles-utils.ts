@@ -1,7 +1,7 @@
 import { Theme } from "@material-ui/core/styles";
 import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
 import { Styles } from "@material-ui/styles/withStyles";
-import { StyleRules, StyleRulesCallback } from "@material-ui/styles/withStyles/withStyles";
+import { StyleRules } from "@material-ui/styles/withStyles/withStyles";
 import { mergeWith } from "lodash";
 
 /**
@@ -13,6 +13,7 @@ export const mergeStyles = <Props extends Record<string, unknown>>(
 ): Styles<Theme, Props> => {
   return (theme: Theme) =>
     mergeWith(
+      {},
       getStyleRules(theme, baseStyle),
       ...mergeStyles.map((style) => getStyleRules(theme, style)),
       styleRulesMergeCustomizer
@@ -31,6 +32,7 @@ export const mergeStylesConditionally = <Props extends Record<string, unknown>>(
 ): Styles<Theme, Props> => {
   return (theme: Theme) =>
     mergeWith(
+      {},
       getStyleRules(theme, commonStyle),
       ...conditionalStyles.map((conditionalStyle) =>
         transformStyleRuleConditionally(theme, conditionalStyle)
@@ -90,6 +92,7 @@ const styleRulesMergeCustomizer = (objValue: unknown, srcValue: unknown) => {
   if (typeof objValue === "function" || typeof srcValue === "function") {
     return (props: unknown) =>
       mergeWith(
+        {},
         typeof objValue === "function" ? objValue(props) : objValue,
         typeof srcValue === "function" ? srcValue(props) : srcValue,
         styleRulesMergeCustomizer

@@ -1,6 +1,5 @@
 import CssBaseline from "@material-ui/core/CssBaseline";
-import { ThemeProvider } from "@material-ui/core/styles";
-import { StylesProvider } from "@material-ui/styles";
+import { createGenerateClassName, StylesProvider, ThemeProvider } from "@material-ui/core/styles";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
@@ -17,7 +16,8 @@ window.___navigate = (pathname) => {
 };
 
 // inject theme, adjust generateClassName to always generate same className for snapshot testing
-const generateClassName = (rule, styleSheet) => `${styleSheet.options.classNamePrefix}-${rule.key}`;
+// const generateClassName = (rule, styleSheet) => `${styleSheet.options.classNamePrefix}-${rule.key}`;
+const generateClassName = createGenerateClassName();
 
 const StylesDecorator = (storyFn) => (
   <StylesProvider injectFirst generateClassName={generateClassName}>

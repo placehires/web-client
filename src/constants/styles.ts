@@ -1,5 +1,5 @@
 import { Theme } from "@material-ui/core/styles";
-import { CSSProperties } from "@material-ui/styles/withStyles/withStyles";
+import { CSSProperties } from "@material-ui/core/styles/withStyles";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
