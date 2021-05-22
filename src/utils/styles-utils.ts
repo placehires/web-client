@@ -101,7 +101,7 @@ const transformStyleRuleConditionally = <Props extends Record<string, unknown>>(
   const styleRules = getStyleRules(theme, styles);
   const transformedStyleRules = {} as StyleRules<Props>;
   Object.keys(styleRules).forEach((key) => {
-    let originalRule = styleRules[key];
+    const originalRule = styleRules[key];
     transformedStyleRules[key] = (props: Props) => {
       let rule = originalRule;
       if (typeof rule === "function") rule = rule(props);
