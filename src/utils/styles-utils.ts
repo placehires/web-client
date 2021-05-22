@@ -4,8 +4,6 @@ import { Styles } from "@material-ui/styles/withStyles";
 import { StyleRules } from "@material-ui/styles/withStyles/withStyles";
 import { mergeAllWith } from "lodash/fp";
 
-// TODO: issue when rendering multiple components that have merged conditional styles
-
 /**
  * (Deep) Merges 2 Styles into one.
  */
@@ -103,8 +101,9 @@ const transformStyleRuleConditionally = <Props extends Record<string, unknown>>(
   const styleRules = getStyleRules(theme, styles);
   const transformedStyleRules = {} as StyleRules<Props>;
   Object.keys(styleRules).forEach((key) => {
-    let rule = styleRules[key];
+    let originalRule = styleRules[key];
     transformedStyleRules[key] = (props: Props) => {
+      let rule = originalRule;
       if (typeof rule === "function") rule = rule(props);
       if (mediaQueryGenerator) {
         const mediaQuery = mediaQueryGenerator(theme, props);
@@ -128,14 +127,14 @@ const addQueryGenerator = <
   conditionalStylesWithoutMediaQuery: Omit<ConditionalStyles<Theme, Props>, "mediaQueryGenerator">,
   propNameForBreakpoint: K,
   upOrDown: "up" | "down"
-) => {
+): ConditionalStyles<Theme, Props> => {
   return {
-    styles: conditionalStylesWithoutMediaQuery.styles,
+    ...conditionalStylesWithoutMediaQuery,
     condition: (props) => {
       // Do not use conditional style if breakpoint is xs or 0 or below
       const breakpoint = props[propNameForBreakpoint];
       if ((breakpoint <= 0 || breakpoint === "xs") && upOrDown === "down") return false;
-      return props[propNameForBreakpoint] || conditionalStylesWithoutMediaQuery.condition(props);
+      return !!props[propNameForBreakpoint] || conditionalStylesWithoutMediaQuery.condition(props);
     },
     mediaQueryGenerator: (theme, props) => {
       let breakpointWidth = props[propNameForBreakpoint] as Breakpoint | number;
@@ -146,5 +145,5 @@ const addQueryGenerator = <
       if (breakpointWidth <= 0) return null;
       return theme.breakpoints[upOrDown](breakpointWidth);
     }
-  } as ConditionalStyles<Theme, Props>;
+  };
 };
