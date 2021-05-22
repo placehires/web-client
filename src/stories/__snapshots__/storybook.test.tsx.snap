@@ -654,3 +654,52 @@ exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
   </div>
 </div>
 `;
+
+exports[`Storyshots Public Components/StaticStepper Vertical Full Width 1`] = `
+<div
+  className="makeStyles-wrapper makeStyles-wrapper"
+>
+  <div
+    className="makeStyles-step makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber MuiTypography-h4"
+    >
+      1
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-labelInfo"
+    >
+      Sooooo
+    </div>
+  </div>
+  <div
+    className="makeStyles-step makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector MuiTypography-h4"
+    >
+      2
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-labelInfo"
+    >
+      Muchhhh
+    </div>
+  </div>
+  <div
+    className="makeStyles-step makeStyles-step"
+  >
+    <span
+      className="MuiTypography-root makeStyles-labelNumber makeStyles-labelNumber makeStyles-withConnector makeStyles-withConnector MuiTypography-h4"
+    >
+      3
+    </span>
+    <div
+      className="makeStyles-labelInfo makeStyles-labelInfo"
+    >
+      Spaceeee
+    </div>
+  </div>
+</div>
+`;

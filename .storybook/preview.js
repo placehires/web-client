@@ -1,5 +1,5 @@
 import CssBaseline from "@material-ui/core/CssBaseline";
-import { MuiThemeProvider } from "@material-ui/core/styles";
+import { ThemeProvider } from "@material-ui/core/styles";
 import { StylesProvider } from "@material-ui/styles";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
@@ -22,7 +22,7 @@ const generateClassName = (rule, styleSheet) => `${styleSheet.options.classNameP
 const StylesDecorator = (storyFn) => (
   <StylesProvider injectFirst generateClassName={generateClassName}>
     <CssBaseline />
-    <MuiThemeProvider theme={theme}>{storyFn()}</MuiThemeProvider>
+    <ThemeProvider theme={theme}>{storyFn()}</ThemeProvider>
   </StylesProvider>
 );
 

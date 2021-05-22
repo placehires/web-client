@@ -1,49 +1,44 @@
-import { Typography, useMediaQuery } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
+import { Styles } from "@material-ui/styles/withStyles";
 import classNames from "classnames";
 import React from "react";
+import { mergeTwoConditionalStylesResponsively } from "../../utils/styles-utils";
 
 const defaultStyleOptions = {
   borderColor: "#757575",
   numberLabelSpace: 0,
-  verticalFullWidth: false
+  verticalFullWidth: false,
 };
 
 const numberDimensionLength = 50;
 
-type StepStyleProps = Partial<typeof defaultStyleOptions>;
+type StepStyleProps = Partial<typeof defaultStyleOptions> & {
+  /**
+   * Breakpoint or screen width to switch from horizontal to vertical
+   * (from that breakpoint/width down)
+   */
+  responsiveBreakpointOrWidth?: Breakpoint | number;
+  /**
+   * By default the stepper is horizontal. If this is true, it will be vertical.
+   * This does not matter if *responsiveBreakpointOrWidth* is set
+   */
+  vertical?: boolean
+};
 
 export interface StaticStepperProps extends StepStyleProps {
   items: React.ReactNode[];
-  vertical?: boolean;
-  /**
-   * Breakpoint or screen width to switch from horizontal to vertical (from that breakpoint/width down)
-   */
-  responsiveBreakpointOrWidth?: Breakpoint | number;
 }
 
-const StaticStepper: React.FC<StaticStepperProps> = ({
-  items,
-  vertical,
-  responsiveBreakpointOrWidth,
-  ...styleProps
-}) => {
-  const classes = useStyles(styleProps);
-  const smDown = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down(responsiveBreakpointOrWidth)
-  );
-  if (responsiveBreakpointOrWidth) vertical = smDown;
+const StaticStepper: React.FC<StaticStepperProps> = ({ items, ...styleProps }) => {
+  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
+  console.log(Object.assign(defaultStyleOptions, styleProps))
 
   return (
-    <div
-      className={classNames(classes.wrapper, {
-        [classes.verticalWrapper]: vertical,
-        [classes.horizontalWrapper]: !vertical
-      })}
-    >
+    <div className={classes.wrapper}>
       {items.map((item, index) => (
-        <Step key={index} stepNumber={index + 1} {...styleProps} vertical={vertical}>
+        <Step key={index} stepNumber={index + 1} {...styleProps}>
           {item}
         </Step>
       ))}
@@ -54,58 +49,31 @@ const StaticStepper: React.FC<StaticStepperProps> = ({
 interface StepProps extends StepStyleProps {
   stepNumber: number;
   children: React.ReactNode;
-  vertical?: boolean;
 }
 
-const Step: React.FC<StepProps> = ({ stepNumber, children, vertical, ...styleProps }) => {
-  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps, vertical));
-
+const Step: React.FC<StepProps> = ({ stepNumber, children, ...styleProps }) => {
+  const classes = useStyles(Object.assign(defaultStyleOptions, styleProps));
+  console.log(Object.assign(defaultStyleOptions, styleProps))
   return (
     <div className={classes.step}>
       <Typography
         variant="h4"
         component="span"
         className={classNames(classes.labelNumber, {
-          [classes.withConnector]: stepNumber !== 1,
-          [classes.verticalConnector]: vertical,
-          [classes.horizontalConnector]: !vertical
+          [classes.withConnector]: stepNumber !== 1
         })}
       >
         {stepNumber}
       </Typography>
-      <div
-        className={classNames(classes.labelInfo, {
-          [classes.verticalLabelInfo]: vertical,
-          [classes.horizontalLabelInfo]: !vertical
-        })}
-      >
-        {children}
-      </div>
+      <div className={classNames(classes.labelInfo)}>{children}</div>
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
+const commonStyles: Styles<Theme, StepStyleProps> = {
   wrapper: {
     display: "flex",
     alignItems: "flex-start"
-  },
-  horizontalWrapper: {
-    "& $step": {
-      flexDirection: "column",
-      padding: theme.spacing(0, 1)
-    },
-    "& $labelNumber": {
-      margin: "0 auto 8px auto"
-    }
-  },
-  verticalWrapper: {
-    flexDirection: "column",
-    marginLeft: theme.spacing(2),
-    "& $step": {
-      width: "100%",
-      padding: theme.spacing(2, 0)
-    }
   },
   step: {
     flex: 1,
@@ -132,7 +100,19 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
       zIndex: -1
     }
   }),
-  horizontalConnector: {
+  labelInfo: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  }
+};
+
+const horizontalStyles: Styles<Theme, StepStyleProps> = (theme) => ({
+  step: {
+    flexDirection: "column",
+    padding: theme.spacing(0, 1)
+  },
+  withConnector: {
     "&::after": {
       width: "100%",
       height: 1,
@@ -140,7 +120,24 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
       left: "-50%"
     }
   },
-  verticalConnector: {
+  labelNumber: {
+    margin: "0 auto 8px auto"
+  },
+  labelInfo: (props) => ({
+    marginTop: theme.spacing(props.numberLabelSpace)
+  })
+});
+
+const verticalStyles: Styles<Theme, StepStyleProps> = (theme) => ({
+  wrapper: {
+    flexDirection: "column",
+    marginLeft: theme.spacing(2)
+  },
+  step: {
+    width: "100%",
+    padding: theme.spacing(2, 0)
+  },
+  withConnector: {
     "&::after": {
       width: 1,
       left: numberDimensionLength / 2,
@@ -148,18 +145,25 @@ const useStyles = makeStyles<Theme, StepStyleProps>((theme: Theme) => ({
       top: "-50%"
     }
   },
-  labelInfo: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  },
-  horizontalLabelInfo: (props) => ({
-    marginTop: theme.spacing(props.numberLabelSpace)
-  }),
-  verticalLabelInfo: (props) => ({
+  labelInfo: (props) => ({
     margin: theme.spacing(0, props.numberLabelSpace),
     flex: props.verticalFullWidth ? 1 : 0
   })
-}));
+});
+
+const merged = mergeTwoConditionalStylesResponsively(
+  commonStyles,
+  {
+    styles: verticalStyles,
+    condition: (props) => !!props.vertical
+  },
+  {
+    styles: horizontalStyles,
+    condition: (props) => !props.vertical
+  },
+  "responsiveBreakpointOrWidth"
+);
+
+const useStyles = makeStyles(merged);
 
 export default StaticStepper;

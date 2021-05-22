@@ -46,9 +46,18 @@ Vertical.args = {
   vertical: true
 };
 
+export const VerticalFullWidth = Template.bind({});
+VerticalFullWidth.args = {
+  items: ["Sooooo", "Muchhhh", "Spaceeee"],
+  borderColor: "blue",
+  numberLabelSpace: 1,
+  vertical: true,
+  verticalFullWidth: true
+};
+
 export const Responsive = Template.bind({});
 Responsive.args = {
-  items: ["I become vertical when screen size is < 'sm'", "Step 2", "Step 3"],
+  items: ["I become vertical ", "when screen size", " is < 'sm'"],
   borderColor: "purple",
   numberLabelSpace: 2,
   responsiveBreakpointOrWidth: "sm"

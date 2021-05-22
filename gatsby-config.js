@@ -12,6 +12,7 @@ module.exports = {
     lang: `en`
   },
   flags: {
+    DEV_SSR: false,
     PRESERVE_WEBPACK_CACHE: true,
     PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
