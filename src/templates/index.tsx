@@ -66,7 +66,9 @@ const HomePage: React.FC<any> = ({ data }) => {
         step3Title,
         step1Content,
         step2Content,
-        step3Content
+        step3Content,
+        forRestaurantsTitle,
+        forApplicantsTitle
       }
     },
     image1,
@@ -163,19 +165,14 @@ const HomePage: React.FC<any> = ({ data }) => {
         leftSectionProps={{
           image: restaurantsImage,
           subtitle: "FOR RESTAURANTS",
-          title: <>Quality talents that fit your&nbsp;work culture</>,
+          title: forRestaurantsTitle,
           buttonText: "For Restaurants",
           to: "/restaurants"
         }}
         rightSectionProps={{
           image: applicantsImage,
           subtitle: "FOR APPLICANTS",
-          title: (
-            <>
-              Fast and Easy <br />
-              Applications
-            </>
-          ),
+          title: forApplicantsTitle,
           buttonText: "For Applicants",
           to: "/applicants",
           imageStyle: { objectPosition: "center top" }
@@ -204,6 +201,8 @@ export const homePageQuery = graphql`
         step1Content
         step2Content
         step3Content
+        forRestaurantsTitle
+        forApplicantsTitle
       }
     }
 

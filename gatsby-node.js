@@ -72,7 +72,7 @@ exports.onCreateNode = ({ node, getNodes }) => {
       Object.keys(frontmatter).forEach((key) => {
         const value = frontmatter[key];
         if (typeof value === "string") {
-          frontmatter[key] = value.replace(/&nbsp;/g, "\u00a0").replace(/\\n/g, "\u0085");
+          frontmatter[key] = value.replace(/&nbsp;/g, "\u00a0").replace(/\\n/g, "\n");
         }
       });
     }

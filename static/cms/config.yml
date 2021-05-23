@@ -40,6 +40,8 @@ collections:
           - { label: "Step2 Content", name: "step2Content", widget: "text" }
           - { label: "Step3 Title", name: "step3Title", widget: "string" }
           - { label: "Step3 Content", name: "step3Content", widget: "text" }
+          - { label: "For Restaurants Title", name: "forRestaurantsTitle", widget: "text" }
+          - { label: "For Applicants Title", name: "forApplicantsTitle", widget: "text" }
       - file: "src/markdown-pages/privacy-policy.md"
         label: "Privacy Policy"
         name: "privacy-policy"

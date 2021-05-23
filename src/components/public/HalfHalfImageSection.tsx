@@ -51,6 +51,7 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   imageStyle
 }) => {
   const classes = useStyles();
+
   return (
     <Grid item xs={12} md={6}>
       <BackgroundImage
@@ -97,7 +98,8 @@ const HalfSection: React.FC<HalfSectionProps> = ({
 const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
     ...FULL_SCREEN_WIDTH,
-    backgroundColor: "rgb(44, 12, 84)"
+    backgroundColor: "rgb(44, 12, 84)",
+    whiteSpace: "pre-line"
   },
   container: {
     maxWidth: `calc(1128px + ${LAYOUT_PADDING}rem)`,

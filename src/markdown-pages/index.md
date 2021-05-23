@@ -27,4 +27,6 @@ step3Title: Job Interviews
 step3Content: Upon a successful match, the student will be able to review the
   description of the job as well as the role. From then, it will be a matter of
   scheduling that interview through our platform!
+forRestaurantsTitle: Quality talents that fit your&nbsp;work culture
+forApplicantsTitle: Fast and Easy \nApplications
 ---
