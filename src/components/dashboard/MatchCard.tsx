@@ -22,7 +22,7 @@ import {
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import { updateCacheAfterRemove } from "../../utils/utils";
+import { updateCacheAfterRemove } from "../../utils/graphql";
 import ExtendedButton from "../ExtendedButton";
 
 type MatchCardProps = {
@@ -76,7 +76,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
         },
         update: (cache) => {
           updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-            status: ApplicationStatus.UNDER_REVIEW
+            queryVariables: {
+              status: ApplicationStatus.UNDER_REVIEW
+            }
           });
         }
       });
@@ -92,7 +94,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
       },
       update: (cache) => {
         updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-          status: ApplicationStatus.UNDER_REVIEW
+          queryVariables: {
+            status: ApplicationStatus.UNDER_REVIEW
+          }
         });
       }
     });

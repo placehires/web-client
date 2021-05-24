@@ -13,7 +13,8 @@ import {
   useSendApplicationMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import { findLabel, updateCacheAfterRemove } from "../../utils/utils";
+import { updateCacheAfterRemove } from "../../utils/graphql";
+import { findLabel } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
 

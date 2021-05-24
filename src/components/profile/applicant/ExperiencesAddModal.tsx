@@ -4,7 +4,7 @@ import {
   useAddApplicantExperienceMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd } from "../../../utils/utils";
+import { updateCacheAfterAdd } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import ExperiencesForm, { ExperiencesFormType } from "./ExperiencesForm";
 
@@ -30,13 +30,10 @@ const ExperiencesAddModal: React.FC<ExperiencesAddModalProps> = ({ open, onClose
         experienceFields: experience
       },
       update: (cache, mutationResult) => {
-        updateCacheAfterAdd(
-          cache,
-          ApplicantDocument,
-          mutationResult.data.addApplicantExperience,
-          { id: user.uid },
-          "experience"
-        );
+        updateCacheAfterAdd(cache, ApplicantDocument, mutationResult.data.addApplicantExperience, {
+          queryVariables: { id: user.uid },
+          toUpdateListName: "experience"
+        });
       }
     }).then(() => {
       handleCancel();
