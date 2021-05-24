@@ -79,6 +79,7 @@ jobs:
           key: v6-gatsby-cache-{{ epoch }}
           paths:
             - .cache
+            - public
       - run:
           name: Uploading storybook to Chromatic and running visual tests
           command: npm run chromatic

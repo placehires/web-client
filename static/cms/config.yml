@@ -45,6 +45,17 @@ collections:
           - { label: "Step3 Content", name: "step3Content", widget: "text" }
           - { label: "For Restaurants Title", name: "forRestaurantsTitle", widget: "text" }
           - { label: "For Applicants Title", name: "forApplicantsTitle", widget: "text" }
+      - file: "src/markdown-pages/our-story.md"
+        label: "Our Story"
+        name: "our-story"
+        fields:
+          - label: "Info Sections"
+            name: "infoSections"
+            widget: "list"
+            summary: "{{fields.header}}"
+            fields:
+              - { label: "Header", name: "header", widget: "string" }
+              - { label: "Content", name: "content", widget: "text" }
       - file: "src/markdown-pages/restaurants.md"
         label: "For Restaurants"
         name: "restaurants"
@@ -107,17 +118,6 @@ collections:
               default: "terms-of-service"
             }
           - { label: "Body", name: "body", widget: "markdown" }
-      - file: "src/markdown-pages/our-story.md"
-        label: "Our Story"
-        name: "our-story"
-        fields:
-          - label: "Info Sections"
-            name: "infoSections"
-            widget: "list"
-            summary: "{{fields.header}}"
-            fields:
-              - { label: "Header", name: "header", widget: "string" }
-              - { label: "Content", name: "content", widget: "text" }
   - name: "blog"
     label: "Blog"
     folder: "src/markdown-pages/blog"
