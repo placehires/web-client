@@ -63,7 +63,7 @@ exports.onCreateNode = ({ node, getNodes }) => {
   // Change image paths in markdown files to relative paths to cms static folder
   fmImagesToRelative(node, getNodes, {
     staticFolderName: "/static",
-    exclude: ["path"]
+    include: ["featuredImage"]
   });
   // Replace new line and non-breaking space characters for markdown files
   if (node.internal.type === `MarkdownRemark` || node.internal.type === `Mdx`) {

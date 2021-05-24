@@ -9,7 +9,7 @@ import InfoHeader from "./InfoHeader";
 type InfoWithVideoProps = {
   header: string;
   headerBorderWidth?: number;
-  content: React.ReactNode;
+  content: string | React.ReactNode;
   videos: { src: string; label: string; eventProps: VideoEventProps }[];
 };
 
@@ -53,6 +53,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     paddingBottom: 0
   },
   content: {
+    whiteSpace: "pre-line",
     margin: theme.spacing(4, 0, 3)
   }
 }));

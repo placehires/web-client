@@ -29,7 +29,7 @@ const initialVideoState = {
   duration: 0
 };
 
-// hook that returns video event props that tracks the progress of video.
+/** Hook that returns video event props that tracks the progress of video. */
 export const useVideoAnalytics = (videoTitle: string) => {
   const [videoStats, setVideoStats] = useState(initialVideoState);
 

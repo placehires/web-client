@@ -24,7 +24,6 @@ export const isApolloErrorWithCode = (err: any, code: ErrorCode): err is ApolloE
  *  is nested inside query data
  * @param options.unshift Moves createdObject to the begging of the query result
  *  instead of the end
- *
  */
 export const updateCacheAfterAdd = (
   apolloCache: DataProxy,
@@ -71,7 +70,6 @@ export const updateCacheAfterAdd = (
  * @param options.queryVariables Query variables used on the query
  * @param options.toUpdateListName If the cache array we want to update
  *  is nested inside query data
- *
  */
 export const updateCacheAfterRemove = (
   apolloCache: DataProxy,

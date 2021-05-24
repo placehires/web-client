@@ -3,9 +3,6 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import handshakeIcon from "../assets/icons/handshake.png";
-import moneyIcon from "../assets/icons/money.png";
-import watchIcon from "../assets/icons/watch.png";
 import interviewStep from "../assets/interviewStep.svg";
 import matchingStep from "../assets/matchingStep.svg";
 import profileStep from "../assets/profileStep.png";
@@ -52,9 +49,13 @@ const HomePage: React.FC<any> = ({ data }) => {
   const {
     mdx: {
       frontmatter: {
+        seoTitle,
         mastheadTitle,
         mastheadContent,
         experienceContent,
+        benefit1Icon,
+        benefit2Icon,
+        benefit3Icon,
         benefit1Title,
         benefit1Content,
         benefit2Title,
@@ -103,7 +104,7 @@ const HomePage: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout
-      seoTitle="Modern Day Recruitment Done Right"
+      seoTitle={seoTitle}
       headerImage={headerImage}
       headerContent={
         <Grid container className={classes.main}>
@@ -136,9 +137,9 @@ const HomePage: React.FC<any> = ({ data }) => {
       </HalfHalfInfoSection>
       <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>
         <Grid container spacing={6}>
-          <BoxContent iconSrc={watchIcon} header={benefit1Title} content={benefit1Content} />
-          <BoxContent iconSrc={moneyIcon} header={benefit2Title} content={benefit2Content} />
-          <BoxContent iconSrc={handshakeIcon} header={benefit3Title} content={benefit3Content} />
+          <BoxContent iconSrc={benefit1Icon} header={benefit1Title} content={benefit1Content} />
+          <BoxContent iconSrc={benefit2Icon} header={benefit2Title} content={benefit2Content} />
+          <BoxContent iconSrc={benefit3Icon} header={benefit3Title} content={benefit3Content} />
         </Grid>
       </InfoSection>
       <InfoSection header="How it works">
@@ -186,13 +187,17 @@ export const homePageQuery = graphql`
   query HomePage($id: String!) {
     mdx(id: { eq: $id }) {
       frontmatter {
+        seoTitle
         mastheadTitle
         mastheadContent
         experienceContent
+        benefit1Icon
         benefit1Title
         benefit1Content
+        benefit2Icon
         benefit2Title
         benefit2Content
+        benefit3Icon
         benefit3Title
         benefit3Content
         step1Title
@@ -271,7 +276,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   boxContentText: {
     [theme.breakpoints.up("md")]: {
-      height: 72
+      minHeight: 72
     }
   },
   logosWrapper: {
