@@ -1,21 +1,25 @@
 ---
 templateKey: index
-mastheadTitle: A brighter tomorrow starts with&nbsp;you
+mastheadTitle: A brighter tomorrow starts with you
 mastheadContent: Smart recruiting service to enhance the work culture that is
-  embedded in the&nbsp;Matchii&nbsp;Experience. Coming&nbsp;soon.
-experienceContent: Matchii is a selection tool platform catered towards building
-  relations between employees and employers in the culinary. Across a multitude
-  of job roles, we want to streamline the job searching experience for the
-  applicant, while ensuring that the quality of the service is not jeopardized
-  for the recruiters.
+  embedded in the Matchii Experience! Coming Soon
+experienceContent: Matchii is a selection platform innovating the recruitment
+  process within the culinary industry. We aim to connect applicants and
+  employers with similar goals and expectations that will complement your team
+  and enhance performance. Find the talent that will share the passion for your
+  restaurant and be the restaurant that will be key in your career growth
 benefit1Title: Time Saving
-benefit1Content: Simply create your profile and let our algorithm match you to
-  all available and relevant positions!
-benefit2Title: Cost Saving
-benefit2Content: A more advanced match implies lower time and money spent on
-  selection processes.
-benefit3Title: Unity
-benefit3Content: A dream work culture that keeps your business functioning efficiently.
+benefit1Content: "Create a profile and fill the questionnaire, that will be your
+  application package, this will allow you to apply to multiple jobs without
+  having to do multiple resumes! "
+benefit2Title: Your Ideal Workplace
+benefit2Content: Find the workplace that will support you through this stage of
+  your career! Our algorithm allows us to match you with an employer whose goals
+  and need aligns with yours.
+benefit3Title: "Be more than a resume "
+benefit3Content: The Matchii Experience allows you to showcase more than just
+  your skillsets and experiences, it provides a more complete first impression
+  allowing recruiters to know more about you!
 step1Title: Questionnaire
 step1Content: "Tell us a little bit about yourself! Fill out our 15-20 minute
   questionnaire that will be a key determinant in where you will eventually
