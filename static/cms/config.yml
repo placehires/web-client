@@ -12,6 +12,9 @@ backend:
 media_folder: static/uploads
 public_folder: /uploads
 
+editor:
+  preview: false
+
 slug:
   encoding: "ascii"
   clean_accents: true
@@ -99,6 +102,8 @@ collections:
       - file: "src/markdown-pages/privacy-policy.md"
         label: "Privacy Policy"
         name: "privacy-policy"
+        editor:
+          preview: true
         fields:
           - {
               label: "Template Key",
@@ -110,6 +115,8 @@ collections:
       - file: "src/markdown-pages/terms-of-service.md"
         label: "Terms of Service"
         name: "terms-of-service"
+        editor:
+          preview: true
         fields:
           - {
               label: "Template Key",
@@ -123,6 +130,8 @@ collections:
     folder: "src/markdown-pages/blog"
     create: true
     slug: "{{title}}"
+    editor:
+      preview: true
     fields:
       - { label: "Template Key", name: "templateKey", widget: "hidden", default: "blog-post" }
       - { label: "Title", name: "title", widget: "string" }
