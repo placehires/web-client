@@ -1,5 +1,5 @@
 import { CssBaseline } from "@material-ui/core";
-import { jssPreset, StylesProvider, ThemeProvider } from "@material-ui/styles";
+import { jssPreset, StylesProvider, ThemeProvider } from "@material-ui/core/styles";
 import { create } from "jss";
 import { PreviewTemplateComponentProps } from "netlify-cms-core";
 import React, { ComponentType, useEffect, useRef, useState } from "react";
@@ -13,7 +13,7 @@ const withAppStyle = (WrappedComponent: ComponentType<PreviewTemplateComponentPr
     const [state, setState] = useState({
       ready: false
     } as any);
-    const ref = useRef(null) as any;
+    const ref = useRef(null);
 
     useEffect(() => {
       const ownerDocument = ref.current?.ownerDocument;

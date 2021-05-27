@@ -1,4 +1,4 @@
-const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
+const env = process.env.GATSBY_ACTIVE_ENV || process.env.NODE_ENV;
 require("dotenv").config({
   path: `.env.${env}`
 });
@@ -12,7 +12,7 @@ module.exports = {
     lang: `en`
   },
   flags: {
-    DEV_SSR: true,
+    DEV_SSR: false,
     PRESERVE_WEBPACK_CACHE: true,
     PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
@@ -54,7 +54,15 @@ module.exports = {
     },
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-image`,
-    `gatsby-plugin-sharp`,
+    {
+      resolve: `gatsby-plugin-sharp`,
+      options: {
+        defaults: {
+          placeholder: `blurred`,
+          quality: 100
+        }
+      }
+    },
     `gatsby-transformer-sharp`,
     {
       resolve: `gatsby-plugin-typescript`,
@@ -125,6 +133,7 @@ module.exports = {
         ]
       }
     },
+    `gatsby-plugin-lodash`,
     {
       resolve: "gatsby-plugin-netlify-cms",
       options: {
@@ -132,7 +141,7 @@ module.exports = {
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
         htmlFavicon: "src/assets/logoCircle.png",
-        customizeWebpackConfig: (config) => {
+        customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,
             alias: {
@@ -146,6 +155,10 @@ module.exports = {
               module: false
             }
           };
+          if (stage === "build-javascript" || stage === "develop") {
+            config.plugins.push(plugins.provide({ process: "process/browser" }));
+          }
+          config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
         }
       }
     },

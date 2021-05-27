@@ -4,7 +4,7 @@ import {
   useAddApplicantEducationMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd } from "../../../utils/utils";
+import { updateCacheAfterAdd } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
@@ -32,13 +32,10 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, us
         educationFields: education
       },
       update: (cache, mutationResult) => {
-        updateCacheAfterAdd(
-          cache,
-          ApplicantDocument,
-          mutationResult.data.addApplicantEducation,
-          { id: user.uid },
-          "education"
-        );
+        updateCacheAfterAdd(cache, ApplicantDocument, mutationResult.data.addApplicantEducation, {
+          queryVariables: { id: user.uid },
+          toUpdateListName: "education"
+        });
       }
     }).then(() => {
       onClose();

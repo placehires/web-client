@@ -1,5 +1,5 @@
 import { navigate } from "gatsby";
-import debounce from "lodash/debounce";
+import { debounce } from "lodash";
 import React from "react";
 import { ReactNotificationOptions, store } from "react-notifications-component";
 import client from "../apollo/client";

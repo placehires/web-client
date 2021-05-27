@@ -28,13 +28,13 @@ const SEO: React.FC<SEOProps> = ({ description, lang, meta, title, withoutSiteTi
 
   const metaTitle = title || site.siteMetadata.title;
   const metaDescription = description || site.siteMetadata.description;
-  const metaLang = lang || site.siteMetadata.title;
+  lang = lang || site.siteMetadata.lang;
   const titleTemplate = withoutSiteTitle ? "%s" : `%s | ${site.siteMetadata.title}`;
 
   return (
     <Helmet
       htmlAttributes={{
-        metaLang
+        lang
       }}
       title={metaTitle}
       titleTemplate={titleTemplate}
