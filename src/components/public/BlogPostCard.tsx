@@ -57,9 +57,12 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
 
 const useStyles = makeStyles((theme) => ({
   link: {
-    textDecoration: "none"
+    display: "block",
+    textDecoration: "none",
+    height: "100%"
   },
   card: {
+    height: "100%",
     "&:hover": {
       boxShadow: theme.shadows[8]
     }
