@@ -7,7 +7,7 @@ import { Link } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import readingTime from "reading-time";
-import { MULTI_LINE_TRIM } from "../../constants/styles";
+import { multiLineTrim } from "../../constants/styles";
 
 type BlogPostCardProps = {
   image: IGatsbyImageData;
@@ -73,10 +73,10 @@ const useStyles = makeStyles((theme) => ({
     whiteSpace: "nowrap"
   },
   title: {
-    ...MULTI_LINE_TRIM(2)
+    ...multiLineTrim(2)
   },
   summary: {
-    ...MULTI_LINE_TRIM(3)
+    ...multiLineTrim(3)
   },
   date: {
     marginLeft: theme.spacing(2)

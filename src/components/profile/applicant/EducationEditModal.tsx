@@ -6,7 +6,7 @@ import {
   useUpdateApplicantEducationMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterRemove } from "../../../utils/utils";
+import { updateCacheAfterRemove } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm from "./EducationForm";
 
@@ -51,7 +51,10 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
         id: _id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantDocument, _id, { id: user.uid }, "education");
+        updateCacheAfterRemove(cache, ApplicantDocument, _id, {
+          queryVariables: { id: user.uid },
+          toUpdateListName: "education"
+        });
       }
     }).then(onClose);
   };

@@ -22,7 +22,7 @@ import {
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
-import { updateCacheAfterRemove } from "../../utils/utils";
+import { updateCacheAfterRemove } from "../../utils/graphql";
 import ExtendedButton from "../ExtendedButton";
 
 type MatchCardProps = {
@@ -44,10 +44,8 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [applyToJob, { loading: applyLoading }] = useSendApplicationMutation();
   const [removeApplication] = useRemoveApplicationMutation();
-  const [
-    updateApplicationStatus,
-    { loading: updateLoading }
-  ] = useUpdateApplicationStatusMutation();
+  const [updateApplicationStatus, { loading: updateLoading }] =
+    useUpdateApplicationStatusMutation();
   const avatarSRC = userRole === APPLICANT_ROLE ? company.avatarURL : applicant.avatarURL;
   const name =
     userRole === APPLICANT_ROLE
@@ -78,7 +76,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
         },
         update: (cache) => {
           updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-            status: ApplicationStatus.UNDER_REVIEW
+            queryVariables: {
+              status: ApplicationStatus.UNDER_REVIEW
+            }
           });
         }
       });
@@ -94,7 +94,9 @@ const MatchCard: React.FC<MatchCardProps> = ({
       },
       update: (cache) => {
         updateCacheAfterRemove(cache, RecruiterApplicationsByStatusDocument, _id, {
-          status: ApplicationStatus.UNDER_REVIEW
+          queryVariables: {
+            status: ApplicationStatus.UNDER_REVIEW
+          }
         });
       }
     });

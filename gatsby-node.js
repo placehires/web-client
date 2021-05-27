@@ -2,6 +2,10 @@ const path = require("path");
 const { fmImagesToRelative } = require("gatsby-remark-relative-images");
 
 exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
+  const additionalPlugins = [plugins.provide({ Buffer: ["buffer", "Buffer"] })];
+  if (stage === "build-javascript" || stage === "develop") {
+    additionalPlugins.push(plugins.provide({ process: "process/browser" }));
+  }
   actions.setWebpackConfig({
     resolve: {
       alias: {
@@ -11,10 +15,7 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
         fs: false
       }
     },
-    ...(stage === "build-javascript" ||
-      (stage === "develop" && {
-        plugins: [plugins.provide({ process: "process/browser" })]
-      }))
+    plugins: additionalPlugins
   });
 };
 
@@ -59,8 +60,21 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 };
 
 exports.onCreateNode = ({ node, getNodes }) => {
+  // Change image paths in markdown files to relative paths to cms static folder
   fmImagesToRelative(node, getNodes, {
     staticFolderName: "/static",
-    exclude: ["path"]
+    include: ["featuredImage"]
   });
+  // Replace new line and non-breaking space characters for markdown files
+  if (node.internal.type === `MarkdownRemark` || node.internal.type === `Mdx`) {
+    const { frontmatter } = node;
+    if (frontmatter) {
+      Object.keys(frontmatter).forEach((key) => {
+        const value = frontmatter[key];
+        if (typeof value === "string") {
+          frontmatter[key] = value.replace(/&nbsp;/g, "\u00a0").replace(/\\n/g, "\n");
+        }
+      });
+    }
+  }
 };

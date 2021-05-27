@@ -6,7 +6,7 @@ import {
   useUpdateApplicantExperienceMutation
 } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterRemove } from "../../../utils/utils";
+import { updateCacheAfterRemove } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import ExperiencesForm from "./ExperiencesForm";
 
@@ -51,7 +51,10 @@ const ExperienceEditModal: React.FC<ExperiencesEditModalProps> = ({
         id: _id
       },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantDocument, _id, { id: user.uid }, "experience");
+        updateCacheAfterRemove(cache, ApplicantDocument, _id, {
+          queryVariables: { id: user.uid },
+          toUpdateListName: "experience"
+        });
       }
     }).then(onClose);
   };
