@@ -25,7 +25,7 @@ const MDXProviderWithComponents: React.FC<Omit<MDXProviderProps, "components">> 
         );
       });
     return result;
-  }, [classes.typography]);
+  }, [classes.typography, classes.header]);
   return (
     <MDXProvider
       components={{

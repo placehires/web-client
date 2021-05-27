@@ -1,22 +1,19 @@
 import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Facebook, Instagram, LinkedIn } from "@material-ui/icons";
+import { Facebook, Instagram, LinkedIn, YouTube } from "@material-ui/icons";
 import { graphql, Link, useStaticQuery } from "gatsby";
-import Img from "gatsby-image";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 
 const LOGO_QUERY = graphql`
-  query {
+  {
     logo: file(relativePath: { eq: "logoFillWhite.png" }) {
       childImageSharp {
-        fixed(width: 35, height: 40, quality: 100) {
-          ...GatsbyImageSharpFixed_withWebp
-        }
+        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
       }
     }
-
     footer: file(relativePath: { eq: "footer.png" }) {
       ...fluidImage
     }
@@ -26,14 +23,14 @@ const LOGO_QUERY = graphql`
 const Footer: React.FC = () => {
   const classes = useStyles();
   const imagesQuery = useStaticQuery(LOGO_QUERY);
-  const logoFixed = imagesQuery.logo.childImageSharp.fixed;
-  const footer = imagesQuery.footer.childImageSharp.fluid;
+  const logoFixed = imagesQuery.logo.childImageSharp.gatsbyImageData;
+  const footer = imagesQuery.footer.childImageSharp.gatsbyImageData;
 
   return (
     <footer>
       <BackgroundImage
         fullHeight
-        fluid={footer}
+        image={footer}
         contentClassName={classes.wrapper}
         alt="Matchii Footer Purple Image"
       >
@@ -42,13 +39,7 @@ const Footer: React.FC = () => {
             <Grid item sm={7}>
               <Grid container>
                 <Grid item sm={10}>
-                  <Img
-                    fixed={logoFixed}
-                    loading="eager"
-                    fadeIn={false}
-                    className={classes.logo}
-                    alt=""
-                  />
+                  <GatsbyImage image={logoFixed} loading="eager" className={classes.logo} alt="" />
                   <Typography>A brighter tomorrow starts with you.</Typography>
                 </Grid>
               </Grid>
@@ -74,9 +65,10 @@ const Footer: React.FC = () => {
             <Grid item xs={12} className={classes.socialMediaWrapper}>
               <div className={classes.halfSeparator} />
               <div className={classes.socialMediaLogoWrapper}>
-                <SocialMediaLogo href="https://linkedin.com/company/matchii" Icon={LinkedIn} />
-                <SocialMediaLogo href="https://www.instagram.com/matchii.io/" Icon={Instagram} />
-                <SocialMediaLogo href="https://www.facebook.com/matchii.io/" Icon={Facebook} />
+                <SocialMediaLogo href="https://linkedin.com/company/matchii" Icon={LinkedIn} titleAccess="Matchii LinkedIn Link" />
+                <SocialMediaLogo href="https://www.instagram.com/matchii.io/" Icon={Instagram} titleAccess="Matchii Instagram Link"/>
+                <SocialMediaLogo href="https://www.facebook.com/matchii.io/" Icon={Facebook} titleAccess="Matchii Facebook Link"/>
+                <SocialMediaLogo href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/" Icon={YouTube} titleAccess="Matchii Youtube Link"/>
               </div>
               <div className={classes.halfSeparator} />
             </Grid>
@@ -114,7 +106,7 @@ const Footer: React.FC = () => {
   );
 };
 
-const SocialMediaLogo = ({ href, Icon }: any) => {
+const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
   const classes = useStyles();
 
   return (
@@ -125,7 +117,7 @@ const SocialMediaLogo = ({ href, Icon }: any) => {
       target="_blank"
       rel="noreferrer"
     >
-      <Icon fontSize="large" />
+      <Icon fontSize="large" titleAccess={titleAccess}/>
     </MLink>
   );
 };

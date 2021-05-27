@@ -1,18 +1,19 @@
 version: 2.1
 
 backend:
-  branch: master
   squash_merges: true
   commit_messages:
-    create: 'Create {{collection}} “{{slug}}”'
-    update: 'Update {{collection}} “{{slug}}”'
-    delete: 'Delete {{collection}} “{{slug}}”'
-    uploadMedia: '[skip ci] Upload “{{path}}”'
-    deleteMedia: '[skip ci] Delete “{{path}}”'
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "[skip ci] Upload “{{path}}”"
+    deleteMedia: "[skip ci] Delete “{{path}}”"
 
-publish_mode: editorial_workflow
 media_folder: static/uploads
 public_folder: /uploads
+
+editor:
+  preview: false
 
 slug:
   encoding: "ascii"
@@ -22,30 +23,131 @@ collections:
   - name: "pages"
     label: "Pages"
     files:
+      - file: "src/markdown-pages/index.md"
+        label: "Landing Page"
+        name: "index"
+        fields:
+          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "index" }
+          - { label: "Masthead Title", name: "mastheadTitle", widget: "string" }
+          - { label: "Masthead Content", name: "mastheadContent", widget: "text" }
+          - { label: "Experience Content", name: "experienceContent", widget: "text" }
+          - { label: "Benefit1 Icon", name: "benefit1Icon", widget: "image" }
+          - { label: "Benefit1 Title", name: "benefit1Title", widget: "string" }
+          - { label: "Benefit1 Content", name: "benefit1Content", widget: "text" }
+          - { label: "Benefit2 Icon", name: "benefit2Icon", widget: "image" }
+          - { label: "Benefit2 Title", name: "benefit2Title", widget: "string" }
+          - { label: "Benefit2 Content", name: "benefit2Content", widget: "text" }
+          - { label: "Benefit3 Icon", name: "benefit3Icon", widget: "image" }
+          - { label: "Benefit3 Title", name: "benefit3Title", widget: "string" }
+          - { label: "Benefit3 Content", name: "benefit3Content", widget: "text" }
+          - { label: "Step1 Title", name: "step1Title", widget: "string" }
+          - { label: "Step1 Content", name: "step1Content", widget: "text" }
+          - { label: "Step2 Title", name: "step2Title", widget: "string" }
+          - { label: "Step2 Content", name: "step2Content", widget: "text" }
+          - { label: "Step3 Title", name: "step3Title", widget: "string" }
+          - { label: "Step3 Content", name: "step3Content", widget: "text" }
+          - { label: "For Restaurants Title", name: "forRestaurantsTitle", widget: "text" }
+          - { label: "For Applicants Title", name: "forApplicantsTitle", widget: "text" }
+      - file: "src/markdown-pages/our-story.md"
+        label: "Our Story"
+        name: "our-story"
+        fields:
+          - label: "Info Sections"
+            name: "infoSections"
+            widget: "list"
+            summary: "{{fields.header}}"
+            fields:
+              - { label: "Header", name: "header", widget: "string" }
+              - { label: "Content", name: "content", widget: "text" }
+      - file: "src/markdown-pages/restaurants.md"
+        label: "For Restaurants"
+        name: "restaurants"
+        fields:
+          - { label: "Seo Title", name: "seoTitle", widget: "string" }
+          - { label: "Header", name: "header", widget: "string" }
+          - { label: "Content Text", name: "contentText", widget: "text" }
+          - { label: "Video Title", name: "videoTitle", widget: "string" }
+          - {
+              label: "Video",
+              name: "video",
+              widget: "file",
+              pattern: [/.mp4$/, "Must have mp4 format"]
+            }
+          - { label: "Action Subtitle", name: "actionSubtitle", widget: "string" }
+          - { label: "Action Title", name: "actionTitle", widget: "string" }
+      - file: "src/markdown-pages/applicants.md"
+        label: "For Applicants"
+        name: "applicants"
+        fields:
+          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "applicants" }
+          - { label: "Seo Title", name: "seoTitle", widget: "string" }
+          - { label: "Header", name: "header", widget: "string" }
+          - { label: "Content Text", name: "contentText", widget: "text" }
+          - { label: "Video1 Title", name: "video1Title", widget: "string" }
+          - { label: "Video2 Title", name: "video2Title", widget: "string" }
+          - {
+              label: "Video1",
+              name: "video1",
+              widget: "file",
+              pattern: [/.mp4$/, "Must have mp4 format"]
+            }
+          - {
+              label: "Video2",
+              name: "video2",
+              widget: "file",
+              pattern: [/.mp4$/, "Must have mp4 format"]
+            }
+          - { label: "Action Subtitle", name: "actionSubtitle", widget: "string" }
+          - { label: "Action Title", name: "actionTitle", widget: "string" }
       - file: "src/markdown-pages/privacy-policy.md"
         label: "Privacy Policy"
         name: "privacy-policy"
+        editor:
+          preview: true
         fields:
-          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "privacy-policy" }
+          - {
+              label: "Template Key",
+              name: "templateKey",
+              widget: "hidden",
+              default: "privacy-policy"
+            }
           - { label: "Body", name: "body", widget: "markdown" }
       - file: "src/markdown-pages/terms-of-service.md"
         label: "Terms of Service"
         name: "terms-of-service"
+        editor:
+          preview: true
         fields:
-          - { label: "Template Key", name: "templateKey", widget: "hidden", default: "terms-of-service" }
+          - {
+              label: "Template Key",
+              name: "templateKey",
+              widget: "hidden",
+              default: "terms-of-service"
+            }
           - { label: "Body", name: "body", widget: "markdown" }
-
   - name: "blog"
     label: "Blog"
     folder: "src/markdown-pages/blog"
     create: true
     slug: "{{title}}"
+    editor:
+      preview: true
     fields:
-      - {label: "Template Key", name: "templateKey", widget: "hidden", default: "blog-post"}
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Author", name: "author", widget: "string"}
-      - {label: "Publish Date", name: "date", widget: "datetime"}
-      - {label: "Featured Post", name: "featuredPost", widget: "boolean"}
-      - {label: "Featured Image", name: "featuredImage", widget: "image", hint: "Use image with long width, and short height"}
-      - {label: "Summary", name: "summary", widget: "text"}
-      - {label: "Body", name: "body", widget: "markdown", hint: "Title is Heading 2, so use smaller headings in here (>2)"}
+      - { label: "Template Key", name: "templateKey", widget: "hidden", default: "blog-post" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Author", name: "author", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Featured Post", name: "featuredPost", widget: "boolean" }
+      - {
+          label: "Featured Image",
+          name: "featuredImage",
+          widget: "image",
+          hint: "Use image with long width, and short height"
+        }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - {
+          label: "Body",
+          name: "body",
+          widget: "markdown",
+          hint: "Title is Heading 2, so use smaller headings in here (>2)"
+        }

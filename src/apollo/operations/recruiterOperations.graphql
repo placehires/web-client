@@ -13,12 +13,19 @@ query RecruiterWithoutCompany($id: ID!) {
     }
 }
 
+mutation SignUpRecruiter(
+    $userInput: UserSignUpInput!,
+    $companyInput: CompanySignUpInput!
+) {
+    signUpRecruiter(userInput: $userInput, companyInput: $companyInput) {
+        ...RecruiterFields
+    }
+}
+
 mutation UpdateRecruiter(
-    $id: ID!
     $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
 ) {
     updateRecruiter(
-        id: $id
         applicantRecruiterIntroInput: $applicantRecruiterIntroInput
     ) {
         ...RecruiterFields

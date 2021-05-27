@@ -14,9 +14,9 @@ const IMAGE_QUERY = graphql`
 const Login = () => {
   const { redirectPath } = (useLocation().state as any) || {};
 
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
-  return <ChooseAccount fluidImage={fluidImage} seoTitle="Login" redirectLink={redirectPath} />;
+  return <ChooseAccount image={image} seoTitle="Login" redirectLink={redirectPath} />;
 };
 
 export default Login;

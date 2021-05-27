@@ -39,7 +39,7 @@ const Blog = () => {
   const classes = useStyles();
 
   return (
-    <PublicLayout headerImage={headerImage.childImageSharp.fluid} headerPageTitle="Blog">
+    <PublicLayout headerImage={headerImage.childImageSharp.gatsbyImageData} headerPageTitle="Blog">
       <Typography variant="h4" className={classes.panelRow}>
         Featured
       </Typography>
@@ -48,7 +48,7 @@ const Blog = () => {
         {allMdx.nodes.map(({ slug, frontmatter, body }: any) => (
           <Grid item xs={12} sm={6} md={4} key={slug}>
             <BlogPostCard
-              fluidImage={frontmatter.featuredImage?.childImageSharp?.fluid}
+              image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
               title={frontmatter.title}
               author={frontmatter.author}
               date={frontmatter.date}

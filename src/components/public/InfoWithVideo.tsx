@@ -4,18 +4,16 @@ import React from "react";
 import videoThumbnail from "../../assets/videoThumbnail.png";
 import { noBackgroundWrapper } from "../../constants/styles";
 import { VideoEventProps } from "../../hooks/analyticsHooks";
-import MiddleHeader from "./MiddleHeader";
+import InfoHeader from "./InfoHeader";
 
 type InfoWithVideoProps = {
-  subHeader: string;
   header: string;
   headerBorderWidth?: number;
-  content: React.ReactNode;
+  content: string | React.ReactNode;
   videos: { src: string; label: string; eventProps: VideoEventProps }[];
 };
 
 const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
-  subHeader,
   header,
   headerBorderWidth,
   content,
@@ -25,7 +23,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
 
   return (
     <div className={classes.bodyWrapper}>
-      <MiddleHeader subHeader={subHeader} header={header} headerBorderWidth={headerBorderWidth} />
+      <InfoHeader header={header} headerBorderWidth={headerBorderWidth} center />
       <Typography className={classes.content}>{content}</Typography>
       {videos.length > 1 && (
         <Typography variant="h4" color="primary" gutterBottom>
@@ -55,6 +53,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     paddingBottom: 0
   },
   content: {
+    whiteSpace: "pre-line",
     margin: theme.spacing(4, 0, 3)
   }
 }));

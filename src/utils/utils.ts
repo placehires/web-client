@@ -1,62 +1,8 @@
-import { DataProxy } from "@apollo/client";
 import { formatDistanceToNow } from "date-fns";
-import { DocumentNode } from "graphql";
 import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent } from "react";
 import { VIDEO_EVENT_NAME } from "../constants/analytics";
 import { analytics } from "../services/firebaseService";
 import { alertError } from "../services/notificationService";
-
-export const updateCacheAfterAdd = (
-  cache: DataProxy,
-  query: DocumentNode,
-  createdObject: any,
-  variables?: Record<string, unknown>,
-  toUpdateListName?: string // if the cache array we want to update is nested inside query data
-) => {
-  const current = cache.readQuery<any>({ query, variables });
-  const updatedData = Object.keys(current).reduce((acc, queryName) => {
-    let queryData = current[queryName];
-    if (Array.isArray(queryData)) queryData = [...queryData, createdObject];
-    else if (Array.isArray(queryData[toUpdateListName]))
-      queryData = {
-        ...queryData,
-        [toUpdateListName]: [...queryData[toUpdateListName], createdObject]
-      };
-    acc[queryName] = queryData;
-    return acc;
-  }, {} as any);
-  cache.writeQuery({
-    query,
-    variables,
-    data: updatedData
-  });
-};
-
-export const updateCacheAfterRemove = (
-  cache: DataProxy,
-  query: DocumentNode,
-  deleteId: string,
-  variables?: Record<string, unknown>,
-  toUpdateListName?: string // if the cache array we want to update is nested inside query data
-) => {
-  const current = cache.readQuery<any>({ query, variables });
-  const updatedData = Object.keys(current).reduce((acc, queryName) => {
-    let queryData = current[queryName];
-    if (Array.isArray(queryData)) queryData = queryData.filter((a: any) => a._id !== deleteId);
-    else if (Array.isArray(queryData[toUpdateListName]))
-      queryData = {
-        ...queryData,
-        [toUpdateListName]: queryData[toUpdateListName].filter((a: any) => a._id !== deleteId)
-      };
-    acc[queryName] = queryData;
-    return acc;
-  }, {} as any);
-  cache.writeQuery({
-    query,
-    variables,
-    data: updatedData
-  });
-};
 
 export const handleImagePreview = (
   file: File,
@@ -137,4 +83,9 @@ export const formatDistanceToNowWithoutApproximation = (
   ...args: Parameters<typeof formatDistanceToNow>
 ) => {
   return formatDistanceToNow(...args).replace(/(about|over|almost|less than) /g, "");
+};
+
+export const logPassThrough = <P>(logItem: P) => {
+  console.log(logItem);
+  return logItem;
 };

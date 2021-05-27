@@ -18,8 +18,7 @@ module.exports = {
     "plugin:react/recommended",
     "plugin:react-hooks/recommended",
     "plugin:@typescript-eslint/recommended",
-    "prettier/@typescript-eslint",
-    "plugin:prettier/recommended"
+    "prettier"
   ],
   plugins: ["@typescript-eslint", "react", "mui-unused-classes"],
   settings: {
@@ -31,7 +30,7 @@ module.exports = {
   rules: {
     "react/prop-types": "off",
     "react/no-unescaped-entities": "off",
-    "consistent-return": [1, { treatUndefinedAsUnspecified: true }],
+    "consistent-return": "off",
     "prefer-destructuring": [1, { object: true, array: false }],
     "no-underscore-dangle": [1, { allow: ["_id"] }],
     "import/prefer-default-export": "off",
