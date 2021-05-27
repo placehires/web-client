@@ -31,15 +31,8 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   const isCurrentUser = user.uid == data.job.recruiterId;
 
   if (!data || !data.job) return <NotFoundComponent />;
-  const {
-    position,
-    description,
-    location,
-    qualifications,
-    company,
-    duration,
-    yearsOfExperience
-  } = data.job;
+  const { position, description, location, qualifications, company, duration, yearsOfExperience } =
+    data.job;
 
   return (
     <PrivateLayout>

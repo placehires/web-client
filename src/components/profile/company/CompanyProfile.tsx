@@ -1,4 +1,4 @@
-import pick from "lodash/pick";
+import { pick } from "lodash";
 import React from "react";
 import { useCompanyQuery } from "../../../generated/graphqlTypes";
 import LoadingComponent from "../../LoadingComponent";

@@ -1,4 +1,4 @@
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import React from "react";
 import SEO from "../layout/SEO";
 
@@ -20,7 +20,7 @@ const SocialPage: React.FC = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles(() => ({
   container: {
     flex: 1,
     marginTop: 30,

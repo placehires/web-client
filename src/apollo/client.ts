@@ -86,7 +86,7 @@ const operationBasedLink = inBrowser()
     )
   : httpLinkWithUpload;
 
-const errorLink = onError(({ graphQLErrors, networkError, response }) => {
+const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;

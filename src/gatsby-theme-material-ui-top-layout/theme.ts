@@ -152,6 +152,7 @@ theme.typography.h4 = {
     fontSize: "1.5rem"
   }
 };
+
 export const blogTheme = createMuiTheme(
   {
     typography: {

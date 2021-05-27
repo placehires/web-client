@@ -23,12 +23,12 @@ type LoginPageProps = {
 
 const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
   const classes = useStyles({ business });
-  const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.fluid;
+  const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
   const seoTitle = "Login as " + (business ? "Business" : "Applicant");
   useAuthRedirect(redirectLink);
 
   return (
-    <AuthLayout fluidImage={fluidImage} seoTitle={seoTitle}>
+    <AuthLayout image={image} seoTitle={seoTitle}>
       <Avatar className={classes.avatar}>
         <LockOutlinedIcon />
       </Avatar>

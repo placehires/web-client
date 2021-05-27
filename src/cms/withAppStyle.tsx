@@ -1,5 +1,5 @@
 import { CssBaseline } from "@material-ui/core";
-import { jssPreset, StylesProvider, ThemeProvider } from "@material-ui/styles";
+import { jssPreset, StylesProvider, ThemeProvider } from "@material-ui/core/styles";
 import { create } from "jss";
 import { PreviewTemplateComponentProps } from "netlify-cms-core";
 import React, { ComponentType, useEffect, useRef, useState } from "react";
@@ -7,12 +7,13 @@ import LoadingComponent from "../components/LoadingComponent";
 import MDXProviderWithComponents from "../components/MDXProviderWithComponents";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
+/** HOC to provide cms preview with App style */
 const withAppStyle = (WrappedComponent: ComponentType<PreviewTemplateComponentProps>) => {
   const WithAppStyle: React.FC<PreviewTemplateComponentProps> = (props) => {
     const [state, setState] = useState({
       ready: false
     } as any);
-    const ref = useRef(null) as any;
+    const ref = useRef(null);
 
     useEffect(() => {
       const ownerDocument = ref.current?.ownerDocument;

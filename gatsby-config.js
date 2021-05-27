@@ -1,4 +1,4 @@
-const env = process.env.ACTIVE_ENV || process.env.NODE_ENV;
+const env = process.env.GATSBY_ACTIVE_ENV || process.env.NODE_ENV;
 require("dotenv").config({
   path: `.env.${env}`
 });
@@ -14,7 +14,7 @@ module.exports = {
   flags: {
     DEV_SSR: false,
     PRESERVE_WEBPACK_CACHE: true,
-    FAST_REFRESH: true
+    PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   plugins: [
     `gatsby-plugin-sitemap`,
@@ -53,8 +53,17 @@ module.exports = {
       }
     },
     `gatsby-plugin-react-helmet`,
+    `gatsby-plugin-image`,
+    {
+      resolve: `gatsby-plugin-sharp`,
+      options: {
+        defaults: {
+          placeholder: `blurred`,
+          quality: 100
+        }
+      }
+    },
     `gatsby-transformer-sharp`,
-    `gatsby-plugin-sharp`,
     {
       resolve: `gatsby-plugin-typescript`,
       options: {
@@ -124,6 +133,7 @@ module.exports = {
         ]
       }
     },
+    `gatsby-plugin-lodash`,
     {
       resolve: "gatsby-plugin-netlify-cms",
       options: {
@@ -131,13 +141,24 @@ module.exports = {
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
         htmlFavicon: "src/assets/logoCircle.png",
-        customizeWebpackConfig: (config) => {
-          config.node = {
-            ...config.node,
-            fs: "empty",
-            child_process: "empty",
-            module: "empty"
+        customizeWebpackConfig: (config, { stage, plugins }) => {
+          config.resolve = {
+            ...config.resolve,
+            alias: {
+              ...config.resolve.alias,
+              path: require.resolve("path-browserify")
+            },
+            fallback: {
+              ...config.resolve.fallback,
+              fs: false,
+              child_process: false,
+              module: false
+            }
           };
+          if (stage === "build-javascript" || stage === "develop") {
+            config.plugins.push(plugins.provide({ process: "process/browser" }));
+          }
+          config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
         }
       }
     },

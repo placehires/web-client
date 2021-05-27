@@ -28,6 +28,8 @@ To view GraphQL schema and docs, go to http://localhost:3999/graphq
 
 ## Developing Components
 
+### Storybook
+
 Isolate reusable components, and develop them using StoryBook. To run StoryBook, use the following command:
 
 ```bash
@@ -35,6 +37,32 @@ $ npm run storybook
 ```
 
 You can read the guide in the introduction.
+
+You can also view the latest live storybook here: https://develop--5fb6ab18c615ca0021de7851.chromatic.com
+
+## GraphQL
+
+Define GraphQL fragments and operations in `src/apollo` directory using `.graphql` files.
+Then use the following command:
+
+```bash
+$ npm run generate [-- -w] # option for watch mode
+```
+
+This automatically generates types, documents, and hooks based on their name in `src/generated/graphqlTypes.tsx`.
+
+For example a mutation:
+
+```graphql
+mutation VerifyRecruiter($id: ID!) {
+  verifyRecruiter(id: $id) {
+    _id
+    verified
+  }
+}
+```
+
+generates `useVerifyRecruiterMutation` ready for use.
 
 ## CMS
 

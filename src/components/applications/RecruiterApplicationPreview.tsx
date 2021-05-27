@@ -27,10 +27,8 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   application: { _id, status: appStatus, applicant }
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [
-    updateApplicationStatus,
-    { loading: updateLoading }
-  ] = useUpdateApplicationStatusMutation();
+  const [updateApplicationStatus, { loading: updateLoading }] =
+    useUpdateApplicationStatusMutation();
   const [selectForInterview, { loading: selectLoading }] = useSelectForInterviewMutation();
   const [hireApplicant, { loading: hireLoading }] = useHireApplicantMutation();
   const [status, setStatus] = useState<ApplicationStatus>(appStatus);

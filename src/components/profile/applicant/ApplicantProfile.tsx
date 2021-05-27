@@ -16,15 +16,13 @@ type ApplicantProfileProps = {
 
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const isCurrentUser = user.uid == uid;
-  const [completeProfile, setCompleteProfile] = useState(
-    false
-  ); /* TODO: state for hiding complete profile based on needs */
+  const [completeProfile, setCompleteProfile] =
+    useState(false); /* TODO: state for hiding complete profile based on needs */
   const [updateSkills, { loading: loadingSkills }] = useUpdateApplicantSkillsMutation();
 
   const handleSkillUpdate = (skills: string[]) => {
     return updateSkills({
       variables: {
-        id: uid,
         skills
       }
     });

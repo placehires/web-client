@@ -1,6 +1,6 @@
 import { makeStyles } from "@material-ui/core/styles";
 import classNames from "classnames";
-import Img, { GatsbyImageProps } from "gatsby-image";
+import { GatsbyImage, GatsbyImageProps } from "gatsby-plugin-image";
 import React from "react";
 
 type BackgroundImageProps = GatsbyImageProps & {
@@ -28,7 +28,7 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
       )}
     >
       <div className={classes.imgWrapper}>
-        <Img className={classes.img} {...gatsbyImageProps} />
+        <GatsbyImage className={classes.img} {...gatsbyImageProps} />
       </div>
       <div className={classNames(classes.content, contentClassName)}>{children}</div>
     </div>

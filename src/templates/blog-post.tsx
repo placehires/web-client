@@ -1,8 +1,7 @@
 import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ThemeProvider } from "@material-ui/styles";
+import { makeStyles, Theme, ThemeProvider } from "@material-ui/core/styles";
 import { graphql } from "gatsby";
-import GatsbyImage, { FluidObject } from "gatsby-image";
+import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import readingTime from "reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
@@ -19,7 +18,7 @@ type BlogPostTemplateProps = {
   date: string;
   preview?: boolean;
   // used when not in preview
-  featuredImage?: FluidObject;
+  featuredImage?: IGatsbyImageData;
   // used when in preview
   imgSrc?: string;
 };
@@ -60,7 +59,7 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
       </div>
       <div className={classes.featuredImage}>
         {!preview ? (
-          <GatsbyImage fluid={featuredImage} loading="eager" />
+          <GatsbyImage image={featuredImage} loading="eager" alt="" />
         ) : (
           <img src={imgSrc} alt="preview" className={classes.img} />
         )}
@@ -92,7 +91,7 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
         title={title}
         date={date}
         summary={summary}
-        featuredImage={featuredImage.childImageSharp.fluid}
+        featuredImage={featuredImage.childImageSharp.gatsbyImageData}
       />
     </PublicLayout>
   );
