@@ -3,7 +3,7 @@ templateKey: blog-post
 title: '"As a customer, how can I help fellow struggling restaurants across the GTA?"'
 author: Dylan Koordi
 date: 2021-05-12T16:17:15.160Z
-featuredPost: false
+featuredPost: true
 featuredImage: /uploads/is-it-safe-to-go-to-restaurants-during-coronavirus-ft-blog0720.jpg
 summary: There are some pretty interesting ways that you can help!
 ---

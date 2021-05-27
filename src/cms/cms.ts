@@ -13,7 +13,8 @@ CMS.init({
       name: ["production", "staging"].includes(env) ? "git-gateway" : "test-repo",
       branch: baseBranch || (env === "production" ? "master" : "develop")
     },
-    publish_mode: ["master", "develop"].includes(baseBranch) ? "editorial_workflow" : "simple"
+    publish_mode:
+      !baseBranch || ["master", "develop"].includes(baseBranch) ? "editorial_workflow" : "simple"
   } as CmsConfig
 });
 

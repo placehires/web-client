@@ -65,10 +65,26 @@ const Footer: React.FC = () => {
             <Grid item xs={12} className={classes.socialMediaWrapper}>
               <div className={classes.halfSeparator} />
               <div className={classes.socialMediaLogoWrapper}>
-                <SocialMediaLogo href="https://linkedin.com/company/matchii" Icon={LinkedIn} titleAccess="Matchii LinkedIn Link" />
-                <SocialMediaLogo href="https://www.instagram.com/matchii.io/" Icon={Instagram} titleAccess="Matchii Instagram Link"/>
-                <SocialMediaLogo href="https://www.facebook.com/matchii.io/" Icon={Facebook} titleAccess="Matchii Facebook Link"/>
-                <SocialMediaLogo href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/" Icon={YouTube} titleAccess="Matchii Youtube Link"/>
+                <SocialMediaLogo
+                  href="https://linkedin.com/company/matchii"
+                  Icon={LinkedIn}
+                  titleAccess="Matchii LinkedIn Link"
+                />
+                <SocialMediaLogo
+                  href="https://www.instagram.com/matchii.io/"
+                  Icon={Instagram}
+                  titleAccess="Matchii Instagram Link"
+                />
+                <SocialMediaLogo
+                  href="https://www.facebook.com/matchii.io/"
+                  Icon={Facebook}
+                  titleAccess="Matchii Facebook Link"
+                />
+                <SocialMediaLogo
+                  href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"
+                  Icon={YouTube}
+                  titleAccess="Matchii Youtube Link"
+                />
               </div>
               <div className={classes.halfSeparator} />
             </Grid>
@@ -117,7 +133,7 @@ const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
       target="_blank"
       rel="noreferrer"
     >
-      <Icon fontSize="large" titleAccess={titleAccess}/>
+      <Icon fontSize="large" titleAccess={titleAccess} />
     </MLink>
   );
 };
