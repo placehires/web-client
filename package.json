@@ -5,7 +5,7 @@
   "description": "A platform that helps connect applicants with business owners and companies, who are seeking new professionals.",
   "author": "Hoang Nguyen <me@hoangbn.com>",
   "scripts": {
-    "build": "gatsby build --log-pages",
+    "build": "gatsby build --log-pages && rm -f public/bundle-report.html",
     "build-storybook": "build-storybook",
     "chromatic": "chromatic --project-token=${CHROMATIC_PROJECT_TOKEN} --exit-once-uploaded",
     "clean": "gatsby clean",
