@@ -1,9 +1,12 @@
 ---
 templateKey: index
-seoTitle: Modern Day Recruitment Done Right
 mastheadTitle: A brighter tomorrow starts with&nbsp;you
-mastheadContent: Smart recruiting service to enhance the work culture that is
-  embedded in the&nbsp;Matchii&nbsp;Experience. Coming&nbsp;Soon.
+mastheadContent: >-
+  Smart recruiting service to enhance the work culture that is embedded in
+  the&nbsp;Matchii&nbsp;Experience. 
+
+
+  Coming&nbsp;soon.
 experienceContent: Matchii is a selection platform innovating the recruitment
   process within the culinary industry. We aim to connect applicants and
   employers with similar goals and expectations that will complement your team
@@ -20,7 +23,6 @@ benefit2Content: Find the workplace that will support you through this stage of
   your career! Our algorithm allows us to match you with an employer whose goals
   and need aligns with yours.
 benefit3Icon: /uploads/handshake.png
-benefit3Title: Be more than a resume
 benefit3Content: The Matchii Experience allows you to showcase more than just
   your skill sets and experiences, it provides a more complete first impression
   allowing recruiters to know more about you!
@@ -39,5 +41,7 @@ step3Content: >
   dream job! Psst! For tips on how to ace your interview, be sure to check out
   Matchii on Youtube!
 forRestaurantsTitle: Recruiting talent that fits
+seoTitle: Modern Day Recruitment Done Right
+benefit3Title: Be more than a resume
 forApplicantsTitle: Applications done the right way
 ---
