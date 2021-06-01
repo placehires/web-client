@@ -7,11 +7,11 @@ mastheadContent: >-
 
 
   Coming&nbsp;soon.
-experienceContent: Matchii is a selection platform innovating the recruitment
-  process within the culinary industry. We aim to connect applicants and
-  employers with similar goals and expectations that will complement your team
-  and enhance performance. Find the talent that will share the passion for your
-  restaurant and be the restaurant that will be key in your career growth.
+experienceContent: "Matchii is a selection platform that innovates the
+  recruitment process within the culinary industry. We connect applicants and
+  employers with similar goals and expectations to complement your team and
+  enhance performance. Find the right talents who share your passion and drive,
+  and grow your restaurant to defining new heights. "
 benefit1Icon: /uploads/watch.png
 benefit1Title: Time Saving
 benefit1Content: Create a profile and fill the questionnaire, that will be your
