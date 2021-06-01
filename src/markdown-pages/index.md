@@ -40,9 +40,9 @@ benefit2Content: Find the workplace that supports you through every stage of
   your career! Our algorithm let us match you with employers whose goals and
   needs align with yours.
 benefit3Title: Be More Than A Resume
-benefit3Content: The Matchii Experience provides you with an opportunity to
-  showcase more than what is on your resume. Through your profile, recruiters
-  are able to have a more well-rounded first impression of you, which increases
-  your chances of getting that dream job.
+benefit3Content: The Matchii Experience lets you showcase more than what is on
+  your resume. Through your profile, recruiters are able to have a more
+  well-rounded first impression of you, which increases your chances of getting
+  that dream job.
 forApplicantsTitle: Applications done the right way
 ---
