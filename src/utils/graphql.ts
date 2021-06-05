@@ -1,5 +1,4 @@
-import { ApolloError, DataProxy, isApolloError } from "@apollo/client";
-import { DocumentNode } from "graphql";
+import { ApolloError, DataProxy, isApolloError, TypedDocumentNode } from "@apollo/client";
 import { ErrorCode } from "../generated/graphqlTypes";
 
 /** Checks if error is Apollo Error, and checks if error codes match */
@@ -8,6 +7,17 @@ export const isApolloErrorWithCode = (err: any, code: ErrorCode): err is ApolloE
     return err.graphQLErrors.length && err.graphQLErrors[0].extensions.code === code;
   }
   return false;
+};
+
+type CacheResultValues<ObjKey extends string, V> = {
+  __typename?: string;
+} & {
+  [k in string]:
+    | string
+    | V[]
+    | {
+        [k in ObjKey]?: V[];
+      };
 };
 
 /**
@@ -24,33 +34,44 @@ export const isApolloErrorWithCode = (err: any, code: ErrorCode): err is ApolloE
  *  is nested inside query data
  * @param options.unshift Moves createdObject to the begging of the query result
  *  instead of the end
+ *
  */
-export const updateCacheAfterAdd = (
+export const updateCacheAfterAdd = <
+  ObjKey extends string,
+  V,
+  Result extends CacheResultValues<ObjKey, V>,
+  Variables
+>(
   apolloCache: DataProxy,
-  query: DocumentNode,
-  createdObject: unknown,
+  query: TypedDocumentNode<Result, Variables>,
+  createdObject: V,
   options?: {
-    queryVariables?: Record<string, unknown>;
-    toUpdateListName?: string;
+    queryVariables?: Variables;
+    toUpdateListName?: ObjKey;
     unshift?: boolean;
   }
 ) => {
   const { queryVariables, toUpdateListName, unshift } = options || {};
-  const current = apolloCache.readQuery<any>({ query, variables: queryVariables });
-  const updatedData = Object.keys(current).reduce((acc, queryName) => {
+  const current = apolloCache.readQuery({ query, variables: queryVariables });
+  if (!current) return;
+  const updatedData = {} as any;
+  Object.keys(current).forEach((queryName) => {
     let queryData = current[queryName];
-    if (Array.isArray(queryData))
+    if (isArrayResult(queryData))
       queryData = unshift ? [createdObject, ...queryData] : [...queryData, createdObject];
-    else if (toUpdateListName && Array.isArray(queryData[toUpdateListName]))
+    else if (
+      typeof queryData !== "string" &&
+      toUpdateListName &&
+      isArrayResult(queryData[toUpdateListName])
+    )
       queryData = {
         ...queryData,
         [toUpdateListName]: unshift
           ? [createdObject, ...queryData[toUpdateListName]]
           : [...queryData[toUpdateListName], createdObject]
       };
-    acc[queryName] = queryData;
-    return acc;
-  }, {} as any);
+    updatedData[queryName] = queryData;
+  });
   apolloCache.writeQuery({
     query,
     variables: queryVariables,
@@ -71,31 +92,49 @@ export const updateCacheAfterAdd = (
  * @param options.toUpdateListName If the cache array we want to update
  *  is nested inside query data
  */
-export const updateCacheAfterRemove = (
+export const updateCacheAfterRemove = <
+  ObjKey extends string,
+  V extends {
+    _id: string;
+  },
+  Result extends CacheResultValues<ObjKey, V>,
+  Variables
+>(
   apolloCache: DataProxy,
-  query: DocumentNode,
+  query: TypedDocumentNode<Result, Variables>, // query result cache which needs to be updated
   deleteId: string,
   options?: {
-    queryVariables?: Record<string, unknown>;
-    toUpdateListName?: string;
+    queryVariables?: Variables;
+    toUpdateListName?: ObjKey;
   }
 ) => {
   const { queryVariables, toUpdateListName } = options || {};
-  const current = apolloCache.readQuery<any>({ query, variables: queryVariables });
-  const updatedData = Object.keys(current).reduce((acc, queryName) => {
+  const current = apolloCache.readQuery({ query, variables: queryVariables });
+  if (!current) return;
+  const updatedData = {} as any;
+  Object.keys(current).forEach((queryName) => {
     let queryData = current[queryName];
-    if (Array.isArray(queryData)) queryData = queryData.filter((a: any) => a._id !== deleteId);
-    else if (Array.isArray(queryData[toUpdateListName]))
+    if (isArrayResult(queryData)) queryData = queryData.filter((a) => a._id !== deleteId);
+    else if (
+      typeof queryData !== "string" &&
+      toUpdateListName &&
+      isArrayResult(queryData[toUpdateListName])
+    )
       queryData = {
         ...queryData,
-        [toUpdateListName]: queryData[toUpdateListName].filter((a: any) => a._id !== deleteId)
+        [toUpdateListName!]: queryData[toUpdateListName!].filter((a) => a._id !== deleteId)
       };
-    acc[queryName] = queryData;
-    return acc;
-  }, {} as any);
+    updatedData[queryName] = queryData;
+  });
   apolloCache.writeQuery({
     query,
     variables: queryVariables,
     data: updatedData
   });
+};
+
+const isArrayResult = <ObjKey extends string, V>(
+  data: CacheResultValues<ObjKey, V>[string]
+): data is V[] => {
+  return Array.isArray(data);
 };

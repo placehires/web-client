@@ -2,7 +2,7 @@ import { TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
 import React, { useState } from "react";
-import { useCreateFeedbackMutation } from "../../generated/graphqlTypes";
+import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
 import { alertSuccess } from "../../services/notificationService";
 import { handleInputChangeWithName } from "../../utils/utils";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";

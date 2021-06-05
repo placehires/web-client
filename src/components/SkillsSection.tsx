@@ -18,7 +18,7 @@ type SkillsSectionProps = {
 };
 
 const SkillsSection: React.FC<SkillsSectionProps> = ({
-  skills,
+  skills = [],
   isCurrentUser,
   updateSkills,
   loading

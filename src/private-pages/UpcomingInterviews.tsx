@@ -14,11 +14,10 @@ import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import {
-  Application,
-  ApplicationStatus,
   useApplicantApplicationsQuery,
   useRecruiterApplicationsByStatusQuery
-} from "../generated/graphqlTypes";
+} from "../generated/graphqlHooks";
+import { Application, ApplicationStatus } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
@@ -32,7 +31,7 @@ type InterviewCardProps = {
 const InterviewCard: React.FC<InterviewCardProps> = ({
   application: {
     status,
-    job: { position, location, company },
+    job: { positionId, location, company },
     applicant
   },
   setAtLeastOne,
@@ -49,7 +48,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
   return (
     <Card className={classes.cardMain}>
       <Typography variant="h6" gutterBottom>
-        {position}
+        {positionId}
       </Typography>
       <div className={classes.mainContainer}>
         <div className={classes.interviewerContainer}>

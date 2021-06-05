@@ -10,7 +10,7 @@ import ExtendedButton from "../components/ExtendedButton";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { LAYOUT_PADDING } from "../constants/styles";
-import { useJobWithCompanyQuery } from "../generated/graphqlTypes";
+import { useJobWithCompanyQuery } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -31,8 +31,15 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   const isCurrentUser = user.uid == data.job.recruiterId;
 
   if (!data || !data.job) return <NotFoundComponent />;
-  const { position, description, location, qualifications, company, duration, yearsOfExperience } =
-    data.job;
+  const {
+    positionId,
+    description,
+    location,
+    qualifications,
+    company,
+    duration,
+    yearsOfExperience
+  } = data.job;
 
   return (
     <PrivateLayout>
@@ -56,7 +63,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
             </Avatar>
             <div>
               <Typography gutterBottom>
-                <strong>{position}</strong>
+                <strong>{positionId}</strong>
               </Typography>
               <Typography className={classes.details} variant="body2">
                 <LocationOn color="primary" className={classes.icon} fontSize="small" /> {location}
@@ -65,7 +72,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           </div>
           <div>
             <Typography gutterBottom>
-              <strong>Position Type:</strong> {position}
+              <strong>Position Type:</strong> {positionId}
             </Typography>
             <Typography gutterBottom>
               <strong>Job Location:</strong> {location}

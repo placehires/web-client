@@ -32,12 +32,12 @@ import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { RECRUITER_ROLE } from "../constants/general";
 import {
-  NotificationsQuery,
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
   useSubscribeNotificationsSubscription
-} from "../generated/graphqlTypes";
+} from "../generated/graphqlHooks";
+import { NotificationsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";

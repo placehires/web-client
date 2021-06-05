@@ -2,11 +2,11 @@ import { Button } from "@material-ui/core";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
-  SubscriptionPlan,
   useCreateBillingPortalSessionMutation,
   useCreateSubscriptionCheckoutSessionMutation,
   useProcessSuccessfulCheckoutSessionMutation
-} from "../../generated/graphqlTypes";
+} from "../../generated/graphqlHooks";
+import { SubscriptionPlan } from "../../generated/graphqlTypes";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";

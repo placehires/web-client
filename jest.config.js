@@ -4,6 +4,7 @@ module.exports = {
     "^.+\\.jsx?$": `<rootDir>/jest-preprocess.js`,
     "^.+\\.mdx$": "@storybook/addon-docs/jest-transform-mdx"
   },
+  testEnvironment: "jsdom",
   testRegex: "(/__tests__/.*|(\\.|/)(test|spec))\\.([tj]sx?)$",
   moduleNameMapper: {
     ".+\\.(css|styl|less|sass|scss)$": `identity-obj-proxy`,

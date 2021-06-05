@@ -2,7 +2,7 @@ import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
-import { useSignUpRecruiterMutation } from "../../generated/graphqlTypes";
+import { useSignUpRecruiterMutation } from "../../generated/graphqlHooks";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, logSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/validate";

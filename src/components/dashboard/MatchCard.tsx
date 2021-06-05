@@ -13,13 +13,15 @@ import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
-  ApplicantApplicationsDocument,
-  Application,
-  ApplicationStatus,
-  RecruiterApplicationsByStatusDocument,
   useRemoveApplicationMutation,
   useSendApplicationMutation,
   useUpdateApplicationStatusMutation
+} from "../../generated/graphqlHooks";
+import {
+  ApplicantApplicationsDocument,
+  Application,
+  ApplicationStatus,
+  RecruiterApplicationsByStatusDocument
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { updateCacheAfterRemove } from "../../utils/graphql";
@@ -35,7 +37,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   application: {
     _id,
     status,
-    job: { _id: jobId, position, location, company },
+    job: { _id: jobId, positionId, location, company },
     applicant
   },
   userRole,
@@ -123,7 +125,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
         <Typography variant="subtitle2">{location}</Typography>
       </div>
       <div>
-        <Typography variant="h6">{position}</Typography>
+        <Typography variant="h6">{positionId}</Typography>
         <Typography variant="subtitle2">Position</Typography>
       </div>
       <div>
