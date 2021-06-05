@@ -5,7 +5,7 @@ query ApplicantApplications {
         job {
             _id
             recruiterId
-            position
+            positionId
             companyId
             company {
                 _id
@@ -41,7 +41,7 @@ query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
         }
         job {
             _id
-            position
+            positionId
             location
             recruiterId
             companyId

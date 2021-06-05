@@ -1,7 +1,7 @@
 query JobBasic($id: ID!) {
     job(id: $id) {
         _id
-        position
+        positionId
         location
     }
 }

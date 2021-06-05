@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import {
-  ApplicantDocument,
-  Experience,
   useDeleteApplicantExperienceMutation,
   useUpdateApplicantExperienceMutation
-} from "../../../generated/graphqlTypes";
+} from "../../../generated/graphqlHooks";
+import { ApplicantDocument, Experience } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterRemove } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";

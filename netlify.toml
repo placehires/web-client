@@ -7,6 +7,10 @@
   to = "/app"
   status = 200
 
+[[redirects]]
+  from = "/covid-recovery-plans"
+  to = "/"
+
 [[plugins]]
   package = "netlify-plugin-gatsby-cache"
 

@@ -10,12 +10,11 @@ import {
 import React, { useState } from "react";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
-  Application,
-  ApplicationStatus,
   useHireApplicantMutation,
   useSelectForInterviewMutation,
   useUpdateApplicationStatusMutation
-} from "../../generated/graphqlTypes";
+} from "../../generated/graphqlHooks";
+import { Application, ApplicationStatus } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import ExtendedButton from "../ExtendedButton";
 

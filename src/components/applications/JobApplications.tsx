@@ -1,6 +1,6 @@
 import Typography from "@material-ui/core/Typography";
 import React from "react";
-import { useRecruiterApplicationsQuery } from "../../generated/graphqlTypes";
+import { useRecruiterApplicationsQuery } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./RecruiterApplicationPreview";

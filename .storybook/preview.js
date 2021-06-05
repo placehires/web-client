@@ -11,9 +11,11 @@ global.___loader = {
   hovering: () => {}
 };
 global.__BASE_PATH__ = "/";
-window.___navigate = (pathname) => {
-  action("NavigateTo:")(pathname);
-};
+if (window) {
+  window.___navigate = (pathname) => {
+    action("NavigateTo:")(pathname);
+  };
+}
 
 // inject theme, adjust generateClassName to always generate same className for snapshot testing
 // const generateClassName = (rule, styleSheet) => `${styleSheet.options.classNamePrefix}-${rule.key}`;

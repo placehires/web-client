@@ -5,7 +5,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import { useApplicantQuery, useRecruiterWithoutCompanyQuery } from "../generated/graphqlTypes";
+import { useApplicantQuery, useRecruiterWithoutCompanyQuery } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 

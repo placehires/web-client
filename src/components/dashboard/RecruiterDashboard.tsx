@@ -3,10 +3,8 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import {
-  ApplicationStatus,
-  useRecruiterApplicationsByStatusQuery
-} from "../../generated/graphqlTypes";
+import { useRecruiterApplicationsByStatusQuery } from "../../generated/graphqlHooks";
+import { ApplicationStatus } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";

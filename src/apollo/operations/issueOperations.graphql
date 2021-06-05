@@ -4,6 +4,6 @@ mutation CreateIssue(
     createIssue(
         message: $message
     ){
-        ...IssueFileds
+        ...IssueFields
     }
 }

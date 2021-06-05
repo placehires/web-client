@@ -6,11 +6,13 @@ import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_APPLICATION_STATUS_OPTIONS } from "../../constants/general";
 import {
-  ApplicantApplicationsDocument,
-  Application,
-  ApplicationStatus,
   useRemoveApplicationMutation,
   useSendApplicationMutation
+} from "../../generated/graphqlHooks";
+import {
+  ApplicantApplicationsDocument,
+  Application,
+  ApplicationStatus
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../services/notificationService";
 import { updateCacheAfterRemove } from "../../utils/graphql";
@@ -26,7 +28,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   application: {
     _id,
     status,
-    job: { _id: jobId, position, location, company }
+    job: { _id: jobId, positionId, location, company }
   }
 }) => {
   const applied = status != ApplicationStatus.CREATED;
@@ -65,7 +67,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
             component={Link}
             to={`/app/jobs/${jobId}`}
           >
-            {position}
+            {positionId}
           </Typography>
           <Typography variant="subtitle1">{company.name}</Typography>
           <Typography variant="subtitle2" className={classes.location}>

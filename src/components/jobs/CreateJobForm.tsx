@@ -11,7 +11,7 @@ import {
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
-import { useCreateJobMutation } from "../../generated/graphqlTypes";
+import { useCreateJobMutation } from "../../generated/graphqlHooks";
 import { handleInputChangeWithName, separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
@@ -51,7 +51,7 @@ const CreateJobForm = () => {
     const result = await createJob({
       variables: {
         jobFields: {
-          position,
+          positionId: position, //TODO: update
           description,
           location,
           qualifications,

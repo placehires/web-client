@@ -2,11 +2,10 @@ import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import {
-  Applicant,
-  Recruiter,
   useUpdateApplicantIntroMutation,
   useUpdateRecruiterMutation
-} from "../../generated/graphqlTypes";
+} from "../../generated/graphqlHooks";
+import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
 import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";

@@ -7,7 +7,7 @@ generates:
           content: '# This file was generated based on "codegen.yml". Do not edit manually.'
       - schema-ast
     overwrite: true
-  ./src/generated/graphqlTypes.tsx:
+  ./src/generated/graphqlTypes.ts:
     documents: ./src/apollo/**/*.{ts,graphql}
     plugins:
       - add:
@@ -16,11 +16,9 @@ generates:
           content: "/* eslint-disable */"
       - typescript
       - typescript-operations
-      - typescript-react-apollo
+      - typed-document-node
     config:
-      withHooks: true
-      withHOC: false
-      withComponent: false
+      maybeValue: T
       scalars:
         Date: Date
         DateTime: string
@@ -30,3 +28,24 @@ generates:
         EmailAddress: string
       namingConvention:
         enumValues: keep
+  ./src/generated/graphqlHooks.ts:
+    hooks:
+      afterOneFileWrite:
+        - node scripts/replaceCodegenOperationsDocumentNaming
+    documents: ./src/apollo/**/*.{ts,graphql}
+    plugins:
+      - add:
+          content: '/* This file was generated based on "codegen.yml". Do not edit manually. */'
+      - add:
+          content: "/* eslint-disable */"
+      - add:
+          content: import type * as Types from "./graphqlTypes";
+      - typescript-react-apollo
+    config:
+      withHooks: true
+      withHOC: false
+      withComponent: false
+      documentMode: external
+      documentVariableSuffix: Document
+      importDocumentNodeExternallyFrom: ./graphqlTypes
+      importOperationTypesFrom: Types

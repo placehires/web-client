@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import {
   useCreatePaymentCheckoutSessionMutation,
   useProcessSuccessfulCheckoutSessionMutation
-} from "../../generated/graphqlTypes";
+} from "../../generated/graphqlHooks";
 import { useUser } from "../../hooks/authHooks";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";

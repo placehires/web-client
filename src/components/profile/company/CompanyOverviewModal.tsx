@@ -1,7 +1,8 @@
 import { Grid, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
-import { Company, useUpdateCompanyMutation } from "../../../generated/graphqlTypes";
+import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
+import { Company } from "../../../generated/graphqlTypes";
 import { isValidURL } from "../../../utils/validate";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 
