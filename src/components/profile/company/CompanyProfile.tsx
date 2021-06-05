@@ -1,6 +1,6 @@
 import { pick } from "lodash";
 import React from "react";
-import { useCompanyQuery } from "../../../generated/graphqlTypes";
+import { useCompanyQuery } from "../../../generated/graphqlHooks";
 import LoadingComponent from "../../LoadingComponent";
 import CompanyIntro from "./CompanyIntro";
 import CompanyOverview from "./CompanyOverview";

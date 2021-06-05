@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-import {
-  ApplicantDocument,
-  useAddApplicantEducationMutation
-} from "../../../generated/graphqlTypes";
+import { useAddApplicantEducationMutation } from "../../../generated/graphqlHooks";
+import { ApplicantDocument } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
 import { updateCacheAfterAdd } from "../../../utils/graphql";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";

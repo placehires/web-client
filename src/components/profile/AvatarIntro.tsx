@@ -4,7 +4,7 @@ import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
-import { useUpdateSeekingStatusMutation } from "../../generated/graphqlTypes";
+import { useUpdateSeekingStatusMutation } from "../../generated/graphqlHooks";
 import { alertSuccess } from "../../services/notificationService";
 import { handleImagePreview } from "../../utils/utils";
 

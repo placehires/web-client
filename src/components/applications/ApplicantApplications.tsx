@@ -1,7 +1,7 @@
 import Box from "@material-ui/core/Box";
 import Typography from "@material-ui/core/Typography";
 import React from "react";
-import { useApplicantApplicationsQuery } from "../../generated/graphqlTypes";
+import { useApplicantApplicationsQuery } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./ApplicantApplicationPreivew";

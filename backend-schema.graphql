@@ -1,10 +1,4 @@
 # This file was generated based on "codegen.yml". Do not edit manually.
-"""Exposes a URL that specifies the behaviour of this scalar."""
-directive @specifiedBy(
-  """The URL that specifies the behaviour of this scalar."""
-  url: String!
-) on SCALAR
-
 """Admin user of the platform"""
 type Admin {
   _id: ID!
@@ -59,6 +53,12 @@ enum ApplicationStatus {
   NO_LONGER_UNDER_CONSIDERATION
 }
 
+"""Certifications for job template"""
+type Certification {
+  _id: ObjectID!
+  name: String
+}
+
 """A company on the platform"""
 type Company {
   _id: ObjectID!
@@ -92,9 +92,7 @@ input CompanySignUpInput {
 }
 
 """
-A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the
-`date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO
-8601 standard for representation of dates and times using the Gregorian calendar.
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
 """
 scalar DateTime
 
@@ -120,16 +118,19 @@ input EducationInput {
 }
 
 """
-A field whose value conforms to the standard internet email address format as
-specified in RFC822: https://www.w3.org/Protocols/rfc822/.
+A field whose value conforms to the standard internet email address format as specified in RFC822: https://www.w3.org/Protocols/rfc822/.
 """
 scalar EmailAddress
 
 """Error codes for Apollo Errors"""
 enum ErrorCode {
+  UNAUTHENTICATED
+  BAD_USER_INPUT
+  FORBIDDEN
   NOT_FOUND
   CONFLICT
   TOO_MANY_REQUESTS
+  BATCH_INSERT_ERROR
 }
 
 """Work experience details"""
@@ -162,7 +163,7 @@ type Feedback {
 type Industry {
   _id: ObjectID!
   name: String
-  description: String
+  active: Boolean
 }
 
 """Issues reported by users"""
@@ -180,24 +181,24 @@ type Job {
   recruiterId: ID!
   companyId: ObjectID!
   company: Company
+  positionId: ObjectID!
   active: Boolean
-  position: String
   description: String
   location: String
   qualifications: [String]
-  skills: [String]
+  skills: [ObjectID]
   positionType: String
   duration: Int
   yearsOfExperience: Int
 }
 
 input JobFieldsInput {
+  positionId: ObjectID!
   active: Boolean
-  position: String
   description: String
   location: String
   qualifications: [String]
-  skills: [String]
+  skills: [ObjectID]
   positionType: String
   duration: Int
   yearsOfExperience: Int
@@ -206,21 +207,22 @@ input JobFieldsInput {
 """A job template on the platform"""
 type JobTemplate {
   _id: ObjectID!
-  position: String
+  positionId: ObjectID
   description: String
   responsibilities: [String]
   qualifications: [String]
-  certifications: [String]
-  skills: [String]
+  certifications: [ObjectID]
+  skills: [ObjectID]
+  position: Position
 }
 
 input JobTemplateFieldsInput {
-  position: String
+  positionId: ObjectID
   description: String
   responsibilities: [String]
   qualifications: [String]
-  certifications: [String]
-  skills: [String]
+  certifications: [ObjectID]
+  skills: [ObjectID]
 }
 
 type Mutation {
@@ -272,6 +274,12 @@ type Mutation {
   """Update application status accordingly"""
   updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
+  """Create a new certification"""
+  createCertification(name: String!): Certification
+
+  """Delete a specific certification"""
+  deleteCertification(id: ID!): Certification
+
   """Update a company's profile details"""
   updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput): Company
 
@@ -281,7 +289,7 @@ type Mutation {
   createFeedback(message: String!, rating: PositiveInt!): Feedback
 
   """Create a new industry"""
-  createIndustry(name: String!, description: String!): Industry
+  createIndustry(name: String!): Industry
 
   """Update industry information"""
   updateIndustry(id: ID!, name: String, description: String): Industry
@@ -333,10 +341,15 @@ type Mutation {
   processSuccessfulCheckoutSession(sessionId: ID!): ID!
 
   """
-  Create a billing portal session for a customer. Returns url of customer's
-  billing portal. Only users with stripe id allowed
+  Create a billing portal session for a customer. Returns url of customer's billing portal. Only users with stripe id allowed
   """
   createBillingPortalSession: String!
+
+  """Create a new position"""
+  createPosition(name: String!, industries: [ID]): Position
+
+  """Delete an existing position if unused"""
+  deletePosition(id: ID!): Position
 
   """Sign up a Recruiter user"""
   signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
@@ -346,6 +359,15 @@ type Mutation {
 
   """Update verified status, only allowed by admins"""
   verifyRecruiter(id: ID!): Recruiter
+
+  """Create a new skill"""
+  createSkill(skillFields: SkillFieldsInput!): Skill
+
+  """Create new skills"""
+  createSkills(skillsFields: [SkillFieldsInput!]!): [Skill]
+
+  """Delete a specific skill"""
+  deleteSkill(id: ID!): Skill
 }
 
 """A notification sent on the platform"""
@@ -360,11 +382,17 @@ type Notification {
 }
 
 """
-A field whose value conforms with the standard mongodb object ID as described
-here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId.
-Example: 5e5677d71bdc2ae76344968c
+A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c
 """
 scalar ObjectID
+
+"""A position on job template"""
+type Position {
+  _id: ObjectID!
+  name: String
+  industries: [ObjectID]
+  jobTemplate: JobTemplate
+}
 
 """Integers that will have a value greater than 0."""
 scalar PositiveInt
@@ -401,6 +429,12 @@ type Query {
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
+
+  """Get all certifications"""
+  certifications: [Certification!]
+
+  """Get a specific certification"""
+  certification(id: ID!): Certification
 
   """Get a specific company on the platform"""
   company(id: ID!): Company
@@ -444,11 +478,23 @@ type Query {
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification!]
 
+  """Get a specific position"""
+  position(id: ID!): Position
+
+  """Get all position. Only admin users can do this."""
+  positions: [Position!]
+
   """Get a specific recruiter user on the platform"""
   recruiter(id: ID!): Recruiter
 
   """Get unverified recruiters on the platform. Admin users allowed only."""
   unverifiedRecruiters: [Recruiter!]
+
+  """Get all skills"""
+  skills: [Skill!]
+
+  """Get a specific skill"""
+  skill(id: ID!): Skill
 }
 
 """Recruiter user of the platform"""
@@ -465,6 +511,16 @@ type Recruiter {
   company: Company
 }
 
+"""Skills for job template"""
+type Skill {
+  _id: ObjectID!
+  name: String!
+}
+
+input SkillFieldsInput {
+  name: String!
+}
+
 type Subscription {
   """Add a new notification for a specific user."""
   notificationAdded(receiver: ID!): Notification
@@ -476,13 +532,13 @@ enum SubscriptionPlan {
   PREMIUM
 }
 
-"""The `Upload` scalar type represents a file upload."""
-scalar Upload
-
 """
 A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
 """
 scalar URL
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
 
 """Sign up fields to create a User"""
 input UserSignUpInput {

@@ -1,6 +1,7 @@
 import { Dialog, DialogContent, TextField } from "@material-ui/core";
 import React, { useState } from "react";
-import { Company, useUpdateCompanyMutation } from "../../../generated/graphqlTypes";
+import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
+import { Company } from "../../../generated/graphqlTypes";
 import DialogSaveDeleteActions from "../../dialog/DialogSaveDeleteActions";
 import DialogTitleWithClose from "../../dialog/DialogTitleWithClose";
 import AvatarIntro from "../AvatarIntro";

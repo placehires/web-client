@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AuthUser } from "../../../contexts/AuthUserContext";
-import { Applicant, useUpdateApplicantSkillsMutation } from "../../../generated/graphqlTypes";
+import { useUpdateApplicantSkillsMutation } from "../../../generated/graphqlHooks";
+import { Applicant } from "../../../generated/graphqlTypes";
 import SkillsSection from "../../SkillsSection";
 import CompleteProfile from "../CompleteProfile";
 import FileSection from "../FilesSection";
@@ -39,7 +40,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         isCurrentUser={isCurrentUser}
       />
       <SkillsSection
-        skills={applicant.skills.slice().reverse()}
+        skills={applicant.skills?.slice().reverse()}
         isCurrentUser={isCurrentUser}
         updateSkills={handleSkillUpdate}
         loading={loadingSkills}

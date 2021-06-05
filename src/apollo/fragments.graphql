@@ -75,7 +75,7 @@ fragment NotificationFields on Notification {
 
 fragment JobFields on Job {
     _id
-    position
+    positionId
     description
     location
     qualifications
@@ -94,7 +94,7 @@ fragment FeedbackFields on Feedback {
     rating
 }
 
-fragment IssueFileds on Issue {
+fragment IssueFields on Issue {
     _id
     sender
     message
