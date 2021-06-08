@@ -12,8 +12,22 @@ experienceContent: "Matchii is a selection platform that innovates the
   enhance performance. Find the right talents who share your passion and drive,
   and grow your restaurant to defining new heights. "
 benefit1Icon: /uploads/watch.png
-benefit2Icon: /uploads/money.png
-benefit3Icon: /uploads/handshake.png
+benefit1Title: Time Saving
+benefit1Content: >
+  Set up a profile and fill out our crafted questionnaire to create your
+  application package. This allows multiple applications to multiple jobs,
+  without the multiple duplications of effort. 
+benefit2Icon: /uploads/workplace.png
+benefit2Title: Your Ideal Workplace
+benefit2Content: Find the workplace that supports you through every stage of
+  your career! Our algorithm let us match you with employers whose goals and
+  needs align with yours.
+benefit3Icon: /uploads/team.png
+benefit3Title: Be More Than A Resume
+benefit3Content: The Matchii Experience lets you showcase more than what is on
+  your resume. Through your profile, recruiters are able to have a more
+  well-rounded first impression of you, which increases your chances of getting
+  that dream job.
 step1Title: Questionnaire
 step1Content: "Tell us a little bit about yourself! Fill out our
   intricately-crafted 15-20 minute questionnaire that is key to determining your
@@ -30,19 +44,5 @@ step3Content: >
   Matchii on Youtube!
 forRestaurantsTitle: Recruiting talent that fits
 seoTitle: Modern Day Recruitment Done Right
-benefit1Title: Time Saving
-benefit1Content: >
-  Set up a profile and fill out our crafted questionnaire to create your
-  application package. This allows multiple applications to multiple jobs,
-  without the multiple duplications of effort. 
-benefit2Title: Your Ideal Workplace
-benefit2Content: Find the workplace that supports you through every stage of
-  your career! Our algorithm let us match you with employers whose goals and
-  needs align with yours.
-benefit3Title: Be More Than A Resume
-benefit3Content: The Matchii Experience lets you showcase more than what is on
-  your resume. Through your profile, recruiters are able to have a more
-  well-rounded first impression of you, which increases your chances of getting
-  that dream job.
 forApplicantsTitle: Applications done the right way
 ---
