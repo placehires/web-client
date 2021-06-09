@@ -10,8 +10,8 @@ import { SubscriptionPlan } from "../../generated/graphqlTypes";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
-import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
 import { navigateOut } from "../../utils/browser";
+import { alertError, alertInfo, alertSuccess } from "../../utils/notificationService";
 
 type SubscriptionProps = RouteComponentProps;
 

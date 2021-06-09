@@ -8,7 +8,7 @@ import { useUser } from "../../hooks/authHooks";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
-import { alertError, alertInfo, alertSuccess } from "../../services/notificationService";
+import { alertError, alertInfo, alertSuccess } from "../../utils/notificationService";
 
 type DirectPaymentProps = RouteComponentProps;
 

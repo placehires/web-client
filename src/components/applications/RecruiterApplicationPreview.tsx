@@ -15,7 +15,7 @@ import {
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
 import { Application, ApplicationStatus } from "../../generated/graphqlTypes";
-import { alertSuccess } from "../../services/notificationService";
+import { alertSuccess } from "../../utils/notificationService";
 import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {

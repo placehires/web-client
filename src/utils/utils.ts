@@ -2,7 +2,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ChangeEvent, Dispatch, SetStateAction, SyntheticEvent } from "react";
 import { VIDEO_EVENT_NAME } from "../constants/analytics";
 import { analytics } from "../services/firebaseService";
-import { alertError } from "../services/notificationService";
+import { alertError } from "./popupUtils";
 
 export const handleImagePreview = (
   file: File,

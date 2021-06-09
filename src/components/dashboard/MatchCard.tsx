@@ -23,8 +23,8 @@ import {
   ApplicationStatus,
   RecruiterApplicationsByStatusDocument
 } from "../../generated/graphqlTypes";
-import { alertSuccess } from "../../services/notificationService";
 import { updateCacheAfterRemove } from "../../utils/graphql";
+import { alertSuccess } from "../../utils/notificationService";
 import ExtendedButton from "../ExtendedButton";
 
 type MatchCardProps = {
