@@ -109,9 +109,6 @@ export const pageQuery = graphql`
         author
         date
         summary
-        featuredImage {
-          ...fluidImage
-        }
       }
     }
   }
