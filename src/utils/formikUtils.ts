@@ -77,6 +77,24 @@ export const displayFieldError = <Values>(
   return false;
 };
 
+/**
+ * Gets initial values to pass to formik without extra fields
+ * @param emptyValues Values used by empty form
+ * @param filledValues Values used by none-empty form. Extra fields are removed.
+ */
+export const getInitialValues = <Values extends Record<string, any>>(
+  emptyValues: Values,
+  filledValues: Partial<Values>
+) => {
+  let initValues = emptyValues;
+  if (filledValues) {
+    Object.keys(emptyValues).forEach((key: keyof Values) => {
+      initValues[key] = filledValues[key];
+    });
+  }
+  return initValues;
+};
+
 const isCustomErrorMessageObjects = (
   objs: Array<ErrorCode | ErrorHandlingObject>
 ): objs is ErrorHandlingObject[] => {

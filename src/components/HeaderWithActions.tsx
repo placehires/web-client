@@ -1,6 +1,6 @@
 import { Button, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { AddCircleOutline, Edit } from "@material-ui/icons";
+import { AddCircle, Edit } from "@material-ui/icons";
 import React from "react";
 
 type ActionOptions = "edit" | "add" | string; // pass string to have a button
@@ -28,7 +28,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
           {actions.map((action, index) =>
             action === "add" || action === "edit" ? (
               <IconButton onClick={actionHandlers[index]} key={index}>
-                {action == "edit" ? <Edit color="primary" /> : <AddCircleOutline color="primary" />}
+                {action == "edit" ? <Edit color="primary" /> : <AddCircle color="primary" />}
               </IconButton>
             ) : (
               <Button

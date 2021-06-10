@@ -79,6 +79,50 @@ export const logVideoEvent = (
   });
 };
 
+/**
+ * Find selected options based on their identifiers.
+ * Useful to get initial options for Autocomplete
+ */
+export const findSelectedOptions = <
+  I extends string | number,
+  O extends {
+    [k in K]: I;
+  },
+  K extends string
+>(
+  selectedIdentifiers: I[] | undefined,
+  options: O[],
+  optIdentifierKey: K
+) => {
+  if (!selectedIdentifiers || !options || selectedIdentifiers.length === 0) return [];
+  const identifierToOptionMap = {} as Record<string | number, O>;
+  options.forEach((opt) => {
+    identifierToOptionMap[opt[optIdentifierKey]] = opt;
+  });
+  return selectedIdentifiers.map((identifier) => identifierToOptionMap[identifier]);
+};
+
+/**
+ * Same as findSelectedOptions, but for a single object
+ */
+export const findSelectedOption = <
+  I extends string | number,
+  O extends {
+    [k in K]?: I;
+  },
+  K extends string
+>(
+  selectedIdentifier: I | undefined,
+  options: O[],
+  optIdentifierKey: K
+) => {
+  return findSelectedOptions(
+    selectedIdentifier && [selectedIdentifier],
+    options,
+    optIdentifierKey
+  )[0];
+};
+
 export const formatDistanceToNowWithoutApproximation = (
   ...args: Parameters<typeof formatDistanceToNow>
 ) => {

@@ -1,3 +1,4 @@
+import { MockedProvider } from "@apollo/client/testing";
 import CssBaseline from "@material-ui/core/CssBaseline";
 import { createGenerateClassName, StylesProvider, ThemeProvider } from "@material-ui/core/styles";
 import { action } from "@storybook/addon-actions";
@@ -31,5 +32,8 @@ const StylesDecorator = (storyFn) => (
 addDecorator(StylesDecorator);
 
 export const parameters = {
-  actions: { argTypesRegex: "^on[A-Z].*" }
+  actions: { argTypesRegex: "^on[A-Z].*" },
+  apolloClient: {
+    MockedProvider
+  }
 };

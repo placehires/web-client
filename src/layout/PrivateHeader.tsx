@@ -41,7 +41,7 @@ import { NotificationsQuery } from "../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import useForceUpdate from "../hooks/useForceUpdate";
 import { logout } from "../services/authService";
-import { addNotification } from "../utils/notificationService";
+import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {

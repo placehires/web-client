@@ -1,6 +1,7 @@
 import { TextFieldProps as MuiTextFieldProps } from "@material-ui/core/TextField";
 import { Field } from "formik";
 import { TextField } from "formik-material-ui";
+import { startCase } from "lodash";
 import React from "react";
 
 interface FormikTextFieldProps
@@ -9,7 +10,15 @@ interface FormikTextFieldProps
 }
 
 const FormikTextField: React.FC<FormikTextFieldProps> = ({ name, ...textFieldProps }) => {
-  return <Field component={TextField} name={name} {...textFieldProps} />;
+  return (
+    <Field
+      component={TextField}
+      name={name}
+      label={startCase(name)}
+      variant="outlined"
+      {...textFieldProps}
+    />
+  );
 };
 
 export default FormikTextField;

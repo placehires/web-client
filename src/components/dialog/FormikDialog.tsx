@@ -26,7 +26,7 @@ type InnerDialogProps = {
   saveText?: string;
 };
 
-export type ItemOperationDialogProps<V> = Pick<DialogProps, "open"> &
+export type FormikDialogProps<V> = Pick<DialogProps, "open" | "onExited"> &
   InnerDialogProps & {
     /**
      * Max width for dialog. Defaults to "sm"
@@ -42,6 +42,7 @@ export type ItemOperationDialogProps<V> = Pick<DialogProps, "open"> &
       onDeleteSubmit?: FormikSubmit<V>;
       /**
        * Show confirm on delete, set to string for custom confirm title.
+       * Defaults to "Confirm to delete".
        */
       confirmDelete?: boolean | string;
       /**
@@ -55,16 +56,18 @@ export type ItemOperationDialogProps<V> = Pick<DialogProps, "open"> &
 /**
  * A custom dialog with (optional) save and delete buttons
  */
-const ItemOperationDialog = <Values extends FormikValues>({
+const FormikDialog = <Values extends FormikValues>({
   open,
   maxWidth,
   formikConfig,
+  onExited,
   ...innerDialogProps
-}: ItemOperationDialogProps<Values>) => {
-  const { onDeleteSubmit, onSaveSubmit, errorsToFieldName, confirmDelete } = formikConfig;
+}: FormikDialogProps<Values>) => {
+  const { onDeleteSubmit, onSaveSubmit, errorsToFieldName, confirmDelete = true } = formikConfig;
   const [submitDelete, setSubmitDelete] = useState(false);
   const showDeleteConfirm = useConfirmDialog(() => setSubmitDelete(true), {
-    title: typeof confirmDelete === "string" ? confirmDelete : "Confirm to delete"
+    title: typeof confirmDelete === "string" ? confirmDelete : "Confirm to delete",
+    confirmText: "Delete"
   });
 
   const onSubmit: FormikSubmit<Values> = async (values, formikHelpers) => {
@@ -98,7 +101,13 @@ const ItemOperationDialog = <Values extends FormikValues>({
   }, [setSubmitDelete, confirmDelete]);
 
   return (
-    <Dialog open={open} onClose={innerDialogProps.onClose} maxWidth={maxWidth} fullWidth>
+    <Dialog
+      open={open}
+      onClose={innerDialogProps.onClose}
+      maxWidth={maxWidth}
+      fullWidth
+      onExited={onExited}
+    >
       <Formik {...{ ...formikConfig, onSubmit }}>
         {(formikProps) => (
           <InnerForm
@@ -115,7 +124,7 @@ const ItemOperationDialog = <Values extends FormikValues>({
 
 const InnerForm: React.FC<
   FormikProps<any> &
-    ItemOperationDialogInnerProps & {
+    FormikDialogInnerProps & {
       submitDelete: boolean;
     }
 > = ({ submitDelete, submitForm, saveText, onClose, title, onDelete, children, isSubmitting }) => {
@@ -142,14 +151,14 @@ const InnerForm: React.FC<
   );
 };
 
-type ItemOperationDialogInnerProps = InnerDialogProps & {
+type FormikDialogInnerProps = InnerDialogProps & {
   onDelete?: () => void;
   loadingSave?: boolean;
   loadingDelete?: boolean;
 };
 
 /** Memoized to not rerender when formik context changes */
-const ItemOperationDialogInner: React.FC<ItemOperationDialogInnerProps> = React.memo(
+const ItemOperationDialogInner: React.FC<FormikDialogInnerProps> = React.memo(
   ({ children, onClose, title, onDelete, loadingSave, loadingDelete, saveText }) => {
     return (
       <>
@@ -166,4 +175,4 @@ const ItemOperationDialogInner: React.FC<ItemOperationDialogInnerProps> = React.
   }
 );
 
-export default ItemOperationDialog;
+export default FormikDialog;

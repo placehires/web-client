@@ -1,3 +1,4 @@
+import companyPlaceholder from "../assets/icons/companyPlaceholder.png";
 import { ApplicationStatus } from "../generated/graphqlTypes";
 
 export enum StatusCode {
@@ -126,6 +127,8 @@ export const APPLICANT_APPLICATION_STATUS_OPTIONS = [
 ];
 
 export const getProfileImageURL = (uid: string) => `users/${uid}/profile-image.jpg`;
+
+export const getCompanyAvatarURL = (url?: string | null) => url || companyPlaceholder;
 
 export const signUpFormUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSct95NBo7RaPJphQQqRlFr__WkzCfQVJB8umkP-Yg9QJSJDug/viewform?usp=sf_link";

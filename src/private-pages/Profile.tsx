@@ -14,7 +14,6 @@ interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
 }
 
 const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
-  console.log("PROFILE");
   const {
     data: applicantData,
     loading: applicantLoading,

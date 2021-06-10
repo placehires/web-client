@@ -5,7 +5,7 @@ import { StatusCode } from "../constants/general";
 import { EMAIL_BAR_HEIGHT } from "../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
-import { alertError, alertSuccess } from "../utils/notificationService";
+import { alertError, alertSuccess } from "../utils/popupUtils";
 
 const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();
