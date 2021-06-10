@@ -3,7 +3,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../utils/notificationService";
+import { alertSuccess } from "../../utils/popupUtils";
 import { handleInputChangeWithName } from "../../utils/utils";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";
 

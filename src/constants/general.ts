@@ -1,10 +1,35 @@
+import { startCase } from "lodash";
 import companyPlaceholder from "../assets/icons/companyPlaceholder.png";
-import { ApplicationStatus } from "../generated/graphqlTypes";
+import { ApplicationStatus, EmploymentType } from "../generated/graphqlTypes";
+
+const enumToSelectOptions = <T extends string | number>(
+  enumObj: Record<string, T>,
+  getLabel: (value: T) => string
+) => {
+  const options = [
+    {
+      value: ""
+    }
+  ] as SelectOption[];
+  Object.values(enumObj).forEach((value) => {
+    options.push({
+      value,
+      label: getLabel(value)
+    });
+  });
+  return options;
+};
 
 export enum StatusCode {
   CONFLICT = 409,
   TOO_MANY_REQUESTS = 429
 }
+
+export type SelectOption = {
+  value: string | number;
+  label: string;
+};
+
 export const PUBLIC_LINKS = [
   {
     name: "Home",
@@ -60,6 +85,14 @@ export const COMPANY_SIZE_OPTIONS = [
     label: "500+"
   }
 ];
+
+export const employmentTypeToReadable = (type: EmploymentType) =>
+  startCase(type.toLowerCase()).replace(" Time", "-time");
+
+export const EMPLOYMENT_TYPE_OPTIONS = enumToSelectOptions(
+  EmploymentType,
+  employmentTypeToReadable
+);
 
 export const SKILL_MAPPING: Record<string, string> = {
   "time management": "SOFTSKILL",

@@ -20,7 +20,11 @@ fragment EducationFields on Education {
 
 fragment ExperienceFields on Experience {
     _id
+    position
+    employmentType
+    companyId
     companyName
+    companyAvatarURL
     description
     startDate
     endDate
@@ -30,13 +34,14 @@ fragment ApplicantFields on Applicant {
     ...ApplicantIntroFields
     resumeURL
     seeking
+    industryId
     skills
     jobCategories
-    education {
-        ...EducationFields
-    }
     experience {
         ...ExperienceFields
+    }
+    education {
+        ...EducationFields
     }
 }
 

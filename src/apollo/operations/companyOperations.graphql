@@ -4,6 +4,14 @@ query Company($id: ID!) {
     }
 }
 
+query AutocompleteCompanies {
+    companies {
+        _id
+        name
+        avatarURL
+    }
+}
+
 mutation UpdateCompany(
     $id: ID!
     $avatarFile: Upload

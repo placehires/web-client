@@ -16,6 +16,9 @@ const FormikTextField: React.FC<FormikTextFieldProps> = ({ name, ...textFieldPro
       name={name}
       label={startCase(name)}
       variant="outlined"
+      SelectProps={{
+        native: true
+      }}
       {...textFieldProps}
     />
   );

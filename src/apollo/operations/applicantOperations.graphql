@@ -16,7 +16,7 @@ mutation CreateApplicantProfile(
    $uid: String!
 ) {
     createApplicantProfile(uid: $uid) {
-    ...ApplicantIntroFields
+        ...ApplicantIntroFields
     }
 }
 
