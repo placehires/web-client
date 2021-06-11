@@ -2,9 +2,15 @@ import { ApolloError, DataProxy, isApolloError, TypedDocumentNode } from "@apoll
 import { ErrorCode } from "../generated/graphqlTypes";
 
 /** Checks if error is Apollo Error, and checks if error codes match */
-export const isApolloErrorWithCode = (err: any, code: ErrorCode): err is ApolloError => {
+export const isApolloErrorWithOneOfCodes = (
+  err: any,
+  ...codes: ErrorCode[]
+): err is ApolloError => {
   if (isApolloError(err)) {
-    return err.graphQLErrors.length && err.graphQLErrors[0].extensions.code === code;
+    if (err.graphQLErrors.length) {
+      const errorCode = err.graphQLErrors[0]?.extensions?.code;
+      return !!errorCode && codes.includes(errorCode);
+    }
   }
   return false;
 };

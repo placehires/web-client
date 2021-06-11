@@ -24,7 +24,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
   const [headline, setHeadline] = useState(defaultValues.headline);
   const [avatar, setAvatar] = useState<File>(null);
   const [background, setBackground] = useState<File>(null);
-  const [updateRecruiter] = useUpdateRecruiterMutation();
+  const [updateRecruiter, { loading: loadingRecruiter }] = useUpdateRecruiterMutation();
   const [updateApplicant, { loading }] = useUpdateApplicantIntroMutation();
   const isApplicant = user.role == APPLICANT_ROLE;
 
@@ -102,7 +102,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             </Grid>
           </Grid>
         </DialogContent>
-        <DialogSaveDeleteActions loadingSave={loading} />
+        <DialogSaveDeleteActions loadingSave={loading || loadingRecruiter} />
       </form>
     </Dialog>
   );

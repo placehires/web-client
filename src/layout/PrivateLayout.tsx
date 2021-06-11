@@ -13,7 +13,7 @@ type PrivateLayoutProps = {
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
   disableHorizontalGuttersMobile?: boolean;
-  maxWidth?: "md" | "lg"; // default "lg"
+  maxWidth?: "md" | "lg"; // default "md"
 };
 
 const PrivateLayout: React.FC<PrivateLayoutProps> = ({

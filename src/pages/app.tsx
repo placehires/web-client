@@ -1,13 +1,14 @@
 import DateFnsUtils from "@date-io/date-fns";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import { Router } from "@reach/router";
-import React from "react";
+import React, { memo } from "react";
 import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APP_BACKGROUND } from "../constants/styles";
+import withAuthenticationProvider from "../hocs/providers/app/withAuthenticationProvider";
+import withConfirmDialogProvider from "../hocs/providers/app/withConfirmDialogProvider";
+import withGlobalContextProvider from "../hocs/providers/app/withGlobalContextProvider";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
-import withAuthenticationProvider from "../hocs/withAuthenticationProvider";
-import withGlobalContextProvider from "../hocs/withGlobalContextProvider";
 import Application from "../private-pages/Applications";
 import DirectPayment from "../private-pages/checkout/DirectPayment";
 import Subscription from "../private-pages/checkout/Subscription";
@@ -20,7 +21,7 @@ import Profile from "../private-pages/Profile";
 import Questionnaire from "../private-pages/Questionnaire";
 import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 
-const App: React.FC<AuthInjectedProps> = () => {
+const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
     <MuiPickersUtilsProvider utils={DateFnsUtils}>
       <Helmet>
@@ -43,6 +44,8 @@ const App: React.FC<AuthInjectedProps> = () => {
       </Router>
     </MuiPickersUtilsProvider>
   );
-};
+});
 
-export default withGlobalContextProvider(withAuthenticationProvider(App));
+export default withGlobalContextProvider(
+  withAuthenticationProvider(withConfirmDialogProvider(App))
+);

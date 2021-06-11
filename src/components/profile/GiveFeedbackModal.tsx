@@ -3,8 +3,8 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../services/notificationService";
-import { handleInputChangeWithName } from "../../utils/utils";
+import { handleInputChangeWithName } from "../../utils/inputUtils";
+import { alertSuccess } from "../../utils/popupUtils";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface GiveFeedbackModalProps {

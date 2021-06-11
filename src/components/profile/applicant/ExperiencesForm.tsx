@@ -1,78 +1,90 @@
-import { Grid, TextField } from "@material-ui/core";
-import { DatePicker } from "@material-ui/pickers";
-import { MaterialUiPickersDate } from "@material-ui/pickers/typings/date";
-import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
-import { Experience } from "../../../generated/graphqlTypes";
-import { handleInputChangeWithName } from "../../../utils/utils";
+import { Avatar, Checkbox, FormControlLabel, Grid } from "@material-ui/core";
+import { useField } from "formik";
+import React from "react";
+import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../../constants/general";
+import { useAutocompleteCompaniesQuery } from "../../../generated/graphqlHooks";
+import { Position } from "../../../generated/graphqlTypes";
+import { selectOptionsToOptionNodes } from "../../../utils/uiUtils";
+import FormikAutocompleteTextField from "../../input/formik/FormikAutocompleteTextField";
+import FormikDatePicker from "../../input/formik/FormikDatePicker";
+import FormikTextField from "../../input/formik/FormikTextField";
 
-export type ExperiencesFormType = Omit<Experience, "__typename" | "_id">;
-
-type ExperiencesFormProps = {
-  experience: ExperiencesFormType;
-  setExperience: Dispatch<SetStateAction<ExperiencesFormType>>;
+export type ExperiencesFormProps = {
+  positions: Position[];
+  loadingPositions: boolean;
 };
 
-const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ experience, setExperience }) => {
-  const { companyName, description, startDate, endDate } = experience;
+const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPositions }) => {
+  const [startDateField] = useField("startDate");
+  const [endDateField, _, { setValue }] = useField("endDate");
+  const { data, loading } = useAutocompleteCompaniesQuery();
 
-  const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    handleInputChangeWithName(e, experience, setExperience);
-  };
-
-  const handleDateChange = (
-    date: MaterialUiPickersDate,
-    datePropertyName: keyof ExperiencesFormType
-  ) => {
-    setExperience((experience) => ({
-      ...experience,
-      [datePropertyName]: date
-    }));
-  };
-
+  // TODO: Company name from existing companies
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12} sm={12}>
-        <TextField
+      <Grid item xs={12}>
+        <FormikAutocompleteTextField
           required
-          name="companyName"
-          value={companyName}
-          onChange={handleInputChange}
-          variant="outlined"
+          freeSolo
           fullWidth
-          label="Company Name"
+          disableClearable
+          inputName="position"
+          loading={loadingPositions}
+          options={(positions || []).map((opt) => opt.name)}
         />
       </Grid>
-      <Grid item xs={12} sm={12}>
-        <TextField
+      <Grid item xs={12}>
+        <FormikTextField required select fullWidth name="employmentType">
+          {selectOptionsToOptionNodes(EMPLOYMENT_TYPE_OPTIONS)}
+        </FormikTextField>
+      </Grid>
+      <Grid item xs={12}>
+        <FormikAutocompleteTextField
           required
-          name="description"
-          value={description}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Description"
+          name="company"
+          inputName="companyName"
+          loading={loading}
+          options={data?.companies || []}
+          getOptionLabel={(c) => c.name}
+          freeSolo
+          getOptionImage={(c) => <Avatar variant="square" src={getCompanyAvatarURL(c.avatarURL)} />}
+          defaultOptionImage={<Avatar variant="square" src={getCompanyAvatarURL()} />}
+        />
+      </Grid>
+      <Grid item xs={12}>
+        <FormikTextField name="description" fullWidth multiline rows={5} />
+      </Grid>
+      <Grid item xs={12}>
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={!endDateField.value}
+              onChange={(_, v) => (v ? setValue(null) : setValue(new Date()))}
+            />
+          }
+          label="I am currently working here"
         />
       </Grid>
       <Grid item xs={12} sm={6}>
-        <DatePicker
+        <FormikDatePicker
           required
           views={["year", "month"]}
-          label="Start Date"
-          inputVariant="outlined"
-          value={startDate}
-          onChange={(date) => handleDateChange(date, "startDate")}
           fullWidth
+          name="startDate"
+          maxDate={new Date()}
+          maxDateMessage="Start date can't be past today's date"
         />
       </Grid>
       <Grid item xs={12} sm={6}>
-        <DatePicker
-          required
+        <FormikDatePicker
+          required={!!endDateField.value}
+          disabled={!endDateField.value}
           views={["year", "month"]}
-          label="End Date"
-          inputVariant="outlined"
-          minDate={startDate}
-          value={endDate}
-          onChange={(date) => handleDateChange(date, "endDate")}
+          name="endDate"
+          minDate={startDateField.value}
+          maxDate={new Date()}
+          minDateMessage="End date can't be before start date"
+          maxDateMessage="End date can't be past today's date"
           fullWidth
         />
       </Grid>

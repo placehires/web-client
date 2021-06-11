@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogProps } from "@material-ui/core";
 import React, { FormEvent } from "react";
+import { useConfirmDialog } from "../../hooks/dialogHooks";
 import DialogSaveDeleteActions from "./DialogSaveDeleteActions";
 import DialogTitleWithClose from "./DialogTitleWithClose";
 
@@ -59,6 +60,11 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
     onSave();
   };
 
+  const showDeleteConfirm = useConfirmDialog(onDelete, {
+    title: "Delete experience",
+    confirmText: "Delete"
+  });
+
   return (
     <Dialog open={open} onClose={onClose} maxWidth={maxWidth} fullWidth>
       <form onSubmit={handleSaveSubmit}>
@@ -66,7 +72,7 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
         <DialogContent dividers>{children}</DialogContent>
         <DialogSaveDeleteActions
           loadingSave={loadingSave}
-          onDelete={onDelete}
+          onDelete={onDelete && showDeleteConfirm}
           loadingDelete={loadingDelete}
           saveText={saveText}
         />

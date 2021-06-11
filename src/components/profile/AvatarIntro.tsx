@@ -1,12 +1,11 @@
-import { Avatar, Button, Grid, IconButton, Typography } from "@material-ui/core";
+import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
-import LocationOnIcon from "@material-ui/icons/LocationOn";
 import React, { useRef, useState } from "react";
 import { useUpdateSeekingStatusMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../services/notificationService";
-import { handleImagePreview } from "../../utils/utils";
+import { handleImagePreview } from "../../utils/inputUtils";
+import { alertSuccess } from "../../utils/popupUtils";
 
 type AvatarIntroProps = {
   avatarURL: string;
@@ -65,13 +64,16 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           <Typography variant="h4" className={classes.title}>
             {title}
           </Typography>
-          <Grid className={classes.textWithIcon}>
-            <LocationOnIcon color="secondary" />
-            <Typography> {location} </Typography>
-          </Grid>
-          <Grid item xs={12} className={classes.headline}>
-            <Typography>{`${headline || ""}`}</Typography>
-          </Grid>
+          <Typography color="textSecondary">{location}</Typography>
+          <Typography gutterBottom className={classes.headline}>
+            {headline || ""}
+          </Typography>
+          <Card className={classes.jobPreferencesWrapper} variant="outlined">
+            <Typography variant="h6">
+              {seeking ? "Currently seeking" : "Not currently seeking"}
+            </Typography>
+            <Typography>Software Engineer and Full Stack Developer roles </Typography>
+          </Card>
         </div>
       )}
       {setEditModal && (
@@ -82,7 +84,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             </IconButton>
           ) : (
             <Button
-              variant="outlined"
+              variant="contained"
               color="primary"
               onClick={() => setEditModal(true)}
               className={classes.editButton}
@@ -106,6 +108,7 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
   avatarWrapper: (props) => ({
     padding: 0,
     position: "relative",
+    alignSelf: "center",
     "&:hover": {
       opacity: props.setAvatar && 0.9
     }
@@ -148,6 +151,10 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
   editButton: {
     height: 40,
     width: 150
+  },
+  jobPreferencesWrapper: {
+    padding: theme.spacing(2),
+    backgroundColor: "#4A148B0A"
   }
 }));
 

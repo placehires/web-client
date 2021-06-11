@@ -8,7 +8,7 @@ import ExtendedButton from "../../components/ExtendedButton";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
-import { alertError, alertSuccess } from "../../services/notificationService";
+import { alertError, alertSuccess } from "../../utils/popupUtils";
 
 const PersonalAuth = () => {
   const classes = useStyles();

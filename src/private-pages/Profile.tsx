@@ -39,7 +39,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   }
 
   return (
-    <PrivateLayout maxWidth="md" disableGuttersMobile>
+    <PrivateLayout disableGuttersMobile>
       {loading ? (
         <LoadingComponent fixed />
       ) : error ? (
