@@ -13,6 +13,7 @@ export const DeleteConfirm = Template.bind({});
 DeleteConfirm.args = {
   title: "Delete something",
   text: "Are you sure you want to delete this?",
+  open: true,
   confirmText: "Delete",
   confirmAction: () => {}
 };
