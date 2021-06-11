@@ -66,9 +66,9 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
               <div className={classes.itemDetails}>
                 <Typography variant="h6">{experience.position}</Typography>
                 <Typography color="textSecondary">
-                  {experience.companyName}{" "}
+                  {experience.companyName}
                   {experience.employmentType
-                    ? `\u00B7 ${employmentTypeToReadable(experience.employmentType)}`
+                    ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
                     : ""}
                 </Typography>
                 <Typography color="textSecondary" gutterBottom>

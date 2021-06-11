@@ -153,12 +153,12 @@ type Experience {
   position: String!
   employmentType: EmploymentType
   company: String!
-  companyId: String
-  companyName: String
-  companyAvatarURL: String
   description: String
   startDate: DateTime!
   endDate: DateTime
+  companyId: String
+  companyName: String
+  companyAvatarURL: String
 }
 
 """User's work experience details"""
@@ -166,9 +166,6 @@ input ExperienceInput {
   position: String!
   employmentType: EmploymentType
   company: String!
-  companyId: String
-  companyName: String
-  companyAvatarURL: String
   description: String
   startDate: DateTime!
   endDate: DateTime
@@ -206,6 +203,7 @@ type Job {
   companyId: ObjectID!
   company: Company
   positionId: ObjectID!
+  employmentType: EmploymentType!
   active: Boolean
   description: String
   location: String
@@ -218,6 +216,7 @@ type Job {
 
 input JobFieldsInput {
   positionId: ObjectID!
+  employmentType: EmploymentType!
   active: Boolean
   description: String
   location: String
@@ -464,7 +463,7 @@ type Query {
   company(id: ID!): Company
 
   """Get all companies on the platform"""
-  companies: [Company]
+  companies(sortNameBy: SortOrder): [Company]
 
   """Get user feedback (paginated)"""
   feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
@@ -546,6 +545,12 @@ type Skill {
 
 input SkillFieldsInput {
   name: String!
+}
+
+"""Sort order for appropriate queries"""
+enum SortOrder {
+  ASC
+  DESC
 }
 
 type Subscription {

@@ -76,7 +76,6 @@ const ExperiencesModal: React.FC<ExperiencesModalProps> = ({
             ...fields,
             company: company?.name === companyName ? company._id : companyName
           };
-          console.log(experienceFields);
           if (!defaultExperience) {
             await addExperience({
               variables: {

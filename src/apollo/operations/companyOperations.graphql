@@ -5,7 +5,7 @@ query Company($id: ID!) {
 }
 
 query AutocompleteCompanies {
-    companies {
+    companies(sortNameBy: ASC) {
         _id
         name
         avatarURL
