@@ -45,8 +45,12 @@ const FormikAutocompleteTextField = <
 }: FormikAutoCompleteTextFieldProps<T, Multiple, DisableClearable, FreeSolo>) => {
   // Custom state to track value if "name" is not passed in
   const [customValue, setCustomValue] = useState(null);
-  const [{ value: formikValue }, meta, { setValue: setFormikValue }] = useField(name || "");
-  const [{ value: inputValue }, inputMeta, { setValue: setInputValue }] = useField(inputName || "");
+  const [{ value: formikValue }, meta, { setValue: setFormikValue }] = useField(
+    name || "placeholder"
+  );
+  const [{ value: inputValue }, inputMeta, { setValue: setInputValue }] = useField(
+    inputName || "placeholder"
+  );
   const [value, setValue] = name ? [formikValue, setFormikValue] : [customValue, setCustomValue];
   const [optionSelected, setOptionSelected] = useState(!!value);
 
