@@ -1,9 +1,3 @@
-fragment PositionFields on Position {
-    _id
-   name
-   industries
-}
-
 query Positions($industry: ObjectID) {
     positions(industry: $industry) {
         _id

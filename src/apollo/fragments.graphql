@@ -115,3 +115,9 @@ fragment IssueFields on Issue {
     sender
     message
 }
+
+fragment PositionFields on Position {
+    _id
+    name
+    industries
+}

@@ -897,6 +897,11 @@ export type IssueFieldsFragment = (
   & Pick<Issue, '_id' | 'sender' | 'message'>
 );
 
+export type PositionFieldsFragment = (
+  { __typename?: 'Position' }
+  & Pick<Position, '_id' | 'name' | 'industries'>
+);
+
 export type ApplicantQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
@@ -1398,11 +1403,6 @@ export type CreateBillingPortalSessionMutationVariables = Exact<{ [key: string]:
 export type CreateBillingPortalSessionMutation = (
   { __typename?: 'Mutation' }
   & Pick<Mutation, 'createBillingPortalSession'>
-);
-
-export type PositionFieldsFragment = (
-  { __typename?: 'Position' }
-  & Pick<Position, '_id' | 'name' | 'industries'>
 );
 
 export type PositionsQueryVariables = Exact<{
