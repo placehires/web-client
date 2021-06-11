@@ -4,7 +4,7 @@ import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
 import { Styles } from "@material-ui/styles/withStyles";
 import classNames from "classnames";
 import React from "react";
-import { mergeTwoConditionalStylesResponsively } from "../../utils/styles-utils";
+import { mergeTwoConditionalStylesResponsively } from "../../utils/stylesUtils";
 
 const defaultStyleOptions = {
   borderColor: "#757575",

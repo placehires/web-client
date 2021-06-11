@@ -15,6 +15,7 @@ type Applicant {
   summary: String
   backgroundURL: String
   avatarURL: String
+  industryId: ObjectID
   seeking: Boolean
   resumeURL: String
   experience: [Experience!]
@@ -92,6 +93,11 @@ input CompanySignUpInput {
 }
 
 """
+A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Date
+
+"""
 A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
 """
 scalar DateTime
@@ -122,6 +128,14 @@ A field whose value conforms to the standard internet email address format as sp
 """
 scalar EmailAddress
 
+"""Employment type"""
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACTOR
+  INTERN
+}
+
 """Error codes for Apollo Errors"""
 enum ErrorCode {
   UNAUTHENTICATED
@@ -136,16 +150,23 @@ enum ErrorCode {
 """Work experience details"""
 type Experience {
   _id: ObjectID!
-  companyName: String!
-  description: String!
+  position: String!
+  employmentType: EmploymentType
+  company: String!
+  description: String
   startDate: DateTime!
   endDate: DateTime
+  companyId: String
+  companyName: String
+  companyAvatarURL: String
 }
 
 """User's work experience details"""
 input ExperienceInput {
-  companyName: String!
-  description: String!
+  position: String!
+  employmentType: EmploymentType
+  company: String!
+  description: String
   startDate: DateTime!
   endDate: DateTime
 }
@@ -182,6 +203,7 @@ type Job {
   companyId: ObjectID!
   company: Company
   positionId: ObjectID!
+  employmentType: EmploymentType!
   active: Boolean
   description: String
   location: String
@@ -194,6 +216,7 @@ type Job {
 
 input JobFieldsInput {
   positionId: ObjectID!
+  employmentType: EmploymentType!
   active: Boolean
   description: String
   location: String
@@ -439,6 +462,9 @@ type Query {
   """Get a specific company on the platform"""
   company(id: ID!): Company
 
+  """Get all companies on the platform"""
+  companies(sortNameBy: SortOrder): [Company]
+
   """Get user feedback (paginated)"""
   feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
 
@@ -482,7 +508,7 @@ type Query {
   position(id: ID!): Position
 
   """Get all position. Only admin users can do this."""
-  positions: [Position!]
+  positions(industry: ObjectID): [Position!]
 
   """Get a specific recruiter user on the platform"""
   recruiter(id: ID!): Recruiter
@@ -519,6 +545,12 @@ type Skill {
 
 input SkillFieldsInput {
   name: String!
+}
+
+"""Sort order for appropriate queries"""
+enum SortOrder {
+  ASC
+  DESC
 }
 
 type Subscription {

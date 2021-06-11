@@ -5,7 +5,7 @@ import {
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, Education } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterRemove } from "../../../utils/graphql";
+import { updateCacheAfterRemove } from "../../../utils/graphqlUtils";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm from "./EducationForm";
 

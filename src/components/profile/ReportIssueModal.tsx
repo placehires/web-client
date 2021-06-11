@@ -1,7 +1,7 @@
 import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../services/notificationService";
+import { alertSuccess } from "../../utils/popupUtils";
 import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface ReportIssueModalProps {

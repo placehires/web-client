@@ -21,11 +21,12 @@ generates:
       maybeValue: T
       scalars:
         Date: Date
-        DateTime: string
+        DateTime: Date
         Upload: File
         PositiveInt: number
         URL: string
         EmailAddress: string
+        ObjectID: string
       namingConvention:
         enumValues: keep
   ./src/generated/graphqlHooks.ts:

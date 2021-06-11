@@ -16,7 +16,7 @@ import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
 import ExtendedButton from "../components/ExtendedButton";
 import PublicLayout from "../layout/PublicLayout";
-import { handleInputChangeWithName } from "../utils/utils";
+import { handleInputChangeWithName } from "../utils/inputUtils";
 
 const TEXT_FIELD_OPTIONS = {
   fullWidth: true,

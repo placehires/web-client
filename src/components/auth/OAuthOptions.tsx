@@ -3,7 +3,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { dividerWithContent } from "../../constants/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
-import { alertError } from "../../services/notificationService";
+import { alertError } from "../../utils/popupUtils";
 import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
