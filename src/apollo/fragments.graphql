@@ -22,6 +22,7 @@ fragment ExperienceFields on Experience {
     _id
     position
     employmentType
+    company
     companyId
     companyName
     companyAvatarURL
@@ -78,9 +79,19 @@ fragment NotificationFields on Notification {
     redirectLink
 }
 
+fragment JobBaseFields on Job {
+    _id
+    employmentType
+    positionId
+    location
+    recruiterId
+    companyId
+}
+
 fragment JobFields on Job {
     _id
     positionId
+    employmentType
     description
     location
     qualifications

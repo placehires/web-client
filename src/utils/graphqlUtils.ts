@@ -7,7 +7,7 @@ export const isApolloErrorWithOneOfCodes = (
   ...codes: ErrorCode[]
 ): err is ApolloError => {
   if (isApolloError(err)) {
-    if (!!err.graphQLErrors.length) {
+    if (err.graphQLErrors.length) {
       const errorCode = err.graphQLErrors[0]?.extensions?.code;
       return !!errorCode && codes.includes(errorCode);
     }

@@ -66,7 +66,7 @@ export const displayFieldError = <Values>(
     const errorCode = err.graphQLErrors[0]?.extensions?.code;
     const fieldNameOrObj = errorsToFieldName[errorCode];
     let fieldName = fieldNameOrObj as string;
-    let message = err.message;
+    let {message} = err;
     if (fieldNameOrObj && typeof fieldNameOrObj !== "string") {
       fieldName = fieldNameOrObj.fieldName;
       message = fieldNameOrObj.customErrorMessage;
@@ -86,7 +86,7 @@ export const getInitialValues = <Values extends Record<string, any>>(
   emptyValues: Values,
   filledValues: Partial<Values>
 ) => {
-  let initValues = emptyValues;
+  const initValues = emptyValues;
   if (filledValues) {
     Object.keys(emptyValues).forEach((key: keyof Values) => {
       initValues[key] = filledValues[key];

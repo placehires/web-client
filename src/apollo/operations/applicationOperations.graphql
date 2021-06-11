@@ -3,10 +3,7 @@ query ApplicantApplications {
         _id
         status
         job {
-            _id
-            recruiterId
-            positionId
-            companyId
+            ...JobBaseFields
             company {
                 _id
                 name
@@ -40,11 +37,7 @@ query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
             lastName
         }
         job {
-            _id
-            positionId
-            location
-            recruiterId
-            companyId
+           ...JobBaseFields
         }
     }
 }
