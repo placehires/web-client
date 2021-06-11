@@ -13,7 +13,8 @@ import { navigate } from "gatsby";
 import React, { useState } from "react";
 import { useCreateJobMutation } from "../../generated/graphqlHooks";
 import { EmploymentType } from "../../generated/graphqlTypes";
-import { handleInputChangeWithName, separateString } from "../../utils/utils";
+import { handleInputChangeWithName } from "../../utils/inputUtils";
+import { separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
 

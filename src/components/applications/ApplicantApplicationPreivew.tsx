@@ -15,8 +15,8 @@ import {
   ApplicationStatus
 } from "../../generated/graphqlTypes";
 import { updateCacheAfterRemove } from "../../utils/graphqlUtils";
+import { findLabel } from "../../utils/inputUtils";
 import { alertSuccess } from "../../utils/popupUtils";
-import { findLabel } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
 

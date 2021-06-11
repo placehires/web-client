@@ -16,6 +16,6 @@ DeleteConfirm.args = {
   open: true,
   confirmText: "Delete",
   confirmAction: () => {
-    console.log("Action confirmed!")
+    console.log("Action confirmed!");
   }
 };

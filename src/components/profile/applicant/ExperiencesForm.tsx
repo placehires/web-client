@@ -4,7 +4,7 @@ import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../../constants/general";
 import { useAutocompleteCompaniesQuery } from "../../../generated/graphqlHooks";
 import { Position } from "../../../generated/graphqlTypes";
-import { selectOptionsToOptionNodes } from "../../../utils/reactUtils";
+import { selectOptionsToOptionNodes } from "../../../utils/uiUtils";
 import FormikAutocompleteTextField from "../../input/formik/FormikAutocompleteTextField";
 import FormikDatePicker from "../../input/formik/FormikDatePicker";
 import FormikTextField from "../../input/formik/FormikTextField";

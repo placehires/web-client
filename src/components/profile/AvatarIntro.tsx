@@ -4,8 +4,8 @@ import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
 import { useUpdateSeekingStatusMutation } from "../../generated/graphqlHooks";
+import { handleImagePreview } from "../../utils/inputUtils";
 import { alertSuccess } from "../../utils/popupUtils";
-import { handleImagePreview } from "../../utils/utils";
 
 type AvatarIntroProps = {
   avatarURL: string;

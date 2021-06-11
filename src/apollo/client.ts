@@ -16,7 +16,7 @@ import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
 import { getUserToken, logout } from "../services/authService";
-import { inBrowser } from "../utils/browser";
+import { inBrowser } from "../utils/browserUtils";
 import { alertAction, alertError } from "../utils/popupUtils";
 
 // Setting token in the header on each request

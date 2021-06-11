@@ -1,6 +1,96 @@
-import { FormikHelpers } from "formik/dist/types";
+import { FormikHelpers } from "formik";
+import { ChangeEvent, Dispatch, SetStateAction } from "react";
+import { SelectOption } from "../constants/general";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { isApolloErrorWithOneOfCodes } from "./graphqlUtils";
+import { alertError } from "./popupUtils";
+import { keyInObj } from "./utils";
+
+export const handleImagePreview = (
+  file: File,
+  setImage: (image: any) => void,
+  setPreview: (preview: any) => void,
+  maxSize = 5242880
+) => {
+  if (file.size > maxSize) {
+    alertError("Please choose an image smaller than 5MB");
+    return;
+  }
+  setImage(file);
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    setPreview(reader.result);
+  };
+  if (file) reader.readAsDataURL(file);
+};
+
+export const findLabel = (options: SelectOption[], value: string | number) => {
+  const result = options.find((option) => option.value === value);
+  return result && result.label;
+};
+
+export const handleInputChangeWithName = <T>(
+  e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+  targetObj: T,
+  setTargetObj: Dispatch<SetStateAction<T>>
+) => {
+  const { name, type } = e.target;
+  let value = e.target.value as any;
+  if (type === "number") {
+    if (value === "" && keyInObj(targetObj, name) && targetObj[name]) return;
+    value = parseInt(value);
+  }
+  setTargetObj({
+    ...targetObj,
+    [name]: value
+  });
+};
+
+/**
+ * Find selected options based on their identifiers.
+ * Useful to get initial options for Autocomplete
+ */
+export const findSelectedOptions = <
+  I extends string | number,
+  O extends {
+    [k in K]: I;
+  },
+  K extends string
+>(
+  selectedIdentifiers: I[] | undefined,
+  options: O[],
+  optIdentifierKey: K
+) => {
+  if (!selectedIdentifiers || !options || selectedIdentifiers.length === 0) return [];
+  const identifierToOptionMap = {} as Record<string | number, O>;
+  options.forEach((opt) => {
+    identifierToOptionMap[opt[optIdentifierKey]] = opt;
+  });
+  return selectedIdentifiers.map((identifier) => identifierToOptionMap[identifier]);
+};
+
+/**
+ * Same as findSelectedOptions, but for a single object
+ */
+export const findSelectedOption = <
+  I extends string | number,
+  O extends {
+    [k in K]?: I;
+  },
+  K extends string
+>(
+  selectedIdentifier: I | undefined,
+  options: O[],
+  optIdentifierKey: K
+) => {
+  return findSelectedOptions(
+    selectedIdentifier && [selectedIdentifier],
+    options,
+    optIdentifierKey
+  )[0];
+};
+
+/** Below are Formik utils */
 
 export type ErrorHandlingObject = {
   errorCode: ErrorCode;
@@ -66,7 +156,7 @@ export const displayFieldError = <Values>(
     const errorCode = err.graphQLErrors[0]?.extensions?.code;
     const fieldNameOrObj = errorsToFieldName[errorCode];
     let fieldName = fieldNameOrObj as string;
-    let {message} = err;
+    let { message } = err;
     if (fieldNameOrObj && typeof fieldNameOrObj !== "string") {
       fieldName = fieldNameOrObj.fieldName;
       message = fieldNameOrObj.customErrorMessage;

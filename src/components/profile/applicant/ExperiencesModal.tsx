@@ -9,9 +9,8 @@ import {
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, EmploymentType, Experience } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { getInitialValues } from "../../../utils/formikUtils";
 import { updateCacheAfterAdd, updateCacheAfterRemove } from "../../../utils/graphqlUtils";
-import { findSelectedOption } from "../../../utils/utils";
+import { findSelectedOption, getInitialValues } from "../../../utils/inputUtils";
 import FormikDialog from "../../dialog/FormikDialog";
 import ExperiencesForm from "./ExperiencesForm";
 

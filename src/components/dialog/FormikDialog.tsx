@@ -3,7 +3,7 @@ import { Form, Formik, FormikConfig, FormikProps } from "formik";
 import { FormikValues } from "formik/dist/types";
 import React, { useCallback, useEffect, useState } from "react";
 import { useConfirmDialog } from "../../hooks/dialogHooks";
-import { displayFieldError, ErrorToFieldName } from "../../utils/formikUtils";
+import { displayFieldError, ErrorToFieldName } from "../../utils/inputUtils";
 import { alertError } from "../../utils/popupUtils";
 import DialogSaveDeleteActions from "./DialogSaveDeleteActions";
 import DialogTitleWithClose from "./DialogTitleWithClose";

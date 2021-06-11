@@ -2,7 +2,7 @@ import { Grid, TextField } from "@material-ui/core";
 import { DatePicker } from "@material-ui/pickers";
 import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Education } from "../../../generated/graphqlTypes";
-import { handleInputChangeWithName } from "../../../utils/utils";
+import { handleInputChangeWithName } from "../../../utils/inputUtils";
 
 export type EducationFormType = Omit<Education, "__typename" | "_id">;
 

@@ -19,9 +19,9 @@ export const useConfirmDialog = (
 
   return useMemo(() => {
     if (!confirmFactory) {
-      console.error("Provider for confirm context not found")
+      console.error("Provider for confirm context not found");
       return;
     }
-    return confirmFactory(onConfirm, options)
+    return confirmFactory(onConfirm, options);
   }, [onConfirm, options]);
 };
