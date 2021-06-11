@@ -28,7 +28,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="xs">
+    <Dialog open={open} onClose={handleClose} maxWidth="xs" style={{ zIndex: 1350 }}>
       <DialogTitleWithClose onClose={handleClose}>{title}</DialogTitleWithClose>
       <DialogContent dividers>{text}</DialogContent>
       <DialogActions>

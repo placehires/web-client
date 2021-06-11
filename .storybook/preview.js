@@ -5,6 +5,7 @@ import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
+import withConfirmDialogProvider from "../src/hocs/providers/app/withConfirmDialogProvider";
 
 // gatsby config
 global.___loader = {
@@ -25,7 +26,7 @@ const generateClassName = createGenerateClassName();
 const StylesDecorator = (storyFn) => (
   <StylesProvider injectFirst generateClassName={generateClassName}>
     <CssBaseline />
-    <ThemeProvider theme={theme}>{storyFn()}</ThemeProvider>
+    <ThemeProvider theme={theme}>{withConfirmDialogProvider(storyFn)()}</ThemeProvider>
   </StylesProvider>
 );
 

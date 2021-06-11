@@ -1,5 +1,5 @@
 import { RouteComponentProps } from "@reach/router";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import ConfirmDialog, {
   ConfirmDialogProps,
   OptionalConfirmDialogProps
@@ -28,10 +28,12 @@ const withConfirmDialogProvider = <P extends RouteComponentProps>(
       };
     };
 
+    const memoizedWrapped = useMemo(() => <WrappedComponent {...props} />, [props]);
+
     return (
       <ConfirmContext.Provider value={confirmFactory}>
         <ConfirmDialog {...dialogProps} open={open} handleClose={handleClose} />
-        <WrappedComponent {...props} />
+        {memoizedWrapped}
       </ConfirmContext.Provider>
     );
   };
