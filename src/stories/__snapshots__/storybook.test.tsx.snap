@@ -530,7 +530,8 @@ exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform
       <label
         className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
         data-shrink={false}
-        id="undefined-label"
+        htmlFor="123"
+        id="123-label"
       >
         Company
       </label>
@@ -548,6 +549,7 @@ exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform
           autoFocus={false}
           className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
           disabled={false}
+          id="123"
           name="company"
           onAnimationStart={[Function]}
           onBlur={[Function]}
@@ -665,8 +667,8 @@ exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform
       <label
         className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
         data-shrink={false}
-        htmlFor="mui-42570"
-        id="mui-42570-label"
+        htmlFor="12"
+        id="12-label"
       >
         Company
       </label>
@@ -684,7 +686,7 @@ exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform
           autoFocus={false}
           className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
           disabled={false}
-          id="mui-42570"
+          id="12"
           name="company"
           onAnimationStart={[Function]}
           onBlur={[Function]}

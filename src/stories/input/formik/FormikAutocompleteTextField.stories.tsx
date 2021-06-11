@@ -55,6 +55,7 @@ const freeFormArgs = {
 
 export const Freeform = Template.bind({});
 Freeform.args = {
+  id: "123",
   ...freeFormArgs,
   initialValues: {
     company: ""
@@ -63,6 +64,7 @@ Freeform.args = {
 
 export const FreeformWithInitialValue = Template.bind({});
 FreeformWithInitialValue.args = {
+  id: "12",
   ...freeFormArgs,
   initialValues: {
     company: selected.name
