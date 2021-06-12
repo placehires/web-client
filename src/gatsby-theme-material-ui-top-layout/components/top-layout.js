@@ -13,7 +13,7 @@ const TopLayout = ({ children, theme }) => {
     <Sentry.ErrorBoundary>
       <ApolloProvider client={client}>
         <ThemeTopLayout theme={theme}>
-          <LazyMotion strict features={domAnimation}>
+          <LazyMotion features={domAnimation}>
             <ReactNotification />
             <MDXProviderWithComponents>{children}</MDXProviderWithComponents>
           </LazyMotion>

@@ -1151,3 +1151,30 @@ export function useUpdateRecruiterMutation(baseOptions?: Apollo.MutationHookOpti
 export type UpdateRecruiterMutationHookResult = ReturnType<typeof useUpdateRecruiterMutation>;
 export type UpdateRecruiterMutationResult = Apollo.MutationResult<Types.UpdateRecruiterMutation>;
 export type UpdateRecruiterMutationOptions = Apollo.BaseMutationOptions<Types.UpdateRecruiterMutation, Types.UpdateRecruiterMutationVariables>;
+
+/**
+ * __useSkillsQuery__
+ *
+ * To run a query within a React component, call `useSkillsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useSkillsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useSkillsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useSkillsQuery(baseOptions?: Apollo.QueryHookOptions<Types.SkillsQuery, Types.SkillsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.SkillsQuery, Types.SkillsQueryVariables>(Operations.SkillsDocument, options);
+      }
+export function useSkillsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.SkillsQuery, Types.SkillsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.SkillsQuery, Types.SkillsQueryVariables>(Operations.SkillsDocument, options);
+        }
+export type SkillsQueryHookResult = ReturnType<typeof useSkillsQuery>;
+export type SkillsLazyQueryHookResult = ReturnType<typeof useSkillsLazyQuery>;
+export type SkillsQueryResult = Apollo.QueryResult<Types.SkillsQuery, Types.SkillsQueryVariables>;
