@@ -1312,3 +1312,4 @@ export function useSkillsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Typ
 export type SkillsQueryHookResult = ReturnType<typeof useSkillsQuery>;
 export type SkillsLazyQueryHookResult = ReturnType<typeof useSkillsLazyQuery>;
 export type SkillsQueryResult = Apollo.QueryResult<Types.SkillsQuery, Types.SkillsQueryVariables>;
+export type SkillsQueryResult = Apollo.QueryResult<Types.SkillsQuery, Types.SkillsQueryVariables>;

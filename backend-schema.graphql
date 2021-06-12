@@ -209,7 +209,6 @@ type Feedback {
   _id: ObjectID!
   sender: String
   message: String
-  rating: Int
   createdAt: DateTime
   rating: PositiveInt
 }
@@ -407,9 +406,6 @@ type Mutation {
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification!
 
-  """Mark issue as unresolved"""
-  unresolveIssue(id: ID!): Issue
-
   """
   Create Stripe direct payment checkout session. Returns a Stripe session id
   """
@@ -542,9 +538,6 @@ type Query {
 
   """Get all industries"""
   industries(active: Boolean): [Industry!]
-
-  """Get last user feedback"""
-  lastFeedback: [Feedback]
 
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
