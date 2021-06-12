@@ -17,12 +17,12 @@ type SkillsEditModalProps = {
 };
 
 const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
-  defaultSkills,
-  open,
-  onClose,
-  onSave,
-  loading
-}) => {
+                                                           defaultSkills,
+                                                           open,
+                                                           onClose,
+                                                           onSave,
+                                                           loading
+                                                         }) => {
   const [skills, setSkills] = useState(defaultSkills);
   const reorderedSkillsRef = useRef(defaultSkills.map((skill) => skill._id));
   const classes = useStyles();
@@ -44,16 +44,21 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
     setSkills(findSelectedOptions(reorderedSkillsRef.current, skills, "_id"));
   };
 
+  const modalRef = useRef(null);
+
   return (
     <ItemOperationDialog
+      ref={modalRef}
       open={open}
       onClose={handleCancel}
       title="Edit Skills"
       onSave={handleUpdate}
       loadingSave={loading}
       noPadding
+      maxHeight="calc(100% - 400px)"
     >
       <ReorderableList
+        constraintRef={modalRef}
         items={skills.map((skill) => ({
           id: skill._id,
           node: (
@@ -69,7 +74,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
         }))}
         itemClassName={classes.skill}
         className={classes.skills}
-        onChange={(reorderedObjs) => {
+        onOrderChange={(reorderedObjs) => {
           reorderedSkillsRef.current = reorderedObjs.map((item) => item.id);
         }}
       />

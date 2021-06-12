@@ -46,7 +46,7 @@ export type ItemOperationDialogProps = Pick<DialogProps, "open"> & {
 /**
  * A custom dialog with (optional) save and delete buttons
  */
-const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
+const ItemOperationDialog = React.forwardRef<unknown, ItemOperationDialogProps>(({
   children,
   onClose,
   open,
@@ -59,7 +59,7 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
   saveText,
   noPadding,
   maxHeight
-}) => {
+}, ref) => {
   const classes = useStyles({ maxHeight });
 
   const showDeleteConfirm = useConfirmDialog(onDelete, {
@@ -78,7 +78,7 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
       }}
     >
       <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
-      <DialogContent dividers style={noPadding && { padding: 0 }}>
+      <DialogContent   ref={ref} dividers style={noPadding && { padding: 0 }}>
         {children}
       </DialogContent>
       <DialogSaveDeleteActions
@@ -90,7 +90,7 @@ const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
       />
     </Dialog>
   );
-};
+});
 
 const useStyles = makeStyles<Theme, { maxHeight: string | number }>(() => ({
   paperScrollPaper: (props) => ({

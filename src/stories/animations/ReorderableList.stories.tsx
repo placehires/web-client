@@ -1,9 +1,10 @@
-import { IconButton, Theme, Typography } from "@material-ui/core";
+import { IconButton,Theme,Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
-import { Meta, Story } from "@storybook/react";
+import { Meta,Story } from "@storybook/react";
 import React from "react";
-import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";
+import ReorderableList,{ ReorderableListProps } from "../../components/animations/ReorderableList";
+import { Skill } from "../../generated/graphqlTypes";
 
 export default {
   title: "Components/Animations/ReorderableList",
@@ -16,13 +17,13 @@ const skills = [
   { _id: "60b555c2c24b2d0ccdce55cb", name: "Manual Dexterity" }
 ];
 
-const Template: Story<ReorderableListProps<string>> = (args) => {
+const Template: Story<ReorderableListProps<string> & {skills: Skill[]}> = (args) => {
   const classes = useStyles();
   console.log("YO");
 
   return (
     <ReorderableList
-      items={skills.map((skill, index) => ({
+      items={args.skills.map((skill, index) => ({
         id: skill._id,
         node: (
           <>
@@ -37,11 +38,20 @@ const Template: Story<ReorderableListProps<string>> = (args) => {
       }))}
       itemClassName={classes.skill}
       className={classes.skills}
+      {...args}
     />
   );
 };
 
 export const List = Template.bind({});
+List.args = {
+  skills,
+}
+
+export const ListWithOverflow = Template.bind({});
+List.args = {
+  skills: [...skills, ...skills, ...skills, ...skills],
+}
 
 const useStyles = makeStyles<Theme>((theme: Theme) => ({
   title: {
