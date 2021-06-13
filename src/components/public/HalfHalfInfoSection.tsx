@@ -45,18 +45,6 @@ const hideMdUp = (theme: Theme) => ({
 const useStyles = makeStyles<Theme, Partial<HalfHalfInfoSectionProps>>((theme: Theme) => ({
   wrapper: (props) => ({
     ...noBackgroundWrapper(props.minHeight)
-  }),
-  leftInfoSide: (props) => ({
-    ...(props.infoSide !== "left" && hideMdUp(theme)),
-    [theme.breakpoints.down("sm")]: {
-      marginBottom: theme.spacing(4)
-    }
-  }),
-  rightInfoSide: (props) => ({
-    ...(props.infoSide !== "right" && hideMdUp(theme)),
-    [theme.breakpoints.down("sm")]: {
-      display: "none"
-    }
   })
 }));
 

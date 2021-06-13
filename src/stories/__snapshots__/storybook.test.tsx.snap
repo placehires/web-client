@@ -895,8 +895,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
           data-shrink={false}
-          htmlFor="mui-64943"
-          id="mui-64943-label"
+          htmlFor="3"
+          id="3-label"
         >
           Company
         </label>
@@ -914,7 +914,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-64943"
+            id="3"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1085,8 +1085,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled"
           data-shrink={true}
-          htmlFor="mui-69908"
-          id="mui-69908-label"
+          htmlFor="4"
+          id="4-label"
         >
           Company
         </label>
@@ -1104,7 +1104,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-69908"
+            id="4"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1271,8 +1271,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
           data-shrink={false}
-          htmlFor="123"
-          id="123-label"
+          htmlFor="1"
+          id="1-label"
         >
           Company
         </label>
@@ -1290,7 +1290,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="123"
+            id="1"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1419,8 +1419,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
           data-shrink={false}
-          htmlFor="12"
-          id="12-label"
+          htmlFor="2"
+          id="2-label"
         >
           Company
         </label>
@@ -1438,7 +1438,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="12"
+            id="2"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1567,8 +1567,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined Mui-required Mui-required"
           data-shrink={false}
-          htmlFor="mui-32400"
-          id="mui-32400-label"
+          htmlFor="5"
+          id="5-label"
         >
           Companies
           <span
@@ -1593,7 +1593,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-32400"
+            id="5"
             name="companies"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1767,8 +1767,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined"
           data-shrink={true}
-          htmlFor="mui-17405"
-          id="mui-17405-label"
+          htmlFor="6"
+          id="6-label"
         >
           Companies
         </label>
@@ -1811,7 +1811,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-17405"
+            id="6"
             name="companies"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -1978,8 +1978,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined Mui-required Mui-required"
           data-shrink={false}
-          htmlFor="mui-69332"
-          id="mui-69332-label"
+          htmlFor="7"
+          id="7-label"
         >
           Company
           <span
@@ -2004,7 +2004,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-69332"
+            id="7"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -2176,8 +2176,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled Mui-required Mui-required"
           data-shrink={true}
-          htmlFor="mui-17076"
-          id="mui-17076-label"
+          htmlFor="9"
+          id="9-label"
         >
           Company
           <span
@@ -2214,7 +2214,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-17076"
+            id="9"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -2348,8 +2348,8 @@ Array [
         <label
           className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled Mui-required Mui-required"
           data-shrink={true}
-          htmlFor="mui-48639"
-          id="mui-48639-label"
+          htmlFor="8"
+          id="8-label"
         >
           Company
           <span
@@ -2386,7 +2386,7 @@ Array [
             autoFocus={false}
             className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
             disabled={false}
-            id="mui-48639"
+            id="8"
             name="company"
             onAnimationStart={[Function]}
             onBlur={[Function]}
@@ -2565,7 +2565,9 @@ Array [
     id="modal"
   />,
   <div
+    borderRadius={10}
     className="MuiLinearProgress-root BorderLinearProgress-root-74 BorderLinearProgress-root-76 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
+    height={20}
     role="progressbar"
   >
     <div
@@ -2671,26 +2673,26 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-83 makeStyles-wrapper-86"
+    className="makeStyles-wrapper-83 makeStyles-wrapper-84"
   >
     <div
       className="MuiGrid-root MuiGrid-container"
     >
       <div
-        className="MuiGrid-root makeStyles-leftInfoSide-84 makeStyles-leftInfoSide-87 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
         <div
-          className="makeStyles-wrapper-89 makeStyles-wrapper-92"
+          className="makeStyles-wrapper-85 makeStyles-wrapper-88"
         >
           <div>
             <h2
-              className="MuiTypography-root makeStyles-header-94 makeStyles-header-95 MuiTypography-h3"
+              className="MuiTypography-root makeStyles-header-90 makeStyles-header-91 MuiTypography-h3"
             >
               I'm on the left
             </h2>
           </div>
           <div
-            className="makeStyles-body-90 makeStyles-body-93"
+            className="makeStyles-body-86 makeStyles-body-89"
           >
             <p
               className="MuiTypography-root MuiTypography-body1"
@@ -2709,20 +2711,20 @@ Array [
         </p>
       </div>
       <div
-        className="MuiGrid-root makeStyles-rightInfoSide-85 makeStyles-rightInfoSide-88 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
         <div
-          className="makeStyles-wrapper-89 makeStyles-wrapper-96"
+          className="makeStyles-wrapper-85 makeStyles-wrapper-92"
         >
           <div>
             <h2
-              className="MuiTypography-root makeStyles-header-94 makeStyles-header-98 MuiTypography-h3"
+              className="MuiTypography-root makeStyles-header-90 makeStyles-header-94 MuiTypography-h3"
             >
               I'm on the left
             </h2>
           </div>
           <div
-            className="makeStyles-body-90 makeStyles-body-97"
+            className="makeStyles-body-86 makeStyles-body-93"
           >
             <p
               className="MuiTypography-root MuiTypography-body1"
@@ -2744,26 +2746,26 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-99 makeStyles-wrapper-102"
+    className="makeStyles-wrapper-95 makeStyles-wrapper-96"
   >
     <div
       className="MuiGrid-root MuiGrid-container"
     >
       <div
-        className="MuiGrid-root makeStyles-leftInfoSide-100 makeStyles-leftInfoSide-103 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
         <div
-          className="makeStyles-wrapper-105 makeStyles-wrapper-108"
+          className="makeStyles-wrapper-97 makeStyles-wrapper-100"
         >
           <div>
             <h2
-              className="MuiTypography-root makeStyles-header-110 makeStyles-header-111 MuiTypography-h3"
+              className="MuiTypography-root makeStyles-header-102 makeStyles-header-103 MuiTypography-h3"
             >
               I'm in the middle
             </h2>
           </div>
           <div
-            className="makeStyles-body-106 makeStyles-body-109"
+            className="makeStyles-body-98 makeStyles-body-101"
           >
             <p
               className="MuiTypography-root MuiTypography-body1"
@@ -2781,20 +2783,20 @@ Array [
         </p>
       </div>
       <div
-        className="MuiGrid-root makeStyles-rightInfoSide-101 makeStyles-rightInfoSide-104 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
         <div
-          className="makeStyles-wrapper-105 makeStyles-wrapper-112"
+          className="makeStyles-wrapper-97 makeStyles-wrapper-104"
         >
           <div>
             <h2
-              className="MuiTypography-root makeStyles-header-110 makeStyles-header-114 MuiTypography-h3"
+              className="MuiTypography-root makeStyles-header-102 makeStyles-header-106 MuiTypography-h3"
             >
               I'm in the middle
             </h2>
           </div>
           <div
-            className="makeStyles-body-106 makeStyles-body-113"
+            className="makeStyles-body-98 makeStyles-body-105"
           >
             <p
               className="MuiTypography-root MuiTypography-body1"
@@ -2816,7 +2818,7 @@ Array [
   />,
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-117 makeStyles-header-118 MuiTypography-h3 MuiTypography-alignCenter"
+      className="MuiTypography-root makeStyles-header-109 makeStyles-header-110 MuiTypography-h3 MuiTypography-alignCenter"
     >
       I'm in the middle
     </h2>
@@ -2831,7 +2833,7 @@ Array [
   />,
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-115 makeStyles-header-116 MuiTypography-h3"
+      className="MuiTypography-root makeStyles-header-107 makeStyles-header-108 MuiTypography-h3"
     >
       I'm on the left
     </h2>
@@ -2845,17 +2847,17 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-126 makeStyles-wrapper-129"
+    className="makeStyles-wrapper-118 makeStyles-wrapper-121"
   >
     <div>
       <h2
-        className="MuiTypography-root makeStyles-header-131 makeStyles-header-132 MuiTypography-h3"
+        className="MuiTypography-root makeStyles-header-123 makeStyles-header-124 MuiTypography-h3"
       >
         I can have any children components
       </h2>
     </div>
     <div
-      className="makeStyles-body-127 makeStyles-body-130"
+      className="makeStyles-body-119 makeStyles-body-122"
     >
       <h1
         className="MuiTypography-root MuiTypography-h1"
@@ -2873,20 +2875,20 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-133 makeStyles-wrapper-136"
+    className="makeStyles-wrapper-125 makeStyles-wrapper-128"
   >
     <div
       className="MuiContainer-root MuiContainer-maxWidthLg"
     >
       <div>
         <h2
-          className="MuiTypography-root makeStyles-header-138 makeStyles-header-139 MuiTypography-h3"
+          className="MuiTypography-root makeStyles-header-130 makeStyles-header-131 MuiTypography-h3"
         >
           With background
         </h2>
       </div>
       <div
-        className="makeStyles-body-134 makeStyles-body-137"
+        className="makeStyles-body-126 makeStyles-body-129"
       >
         <p
           className="MuiTypography-root MuiTypography-body1"
@@ -2905,17 +2907,17 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-119 makeStyles-wrapper-122"
+    className="makeStyles-wrapper-111 makeStyles-wrapper-114"
   >
     <div>
       <h2
-        className="MuiTypography-root makeStyles-header-124 makeStyles-header-125 MuiTypography-h3"
+        className="MuiTypography-root makeStyles-header-116 makeStyles-header-117 MuiTypography-h3"
       >
         I have text
       </h2>
     </div>
     <div
-      className="makeStyles-body-120 makeStyles-body-123"
+      className="makeStyles-body-112 makeStyles-body-115"
     >
       <p
         className="MuiTypography-root MuiTypography-body1"
@@ -2934,18 +2936,18 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-140 makeStyles-wrapper-145"
+    className="makeStyles-wrapper-132 makeStyles-wrapper-137"
   >
     <div
-      className="makeStyles-step-141 makeStyles-step-151"
+      className="makeStyles-step-133 makeStyles-step-143"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-152 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-134 makeStyles-labelNumber-144 MuiTypography-h4"
       >
         1
       </span>
       <div
-        className="makeStyles-labelInfo-144 makeStyles-labelInfo-154"
+        className="makeStyles-labelInfo-136 makeStyles-labelInfo-146"
       >
         <SvgrURL />
         <h4
@@ -2961,15 +2963,15 @@ Array [
       </div>
     </div>
     <div
-      className="makeStyles-step-141 makeStyles-step-156"
+      className="makeStyles-step-133 makeStyles-step-148"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-157 makeStyles-withConnector-143 makeStyles-withConnector-158 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-134 makeStyles-labelNumber-149 makeStyles-withConnector-135 makeStyles-withConnector-150 MuiTypography-h4"
       >
         2
       </span>
       <div
-        className="makeStyles-labelInfo-144 makeStyles-labelInfo-159"
+        className="makeStyles-labelInfo-136 makeStyles-labelInfo-151"
       >
         <SvgrURL />
         <h4
@@ -2985,15 +2987,15 @@ Array [
       </div>
     </div>
     <div
-      className="makeStyles-step-141 makeStyles-step-161"
+      className="makeStyles-step-133 makeStyles-step-153"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-162 makeStyles-withConnector-143 makeStyles-withConnector-163 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-134 makeStyles-labelNumber-154 makeStyles-withConnector-135 makeStyles-withConnector-155 MuiTypography-h4"
       >
         3
       </span>
       <div
-        className="makeStyles-labelInfo-144 makeStyles-labelInfo-164"
+        className="makeStyles-labelInfo-136 makeStyles-labelInfo-156"
       >
         <SvgrURL />
         <h4
@@ -3018,46 +3020,46 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-215 makeStyles-wrapper-220"
+    className="makeStyles-wrapper-207 makeStyles-wrapper-212"
   >
     <div
-      className="makeStyles-step-216 makeStyles-step-226"
+      className="makeStyles-step-208 makeStyles-step-218"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-227 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-209 makeStyles-labelNumber-219 MuiTypography-h4"
       >
         1
       </span>
       <div
-        className="makeStyles-labelInfo-219 makeStyles-labelInfo-229"
+        className="makeStyles-labelInfo-211 makeStyles-labelInfo-221"
       >
         I become vertical 
       </div>
     </div>
     <div
-      className="makeStyles-step-216 makeStyles-step-231"
+      className="makeStyles-step-208 makeStyles-step-223"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-232 makeStyles-withConnector-218 makeStyles-withConnector-233 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-209 makeStyles-labelNumber-224 makeStyles-withConnector-210 makeStyles-withConnector-225 MuiTypography-h4"
       >
         2
       </span>
       <div
-        className="makeStyles-labelInfo-219 makeStyles-labelInfo-234"
+        className="makeStyles-labelInfo-211 makeStyles-labelInfo-226"
       >
         when screen size
       </div>
     </div>
     <div
-      className="makeStyles-step-216 makeStyles-step-236"
+      className="makeStyles-step-208 makeStyles-step-228"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-237 makeStyles-withConnector-218 makeStyles-withConnector-238 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-209 makeStyles-labelNumber-229 makeStyles-withConnector-210 makeStyles-withConnector-230 MuiTypography-h4"
       >
         3
       </span>
       <div
-        className="makeStyles-labelInfo-219 makeStyles-labelInfo-239"
+        className="makeStyles-labelInfo-211 makeStyles-labelInfo-231"
       >
          is &lt; 'sm'
       </div>
@@ -3072,46 +3074,46 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-165 makeStyles-wrapper-170"
+    className="makeStyles-wrapper-157 makeStyles-wrapper-162"
   >
     <div
-      className="makeStyles-step-166 makeStyles-step-176"
+      className="makeStyles-step-158 makeStyles-step-168"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-177 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-159 makeStyles-labelNumber-169 MuiTypography-h4"
       >
         1
       </span>
       <div
-        className="makeStyles-labelInfo-169 makeStyles-labelInfo-179"
+        className="makeStyles-labelInfo-161 makeStyles-labelInfo-171"
       >
         Step 1
       </div>
     </div>
     <div
-      className="makeStyles-step-166 makeStyles-step-181"
+      className="makeStyles-step-158 makeStyles-step-173"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-182 makeStyles-withConnector-168 makeStyles-withConnector-183 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-159 makeStyles-labelNumber-174 makeStyles-withConnector-160 makeStyles-withConnector-175 MuiTypography-h4"
       >
         2
       </span>
       <div
-        className="makeStyles-labelInfo-169 makeStyles-labelInfo-184"
+        className="makeStyles-labelInfo-161 makeStyles-labelInfo-176"
       >
         Step 2
       </div>
     </div>
     <div
-      className="makeStyles-step-166 makeStyles-step-186"
+      className="makeStyles-step-158 makeStyles-step-178"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-187 makeStyles-withConnector-168 makeStyles-withConnector-188 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-159 makeStyles-labelNumber-179 makeStyles-withConnector-160 makeStyles-withConnector-180 MuiTypography-h4"
       >
         3
       </span>
       <div
-        className="makeStyles-labelInfo-169 makeStyles-labelInfo-189"
+        className="makeStyles-labelInfo-161 makeStyles-labelInfo-181"
       >
         Step 3
       </div>
@@ -3126,46 +3128,46 @@ Array [
     id="modal"
   />,
   <div
-    className="makeStyles-wrapper-190 makeStyles-wrapper-195"
+    className="makeStyles-wrapper-182 makeStyles-wrapper-187"
   >
     <div
-      className="makeStyles-step-191 makeStyles-step-201"
+      className="makeStyles-step-183 makeStyles-step-193"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-202 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-184 makeStyles-labelNumber-194 MuiTypography-h4"
       >
         1
       </span>
       <div
-        className="makeStyles-labelInfo-194 makeStyles-labelInfo-204"
+        className="makeStyles-labelInfo-186 makeStyles-labelInfo-196"
       >
         Sooooo
       </div>
     </div>
     <div
-      className="makeStyles-step-191 makeStyles-step-206"
+      className="makeStyles-step-183 makeStyles-step-198"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-207 makeStyles-withConnector-193 makeStyles-withConnector-208 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-184 makeStyles-labelNumber-199 makeStyles-withConnector-185 makeStyles-withConnector-200 MuiTypography-h4"
       >
         2
       </span>
       <div
-        className="makeStyles-labelInfo-194 makeStyles-labelInfo-209"
+        className="makeStyles-labelInfo-186 makeStyles-labelInfo-201"
       >
         Muchhhh
       </div>
     </div>
     <div
-      className="makeStyles-step-191 makeStyles-step-211"
+      className="makeStyles-step-183 makeStyles-step-203"
     >
       <span
-        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-212 makeStyles-withConnector-193 makeStyles-withConnector-213 MuiTypography-h4"
+        className="MuiTypography-root makeStyles-labelNumber-184 makeStyles-labelNumber-204 makeStyles-withConnector-185 makeStyles-withConnector-205 MuiTypography-h4"
       >
         3
       </span>
       <div
-        className="makeStyles-labelInfo-194 makeStyles-labelInfo-214"
+        className="makeStyles-labelInfo-186 makeStyles-labelInfo-206"
       >
         Spaceeee
       </div>

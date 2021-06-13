@@ -16,7 +16,7 @@ export type ExperiencesFormProps = {
 
 const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPositions }) => {
   const [startDateField] = useField("startDate");
-  const [endDateField, _, { setValue }] = useField("endDate");
+  const [endDateField, , { setValue }] = useField("endDate");
   const { data, loading } = useAutocompleteCompaniesQuery();
 
   // TODO: Company name from existing companies

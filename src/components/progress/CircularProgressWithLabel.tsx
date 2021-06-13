@@ -73,7 +73,7 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<CircularProgressWithLabelProps>>((theme) => ({
+const useStyles = makeStyles<Theme, Partial<CircularProgressWithLabelProps>>(() => ({
   wrapper: {
     display: "inline-flex",
     position: "relative"

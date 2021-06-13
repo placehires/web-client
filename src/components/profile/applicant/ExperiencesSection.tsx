@@ -116,14 +116,6 @@ export const useStyles = makeStyles((theme: Theme) => ({
   divider: {
     marginTop: theme.spacing(2),
     marginBottom: theme.spacing(2)
-  },
-  textWithIcon: {
-    display: "flex",
-    flexWrap: "nowrap",
-    whiteSpace: "nowrap",
-    "& svg": {
-      marginRight: theme.spacing(1)
-    }
   }
 }));
 

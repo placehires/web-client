@@ -25,7 +25,7 @@ const ReorderableList = <K extends string | number>({
 
   useEffect(() => {
     if (onOrderChange) onOrderChange(order);
-  }, [order]);
+  }, [order]); // eslint-disable-line
 
   return (
     <ul
@@ -42,13 +42,14 @@ const ReorderableList = <K extends string | number>({
         <ReorderableItem
           className={itemClassName}
           key={item.id}
-          children={item.node}
           index={index}
           updatePosition={updatePosition}
           updateOrder={updateOrder}
           constraintRef={customConstraintRef || constraintRef}
           length={order.length}
-        />
+        >
+          {item.node}
+        </ReorderableItem>
       ))}
     </ul>
   );
@@ -69,7 +70,6 @@ type ReorderableItemProps = {
   };
   constraintRef: React.MutableRefObject<any>;
   length: number;
-  dragElastic?: number;
 };
 
 const ReorderableItem: React.FC<ReorderableItemProps> = ({
@@ -83,8 +83,7 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
     tap: 1
   },
   length,
-  constraintRef,
-  dragElastic
+  constraintRef
 }) => {
   const [isDragging, setDragging] = useState(false);
   const [layout, setLayout] = useState(true);

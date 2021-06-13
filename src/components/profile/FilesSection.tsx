@@ -1,4 +1,4 @@
-import { Link, Theme, Typography } from "@material-ui/core";
+import { Link, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
@@ -40,7 +40,7 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
   );
 };
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles(() => ({
   fileWrapper: {
     display: "flex",
     alignItems: "center",

@@ -23,5 +23,5 @@ export const useConfirmDialog = (
       return;
     }
     return confirmFactory(onConfirm, options);
-  }, [onConfirm, options]);
+  }, [onConfirm, options, confirmFactory]);
 };
