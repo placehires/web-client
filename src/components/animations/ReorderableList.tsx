@@ -35,7 +35,7 @@ const ReorderableList = <K extends string | number>({
         listStyleType: "none",
         margin: 0,
         padding: 0,
-        overflowY: "hidden"
+        overflowY: "auto"
       }}
     >
       {order.map((item, index) => (
@@ -47,7 +47,6 @@ const ReorderableList = <K extends string | number>({
           updatePosition={updatePosition}
           updateOrder={updateOrder}
           constraintRef={customConstraintRef || constraintRef}
-          dragElastic={customConstraintRef ? 0 : 0.5}
           length={order.length}
         />
       ))}
@@ -106,10 +105,11 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
       layout={layout}
       initial={false}
       style={{
-        zIndex: isDragging ? 3 : 1
+        zIndex: isDragging ? 3 : 1,
+        cursor: "move"
       }}
       dragConstraints={constraintRef}
-      dragElastic={dragElastic}
+      dragElastic={0}
       whileHover={{
         scale: scale.hover,
         boxShadow: "0px 3px 3px rgba(0,0,0,0.15)"
@@ -123,7 +123,7 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
       onDragStart={() => setDragging(true)}
       onDragEnd={() => setDragging(false)}
       onDrag={(event) => {
-        if (!("clientY" in event)) return;
+        if (!("clientY" in event) || !ref.current || !constraintRef.current) return;
         const constraintEl = constraintRef.current;
         const { scrollTop, scrollTopMax } = constraintEl;
         const { top, bottom } = constraintEl.getBoundingClientRect();
@@ -152,7 +152,6 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
           constraintEl.scrollTo({ top: scrollTop + offset });
           updateOrder(index, offset);
           recentlyScrolledRef.current = true;
-          console.log(scrollFreq);
           setTimeout(() => (recentlyScrolledRef.current = false), scrollFreq);
         }
       }}

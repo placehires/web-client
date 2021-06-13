@@ -46,10 +46,12 @@ export const useMeasurePosition = (update: (position: Position) => void) => {
 
   // Update the measured position of the item so we can calculate when we should rearrange.
   useEffect(() => {
-    update({
-      height: ref.current.offsetHeight,
-      top: ref.current.offsetTop
-    });
+    if (ref.current) {
+      update({
+        height: ref.current.offsetHeight,
+        top: ref.current.offsetTop
+      });
+    }
   });
 
   return ref;

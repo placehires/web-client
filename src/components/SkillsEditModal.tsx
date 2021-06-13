@@ -73,7 +73,6 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
           )
         }))}
         itemClassName={classes.skill}
-        className={classes.skills}
         onOrderChange={(reorderedObjs) => {
           reorderedSkillsRef.current = reorderedObjs.map((item) => item.id);
         }}
@@ -86,14 +85,7 @@ const useStyles = makeStyles<Theme>((theme: Theme) => ({
   title: {
     flex: 1
   },
-  skills: {
-    padding: "0",
-    margin: "0",
-    listStyleType: "none",
-    overflowY: "auto"
-  },
   skill: {
-    cursor: "move",
     backgroundColor: "#fff",
     position: "relative",
     display: "flex",

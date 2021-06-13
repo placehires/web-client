@@ -19,11 +19,10 @@ const skills = [
 
 const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (args) => {
   const classes = useStyles();
-  console.log("YO");
 
   return (
     <ReorderableList
-      items={args.skills.map((skill, index) => ({
+      items={args.skills.map((skill) => ({
         id: skill._id,
         node: (
           <>
@@ -49,8 +48,16 @@ List.args = {
 };
 
 export const ListWithOverflow = Template.bind({});
-List.args = {
-  skills: [...skills, ...skills, ...skills, ...skills]
+ListWithOverflow.args = {
+  skills: [
+    ...skills,
+    { _id: "60b555c2c24b2d0ccdce552f", name: "Fast" },
+    { _id: "60b555c2c24b2d0ccdce5539", name: "Sleep" },
+    { _id: "60b555c2c24b2d0ccdce554b", name: "Eat" },
+    { _id: "60b555c2c24b2d0ccdce555f", name: "Jump" },
+    { _id: "60b555c2c24b2d0ccdce5569", name: "Hard" },
+    { _id: "60b555c2c24b2d0ccdce557b", name: "Bone" }
+  ]
 };
 
 const useStyles = makeStyles<Theme>((theme: Theme) => ({
@@ -58,10 +65,7 @@ const useStyles = makeStyles<Theme>((theme: Theme) => ({
     flex: 1
   },
   skills: {
-    maxHeight: 550,
-    padding: "0",
-    margin: "0",
-    listStyleType: "none"
+    maxHeight: 400
   },
   skill: {
     position: "relative",
