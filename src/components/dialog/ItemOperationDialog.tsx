@@ -44,53 +44,59 @@ export type ItemOperationDialogProps = Pick<DialogProps, "open"> & {
 };
 
 /**
- * A custom dialog with (optional) save and delete buttons
+ * A custom dialog with (optional) save and delete buttons.
+ * Ref is forwarded to dialog content
  */
-const ItemOperationDialog = React.forwardRef<unknown, ItemOperationDialogProps>(({
-  children,
-  onClose,
-  open,
-  title,
-  onSave,
-  onDelete,
-  loadingSave,
-  loadingDelete,
-  maxWidth = "sm",
-  saveText,
-  noPadding,
-  maxHeight
-}, ref) => {
-  const classes = useStyles({ maxHeight });
+const ItemOperationDialog = React.forwardRef<unknown, ItemOperationDialogProps>(
+  (
+    {
+      children,
+      onClose,
+      open,
+      title,
+      onSave,
+      onDelete,
+      loadingSave,
+      loadingDelete,
+      maxWidth = "sm",
+      saveText,
+      noPadding,
+      maxHeight
+    },
+    ref
+  ) => {
+    const classes = useStyles({ maxHeight });
 
-  const showDeleteConfirm = useConfirmDialog(onDelete, {
-    title: "Delete experience",
-    confirmText: "Delete"
-  });
+    const showDeleteConfirm = useConfirmDialog(onDelete, {
+      title: "Delete experience",
+      confirmText: "Delete"
+    });
 
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      maxWidth={maxWidth}
-      fullWidth
-      classes={{
-        paperScrollPaper: classes.paperScrollPaper
-      }}
-    >
-      <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
-      <DialogContent   ref={ref} dividers style={noPadding && { padding: 0 }}>
-        {children}
-      </DialogContent>
-      <DialogSaveDeleteActions
-        loadingSave={loadingSave}
-        onDelete={onDelete && showDeleteConfirm}
-        loadingDelete={loadingDelete}
-        saveText={saveText}
-        onSave={onSave}
-      />
-    </Dialog>
-  );
-});
+    return (
+      <Dialog
+        open={open}
+        onClose={onClose}
+        maxWidth={maxWidth}
+        fullWidth
+        classes={{
+          paperScrollPaper: classes.paperScrollPaper
+        }}
+      >
+        <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
+        <DialogContent ref={ref} dividers style={noPadding && { padding: 0 }}>
+          {children}
+        </DialogContent>
+        <DialogSaveDeleteActions
+          loadingSave={loadingSave}
+          onDelete={onDelete && showDeleteConfirm}
+          loadingDelete={loadingDelete}
+          saveText={saveText}
+          onSave={onSave}
+        />
+      </Dialog>
+    );
+  }
+);
 
 const useStyles = makeStyles<Theme, { maxHeight: string | number }>(() => ({
   paperScrollPaper: (props) => ({

@@ -17,12 +17,12 @@ type SkillsEditModalProps = {
 };
 
 const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
-                                                           defaultSkills,
-                                                           open,
-                                                           onClose,
-                                                           onSave,
-                                                           loading
-                                                         }) => {
+  defaultSkills,
+  open,
+  onClose,
+  onSave,
+  loading
+}) => {
   const [skills, setSkills] = useState(defaultSkills);
   const reorderedSkillsRef = useRef(defaultSkills.map((skill) => skill._id));
   const classes = useStyles();
@@ -55,7 +55,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
       onSave={handleUpdate}
       loadingSave={loading}
       noPadding
-      maxHeight="calc(100% - 400px)"
+      maxHeight="calc(100% - 200px)"
     >
       <ReorderableList
         constraintRef={modalRef}

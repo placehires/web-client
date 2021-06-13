@@ -56,7 +56,7 @@ export const removeOptions = <
     [k in K]: I;
   },
   K extends string
-  >(
+>(
   selectedIdentifiers: I[] | undefined,
   options: O[],
   optIdentifierKey: K
@@ -77,7 +77,7 @@ export const findSelectedOptions = <
     [k in K]: I;
   },
   K extends string
-  >(
+>(
   selectedIdentifiers: I[] | undefined,
   options: O[],
   optIdentifierKey: K
@@ -99,7 +99,7 @@ export const findSelectedOption = <
     [k in K]?: I;
   },
   K extends string
-  >(
+>(
   selectedIdentifier: I | undefined,
   options: O[],
   optIdentifierKey: K
@@ -123,11 +123,11 @@ export type ErrorHandlingObject = {
  */
 export type ErrorToFieldName = {
   [errorCodeOrStatus in ErrorCode | number]?:
-  | string
-  | {
-  fieldName: string;
-  customErrorMessage: string;
-};
+    | string
+    | {
+        fieldName: string;
+        customErrorMessage: string;
+      };
 };
 
 export const catchAndDisplayFieldError = <Values>(
@@ -150,8 +150,8 @@ export const catchAndDisplayFieldError = <Values>(
         fieldName as string,
         isCustomErrorMessageObjects(errorCodes)
           ? errorCodes.find((item) => {
-            return item.errorCode === errorCode;
-          })?.customFieldErrorMessage
+              return item.errorCode === errorCode;
+            })?.customFieldErrorMessage
           : err.message
       );
     } else {

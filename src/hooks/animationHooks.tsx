@@ -29,9 +29,10 @@ export function usePositionReorder<T>(initialState: T[]) {
   // sibling.
   const updateOrder = (index: number, dragOffset: number) => {
     const targetIndex = findIndex(index, dragOffset, positions);
-    // console.log(targetIndex)
-    // console.log(move(order, index, targetIndex))
-    if (targetIndex !== index) setOrder(move(order, index, targetIndex));
+    if (targetIndex !== index) {
+      setOrder(move(order, index, targetIndex));
+      return true;
+    }
   };
 
   return [order, updatePosition, updateOrder] as const;

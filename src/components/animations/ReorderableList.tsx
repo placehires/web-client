@@ -3,7 +3,6 @@ import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Position, useMeasurePosition, usePositionReorder } from "../../hooks/animationHooks";
 
-
 type Item<K> = { id: K; node: React.ReactNode };
 
 export type ReorderableListProps<K> = {
@@ -15,42 +14,18 @@ export type ReorderableListProps<K> = {
 };
 
 const ReorderableList = <K extends string | number>({
-                                                      items,
-                                                      itemClassName,
-                                                      className,
-                                                      onOrderChange,
-                                                      constraintRef: customConstraintRef
-                                                    }: ReorderableListProps<K>) => {
+  items,
+  itemClassName,
+  className,
+  onOrderChange,
+  constraintRef: customConstraintRef
+}: ReorderableListProps<K>) => {
   const [order, updatePosition, updateOrder] = usePositionReorder(items);
   const constraintRef = useRef(null);
-  // console.log(customConstraintRef.current)
-  // console.log(constraintRef.current)
+
   useEffect(() => {
     if (onOrderChange) onOrderChange(order);
   }, [order]);
-
-  // useEffect(() => {
-  //   const constraintEl = customConstraintRef.current;
-  //   if (constraintEl) {
-  //     console.log("?");
-  //     let timer: NodeJS.Timeout;
-  //     constraintEl.addEventListener("mouseleave", (e) => {
-  //       console.log("Leave")
-  //       const check = () => {
-  //         timer = setTimeout( () => {
-  //           console.log(e);
-  //           check()
-  //         }, 30 );
-  //       }
-  //       check()
-  //       // constraintEl.scrollTo({top: constraintEl.scrollTop + 10})
-  //     })
-  //     constraintEl.addEventListener("mouseover", (e) => {
-  //       console.log("Over")
-  //       clearTimeout( timer );
-  //     })
-  //   }
-  // }, [customConstraintRef.current]);
 
   return (
     <ul
@@ -112,8 +87,6 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
   constraintRef,
   dragElastic
 }) => {
-  // console.log(constraintRef)
-  // console.log(dragElastic)
   const [isDragging, setDragging] = useState(false);
   const [layout, setLayout] = useState(true);
 
@@ -123,6 +96,8 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
     setLayout(false);
     setTimeout(() => setLayout(true), 50);
   }, [length]);
+
+  const recentlyScrolledRef = useRef(null);
 
   return (
     <motion.li
@@ -147,12 +122,41 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
       dragMomentum={false}
       onDragStart={() => setDragging(true)}
       onDragEnd={() => setDragging(false)}
-      onViewportBoxUpdate={(_viewportBox, delta) => {
-        if (isDragging) {
-          console.log(_viewportBox);
-          console.log(delta);
-          console.log(constraintRef.current)
+      onDrag={(event) => {
+        if (!("clientY" in event)) return;
+        const constraintEl = constraintRef.current;
+        const { scrollTop, scrollTopMax } = constraintEl;
+        const { top, bottom } = constraintEl.getBoundingClientRect();
+        const curY = event.clientY;
+        const itemHeight = ref.current.offsetHeight;
+
+        // Don't continue if recently scrolled
+        if (recentlyScrolledRef.current) return;
+
+        // Scroll up/down and move item up/down accordingly if drag position reaches the edge of
+        // container (or goes over it)
+        const topScrollStart = top + 10;
+        const bottomScrollStart = bottom - 10;
+        const scrollUp = curY <= topScrollStart && scrollTop > 0;
+        const scrollDown = curY >= bottomScrollStart && scrollTop < scrollTopMax;
+        if (scrollUp || scrollDown) {
+          const offset = scrollUp ? -itemHeight : itemHeight;
+          let scrollFreq = 50;
+          // Scroll slower if dragging close to the edge of constraint container
+          if (
+            (curY <= topScrollStart && curY >= topScrollStart - 20) ||
+            (curY >= bottomScrollStart && curY <= bottomScrollStart + 20)
+          ) {
+            scrollFreq = 200;
+          }
+          constraintEl.scrollTo({ top: scrollTop + offset });
+          updateOrder(index, offset);
+          recentlyScrolledRef.current = true;
+          console.log(scrollFreq);
+          setTimeout(() => (recentlyScrolledRef.current = false), scrollFreq);
         }
+      }}
+      onViewportBoxUpdate={(_viewportBox, delta) => {
         isDragging && updateOrder(index, delta.y.translate);
       }}
     >
