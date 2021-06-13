@@ -1,4 +1,4 @@
-import { IconButton, Theme, Typography } from "@material-ui/core";
+import { IconButton, Theme, Typography, useMediaQuery } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { ExecutionResult } from "graphql";
@@ -46,6 +46,10 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 
   const modalRef = useRef(null);
 
+  const medHeight = useMediaQuery("(min-height:600px)");
+  const largeHeight = useMediaQuery("(min-height:960px)");
+  const modalHeightSubstr = largeHeight ? 384 : medHeight ? 192 : 64;
+
   return (
     <ItemOperationDialog
       ref={modalRef}
@@ -55,7 +59,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
       onSave={handleUpdate}
       loadingSave={loading}
       noPadding
-      maxHeight="calc(100% - 200px)"
+      maxHeight={`calc(100% - ${modalHeightSubstr}px`}
     >
       <ReorderableList
         constraintRef={modalRef}
