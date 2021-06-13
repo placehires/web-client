@@ -5,7 +5,7 @@ import { startCase } from "lodash";
 import React from "react";
 
 interface FormikTextFieldProps
-  extends Omit<MuiTextFieldProps, "name" | "value" | "error" | "onOrderChange"> {
+  extends Omit<MuiTextFieldProps, "name" | "value" | "error" | "onChange"> {
   name: string;
 }
 
