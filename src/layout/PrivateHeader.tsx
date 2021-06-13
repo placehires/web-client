@@ -283,13 +283,6 @@ const useStyles = makeStyles(() => ({
   badge: {
     wordBreak: "keep-all"
   },
-  menu: {
-    width: 1000,
-    "-ms-overflow-style": "none",
-    "&::-webkit-scrollbar": {
-      display: "none"
-    }
-  },
   menuImage: {
     width: 45,
     height: 45,

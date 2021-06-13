@@ -40,10 +40,9 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         isCurrentUser={isCurrentUser}
       />
       <SkillsSection
-        skills={applicant.skills?.slice().reverse()}
+        skills={applicant.skills}
         isCurrentUser={isCurrentUser}
         updateSkills={handleSkillUpdate}
-        loading={loadingSkills}
       />
     </>
   );

@@ -76,7 +76,7 @@ const FormikDialog = <Values extends FormikValues>({
     };
     try {
       if (submitDelete) {
-        await onDeleteSubmit!(values, formikHelpers);
+        await onDeleteSubmit(values, formikHelpers);
       } else {
         await onSaveSubmit(values, formikHelpers);
       }
@@ -98,7 +98,7 @@ const FormikDialog = <Values extends FormikValues>({
   const onDelete = useCallback(() => {
     if (confirmDelete) showDeleteConfirm();
     else setSubmitDelete(true);
-  }, [setSubmitDelete, confirmDelete]);
+  }, [setSubmitDelete, confirmDelete, showDeleteConfirm]);
 
   return (
     <Dialog
