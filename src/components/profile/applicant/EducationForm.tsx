@@ -2,7 +2,7 @@ import { Grid, TextField } from "@material-ui/core";
 import { DatePicker } from "@material-ui/pickers";
 import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
 import { Education } from "../../../generated/graphqlTypes";
-import { handleInputChangeWithName } from "../../../utils/utils";
+import { handleInputChangeWithName } from "../../../utils/inputUtils";
 
 export type EducationFormType = Omit<Education, "__typename" | "_id">;
 
@@ -42,6 +42,17 @@ const EducationForm: React.FC<EducationFormProps> = ({ education, setEducation }
           label="Degree"
         />
       </Grid>
+      <Grid item xs={12}>
+        <TextField
+          required
+          name="field"
+          value={field}
+          onChange={handleInputChange}
+          variant="outlined"
+          fullWidth
+          label="Field"
+        />
+      </Grid>
       <Grid item xs={12} sm={6}>
         <DatePicker
           required
@@ -62,17 +73,6 @@ const EducationForm: React.FC<EducationFormProps> = ({ education, setEducation }
           inputVariant="outlined"
           value={new Date(endYear, 6)}
           onChange={(date) => setEducation({ ...education, endYear: date.getFullYear() })}
-        />
-      </Grid>
-      <Grid item xs={12} sm={6}>
-        <TextField
-          required
-          name="field"
-          value={field}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Field"
         />
       </Grid>
       <Grid item xs={12} sm={6}>

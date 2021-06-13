@@ -16,10 +16,10 @@ import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
 import { getUserToken, logout } from "../services/authService";
-import { alertAction, alertError } from "../services/notificationService";
-import { inBrowser } from "../utils/browser";
+import { inBrowser } from "../utils/browserUtils";
+import { alertAction, alertError } from "../utils/popupUtils";
 
-// setting token in the header on each request
+// Setting token in the header on each request
 const request = async (operation: Operation) => {
   const token = await getUserToken();
   operation.setContext({
@@ -27,11 +27,11 @@ const request = async (operation: Operation) => {
       authorization: token ? `Bearer ${token}` : ""
     }
   });
-  // omitting __typename that is used by apollo for caching when sending requests
+  // Omitting __typename that is used by apollo for caching when sending requests
   operation.variables = omitDeep(operation.variables, "__typename");
 };
 
-// creating a request link - attaching token and removing __typename from requests
+// Creating a request link - attaching token and removing __typename from requests
 const requestLink = new ApolloLink(
   (operation, forward) =>
     new Observable((observer) => {
@@ -52,14 +52,14 @@ const requestLink = new ApolloLink(
     })
 );
 
-// creating http link for queries and mutations, with file uploads
+// Creating http link for queries and mutations, with file uploads
 const httpLinkWithUpload = createUploadLink({
   uri: `${process.env.GATSBY_BACKEND_URL}graphql`,
   credentials: "include",
   fetch
 }) as any; // TODO: update @types/apollo-upload-client when it comes out;
 
-// creating websocket client and link for subscriptions
+// Creating websocket client and link for subscriptions
 const wsClient =
   inBrowser() &&
   new SubscriptionClient(process.env.GATSBY_WEBSOCKET_URI, {
@@ -73,10 +73,10 @@ const wsClient =
   });
 const wsLink = inBrowser() && new WebSocketLink(wsClient);
 
-// creating a link based on operation
+// Creating a link based on operation
 const operationBasedLink = inBrowser()
   ? split(
-      // split based on operation type
+      // Split based on operation type
       ({ query }) => {
         const definition = getMainDefinition(query);
         return definition.kind === "OperationDefinition" && definition.operation === "subscription";
@@ -115,13 +115,13 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   }
 });
 
-// creating apollo client
+// Creating apollo client
 const client = new ApolloClient({
   link: ApolloLink.from([errorLink, requestLink, operationBasedLink]),
   cache: new InMemoryCache()
 });
 
-// export function for logout: closes websocket connection and clears cache
+/** Closes websocket connection and clears cache. Used for logout */
 export const logoutApollo = () => {
   wsClient.close();
   client.clearStore();

@@ -4,23 +4,19 @@ import React from "react";
 import { ReactNotificationOptions, store } from "react-notifications-component";
 import client from "../apollo/client";
 import NotificationPopup from "../components/NotificationPopup";
-import {
-  Notification,
-  NotificationsDocument,
-  ReadNotificationsDocument
-} from "../generated/graphqlTypes";
+import { Notification, ReadNotificationsDocument } from "../generated/graphqlTypes";
 
-// updates cached notifications (used when user receives a new notification)
-const updateCacheNotifications = (receiver: string, notification: Notification) => {
-  const data = client.readQuery({
-    query: NotificationsDocument,
-    variables: { receiver }
-  });
-  data.notifications = [notification, ...data.notifications];
-  client.writeQuery({ query: NotificationsDocument, variables: { receiver }, data });
-};
+// /** Updates cached notifications (used when user receives a new notification) */
+// const updateCacheNotifications = (receiver: string, notification: Notification) => {
+//   const data = client.readQuery({
+//     query: NotificationsDocument,
+//     variables: { receiver }
+//   });
+//   data.notifications = [notification, ...data.notifications];
+//   client.writeQuery({ query: NotificationsDocument, variables: { receiver }, data });
+// };
 
-// creates a new notification on screen
+// Creates a new notification on screen
 const createNotification = (options: Partial<ReactNotificationOptions>) => {
   store.addNotification({
     title: "New Notification",
@@ -38,13 +34,15 @@ const createNotification = (options: Partial<ReactNotificationOptions>) => {
   });
 };
 
-// creates an on screen notification when notification comes from subscription
-// also resets the cache, to make sure new content is displayed
-// Note: alternative would be to track the type of notification, and update all
-// data related to it, which gets harder and messier as the types of notifications grow
+/**
+ * Creates an on screen notification when notification comes from subscription
+ * also resets the cache, to make sure new content is displayed
+ * Note: alternative would be to track the type of notification, and update all
+ * data related to it, which gets harder and messier as the types of notifications grow
+ */
 export const addNotification = async (notification: Notification & { photoURL?: string }) => {
   const { _id, message, photoURL, redirectLink } = notification;
-  // used instead of client.resetStore() as a workaround of the
+  // Used instead of client.resetStore() as a workaround of the
   // "Store reset while query was in flight" issue
   // if somehow multiple notifications come at exact same time
   client.cache.reset();
@@ -62,7 +60,7 @@ export const addNotification = async (notification: Notification & { photoURL?: 
   });
 };
 
-// renders error alert (debounced to limit errors on screen)
+/** Renders error alert (debounced to limit errors on screen) */
 export const alertError = debounce(
   (message = "Oops, something went wrong :(") => {
     createNotification({

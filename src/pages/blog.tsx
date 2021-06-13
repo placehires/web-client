@@ -66,12 +66,6 @@ const Blog = () => {
 export default Blog;
 
 const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    flexGrow: 1,
-    marginTop: 20,
-    padding: 30,
-    marginBottom: 20
-  },
   panelRow: {
     margin: theme.spacing(3, 0, 2)
   },

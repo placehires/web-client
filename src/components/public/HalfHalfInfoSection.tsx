@@ -46,13 +46,13 @@ const useStyles = makeStyles<Theme, Partial<HalfHalfInfoSectionProps>>((theme: T
   wrapper: (props) => ({
     ...noBackgroundWrapper(props.minHeight)
   }),
-  leftInfoSide: (props) => ({
+  leftInfoSide: (props) => ({ // eslint-disable-line
     ...(props.infoSide !== "left" && hideMdUp(theme)),
     [theme.breakpoints.down("sm")]: {
       marginBottom: theme.spacing(4)
     }
   }),
-  rightInfoSide: (props) => ({
+  rightInfoSide: (props) => ({ // eslint-disable-line
     ...(props.infoSide !== "right" && hideMdUp(theme)),
     [theme.breakpoints.down("sm")]: {
       display: "none"

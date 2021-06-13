@@ -1,5 +1,7 @@
-import { Dialog, DialogContent, DialogProps } from "@material-ui/core";
-import React, { FormEvent } from "react";
+import { Dialog, DialogContent, DialogProps, Theme } from "@material-ui/core";
+import { makeStyles } from "@material-ui/core/styles";
+import React from "react";
+import { useConfirmDialog } from "../../hooks/dialogHooks";
 import DialogSaveDeleteActions from "./DialogSaveDeleteActions";
 import DialogTitleWithClose from "./DialogTitleWithClose";
 
@@ -37,42 +39,69 @@ export type ItemOperationDialogProps = Pick<DialogProps, "open"> & {
    * Text for save button. Defaults to "Save"
    */
   saveText?: string;
+  noPadding?: boolean;
+  maxHeight?: string | number;
 };
 
 /**
- * A custom dialog with (optional) save and delete buttons
+ * A custom dialog with (optional) save and delete buttons.
+ * Ref is forwarded to dialog content
  */
-const ItemOperationDialog: React.FC<ItemOperationDialogProps> = ({
-  children,
-  onClose,
-  open,
-  title,
-  onSave,
-  onDelete,
-  loadingSave,
-  loadingDelete,
-  maxWidth = "sm",
-  saveText
-}) => {
-  const handleSaveSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSave();
-  };
+const ItemOperationDialog = React.forwardRef<unknown, ItemOperationDialogProps>(
+  (
+    {
+      children,
+      onClose,
+      open,
+      title,
+      onSave,
+      onDelete,
+      loadingSave,
+      loadingDelete,
+      maxWidth = "sm",
+      saveText,
+      noPadding,
+      maxHeight
+    },
+    ref
+  ) => {
+    const classes = useStyles({ maxHeight });
 
-  return (
-    <Dialog open={open} onClose={onClose} maxWidth={maxWidth} fullWidth>
-      <form onSubmit={handleSaveSubmit}>
+    const showDeleteConfirm = useConfirmDialog(onDelete, {
+      title: "Delete experience",
+      confirmText: "Delete"
+    });
+
+    return (
+      <Dialog
+        open={open}
+        onClose={onClose}
+        maxWidth={maxWidth}
+        fullWidth
+        classes={{
+          paperScrollPaper: classes.paperScrollPaper
+        }}
+      >
         <DialogTitleWithClose onClose={onClose}>{title}</DialogTitleWithClose>
-        <DialogContent dividers>{children}</DialogContent>
+        <DialogContent ref={ref} dividers style={noPadding && { padding: 0 }}>
+          {children}
+        </DialogContent>
         <DialogSaveDeleteActions
           loadingSave={loadingSave}
-          onDelete={onDelete}
+          onDelete={onDelete && showDeleteConfirm}
           loadingDelete={loadingDelete}
           saveText={saveText}
+          onSave={onSave}
         />
-      </form>
-    </Dialog>
-  );
-};
+      </Dialog>
+    );
+  }
+);
+
+const useStyles = makeStyles<Theme, { maxHeight: string | number }>(() => ({
+  paperScrollPaper: (props) => ({
+    maxHeight: props.maxHeight ? props.maxHeight : "calc(100% - 64px)"
+  })
+}));
 
 export default ItemOperationDialog;

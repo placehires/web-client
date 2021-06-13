@@ -589,6 +589,33 @@ export function useCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Ty
 export type CompanyQueryHookResult = ReturnType<typeof useCompanyQuery>;
 export type CompanyLazyQueryHookResult = ReturnType<typeof useCompanyLazyQuery>;
 export type CompanyQueryResult = Apollo.QueryResult<Types.CompanyQuery, Types.CompanyQueryVariables>;
+
+/**
+ * __useAutocompleteCompaniesQuery__
+ *
+ * To run a query within a React component, call `useAutocompleteCompaniesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAutocompleteCompaniesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAutocompleteCompaniesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useAutocompleteCompaniesQuery(baseOptions?: Apollo.QueryHookOptions<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>(Operations.AutocompleteCompaniesDocument, options);
+      }
+export function useAutocompleteCompaniesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>(Operations.AutocompleteCompaniesDocument, options);
+        }
+export type AutocompleteCompaniesQueryHookResult = ReturnType<typeof useAutocompleteCompaniesQuery>;
+export type AutocompleteCompaniesLazyQueryHookResult = ReturnType<typeof useAutocompleteCompaniesLazyQuery>;
+export type AutocompleteCompaniesQueryResult = Apollo.QueryResult<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>;
 export type UpdateCompanyMutationFn = Apollo.MutationFunction<Types.UpdateCompanyMutation, Types.UpdateCompanyMutationVariables>;
 
 /**
@@ -989,6 +1016,34 @@ export type CreateBillingPortalSessionMutationResult = Apollo.MutationResult<Typ
 export type CreateBillingPortalSessionMutationOptions = Apollo.BaseMutationOptions<Types.CreateBillingPortalSessionMutation, Types.CreateBillingPortalSessionMutationVariables>;
 
 /**
+ * __usePositionsQuery__
+ *
+ * To run a query within a React component, call `usePositionsQuery` and pass it any options that fit your needs.
+ * When your component renders, `usePositionsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = usePositionsQuery({
+ *   variables: {
+ *      industry: // value for 'industry'
+ *   },
+ * });
+ */
+export function usePositionsQuery(baseOptions?: Apollo.QueryHookOptions<Types.PositionsQuery, Types.PositionsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.PositionsQuery, Types.PositionsQueryVariables>(Operations.PositionsDocument, options);
+      }
+export function usePositionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.PositionsQuery, Types.PositionsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.PositionsQuery, Types.PositionsQueryVariables>(Operations.PositionsDocument, options);
+        }
+export type PositionsQueryHookResult = ReturnType<typeof usePositionsQuery>;
+export type PositionsLazyQueryHookResult = ReturnType<typeof usePositionsLazyQuery>;
+export type PositionsQueryResult = Apollo.QueryResult<Types.PositionsQuery, Types.PositionsQueryVariables>;
+
+/**
  * __useRecruiterWithCompanyQuery__
  *
  * To run a query within a React component, call `useRecruiterWithCompanyQuery` and pass it any options that fit your needs.
@@ -1096,3 +1151,30 @@ export function useUpdateRecruiterMutation(baseOptions?: Apollo.MutationHookOpti
 export type UpdateRecruiterMutationHookResult = ReturnType<typeof useUpdateRecruiterMutation>;
 export type UpdateRecruiterMutationResult = Apollo.MutationResult<Types.UpdateRecruiterMutation>;
 export type UpdateRecruiterMutationOptions = Apollo.BaseMutationOptions<Types.UpdateRecruiterMutation, Types.UpdateRecruiterMutationVariables>;
+
+/**
+ * __useSkillsQuery__
+ *
+ * To run a query within a React component, call `useSkillsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useSkillsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useSkillsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useSkillsQuery(baseOptions?: Apollo.QueryHookOptions<Types.SkillsQuery, Types.SkillsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.SkillsQuery, Types.SkillsQueryVariables>(Operations.SkillsDocument, options);
+      }
+export function useSkillsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.SkillsQuery, Types.SkillsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.SkillsQuery, Types.SkillsQueryVariables>(Operations.SkillsDocument, options);
+        }
+export type SkillsQueryHookResult = ReturnType<typeof useSkillsQuery>;
+export type SkillsLazyQueryHookResult = ReturnType<typeof useSkillsLazyQuery>;
+export type SkillsQueryResult = Apollo.QueryResult<Types.SkillsQuery, Types.SkillsQueryVariables>;

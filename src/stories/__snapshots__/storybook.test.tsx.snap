@@ -1,132 +1,2604 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Storyshots Components/BoxLayout Box 1`] = `
-<div
-  className="MuiContainer-root makeStyles-container-1 MuiContainer-maxWidthMd"
->
+exports[`Storyshots Components/Animations/ReorderableList List 1`] = `
+Array [
   <div
-    className="MuiPaper-root makeStyles-paper-2 makeStyles-paper-3 undefined MuiPaper-outlined MuiPaper-rounded"
+    id="modal"
+  />,
+  <ul
+    className="makeStyles-skills-31"
+    style={
+      Object {
+        "listStyleType": "none",
+        "margin": 0,
+        "overflowY": "auto",
+        "padding": 0,
+      }
+    }
   >
-    Hello there
-  </div>
-</div>
+    <li
+      className="makeStyles-skill-32"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-30 MuiTypography-h6"
+      >
+        Control Precision
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-32"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-30 MuiTypography-h6"
+      >
+        Arm Hand Steadiness
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-32"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-30 MuiTypography-h6"
+      >
+        Manual Dexterity
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+  </ul>,
+]
+`;
+
+exports[`Storyshots Components/Animations/ReorderableList List With Overflow 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <ul
+    className="makeStyles-skills-34"
+    style={
+      Object {
+        "listStyleType": "none",
+        "margin": 0,
+        "overflowY": "auto",
+        "padding": 0,
+      }
+    }
+  >
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Control Precision
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Arm Hand Steadiness
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Manual Dexterity
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Fast
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Sleep
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Eat
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Jump
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Hard
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li
+      className="makeStyles-skill-35"
+      draggable={false}
+      style={
+        Object {
+          "WebkitTouchCallout": "none",
+          "WebkitUserSelect": "none",
+          "cursor": "move",
+          "touchAction": "pan-x",
+          "userSelect": "none",
+          "zIndex": 1,
+        }
+      }
+    >
+      <h6
+        className="MuiTypography-root makeStyles-title-33 MuiTypography-h6"
+      >
+        Bone
+      </h6>
+      <button
+        className="MuiButtonBase-root MuiIconButton-root"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiIconButton-label"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+            />
+          </svg>
+        </span>
+      </button>
+    </li>
+  </ul>,
+]
+`;
+
+exports[`Storyshots Components/BoxLayout Box 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <div
+    className="MuiContainer-root makeStyles-container-1 MuiContainer-maxWidthMd"
+  >
+    <div
+      className="MuiPaper-root makeStyles-paper-2 makeStyles-paper-3 undefined MuiPaper-outlined MuiPaper-rounded"
+    >
+      Hello there
+    </div>
+  </div>,
+]
+`;
+
+exports[`Storyshots Components/ConfirmDialog Delete Confirm 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <div
+    id="modal"
+  />,
+]
 `;
 
 exports[`Storyshots Components/ExtendedButton Background Color 1`] = `
-<button
-  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-4 makeStyles-button-7"
-  disabled={false}
-  onBlur={[Function]}
-  onDragLeave={[Function]}
-  onFocus={[Function]}
-  onKeyDown={[Function]}
-  onKeyUp={[Function]}
-  onMouseDown={[Function]}
-  onMouseLeave={[Function]}
-  onMouseUp={[Function]}
-  onTouchEnd={[Function]}
-  onTouchMove={[Function]}
-  onTouchStart={[Function]}
-  tabIndex={0}
-  type="button"
->
-  <span
-    className="MuiButton-label"
+Array [
+  <div
+    id="modal"
+  />,
+  <button
+    className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-4 makeStyles-button-7"
+    disabled={false}
+    onBlur={[Function]}
+    onDragLeave={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseDown={[Function]}
+    onMouseLeave={[Function]}
+    onMouseUp={[Function]}
+    onTouchEnd={[Function]}
+    onTouchMove={[Function]}
+    onTouchStart={[Function]}
+    tabIndex={0}
+    type="button"
   >
-    <div
-      className="makeStyles-contentWrapper-5 makeStyles-contentWrapper-8"
+    <span
+      className="MuiButton-label"
     >
-      Custom background color
-    </div>
-  </span>
-</button>
+      <div
+        className="makeStyles-contentWrapper-5 makeStyles-contentWrapper-8"
+      >
+        Custom background color
+      </div>
+    </span>
+  </button>,
+]
 `;
 
-exports[`Storyshots Components/ExtendedButton Hidden 1`] = `null`;
+exports[`Storyshots Components/ExtendedButton Hidden 1`] = `
+<div
+  id="modal"
+/>
+`;
 
 exports[`Storyshots Components/ExtendedButton Loading 1`] = `
-<button
-  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-10 makeStyles-button-13 MuiButton-containedPrimary Mui-disabled Mui-disabled"
-  disabled={true}
-  onBlur={[Function]}
-  onDragLeave={[Function]}
-  onFocus={[Function]}
-  onKeyDown={[Function]}
-  onKeyUp={[Function]}
-  onMouseDown={[Function]}
-  onMouseLeave={[Function]}
-  onMouseUp={[Function]}
-  onTouchEnd={[Function]}
-  onTouchMove={[Function]}
-  onTouchStart={[Function]}
-  tabIndex={-1}
-  type="button"
->
-  <span
-    className="MuiButton-label"
+Array [
+  <div
+    id="modal"
+  />,
+  <button
+    className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-10 makeStyles-button-13 MuiButton-containedPrimary Mui-disabled Mui-disabled"
+    disabled={true}
+    onBlur={[Function]}
+    onDragLeave={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseDown={[Function]}
+    onMouseLeave={[Function]}
+    onMouseUp={[Function]}
+    onTouchEnd={[Function]}
+    onTouchMove={[Function]}
+    onTouchStart={[Function]}
+    tabIndex={-1}
+    type="button"
   >
-    <div
-      className="MuiCircularProgress-root makeStyles-spinner-12 makeStyles-spinner-15 MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
-      role="progressbar"
-      style={
-        Object {
-          "height": 26,
-          "width": 26,
+    <span
+      className="MuiButton-label"
+    >
+      <div
+        className="MuiCircularProgress-root makeStyles-spinner-12 makeStyles-spinner-15 MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
+        role="progressbar"
+        style={
+          Object {
+            "height": 26,
+            "width": 26,
+          }
         }
-      }
-    >
-      <svg
-        className="MuiCircularProgress-svg"
-        viewBox="22 22 44 44"
       >
-        <circle
-          className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
-          cx={44}
-          cy={44}
-          fill="none"
-          r={20.2}
-          strokeWidth={3.6}
-          style={Object {}}
-        />
-      </svg>
-    </div>
-    <div
-      className="makeStyles-contentWrapper-11 makeStyles-contentWrapper-14"
-    >
-      Loading Button
-    </div>
-  </span>
-</button>
+        <svg
+          className="MuiCircularProgress-svg"
+          viewBox="22 22 44 44"
+        >
+          <circle
+            className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
+            cx={44}
+            cy={44}
+            fill="none"
+            r={20.2}
+            strokeWidth={3.6}
+            style={Object {}}
+          />
+        </svg>
+      </div>
+      <div
+        className="makeStyles-contentWrapper-11 makeStyles-contentWrapper-14"
+      >
+        Loading Button
+      </div>
+    </span>
+  </button>,
+]
 `;
 
 exports[`Storyshots Components/ExtendedButton Loading With Background Color 1`] = `
-<button
-  className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-16 makeStyles-button-19 Mui-disabled Mui-disabled"
-  disabled={true}
-  onBlur={[Function]}
-  onDragLeave={[Function]}
-  onFocus={[Function]}
-  onKeyDown={[Function]}
-  onKeyUp={[Function]}
-  onMouseDown={[Function]}
-  onMouseLeave={[Function]}
-  onMouseUp={[Function]}
-  onTouchEnd={[Function]}
-  onTouchMove={[Function]}
-  onTouchStart={[Function]}
-  tabIndex={-1}
-  type="button"
->
-  <span
-    className="MuiButton-label"
+Array [
+  <div
+    id="modal"
+  />,
+  <button
+    className="MuiButtonBase-root MuiButton-root MuiButton-contained makeStyles-button-16 makeStyles-button-19 Mui-disabled Mui-disabled"
+    disabled={true}
+    onBlur={[Function]}
+    onDragLeave={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseDown={[Function]}
+    onMouseLeave={[Function]}
+    onMouseUp={[Function]}
+    onTouchEnd={[Function]}
+    onTouchMove={[Function]}
+    onTouchStart={[Function]}
+    tabIndex={-1}
+    type="button"
+  >
+    <span
+      className="MuiButton-label"
+    >
+      <div
+        className="MuiCircularProgress-root makeStyles-spinner-18 makeStyles-spinner-21 MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
+        role="progressbar"
+        style={
+          Object {
+            "height": 25,
+            "width": 25,
+          }
+        }
+      >
+        <svg
+          className="MuiCircularProgress-svg"
+          viewBox="22 22 44 44"
+        >
+          <circle
+            className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
+            cx={44}
+            cy={44}
+            fill="none"
+            r={20.2}
+            strokeWidth={3.6}
+            style={Object {}}
+          />
+        </svg>
+      </div>
+      <div
+        className="makeStyles-contentWrapper-17 makeStyles-contentWrapper-20"
+      >
+        Loading weeeee
+      </div>
+    </span>
+  </button>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Combo Box 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
   >
     <div
-      className="MuiCircularProgress-root makeStyles-spinner-18 makeStyles-spinner-21 MuiCircularProgress-colorPrimary MuiCircularProgress-indeterminate"
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "company": null,
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
+          data-shrink={false}
+          htmlFor="3"
+          id="3-label"
+        >
+          Company
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="3"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={false}
+            spellCheck="false"
+            type="text"
+            value=""
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-44 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-46"
+            >
+              <span>
+                Company
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Combo Box With Initial Value 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "company": Object {
+            "_id": "1",
+            "avatarURL": "https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg",
+            "name": "BOO",
+          },
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled"
+          data-shrink={true}
+          htmlFor="4"
+          id="4-label"
+        >
+          Company
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="4"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={false}
+            spellCheck="false"
+            type="text"
+            value="BOO"
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator MuiAutocomplete-clearIndicatorDirty"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-48 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-50 PrivateNotchedOutline-legendNotched-51"
+            >
+              <span>
+                Company
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon"
+      initialValues={
+        Object {
+          "company": "",
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
+          data-shrink={false}
+          htmlFor="1"
+          id="1-label"
+        >
+          Company
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="1"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={false}
+            spellCheck="false"
+            type="text"
+            value=""
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-36 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-38"
+            >
+              <span>
+                Company
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Freeform With Initial Value 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon"
+      initialValues={
+        Object {
+          "company": "BOO",
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined"
+          data-shrink={false}
+          htmlFor="2"
+          id="2-label"
+        >
+          Company
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="2"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={false}
+            spellCheck="false"
+            type="text"
+            value="BOO"
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator MuiAutocomplete-clearIndicatorDirty"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-40 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-42"
+            >
+              <span>
+                Company
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Multi Combo Box 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "companies": Array [],
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined Mui-required Mui-required"
+          data-shrink={false}
+          htmlFor="5"
+          id="5-label"
+        >
+          Companies
+          <span
+            aria-hidden={true}
+            className="MuiFormLabel-asterisk MuiInputLabel-asterisk"
+          >
+             
+            *
+          </span>
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="5"
+            name="companies"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={true}
+            spellCheck="false"
+            type="text"
+            value=""
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-52 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-54"
+            >
+              <span>
+                Companies
+                 *
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField Multi Combo Box With Initial Value 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "companies": Array [
+            Object {
+              "_id": "1",
+              "avatarURL": "https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg",
+              "name": "BOO",
+            },
+          ],
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined"
+          data-shrink={true}
+          htmlFor="6"
+          id="6-label"
+        >
+          Companies
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiOutlinedInput-adornedStart MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <div
+            className="MuiChip-root MuiAutocomplete-tag MuiChip-deletable"
+            data-tag-index={0}
+            onKeyDown={[Function]}
+            onKeyUp={[Function]}
+            role="button"
+            tabIndex={-1}
+          >
+            <span
+              className="MuiChip-label"
+            >
+              BOO
+            </span>
+            <svg
+              aria-hidden={true}
+              className="MuiSvgIcon-root MuiChip-deleteIcon"
+              focusable="false"
+              onClick={[Function]}
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"
+              />
+            </svg>
+          </div>
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="6"
+            name="companies"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={false}
+            spellCheck="false"
+            type="text"
+            value=""
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator MuiAutocomplete-clearIndicatorDirty"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-56 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-58 PrivateNotchedOutline-legendNotched-59"
+            >
+              <span>
+                Companies
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField With Option Images 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "company": null,
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-outlined Mui-required Mui-required"
+          data-shrink={false}
+          htmlFor="7"
+          id="7-label"
+        >
+          Company
+          <span
+            aria-hidden={true}
+            className="MuiFormLabel-asterisk MuiInputLabel-asterisk"
+          >
+             
+            *
+          </span>
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="7"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={true}
+            spellCheck="false"
+            type="text"
+            value=""
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-60 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-62"
+            >
+              <span>
+                Company
+                 *
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField With Option Images And Free Solo Input Image 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon"
+      initialValues={
+        Object {
+          "company": Object {
+            "_id": "1",
+            "avatarURL": "https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg",
+            "name": "BOO",
+          },
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled Mui-required Mui-required"
+          data-shrink={true}
+          htmlFor="9"
+          id="9-label"
+        >
+          Company
+          <span
+            aria-hidden={true}
+            className="MuiFormLabel-asterisk MuiInputLabel-asterisk"
+          >
+             
+            *
+          </span>
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiOutlinedInput-adornedStart MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <div
+            className="MuiBox-root MuiBox-root-69"
+          >
+            <div
+              className="MuiAvatar-root MuiAvatar-square"
+            >
+              <img
+                className="MuiAvatar-img"
+                src="https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg"
+              />
+            </div>
+          </div>
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="9"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={true}
+            spellCheck="false"
+            type="text"
+            value="BOO"
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator MuiAutocomplete-clearIndicatorDirty"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-70 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-72 PrivateNotchedOutline-legendNotched-73"
+            >
+              <span>
+                Company
+                 *
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/Input/Formik/FormikAutocompleteTextField With Option Images And Input Image 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <form
+    action="#"
+    onReset={[Function]}
+    onSubmit={[Function]}
+  >
+    <div
+      aria-expanded={false}
+      aria-owns={null}
+      className="MuiAutocomplete-root MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon"
+      initialValues={
+        Object {
+          "company": Object {
+            "_id": "1",
+            "avatarURL": "https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg",
+            "name": "BOO",
+          },
+        }
+      }
+      onClick={[Function]}
+      onKeyDown={[Function]}
+      onMouseDown={[Function]}
+      role="combobox"
+    >
+      <div
+        className="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth"
+      >
+        <label
+          className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-filled Mui-required Mui-required"
+          data-shrink={true}
+          htmlFor="8"
+          id="8-label"
+        >
+          Company
+          <span
+            aria-hidden={true}
+            className="MuiFormLabel-asterisk MuiInputLabel-asterisk"
+          >
+             
+            *
+          </span>
+        </label>
+        <div
+          className="MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiOutlinedInput-adornedStart MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd"
+          onClick={[Function]}
+        >
+          <div
+            className="MuiBox-root MuiBox-root-64"
+          >
+            <div
+              className="MuiAvatar-root MuiAvatar-square"
+            >
+              <img
+                className="MuiAvatar-img"
+                src="https://i.insider.com/5e32f2a324306a19834af322?width=1136&format=jpeg"
+              />
+            </div>
+          </div>
+          <input
+            aria-activedescendant={null}
+            aria-autocomplete="list"
+            aria-controls={null}
+            aria-invalid={false}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoFocus={false}
+            className="MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInputBase-inputAdornedStart MuiOutlinedInput-inputAdornedStart MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd"
+            disabled={false}
+            id="8"
+            name="company"
+            onAnimationStart={[Function]}
+            onBlur={[Function]}
+            onChange={[Function]}
+            onFocus={[Function]}
+            onMouseDown={[Function]}
+            required={true}
+            spellCheck="false"
+            type="text"
+            value="BOO"
+          />
+          <div
+            className="MuiAutocomplete-endAdornment"
+          >
+            <button
+              aria-label="Clear"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator MuiAutocomplete-clearIndicatorDirty"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Clear"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+            <button
+              aria-label="Open"
+              className="MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator"
+              disabled={false}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={-1}
+              title="Open"
+              type="button"
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <svg
+                  aria-hidden={true}
+                  className="MuiSvgIcon-root"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 10l5 5 5-5z"
+                  />
+                </svg>
+              </span>
+              <span
+                className="MuiTouchRipple-root"
+              />
+            </button>
+          </div>
+          <fieldset
+            aria-hidden={true}
+            className="PrivateNotchedOutline-root-65 MuiOutlinedInput-notchedOutline"
+          >
+            <legend
+              className="PrivateNotchedOutline-legendLabelled-67 PrivateNotchedOutline-legendNotched-68"
+            >
+              <span>
+                Company
+                 *
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text"
+      disabled={false}
+      onBlur={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="submit"
+    >
+      <span
+        className="MuiButton-label"
+      >
+        Submit
+      </span>
+      <span
+        className="MuiTouchRipple-root"
+      />
+    </button>
+  </form>,
+]
+`;
+
+exports[`Storyshots Components/ItemOperationDialog Dialog 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <button
+    className="MuiButtonBase-root MuiButton-root MuiButton-outlined"
+    disabled={false}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onDragLeave={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseDown={[Function]}
+    onMouseLeave={[Function]}
+    onMouseUp={[Function]}
+    onTouchEnd={[Function]}
+    onTouchMove={[Function]}
+    onTouchStart={[Function]}
+    tabIndex={0}
+    type="button"
+  >
+    <span
+      className="MuiButton-label"
+    >
+      Open Dialog
+    </span>
+  </button>,
+  <div
+    id="modal"
+  />,
+]
+`;
+
+exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And Radius 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <div
+    borderRadius={10}
+    className="MuiLinearProgress-root BorderLinearProgress-root-74 BorderLinearProgress-root-76 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
+    height={20}
+    role="progressbar"
+  >
+    <div
+      className="MuiLinearProgress-bar BorderLinearProgress-bar-75 BorderLinearProgress-bar-77 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
+      style={Object {}}
+    />
+    <div
+      className="MuiLinearProgress-bar BorderLinearProgress-bar-75 BorderLinearProgress-bar-77 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
+      style={Object {}}
+    />
+  </div>,
+]
+`;
+
+exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And Default Background Color 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <div
+    className="makeStyles-wrapper-78"
+  >
+    <div
+      aria-valuenow={40}
+      className="MuiCircularProgress-root makeStyles-progress-79 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
       role="progressbar"
       style={
         Object {
-          "height": 25,
-          "width": 25,
+          "height": 150,
+          "transform": "rotate(-90deg)",
+          "width": 150,
         }
       }
     >
@@ -135,571 +2607,571 @@ exports[`Storyshots Components/ExtendedButton Loading With Background Color 1`] 
         viewBox="22 22 44 44"
       >
         <circle
-          className="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate"
+          className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
           cx={44}
           cy={44}
           fill="none"
-          r={20.2}
-          strokeWidth={3.6}
-          style={Object {}}
+          r={18}
+          strokeWidth={8}
+          style={
+            Object {
+              "strokeDasharray": "113.097",
+              "strokeDashoffset": "67.858px",
+            }
+          }
         />
       </svg>
     </div>
     <div
-      className="makeStyles-contentWrapper-17 makeStyles-contentWrapper-20"
+      className="makeStyles-label-80"
     >
-      Loading weeeee
+      <div
+        className="MuiTypography-root MuiTypography-h6"
+      >
+        40%
+      </div>
     </div>
-  </span>
-</button>
-`;
-
-exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And Radius 1`] = `
-<div
-  className="MuiLinearProgress-root BorderLinearProgress-root-28 BorderLinearProgress-root-30 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
-  role="progressbar"
->
-  <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-29 BorderLinearProgress-bar-31 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
-    style={Object {}}
-  />
-  <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-29 BorderLinearProgress-bar-31 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
-    style={Object {}}
-  />
-</div>
-`;
-
-exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And Default Background Color 1`] = `
-<div
-  className="makeStyles-wrapper-32"
->
-  <div
-    aria-valuenow={40}
-    className="MuiCircularProgress-root makeStyles-progress-33 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
-    role="progressbar"
-    style={
-      Object {
-        "height": 150,
-        "transform": "rotate(-90deg)",
-        "width": 150,
-      }
-    }
-  >
-    <svg
-      className="MuiCircularProgress-svg"
-      viewBox="22 22 44 44"
-    >
-      <circle
-        className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
-        cx={44}
-        cy={44}
-        fill="none"
-        r={18}
-        strokeWidth={8}
-        style={
-          Object {
-            "strokeDasharray": "113.097",
-            "strokeDashoffset": "67.858px",
-          }
-        }
-      />
-    </svg>
-  </div>
-  <div
-    className="makeStyles-label-34"
-  >
     <div
-      className="MuiTypography-root MuiTypography-h6"
-    >
-      40%
-    </div>
-  </div>
-  <div
-    aria-valuenow={100}
-    className="MuiCircularProgress-root makeStyles-backgroundCircle-35 makeStyles-backgroundCircle-36 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
-    role="progressbar"
-    style={
-      Object {
-        "height": 150,
-        "transform": "rotate(-90deg)",
-        "width": 150,
-      }
-    }
-  >
-    <svg
-      className="MuiCircularProgress-svg"
-      viewBox="22 22 44 44"
-    >
-      <circle
-        className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
-        cx={44}
-        cy={44}
-        fill="none"
-        r={18}
-        strokeWidth={8}
-        style={
-          Object {
-            "strokeDasharray": "113.097",
-            "strokeDashoffset": "0.000px",
-          }
+      aria-valuenow={100}
+      className="MuiCircularProgress-root makeStyles-backgroundCircle-81 makeStyles-backgroundCircle-82 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
+      role="progressbar"
+      style={
+        Object {
+          "height": 150,
+          "transform": "rotate(-90deg)",
+          "width": 150,
         }
-      />
-    </svg>
-  </div>
-</div>
+      }
+    >
+      <svg
+        className="MuiCircularProgress-svg"
+        viewBox="22 22 44 44"
+      >
+        <circle
+          className="MuiCircularProgress-circle MuiCircularProgress-circleDeterminate"
+          cx={44}
+          cy={44}
+          fill="none"
+          r={18}
+          strokeWidth={8}
+          style={
+            Object {
+              "strokeDasharray": "113.097",
+              "strokeDashoffset": "0.000px",
+            }
+          }
+        />
+      </svg>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
-<div
-  className="makeStyles-wrapper-37 makeStyles-wrapper-40"
->
+Array [
   <div
-    className="MuiGrid-root MuiGrid-container"
+    id="modal"
+  />,
+  <div
+    className="makeStyles-wrapper-83 makeStyles-wrapper-86"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-38 makeStyles-leftInfoSide-41 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root MuiGrid-container"
     >
       <div
-        className="makeStyles-wrapper-43 makeStyles-wrapper-46"
+        className="MuiGrid-root makeStyles-leftInfoSide-84 makeStyles-leftInfoSide-87 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
-        <div>
-          <h2
-            className="MuiTypography-root makeStyles-header-48 makeStyles-header-49 MuiTypography-h3"
-          >
-            I'm on the left
-          </h2>
-        </div>
         <div
-          className="makeStyles-body-44 makeStyles-body-47"
+          className="makeStyles-wrapper-89 makeStyles-wrapper-92"
         >
-          <p
-            className="MuiTypography-root MuiTypography-body1"
+          <div>
+            <h2
+              className="MuiTypography-root makeStyles-header-94 makeStyles-header-95 MuiTypography-h3"
+            >
+              I'm on the left
+            </h2>
+          </div>
+          <div
+            className="makeStyles-body-90 makeStyles-body-93"
           >
-            ABUBU 
+            <p
+              className="MuiTypography-root MuiTypography-body1"
+            >
+              ABUBU 
  AHIHI
-          </p>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      >
+        <p>
+          Waaaa
+        </p>
+      </div>
+      <div
+        className="MuiGrid-root makeStyles-rightInfoSide-85 makeStyles-rightInfoSide-88 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      >
+        <div
+          className="makeStyles-wrapper-89 makeStyles-wrapper-96"
+        >
+          <div>
+            <h2
+              className="MuiTypography-root makeStyles-header-94 makeStyles-header-98 MuiTypography-h3"
+            >
+              I'm on the left
+            </h2>
+          </div>
+          <div
+            className="makeStyles-body-90 makeStyles-body-97"
+          >
+            <p
+              className="MuiTypography-root MuiTypography-body1"
+            >
+              ABUBU 
+ AHIHI
+            </p>
+          </div>
         </div>
       </div>
     </div>
-    <div
-      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
-    >
-      <p>
-        Waaaa
-      </p>
-    </div>
-    <div
-      className="MuiGrid-root makeStyles-rightInfoSide-39 makeStyles-rightInfoSide-42 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
-    >
-      <div
-        className="makeStyles-wrapper-43 makeStyles-wrapper-50"
-      >
-        <div>
-          <h2
-            className="MuiTypography-root makeStyles-header-48 makeStyles-header-52 MuiTypography-h3"
-          >
-            I'm on the left
-          </h2>
-        </div>
-        <div
-          className="makeStyles-body-44 makeStyles-body-51"
-        >
-          <p
-            className="MuiTypography-root MuiTypography-body1"
-          >
-            ABUBU 
- AHIHI
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = `
-<div
-  className="makeStyles-wrapper-53 makeStyles-wrapper-56"
->
+Array [
   <div
-    className="MuiGrid-root MuiGrid-container"
+    id="modal"
+  />,
+  <div
+    className="makeStyles-wrapper-99 makeStyles-wrapper-102"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-54 makeStyles-leftInfoSide-57 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root MuiGrid-container"
     >
       <div
-        className="makeStyles-wrapper-59 makeStyles-wrapper-62"
+        className="MuiGrid-root makeStyles-leftInfoSide-100 makeStyles-leftInfoSide-103 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
       >
-        <div>
-          <h2
-            className="MuiTypography-root makeStyles-header-64 makeStyles-header-65 MuiTypography-h3"
-          >
-            I'm in the middle
-          </h2>
-        </div>
         <div
-          className="makeStyles-body-60 makeStyles-body-63"
+          className="makeStyles-wrapper-105 makeStyles-wrapper-108"
         >
-          <p
-            className="MuiTypography-root MuiTypography-body1"
+          <div>
+            <h2
+              className="MuiTypography-root makeStyles-header-110 makeStyles-header-111 MuiTypography-h3"
+            >
+              I'm in the middle
+            </h2>
+          </div>
+          <div
+            className="makeStyles-body-106 makeStyles-body-109"
           >
-            ABUBU
-          </p>
+            <p
+              className="MuiTypography-root MuiTypography-body1"
+            >
+              ABUBU
+            </p>
+          </div>
+        </div>
+      </div>
+      <div
+        className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      >
+        <p>
+          Waaaa
+        </p>
+      </div>
+      <div
+        className="MuiGrid-root makeStyles-rightInfoSide-101 makeStyles-rightInfoSide-104 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      >
+        <div
+          className="makeStyles-wrapper-105 makeStyles-wrapper-112"
+        >
+          <div>
+            <h2
+              className="MuiTypography-root makeStyles-header-110 makeStyles-header-114 MuiTypography-h3"
+            >
+              I'm in the middle
+            </h2>
+          </div>
+          <div
+            className="makeStyles-body-106 makeStyles-body-113"
+          >
+            <p
+              className="MuiTypography-root MuiTypography-body1"
+            >
+              ABUBU
+            </p>
+          </div>
         </div>
       </div>
     </div>
-    <div
-      className="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
-    >
-      <p>
-        Waaaa
-      </p>
-    </div>
-    <div
-      className="MuiGrid-root makeStyles-rightInfoSide-55 makeStyles-rightInfoSide-58 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
-    >
-      <div
-        className="makeStyles-wrapper-59 makeStyles-wrapper-66"
-      >
-        <div>
-          <h2
-            className="MuiTypography-root makeStyles-header-64 makeStyles-header-68 MuiTypography-h3"
-          >
-            I'm in the middle
-          </h2>
-        </div>
-        <div
-          className="makeStyles-body-60 makeStyles-body-67"
-        >
-          <p
-            className="MuiTypography-root MuiTypography-body1"
-          >
-            ABUBU
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
-<div>
-  <h2
-    className="MuiTypography-root makeStyles-header-71 makeStyles-header-72 MuiTypography-h3 MuiTypography-alignCenter"
-  >
-    I'm in the middle
-  </h2>
-</div>
+Array [
+  <div
+    id="modal"
+  />,
+  <div>
+    <h2
+      className="MuiTypography-root makeStyles-header-117 makeStyles-header-118 MuiTypography-h3 MuiTypography-alignCenter"
+    >
+      I'm in the middle
+    </h2>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
-<div>
-  <h2
-    className="MuiTypography-root makeStyles-header-69 makeStyles-header-70 MuiTypography-h3"
-  >
-    I'm on the left
-  </h2>
-</div>
+Array [
+  <div
+    id="modal"
+  />,
+  <div>
+    <h2
+      className="MuiTypography-root makeStyles-header-115 makeStyles-header-116 MuiTypography-h3"
+    >
+      I'm on the left
+    </h2>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
-<div
-  className="makeStyles-wrapper-80 makeStyles-wrapper-83"
->
-  <div>
-    <h2
-      className="MuiTypography-root makeStyles-header-85 makeStyles-header-86 MuiTypography-h3"
-    >
-      I can have any children components
-    </h2>
-  </div>
+Array [
   <div
-    className="makeStyles-body-81 makeStyles-body-84"
-  >
-    <h1
-      className="MuiTypography-root MuiTypography-h1"
-    >
-      I'm a big text component
-    </h1>
-  </div>
-</div>
-`;
-
-exports[`Storyshots Public Components/InfoSection With Background 1`] = `
-<div
-  className="makeStyles-wrapper-87 makeStyles-wrapper-90"
->
+    id="modal"
+  />,
   <div
-    className="MuiContainer-root MuiContainer-maxWidthLg"
+    className="makeStyles-wrapper-126 makeStyles-wrapper-129"
   >
     <div>
       <h2
-        className="MuiTypography-root makeStyles-header-92 makeStyles-header-93 MuiTypography-h3"
+        className="MuiTypography-root makeStyles-header-131 makeStyles-header-132 MuiTypography-h3"
       >
-        With background
+        I can have any children components
       </h2>
     </div>
     <div
-      className="makeStyles-body-88 makeStyles-body-91"
+      className="makeStyles-body-127 makeStyles-body-130"
     >
-      <p
-        className="MuiTypography-root MuiTypography-body1"
+      <h1
+        className="MuiTypography-root MuiTypography-h1"
       >
-        I can have a gray background that spans full width of screen
-      </p>
+        I'm a big text component
+      </h1>
     </div>
-  </div>
-</div>
+  </div>,
+]
+`;
+
+exports[`Storyshots Public Components/InfoSection With Background 1`] = `
+Array [
+  <div
+    id="modal"
+  />,
+  <div
+    className="makeStyles-wrapper-133 makeStyles-wrapper-136"
+  >
+    <div
+      className="MuiContainer-root MuiContainer-maxWidthLg"
+    >
+      <div>
+        <h2
+          className="MuiTypography-root makeStyles-header-138 makeStyles-header-139 MuiTypography-h3"
+        >
+          With background
+        </h2>
+      </div>
+      <div
+        className="makeStyles-body-134 makeStyles-body-137"
+      >
+        <p
+          className="MuiTypography-root MuiTypography-body1"
+        >
+          I can have a gray background that spans full width of screen
+        </p>
+      </div>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
-<div
-  className="makeStyles-wrapper-73 makeStyles-wrapper-76"
->
-  <div>
-    <h2
-      className="MuiTypography-root makeStyles-header-78 makeStyles-header-79 MuiTypography-h3"
-    >
-      I have text
-    </h2>
-  </div>
+Array [
   <div
-    className="makeStyles-body-74 makeStyles-body-77"
+    id="modal"
+  />,
+  <div
+    className="makeStyles-wrapper-119 makeStyles-wrapper-122"
   >
-    <p
-      className="MuiTypography-root MuiTypography-body1"
+    <div>
+      <h2
+        className="MuiTypography-root makeStyles-header-124 makeStyles-header-125 MuiTypography-h3"
+      >
+        I have text
+      </h2>
+    </div>
+    <div
+      className="makeStyles-body-120 makeStyles-body-123"
     >
-      Weeeeee 
+      <p
+        className="MuiTypography-root MuiTypography-body1"
+      >
+        Weeeeee 
  I'm freeeee
-    </p>
-  </div>
-</div>
+      </p>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
-<div
-  className="makeStyles-wrapper-94 makeStyles-wrapper-99"
->
+Array [
   <div
-    className="makeStyles-step-95 makeStyles-step-105"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-96 makeStyles-labelNumber-106 MuiTypography-h4"
-    >
-      1
-    </span>
-    <div
-      className="makeStyles-labelInfo-98 makeStyles-labelInfo-108"
-    >
-      <SvgrURL />
-      <h4
-        className="MuiTypography-root MuiTypography-h4"
-      >
-        Questionnaire
-      </h4>
-      <p
-        className="MuiTypography-root MuiTypography-body1"
-      >
-        Students need
-      </p>
-    </div>
-  </div>
+    id="modal"
+  />,
   <div
-    className="makeStyles-step-95 makeStyles-step-110"
+    className="makeStyles-wrapper-140 makeStyles-wrapper-145"
   >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-96 makeStyles-labelNumber-111 makeStyles-withConnector-97 makeStyles-withConnector-112 MuiTypography-h4"
-    >
-      2
-    </span>
     <div
-      className="makeStyles-labelInfo-98 makeStyles-labelInfo-113"
+      className="makeStyles-step-141 makeStyles-step-151"
     >
-      <SvgrURL />
-      <h4
-        className="MuiTypography-root MuiTypography-h4"
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-152 MuiTypography-h4"
       >
-        Recruit
-      </h4>
-      <p
-        className="MuiTypography-root MuiTypography-body1"
+        1
+      </span>
+      <div
+        className="makeStyles-labelInfo-144 makeStyles-labelInfo-154"
       >
-        What is going on
-      </p>
+        <SvgrURL />
+        <h4
+          className="MuiTypography-root MuiTypography-h4"
+        >
+          Questionnaire
+        </h4>
+        <p
+          className="MuiTypography-root MuiTypography-body1"
+        >
+          Students need
+        </p>
+      </div>
     </div>
-  </div>
-  <div
-    className="makeStyles-step-95 makeStyles-step-115"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-96 makeStyles-labelNumber-116 makeStyles-withConnector-97 makeStyles-withConnector-117 MuiTypography-h4"
-    >
-      3
-    </span>
     <div
-      className="makeStyles-labelInfo-98 makeStyles-labelInfo-118"
+      className="makeStyles-step-141 makeStyles-step-156"
     >
-      <SvgrURL />
-      <h4
-        className="MuiTypography-root MuiTypography-h4"
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-157 makeStyles-withConnector-143 makeStyles-withConnector-158 MuiTypography-h4"
       >
-        Bee
-      </h4>
-      <p
-        className="MuiTypography-root MuiTypography-body1"
+        2
+      </span>
+      <div
+        className="makeStyles-labelInfo-144 makeStyles-labelInfo-159"
       >
-        I'm a bee
-      </p>
+        <SvgrURL />
+        <h4
+          className="MuiTypography-root MuiTypography-h4"
+        >
+          Recruit
+        </h4>
+        <p
+          className="MuiTypography-root MuiTypography-body1"
+        >
+          What is going on
+        </p>
+      </div>
     </div>
-  </div>
-</div>
+    <div
+      className="makeStyles-step-141 makeStyles-step-161"
+    >
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-142 makeStyles-labelNumber-162 makeStyles-withConnector-143 makeStyles-withConnector-163 MuiTypography-h4"
+      >
+        3
+      </span>
+      <div
+        className="makeStyles-labelInfo-144 makeStyles-labelInfo-164"
+      >
+        <SvgrURL />
+        <h4
+          className="MuiTypography-root MuiTypography-h4"
+        >
+          Bee
+        </h4>
+        <p
+          className="MuiTypography-root MuiTypography-body1"
+        >
+          I'm a bee
+        </p>
+      </div>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
-<div
-  className="makeStyles-wrapper-169 makeStyles-wrapper-174"
->
+Array [
   <div
-    className="makeStyles-step-170 makeStyles-step-180"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-171 makeStyles-labelNumber-181 MuiTypography-h4"
-    >
-      1
-    </span>
-    <div
-      className="makeStyles-labelInfo-173 makeStyles-labelInfo-183"
-    >
-      I become vertical 
-    </div>
-  </div>
+    id="modal"
+  />,
   <div
-    className="makeStyles-step-170 makeStyles-step-185"
+    className="makeStyles-wrapper-215 makeStyles-wrapper-220"
   >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-171 makeStyles-labelNumber-186 makeStyles-withConnector-172 makeStyles-withConnector-187 MuiTypography-h4"
-    >
-      2
-    </span>
     <div
-      className="makeStyles-labelInfo-173 makeStyles-labelInfo-188"
+      className="makeStyles-step-216 makeStyles-step-226"
     >
-      when screen size
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-227 MuiTypography-h4"
+      >
+        1
+      </span>
+      <div
+        className="makeStyles-labelInfo-219 makeStyles-labelInfo-229"
+      >
+        I become vertical 
+      </div>
     </div>
-  </div>
-  <div
-    className="makeStyles-step-170 makeStyles-step-190"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-171 makeStyles-labelNumber-191 makeStyles-withConnector-172 makeStyles-withConnector-192 MuiTypography-h4"
-    >
-      3
-    </span>
     <div
-      className="makeStyles-labelInfo-173 makeStyles-labelInfo-193"
+      className="makeStyles-step-216 makeStyles-step-231"
     >
-       is &lt; 'sm'
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-232 makeStyles-withConnector-218 makeStyles-withConnector-233 MuiTypography-h4"
+      >
+        2
+      </span>
+      <div
+        className="makeStyles-labelInfo-219 makeStyles-labelInfo-234"
+      >
+        when screen size
+      </div>
     </div>
-  </div>
-</div>
+    <div
+      className="makeStyles-step-216 makeStyles-step-236"
+    >
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-217 makeStyles-labelNumber-237 makeStyles-withConnector-218 makeStyles-withConnector-238 MuiTypography-h4"
+      >
+        3
+      </span>
+      <div
+        className="makeStyles-labelInfo-219 makeStyles-labelInfo-239"
+      >
+         is &lt; 'sm'
+      </div>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
-<div
-  className="makeStyles-wrapper-119 makeStyles-wrapper-124"
->
+Array [
   <div
-    className="makeStyles-step-120 makeStyles-step-130"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-121 makeStyles-labelNumber-131 MuiTypography-h4"
-    >
-      1
-    </span>
-    <div
-      className="makeStyles-labelInfo-123 makeStyles-labelInfo-133"
-    >
-      Step 1
-    </div>
-  </div>
+    id="modal"
+  />,
   <div
-    className="makeStyles-step-120 makeStyles-step-135"
+    className="makeStyles-wrapper-165 makeStyles-wrapper-170"
   >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-121 makeStyles-labelNumber-136 makeStyles-withConnector-122 makeStyles-withConnector-137 MuiTypography-h4"
-    >
-      2
-    </span>
     <div
-      className="makeStyles-labelInfo-123 makeStyles-labelInfo-138"
+      className="makeStyles-step-166 makeStyles-step-176"
     >
-      Step 2
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-177 MuiTypography-h4"
+      >
+        1
+      </span>
+      <div
+        className="makeStyles-labelInfo-169 makeStyles-labelInfo-179"
+      >
+        Step 1
+      </div>
     </div>
-  </div>
-  <div
-    className="makeStyles-step-120 makeStyles-step-140"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-121 makeStyles-labelNumber-141 makeStyles-withConnector-122 makeStyles-withConnector-142 MuiTypography-h4"
-    >
-      3
-    </span>
     <div
-      className="makeStyles-labelInfo-123 makeStyles-labelInfo-143"
+      className="makeStyles-step-166 makeStyles-step-181"
     >
-      Step 3
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-182 makeStyles-withConnector-168 makeStyles-withConnector-183 MuiTypography-h4"
+      >
+        2
+      </span>
+      <div
+        className="makeStyles-labelInfo-169 makeStyles-labelInfo-184"
+      >
+        Step 2
+      </div>
     </div>
-  </div>
-</div>
+    <div
+      className="makeStyles-step-166 makeStyles-step-186"
+    >
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-167 makeStyles-labelNumber-187 makeStyles-withConnector-168 makeStyles-withConnector-188 MuiTypography-h4"
+      >
+        3
+      </span>
+      <div
+        className="makeStyles-labelInfo-169 makeStyles-labelInfo-189"
+      >
+        Step 3
+      </div>
+    </div>
+  </div>,
+]
 `;
 
 exports[`Storyshots Public Components/StaticStepper Vertical Full Width 1`] = `
-<div
-  className="makeStyles-wrapper-144 makeStyles-wrapper-149"
->
+Array [
   <div
-    className="makeStyles-step-145 makeStyles-step-155"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-146 makeStyles-labelNumber-156 MuiTypography-h4"
-    >
-      1
-    </span>
-    <div
-      className="makeStyles-labelInfo-148 makeStyles-labelInfo-158"
-    >
-      Sooooo
-    </div>
-  </div>
+    id="modal"
+  />,
   <div
-    className="makeStyles-step-145 makeStyles-step-160"
+    className="makeStyles-wrapper-190 makeStyles-wrapper-195"
   >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-146 makeStyles-labelNumber-161 makeStyles-withConnector-147 makeStyles-withConnector-162 MuiTypography-h4"
-    >
-      2
-    </span>
     <div
-      className="makeStyles-labelInfo-148 makeStyles-labelInfo-163"
+      className="makeStyles-step-191 makeStyles-step-201"
     >
-      Muchhhh
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-202 MuiTypography-h4"
+      >
+        1
+      </span>
+      <div
+        className="makeStyles-labelInfo-194 makeStyles-labelInfo-204"
+      >
+        Sooooo
+      </div>
     </div>
-  </div>
-  <div
-    className="makeStyles-step-145 makeStyles-step-165"
-  >
-    <span
-      className="MuiTypography-root makeStyles-labelNumber-146 makeStyles-labelNumber-166 makeStyles-withConnector-147 makeStyles-withConnector-167 MuiTypography-h4"
-    >
-      3
-    </span>
     <div
-      className="makeStyles-labelInfo-148 makeStyles-labelInfo-168"
+      className="makeStyles-step-191 makeStyles-step-206"
     >
-      Spaceeee
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-207 makeStyles-withConnector-193 makeStyles-withConnector-208 MuiTypography-h4"
+      >
+        2
+      </span>
+      <div
+        className="makeStyles-labelInfo-194 makeStyles-labelInfo-209"
+      >
+        Muchhhh
+      </div>
     </div>
-  </div>
-</div>
+    <div
+      className="makeStyles-step-191 makeStyles-step-211"
+    >
+      <span
+        className="MuiTypography-root makeStyles-labelNumber-192 makeStyles-labelNumber-212 makeStyles-withConnector-193 makeStyles-withConnector-213 MuiTypography-h4"
+      >
+        3
+      </span>
+      <div
+        className="makeStyles-labelInfo-194 makeStyles-labelInfo-214"
+      >
+        Spaceeee
+      </div>
+    </div>
+  </div>,
+]
 `;

@@ -1,5 +1,5 @@
 import { throttle } from "lodash";
-import { SyntheticEvent, useCallback, useMemo, useState } from "react";
+import { SyntheticEvent, useMemo, useState } from "react";
 import { VIDEO_EVENT, VIDEO_PROGRESS_EVENTS } from "../constants/analytics";
 import { logVideoEvent } from "../utils/utils";
 
@@ -33,30 +33,31 @@ const initialVideoState = {
 export const useVideoAnalytics = (videoTitle: string) => {
   const [videoStats, setVideoStats] = useState(initialVideoState);
 
-  const onTimeUpdate = useCallback(
-    throttle(
-      (
-        title: string,
-        duration: number,
-        currentTime: number,
-        videoStats: typeof initialVideoState
-      ) => {
-        VIDEO_PROGRESS_EVENTS.some((progressSection) => {
-          const curRange = videoStats.progressStats[progressSection];
-          if (!curRange) return true;
-          const inRange = currentTime >= curRange[0] && currentTime < curRange[1];
-          if (inRange && !videoStats[progressSection]) {
-            logVideoEvent(progressSection, { title, duration, currentTime });
-            setVideoStats((prevState) => ({
-              ...prevState,
-              [progressSection]: true
-            }));
-          }
-          return inRange;
-        });
-      },
-      (videoStats.duration * 1000) / 20
-    ),
+  const onTimeUpdate = useMemo(
+    () =>
+      throttle(
+        (
+          title: string,
+          duration: number,
+          currentTime: number,
+          videoStats: typeof initialVideoState
+        ) => {
+          VIDEO_PROGRESS_EVENTS.some((progressSection) => {
+            const curRange = videoStats.progressStats[progressSection];
+            if (!curRange) return true;
+            const inRange = currentTime >= curRange[0] && currentTime < curRange[1];
+            if (inRange && !videoStats[progressSection]) {
+              logVideoEvent(progressSection, { title, duration, currentTime });
+              setVideoStats((prevState) => ({
+                ...prevState,
+                [progressSection]: true
+              }));
+            }
+            return inRange;
+          });
+        },
+        (videoStats.duration * 1000) / 20
+      ),
     [videoStats.duration]
   );
 
@@ -99,7 +100,7 @@ export const useVideoAnalytics = (videoTitle: string) => {
         });
       }
     }),
-    [videoStats, videoTitle]
+    [videoStats, videoTitle, onTimeUpdate]
   );
 
   return videoEventProps as VideoEventProps;

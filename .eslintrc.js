@@ -31,11 +31,23 @@ module.exports = {
     "react/prop-types": "off",
     "react/no-unescaped-entities": "off",
     "consistent-return": "off",
-    "prefer-destructuring": [1, { object: true, array: false }],
+    "prefer-destructuring": [
+      "warn",
+      {
+        VariableDeclarator: {
+          array: false,
+          object: true
+        },
+        AssignmentExpression: {
+          array: false,
+          object: false
+        }
+      }
+    ],
     "no-underscore-dangle": [1, { allow: ["_id"] }],
     "import/prefer-default-export": "off",
     "@typescript-eslint/no-use-before-define": "off",
-    "react/display-name": "warn",
+    "react/display-name": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-explicit-any": "off",
     "mui-unused-classes/unused-classes": "warn"

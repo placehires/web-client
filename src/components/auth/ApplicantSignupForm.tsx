@@ -6,7 +6,7 @@ import { useSignUpApplicantMutation } from "../../generated/graphqlHooks";
 import { ErrorCode } from "../../generated/graphqlTypes";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, logSignUp } from "../../services/authService";
-import { isApolloErrorWithCode } from "../../utils/graphql";
+import { isApolloErrorWithOneOfCodes } from "../../utils/graphqlUtils";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
 import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
@@ -59,7 +59,7 @@ const ApplicantSignupForm = () => {
         await login(email, password);
       }
     } catch (err) {
-      if (isApolloErrorWithCode(err, ErrorCode.CONFLICT)) {
+      if (isApolloErrorWithOneOfCodes(err, ErrorCode.CONFLICT)) {
         setErrorEmailText("Email is already in use by another account");
         setErrorEmail(true);
       }

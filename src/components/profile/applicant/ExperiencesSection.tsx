@@ -1,15 +1,15 @@
-import { Avatar, Divider, Grid } from "@material-ui/core";
+import { Avatar, Divider } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
-import AccessTimeIcon from "@material-ui/icons/AccessTime";
-import LocationOnIcon from "@material-ui/icons/LocationOn";
-import React, { useState } from "react";
+import { format } from "date-fns";
+import React, { useMemo, useState } from "react";
+import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
 import { Experience } from "../../../generated/graphqlTypes";
+import { useModalState } from "../../../hooks/dialogHooks";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
-import ExperiencesAddModal from "./ExperiencesAddModal";
-import ExperiencesEditModal from "./ExperiencesEditModal";
+import ExperiencesModal from "./ExperiencesModal";
 
 type ExperiencesSectionProps = {
   experiences: Experience[];
@@ -17,94 +17,105 @@ type ExperiencesSectionProps = {
 };
 
 const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, isCurrentUser }) => {
-  const [addOpen, setAddOpen] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [experienceToUpdate, setExperienceToUpdate] = useState(experiences[0]);
-  const title1 = "Hiring Manager"; // title is still mock data TODO: replace with user data
+  const [open, handleOpen, handleClose] = useModalState();
+  const [experienceToUpdate, setExperienceToUpdate] = useState<Experience>();
   const classes = useStyles();
 
+  const sortedExperiences = useMemo(() => {
+    const copy = [...experiences];
+    return copy.sort((e1, e2) => {
+      if (e1.endDate === e2.endDate) {
+        if (e1.startDate > e2.startDate) return -1;
+        else if (e1.startDate < e2.startDate) return 1;
+        else return 0;
+      } else if (e1.endDate === null) {
+        return -1;
+      } else if (e2.endDate === null) {
+        return 1;
+      } else if (e1.endDate > e2.endDate) {
+        return -1;
+      } else {
+        return 1;
+      }
+    });
+  }, [experiences]);
+
+  // TODO: add employement type
   return (
     <>
       <BoxLayout>
         <HeaderWithActions
           title="Experiences"
           actions={isCurrentUser && ["add"]}
-          actionHandlers={[() => setAddOpen(true)]}
+          actionHandlers={[() => handleOpen()]}
         />
-        {experiences.map((experience, index) => (
+        {sortedExperiences.map((experience, index) => (
           <SectionWithHoverEdit
             key={index}
             onIconClick={() => {
               setExperienceToUpdate(experience);
-              setEditOpen(true);
+              handleOpen();
             }}
           >
-            <Grid container spacing={0}>
-              <Grid item xs={2}>
-                <Avatar className={classes.avatar} />
-              </Grid>
-              <Grid item container spacing={0} xs={10}>
-                <Grid item xs={12}>
-                  <Typography variant="subtitle1" color="primary">
-                    <strong> {title1} </strong>
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={4}>
-                  <Typography variant="subtitle1" color="primary">
-                    {experience.companyName}
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={4} className={classes.textWithIcon}>
-                  <AccessTimeIcon />
-                  <Typography variant="subtitle1">
-                    {new Date(experience.startDate).toISOString().split("T")[0]} -{" "}
-                    {new Date(experience.endDate).toISOString().split("T")[0]}
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={4} className={classes.textWithIcon}>
-                  <LocationOnIcon />
-                  <Typography variant="subtitle1">location</Typography>
-                </Grid>
-                <Grid item xs={12} sm={12} flex-wrap="wrap">
-                  <Typography variant="subtitle1">{experience.description}</Typography>
-                  {index != experiences.length - 1 ? (
-                    <Divider variant="middle" className={classes.divider} />
-                  ) : null}
-                </Grid>
-              </Grid>
-            </Grid>
+            <div className={classes.item}>
+              <Avatar
+                className={classes.avatar}
+                variant="square"
+                src={getCompanyAvatarURL(experience.companyAvatarURL)}
+              />
+              <div className={classes.itemDetails}>
+                <Typography variant="h6">{experience.position}</Typography>
+                <Typography color="textSecondary">
+                  {experience.companyName}
+                  {experience.employmentType
+                    ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
+                    : ""}
+                </Typography>
+                <Typography color="textSecondary" gutterBottom>
+                  {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
+                  {experience.endDate
+                    ? format(new Date(experience.endDate), "MMM yyyy")
+                    : "Present"}
+                </Typography>
+                <Typography className={classes.itemDescription}>
+                  {experience.description}
+                </Typography>
+                {index != experiences.length - 1 ? (
+                  <Divider variant="fullWidth" className={classes.divider} />
+                ) : null}
+              </div>
+            </div>
           </SectionWithHoverEdit>
         ))}
       </BoxLayout>
-
-      <ExperiencesAddModal open={addOpen} onClose={() => setAddOpen(false)} />
-      {experienceToUpdate && (
-        <ExperiencesEditModal
-          defaultExperience={experienceToUpdate}
-          open={editOpen}
-          onClose={() => setEditOpen(false)}
-        />
-      )}
+      <ExperiencesModal
+        open={open}
+        onClose={handleClose}
+        onExited={() => setExperienceToUpdate(null)}
+        defaultExperience={experienceToUpdate}
+      />
     </>
   );
 };
 
 export const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    width: 75,
-    height: 75
+    width: 80,
+    height: 80
+  },
+  item: {
+    display: "flex"
+  },
+  itemDetails: {
+    flex: 1,
+    margin: theme.spacing(0, 2)
+  },
+  itemDescription: {
+    whiteSpace: "pre-line"
   },
   divider: {
     marginTop: theme.spacing(2),
     marginBottom: theme.spacing(2)
-  },
-  textWithIcon: {
-    display: "flex",
-    flexWrap: "nowrap",
-    whiteSpace: "nowrap",
-    "& svg": {
-      marginRight: theme.spacing(1)
-    }
   }
 }));
 

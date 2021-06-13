@@ -16,7 +16,7 @@ mutation CreateApplicantProfile(
    $uid: String!
 ) {
     createApplicantProfile(uid: $uid) {
-    ...ApplicantIntroFields
+        ...ApplicantIntroFields
     }
 }
 
@@ -34,7 +34,7 @@ mutation UpdateApplicantResume($resumeFile: Upload!) {
         resumeURL
     }
 }
-mutation UpdateApplicantSkills($skills: [String!]) {
+mutation UpdateApplicantSkills($skills: [ObjectID!]) {
     updateApplicant(skills: $skills) {
         _id
         skills
