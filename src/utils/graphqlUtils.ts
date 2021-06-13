@@ -128,7 +128,7 @@ export const updateCacheAfterRemove = <
     )
       queryData = {
         ...queryData,
-        [toUpdateListName!]: queryData[toUpdateListName!].filter((a) => a._id !== deleteId)
+        [toUpdateListName]: queryData[toUpdateListName].filter((a) => a._id !== deleteId)
       };
     updatedData[queryName] = queryData;
   });

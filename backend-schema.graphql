@@ -21,7 +21,7 @@ type Applicant {
   experience: [Experience!]
   projects: [Project!]
   education: [Education!]
-  skills: [String!]
+  skills: [ObjectID!]
   jobCategories: [String!]
 }
 
@@ -263,7 +263,7 @@ type Mutation {
   """
   Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [String!]): Applicant
+  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!]): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
@@ -517,7 +517,7 @@ type Query {
   unverifiedRecruiters: [Recruiter!]
 
   """Get all skills"""
-  skills: [Skill!]
+  skills(sortNameBy: SortOrder): [Skill!]
 
   """Get a specific skill"""
   skill(id: ID!): Skill

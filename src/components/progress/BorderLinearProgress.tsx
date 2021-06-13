@@ -14,8 +14,6 @@ export type AdditionalLinearProgressProps = {
  * A linear progress with custom height and border radius
  */
 const BorderLinearProgress: React.FC<AdditionalLinearProgressProps & LinearProgressProps> = ({
-  height,
-  borderRadius,
   ...linearProgressProps
 }) => {
   return <LinearProgress {...linearProgressProps} />;

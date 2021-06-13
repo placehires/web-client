@@ -27,7 +27,7 @@ const withAppStyle = (WrappedComponent: ComponentType<PreviewTemplateComponentPr
           sheetsManager: new Map()
         });
       }
-    }, [ref.current]);
+    }, [setState]);
 
     if (!props.entry.getIn(["data"]).toJS()) return <LoadingComponent />;
 

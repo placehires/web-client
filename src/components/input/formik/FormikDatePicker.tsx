@@ -10,9 +10,9 @@ interface FormikDatePickerProps
 
 const FormikDatePicker: React.FC<FormikDatePickerProps> = ({ name, ...dateFieldProps }) => {
   const [error, setError] = useState<string>();
-  const [field, _, { setValue }] = useField({
+  const [field, , { setValue }] = useField({
     name,
-    validate: (_) => error
+    validate: () => error
   });
 
   return (

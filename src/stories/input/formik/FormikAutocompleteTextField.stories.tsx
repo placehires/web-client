@@ -55,7 +55,7 @@ const freeFormArgs = {
 
 export const Freeform = Template.bind({});
 Freeform.args = {
-  id: "123",
+  id: "1",
   ...freeFormArgs,
   initialValues: {
     company: ""
@@ -64,7 +64,7 @@ Freeform.args = {
 
 export const FreeformWithInitialValue = Template.bind({});
 FreeformWithInitialValue.args = {
-  id: "12",
+  id: "2",
   ...freeFormArgs,
   initialValues: {
     company: selected.name
@@ -79,6 +79,7 @@ const comboArgs = {
 
 export const ComboBox = Template.bind({});
 ComboBox.args = {
+  id: "3",
   ...comboArgs,
   initialValues: {
     company: null
@@ -87,6 +88,7 @@ ComboBox.args = {
 
 export const ComboBoxWithInitialValue = Template.bind({});
 ComboBoxWithInitialValue.args = {
+  id: "4",
   ...comboArgs,
   initialValues: {
     company: selected
@@ -103,6 +105,7 @@ const multiComboArgs = {
 
 export const MultiComboBox = Template.bind({});
 MultiComboBox.args = {
+  id: "5",
   ...multiComboArgs,
   initialValues: {
     companies: []
@@ -111,6 +114,7 @@ MultiComboBox.args = {
 
 export const MultiComboBoxWithInitialValue = Template.bind({});
 MultiComboBoxWithInitialValue.args = {
+  id: "6",
   ...multiComboArgs,
   initialValues: {
     companies: [selected]
@@ -127,6 +131,7 @@ const withImageArgs: Partial<StoryProps> = {
 
 export const WithOptionImages = Template.bind({});
 WithOptionImages.args = {
+  id: "7",
   ...withImageArgs,
   initialValues: {
     company: null
@@ -135,6 +140,7 @@ WithOptionImages.args = {
 
 export const WithOptionImagesAndInputImage = Template.bind({});
 WithOptionImagesAndInputImage.args = {
+  id: "8",
   ...withImageArgs,
   initialValues: {
     company: selected
@@ -144,6 +150,7 @@ WithOptionImagesAndInputImage.args = {
 
 export const WithOptionImagesAndFreeSoloInputImage = Template.bind({});
 WithOptionImagesAndFreeSoloInputImage.args = {
+  id: "9",
   ...withImageArgs,
   initialValues: {
     company: selected

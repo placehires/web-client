@@ -47,6 +47,27 @@ export const handleInputChangeWithName = <T>(
 };
 
 /**
+ * Find options based on their identifiers.
+ * Useful to remove some options from Autocomplete options
+ */
+export const removeOptions = <
+  I extends string | number,
+  O extends {
+    [k in K]: I;
+  },
+  K extends string
+>(
+  selectedIdentifiers: I[] | undefined,
+  options: O[],
+  optIdentifierKey: K
+) => {
+  if (!selectedIdentifiers || selectedIdentifiers.length === 0) return options;
+  if (!options) return [];
+  const selectedIdentifiersSet = new Set(selectedIdentifiers);
+  return options.filter((opt) => !selectedIdentifiersSet.has(opt[optIdentifierKey]));
+};
+
+/**
  * Find selected options based on their identifiers.
  * Useful to get initial options for Autocomplete
  */
