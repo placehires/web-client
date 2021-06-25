@@ -14,7 +14,10 @@
 
 ### Prerequisites
 
-- Environmental Variables: you'll need correct variables defined in `.env.development` file
+- Environmental Variables:
+    - You'll need correct variables defined in `.env.development` file
+    - You'll also need `NPM_TOKEN` exported (~/.bashrc or whatever you use). This token should be your PAT with `read:packages` permission.
+      See how to create a token here: https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token
 - Server: navigate to backend repository
 
 ### Starting development
