@@ -8,10 +8,6 @@ export const separateString = (str: string, separator = ",") => {
   return str.split(separator).filter((e) => !whiteSpacesRegex.test(e));
 };
 
-export const keyInObj = <T>(obj: T, key: any): key is keyof T => {
-  return Object.prototype.hasOwnProperty.call(obj, key);
-};
-
 export const logVideoEvent = (
   eventName: string,
   e:

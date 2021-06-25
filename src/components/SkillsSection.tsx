@@ -1,9 +1,9 @@
+import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import Grid from "@material-ui/core/Grid";
 import Typography from "@material-ui/core/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useMemo, useState } from "react";
 import { useSkillsQuery } from "../generated/graphqlHooks";
-import { findSelectedOptions } from "../utils/inputUtils";
 import BoxLayout from "./BoxLayout";
 import HeaderWithActions from "./HeaderWithActions";
 import LoadingComponent from "./LoadingComponent";
