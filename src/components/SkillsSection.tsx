@@ -17,7 +17,7 @@ type SkillsSectionProps = {
 };
 
 const SkillsSection: React.FC<SkillsSectionProps> = ({
-  skills = [],
+  skills,
   isCurrentUser,
   updateSkills
 }) => {
@@ -29,6 +29,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
     () => findSelectedOptions(skills, skillsData?.skills, "_id"),
     [skillsData, skills]
   );
+  if (!skills) skills = [];
 
   if (loading) return <LoadingComponent />;
 
