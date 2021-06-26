@@ -1,3 +1,4 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
@@ -6,7 +7,6 @@ import { useSignUpRecruiterMutation } from "../../generated/graphqlHooks";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, logSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
-import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 
 const BusinessSignupForm = () => {

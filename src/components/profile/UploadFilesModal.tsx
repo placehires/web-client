@@ -1,14 +1,14 @@
+import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { Grid } from "@material-ui/core";
 import React, { useState } from "react";
 import { useUpdateApplicantResumeMutation } from "../../generated/graphqlHooks";
-import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
-interface UserAboutModalProps {
+interface UploadFilesModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen }) => {
+const UploadFilesModal: React.FC<UploadFilesModalProps> = ({ open, setOpen }) => {
   const [resumeFile, setResumeFile] = useState(null as File);
   const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation({
     variables: { resumeFile }
@@ -20,7 +20,7 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen }) => {
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleClose}
       title="Upload Resume"
@@ -37,8 +37,8 @@ const UserAboutModal: React.FC<UserAboutModalProps> = ({ open, setOpen }) => {
           />
         </Grid>
       </Grid>
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 
-export default UserAboutModal;
+export default UploadFilesModal;

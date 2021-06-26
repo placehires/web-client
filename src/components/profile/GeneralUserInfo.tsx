@@ -42,13 +42,19 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
           actions={isCurrentUser && ["edit"]}
           actionHandlers={[() => setOpenAbout(true)]}
         />
-        <Typography variant="subtitle1">{summary}</Typography>
+        <Typography variant="subtitle1" className={classes.summary}>
+          {summary}
+        </Typography>
       </BoxLayout>
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
     </>
   );
 };
 
-export const useStyles = makeStyles((theme: Theme) => ({}));
+export const useStyles = makeStyles((theme: Theme) => ({
+  summary: {
+    whiteSpace: "pre-line"
+  }
+}));
 
 export default withAuthentication(GeneralUserInfo);

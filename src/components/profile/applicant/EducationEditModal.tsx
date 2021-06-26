@@ -1,4 +1,4 @@
-import { updateCacheAfterRemove } from "@matchii-dev/react-component-library";
+import { ItemOperationsDialog, updateCacheAfterRemove } from "@matchii-dev/react-component-library";
 import React, { useEffect, useState } from "react";
 import {
   useDeleteApplicantEducationMutation,
@@ -6,7 +6,6 @@ import {
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, Education } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm from "./EducationForm";
 
 interface EducationEditModalProps extends AuthInjectedProps {
@@ -59,7 +58,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleCancel}
       title="Edit Education"
@@ -69,7 +68,7 @@ const EducationEditModal: React.FC<EducationEditModalProps> = ({
       loadingDelete={loadingDelete}
     >
       <EducationForm education={education} setEducation={setEducation} />
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

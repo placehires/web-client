@@ -1,3 +1,4 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Container, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { graphql } from "gatsby";
@@ -6,7 +7,6 @@ import React from "react";
 import interviewStep from "../assets/interviewStep.svg";
 import matchingStep from "../assets/matchingStep.svg";
 import profileStep from "../assets/profileStep.png";
-import ExtendedButton from "../components/ExtendedButton";
 import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
 import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";

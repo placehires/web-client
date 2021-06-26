@@ -1,9 +1,8 @@
-import { updateCacheAfterAdd } from "@matchii-dev/react-component-library";
+import { ItemOperationsDialog, updateCacheAfterAdd } from "@matchii-dev/react-component-library";
 import React, { useState } from "react";
 import { useAddApplicantEducationMutation } from "../../../generated/graphqlHooks";
 import { ApplicantDocument } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
 const initialFormState = {
@@ -46,7 +45,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, us
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleCancel}
       title="Add Education"
@@ -54,7 +53,7 @@ const EducationAddModal: React.FC<EducationAddModalProps> = ({ open, onClose, us
       loadingSave={loading}
     >
       <EducationForm education={education} setEducation={setEducation} />
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

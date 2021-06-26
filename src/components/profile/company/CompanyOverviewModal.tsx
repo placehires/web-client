@@ -1,10 +1,10 @@
+import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { Grid, TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
 import { Company } from "../../../generated/graphqlTypes";
 import { isValidURL } from "../../../utils/validate";
-import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 
 type CompanyOverviewModalProps = {
   defaultValues: Company;
@@ -48,7 +48,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleClose}
       title="Edit Company Overview"
@@ -125,7 +125,7 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
           </TextField>
         </Grid>
       </Grid>
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

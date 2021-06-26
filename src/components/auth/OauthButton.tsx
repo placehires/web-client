@@ -1,6 +1,6 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import ExtendedButton from "../ExtendedButton";
 
 type OauthButtonProps = {
   backgroundColor: string;

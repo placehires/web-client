@@ -1,5 +1,9 @@
-import { TextField } from "@material-ui/core";
-import React, { useState } from "react";
+import {
+  FormikDialog,
+  FormikTextField,
+  getInitialValues
+} from "@matchii-dev/react-component-library";
+import React from "react";
 import { RECRUITER_ROLE } from "../../constants/general";
 import {
   useUpdateApplicantIntroMutation,
@@ -7,7 +11,6 @@ import {
 } from "../../generated/graphqlHooks";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
-import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface UserAboutModalProps extends AuthInjectedProps {
   defaultValues: Applicant | Recruiter;
@@ -16,43 +19,31 @@ interface UserAboutModalProps extends AuthInjectedProps {
 }
 
 const UserAboutModal: React.FC<UserAboutModalProps> = ({ defaultValues, open, setOpen, user }) => {
-  const [summary, setSummary] = useState(defaultValues.summary || "");
-  const [updateApplicant, { loading: aLoading }] = useUpdateApplicantIntroMutation();
-  const [updateRecruiter, { loading: rLoading }] = useUpdateRecruiterMutation();
-  const loading = aLoading || rLoading;
+  const [updateApplicant] = useUpdateApplicantIntroMutation();
+  const [updateRecruiter] = useUpdateRecruiterMutation();
+
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async () => {
-    const variables = {
-      applicantRecruiterIntroInput: {
-        summary
-      }
-    };
-    if (user.role == RECRUITER_ROLE) await updateRecruiter({ variables });
-    else await updateApplicant({ variables });
-    handleClose();
-  };
-
   return (
-    <ItemOperationDialog
+    <FormikDialog
       open={open}
       onClose={handleClose}
       title="Edit About"
-      onSave={handleUpdate}
-      loadingSave={loading}
+      formikConfig={{
+        initialValues: getInitialValues({ summary: "" }, defaultValues),
+        onSaveSubmit: async ({ summary }) => {
+          const variables = {
+            applicantRecruiterIntroInput: {
+              summary
+            }
+          };
+          if (user.role == RECRUITER_ROLE) await updateRecruiter({ variables });
+          else await updateApplicant({ variables });
+        }
+      }}
     >
-      <TextField
-        value={summary}
-        onChange={(e) => setSummary(e.target.value)}
-        name="summary"
-        variant="outlined"
-        required
-        fullWidth
-        label="Summary"
-        multiline
-        rows={4}
-      />
-    </ItemOperationDialog>
+      <FormikTextField name="summary" fullWidth multiline rows={4} />
+    </FormikDialog>
   );
 };
 

@@ -1,4 +1,8 @@
-import { findLabel, updateCacheAfterRemove } from "@matchii-dev/react-component-library";
+import {
+  ExtendedButton,
+  findLabel,
+  updateCacheAfterRemove
+} from "@matchii-dev/react-component-library";
 import { Avatar, Box, IconButton } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
@@ -17,7 +21,6 @@ import {
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../utils/popupUtils";
 import BoxLayout from "../BoxLayout";
-import ExtendedButton from "../ExtendedButton";
 
 type ApplicationPreviewProps = {
   application: Pick<Application, "_id" | "status" | "job">;

@@ -1,9 +1,11 @@
-import { removeOptions } from "@matchii-dev/react-component-library";
+import {
+  FormikAutocomplete,
+  FormikDialog,
+  removeOptions
+} from "@matchii-dev/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
 import { useSkillsQuery } from "../generated/graphqlHooks";
-import FormikDialog from "./dialog/FormikDialog";
-import FormikAutocompleteTextField from "./input/formik/FormikAutocompleteTextField";
 
 type SkillsAddModalProps = {
   existingSkills: string[];
@@ -39,7 +41,7 @@ const SkillsAddModal: React.FC<SkillsAddModalProps> = ({
         }
       }}
     >
-      <FormikAutocompleteTextField
+      <FormikAutocomplete
         name="skills"
         options={skillsOptions}
         getOptionLabel={(skill) => skill.name}
