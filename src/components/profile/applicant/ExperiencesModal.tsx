@@ -1,3 +1,9 @@
+import {
+  findSelectedOption,
+  getInitialValues,
+  updateCacheAfterAdd,
+  updateCacheAfterRemove
+} from "@matchii-dev/react-component-library";
 import React, { useEffect } from "react";
 import {
   useAddApplicantExperienceMutation,
@@ -9,8 +15,6 @@ import {
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, EmploymentType, Experience } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd, updateCacheAfterRemove } from "../../../utils/graphqlUtils";
-import { findSelectedOption, getInitialValues } from "../../../utils/inputUtils";
 import FormikDialog from "../../dialog/FormikDialog";
 import ExperiencesForm from "./ExperiencesForm";
 

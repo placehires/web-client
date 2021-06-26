@@ -1,10 +1,10 @@
+import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import { IconButton, Theme, Typography, useMediaQuery } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
 import { Skill } from "../generated/graphqlTypes";
-import { findSelectedOptions } from "../utils/inputUtils";
 import ReorderableList from "./animations/ReorderableList";
 import ItemOperationDialog from "./dialog/ItemOperationDialog";
 

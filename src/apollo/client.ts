@@ -14,7 +14,7 @@ import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
-import { EMAIL_NOT_VERIFIED } from "../constants/graphqlErrors";
+import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
 import { inBrowser } from "../utils/browserUtils";
 import { alertAction, alertError } from "../utils/popupUtils";
@@ -91,14 +91,15 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;
       if (extensions) {
-        const { code } = extensions;
-        if (code == "UNAUTHENTICATED") {
-          logout();
-          alertError("You are not logged in");
-        } else if (code == "FORBIDDEN") {
-          if (message === EMAIL_NOT_VERIFIED) alertAction("Please verify your email first! ");
-          else alertError("You are not authorized to perform that operation");
+        const { code, actionRequired } = extensions;
+        if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
+          if (code === ErrorCode.UNAUTHENTICATED) logout();
+          else if (!message) alertError("You are not authorized to perform that operation");
+          else if (actionRequired) {
+            alertAction(message);
+          } else alertError(message);
         }
+        console.error(err);
       } else {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);

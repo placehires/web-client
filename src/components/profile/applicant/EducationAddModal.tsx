@@ -1,8 +1,8 @@
+import { updateCacheAfterAdd } from "@matchii-dev/react-component-library";
 import React, { useState } from "react";
 import { useAddApplicantEducationMutation } from "../../../generated/graphqlHooks";
 import { ApplicantDocument } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import { updateCacheAfterAdd } from "../../../utils/graphqlUtils";
 import ItemOperationDialog from "../../dialog/ItemOperationDialog";
 import EducationForm, { EducationFormType } from "./EducationForm";
 
