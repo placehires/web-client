@@ -5,6 +5,8 @@ workflows:
   main:
     jobs:
       - lint_build_test_deploy:
+          context:
+            - Main Config
           filters:
             branches:
               ignore:

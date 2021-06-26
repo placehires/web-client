@@ -1,10 +1,10 @@
+import { mergeTwoConditionalStylesResponsively } from "@matchii-dev/react-component-library";
 import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
 import { Styles } from "@material-ui/styles/withStyles";
 import classNames from "classnames";
 import React from "react";
-import { mergeTwoConditionalStylesResponsively } from "../../utils/stylesUtils";
 
 const defaultStyleOptions = {
   borderColor: "#757575",
