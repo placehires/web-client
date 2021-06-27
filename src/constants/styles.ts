@@ -128,3 +128,8 @@ export const dividerWithContent = (
     }
   } as CSSProperties;
 };
+
+export const profileItemDivider = (theme: Theme) => ({
+  marginTop: theme.spacing(2),
+  marginBottom: theme.spacing(3)
+});

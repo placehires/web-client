@@ -1,3 +1,4 @@
+import { alertError, alertInfo, alertSuccess } from "@matchii-dev/react-component-library";
 import { Button } from "@material-ui/core";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
@@ -11,7 +12,6 @@ import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
 import { navigateOut } from "../../utils/browserUtils";
-import { alertError, alertInfo, alertSuccess } from "../../utils/popupUtils";
 
 type SubscriptionProps = RouteComponentProps;
 

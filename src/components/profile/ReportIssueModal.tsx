@@ -1,8 +1,6 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { TextField } from "@material-ui/core";
-import React, { useState } from "react";
+import { alertSuccess, FormikDialog, FormikTextField } from "@matchii-dev/react-component-library";
+import React from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../utils/popupUtils";
 
 interface ReportIssueModalProps {
   open: boolean;
@@ -10,35 +8,31 @@ interface ReportIssueModalProps {
 }
 
 const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) => {
-  const [message, setMessage] = useState("");
-
-  const [createIssue, { loading }] = useCreateIssueMutation();
+  const [createIssue] = useCreateIssueMutation();
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = async () => {
-    await createIssue({
-      variables: {
-        message
-      }
-    });
-    alertSuccess("Issue submitted");
-    handleClose();
-  };
-
   return (
-    <ItemOperationsDialog
+    <FormikDialog
       open={open}
       onClose={handleClose}
       title="Report Issue"
-      onSave={handleUpdate}
-      loadingSave={loading}
       saveText="Submit"
+      formikConfig={{
+        initialValues: {
+          message: ""
+        },
+        onSaveSubmit: async ({ message }) => {
+          await createIssue({
+            variables: {
+              message
+            }
+          });
+          alertSuccess("Issue submitted");
+        }
+      }}
     >
-      <TextField
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        variant="outlined"
+      <FormikTextField
         required
         fullWidth
         multiline
@@ -47,7 +41,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) =>
         label="Details"
         name="message"
       />
-    </ItemOperationsDialog>
+    </FormikDialog>
   );
 };
 

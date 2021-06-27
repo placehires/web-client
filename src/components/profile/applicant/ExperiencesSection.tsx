@@ -4,8 +4,10 @@ import Typography from "@material-ui/core/Typography";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
+import { profileItemDivider } from "../../../constants/styles";
 import { Experience } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
+import { sortByStartEndDates } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
@@ -22,25 +24,9 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
   const classes = useStyles();
 
   const sortedExperiences = useMemo(() => {
-    const copy = [...experiences];
-    return copy.sort((e1, e2) => {
-      if (e1.endDate === e2.endDate) {
-        if (e1.startDate > e2.startDate) return -1;
-        else if (e1.startDate < e2.startDate) return 1;
-        else return 0;
-      } else if (e1.endDate === null) {
-        return -1;
-      } else if (e2.endDate === null) {
-        return 1;
-      } else if (e1.endDate > e2.endDate) {
-        return -1;
-      } else {
-        return 1;
-      }
-    });
+    return sortByStartEndDates(experiences);
   }, [experiences]);
 
-  // TODO: add employement type
   return (
     <>
       <BoxLayout>
@@ -114,8 +100,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
     whiteSpace: "pre-line"
   },
   divider: {
-    marginTop: theme.spacing(2),
-    marginBottom: theme.spacing(2)
+    ...profileItemDivider(theme)
   }
 }));
 

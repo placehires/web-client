@@ -9,6 +9,7 @@ import {
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { alertAction, alertError } from "@matchii-dev/react-component-library";
 import * as Sentry from "@sentry/gatsby";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
@@ -17,7 +18,6 @@ import { SubscriptionClient } from "subscriptions-transport-ws";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
 import { inBrowser } from "../utils/browserUtils";
-import { alertAction, alertError } from "../utils/popupUtils";
 
 // Setting token in the header on each request
 const request = async (operation: Operation) => {
@@ -108,7 +108,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
     });
   }
   if (networkError) {
-    if ("statusCode" in networkError && networkError?.statusCode >= 500) {
+    if (!("statusCode" in networkError && networkError?.statusCode < 500)) {
       alertError();
       console.log(`[Network error]: ${networkError}`);
     }

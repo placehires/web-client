@@ -1,6 +1,5 @@
-import { keyInObject } from "@matchii-dev/react-component-library";
+import { alertError, keyInObject } from "@matchii-dev/react-component-library";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
-import { alertError } from "./popupUtils";
 
 export const handleImagePreview = (
   file: File,

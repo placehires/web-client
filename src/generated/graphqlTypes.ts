@@ -133,21 +133,29 @@ export type Education = {
   __typename?: 'Education';
   _id: Scalars['ObjectID'];
   institution: Scalars['String'];
-  degree: Scalars['String'];
-  startYear: Scalars['Int'];
-  endYear: Scalars['Int'];
-  field: Scalars['String'];
+  degree: EducationDegree;
+  field?: Maybe<Scalars['String']>;
+  startDate: Scalars['DateTime'];
+  endDate: Scalars['DateTime'];
   grade?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
 };
+
+/** Education degree */
+export enum EducationDegree {
+  HIGH_SCHOOL = 'HIGH_SCHOOL',
+  POST_SECONDARY = 'POST_SECONDARY'
+}
 
 /** User's education details */
 export type EducationInput = {
   institution: Scalars['String'];
-  degree: Scalars['String'];
-  startYear: Scalars['Int'];
-  endYear: Scalars['Int'];
-  field: Scalars['String'];
+  degree: EducationDegree;
+  field?: Maybe<Scalars['String']>;
+  startDate: Scalars['DateTime'];
+  endDate: Scalars['DateTime'];
   grade?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
 };
 
 
@@ -230,49 +238,49 @@ export type Job = {
   recruiterId: Scalars['ID'];
   companyId: Scalars['ObjectID'];
   company?: Maybe<Company>;
-  positionId: Scalars['ObjectID'];
   employmentType: EmploymentType;
   active?: Maybe<Scalars['Boolean']>;
-  description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
-  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
-  skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
-  positionType?: Maybe<Scalars['String']>;
+  language?: Maybe<Scalars['String']>;
+  languageLevel?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
+  salary?: Maybe<Scalars['Int']>;
   yearsOfExperience?: Maybe<Scalars['Int']>;
+  positionId: Scalars['ObjectID'];
+  description: Scalars['String'];
+  certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
 };
 
 export type JobFieldsInput = {
-  positionId: Scalars['ObjectID'];
   employmentType: EmploymentType;
   active?: Maybe<Scalars['Boolean']>;
-  description?: Maybe<Scalars['String']>;
   location?: Maybe<Scalars['String']>;
-  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
-  skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
-  positionType?: Maybe<Scalars['String']>;
+  language?: Maybe<Scalars['String']>;
+  languageLevel?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
+  salary?: Maybe<Scalars['Int']>;
   yearsOfExperience?: Maybe<Scalars['Int']>;
+  positionId: Scalars['ObjectID'];
+  description: Scalars['String'];
+  certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
 };
 
 /** A job template on the platform */
 export type JobTemplate = {
   __typename?: 'JobTemplate';
   _id: Scalars['ObjectID'];
-  positionId?: Maybe<Scalars['ObjectID']>;
-  description?: Maybe<Scalars['String']>;
-  responsibilities?: Maybe<Array<Maybe<Scalars['String']>>>;
-  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  positionId: Scalars['ObjectID'];
+  description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   position?: Maybe<Position>;
 };
 
 export type JobTemplateFieldsInput = {
-  positionId?: Maybe<Scalars['ObjectID']>;
-  description?: Maybe<Scalars['String']>;
-  responsibilities?: Maybe<Array<Maybe<Scalars['String']>>>;
-  qualifications?: Maybe<Array<Maybe<Scalars['String']>>>;
+  positionId: Scalars['ObjectID'];
+  description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
 };
@@ -285,7 +293,7 @@ export type Mutation = {
   signUpApplicant?: Maybe<Applicant>;
   /** Create applicant profile for existing firebase user (used with third party sign up) */
   createApplicantProfile?: Maybe<Applicant>;
-  /** Update a specific applicant user profile details. Only provided fields will be updated */
+  /** (Partially) Update a specific applicant user profile details. Only provided fields will be updated */
   updateApplicant?: Maybe<Applicant>;
   /** Add a new experience record to applicant */
   addApplicantExperience?: Maybe<Experience>;
@@ -846,7 +854,7 @@ export type ApplicantIntroFieldsFragment = (
 
 export type EducationFieldsFragment = (
   { __typename?: 'Education' }
-  & Pick<Education, '_id' | 'institution' | 'degree' | 'startYear' | 'endYear' | 'field' | 'grade'>
+  & Pick<Education, '_id' | 'institution' | 'degree' | 'startDate' | 'endDate' | 'field' | 'grade' | 'description'>
 );
 
 export type ExperienceFieldsFragment = (
@@ -884,12 +892,13 @@ export type NotificationFieldsFragment = (
 
 export type JobBaseFieldsFragment = (
   { __typename?: 'Job' }
-  & Pick<Job, '_id' | 'employmentType' | 'positionId' | 'location' | 'recruiterId' | 'companyId'>
+  & Pick<Job, '_id' | 'positionId' | 'employmentType' | 'recruiterId' | 'companyId' | 'description' | 'location' | 'duration' | 'yearsOfExperience'>
 );
 
 export type JobFieldsFragment = (
   { __typename?: 'Job' }
-  & Pick<Job, '_id' | 'positionId' | 'employmentType' | 'description' | 'location' | 'qualifications' | 'skills' | 'positionType' | 'duration' | 'yearsOfExperience' | 'companyId'>
+  & Pick<Job, 'skills' | 'certifications'>
+  & JobBaseFieldsFragment
 );
 
 export type FeedbackFieldsFragment = (
@@ -1493,13 +1502,13 @@ export type SkillsQuery = (
 
 export const ApplicantIntroFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"ApplicantIntroFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Applicant"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"firstName"}},{"kind":"Field","name":{"kind":"Name","value":"lastName"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"avatarURL"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"backgroundURL"}}]}}]} as unknown as DocumentNode<ApplicantIntroFieldsFragment, unknown>;
 export const ExperienceFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"ExperienceFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Experience"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"position"}},{"kind":"Field","name":{"kind":"Name","value":"employmentType"}},{"kind":"Field","name":{"kind":"Name","value":"company"}},{"kind":"Field","name":{"kind":"Name","value":"companyId"}},{"kind":"Field","name":{"kind":"Name","value":"companyName"}},{"kind":"Field","name":{"kind":"Name","value":"companyAvatarURL"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"startDate"}},{"kind":"Field","name":{"kind":"Name","value":"endDate"}}]}}]} as unknown as DocumentNode<ExperienceFieldsFragment, unknown>;
-export const EducationFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"EducationFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Education"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"institution"}},{"kind":"Field","name":{"kind":"Name","value":"degree"}},{"kind":"Field","name":{"kind":"Name","value":"startYear"}},{"kind":"Field","name":{"kind":"Name","value":"endYear"}},{"kind":"Field","name":{"kind":"Name","value":"field"}},{"kind":"Field","name":{"kind":"Name","value":"grade"}}]}}]} as unknown as DocumentNode<EducationFieldsFragment, unknown>;
+export const EducationFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"EducationFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Education"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"institution"}},{"kind":"Field","name":{"kind":"Name","value":"degree"}},{"kind":"Field","name":{"kind":"Name","value":"startDate"}},{"kind":"Field","name":{"kind":"Name","value":"endDate"}},{"kind":"Field","name":{"kind":"Name","value":"field"}},{"kind":"Field","name":{"kind":"Name","value":"grade"}},{"kind":"Field","name":{"kind":"Name","value":"description"}}]}}]} as unknown as DocumentNode<EducationFieldsFragment, unknown>;
 export const ApplicantFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"ApplicantFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Applicant"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ApplicantIntroFields"}},{"kind":"Field","name":{"kind":"Name","value":"resumeURL"}},{"kind":"Field","name":{"kind":"Name","value":"seeking"}},{"kind":"Field","name":{"kind":"Name","value":"industryId"}},{"kind":"Field","name":{"kind":"Name","value":"skills"}},{"kind":"Field","name":{"kind":"Name","value":"jobCategories"}},{"kind":"Field","name":{"kind":"Name","value":"experience"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ExperienceFields"}}]}},{"kind":"Field","name":{"kind":"Name","value":"education"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"EducationFields"}}]}}]}},...ApplicantIntroFieldsFragmentDoc.definitions,...ExperienceFieldsFragmentDoc.definitions,...EducationFieldsFragmentDoc.definitions]} as unknown as DocumentNode<ApplicantFieldsFragment, unknown>;
 export const CompanyFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"CompanyFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Company"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"avatarURL"}},{"kind":"Field","name":{"kind":"Name","value":"backgroundURL"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"overview"}},{"kind":"Field","name":{"kind":"Name","value":"headquarters"}},{"kind":"Field","name":{"kind":"Name","value":"locations"}},{"kind":"Field","name":{"kind":"Name","value":"industry"}},{"kind":"Field","name":{"kind":"Name","value":"website"}},{"kind":"Field","name":{"kind":"Name","value":"companySize"}}]}}]} as unknown as DocumentNode<CompanyFieldsFragment, unknown>;
 export const RecruiterFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RecruiterFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Recruiter"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"avatarURL"}},{"kind":"Field","name":{"kind":"Name","value":"backgroundURL"}},{"kind":"Field","name":{"kind":"Name","value":"firstName"}},{"kind":"Field","name":{"kind":"Name","value":"lastName"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"companyId"}}]}}]} as unknown as DocumentNode<RecruiterFieldsFragment, unknown>;
 export const NotificationFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"NotificationFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Notification"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"read"}},{"kind":"Field","name":{"kind":"Name","value":"sender"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"redirectLink"}}]}}]} as unknown as DocumentNode<NotificationFieldsFragment, unknown>;
-export const JobBaseFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"JobBaseFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Job"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"employmentType"}},{"kind":"Field","name":{"kind":"Name","value":"positionId"}},{"kind":"Field","name":{"kind":"Name","value":"location"}},{"kind":"Field","name":{"kind":"Name","value":"recruiterId"}},{"kind":"Field","name":{"kind":"Name","value":"companyId"}}]}}]} as unknown as DocumentNode<JobBaseFieldsFragment, unknown>;
-export const JobFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"JobFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Job"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"positionId"}},{"kind":"Field","name":{"kind":"Name","value":"employmentType"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"location"}},{"kind":"Field","name":{"kind":"Name","value":"qualifications"}},{"kind":"Field","name":{"kind":"Name","value":"skills"}},{"kind":"Field","name":{"kind":"Name","value":"positionType"}},{"kind":"Field","name":{"kind":"Name","value":"duration"}},{"kind":"Field","name":{"kind":"Name","value":"yearsOfExperience"}},{"kind":"Field","name":{"kind":"Name","value":"companyId"}}]}}]} as unknown as DocumentNode<JobFieldsFragment, unknown>;
+export const JobBaseFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"JobBaseFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Job"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"positionId"}},{"kind":"Field","name":{"kind":"Name","value":"employmentType"}},{"kind":"Field","name":{"kind":"Name","value":"recruiterId"}},{"kind":"Field","name":{"kind":"Name","value":"companyId"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"location"}},{"kind":"Field","name":{"kind":"Name","value":"duration"}},{"kind":"Field","name":{"kind":"Name","value":"yearsOfExperience"}}]}}]} as unknown as DocumentNode<JobBaseFieldsFragment, unknown>;
+export const JobFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"JobFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Job"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"JobBaseFields"}},{"kind":"Field","name":{"kind":"Name","value":"skills"}},{"kind":"Field","name":{"kind":"Name","value":"certifications"}}]}},...JobBaseFieldsFragmentDoc.definitions]} as unknown as DocumentNode<JobFieldsFragment, unknown>;
 export const FeedbackFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"FeedbackFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feedback"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sender"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"rating"}}]}}]} as unknown as DocumentNode<FeedbackFieldsFragment, unknown>;
 export const IssueFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"IssueFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Issue"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sender"}},{"kind":"Field","name":{"kind":"Name","value":"message"}}]}}]} as unknown as DocumentNode<IssueFieldsFragment, unknown>;
 export const PositionFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"PositionFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Position"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"industries"}}]}}]} as unknown as DocumentNode<PositionFieldsFragment, unknown>;
