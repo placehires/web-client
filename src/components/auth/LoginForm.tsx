@@ -1,9 +1,9 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import Grid from "@material-ui/core/Grid";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
-import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 
 type LoginFormProps = {

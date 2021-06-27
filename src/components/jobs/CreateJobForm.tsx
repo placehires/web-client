@@ -1,3 +1,4 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import {
   FormControl,
   FormControlLabel,
@@ -16,7 +17,6 @@ import { EmploymentType } from "../../generated/graphqlTypes";
 import { handleInputChangeWithName } from "../../utils/inputUtils";
 import { separateString } from "../../utils/utils";
 import BoxLayout from "../BoxLayout";
-import ExtendedButton from "../ExtendedButton";
 
 const CreateJobForm = () => {
   const classes = useStyles();

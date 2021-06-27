@@ -1,3 +1,4 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import {
   Checkbox,
   FormControl,
@@ -14,7 +15,6 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { useLocation } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
-import ExtendedButton from "../components/ExtendedButton";
 import PublicLayout from "../layout/PublicLayout";
 import { handleInputChangeWithName } from "../utils/inputUtils";
 

@@ -1,4 +1,4 @@
-import { isApolloErrorWithOneOfCodes } from "@matchii-dev/react-component-library";
+import { ExtendedButton, isApolloErrorWithOneOfCodes } from "@matchii-dev/react-component-library";
 import Grid from "@material-ui/core/Grid";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
@@ -8,7 +8,6 @@ import { ErrorCode } from "../../generated/graphqlTypes";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login, logSignUp } from "../../services/authService";
 import { isValidEmail, isValidPassword } from "../../utils/validate";
-import ExtendedButton from "../ExtendedButton";
 import EmailPasswordForm from "./EmailPasswordForm";
 import OAuthOptions from "./OAuthOptions";
 
