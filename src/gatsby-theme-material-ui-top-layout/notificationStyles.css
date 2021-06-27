@@ -1,0 +1,56 @@
+/* Using same colors as theme from material ui */
+/* Success */
+.notification__item--success {
+    background-color: #4caf50;
+    border-left: 8px solid #388e3c;
+}
+
+.notification__item--success .notification__timer {
+    background-color: #4caf50;
+}
+
+.notification__item--success .notification__close {
+    background-color: #4caf50;
+}
+
+/** Info */
+.notification__item--info {
+    background-color: #2196f3;
+    border-left: 8px solid #1976d2;
+}
+
+.notification__item--info .notification__timer {
+    background-color: #2196f3;
+}
+
+.notification__item--info .notification__close {
+    background-color: #2196f3;
+}
+
+/** Warning */
+.notification__item--warning {
+    background-color: #ff9800;
+    border-left: 8px solid #f57c00;
+}
+.notification__item--warning .notification__timer {
+    background-color: #ff9800;
+}
+
+.notification__item--warning .notification__close {
+    background-color: #ff9800;
+}
+
+/** Error */
+.notification__item--danger {
+    background-color: #f44336;
+    border-left: 8px solid #d32f2f;
+}
+.notification__item--danger .notification__timer {
+    background-color: #f44336;
+}
+.notification__item--danger .notification__timer-filler {
+    background-color: #fff;
+}
+.notification__item--danger .notification__close {
+    background-color: #f44336;
+}
