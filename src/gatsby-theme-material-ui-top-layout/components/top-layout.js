@@ -7,6 +7,7 @@ import ReactNotification from "react-notifications-component";
 import "react-notifications-component/dist/theme.css";
 import client from "../../apollo/client";
 import MDXProviderWithComponents from "../../components/MDXProviderWithComponents";
+import "../notificationStyles.css";
 
 const TopLayout = ({ children, theme }) => {
   return (

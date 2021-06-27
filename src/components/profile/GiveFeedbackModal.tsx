@@ -1,11 +1,10 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
+import { alertSuccess, ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
 import { handleInputChangeWithName } from "../../utils/inputUtils";
-import { alertSuccess } from "../../utils/popupUtils";
 
 interface GiveFeedbackModalProps {
   open: boolean;

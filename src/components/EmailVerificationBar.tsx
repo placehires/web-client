@@ -1,3 +1,4 @@
+import { alertError, alertSuccess } from "@matchii-dev/react-component-library";
 import { AppBar, Button, Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
@@ -5,7 +6,6 @@ import { StatusCode } from "../constants/general";
 import { EMAIL_BAR_HEIGHT } from "../constants/styles";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { sendEmailVerification } from "../services/authService";
-import { alertError, alertSuccess } from "../utils/popupUtils";
 
 const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   const classes = useStyles();

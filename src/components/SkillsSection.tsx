@@ -16,11 +16,7 @@ type SkillsSectionProps = {
   updateSkills: (skills: string[]) => Promise<ExecutionResult<any>>;
 };
 
-const SkillsSection: React.FC<SkillsSectionProps> = ({
-  skills,
-  isCurrentUser,
-  updateSkills
-}) => {
+const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, updateSkills }) => {
   const { data: skillsData, loading } = useSkillsQuery();
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);

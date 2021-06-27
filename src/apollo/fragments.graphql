@@ -12,10 +12,11 @@ fragment EducationFields on Education {
     _id
     institution
     degree
-    startYear
-    endYear
+    startDate
+    endDate
     field
     grade
+    description
 }
 
 fragment ExperienceFields on Experience {
@@ -94,9 +95,7 @@ fragment JobFields on Job {
     employmentType
     description
     location
-    qualifications
     skills
-    positionType
     duration
     yearsOfExperience
     companyId

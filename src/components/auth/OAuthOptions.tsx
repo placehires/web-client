@@ -1,9 +1,9 @@
+import { alertError } from "@matchii-dev/react-component-library";
 import { Box } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React from "react";
 import { dividerWithContent } from "../../constants/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
-import { alertError } from "../../utils/popupUtils";
 import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {

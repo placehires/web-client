@@ -1,8 +1,7 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
+import { alertSuccess, ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
-import { alertSuccess } from "../../utils/popupUtils";
 
 interface ReportIssueModalProps {
   open: boolean;

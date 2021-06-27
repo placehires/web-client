@@ -107,20 +107,22 @@ type Education {
   _id: ObjectID!
   institution: String!
   degree: String!
-  startYear: Int!
-  endYear: Int!
-  field: String!
+  field: String
+  startDate: DateTime!
+  endDate: DateTime!
   grade: String
+  description: String
 }
 
 """User's education details"""
 input EducationInput {
   institution: String!
   degree: String!
-  startYear: Int!
-  endYear: Int!
-  field: String!
+  field: String
+  startDate: DateTime!
+  endDate: DateTime!
   grade: String
+  description: String
 }
 
 """
@@ -202,48 +204,48 @@ type Job {
   recruiterId: ID!
   companyId: ObjectID!
   company: Company
-  positionId: ObjectID!
   employmentType: EmploymentType!
   active: Boolean
-  description: String
   location: String
-  qualifications: [String]
-  skills: [ObjectID]
-  positionType: String
+  language: String
+  languageLevel: String
   duration: Int
+  salary: Int
   yearsOfExperience: Int
+  positionId: ObjectID!
+  description: String!
+  certifications: [ObjectID]
+  skills: [ObjectID]
 }
 
 input JobFieldsInput {
-  positionId: ObjectID!
   employmentType: EmploymentType!
   active: Boolean
-  description: String
   location: String
-  qualifications: [String]
-  skills: [ObjectID]
-  positionType: String
+  language: String
+  languageLevel: String
   duration: Int
+  salary: Int
   yearsOfExperience: Int
+  positionId: ObjectID!
+  description: String!
+  certifications: [ObjectID]
+  skills: [ObjectID]
 }
 
 """A job template on the platform"""
 type JobTemplate {
   _id: ObjectID!
-  positionId: ObjectID
-  description: String
-  responsibilities: [String]
-  qualifications: [String]
+  positionId: ObjectID!
+  description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
   position: Position
 }
 
 input JobTemplateFieldsInput {
-  positionId: ObjectID
-  description: String
-  responsibilities: [String]
-  qualifications: [String]
+  positionId: ObjectID!
+  description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
 }
@@ -261,7 +263,7 @@ type Mutation {
   createApplicantProfile(uid: String!): Applicant
 
   """
-  Update a specific applicant user profile details. Only provided fields will be updated
+  (Partially) Update a specific applicant user profile details. Only provided fields will be updated
   """
   updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!]): Applicant
 

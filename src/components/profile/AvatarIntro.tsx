@@ -1,3 +1,4 @@
+import { alertSuccess } from "@matchii-dev/react-component-library";
 import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
@@ -5,7 +6,6 @@ import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
 import { useUpdateSeekingStatusMutation } from "../../generated/graphqlHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
-import { alertSuccess } from "../../utils/popupUtils";
 
 type AvatarIntroProps = {
   avatarURL: string;

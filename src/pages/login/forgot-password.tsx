@@ -1,4 +1,4 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
+import { alertError, alertSuccess, ExtendedButton } from "@matchii-dev/react-component-library";
 import { Container, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
@@ -8,7 +8,6 @@ import Helmet from "react-helmet";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
-import { alertError, alertSuccess } from "../../utils/popupUtils";
 
 const PersonalAuth = () => {
   const classes = useStyles();

@@ -1,38 +1,9 @@
 import { navigate } from "gatsby";
-import { debounce } from "lodash";
 import React from "react";
-import { ReactNotificationOptions, store } from "react-notifications-component";
 import client from "../apollo/client";
 import NotificationPopup from "../components/NotificationPopup";
 import { Notification, ReadNotificationsDocument } from "../generated/graphqlTypes";
-
-// /** Updates cached notifications (used when user receives a new notification) */
-// const updateCacheNotifications = (receiver: string, notification: Notification) => {
-//   const data = client.readQuery({
-//     query: NotificationsDocument,
-//     variables: { receiver }
-//   });
-//   data.notifications = [notification, ...data.notifications];
-//   client.writeQuery({ query: NotificationsDocument, variables: { receiver }, data });
-// };
-
-// Creates a new notification on screen
-const createNotification = (options: Partial<ReactNotificationOptions>) => {
-  store.addNotification({
-    title: "New Notification",
-    type: "info",
-    insert: "bottom",
-    container: "bottom-left",
-    animationIn: ["animated", "fadeIn"],
-    animationOut: ["animated", "fadeOut"],
-    dismiss: {
-      duration: 4000,
-      pauseOnHover: true,
-      showIcon: true
-    },
-    ...options
-  });
-};
+import { createNotification } from "@matchii-dev/react-component-library";
 
 /**
  * Creates an on screen notification when notification comes from subscription
@@ -42,7 +13,7 @@ const createNotification = (options: Partial<ReactNotificationOptions>) => {
  */
 export const addNotification = async (notification: Notification & { photoURL?: string }) => {
   const { _id, message, photoURL, redirectLink } = notification;
-  // Used instead of client.resetStore() as a workaround of the
+  // Reset instead of client.resetStore() as a workaround of the
   // "Store reset while query was in flight" issue
   // if somehow multiple notifications come at exact same time
   client.cache.reset();
@@ -57,37 +28,5 @@ export const addNotification = async (notification: Notification & { photoURL?: 
         client.mutate({ mutation: ReadNotificationsDocument, variables: { id: _id } });
       }
     })
-  });
-};
-
-/** Renders error alert (debounced to limit errors on screen) */
-export const alertError = debounce(
-  (message = "Oops, something went wrong :(") => {
-    createNotification({
-      title: "Error!",
-      message,
-      type: "danger",
-      container: "top-center",
-      insert: "top"
-    });
-  },
-  1000,
-  { trailing: false, leading: true }
-);
-
-export const alertSuccess = (message: string) => {
-  createNotification({ type: "success", message, title: null });
-};
-
-export const alertInfo = (message: string, title?: string) => {
-  createNotification({ type: "info", message, title: title });
-};
-
-export const alertAction = (message: string) => {
-  createNotification({
-    container: "top-center",
-    type: "info",
-    message,
-    title: "Action required"
   });
 };
