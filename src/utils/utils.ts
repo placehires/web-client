@@ -34,3 +34,27 @@ export const formatDistanceToNowWithoutApproximation = (
 ) => {
   return formatDistanceToNow(...args).replace(/(about|over|almost|less than) /g, "");
 };
+
+/**
+ *  Returns items sorted by their start, end dates - items with end date further
+ *  away come first.
+ *  Original array is not mutated.
+ */
+export const sortByStartEndDates = <T extends { startDate: Date; endDate?: Date }>(items: T[]) => {
+  const copy = [...items];
+  return copy.sort((e1, e2) => {
+    if (e1.endDate === e2.endDate) {
+      if (e1.startDate > e2.startDate) return -1;
+      else if (e1.startDate < e2.startDate) return 1;
+      else return 0;
+    } else if (e1.endDate === null) {
+      return -1;
+    } else if (e2.endDate === null) {
+      return 1;
+    } else if (e1.endDate > e2.endDate) {
+      return -1;
+    } else {
+      return 1;
+    }
+  });
+};

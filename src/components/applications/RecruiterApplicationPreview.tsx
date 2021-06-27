@@ -1,4 +1,4 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
+import { alertSuccess, ExtendedButton } from "@matchii-dev/react-component-library";
 import { Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
@@ -16,7 +16,6 @@ import {
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
 import { Application, ApplicationStatus } from "../../generated/graphqlTypes";
-import { alertSuccess } from "../../utils/popupUtils";
 
 type ApplicationPreviewProps = {
   application: Pick<Application, "_id" | "status" | "applicant">;

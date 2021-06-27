@@ -1,14 +1,18 @@
-import { Avatar, Divider, Grid } from "@material-ui/core";
+import { findLabel } from "@matchii-dev/react-component-library";
+import { Divider } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
-import AccessTimeIcon from "@material-ui/icons/AccessTime";
-import React, { useState } from "react";
+import { format } from "date-fns";
+import React, { useMemo, useState } from "react";
+import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";
+import { profileItemDivider } from "../../../constants/styles";
 import { Education } from "../../../generated/graphqlTypes";
+import { useModalState } from "../../../hooks/dialogHooks";
+import { sortByStartEndDates } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
-import EducationAddModal from "./EducationAddModal";
-import EducationEditModal from "./EducationEditModal";
+import EducationModal from "./EducationModal";
 
 type EducationSectionProps = {
   education: Education[];
@@ -17,9 +21,12 @@ type EducationSectionProps = {
 
 const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurrentUser }) => {
   const classes = useStyles();
-  const [addOpen, setAddOpen] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
+  const [open, handleOpen, handleClose] = useModalState();
   const [educationToUpdate, setEducationToUpdate] = useState(education[0]);
+
+  const sortedEducation = useMemo(() => {
+    return sortByStartEndDates(education);
+  }, [education]);
 
   return (
     <>
@@ -27,89 +34,61 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurren
         <HeaderWithActions
           title="Education"
           actions={isCurrentUser && ["add"]}
-          actionHandlers={[() => setAddOpen(true)]}
+          actionHandlers={[() => handleOpen()]}
         />
-        {education.map((edu, index) => (
+        {sortedEducation.map((edu, index) => (
           <SectionWithHoverEdit
             key={index}
             onIconClick={() => {
               setEducationToUpdate(edu);
-              setEditOpen(true);
+              handleOpen();
             }}
           >
-            <Grid container spacing={0}>
-              <Grid item xs={2}>
-                <Avatar className={classes.avatar} />
-              </Grid>
-              <Grid item container spacing={0} xs={9}>
-                <Grid item xs={12} sm={7}>
-                  <Typography variant="h6">
-                    <strong> {edu.institution} </strong>
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={5} className={classes.textWithIcon}>
-                  <AccessTimeIcon />
-                  <Typography variant="subtitle1">
-                    {edu.startYear} to {edu.endYear}
-                  </Typography>
-                </Grid>
-                <Grid item xs={3}>
-                  <Typography variant="subtitle1">{edu.field}</Typography>
-                </Grid>
-                <Grid item xs={3} className={classes.textWithIcon}>
-                  {/*<FiberManualRecordIcon className={classes.dot}/>*/}
-                  <Typography variant="subtitle1">{edu.degree}</Typography>
-                </Grid>
-                <Grid item xs={6} className={classes.textWithIcon}>
-                  {/*<FiberManualRecordIcon className={classes.dot}/>*/}
-                  <Typography variant="subtitle1">{`${edu.grade}`}</Typography>
-                </Grid>
-                <Grid item xs={12}>
-                  {index != education.length - 1 ? (
-                    <Divider variant="middle" className={classes.divider} />
-                  ) : null}
-                </Grid>
-              </Grid>
-            </Grid>
+            <div className={classes.item}>
+              <div className={classes.itemDetails}>
+                <Typography variant="h6">{edu.institution}</Typography>
+                <Typography color="textSecondary">
+                  {findLabel(EDUCATION_DEGREE_OPTIONS, edu.degree)}
+                  {edu.field ? `, ${edu.field}` : ""}
+                </Typography>
+                <Typography color="textSecondary" gutterBottom>
+                  {format(new Date(edu.startDate), "MMM yyyy")} -{" "}
+                  {format(new Date(edu.endDate), "MMM yyyy")}
+                </Typography>
+                <Typography className={classes.itemDescription} gutterBottom>
+                  {edu.description}
+                </Typography>
+                {index != education.length - 1 ? (
+                  <Divider variant="fullWidth" className={classes.divider} />
+                ) : null}
+              </div>
+            </div>
           </SectionWithHoverEdit>
         ))}
       </BoxLayout>
-      <EducationAddModal open={addOpen} onClose={() => setAddOpen(false)} />
-      {educationToUpdate && (
-        <EducationEditModal
-          defaultEducation={educationToUpdate}
-          open={editOpen}
-          onClose={() => setEditOpen(false)}
-        />
-      )}
+      <EducationModal
+        open={open}
+        onClose={handleClose}
+        defaultEducation={educationToUpdate}
+        onExited={() => setEducationToUpdate(null)}
+      />
     </>
   );
 };
 
 export const useStyles = makeStyles((theme: Theme) => ({
-  avatar: {
-    width: 60,
-    height: 60
+  item: {
+    display: "flex"
   },
-  textWithIcon: {
-    display: "flex",
-    flexWrap: "nowrap",
-    whiteSpace: "nowrap",
-    "& svg": {
-      marginRight: theme.spacing(1)
-    }
+  itemDetails: {
+    flex: 1,
+    marginRight: theme.spacing(2)
+  },
+  itemDescription: {
+    whiteSpace: "pre-line"
   },
   divider: {
-    marginTop: theme.spacing(2),
-    marginBottom: theme.spacing(2)
-  },
-  dot: {
-    width: 10,
-    height: 10
-  },
-  editIcon: {
-    position: "relative",
-    left: theme.spacing(4)
+    ...profileItemDivider(theme)
   }
 }));
 

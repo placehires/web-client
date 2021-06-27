@@ -28,7 +28,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
     position: "relative",
     display: "flex",
-    paddingBottom: theme.spacing(3),
     "&:hover": {
       "& $hoverIcon": {
         opacity: 1

@@ -31,15 +31,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   const isCurrentUser = user.uid == data.job.recruiterId;
 
   if (!data || !data.job) return <NotFoundComponent />;
-  const {
-    positionId,
-    description,
-    location,
-    qualifications,
-    company,
-    duration,
-    yearsOfExperience
-  } = data.job;
+  const { positionId, description, location, company, duration, yearsOfExperience } = data.job;
 
   return (
     <PrivateLayout>
@@ -105,13 +97,6 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>
             <strong>Requirements</strong>
           </Typography>
-          <ul className={classes.qualificationsList}>
-            {qualifications.map((qualification, index) => (
-              <li key={index}>
-                <Typography variant="body1"> {qualification}</Typography>
-              </li>
-            ))}
-          </ul>
           {yearsOfExperience && (
             <div>
               <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>

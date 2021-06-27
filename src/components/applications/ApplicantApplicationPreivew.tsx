@@ -1,4 +1,5 @@
 import {
+  alertSuccess,
   ExtendedButton,
   findLabel,
   updateCacheAfterRemove
@@ -19,7 +20,6 @@ import {
   Application,
   ApplicationStatus
 } from "../../generated/graphqlTypes";
-import { alertSuccess } from "../../utils/popupUtils";
 import BoxLayout from "../BoxLayout";
 
 type ApplicationPreviewProps = {

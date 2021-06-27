@@ -42,11 +42,11 @@ const ExperiencesModal: React.FC<ExperiencesModalProps> = ({
   const [deleteExperience] = useDeleteApplicantExperienceMutation();
 
   useEffect(() => {
-    if (applicantData)
+    if (applicantData && loadPositions)
       loadPositions({
         variables: { industry: applicantData.applicant.industryId }
       });
-  }, [applicantData]);
+  }, [applicantData, loadPositions]);
 
   return (
     <FormikDialog

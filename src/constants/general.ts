@@ -1,6 +1,7 @@
+import { SelectOption } from "@matchii-dev/react-component-library";
 import { startCase } from "lodash";
 import companyPlaceholder from "../assets/icons/companyPlaceholder.png";
-import { ApplicationStatus, EmploymentType } from "../generated/graphqlTypes";
+import { ApplicationStatus, EducationDegree, EmploymentType } from "../generated/graphqlTypes";
 
 const enumToSelectOptions = <T extends string | number>(
   enumObj: Record<string, T>,
@@ -24,11 +25,6 @@ export enum StatusCode {
   CONFLICT = 409,
   TOO_MANY_REQUESTS = 429
 }
-
-export type SelectOption = {
-  value: string | number;
-  label: string;
-};
 
 export const PUBLIC_LINKS = [
   {
@@ -94,11 +90,20 @@ export const EMPLOYMENT_TYPE_OPTIONS = enumToSelectOptions(
   employmentTypeToReadable
 );
 
-export const SKILL_MAPPING: Record<string, string> = {
-  "time management": "SOFTSKILL",
-  cooking: "HARDSKILL",
-  "asian food": "HARDSKILL"
-};
+export const EDUCATION_DEGREE_OPTIONS = [
+  {
+    value: "",
+    label: ""
+  },
+  {
+    value: EducationDegree.HIGH_SCHOOL,
+    label: "High School Diploma"
+  },
+  {
+    value: EducationDegree.POST_SECONDARY,
+    label: "Post-Secondary Degree"
+  }
+];
 
 const {
   CREATED,
@@ -112,7 +117,7 @@ const {
 export const RECRUITER_APPLICATION_STATUS_OPTIONS = [
   {
     value: UNDER_REVIEW,
-    label: "Under review"
+    label: "Under Review"
   },
   {
     value: SELECTED_FOR_INTERVIEW,

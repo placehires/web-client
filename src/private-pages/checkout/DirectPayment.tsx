@@ -1,3 +1,4 @@
+import { alertError, alertInfo, alertSuccess } from "@matchii-dev/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
@@ -8,7 +9,6 @@ import { useUser } from "../../hooks/authHooks";
 import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
 import { auth } from "../../services/firebaseService";
-import { alertError, alertInfo, alertSuccess } from "../../utils/popupUtils";
 
 type DirectPaymentProps = RouteComponentProps;
 
