@@ -16,7 +16,7 @@ import {
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { navigate } from "gatsby";
-import { useCreateJobMutation, usePositionsQuery, useSkillAllQuery, useCertificationAllQuery } from "../../generated/graphqlHooks";
+import { useCreateJobMutation, usePositionsQuery, useCertificationAllQuery, useSkillsQuery } from "../../generated/graphqlHooks";
 import { separateString } from "../../utils/utils";
 import { Certification, Skill } from "../../generated/graphqlTypes";
 import {
@@ -26,14 +26,12 @@ import {
   FormikDialog,
 } from "@matchii-dev/react-component-library";
 import BoxLayout from "../BoxLayout";
-import ExtendedButton from "../ExtendedButton";
 import { Form, Formik } from "formik";
 
 
 import { selectOptionsToOptionNodes } from "../../utils/uiUtils";
 import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../constants/general";
 //import FormikTextField from "../input/formik/FormikTextField";
-import FormikAutocompleteTextField from "../input/formik/FormikAutocompleteTextField";
 
 
 function getSteps(){
@@ -45,7 +43,7 @@ const CreateJobForm = () => {
   const [createJob, { loading }] = useCreateJobMutation();
 
   const { data: positionData, loading: positionLoading } = usePositionsQuery();
-  const { data: skillData, loading: skillLoading } = useSkillAllQuery();
+  const { data: skillData, loading: skillLoading } = useSkillsQuery();
   const { data: certificationData, loading: certificationLoading } = useCertificationAllQuery();
 
   const skillOptions = skillData?.skills;
@@ -199,12 +197,12 @@ const CreateJobForm = () => {
         </Grid>
 
         <Grid item xs={12}>
-          <FormikTextField
+          <FormikRichTextField
             required
             variant="outlined"
             name="description"
             label="Job Description"
-            //minHeight={80}
+            minHeight={80}
           />
         </Grid>
 

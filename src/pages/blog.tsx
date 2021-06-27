@@ -25,6 +25,9 @@ const query = graphql`
           date
           summary
           title
+          featuredImage {
+              ...fluidImage
+          }  
         }
       }
     }
