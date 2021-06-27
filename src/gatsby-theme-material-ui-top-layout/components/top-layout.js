@@ -7,11 +7,16 @@ import ReactNotification from "react-notifications-component";
 import "react-notifications-component/dist/theme.css";
 import client from "../../apollo/client";
 import MDXProviderWithComponents from "../../components/MDXProviderWithComponents";
-import "../notificationStyles.css";
+import notificationsStyles from "../notificationStyles";
+import Helmet from "react-helmet";
 
 const TopLayout = ({ children, theme }) => {
+
   return (
     <Sentry.ErrorBoundary>
+      <Helmet>
+        <style>{notificationsStyles(theme)}</style>
+      </Helmet>
       <ApolloProvider client={client}>
         <ThemeTopLayout theme={theme}>
           <LazyMotion features={domAnimation}>
