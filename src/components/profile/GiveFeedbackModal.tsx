@@ -1,3 +1,4 @@
+import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { TextField, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Rating from "@material-ui/lab/Rating";
@@ -5,7 +6,6 @@ import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
 import { handleInputChangeWithName } from "../../utils/inputUtils";
 import { alertSuccess } from "../../utils/popupUtils";
-import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface GiveFeedbackModalProps {
   open: boolean;
@@ -42,7 +42,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) 
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleClose}
       title="Leave Feedback"
@@ -70,7 +70,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) 
         label="Details"
         fullWidth
       />
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

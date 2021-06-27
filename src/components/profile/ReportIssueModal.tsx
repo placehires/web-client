@@ -1,8 +1,8 @@
+import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { TextField } from "@material-ui/core";
 import React, { useState } from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
 import { alertSuccess } from "../../utils/popupUtils";
-import ItemOperationDialog from "../dialog/ItemOperationDialog";
 
 interface ReportIssueModalProps {
   open: boolean;
@@ -27,7 +27,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) =>
   };
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       open={open}
       onClose={handleClose}
       title="Report Issue"
@@ -47,7 +47,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) =>
         label="Details"
         name="message"
       />
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

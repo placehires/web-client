@@ -1,4 +1,4 @@
-import { findSelectedOptions } from "@matchii-dev/react-component-library";
+import { findSelectedOptions, ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { IconButton, Theme, Typography, useMediaQuery } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
@@ -6,7 +6,6 @@ import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
 import { Skill } from "../generated/graphqlTypes";
 import ReorderableList from "./animations/ReorderableList";
-import ItemOperationDialog from "./dialog/ItemOperationDialog";
 
 type SkillsEditModalProps = {
   defaultSkills: Skill[];
@@ -51,7 +50,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
   const modalHeightSubstr = largeHeight ? 384 : medHeight ? 192 : 64;
 
   return (
-    <ItemOperationDialog
+    <ItemOperationsDialog
       ref={modalRef}
       open={open}
       onClose={handleCancel}
@@ -81,7 +80,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
           reorderedSkillsRef.current = reorderedObjs.map((item) => item.id);
         }}
       />
-    </ItemOperationDialog>
+    </ItemOperationsDialog>
   );
 };
 

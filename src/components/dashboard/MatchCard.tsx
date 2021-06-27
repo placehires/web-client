@@ -1,4 +1,4 @@
-import { updateCacheAfterRemove } from "@matchii-dev/react-component-library";
+import { ExtendedButton, updateCacheAfterRemove } from "@matchii-dev/react-component-library";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
@@ -25,7 +25,6 @@ import {
   RecruiterApplicationsByStatusDocument
 } from "../../generated/graphqlTypes";
 import { alertSuccess } from "../../utils/popupUtils";
-import ExtendedButton from "../ExtendedButton";
 
 type MatchCardProps = {
   application: Application;

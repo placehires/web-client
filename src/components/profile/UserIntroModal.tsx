@@ -1,3 +1,7 @@
+import {
+  DialogSaveDeleteActions,
+  DialogTitleWithClose
+} from "@matchii-dev/react-component-library";
 import { Box, Dialog, DialogContent, Grid, TextField } from "@material-ui/core";
 import React, { FormEvent, useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
@@ -8,8 +12,6 @@ import {
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
-import DialogSaveDeleteActions from "../dialog/DialogSaveDeleteActions";
-import DialogTitleWithClose from "../dialog/DialogTitleWithClose";
 import AvatarIntro from "./AvatarIntro";
 
 interface UserIntroModalProps extends AuthInjectedProps {

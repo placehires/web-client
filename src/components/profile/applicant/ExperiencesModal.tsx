@@ -1,5 +1,6 @@
 import {
   findSelectedOption,
+  FormikDialog,
   getInitialValues,
   updateCacheAfterAdd,
   updateCacheAfterRemove
@@ -15,7 +16,6 @@ import {
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, EmploymentType, Experience } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
-import FormikDialog from "../../dialog/FormikDialog";
 import ExperiencesForm from "./ExperiencesForm";
 
 interface ExperiencesModalProps extends AuthInjectedProps {

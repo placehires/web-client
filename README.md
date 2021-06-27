@@ -15,9 +15,9 @@
 ### Prerequisites
 
 - Environmental Variables:
-    - You'll need correct variables defined in `.env.development` file
-    - You'll also need `NPM_TOKEN` exported (~/.bashrc or whatever you use). This token should be your PAT with `read:packages` permission.
-      See how to create a token here: https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token
+  - You'll need correct variables defined in `.env.development` file
+  - You'll also need `NPM_TOKEN` exported (~/.bashrc or whatever you use). This token should be your PAT with `read:packages` permission.
+    See how to create a token here: https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token
 - Server: navigate to backend repository
 
 ### Starting development
@@ -38,6 +38,8 @@ Isolate reusable components, and develop them using StoryBook. To run StoryBook,
 ```bash
 $ npm run storybook
 ```
+
+Components (and utils) that can be reused in `admin-client` also can should be developed in a separate package: https://github.com/matchii-dev/react-component-library.
 
 You can read the guide in the introduction.
 

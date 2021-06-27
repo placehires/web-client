@@ -1,3 +1,8 @@
+import {
+  FormikAutocomplete,
+  FormikDatePicker,
+  FormikTextField
+} from "@matchii-dev/react-component-library";
 import { Avatar, Checkbox, FormControlLabel, Grid } from "@material-ui/core";
 import { useField } from "formik";
 import React from "react";
@@ -5,9 +10,6 @@ import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../../constants
 import { useAutocompleteCompaniesQuery } from "../../../generated/graphqlHooks";
 import { Position } from "../../../generated/graphqlTypes";
 import { selectOptionsToOptionNodes } from "../../../utils/uiUtils";
-import FormikAutocompleteTextField from "../../input/formik/FormikAutocompleteTextField";
-import FormikDatePicker from "../../input/formik/FormikDatePicker";
-import FormikTextField from "../../input/formik/FormikTextField";
 
 export type ExperiencesFormProps = {
   positions: Position[];
@@ -23,7 +25,7 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPos
   return (
     <Grid container spacing={2}>
       <Grid item xs={12}>
-        <FormikAutocompleteTextField
+        <FormikAutocomplete
           required
           freeSolo
           fullWidth
@@ -39,7 +41,7 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPos
         </FormikTextField>
       </Grid>
       <Grid item xs={12}>
-        <FormikAutocompleteTextField
+        <FormikAutocomplete
           required
           name="company"
           inputName="companyName"

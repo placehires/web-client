@@ -1,4 +1,5 @@
 import DateFnsUtils from "@date-io/date-fns";
+import { ConfirmProvider } from "@matchii-dev/react-component-library";
 import { MuiPickersUtilsProvider } from "@material-ui/pickers";
 import { Router } from "@reach/router";
 import React, { memo } from "react";
@@ -6,7 +7,6 @@ import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APP_BACKGROUND } from "../constants/styles";
 import withAuthenticationProvider from "../hocs/providers/app/withAuthenticationProvider";
-import withConfirmDialogProvider from "../hocs/providers/app/withConfirmDialogProvider";
 import withGlobalContextProvider from "../hocs/providers/app/withGlobalContextProvider";
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import Application from "../private-pages/Applications";
@@ -24,28 +24,28 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
     <MuiPickersUtilsProvider utils={DateFnsUtils}>
-      <Helmet>
-        <style>{`body { background-color: ${APP_BACKGROUND};`}</style>
-      </Helmet>
-      <Router basepath="/app">
-        <Application path="/applications" />
-        <Dashboard path="/dashboard" />
-        <CreateJob path="/jobs/create" />
-        <Jobs path="/jobs" />
-        <Job path="/jobs/:jobId" />
-        <Questionnaire path="/questionnaire" />
-        <UpcomingInterviews path="/upcoming-interviews" />
-        <Company path="/companies/:cid" />
-        <Subscription path="/subscribe" />
-        <DirectPayment path="/direct-payment" />
-        <Profile path="/:uid" />
-        <Profile path="/" />
-        <NotFoundComponent default />
-      </Router>
+      <ConfirmProvider>
+        <Helmet>
+          <style>{`body { background-color: ${APP_BACKGROUND};`}</style>
+        </Helmet>
+        <Router basepath="/app">
+          <Application path="/applications" />
+          <Dashboard path="/dashboard" />
+          <CreateJob path="/jobs/create" />
+          <Jobs path="/jobs" />
+          <Job path="/jobs/:jobId" />
+          <Questionnaire path="/questionnaire" />
+          <UpcomingInterviews path="/upcoming-interviews" />
+          <Company path="/companies/:cid" />
+          <Subscription path="/subscribe" />
+          <DirectPayment path="/direct-payment" />
+          <Profile path="/:uid" />
+          <Profile path="/" />
+          <NotFoundComponent default />
+        </Router>
+      </ConfirmProvider>
     </MuiPickersUtilsProvider>
   );
 });
 
-export default withGlobalContextProvider(
-  withAuthenticationProvider(withConfirmDialogProvider(App))
-);
+export default withGlobalContextProvider(withAuthenticationProvider(App));

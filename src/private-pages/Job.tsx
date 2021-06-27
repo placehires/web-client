@@ -1,3 +1,4 @@
+import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Avatar, Button, Container, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ChevronLeft, ExpandMore, LocationOn } from "@material-ui/icons";
@@ -6,7 +7,6 @@ import { navigate } from "gatsby";
 import React from "react";
 import JobApplications from "../components/applications/JobApplications";
 import BoxLayout from "../components/BoxLayout";
-import ExtendedButton from "../components/ExtendedButton";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { LAYOUT_PADDING } from "../constants/styles";
