@@ -19,6 +19,12 @@ import { navigate } from "gatsby";
 import { useCreateJobMutation, usePositionsQuery, useSkillAllQuery, useCertificationAllQuery } from "../../generated/graphqlHooks";
 import { separateString } from "../../utils/utils";
 import { Certification, Skill } from "../../generated/graphqlTypes";
+import {
+  FormikRichTextField,
+  FormikAutocomplete,
+  FormikTextField,
+  FormikDialog,
+} from "@matchii-dev/react-component-library";
 import BoxLayout from "../BoxLayout";
 import ExtendedButton from "../ExtendedButton";
 import { Form, Formik } from "formik";
@@ -26,7 +32,7 @@ import { Form, Formik } from "formik";
 
 import { selectOptionsToOptionNodes } from "../../utils/uiUtils";
 import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../constants/general";
-import FormikTextField from "../input/formik/FormikTextField";
+//import FormikTextField from "../input/formik/FormikTextField";
 import FormikAutocompleteTextField from "../input/formik/FormikAutocompleteTextField";
 
 
@@ -59,7 +65,7 @@ const CreateJobForm = () => {
       <Grid container spacing={3}>
 
         <Grid item xs={12} sm={6}>
-           <FormikAutocompleteTextField
+           <FormikAutocomplete
              fullWidth
              options={positionOptions}
              getOptionLabel={(option) => {
@@ -77,7 +83,7 @@ const CreateJobForm = () => {
             {selectOptionsToOptionNodes(EMPLOYMENT_TYPE_OPTIONS)}
           </FormikTextField>
         </Grid>
-        <Grid item xs={12} sm={10}>
+        <Grid item xs={12} sm={12}>
           <Typography> Years of Experience </Typography>
           <Slider
             defaultValue={0}
@@ -121,7 +127,7 @@ const CreateJobForm = () => {
           />
         </Grid>
         <Grid item xs={12} sm={6}>
-          <FormikAutocompleteTextField
+          <FormikAutocomplete
             fullWidth
             name="language"
             label="Language"
@@ -131,7 +137,7 @@ const CreateJobForm = () => {
           />
         </Grid>
         <Grid item xs={12} sm={6}>
-          <FormikAutocompleteTextField
+          <FormikAutocomplete
             fullWidth
             options={languageLevelOptions}
             name="languageLevel"
@@ -161,44 +167,9 @@ const CreateJobForm = () => {
   const jobTemplateForm = () => {
     return <div>
       <Grid container spacing={3}>
-        <Grid item xs={12}>
-          <FormikTextField
-            required
-            variant="outlined"
-            multiline
-            rows={4}
-            rowsMax={6}
-            name="description"
-            label="Job Description"
-            fullWidth
-          />
-        </Grid>
-
-        <Grid item xs={12} >
-          <FormikTextField
-            variant="outlined"
-            multiline
-            rows={4}
-            rowsMax={8}
-            name="qualifications"
-            label="Required Job Qualifications (1 per line)"
-            fullWidth
-          />
-        </Grid>
-        <Grid item xs={12} >
-          <FormikTextField
-            variant="outlined"
-            multiline
-            rows={4}
-            rowsMax={8}
-            name="responsibilities"
-            label="Your responsibilities"
-            fullWidth
-          />
-        </Grid>
-
         <Grid item xs={6}>
-          <FormikAutocompleteTextField
+          <FormikAutocomplete
+            required
             multiple
             fullWidth
             label="Skills"
@@ -213,7 +184,8 @@ const CreateJobForm = () => {
         </Grid>
 
         <Grid item xs={6}>
-          <FormikAutocompleteTextField
+          <FormikAutocomplete
+            required
             multiple
             fullWidth
             label="Certifications"
@@ -223,6 +195,39 @@ const CreateJobForm = () => {
             getOptionLabel={(option) => {
               return option.name || "";
             }}
+          />
+        </Grid>
+
+        <Grid item xs={12}>
+          <FormikTextField
+            required
+            variant="outlined"
+            name="description"
+            label="Job Description"
+            //minHeight={80}
+          />
+        </Grid>
+
+        <Grid item xs={12} >
+          <FormikTextField
+            variant="outlined"
+            multiline
+            rows={4}
+            rowsMax={8}
+            name="qualifications"
+            label="Job Qualifications"
+            fullWidth
+          />
+        </Grid>
+        <Grid item xs={12} >
+          <FormikTextField
+            variant="outlined"
+            multiline
+            rows={4}
+            rowsMax={8}
+            name="responsibilities"
+            label="Your responsibilities"
+            fullWidth
           />
         </Grid>
       </Grid>
@@ -283,7 +288,7 @@ const CreateJobForm = () => {
           language: "",
           languageLevel: "",
           location: "",
-          description: "",
+          description: null || "",
           skills: [],
           certifications:[]
         }}
@@ -313,17 +318,17 @@ const CreateJobForm = () => {
             duration,
             salary,
             skills: skills.map((skill) => skill._id),
-            //certifications: certifications.map((certification) => certification._id),
+            certifications: certifications.map((certification) => certification._id),
             yearsOfExperience
           }
 
-          const result = await createJob({
+          console.log(description);
+
+/*          const result = await createJob({
             variables: {
                 jobFields
             }
-          });
-
-          console.log(result);
+          });*/
         }}
       >
 
