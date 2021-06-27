@@ -35,7 +35,6 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
     positionId,
     description,
     location,
-    qualifications,
     company,
     duration,
     yearsOfExperience
@@ -105,13 +104,6 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>
             <strong>Requirements</strong>
           </Typography>
-          <ul className={classes.qualificationsList}>
-            {qualifications.map((qualification, index) => (
-              <li key={index}>
-                <Typography variant="body1"> {qualification}</Typography>
-              </li>
-            ))}
-          </ul>
           {yearsOfExperience && (
             <div>
               <Typography variant="subtitle1" className={classes.subtitle} gutterBottom>

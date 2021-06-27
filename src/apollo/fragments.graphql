@@ -82,23 +82,20 @@ fragment NotificationFields on Notification {
 
 fragment JobBaseFields on Job {
     _id
-    employmentType
     positionId
-    location
+    employmentType
     recruiterId
     companyId
+    description
+    location
+    duration
+    yearsOfExperience
 }
 
 fragment JobFields on Job {
-    _id
-    positionId
-    employmentType
-    description
-    location
+    ...JobBaseFields
     skills
-    duration
-    yearsOfExperience
-    companyId
+    certifications
 }
 
 

@@ -57,7 +57,6 @@ const CreateJobForm = () => {
           employmentType: EmploymentType.INTERN,
           description,
           location,
-          qualifications,
           skills,
           yearsOfExperience,
           duration

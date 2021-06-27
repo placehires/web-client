@@ -1,5 +1,5 @@
 import { alertSuccess, FormikDialog, FormikTextField } from "@matchii-dev/react-component-library";
-import React  from "react";
+import React from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
 
 interface ReportIssueModalProps {

@@ -1,9 +1,9 @@
+import { createNotification } from "@matchii-dev/react-component-library";
 import { navigate } from "gatsby";
 import React from "react";
 import client from "../apollo/client";
 import NotificationPopup from "../components/NotificationPopup";
 import { Notification, ReadNotificationsDocument } from "../generated/graphqlTypes";
-import { createNotification } from "@matchii-dev/react-component-library";
 
 /**
  * Creates an on screen notification when notification comes from subscription
