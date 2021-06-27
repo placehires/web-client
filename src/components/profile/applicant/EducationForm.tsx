@@ -1,89 +1,29 @@
-import { Grid, TextField } from "@material-ui/core";
-import { DatePicker } from "@material-ui/pickers";
-import React, { ChangeEvent, Dispatch, SetStateAction } from "react";
-import { Education } from "../../../generated/graphqlTypes";
-import { handleInputChangeWithName } from "../../../utils/inputUtils";
+import { FormikTextField, selectOptionsToOptionNodes } from "@matchii-dev/react-component-library";
+import { Grid } from "@material-ui/core";
+import React from "react";
+import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";
+import StartEndDates from "../../input/StartEndDates";
 
-export type EducationFormType = Omit<Education, "__typename" | "_id">;
-
-type EducationFormProps = {
-  education: EducationFormType;
-  setEducation: Dispatch<SetStateAction<EducationFormType>>;
-};
-
-const EducationForm: React.FC<EducationFormProps> = ({ education, setEducation }) => {
-  const { institution, degree, endYear, startYear, field, grade } = education;
-
-  const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    handleInputChangeWithName(e, education, setEducation);
-  };
-
+const EducationForm: React.FC = () => {
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12} sm={12}>
-        <TextField
-          required
-          name="institution"
-          value={institution}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Institution"
-        />
-      </Grid>
-      <Grid item xs={12} sm={12}>
-        <TextField
-          required
-          name="degree"
-          value={degree}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Degree"
-        />
+      <Grid item xs={12}>
+        <FormikTextField required name="institution" fullWidth />
       </Grid>
       <Grid item xs={12}>
-        <TextField
-          required
-          name="field"
-          value={field}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Field"
-        />
+        <FormikTextField required select fullWidth name="degree">
+          {selectOptionsToOptionNodes(EDUCATION_DEGREE_OPTIONS)}
+        </FormikTextField>
       </Grid>
-      <Grid item xs={12} sm={6}>
-        <DatePicker
-          required
-          fullWidth
-          views={["year"]}
-          label="Start Year"
-          inputVariant="outlined"
-          value={new Date(startYear, 6)}
-          onChange={(date) => setEducation({ ...education, startYear: date.getFullYear() })}
-        />
+      <Grid item xs={12}>
+        <FormikTextField name="field" fullWidth />
       </Grid>
-      <Grid item xs={12} sm={6}>
-        <DatePicker
-          required
-          fullWidth
-          views={["year"]}
-          label="End Year"
-          inputVariant="outlined"
-          value={new Date(endYear, 6)}
-          onChange={(date) => setEducation({ ...education, endYear: date.getFullYear() })}
-        />
+      <StartEndDates endDateProps={{ label: "End Date (or expected)", noMaxDate: true }} />
+      <Grid item xs={12}>
+        <FormikTextField name="grade" fullWidth />
       </Grid>
-      <Grid item xs={12} sm={6}>
-        <TextField
-          name="grade"
-          value={grade}
-          onChange={handleInputChange}
-          variant="outlined"
-          fullWidth
-          label="Grade"
-        />
+      <Grid item xs={12}>
+        <FormikTextField name="description" fullWidth multiline rows={4} />
       </Grid>
     </Grid>
   );

@@ -133,7 +133,7 @@ export type Education = {
   __typename?: 'Education';
   _id: Scalars['ObjectID'];
   institution: Scalars['String'];
-  degree: Scalars['String'];
+  degree: EducationDegree;
   field?: Maybe<Scalars['String']>;
   startDate: Scalars['DateTime'];
   endDate: Scalars['DateTime'];
@@ -141,10 +141,16 @@ export type Education = {
   description?: Maybe<Scalars['String']>;
 };
 
+/** Education degree */
+export enum EducationDegree {
+  HIGH_SCHOOL = 'HIGH_SCHOOL',
+  POST_SECONDARY = 'POST_SECONDARY'
+}
+
 /** User's education details */
 export type EducationInput = {
   institution: Scalars['String'];
-  degree: Scalars['String'];
+  degree: EducationDegree;
   field?: Maybe<Scalars['String']>;
   startDate: Scalars['DateTime'];
   endDate: Scalars['DateTime'];

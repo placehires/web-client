@@ -1,7 +1,6 @@
 import { Theme, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
@@ -28,7 +27,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
         <AvatarIntro
           avatarURL={avatarURL}
           setEditModal={isCurrentUser && setOpenIntro}
-          seekingSwitch={user.role === APPLICANT_ROLE}
           seeking={seeking}
           title={`${firstName} ${lastName}`}
           location={location}

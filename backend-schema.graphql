@@ -106,7 +106,7 @@ scalar DateTime
 type Education {
   _id: ObjectID!
   institution: String!
-  degree: String!
+  degree: EducationDegree!
   field: String
   startDate: DateTime!
   endDate: DateTime!
@@ -114,10 +114,16 @@ type Education {
   description: String
 }
 
+"""Education degree"""
+enum EducationDegree {
+  HIGH_SCHOOL
+  POST_SECONDARY
+}
+
 """User's education details"""
 input EducationInput {
   institution: String!
-  degree: String!
+  degree: EducationDegree!
   field: String
   startDate: DateTime!
   endDate: DateTime!

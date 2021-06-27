@@ -1,10 +1,8 @@
-import { alertSuccess } from "@matchii-dev/react-component-library";
 import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
-import { useUpdateSeekingStatusMutation } from "../../generated/graphqlHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
 
 type AvatarIntroProps = {
@@ -12,7 +10,6 @@ type AvatarIntroProps = {
   setAvatar?: (image: File) => void;
   variant?: "rounded" | "square"; // defaults to circle
   setEditModal?: (open: boolean) => void;
-  seekingSwitch?: boolean;
   seeking?: boolean;
   title?: string;
   location?: string;
@@ -25,7 +22,6 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   variant,
   setEditModal,
   seeking,
-  seekingSwitch,
   title,
   location,
   headline
@@ -34,18 +30,8 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
-  const [updateSeeking] = useUpdateSeekingStatusMutation();
 
   const handleClick = () => setAvatar && avatarInput.current.click();
-
-  const handleSeekingClick = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { checked } = e.target;
-    updateSeeking({ variables: { seeking: checked } }).then(() =>
-      checked
-        ? alertSuccess("You are now seeking for jobs!")
-        : alertSuccess("You are no longer seeking for jobs")
-    );
-  };
 
   return (
     <div className={classes.header}>
@@ -117,9 +103,6 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
     width: 150,
     height: 150
   },
-  seekingSwitch: {
-    position: "relative"
-  },
   infoWrapper: {
     flex: 1,
     marginLeft: theme.spacing(1),
@@ -129,14 +112,6 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
     },
     [theme.breakpoints.up("md")]: {
       marginLeft: theme.spacing(3)
-    }
-  },
-  textWithIcon: {
-    display: "flex",
-    flexWrap: "nowrap",
-    whiteSpace: "nowrap",
-    "& svg": {
-      marginRight: theme.spacing(1)
     }
   },
   headline: {
