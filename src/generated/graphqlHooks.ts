@@ -111,6 +111,32 @@ export function useUpdateApplicantIntroMutation(baseOptions?: Apollo.MutationHoo
 export type UpdateApplicantIntroMutationHookResult = ReturnType<typeof useUpdateApplicantIntroMutation>;
 export type UpdateApplicantIntroMutationResult = Apollo.MutationResult<Types.UpdateApplicantIntroMutation>;
 export type UpdateApplicantIntroMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantIntroMutation, Types.UpdateApplicantIntroMutationVariables>;
+export type UpdateApplicantJobPreferencesMutationFn = Apollo.MutationFunction<Types.UpdateApplicantJobPreferencesMutation, Types.UpdateApplicantJobPreferencesMutationVariables>;
+
+/**
+ * __useUpdateApplicantJobPreferencesMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantJobPreferencesMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantJobPreferencesMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantJobPreferencesMutation, { data, loading, error }] = useUpdateApplicantJobPreferencesMutation({
+ *   variables: {
+ *      jobPreferences: // value for 'jobPreferences'
+ *   },
+ * });
+ */
+export function useUpdateApplicantJobPreferencesMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateApplicantJobPreferencesMutation, Types.UpdateApplicantJobPreferencesMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateApplicantJobPreferencesMutation, Types.UpdateApplicantJobPreferencesMutationVariables>(Operations.UpdateApplicantJobPreferencesDocument, options);
+      }
+export type UpdateApplicantJobPreferencesMutationHookResult = ReturnType<typeof useUpdateApplicantJobPreferencesMutation>;
+export type UpdateApplicantJobPreferencesMutationResult = Apollo.MutationResult<Types.UpdateApplicantJobPreferencesMutation>;
+export type UpdateApplicantJobPreferencesMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantJobPreferencesMutation, Types.UpdateApplicantJobPreferencesMutationVariables>;
 export type UpdateApplicantResumeMutationFn = Apollo.MutationFunction<Types.UpdateApplicantResumeMutation, Types.UpdateApplicantResumeMutationVariables>;
 
 /**
@@ -137,32 +163,32 @@ export function useUpdateApplicantResumeMutation(baseOptions?: Apollo.MutationHo
 export type UpdateApplicantResumeMutationHookResult = ReturnType<typeof useUpdateApplicantResumeMutation>;
 export type UpdateApplicantResumeMutationResult = Apollo.MutationResult<Types.UpdateApplicantResumeMutation>;
 export type UpdateApplicantResumeMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantResumeMutation, Types.UpdateApplicantResumeMutationVariables>;
-export type UpdateApplicantSkillsMutationFn = Apollo.MutationFunction<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
+export type AddApplicantExperienceMutationFn = Apollo.MutationFunction<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>;
 
 /**
- * __useUpdateApplicantSkillsMutation__
+ * __useAddApplicantExperienceMutation__
  *
- * To run a mutation, you first call `useUpdateApplicantSkillsMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useUpdateApplicantSkillsMutation` returns a tuple that includes:
+ * To run a mutation, you first call `useAddApplicantExperienceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAddApplicantExperienceMutation` returns a tuple that includes:
  * - A mutate function that you can call at any time to execute the mutation
  * - An object with fields that represent the current status of the mutation's execution
  *
  * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
  *
  * @example
- * const [updateApplicantSkillsMutation, { data, loading, error }] = useUpdateApplicantSkillsMutation({
+ * const [addApplicantExperienceMutation, { data, loading, error }] = useAddApplicantExperienceMutation({
  *   variables: {
- *      skills: // value for 'skills'
+ *      experienceFields: // value for 'experienceFields'
  *   },
  * });
  */
-export function useUpdateApplicantSkillsMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>) {
+export function useAddApplicantExperienceMutation(baseOptions?: Apollo.MutationHookOptions<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>(Operations.UpdateApplicantSkillsDocument, options);
+        return Apollo.useMutation<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>(Operations.AddApplicantExperienceDocument, options);
       }
-export type UpdateApplicantSkillsMutationHookResult = ReturnType<typeof useUpdateApplicantSkillsMutation>;
-export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.UpdateApplicantSkillsMutation>;
-export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
+export type AddApplicantExperienceMutationHookResult = ReturnType<typeof useAddApplicantExperienceMutation>;
+export type AddApplicantExperienceMutationResult = Apollo.MutationResult<Types.AddApplicantExperienceMutation>;
+export type AddApplicantExperienceMutationOptions = Apollo.BaseMutationOptions<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>;
 export type UpdateApplicantExperienceMutationFn = Apollo.MutationFunction<Types.UpdateApplicantExperienceMutation, Types.UpdateApplicantExperienceMutationVariables>;
 
 /**
@@ -295,32 +321,112 @@ export function useDeleteApplicantEducationMutation(baseOptions?: Apollo.Mutatio
 export type DeleteApplicantEducationMutationHookResult = ReturnType<typeof useDeleteApplicantEducationMutation>;
 export type DeleteApplicantEducationMutationResult = Apollo.MutationResult<Types.DeleteApplicantEducationMutation>;
 export type DeleteApplicantEducationMutationOptions = Apollo.BaseMutationOptions<Types.DeleteApplicantEducationMutation, Types.DeleteApplicantEducationMutationVariables>;
-export type AddApplicantExperienceMutationFn = Apollo.MutationFunction<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>;
+export type AddApplicantCertificationMutationFn = Apollo.MutationFunction<Types.AddApplicantCertificationMutation, Types.AddApplicantCertificationMutationVariables>;
 
 /**
- * __useAddApplicantExperienceMutation__
+ * __useAddApplicantCertificationMutation__
  *
- * To run a mutation, you first call `useAddApplicantExperienceMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useAddApplicantExperienceMutation` returns a tuple that includes:
+ * To run a mutation, you first call `useAddApplicantCertificationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAddApplicantCertificationMutation` returns a tuple that includes:
  * - A mutate function that you can call at any time to execute the mutation
  * - An object with fields that represent the current status of the mutation's execution
  *
  * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
  *
  * @example
- * const [addApplicantExperienceMutation, { data, loading, error }] = useAddApplicantExperienceMutation({
+ * const [addApplicantCertificationMutation, { data, loading, error }] = useAddApplicantCertificationMutation({
  *   variables: {
- *      experienceFields: // value for 'experienceFields'
+ *      _id: // value for '_id'
+ *      certificationFields: // value for 'certificationFields'
  *   },
  * });
  */
-export function useAddApplicantExperienceMutation(baseOptions?: Apollo.MutationHookOptions<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>) {
+export function useAddApplicantCertificationMutation(baseOptions?: Apollo.MutationHookOptions<Types.AddApplicantCertificationMutation, Types.AddApplicantCertificationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>(Operations.AddApplicantExperienceDocument, options);
+        return Apollo.useMutation<Types.AddApplicantCertificationMutation, Types.AddApplicantCertificationMutationVariables>(Operations.AddApplicantCertificationDocument, options);
       }
-export type AddApplicantExperienceMutationHookResult = ReturnType<typeof useAddApplicantExperienceMutation>;
-export type AddApplicantExperienceMutationResult = Apollo.MutationResult<Types.AddApplicantExperienceMutation>;
-export type AddApplicantExperienceMutationOptions = Apollo.BaseMutationOptions<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>;
+export type AddApplicantCertificationMutationHookResult = ReturnType<typeof useAddApplicantCertificationMutation>;
+export type AddApplicantCertificationMutationResult = Apollo.MutationResult<Types.AddApplicantCertificationMutation>;
+export type AddApplicantCertificationMutationOptions = Apollo.BaseMutationOptions<Types.AddApplicantCertificationMutation, Types.AddApplicantCertificationMutationVariables>;
+export type UpdateApplicantCertificationMutationFn = Apollo.MutationFunction<Types.UpdateApplicantCertificationMutation, Types.UpdateApplicantCertificationMutationVariables>;
+
+/**
+ * __useUpdateApplicantCertificationMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantCertificationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantCertificationMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantCertificationMutation, { data, loading, error }] = useUpdateApplicantCertificationMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      certificationFields: // value for 'certificationFields'
+ *   },
+ * });
+ */
+export function useUpdateApplicantCertificationMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateApplicantCertificationMutation, Types.UpdateApplicantCertificationMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateApplicantCertificationMutation, Types.UpdateApplicantCertificationMutationVariables>(Operations.UpdateApplicantCertificationDocument, options);
+      }
+export type UpdateApplicantCertificationMutationHookResult = ReturnType<typeof useUpdateApplicantCertificationMutation>;
+export type UpdateApplicantCertificationMutationResult = Apollo.MutationResult<Types.UpdateApplicantCertificationMutation>;
+export type UpdateApplicantCertificationMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantCertificationMutation, Types.UpdateApplicantCertificationMutationVariables>;
+export type DeleteApplicantCertificationMutationFn = Apollo.MutationFunction<Types.DeleteApplicantCertificationMutation, Types.DeleteApplicantCertificationMutationVariables>;
+
+/**
+ * __useDeleteApplicantCertificationMutation__
+ *
+ * To run a mutation, you first call `useDeleteApplicantCertificationMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteApplicantCertificationMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteApplicantCertificationMutation, { data, loading, error }] = useDeleteApplicantCertificationMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useDeleteApplicantCertificationMutation(baseOptions?: Apollo.MutationHookOptions<Types.DeleteApplicantCertificationMutation, Types.DeleteApplicantCertificationMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.DeleteApplicantCertificationMutation, Types.DeleteApplicantCertificationMutationVariables>(Operations.DeleteApplicantCertificationDocument, options);
+      }
+export type DeleteApplicantCertificationMutationHookResult = ReturnType<typeof useDeleteApplicantCertificationMutation>;
+export type DeleteApplicantCertificationMutationResult = Apollo.MutationResult<Types.DeleteApplicantCertificationMutation>;
+export type DeleteApplicantCertificationMutationOptions = Apollo.BaseMutationOptions<Types.DeleteApplicantCertificationMutation, Types.DeleteApplicantCertificationMutationVariables>;
+export type UpdateApplicantSkillsMutationFn = Apollo.MutationFunction<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
+
+/**
+ * __useUpdateApplicantSkillsMutation__
+ *
+ * To run a mutation, you first call `useUpdateApplicantSkillsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateApplicantSkillsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateApplicantSkillsMutation, { data, loading, error }] = useUpdateApplicantSkillsMutation({
+ *   variables: {
+ *      skills: // value for 'skills'
+ *   },
+ * });
+ */
+export function useUpdateApplicantSkillsMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>(Operations.UpdateApplicantSkillsDocument, options);
+      }
+export type UpdateApplicantSkillsMutationHookResult = ReturnType<typeof useUpdateApplicantSkillsMutation>;
+export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.UpdateApplicantSkillsMutation>;
+export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
 export type UpdateSeekingStatusMutationFn = Apollo.MutationFunction<Types.UpdateSeekingStatusMutation, Types.UpdateSeekingStatusMutationVariables>;
 
 /**
@@ -561,6 +667,33 @@ export function useHireApplicantMutation(baseOptions?: Apollo.MutationHookOption
 export type HireApplicantMutationHookResult = ReturnType<typeof useHireApplicantMutation>;
 export type HireApplicantMutationResult = Apollo.MutationResult<Types.HireApplicantMutation>;
 export type HireApplicantMutationOptions = Apollo.BaseMutationOptions<Types.HireApplicantMutation, Types.HireApplicantMutationVariables>;
+
+/**
+ * __useCertificationsQuery__
+ *
+ * To run a query within a React component, call `useCertificationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCertificationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCertificationsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useCertificationsQuery(baseOptions?: Apollo.QueryHookOptions<Types.CertificationsQuery, Types.CertificationsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.CertificationsQuery, Types.CertificationsQueryVariables>(Operations.CertificationsDocument, options);
+      }
+export function useCertificationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.CertificationsQuery, Types.CertificationsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.CertificationsQuery, Types.CertificationsQueryVariables>(Operations.CertificationsDocument, options);
+        }
+export type CertificationsQueryHookResult = ReturnType<typeof useCertificationsQuery>;
+export type CertificationsLazyQueryHookResult = ReturnType<typeof useCertificationsLazyQuery>;
+export type CertificationsQueryResult = Apollo.QueryResult<Types.CertificationsQuery, Types.CertificationsQueryVariables>;
 
 /**
  * __useCompanyQuery__

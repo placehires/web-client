@@ -10,7 +10,7 @@ import BoxLayout from "../BoxLayout";
 import BorderLinearProgress from "../progress/BorderLinearProgress";
 
 interface CompleteProfileProps extends AuthInjectedProps {
-  info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
+  info: Applicant | Recruiter;
 }
 
 const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, info }) => {

@@ -16,13 +16,33 @@ type Applicant {
   backgroundURL: String
   avatarURL: String
   industryId: ObjectID
-  seeking: Boolean
   resumeURL: String
+  jobPreferences: JobPreferences
   experience: [Experience!]
   projects: [Project!]
   education: [Education!]
+  certifications: [ApplicantCertification!]
   skills: [ObjectID!]
-  jobCategories: [String!]
+}
+
+"""Applicant Certification details"""
+type ApplicantCertification {
+  _id: ObjectID!
+  name: String
+  issuingOrganization: String!
+  issueDate: DateTime
+  expirationDate: DateTime
+  credentialID: String
+  credentialURL: URL
+}
+
+"""Applicant's certification details input"""
+input ApplicantCertificationInput {
+  issuingOrganization: String!
+  issueDate: DateTime
+  expirationDate: DateTime
+  credentialID: String
+  credentialURL: URL
 }
 
 """Intro fields of applicant and recruiters"""
@@ -120,7 +140,7 @@ enum EducationDegree {
   POST_SECONDARY
 }
 
-"""User's education details"""
+"""User's education details input"""
 input EducationInput {
   institution: String!
   degree: EducationDegree!
@@ -169,7 +189,7 @@ type Experience {
   companyAvatarURL: String
 }
 
-"""User's work experience details"""
+"""User's work experience details input"""
 input ExperienceInput {
   position: String!
   employmentType: EmploymentType
@@ -239,6 +259,16 @@ input JobFieldsInput {
   skills: [ObjectID]
 }
 
+"""Applicant job preferences"""
+type JobPreferences {
+  seeking: Boolean
+}
+
+"""Applicant's job preferences details input"""
+input JobPreferencesInput {
+  seeking: Boolean
+}
+
 """A job template on the platform"""
 type JobTemplate {
   _id: ObjectID!
@@ -271,7 +301,10 @@ type Mutation {
   """
   (Partially) Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!]): Applicant
+  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!], certifications: [ObjectID!]): Applicant
+
+  """Update a specific applicant user job details"""
+  updateApplicantJobPreferences(jobPreferences: JobPreferencesInput!): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
@@ -279,17 +312,26 @@ type Mutation {
   """Add a new education record to applicant"""
   addApplicantEducation(educationFields: EducationInput!): Education
 
+  """Add a new certification record to applicant"""
+  addApplicantCertification(_id: ObjectID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
+
   """Update an existing experience record from an applicant"""
   updateApplicantExperience(id: ID!, experienceFields: ExperienceInput!): Experience
 
   """Update an existing education record from an applicant"""
   updateApplicantEducation(id: ID!, educationFields: EducationInput!): Education
 
+  """Update an existing certification record from an applicant"""
+  updateApplicantCertification(id: ID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
+
   """Delete an existing experience record from an applicant"""
   deleteApplicantExperience(id: ID!): Experience
 
   """Delete an existing education record from an applicant"""
   deleteApplicantEducation(id: ID!): Education
+
+  """Delete an existing education record from an applicant"""
+  deleteApplicantCertification(id: ID!): ApplicantCertification
 
   """Update seeking status of an applicant"""
   updateSeekingStatus(seeking: Boolean!): Applicant
@@ -462,7 +504,7 @@ type Query {
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
   """Get all certifications"""
-  certifications: [Certification!]
+  certifications(sortNameBy: SortOrder): [Certification!]
 
   """Get a specific certification"""
   certification(id: ID!): Certification

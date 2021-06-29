@@ -1,12 +1,18 @@
 import { FormikDatePicker } from "@matchii-dev/react-component-library";
 import { Grid } from "@material-ui/core";
-import { DatePickerView } from "@material-ui/pickers/DatePicker/DatePicker";
+import { DatePickerView } from "@material-ui/pickers";
 import { useField } from "formik";
+import { capitalize, lowerCase } from "lodash";
 import React from "react";
 
 export type StartEndDatesProps = {
   views?: DatePickerView[]; // Defaults to ["year", "month"],
+  startDateProps?: {
+    name?: string; // Defaults to "startDate"
+    required?: boolean; // Defaults to true
+  };
   endDateProps?: {
+    name?: string; // Defaults to "endDate"
     label?: string;
     noMaxDate?: boolean;
   };
@@ -14,11 +20,19 @@ export type StartEndDatesProps = {
 
 const StartEndDates: React.FC<StartEndDatesProps> = ({
   views = ["year", "month"],
+  startDateProps = {},
   endDateProps = {}
 }) => {
-  const [startDateField] = useField("startDate");
-  const [endDateField] = useField("endDate");
-  const { noMaxDate, ...endPickerProps } = endDateProps;
+  const { name: startName, ...startPickerProps } = startDateProps;
+  const { name: endName, noMaxDate, ...endPickerProps } = endDateProps;
+  const startDateName = startName || "startDate";
+  const endDateName = endName || "endDate";
+  const [startDateField] = useField(startDateName);
+  const [endDateField] = useField(endDateName);
+
+  const capitalizedEndName = capitalize(lowerCase(endDateName));
+  const lowerCaseStartName = lowerCase(startDateName);
+  const capitalizedStartName = capitalize(lowerCaseStartName);
 
   return (
     <>
@@ -27,9 +41,10 @@ const StartEndDates: React.FC<StartEndDatesProps> = ({
           required
           views={views}
           fullWidth
-          name="startDate"
+          name={startDateName}
           maxDate={new Date()}
-          maxDateMessage="Start date can't be past today's date"
+          maxDateMessage={`${capitalizedStartName} can't be past today's date`}
+          {...startPickerProps}
         />
       </Grid>
       <Grid item xs={12} sm={6}>
@@ -37,11 +52,11 @@ const StartEndDates: React.FC<StartEndDatesProps> = ({
           required={!!endDateField.value}
           disabled={!endDateField.value}
           views={views}
-          name="endDate"
+          name={endDateName}
           minDate={startDateField.value}
           maxDate={noMaxDate ? undefined : new Date()}
-          minDateMessage="End date can't be before start date"
-          maxDateMessage="End date can't be past today's date"
+          minDateMessage={`${capitalizedEndName} can't be before ${lowerCaseStartName}`}
+          maxDateMessage={`${capitalizedEndName} can't be past today's date`}
           fullWidth
           {...endPickerProps}
         />

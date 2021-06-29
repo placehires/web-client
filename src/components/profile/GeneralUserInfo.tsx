@@ -10,12 +10,12 @@ import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
 
 interface GeneralUserInfoProps extends AuthInjectedProps {
-  info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
+  info: Applicant | Recruiter;
   isCurrentUser?: boolean;
 }
 
 const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, info }) => {
-  const { firstName, lastName, summary, avatarURL, seeking, headline } = info;
+  const { firstName, lastName, summary, avatarURL, headline } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
@@ -27,7 +27,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
         <AvatarIntro
           avatarURL={avatarURL}
           setEditModal={isCurrentUser && setOpenIntro}
-          seeking={seeking}
           title={`${firstName} ${lastName}`}
           location={location}
           headline={headline}

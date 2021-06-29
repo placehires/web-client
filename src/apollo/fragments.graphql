@@ -32,19 +32,34 @@ fragment ExperienceFields on Experience {
     endDate
 }
 
+fragment ApplicantCertificationFields on ApplicantCertification {
+    _id
+    name
+    issuingOrganization
+    issueDate
+    expirationDate
+    credentialID
+    credentialURL
+}
+
+fragment JobPreferencesFields on JobPreferences {
+    seeking
+}
+
 fragment ApplicantFields on Applicant {
     ...ApplicantIntroFields
     resumeURL
-    seeking
     industryId
-    skills
-    jobCategories
     experience {
         ...ExperienceFields
     }
     education {
         ...EducationFields
     }
+    certifications {
+        ...ApplicantCertificationFields
+    }
+    skills
 }
 
 fragment CompanyFields on Company {

@@ -70,7 +70,10 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurren
         expandableArea={
           !!expandableEdu.length && (
             <>
-              <Divider variant="fullWidth" className={classes.divider} />
+              <Divider
+                variant="fullWidth"
+                className={`${classes.divider} ${classes.showMoreDivider}`}
+              />
               {eduNodes(expandableEdu)}
             </>
           )
@@ -93,19 +96,24 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurren
   );
 };
 
+const itemMarginRight = 2;
+
 export const useStyles = makeStyles((theme: Theme) => ({
   item: {
     display: "flex"
   },
   itemDetails: {
     flex: 1,
-    marginRight: theme.spacing(2)
+    marginRight: theme.spacing(itemMarginRight)
   },
   itemDescription: {
     whiteSpace: "pre-line"
   },
   divider: {
     ...profileItemDivider(theme)
+  },
+  showMoreDivider: {
+    marginRight: `calc(48px + ${theme.spacing(itemMarginRight)})`
   }
 }));
 
