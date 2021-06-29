@@ -14,3 +14,11 @@ Box.args = {
   children: "Hello there",
   minHeight: 20
 };
+
+export const WithExpandableArea = Template.bind({});
+WithExpandableArea.args = {
+  children: <div>I'm always visible ;)</div>,
+  expandableArea: <div>I'm visible when expanded :D</div>
+};
+
+
