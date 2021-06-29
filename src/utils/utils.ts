@@ -39,22 +39,44 @@ export const formatDistanceToNowWithoutApproximation = (
  *  Returns items sorted by their start, end dates - items with end date further
  *  away come first.
  *  Original array is not mutated.
+ *  @param items: original array to sort
+ *  @param keys: keys corresponding to start and end date values.
+ *    By default, are `startDate` and `endDate`
  */
-export const sortByStartEndDates = <T extends { startDate: Date; endDate?: Date }>(items: T[]) => {
+export const sortByStartEndDates = <
+  T extends { [k in StartKey | EndKey]?: Date },
+  StartKey extends string = "startDate",
+  EndKey extends string = "endDate"
+>(
+  items: T[],
+  keys?: {
+    startKey: StartKey;
+    endKey: EndKey;
+  }
+) => {
+  const { startKey, endKey } = keys || {
+    startKey: "startDate" as StartKey,
+    endKey: "endDate" as EndKey
+  };
   const copy = [...items];
   return copy.sort((e1, e2) => {
-    if (e1.endDate === e2.endDate) {
-      if (e1.startDate > e2.startDate) return -1;
-      else if (e1.startDate < e2.startDate) return 1;
+    if (e1[endKey] === e2[endKey]) {
+      if (e1[startKey] > e2[startKey]) return -1;
+      else if (e1[startKey] < e2[startKey]) return 1;
       else return 0;
-    } else if (e1.endDate === null) {
+    } else if (e1[endKey] === null) {
       return -1;
-    } else if (e2.endDate === null) {
+    } else if (e2[endKey] === null) {
       return 1;
-    } else if (e1.endDate > e2.endDate) {
+    } else if (e1[endKey] > e2[endKey]) {
       return -1;
     } else {
       return 1;
     }
   });
+};
+
+/** Splits array in 2 at given index */
+export const splitArray = <T>(arr: T[], splitIndex: number) => {
+  return [arr.slice(0, splitIndex), arr.slice(splitIndex)];
 };

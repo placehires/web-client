@@ -92,6 +92,7 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   moreButton: {
     width: "100%",
     textTransform: "none",
+    padding: 8,
     borderRadius: `0 0 ${borderRadius}px ${borderRadius}px`,
     "& .MuiButton-endIcon": {
       marginLeft: 4,

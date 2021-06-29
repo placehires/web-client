@@ -1,17 +1,18 @@
 import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import { Box, useMediaQuery } from "@material-ui/core";
 import Grid from "@material-ui/core/Grid";
+import { Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
 import { useSkillsQuery } from "../../../generated/graphqlHooks";
 import { useModalState } from "../../../hooks/dialogHooks";
+import { splitArray } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import LoadingComponent from "../../LoadingComponent";
 import SkillsAddModal from "./SkillsAddModal";
 import SkillsEditModal from "./SkillsEditModal";
-import { Theme } from "@material-ui/core/styles";
 
 const skillsSpacing = 3;
 const visibleSkillsNum = 8;
@@ -35,14 +36,8 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
 
   const isXs = useMediaQuery((theme: Theme) => theme.breakpoints.only("xs"));
   const visibleNum = isXs ? visibleSkillsNum / 2 : visibleSkillsNum;
-  console.log(isXs);
-  console.log(visibleNum);
 
-  const visibleSkills = skillsObjs.slice(0, visibleNum);
-  const expandableSkills =
-    skillsObjs.length > visibleNum && skillsObjs.slice(visibleNum);
-  console.log(visibleSkills);
-  console.log(expandableSkills);
+  const [visibleSkills, expandableSkills] = splitArray(skillsObjs, visibleNum);
 
   if (loading) return <LoadingComponent />;
 
@@ -60,7 +55,9 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
     <>
       <BoxLayout
         expandableArea={
-          expandableSkills && <Box mt={skillsSpacing / 2}>{skillColumns(expandableSkills)}</Box>
+          !!expandableSkills.length && (
+            <Box mt={skillsSpacing / 2}>{skillColumns(expandableSkills)}</Box>
+          )
         }
       >
         <HeaderWithActions
