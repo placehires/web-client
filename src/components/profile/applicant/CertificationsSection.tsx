@@ -1,4 +1,4 @@
-import { Divider } from "@material-ui/core";
+import { Divider, Link } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { format } from "date-fns";
@@ -53,12 +53,27 @@ const CertificationSection: React.FC<CertificationSectionProps> = ({
             <Typography variant="h6">{certification.name}</Typography>
             <Typography color="textSecondary">{certification.issuingOrganization}</Typography>
             {certification.issueDate && (
-              <Typography color="textSecondary" gutterBottom>
+              <Typography color="textSecondary">
                 Issued {format(new Date(certification.issueDate), "MMM yyyy")} &middot;{" "}
                 {certification.expirationDate
                   ? `Expires ${format(new Date(certification.expirationDate), "MMM yyyy")}`
                   : "No Expiration Date"}
               </Typography>
+            )}
+            {certification.credentialID && (
+              <Typography color="textSecondary">
+                Credential ID: {certification.credentialID}
+              </Typography>
+            )}
+            {certification.credentialURL && (
+              <Link
+                color="textSecondary"
+                target="_blank"
+                href={certification.credentialURL}
+                className={classes.url}
+              >
+                See Credential
+              </Link>
             )}
             {index != certs.length - 1 ? (
               <Divider variant="fullWidth" className={classes.divider} />
@@ -113,6 +128,11 @@ export const useStyles = makeStyles((theme: Theme) => ({
   },
   itemDescription: {
     whiteSpace: "pre-line"
+  },
+  url: {
+    display: "block",
+    marginTop: theme.spacing(1),
+    fontWeight: 500
   },
   divider: {
     ...profileItemDivider(theme)
