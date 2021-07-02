@@ -1,4 +1,4 @@
-import { FormikTextField, selectOptionsToOptionNodes } from "@matchii-dev/react-component-library";
+import { FormikTextField } from "@matchii-dev/react-component-library";
 import { Grid } from "@material-ui/core";
 import React from "react";
 import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";
@@ -11,9 +11,15 @@ const EducationForm: React.FC = () => {
         <FormikTextField required name="institution" fullWidth />
       </Grid>
       <Grid item xs={12}>
-        <FormikTextField required select fullWidth name="degree">
-          {selectOptionsToOptionNodes(EDUCATION_DEGREE_OPTIONS)}
-        </FormikTextField>
+        <FormikTextField
+          required
+          select
+          fullWidth
+          name="degree"
+          SelectProps={{
+            options: EDUCATION_DEGREE_OPTIONS
+          }}
+        />
       </Grid>
       <Grid item xs={12}>
         <FormikTextField name="field" fullWidth />

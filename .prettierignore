@@ -7,3 +7,4 @@ src/generated
 test-results
 src/markdown-pages
 storybook-static/
+.yalc/

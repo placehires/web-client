@@ -19,7 +19,8 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
-  const location = "Toronto, Ontario"; // mock data
+  const location = "Toronto, Ontario"; // TODO: LOCATION
+  console.log(info);
 
   return (
     <>
@@ -30,6 +31,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
           title={`${firstName} ${lastName}`}
           location={location}
           headline={headline}
+          applicant={"jobPreferences" in info && info}
         />
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />

@@ -27,6 +27,7 @@ type Applicant {
 
 """Applicant Certification details"""
 type ApplicantCertification {
+  """This _id must match _id of one of existing Certifications"""
   _id: ObjectID!
   name: String
   issuingOrganization: String!
@@ -49,8 +50,8 @@ input ApplicantCertificationInput {
 input ApplicantRecruiterIntroInput {
   headline: String
   summary: String
-  firstName: String
-  lastName: String
+  firstName: String!
+  lastName: String!
   backgroundFile: Upload
 }
 
@@ -262,11 +263,15 @@ input JobFieldsInput {
 """Applicant job preferences"""
 type JobPreferences {
   seeking: Boolean
+  positionsIds: [ObjectID]
+  jobTypes: [EmploymentType]
 }
 
 """Applicant's job preferences details input"""
 input JobPreferencesInput {
   seeking: Boolean
+  positionsIds: [ObjectID]
+  jobTypes: [EmploymentType]
 }
 
 """A job template on the platform"""
@@ -624,8 +629,9 @@ scalar Upload
 
 """Sign up fields to create a User"""
 input UserSignUpInput {
-  email: EmailAddress!
-  password: String!
   firstName: String!
   lastName: String!
+  industry: ObjectID!
+  email: EmailAddress!
+  password: String!
 }

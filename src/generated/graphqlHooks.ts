@@ -832,6 +832,33 @@ export function useCreateFeedbackMutation(baseOptions?: Apollo.MutationHookOptio
 export type CreateFeedbackMutationHookResult = ReturnType<typeof useCreateFeedbackMutation>;
 export type CreateFeedbackMutationResult = Apollo.MutationResult<Types.CreateFeedbackMutation>;
 export type CreateFeedbackMutationOptions = Apollo.BaseMutationOptions<Types.CreateFeedbackMutation, Types.CreateFeedbackMutationVariables>;
+
+/**
+ * __useIndustriesQuery__
+ *
+ * To run a query within a React component, call `useIndustriesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useIndustriesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useIndustriesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useIndustriesQuery(baseOptions?: Apollo.QueryHookOptions<Types.IndustriesQuery, Types.IndustriesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.IndustriesQuery, Types.IndustriesQueryVariables>(Operations.IndustriesDocument, options);
+      }
+export function useIndustriesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.IndustriesQuery, Types.IndustriesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.IndustriesQuery, Types.IndustriesQueryVariables>(Operations.IndustriesDocument, options);
+        }
+export type IndustriesQueryHookResult = ReturnType<typeof useIndustriesQuery>;
+export type IndustriesLazyQueryHookResult = ReturnType<typeof useIndustriesLazyQuery>;
+export type IndustriesQueryResult = Apollo.QueryResult<Types.IndustriesQuery, Types.IndustriesQueryVariables>;
 export type CreateIssueMutationFn = Apollo.MutationFunction<Types.CreateIssueMutation, Types.CreateIssueMutationVariables>;
 
 /**

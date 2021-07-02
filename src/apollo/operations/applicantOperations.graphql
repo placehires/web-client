@@ -30,6 +30,7 @@ mutation UpdateApplicantIntro(
 
 mutation UpdateApplicantJobPreferences($jobPreferences: JobPreferencesInput!) {
     updateApplicantJobPreferences(jobPreferences: $jobPreferences) {
+        _id
         jobPreferences {
             ...JobPreferencesFields
         }

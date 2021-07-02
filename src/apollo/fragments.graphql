@@ -44,12 +44,17 @@ fragment ApplicantCertificationFields on ApplicantCertification {
 
 fragment JobPreferencesFields on JobPreferences {
     seeking
+    jobTypes
+    positionsIds
 }
 
 fragment ApplicantFields on Applicant {
     ...ApplicantIntroFields
     resumeURL
     industryId
+    jobPreferences {
+        ...JobPreferencesFields
+    }
     experience {
         ...ExperienceFields
     }
@@ -125,6 +130,11 @@ fragment IssueFields on Issue {
     _id
     sender
     message
+}
+
+fragment IndustryFields on Industry {
+    _id
+    name
 }
 
 fragment PositionFields on Position {
