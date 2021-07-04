@@ -1,20 +1,19 @@
-import { Theme, Typography } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
 
-interface GeneralUserInfoProps extends AuthInjectedProps {
+interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
   isCurrentUser?: boolean;
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, info }) => {
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }) => {
   const { firstName, lastName, summary, avatarURL, headline } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
@@ -49,10 +48,10 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
   );
 };
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles(() => ({
   summary: {
     whiteSpace: "pre-line"
   }
 }));
 
-export default withAuthentication(GeneralUserInfo);
+export default GeneralUserInfo;

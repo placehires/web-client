@@ -76,7 +76,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
         </Grid>
         <Grid item xs={12}>
           <FormikTextField
-            required
             fullWidth
             name="headline"
             inputProps={{ maxLength: 100 }}

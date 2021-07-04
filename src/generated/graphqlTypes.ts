@@ -18,6 +18,8 @@ export type Scalars = {
   DateTime: Date;
   /** A field whose value conforms to the standard internet email address format as specified in RFC822: https://www.w3.org/Protocols/rfc822/. */
   EmailAddress: string;
+  /** Integers that will have a value of 0 or more. */
+  NonNegativeInt: any;
   /** A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c */
   ObjectID: string;
   /** Integers that will have a value greater than 0. */
@@ -146,7 +148,7 @@ export type CompanyBasicInfoInput = {
 /** Input to create a Company (when signing up a recruiter) */
 export type CompanySignUpInput = {
   name: Scalars['String'];
-  size: Scalars['PositiveInt'];
+  size: Scalars['NonNegativeInt'];
 };
 
 
@@ -665,6 +667,7 @@ export type MutationCreateSkillsArgs = {
 export type MutationDeleteSkillArgs = {
   id: Scalars['ID'];
 };
+
 
 /** A notification sent on the platform */
 export type Notification = {

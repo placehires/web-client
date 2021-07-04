@@ -20,7 +20,7 @@ const mutationLink = new ApolloLink((operation, forward) => {
 });
 
 // Creating auth link that attaches token to requests
-const authLink = setContext(async (_) => {
+const authLink = setContext(async () => {
   const token = await getUserToken();
   return {
     headers: {
@@ -67,7 +67,11 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;
-      if (extensions) {
+      if (
+        extensions &&
+        extensions.code !== ErrorCode.BAD_USER_INPUT &&
+        extensions.code !== ErrorCode.GRAPHQL_VALIDATION_FAILED
+      ) {
         const { code, actionRequired } = extensions;
         if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
           if (code === ErrorCode.UNAUTHENTICATED) logout();

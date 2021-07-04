@@ -111,7 +111,7 @@ input CompanyBasicInfoInput {
 """Input to create a Company (when signing up a recruiter)"""
 input CompanySignUpInput {
   name: String!
-  size: PositiveInt!
+  size: NonNegativeInt!
 }
 
 """
@@ -449,6 +449,9 @@ type Mutation {
   """Delete a specific skill"""
   deleteSkill(id: ID!): Skill
 }
+
+"""Integers that will have a value of 0 or more."""
+scalar NonNegativeInt
 
 """A notification sent on the platform"""
 type Notification {

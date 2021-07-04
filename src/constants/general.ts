@@ -58,7 +58,8 @@ export const PRIVATE_HOME = "/app/dashboard";
 
 export const COMPANY_SIZE_OPTIONS = [
   {
-    value: ""
+    value: "",
+    label: ""
   },
   {
     value: 0,

@@ -126,9 +126,6 @@ export const useStyles = makeStyles((theme: Theme) => ({
     flex: 1,
     marginRight: theme.spacing(itemMarginRight)
   },
-  itemDescription: {
-    whiteSpace: "pre-line"
-  },
   url: {
     display: "block",
     marginTop: theme.spacing(1),

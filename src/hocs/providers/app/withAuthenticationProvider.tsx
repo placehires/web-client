@@ -1,9 +1,9 @@
 import { RouteComponentProps } from "@reach/router";
+import * as Sentry from "@sentry/gatsby";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser } from "../../../contexts/AuthUserContext";
 import { auth } from "../../../services/firebaseService";
-import * as Sentry from "@sentry/gatsby";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>
@@ -21,7 +21,7 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 email,
                 uid,
                 role: claims.role
-              })
+              });
               setAuthUser({
                 email,
                 uid,
@@ -32,10 +32,13 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
               });
             });
           } else {
-            Sentry.setUser(null)
+            Sentry.setUser(null);
             if (prev) navigate("/login", { replace: true });
             else
-              navigate("/login", { state: { redirectPath: props.location.pathname }, replace: true });
+              navigate("/login", {
+                state: { redirectPath: props.location.pathname },
+                replace: true
+              });
           }
           return prev;
         });

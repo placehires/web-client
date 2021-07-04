@@ -8,7 +8,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Formik } from "formik";
 import React from "react";
 import * as yup from "yup";
-import { useIndustriesQuery, useSignUpApplicantMutation } from "../../generated/graphqlHooks";
+import { useSignUpApplicantMutation } from "../../generated/graphqlHooks";
 import { ErrorCode, Industry } from "../../generated/graphqlTypes";
 import { login, logSignUp } from "../../services/authService";
 import { yupPassword } from "../../utils/validate";
@@ -18,8 +18,6 @@ import OAuthOptions from "./OAuthOptions";
 
 const ApplicantSignupForm = () => {
   const classes = useStyles();
-
-  const { data: industriesData, loading: loadingIndustries } = useIndustriesQuery();
   const [signUpApplicant, { loading }] = useSignUpApplicantMutation();
 
   return (
