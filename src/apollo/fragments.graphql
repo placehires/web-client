@@ -6,6 +6,7 @@ fragment ApplicantIntroFields on Applicant {
     avatarURL
     headline
     backgroundURL
+    industryId
 }
 
 fragment EducationFields on Education {
@@ -89,6 +90,7 @@ fragment RecruiterFields on Recruiter {
     summary
     headline
     companyId
+    industryId
 }
 
 fragment NotificationFields on Notification {

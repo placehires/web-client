@@ -20,7 +20,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
   const location = "Toronto, Ontario"; // TODO: LOCATION
-  console.log(info);
 
   return (
     <>

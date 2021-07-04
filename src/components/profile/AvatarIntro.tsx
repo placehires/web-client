@@ -1,3 +1,4 @@
+import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
@@ -7,6 +8,7 @@ import { Applicant } from "../../generated/graphqlTypes";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
+import { convertListToReadable } from "../../utils/utils";
 import JobPreferencesModal from "./applicant/JobPreferencesModal";
 
 type AvatarIntroProps = {
@@ -30,15 +32,13 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   location,
   headline
 }) => {
+  const { jobPreferences, industryId } = applicant || {};
   const classes = useStyles({ setAvatar, avatarURL });
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
   const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
-  const { data: positionsData, loading: loadingPositions } = useIndustryPositions(
-    applicant.industryId
-  );
-  const { jobPreferences } = applicant || {};
+  const { data: positionsData, loading: loadingPositions } = useIndustryPositions(industryId);
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
@@ -73,7 +73,18 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
                 <Typography variant="h6">
                   {jobPreferences.seeking ? "Currently seeking" : "Not currently seeking"}
                 </Typography>
-                <Typography>Software Engineer and Full Stack Developer roles </Typography>
+                {jobPreferences.seeking && (
+                  <Typography>
+                    {convertListToReadable(
+                      findSelectedOptions(
+                        jobPreferences.positionsIds,
+                        positionsData?.positions,
+                        "_id"
+                      ).map((pos) => pos.name)
+                    )}{" "}
+                    roles
+                  </Typography>
+                )}
               </Card>
               <JobPreferencesModal
                 defaultJobPreferences={jobPreferences}

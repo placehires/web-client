@@ -13,9 +13,9 @@ type Applicant {
   lastName: String!
   headline: String
   summary: String
+  industryId: ObjectID
   backgroundURL: String
   avatarURL: String
-  industryId: ObjectID
   resumeURL: String
   jobPreferences: JobPreferences
   experience: [Experience!]
@@ -50,8 +50,9 @@ input ApplicantCertificationInput {
 input ApplicantRecruiterIntroInput {
   headline: String
   summary: String
-  firstName: String!
-  lastName: String!
+  industryId: ObjectID
+  firstName: String
+  lastName: String
   backgroundFile: Upload
 }
 
@@ -585,6 +586,7 @@ type Recruiter {
   lastName: String!
   headline: String
   summary: String
+  industryId: ObjectID
   backgroundURL: String
   avatarURL: String
   companyId: ObjectID!

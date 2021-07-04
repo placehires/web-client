@@ -1,7 +1,6 @@
 import {
   catchAndDisplayFieldError,
   ExtendedButton,
-  FormikAutocomplete,
   FormikTextField
 } from "@matchii-dev/react-component-library";
 import Grid from "@material-ui/core/Grid";
@@ -14,6 +13,7 @@ import { ErrorCode, Industry } from "../../generated/graphqlTypes";
 import { login, logSignUp } from "../../services/authService";
 import { yupPassword } from "../../utils/validate";
 import EPForm from "../EPForm";
+import IndustryAutocomplete from "../input/IndustryAutocomplete";
 import OAuthOptions from "./OAuthOptions";
 
 const ApplicantSignupForm = () => {
@@ -68,14 +68,7 @@ const ApplicantSignupForm = () => {
             <FormikTextField required fullWidth name="lastName" autoComplete="family-name" />
           </Grid>
           <Grid item xs={12}>
-            <FormikAutocomplete
-              required
-              fullWidth
-              name="industry"
-              loading={loadingIndustries}
-              options={industriesData?.industries || []}
-              getOptionLabel={(industry) => industry.name}
-            />
+            <IndustryAutocomplete required />
           </Grid>
           <Grid item xs={12}>
             <FormikTextField

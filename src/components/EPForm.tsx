@@ -15,7 +15,7 @@ const EPForm: React.FC<EPFormProps> = (props) => {
     (password) => setFieldValue("password", password)
   );
 
-  return <form ref={formRef} onReset={handleReset} onSubmit={handleSubmit} {...props} />
+  return <form ref={formRef} onReset={handleReset} onSubmit={handleSubmit} {...props} />;
 };
 
 export default EPForm;
