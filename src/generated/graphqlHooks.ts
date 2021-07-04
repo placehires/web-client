@@ -427,32 +427,6 @@ export function useUpdateApplicantSkillsMutation(baseOptions?: Apollo.MutationHo
 export type UpdateApplicantSkillsMutationHookResult = ReturnType<typeof useUpdateApplicantSkillsMutation>;
 export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.UpdateApplicantSkillsMutation>;
 export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
-export type UpdateSeekingStatusMutationFn = Apollo.MutationFunction<Types.UpdateSeekingStatusMutation, Types.UpdateSeekingStatusMutationVariables>;
-
-/**
- * __useUpdateSeekingStatusMutation__
- *
- * To run a mutation, you first call `useUpdateSeekingStatusMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useUpdateSeekingStatusMutation` returns a tuple that includes:
- * - A mutate function that you can call at any time to execute the mutation
- * - An object with fields that represent the current status of the mutation's execution
- *
- * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
- *
- * @example
- * const [updateSeekingStatusMutation, { data, loading, error }] = useUpdateSeekingStatusMutation({
- *   variables: {
- *      seeking: // value for 'seeking'
- *   },
- * });
- */
-export function useUpdateSeekingStatusMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateSeekingStatusMutation, Types.UpdateSeekingStatusMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.UpdateSeekingStatusMutation, Types.UpdateSeekingStatusMutationVariables>(Operations.UpdateSeekingStatusDocument, options);
-      }
-export type UpdateSeekingStatusMutationHookResult = ReturnType<typeof useUpdateSeekingStatusMutation>;
-export type UpdateSeekingStatusMutationResult = Apollo.MutationResult<Types.UpdateSeekingStatusMutation>;
-export type UpdateSeekingStatusMutationOptions = Apollo.BaseMutationOptions<Types.UpdateSeekingStatusMutation, Types.UpdateSeekingStatusMutationVariables>;
 
 /**
  * __useApplicantApplicationsQuery__

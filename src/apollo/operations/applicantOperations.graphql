@@ -108,15 +108,6 @@ mutation UpdateApplicantSkills($skills: [ObjectID!]) {
     }
 }
 
-mutation UpdateSeekingStatus($seeking: Boolean!) {
-    updateSeekingStatus(seeking: $seeking) {
-        _id
-        jobPreferences {
-            seeking
-        }
-    }
-}
-
 #mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {
 #    updateApplicant(id: $id, projects: $projects) {
 #        _id
