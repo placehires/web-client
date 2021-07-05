@@ -3,7 +3,7 @@ import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
-import { alertAction, alertError } from "@matchii-dev/react-component-library";
+import { alertAction, alertError, inBrowser } from "@matchii-dev/react-component-library";
 import * as Sentry from "@sentry/gatsby";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
@@ -11,7 +11,6 @@ import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
-import { inBrowser } from "../utils/browserUtils";
 
 // Creating a mutation link that removes __typename from requests
 const mutationLink = new ApolloLink((operation, forward) => {

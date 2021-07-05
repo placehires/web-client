@@ -1,9 +1,9 @@
+import { inBrowser } from "@matchii-dev/react-component-library";
 import firebase from "firebase/app";
 import "firebase/auth";
 import "firebase/storage";
-import { inBrowser } from "../utils/browserUtils";
 
-// initializing firebase config here instead of using firebase plugin in gatsby-config
+// Initializing firebase config here instead of using firebase plugin in gatsby-config
 // so that firebase.auth() doesn't fail at build time
 
 const firebaseConfig = {
