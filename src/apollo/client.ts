@@ -1,15 +1,9 @@
-import {
-  ApolloClient,
-  ApolloLink,
-  InMemoryCache,
-  Observable,
-  Operation,
-  split
-} from "@apollo/client";
+import { ApolloClient, ApolloLink, InMemoryCache, split } from "@apollo/client";
+import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
-import { alertAction, alertError } from "@matchii-dev/react-component-library";
+import { alertAction, alertError, inBrowser } from "@matchii-dev/react-component-library";
 import * as Sentry from "@sentry/gatsby";
 import { createUploadLink } from "apollo-upload-client";
 import fetch from "isomorphic-fetch";
@@ -17,47 +11,29 @@ import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
-import { inBrowser } from "../utils/browserUtils";
 
-// Setting token in the header on each request
-const request = async (operation: Operation) => {
+// Creating a mutation link that removes __typename from requests
+const mutationLink = new ApolloLink((operation, forward) => {
+  operation.variables = omitDeep(operation.variables, "__typename");
+  return forward(operation);
+});
+
+// Creating auth link that attaches token to requests
+const authLink = setContext(async () => {
   const token = await getUserToken();
-  operation.setContext({
+  return {
     headers: {
       authorization: token ? `Bearer ${token}` : ""
     }
-  });
-  // Omitting __typename that is used by apollo for caching when sending requests
-  operation.variables = omitDeep(operation.variables, "__typename");
-};
-
-// Creating a request link - attaching token and removing __typename from requests
-const requestLink = new ApolloLink(
-  (operation, forward) =>
-    new Observable((observer) => {
-      let handle: ZenObservable.Subscription;
-      Promise.resolve(operation)
-        .then((op) => request(op))
-        .then(() => {
-          handle = forward(operation).subscribe({
-            next: observer.next.bind(observer),
-            error: observer.error.bind(observer),
-            complete: observer.complete.bind(observer)
-          });
-        })
-        .catch(observer.error.bind(observer));
-      return () => {
-        if (handle) handle.unsubscribe();
-      };
-    })
-);
+  };
+});
 
 // Creating http link for queries and mutations, with file uploads
 const httpLinkWithUpload = createUploadLink({
   uri: `${process.env.GATSBY_BACKEND_URL}graphql`,
   credentials: "include",
   fetch
-}) as any; // TODO: update @types/apollo-upload-client when it comes out;
+});
 
 // Creating websocket client and link for subscriptions
 const wsClient =
@@ -90,7 +66,11 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;
-      if (extensions) {
+      if (
+        extensions &&
+        extensions.code !== ErrorCode.BAD_USER_INPUT &&
+        extensions.code !== ErrorCode.GRAPHQL_VALIDATION_FAILED
+      ) {
         const { code, actionRequired } = extensions;
         if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
           if (code === ErrorCode.UNAUTHENTICATED) logout();
@@ -118,7 +98,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
 
 // Creating apollo client
 const client = new ApolloClient({
-  link: ApolloLink.from([errorLink, requestLink, operationBasedLink]),
+  link: ApolloLink.from([errorLink, mutationLink, authLink, operationBasedLink]),
   cache: new InMemoryCache()
 });
 

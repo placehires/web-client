@@ -1,25 +1,24 @@
-import { Theme, Typography } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
 
-interface GeneralUserInfoProps extends AuthInjectedProps {
-  info: (Applicant | Recruiter) & Pick<Applicant, "seeking">;
+interface GeneralUserInfoProps {
+  info: Applicant | Recruiter;
   isCurrentUser?: boolean;
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, info }) => {
-  const { firstName, lastName, summary, avatarURL, seeking, headline } = info;
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }) => {
+  const { firstName, lastName, summary, avatarURL, headline } = info;
   const classes = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
-  const location = "Toronto, Ontario"; // mock data
+  const location = "Toronto, Ontario"; // TODO: LOCATION
 
   return (
     <>
@@ -27,10 +26,10 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
         <AvatarIntro
           avatarURL={avatarURL}
           setEditModal={isCurrentUser && setOpenIntro}
-          seeking={seeking}
           title={`${firstName} ${lastName}`}
           location={location}
           headline={headline}
+          applicant={"jobPreferences" in info && info}
         />
       </BoxLayout>
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
@@ -49,10 +48,10 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ user, isCurrentUser, 
   );
 };
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles(() => ({
   summary: {
     whiteSpace: "pre-line"
   }
 }));
 
-export default withAuthentication(GeneralUserInfo);
+export default GeneralUserInfo;

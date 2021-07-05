@@ -5,17 +5,17 @@ import {
   updateCacheAfterAdd,
   updateCacheAfterRemove
 } from "@matchii-dev/react-component-library";
-import React, { useEffect } from "react";
+import React from "react";
 import {
   useAddApplicantExperienceMutation,
   useApplicantQuery,
   useAutocompleteCompaniesQuery,
   useDeleteApplicantExperienceMutation,
-  usePositionsLazyQuery,
   useUpdateApplicantExperienceMutation
 } from "../../../generated/graphqlHooks";
 import { ApplicantDocument, EmploymentType, Experience } from "../../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../../hocs/withAuthentication";
+import { useIndustryPositions } from "../../../hooks/positionHooks";
 import ExperiencesForm from "./ExperiencesForm";
 
 interface ExperiencesModalProps extends AuthInjectedProps {
@@ -36,17 +36,13 @@ const ExperiencesModal: React.FC<ExperiencesModalProps> = ({
     variables: { id: user.uid }
   });
   const { data: companiesData } = useAutocompleteCompaniesQuery();
-  const [loadPositions, { data: positionsData, loading }] = usePositionsLazyQuery();
   const [addExperience] = useAddApplicantExperienceMutation();
   const [updateExperience] = useUpdateApplicantExperienceMutation();
   const [deleteExperience] = useDeleteApplicantExperienceMutation();
 
-  useEffect(() => {
-    if (applicantData && loadPositions)
-      loadPositions({
-        variables: { industry: applicantData.applicant.industryId }
-      });
-  }, [applicantData, loadPositions]);
+  const { data: positionsData, loading } = useIndustryPositions(
+    applicantData?.applicant.industryId
+  );
 
   return (
     <FormikDialog

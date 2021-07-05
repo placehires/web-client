@@ -28,16 +28,26 @@ mutation UpdateApplicantIntro(
     }
 }
 
+mutation UpdateApplicantJobPreferences($jobPreferences: JobPreferencesInput!) {
+    updateApplicantJobPreferences(jobPreferences: $jobPreferences) {
+        _id
+        jobPreferences {
+            ...JobPreferencesFields
+        }
+    }
+}
+
 mutation UpdateApplicantResume($resumeFile: Upload!) {
     updateApplicant(resumeFile: $resumeFile) {
         _id
         resumeURL
     }
 }
-mutation UpdateApplicantSkills($skills: [ObjectID!]) {
-    updateApplicant(skills: $skills) {
-        _id
-        skills
+
+# Experience operations
+mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
+    addApplicantExperience(experienceFields: $experienceFields) {
+        ...ExperienceFields
     }
 }
 
@@ -53,6 +63,7 @@ mutation DeleteApplicantExperience($id: ID!) {
     }
 }
 
+# Education operations
 mutation AddApplicantEducation($educationFields: EducationInput!) {
     addApplicantEducation(educationFields: $educationFields) {
         ...EducationFields
@@ -71,16 +82,29 @@ mutation DeleteApplicantEducation($id: ID!) {
     }
 }
 
-mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
-    addApplicantExperience(experienceFields: $experienceFields) {
-        ...ExperienceFields
+# Certification operations
+mutation AddApplicantCertification($_id: ObjectID!, $certificationFields: ApplicantCertificationInput!) {
+    addApplicantCertification(_id: $_id, certificationFields: $certificationFields) {
+        ...ApplicantCertificationFields
     }
 }
 
-mutation UpdateSeekingStatus($seeking: Boolean!) {
-    updateSeekingStatus(seeking: $seeking) {
+mutation UpdateApplicantCertification($id: ID!, $certificationFields: ApplicantCertificationInput!) {
+    updateApplicantCertification(id: $id, certificationFields: $certificationFields) {
+        ...ApplicantCertificationFields
+    }
+}
+
+mutation DeleteApplicantCertification($id: ID!) {
+    deleteApplicantCertification(id: $id) {
+        ...ApplicantCertificationFields
+    }
+}
+
+mutation UpdateApplicantSkills($skills: [ObjectID!]) {
+    updateApplicant(skills: $skills) {
         _id
-        seeking
+        skills
     }
 }
 

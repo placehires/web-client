@@ -1,123 +1,105 @@
-import { ExtendedButton, isApolloErrorWithOneOfCodes } from "@matchii-dev/react-component-library";
+import {
+  catchAndDisplayFieldError,
+  ExtendedButton,
+  FormikTextField
+} from "@matchii-dev/react-component-library";
 import Grid from "@material-ui/core/Grid";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import TextField from "@material-ui/core/TextField";
-import React, { useState } from "react";
+import { Formik } from "formik";
+import React from "react";
+import * as yup from "yup";
 import { useSignUpApplicantMutation } from "../../generated/graphqlHooks";
-import { ErrorCode } from "../../generated/graphqlTypes";
-import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
+import { ErrorCode, Industry } from "../../generated/graphqlTypes";
 import { login, logSignUp } from "../../services/authService";
-import { isValidEmail, isValidPassword } from "../../utils/validate";
-import EmailPasswordForm from "./EmailPasswordForm";
+import { yupPassword } from "../../utils/validate";
+import EPForm from "../EPForm";
+import IndustryAutocomplete from "../input/IndustryAutocomplete";
 import OAuthOptions from "./OAuthOptions";
 
 const ApplicantSignupForm = () => {
   const classes = useStyles();
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [errorEmail, setErrorEmail] = useState(false);
-  const [errorPassword, setErrorPassword] = useState(false);
-  const [errorEmailText, setErrorEmailText] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
+  const [signUpApplicant, { loading }] = useSignUpApplicantMutation();
 
-  const [signUpApplicant] = useSignUpApplicantMutation();
-
-  const validateInput = () => {
-    let result = true;
-    if (!isValidEmail(email)) {
-      setErrorEmailText(null);
-      setErrorEmail(true);
-      result = false;
-    } else setErrorEmail(false);
-    if (!isValidPassword(password)) {
-      setErrorPassword(true);
-      result = false;
-    } else setErrorPassword(false);
-    return result;
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      if (validateInput()) {
-        await signUpApplicant({
+  return (
+    <Formik
+      initialValues={{
+        firstName: "",
+        lastName: "",
+        industry: null as Industry,
+        email: "",
+        password: ""
+      }}
+      validationSchema={yup.object().shape({
+        email: yup.string().email("Please provide a valid email"),
+        password: yupPassword
+      })}
+      onSubmit={async ({ email, password, firstName, lastName, industry }, formikHelpers) => {
+        const signUpPromise = signUpApplicant({
           variables: {
             signUpInput: {
-              email,
-              password,
               firstName,
-              lastName
+              lastName,
+              industry: industry._id,
+              email,
+              password
             }
           }
         });
+        await catchAndDisplayFieldError(signUpPromise, formikHelpers, "email", ErrorCode.CONFLICT);
         logSignUp();
         await login(email, password);
-      }
-    } catch (err) {
-      if (isApolloErrorWithOneOfCodes(err, ErrorCode.CONFLICT)) {
-        setErrorEmailText("Email is already in use by another account");
-        setErrorEmail(true);
-      }
-    }
-    setLoading(false);
-  };
-
-  return (
-    <form ref={formRef} className={classes.form} onSubmit={handleSubmit}>
-      <OAuthOptions />
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            autoComplete="given-name"
-            name="firstName"
-            variant="outlined"
-            required
-            fullWidth
-            label="First Name"
-            autoFocus
-          />
+      }}
+    >
+      <EPForm className={classes.form}>
+        <OAuthOptions />
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField
+              autoComplete="given-name"
+              name="firstName"
+              required
+              fullWidth
+              autoFocus
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField required fullWidth name="lastName" autoComplete="family-name" />
+          </Grid>
+          <Grid item xs={12}>
+            <IndustryAutocomplete required />
+          </Grid>
+          <Grid item xs={12}>
+            <FormikTextField
+              required
+              fullWidth
+              label="Email Address"
+              name="email"
+              autoComplete="email"
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <FormikTextField
+              required
+              fullWidth
+              name="password"
+              type="password"
+              autoComplete="new-password"
+            />
+          </Grid>
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            variant="outlined"
-            required
-            fullWidth
-            label="Last Name"
-            name="lastName"
-            autoComplete="family-name"
-          />
-        </Grid>
-        <EmailPasswordForm
-          newPassword
-          email={email}
-          password={password}
-          setEmail={setEmail}
-          setPassword={setPassword}
-          errorEmail={errorEmail}
-          errorPassword={errorPassword}
-          errorEmailText={errorEmailText}
-        />
-      </Grid>
-      <ExtendedButton
-        loaderSize={25}
-        type="submit"
-        fullWidth
-        variant="contained"
-        color="primary"
-        className={classes.submit}
-        loading={loading}
-      >
-        Sign Up
-      </ExtendedButton>
-    </form>
+        <ExtendedButton
+          loaderSize={25}
+          type="submit"
+          fullWidth
+          variant="contained"
+          color="primary"
+          className={classes.submit}
+          loading={loading}
+        >
+          Sign Up
+        </ExtendedButton>
+      </EPForm>
+    </Formik>
   );
 };
 

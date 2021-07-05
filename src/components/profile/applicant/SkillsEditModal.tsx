@@ -4,8 +4,8 @@ import { makeStyles } from "@material-ui/core/styles";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
-import { Skill } from "../generated/graphqlTypes";
-import ReorderableList from "./animations/ReorderableList";
+import { Skill } from "../../../generated/graphqlTypes";
+import ReorderableList from "../../animations/ReorderableList";
 
 type SkillsEditModalProps = {
   defaultSkills: Skill[];

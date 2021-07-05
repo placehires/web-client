@@ -1,4 +1,6 @@
 // https://stackoverflow.com/questions/46155/how-to-validate-an-email-address-in-javascript
+import * as yup from "yup";
+
 export const isValidEmail = (email: string) => {
   const re =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -23,7 +25,7 @@ export const isValidPassword = (password: string) => {
   return password.length >= 6;
 };
 
-// returns the link if it is a valid url, else return false
+// Returns the link if it is a valid url, else return false
 export const validatedLink = (link: string) => {
   return isValidURL(link) ? link : undefined;
 };
@@ -31,3 +33,6 @@ export const validatedLink = (link: string) => {
 export const isFile = (value: any) =>
   (typeof File !== "undefined" && value instanceof File) ||
   (typeof Blob !== "undefined" && value instanceof Blob);
+
+// Yup schema objects below:
+export const yupPassword = yup.string().min(6, "Please use at least 6 characters");

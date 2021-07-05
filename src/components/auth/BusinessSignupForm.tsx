@@ -1,162 +1,128 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
-import { Box, Checkbox, Grid, TextField, Typography } from "@material-ui/core";
+import {
+  catchAndDisplayFieldError,
+  ExtendedButton,
+  FormikTextField
+} from "@matchii-dev/react-component-library";
+import { Box, Checkbox, Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import React, { useState } from "react";
-import { COMPANY_SIZE_OPTIONS, StatusCode } from "../../constants/general";
+import { Formik } from "formik";
+import React from "react";
+import * as yup from "yup";
+import { COMPANY_SIZE_OPTIONS } from "../../constants/general";
 import { useSignUpRecruiterMutation } from "../../generated/graphqlHooks";
-import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
+import { ErrorCode, Industry } from "../../generated/graphqlTypes";
 import { login, logSignUp } from "../../services/authService";
-import { isValidEmail, isValidPassword } from "../../utils/validate";
-import EmailPasswordForm from "./EmailPasswordForm";
+import { yupPassword } from "../../utils/validate";
+import EPForm from "../EPForm";
+import IndustryAutocomplete from "../input/IndustryAutocomplete";
 
 const BusinessSignupForm = () => {
   const classes = useStyles();
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [companySize, setCompanySize] = useState<string | number>("");
-  const [errorEmail, setErrorEmail] = useState(false);
-  const [errorPassword, setErrorPassword] = useState(false);
-  const [errorEmailText, setErrorEmailText] = useState(null);
-  const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
-  const [loading, setLoading] = useState(false);
 
-  const [signUpRecruiter] = useSignUpRecruiterMutation();
+  const [signUpRecruiter, { loading }] = useSignUpRecruiterMutation();
 
-  const validateInput = () => {
-    let result = true;
-    if (!isValidEmail(email)) {
-      setErrorEmailText(null);
-      setErrorEmail(true);
-      result = false;
-    } else setErrorEmail(false);
-    if (!isValidPassword(password)) {
-      setErrorPassword(true);
-      result = false;
-    } else setErrorPassword(false);
-    return result;
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      if (validateInput()) {
-        await signUpRecruiter({
+  return (
+    <Formik
+      initialValues={{
+        firstName: "",
+        lastName: "",
+        industry: null as Industry,
+        email: "",
+        password: "",
+        companyName: "",
+        companySize: "" as unknown as number
+      }}
+      validationSchema={yup.object().shape({
+        email: yup.string().email("Please provide a valid email"),
+        password: yupPassword
+      })}
+      onSubmit={async (
+        { email, password, firstName, lastName, industry, companyName, companySize },
+        formikHelpers
+      ) => {
+        const signUpPromise = signUpRecruiter({
           variables: {
             userInput: {
               email,
               password,
               firstName,
-              lastName
+              lastName,
+              industry: industry._id
             },
             companyInput: {
               name: companyName,
-              size: companySize as number
+              size: companySize
             }
           }
         });
+        await catchAndDisplayFieldError(signUpPromise, formikHelpers, "email", ErrorCode.CONFLICT);
         logSignUp();
         await login(email, password);
-      }
-    } catch ({ response }) {
-      if (response?.status == StatusCode.CONFLICT) {
-        setErrorEmailText("Email is already in use by another account");
-        setErrorEmail(true);
-      }
-    }
-    setLoading(false);
-  };
-
-  return (
-    <form ref={formRef} className={classes.form} onSubmit={handleSubmit}>
-      <Grid container spacing={2}>
-        <EmailPasswordForm
-          newPassword
-          business
-          email={email}
-          password={password}
-          setEmail={setEmail}
-          setPassword={setPassword}
-          errorEmail={errorEmail}
-          errorPassword={errorPassword}
-          errorEmailText={errorEmailText}
-        />
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            autoComplete="given-name"
-            name="firstName"
-            variant="outlined"
-            required
-            fullWidth
-            label="First Name"
-          />
+      }}
+    >
+      <EPForm className={classes.form}>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            <FormikTextField
+              required
+              autoFocus
+              fullWidth
+              label="Business Email Address"
+              name="email"
+              autoComplete="email"
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <FormikTextField
+              required
+              fullWidth
+              name="password"
+              type="password"
+              autoComplete="new-password"
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField autoComplete="given-name" name="firstName" required fullWidth />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField required fullWidth name="lastName" autoComplete="family-name" />
+          </Grid>
+          <Grid item xs={12}>
+            <IndustryAutocomplete required />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField name="companyName" required fullWidth />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField
+              required
+              fullWidth
+              name="companySize"
+              select
+              SelectProps={{
+                options: COMPANY_SIZE_OPTIONS
+              }}
+            />
+          </Grid>
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            variant="outlined"
-            required
-            fullWidth
-            label="Last Name"
-            name="lastName"
-            autoComplete="family-name"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={companyName}
-            onChange={(e) => setCompanyName(e.target.value)}
-            name="companyName"
-            variant="outlined"
-            required
-            fullWidth
-            label="Company Name"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={companySize}
-            onChange={(e) => setCompanySize(e.target.value)}
-            select
-            required
-            fullWidth
-            name="companySize"
-            label="Company Size"
-            SelectProps={{
-              native: true
-            }}
-            variant="outlined"
-          >
-            {COMPANY_SIZE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </TextField>
-        </Grid>
-      </Grid>
-      <ExtendedButton
-        loaderSize={25}
-        type="submit"
-        fullWidth
-        variant="contained"
-        color="primary"
-        className={classes.submit}
-        loading={loading}
-      >
-        Sign Up
-      </ExtendedButton>
-      <Box display="flex" alignItems="center">
-        <Checkbox />
-        <Typography>&nbsp;I agree with terms and conditions.</Typography>
-      </Box>
-    </form>
+        <ExtendedButton
+          loaderSize={25}
+          type="submit"
+          fullWidth
+          variant="contained"
+          color="primary"
+          className={classes.submit}
+          loading={loading}
+        >
+          Sign Up
+        </ExtendedButton>
+        {/* TODO */}
+        <Box display="flex" alignItems="center">
+          <Checkbox />
+          <Typography>&nbsp;I agree with terms and conditions.</Typography>
+        </Box>
+      </EPForm>
+    </Formik>
   );
 };
 

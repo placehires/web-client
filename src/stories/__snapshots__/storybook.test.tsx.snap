@@ -671,9 +671,69 @@ exports[`Storyshots Components/BoxLayout Box 1`] = `
   className="MuiContainer-root makeStyles-container-1 MuiContainer-maxWidthMd"
 >
   <div
-    className="MuiPaper-root makeStyles-paper-2 makeStyles-paper-3 undefined MuiPaper-outlined MuiPaper-rounded"
+    className="MuiPaper-root makeStyles-paper-2 makeStyles-paper-5 undefined MuiPaper-outlined MuiPaper-rounded"
   >
     Hello there
+  </div>
+</div>
+`;
+
+exports[`Storyshots Components/BoxLayout With Expandable Area 1`] = `
+<div
+  className="MuiContainer-root makeStyles-container-7 MuiContainer-maxWidthMd"
+>
+  <div
+    className="MuiPaper-root makeStyles-paper-8 makeStyles-paper-11 undefined MuiPaper-outlined MuiPaper-rounded"
+  >
+    <div>
+      I'm always visible ;)
+    </div>
+    <div
+      className="makeStyles-moreWrapper-9 makeStyles-moreWrapper-12"
+    >
+      <button
+        className="MuiButtonBase-root MuiButton-root MuiButton-text makeStyles-moreButton-10"
+        disabled={false}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onDragLeave={[Function]}
+        onFocus={[Function]}
+        onKeyDown={[Function]}
+        onKeyUp={[Function]}
+        onMouseDown={[Function]}
+        onMouseLeave={[Function]}
+        onMouseUp={[Function]}
+        onTouchEnd={[Function]}
+        onTouchMove={[Function]}
+        onTouchStart={[Function]}
+        tabIndex={0}
+        type="button"
+      >
+        <span
+          className="MuiButton-label"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-colorInherit"
+          >
+            Show more
+          </p>
+          <span
+            className="MuiButton-endIcon MuiButton-iconSizeMedium"
+          >
+            <svg
+              aria-hidden={true}
+              className="MuiSvgIcon-root MuiSvgIcon-fontSizeLarge"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"
+              />
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
   </div>
 </div>
 `;
@@ -681,16 +741,16 @@ exports[`Storyshots Components/BoxLayout Box 1`] = `
 exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And Radius 1`] = `
 <div
   borderRadius={10}
-  className="MuiLinearProgress-root BorderLinearProgress-root-4 BorderLinearProgress-root-6 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
+  className="MuiLinearProgress-root BorderLinearProgress-root-13 BorderLinearProgress-root-15 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
   height={20}
   role="progressbar"
 >
   <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-5 BorderLinearProgress-bar-7 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
+    className="MuiLinearProgress-bar BorderLinearProgress-bar-14 BorderLinearProgress-bar-16 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
     style={Object {}}
   />
   <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-5 BorderLinearProgress-bar-7 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
+    className="MuiLinearProgress-bar BorderLinearProgress-bar-14 BorderLinearProgress-bar-16 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
     style={Object {}}
   />
 </div>
@@ -698,11 +758,11 @@ exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And R
 
 exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And Default Background Color 1`] = `
 <div
-  className="makeStyles-wrapper-8"
+  className="makeStyles-wrapper-17"
 >
   <div
     aria-valuenow={40}
-    className="MuiCircularProgress-root makeStyles-progress-9 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
+    className="MuiCircularProgress-root makeStyles-progress-18 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -733,7 +793,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
     </svg>
   </div>
   <div
-    className="makeStyles-label-10"
+    className="makeStyles-label-19"
   >
     <div
       className="MuiTypography-root MuiTypography-h6"
@@ -743,7 +803,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
   </div>
   <div
     aria-valuenow={100}
-    className="MuiCircularProgress-root makeStyles-backgroundCircle-11 makeStyles-backgroundCircle-12 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
+    className="MuiCircularProgress-root makeStyles-backgroundCircle-20 makeStyles-backgroundCircle-21 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -778,26 +838,26 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
 <div
-  className="makeStyles-wrapper-13 makeStyles-wrapper-16"
+  className="makeStyles-wrapper-22 makeStyles-wrapper-25"
 >
   <div
     className="MuiGrid-root MuiGrid-container"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-14 makeStyles-leftInfoSide-17 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-leftInfoSide-23 makeStyles-leftInfoSide-26 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-19 makeStyles-wrapper-22"
+        className="makeStyles-wrapper-28 makeStyles-wrapper-31"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-24 makeStyles-header-25 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-33 makeStyles-header-34 MuiTypography-h3"
           >
             I'm on the left
           </h2>
         </div>
         <div
-          className="makeStyles-body-20 makeStyles-body-23"
+          className="makeStyles-body-29 makeStyles-body-32"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -816,20 +876,20 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
       </p>
     </div>
     <div
-      className="MuiGrid-root makeStyles-rightInfoSide-15 makeStyles-rightInfoSide-18 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-rightInfoSide-24 makeStyles-rightInfoSide-27 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-19 makeStyles-wrapper-26"
+        className="makeStyles-wrapper-28 makeStyles-wrapper-35"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-24 makeStyles-header-28 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-33 makeStyles-header-37 MuiTypography-h3"
           >
             I'm on the left
           </h2>
         </div>
         <div
-          className="makeStyles-body-20 makeStyles-body-27"
+          className="makeStyles-body-29 makeStyles-body-36"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -846,26 +906,26 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = `
 <div
-  className="makeStyles-wrapper-29 makeStyles-wrapper-32"
+  className="makeStyles-wrapper-38 makeStyles-wrapper-41"
 >
   <div
     className="MuiGrid-root MuiGrid-container"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-30 makeStyles-leftInfoSide-33 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-leftInfoSide-39 makeStyles-leftInfoSide-42 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-35 makeStyles-wrapper-38"
+        className="makeStyles-wrapper-44 makeStyles-wrapper-47"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-40 makeStyles-header-41 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-49 makeStyles-header-50 MuiTypography-h3"
           >
             I'm in the middle
           </h2>
         </div>
         <div
-          className="makeStyles-body-36 makeStyles-body-39"
+          className="makeStyles-body-45 makeStyles-body-48"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -883,20 +943,20 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = 
       </p>
     </div>
     <div
-      className="MuiGrid-root makeStyles-rightInfoSide-31 makeStyles-rightInfoSide-34 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-rightInfoSide-40 makeStyles-rightInfoSide-43 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-35 makeStyles-wrapper-42"
+        className="makeStyles-wrapper-44 makeStyles-wrapper-51"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-40 makeStyles-header-44 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-49 makeStyles-header-53 MuiTypography-h3"
           >
             I'm in the middle
           </h2>
         </div>
         <div
-          className="makeStyles-body-36 makeStyles-body-43"
+          className="makeStyles-body-45 makeStyles-body-52"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -913,7 +973,7 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = 
 exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
 <div>
   <h2
-    className="MuiTypography-root makeStyles-header-47 makeStyles-header-48 MuiTypography-h3 MuiTypography-alignCenter"
+    className="MuiTypography-root makeStyles-header-56 makeStyles-header-57 MuiTypography-h3 MuiTypography-alignCenter"
   >
     I'm in the middle
   </h2>
@@ -923,7 +983,7 @@ exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
 exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
 <div>
   <h2
-    className="MuiTypography-root makeStyles-header-45 makeStyles-header-46 MuiTypography-h3"
+    className="MuiTypography-root makeStyles-header-54 makeStyles-header-55 MuiTypography-h3"
   >
     I'm on the left
   </h2>
@@ -932,17 +992,17 @@ exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
 
 exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
 <div
-  className="makeStyles-wrapper-56 makeStyles-wrapper-59"
+  className="makeStyles-wrapper-65 makeStyles-wrapper-68"
 >
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-61 makeStyles-header-62 MuiTypography-h3"
+      className="MuiTypography-root makeStyles-header-70 makeStyles-header-71 MuiTypography-h3"
     >
       I can have any children components
     </h2>
   </div>
   <div
-    className="makeStyles-body-57 makeStyles-body-60"
+    className="makeStyles-body-66 makeStyles-body-69"
   >
     <h1
       className="MuiTypography-root MuiTypography-h1"
@@ -955,20 +1015,20 @@ exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
 
 exports[`Storyshots Public Components/InfoSection With Background 1`] = `
 <div
-  className="makeStyles-wrapper-63 makeStyles-wrapper-66"
+  className="makeStyles-wrapper-72 makeStyles-wrapper-75"
 >
   <div
     className="MuiContainer-root MuiContainer-maxWidthLg"
   >
     <div>
       <h2
-        className="MuiTypography-root makeStyles-header-68 makeStyles-header-69 MuiTypography-h3"
+        className="MuiTypography-root makeStyles-header-77 makeStyles-header-78 MuiTypography-h3"
       >
         With background
       </h2>
     </div>
     <div
-      className="makeStyles-body-64 makeStyles-body-67"
+      className="makeStyles-body-73 makeStyles-body-76"
     >
       <p
         className="MuiTypography-root MuiTypography-body1"
@@ -982,17 +1042,17 @@ exports[`Storyshots Public Components/InfoSection With Background 1`] = `
 
 exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
 <div
-  className="makeStyles-wrapper-49 makeStyles-wrapper-52"
+  className="makeStyles-wrapper-58 makeStyles-wrapper-61"
 >
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-54 makeStyles-header-55 MuiTypography-h3"
+      className="MuiTypography-root makeStyles-header-63 makeStyles-header-64 MuiTypography-h3"
     >
       I have text
     </h2>
   </div>
   <div
-    className="makeStyles-body-50 makeStyles-body-53"
+    className="makeStyles-body-59 makeStyles-body-62"
   >
     <p
       className="MuiTypography-root MuiTypography-body1"
@@ -1006,18 +1066,18 @@ exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
 <div
-  className="makeStyles-wrapper-70 makeStyles-wrapper-75"
+  className="makeStyles-wrapper-79 makeStyles-wrapper-84"
 >
   <div
-    className="makeStyles-step-71 makeStyles-step-81"
+    className="makeStyles-step-80 makeStyles-step-90"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-72 makeStyles-labelNumber-82 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-91 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-74 makeStyles-labelInfo-84"
+      className="makeStyles-labelInfo-83 makeStyles-labelInfo-93"
     >
       <SvgrURL />
       <h4
@@ -1033,15 +1093,15 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
     </div>
   </div>
   <div
-    className="makeStyles-step-71 makeStyles-step-86"
+    className="makeStyles-step-80 makeStyles-step-95"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-72 makeStyles-labelNumber-87 makeStyles-withConnector-73 makeStyles-withConnector-88 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-96 makeStyles-withConnector-82 makeStyles-withConnector-97 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-74 makeStyles-labelInfo-89"
+      className="makeStyles-labelInfo-83 makeStyles-labelInfo-98"
     >
       <SvgrURL />
       <h4
@@ -1057,15 +1117,15 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
     </div>
   </div>
   <div
-    className="makeStyles-step-71 makeStyles-step-91"
+    className="makeStyles-step-80 makeStyles-step-100"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-72 makeStyles-labelNumber-92 makeStyles-withConnector-73 makeStyles-withConnector-93 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-101 makeStyles-withConnector-82 makeStyles-withConnector-102 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-74 makeStyles-labelInfo-94"
+      className="makeStyles-labelInfo-83 makeStyles-labelInfo-103"
     >
       <SvgrURL />
       <h4
@@ -1085,46 +1145,46 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
 <div
-  className="makeStyles-wrapper-145 makeStyles-wrapper-150"
+  className="makeStyles-wrapper-154 makeStyles-wrapper-159"
 >
   <div
-    className="makeStyles-step-146 makeStyles-step-156"
+    className="makeStyles-step-155 makeStyles-step-165"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-147 makeStyles-labelNumber-157 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-166 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-149 makeStyles-labelInfo-159"
+      className="makeStyles-labelInfo-158 makeStyles-labelInfo-168"
     >
       I become vertical 
     </div>
   </div>
   <div
-    className="makeStyles-step-146 makeStyles-step-161"
+    className="makeStyles-step-155 makeStyles-step-170"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-147 makeStyles-labelNumber-162 makeStyles-withConnector-148 makeStyles-withConnector-163 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-171 makeStyles-withConnector-157 makeStyles-withConnector-172 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-149 makeStyles-labelInfo-164"
+      className="makeStyles-labelInfo-158 makeStyles-labelInfo-173"
     >
       when screen size
     </div>
   </div>
   <div
-    className="makeStyles-step-146 makeStyles-step-166"
+    className="makeStyles-step-155 makeStyles-step-175"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-147 makeStyles-labelNumber-167 makeStyles-withConnector-148 makeStyles-withConnector-168 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-176 makeStyles-withConnector-157 makeStyles-withConnector-177 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-149 makeStyles-labelInfo-169"
+      className="makeStyles-labelInfo-158 makeStyles-labelInfo-178"
     >
        is &lt; 'sm'
     </div>
@@ -1134,46 +1194,46 @@ exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
 <div
-  className="makeStyles-wrapper-95 makeStyles-wrapper-100"
+  className="makeStyles-wrapper-104 makeStyles-wrapper-109"
 >
   <div
-    className="makeStyles-step-96 makeStyles-step-106"
+    className="makeStyles-step-105 makeStyles-step-115"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-97 makeStyles-labelNumber-107 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-116 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-99 makeStyles-labelInfo-109"
+      className="makeStyles-labelInfo-108 makeStyles-labelInfo-118"
     >
       Step 1
     </div>
   </div>
   <div
-    className="makeStyles-step-96 makeStyles-step-111"
+    className="makeStyles-step-105 makeStyles-step-120"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-97 makeStyles-labelNumber-112 makeStyles-withConnector-98 makeStyles-withConnector-113 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-121 makeStyles-withConnector-107 makeStyles-withConnector-122 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-99 makeStyles-labelInfo-114"
+      className="makeStyles-labelInfo-108 makeStyles-labelInfo-123"
     >
       Step 2
     </div>
   </div>
   <div
-    className="makeStyles-step-96 makeStyles-step-116"
+    className="makeStyles-step-105 makeStyles-step-125"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-97 makeStyles-labelNumber-117 makeStyles-withConnector-98 makeStyles-withConnector-118 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-126 makeStyles-withConnector-107 makeStyles-withConnector-127 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-99 makeStyles-labelInfo-119"
+      className="makeStyles-labelInfo-108 makeStyles-labelInfo-128"
     >
       Step 3
     </div>
@@ -1183,46 +1243,46 @@ exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Vertical Full Width 1`] = `
 <div
-  className="makeStyles-wrapper-120 makeStyles-wrapper-125"
+  className="makeStyles-wrapper-129 makeStyles-wrapper-134"
 >
   <div
-    className="makeStyles-step-121 makeStyles-step-131"
+    className="makeStyles-step-130 makeStyles-step-140"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-122 makeStyles-labelNumber-132 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-141 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-124 makeStyles-labelInfo-134"
+      className="makeStyles-labelInfo-133 makeStyles-labelInfo-143"
     >
       Sooooo
     </div>
   </div>
   <div
-    className="makeStyles-step-121 makeStyles-step-136"
+    className="makeStyles-step-130 makeStyles-step-145"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-122 makeStyles-labelNumber-137 makeStyles-withConnector-123 makeStyles-withConnector-138 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-146 makeStyles-withConnector-132 makeStyles-withConnector-147 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-124 makeStyles-labelInfo-139"
+      className="makeStyles-labelInfo-133 makeStyles-labelInfo-148"
     >
       Muchhhh
     </div>
   </div>
   <div
-    className="makeStyles-step-121 makeStyles-step-141"
+    className="makeStyles-step-130 makeStyles-step-150"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-122 makeStyles-labelNumber-142 makeStyles-withConnector-123 makeStyles-withConnector-143 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-151 makeStyles-withConnector-132 makeStyles-withConnector-152 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-124 makeStyles-labelInfo-144"
+      className="makeStyles-labelInfo-133 makeStyles-labelInfo-153"
     >
       Spaceeee
     </div>

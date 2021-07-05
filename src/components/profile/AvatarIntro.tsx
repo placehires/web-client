@@ -1,16 +1,22 @@
+import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
+import { Applicant } from "../../generated/graphqlTypes";
+import { useModalState } from "../../hooks/dialogHooks";
+import { useIndustryPositions } from "../../hooks/positionHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
+import { convertListToReadable } from "../../utils/utils";
+import JobPreferencesModal from "./applicant/JobPreferencesModal";
 
 type AvatarIntroProps = {
   avatarURL: string;
   setAvatar?: (image: File) => void;
   variant?: "rounded" | "square"; // defaults to circle
   setEditModal?: (open: boolean) => void;
-  seeking?: boolean;
+  applicant?: Applicant;
   title?: string;
   location?: string;
   headline?: string;
@@ -21,15 +27,18 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   setAvatar,
   variant,
   setEditModal,
-  seeking,
+  applicant,
   title,
   location,
   headline
 }) => {
+  const { jobPreferences, industryId } = applicant || {};
   const classes = useStyles({ setAvatar, avatarURL });
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
+  const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
+  const { data: positionsData, loading: loadingPositions } = useIndustryPositions(industryId);
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
@@ -54,12 +63,38 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           <Typography gutterBottom className={classes.headline}>
             {headline || ""}
           </Typography>
-          <Card className={classes.jobPreferencesWrapper} variant="outlined">
-            <Typography variant="h6">
-              {seeking ? "Currently seeking" : "Not currently seeking"}
-            </Typography>
-            <Typography>Software Engineer and Full Stack Developer roles </Typography>
-          </Card>
+          {applicant && (
+            <>
+              <Card
+                className={classes.jobPreferencesWrapper}
+                variant="outlined"
+                onClick={openJobPref}
+              >
+                <Typography variant="h6">
+                  {jobPreferences.seeking ? "Currently seeking" : "Not currently seeking"}
+                </Typography>
+                {jobPreferences.seeking && (
+                  <Typography>
+                    {convertListToReadable(
+                      findSelectedOptions(
+                        jobPreferences.positionsIds,
+                        positionsData?.positions,
+                        "_id"
+                      ).map((pos) => pos.name)
+                    )}{" "}
+                    roles
+                  </Typography>
+                )}
+              </Card>
+              <JobPreferencesModal
+                defaultJobPreferences={jobPreferences}
+                open={jobPrefOpen}
+                onClose={closeJobPref}
+                positions={positionsData?.positions}
+                loadingPositions={loadingPositions}
+              />
+            </>
+          )}
         </div>
       )}
       {setEditModal && (
@@ -128,6 +163,7 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) =>
     width: 150
   },
   jobPreferencesWrapper: {
+    cursor: "pointer",
     padding: theme.spacing(2),
     backgroundColor: "#4A148B0A"
   }

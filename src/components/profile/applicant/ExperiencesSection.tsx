@@ -7,11 +7,13 @@ import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constant
 import { profileItemDivider } from "../../../constants/styles";
 import { Experience } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
-import { sortByStartEndDates } from "../../../utils/utils";
+import { sortByStartEndDates, splitArray } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
 import SectionWithHoverEdit from "../../SectionWithHoverEdit";
 import ExperiencesModal from "./ExperiencesModal";
+
+const visibleExpNum = 5;
 
 type ExperiencesSectionProps = {
   experiences: Experience[];
@@ -27,52 +29,65 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
     return sortByStartEndDates(experiences);
   }, [experiences]);
 
+  const [visibleExperiences, expandableExperiences] = splitArray(sortedExperiences, visibleExpNum);
+
+  const experienceNodes = (exps: Experience[]) =>
+    exps.map((experience, index) => (
+      <SectionWithHoverEdit
+        key={index}
+        onIconClick={() => {
+          setExperienceToUpdate(experience);
+          handleOpen();
+        }}
+      >
+        <div className={classes.item}>
+          <Avatar
+            className={classes.avatar}
+            variant="square"
+            src={getCompanyAvatarURL(experience.companyAvatarURL)}
+          />
+          <div className={classes.itemDetails}>
+            <Typography variant="h6">{experience.position}</Typography>
+            <Typography color="textSecondary">
+              {experience.companyName}
+              {experience.employmentType
+                ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
+                : ""}
+            </Typography>
+            <Typography color="textSecondary" gutterBottom>
+              {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
+              {experience.endDate ? format(new Date(experience.endDate), "MMM yyyy") : "Present"}
+            </Typography>
+            <Typography className={classes.itemDescription}>{experience.description}</Typography>
+          </div>
+        </div>
+        {index != exps.length - 1 ? (
+          <Divider variant="fullWidth" className={classes.divider} />
+        ) : null}
+      </SectionWithHoverEdit>
+    ));
+
   return (
     <>
-      <BoxLayout>
+      <BoxLayout
+        expandableArea={
+          !!expandableExperiences.length && (
+            <>
+              <Divider
+                variant="fullWidth"
+                className={`${classes.divider} ${classes.showMoreDivider}`}
+              />
+              {experienceNodes(expandableExperiences)}
+            </>
+          )
+        }
+      >
         <HeaderWithActions
           title="Experiences"
           actions={isCurrentUser && ["add"]}
           actionHandlers={[() => handleOpen()]}
         />
-        {sortedExperiences.map((experience, index) => (
-          <SectionWithHoverEdit
-            key={index}
-            onIconClick={() => {
-              setExperienceToUpdate(experience);
-              handleOpen();
-            }}
-          >
-            <div className={classes.item}>
-              <Avatar
-                className={classes.avatar}
-                variant="square"
-                src={getCompanyAvatarURL(experience.companyAvatarURL)}
-              />
-              <div className={classes.itemDetails}>
-                <Typography variant="h6">{experience.position}</Typography>
-                <Typography color="textSecondary">
-                  {experience.companyName}
-                  {experience.employmentType
-                    ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
-                    : ""}
-                </Typography>
-                <Typography color="textSecondary" gutterBottom>
-                  {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
-                  {experience.endDate
-                    ? format(new Date(experience.endDate), "MMM yyyy")
-                    : "Present"}
-                </Typography>
-                <Typography className={classes.itemDescription}>
-                  {experience.description}
-                </Typography>
-                {index != experiences.length - 1 ? (
-                  <Divider variant="fullWidth" className={classes.divider} />
-                ) : null}
-              </div>
-            </div>
-          </SectionWithHoverEdit>
-        ))}
+        {experienceNodes(visibleExperiences)}
       </BoxLayout>
       <ExperiencesModal
         open={open}
@@ -84,23 +99,30 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
   );
 };
 
+const avatarDim = 80;
+const avatarRightMargin = 2;
+
 export const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    width: 80,
-    height: 80
+    width: avatarDim,
+    height: avatarDim
   },
   item: {
     display: "flex"
   },
   itemDetails: {
     flex: 1,
-    margin: theme.spacing(0, 2)
+    margin: theme.spacing(0, avatarRightMargin)
   },
   itemDescription: {
     whiteSpace: "pre-line"
   },
   divider: {
-    ...profileItemDivider(theme)
+    ...profileItemDivider(theme),
+    marginLeft: `calc(${avatarDim}px + ${theme.spacing(avatarRightMargin)})`
+  },
+  showMoreDivider: {
+    marginRight: 48
   }
 }));
 
