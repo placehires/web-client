@@ -73,7 +73,7 @@ const CertificationsModal: React.FC<CertificationModalProps> = ({
           }
         ),
         validationSchema: yup.object().shape({
-          credentialURL: yup.string().url("Please provide a valid URL")
+          credentialURL: yup.string().url("Please provide a valid URL").nullable()
         }),
         onSaveSubmit: async (certificationForm) => {
           const { certification, ...certificationFields } = certificationForm;
