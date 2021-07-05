@@ -1,37 +1,26 @@
 import { ExtendedButton } from "@matchii-dev/react-component-library";
 import {
-  FormControl,
-  FormControlLabel,
   Grid,
-  Radio,
-  RadioGroup,
   Slider,
-  TextField,
   Typography,
   Step,
   Stepper,
   StepLabel,
-  Button, Avatar
+  useMediaQuery,
+  Button, StepContent
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
-import { navigate } from "gatsby";
 import { useCreateJobMutation, usePositionsQuery, useCertificationAllQuery, useSkillsQuery } from "../../generated/graphqlHooks";
-import { separateString } from "../../utils/utils";
-import { Certification, Skill } from "../../generated/graphqlTypes";
 import {
   FormikRichTextField,
   FormikAutocomplete,
   FormikTextField,
-  FormikDialog,
 } from "@matchii-dev/react-component-library";
 import BoxLayout from "../BoxLayout";
 import { Form, Formik } from "formik";
-
-
 import { selectOptionsToOptionNodes } from "../../utils/uiUtils";
-import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../constants/general";
-//import FormikTextField from "../input/formik/FormikTextField";
+import { EMPLOYMENT_TYPE_OPTIONS } from "../../constants/general";
 
 
 function getSteps(){
@@ -41,6 +30,7 @@ function getSteps(){
 const CreateJobForm = () => {
   const classes = useStyles();
   const [createJob, { loading }] = useCreateJobMutation();
+  const matches = useMediaQuery('(min-width:1000px)');
 
   const { data: positionData, loading: positionLoading } = usePositionsQuery();
   const { data: skillData, loading: skillLoading } = useSkillsQuery();
@@ -162,6 +152,36 @@ const CreateJobForm = () => {
     </div>
   }
 
+  const jobFormBody = () => {
+    return <div>
+      {activeStep === steps.length ? (
+        <div>
+          <Typography >
+            All steps completed - you're finished
+          </Typography>
+          <ExtendedButton variant="contained" color="primary" type="submit" loading={loading}>
+            Publish
+          </ExtendedButton>
+        </div>
+      ) : (
+        <div>
+          {getStepContent(activeStep)}
+          <div>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleNext}
+              className={classes.buttonArea}
+            >
+              {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+
+  }
+
   const jobTemplateForm = () => {
     return <div>
       <Grid container spacing={3}>
@@ -268,15 +288,6 @@ const CreateJobForm = () => {
       <Typography variant="subtitle2" align="center">
         Post a job so others can see it and apply through our matching system
       </Typography>
-      <Stepper activeStep={activeStep}>
-        {steps.map((label, index) => {
-          return (
-            <Step key={label}>
-              <StepLabel>{label}</StepLabel>
-            </Step>
-          );
-        })}
-      </Stepper>
       <Formik
         initialValues={{
           position: null,
@@ -292,6 +303,9 @@ const CreateJobForm = () => {
         }}
 
         onSubmit={ async (values) => {
+
+          console.log("true or false: " + matches);
+
           const {
             position,
             employmentType,
@@ -320,7 +334,6 @@ const CreateJobForm = () => {
             yearsOfExperience
           }
 
-          console.log(description);
 
 /*          const result = await createJob({
             variables: {
@@ -329,35 +342,29 @@ const CreateJobForm = () => {
           });*/
         }}
       >
-
         {({values, handleChange} ) => (
           <Form className={classes.form}>
-            <div>
-              {activeStep === steps.length ? (
-                <div>
-                  <Typography >
-                    All steps completed - you're finished
-                  </Typography>
-                  <ExtendedButton variant="contained" color="primary" type="submit" loading={loading}>
-                    Publish
-                  </ExtendedButton>
-                </div>
-              ) : (
-                <div>
-                  {getStepContent(activeStep)}
-                  <div>
-                    <Button
-                      variant="contained"
-                      color="primary"
-                      onClick={handleNext}
-                      className={classes.buttonArea}
-                    >
-                      {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
+            <Stepper activeStep={activeStep} orientation={matches ? ("horizontal") : ("vertical")}>
+              {steps.map((label, index) => {
+                return (
+                  <Step key={label}>
+                    <StepLabel>{label}</StepLabel>
+                    { (!matches) ?
+                      (
+                        <StepContent>
+                          {jobFormBody()}
+                        </StepContent>
+                      ) : null
+                    }
+                  </Step>
+                );
+              })}
+            </Stepper>
+            { (matches) ?
+              (
+                jobFormBody()
+              ) : null
+            }
           </Form>
         )}
       </Formik>
