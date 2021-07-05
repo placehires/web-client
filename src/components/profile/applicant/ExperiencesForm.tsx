@@ -1,8 +1,4 @@
-import {
-  FormikAutocomplete,
-  FormikTextField,
-  selectOptionsToOptionNodes
-} from "@matchii-dev/react-component-library";
+import { FormikAutocomplete, FormikTextField } from "@matchii-dev/react-component-library";
 import { Avatar, Checkbox, FormControlLabel, Grid } from "@material-ui/core";
 import { useField } from "formik";
 import React from "react";
@@ -34,9 +30,15 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPos
         />
       </Grid>
       <Grid item xs={12}>
-        <FormikTextField required select fullWidth name="employmentType">
-          {selectOptionsToOptionNodes(EMPLOYMENT_TYPE_OPTIONS)}
-        </FormikTextField>
+        <FormikTextField
+          required
+          select
+          fullWidth
+          name="employmentType"
+          SelectProps={{
+            options: EMPLOYMENT_TYPE_OPTIONS
+          }}
+        />
       </Grid>
       <Grid item xs={12}>
         <FormikAutocomplete

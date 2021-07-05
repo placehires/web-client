@@ -5,7 +5,7 @@ import {
 } from "@matchii-dev/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
-import { useSkillsQuery } from "../generated/graphqlHooks";
+import { useSkillsQuery } from "../../../generated/graphqlHooks";
 
 type SkillsAddModalProps = {
   existingSkills: string[];

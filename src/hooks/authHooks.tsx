@@ -51,7 +51,7 @@ export const useEmailPasswordAutofillRef = (
     };
     updateForm();
     setTimeout(() => updateForm(), 300);
-  }, [formRef, setEmail, setPassword]);
+  }, []); // eslint-disable-line
 
   return formRef;
 };

@@ -6,12 +6,10 @@ import { PRIVATE_HOME } from "../constants/general";
 
 type SiteTitleProps = {
   signedIn?: boolean;
-  purple?: boolean;
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false, purple = false }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
   const classes = useStyles();
-  if (signedIn) purple = false;
 
   return (
     <div className={classes.wrapper}>

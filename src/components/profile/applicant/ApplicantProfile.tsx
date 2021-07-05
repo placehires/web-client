@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { useUpdateApplicantSkillsMutation } from "../../../generated/graphqlHooks";
 import { Applicant } from "../../../generated/graphqlTypes";
-import SkillsSection from "../../SkillsSection";
 import CompleteProfile from "../CompleteProfile";
 import FileSection from "../FilesSection";
 import GeneralUserInfo from "../GeneralUserInfo";
+import CertificationsSection from "./CertificationsSection";
 import EducationSection from "./EducationSection";
 import ExperiencesSection from "./ExperiencesSection";
+import SkillsSection from "./SkillsSection";
 
 type ApplicantProfileProps = {
   uid: string;
@@ -19,9 +20,9 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   const isCurrentUser = user.uid == uid;
   const [completeProfile, setCompleteProfile] =
     useState(false); /* TODO: state for hiding complete profile based on needs */
-  const [updateSkills, { loading: loadingSkills }] = useUpdateApplicantSkillsMutation();
+  const [updateSkills] = useUpdateApplicantSkillsMutation();
 
-  const handleSkillUpdate = (skills: string[]) => {
+  const handleSkillsUpdate = (skills: string[]) => {
     return updateSkills({
       variables: {
         skills
@@ -39,10 +40,14 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         education={applicant.education.slice().reverse()}
         isCurrentUser={isCurrentUser}
       />
+      <CertificationsSection
+        certifications={applicant.certifications}
+        isCurrentUser={isCurrentUser}
+      />
       <SkillsSection
         skills={applicant.skills}
         isCurrentUser={isCurrentUser}
-        updateSkills={handleSkillUpdate}
+        updateSkills={handleSkillsUpdate}
       />
     </>
   );

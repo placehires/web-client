@@ -13,22 +13,44 @@ type Applicant {
   lastName: String!
   headline: String
   summary: String
+  industryId: ObjectID
   backgroundURL: String
   avatarURL: String
-  industryId: ObjectID
-  seeking: Boolean
   resumeURL: String
+  jobPreferences: JobPreferences
   experience: [Experience!]
   projects: [Project!]
   education: [Education!]
+  certifications: [ApplicantCertification!]
   skills: [ObjectID!]
-  jobCategories: [String!]
+}
+
+"""Applicant Certification details"""
+type ApplicantCertification {
+  """This _id must match _id of one of existing Certifications"""
+  _id: ObjectID!
+  name: String
+  issuingOrganization: String!
+  issueDate: DateTime
+  expirationDate: DateTime
+  credentialID: String
+  credentialURL: URL
+}
+
+"""Applicant's certification details input"""
+input ApplicantCertificationInput {
+  issuingOrganization: String!
+  issueDate: DateTime
+  expirationDate: DateTime
+  credentialID: String
+  credentialURL: URL
 }
 
 """Intro fields of applicant and recruiters"""
 input ApplicantRecruiterIntroInput {
   headline: String
   summary: String
+  industryId: ObjectID
   firstName: String
   lastName: String
   backgroundFile: Upload
@@ -89,7 +111,7 @@ input CompanyBasicInfoInput {
 """Input to create a Company (when signing up a recruiter)"""
 input CompanySignUpInput {
   name: String!
-  size: PositiveInt!
+  size: NonNegativeInt!
 }
 
 """
@@ -120,7 +142,7 @@ enum EducationDegree {
   POST_SECONDARY
 }
 
-"""User's education details"""
+"""User's education details input"""
 input EducationInput {
   institution: String!
   degree: EducationDegree!
@@ -148,6 +170,7 @@ enum EmploymentType {
 enum ErrorCode {
   UNAUTHENTICATED
   BAD_USER_INPUT
+  GRAPHQL_VALIDATION_FAILED
   FORBIDDEN
   NOT_FOUND
   CONFLICT
@@ -169,7 +192,7 @@ type Experience {
   companyAvatarURL: String
 }
 
-"""User's work experience details"""
+"""User's work experience details input"""
 input ExperienceInput {
   position: String!
   employmentType: EmploymentType
@@ -239,6 +262,20 @@ input JobFieldsInput {
   skills: [ObjectID]
 }
 
+"""Applicant job preferences"""
+type JobPreferences {
+  seeking: Boolean
+  positionsIds: [ObjectID]
+  jobTypes: [EmploymentType]
+}
+
+"""Applicant's job preferences details input"""
+input JobPreferencesInput {
+  seeking: Boolean
+  positionsIds: [ObjectID]
+  jobTypes: [EmploymentType]
+}
+
 """A job template on the platform"""
 type JobTemplate {
   _id: ObjectID!
@@ -271,7 +308,10 @@ type Mutation {
   """
   (Partially) Update a specific applicant user profile details. Only provided fields will be updated
   """
-  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!]): Applicant
+  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!], certifications: [ObjectID!]): Applicant
+
+  """Update a specific applicant user job details"""
+  updateApplicantJobPreferences(jobPreferences: JobPreferencesInput!): Applicant
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
@@ -279,17 +319,26 @@ type Mutation {
   """Add a new education record to applicant"""
   addApplicantEducation(educationFields: EducationInput!): Education
 
+  """Add a new certification record to applicant"""
+  addApplicantCertification(_id: ObjectID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
+
   """Update an existing experience record from an applicant"""
   updateApplicantExperience(id: ID!, experienceFields: ExperienceInput!): Experience
 
   """Update an existing education record from an applicant"""
   updateApplicantEducation(id: ID!, educationFields: EducationInput!): Education
 
+  """Update an existing certification record from an applicant"""
+  updateApplicantCertification(id: ID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
+
   """Delete an existing experience record from an applicant"""
   deleteApplicantExperience(id: ID!): Experience
 
   """Delete an existing education record from an applicant"""
   deleteApplicantEducation(id: ID!): Education
+
+  """Delete an existing education record from an applicant"""
+  deleteApplicantCertification(id: ID!): ApplicantCertification
 
   """Update seeking status of an applicant"""
   updateSeekingStatus(seeking: Boolean!): Applicant
@@ -401,6 +450,9 @@ type Mutation {
   deleteSkill(id: ID!): Skill
 }
 
+"""Integers that will have a value of 0 or more."""
+scalar NonNegativeInt
+
 """A notification sent on the platform"""
 type Notification {
   _id: ObjectID!
@@ -462,7 +514,7 @@ type Query {
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
   """Get all certifications"""
-  certifications: [Certification!]
+  certifications(sortNameBy: SortOrder): [Certification!]
 
   """Get a specific certification"""
   certification(id: ID!): Certification
@@ -538,6 +590,7 @@ type Recruiter {
   lastName: String!
   headline: String
   summary: String
+  industryId: ObjectID
   backgroundURL: String
   avatarURL: String
   companyId: ObjectID!
@@ -582,8 +635,9 @@ scalar Upload
 
 """Sign up fields to create a User"""
 input UserSignUpInput {
-  email: EmailAddress!
-  password: String!
   firstName: String!
   lastName: String!
+  industry: ObjectID!
+  email: EmailAddress!
+  password: String!
 }

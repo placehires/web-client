@@ -12,7 +12,7 @@ export const logSignUp = () => {
   analytics.logEvent(EventName.SIGN_UP, { method: "email/password" });
 };
 
-// login to app
+/** Login to app */
 export const login = (email: string, password: string) => {
   return auth.signInWithEmailAndPassword(email.trim(), password).then((userCred) => {
     analytics.logEvent(EventName.LOGIN, { method: "email/password" });
@@ -20,14 +20,14 @@ export const login = (email: string, password: string) => {
   });
 };
 
-// logout, closing websocket connection and clearing cache
+/** Logout, closing websocket connection and clearing cache */
 export const logout = () => {
   auth.signOut().then(() => {
     logoutApollo();
   });
 };
 
-// get the token of current user as a promise
+/** Get the token of current user as a promise */
 export const getUserToken = (): Promise<string> => {
   return new Promise((resolve, reject) => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
@@ -38,7 +38,7 @@ export const getUserToken = (): Promise<string> => {
   });
 };
 
-// updates profile image (user must be signed in)
+/** Updates profile image (user must be signed in) */
 export const updateProfileImage = (profileImage: File): Promise<void> => {
   return new Promise((resolve, reject) => {
     const user = auth.currentUser;
@@ -52,7 +52,7 @@ export const updateProfileImage = (profileImage: File): Promise<void> => {
   });
 };
 
-// send email verification
+/** Send email verification */
 export const sendEmailVerification = async () => {
   const token = await getUserToken();
   return axios.post(
@@ -66,7 +66,7 @@ export const sendEmailVerification = async () => {
   );
 };
 
-// send password reset email
+/** Send password reset email */
 export const sendPasswordResetLink = (email: string) => {
   return axios.post(`${AUTH_URL}sendResetPassword`, { email });
 };
@@ -93,8 +93,10 @@ const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
   }
 };
 
-// create applicant profile (used with third-party signup/login)
-// only if it hasn't been created before
+/**
+ * Create applicant profile (used with third-party signup/login)
+ * only if it hasn't been created before
+ */
 export const createApplicantProfile = async (user: firebase.User) => {
   const { claims } = await user.getIdTokenResult();
   if (claims.role) return;

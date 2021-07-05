@@ -2,7 +2,7 @@ import { mergeTwoConditionalStylesResponsively } from "@matchii-dev/react-compon
 import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
-import { Styles } from "@material-ui/styles/withStyles";
+import { Styles } from "@material-ui/core/styles/withStyles";
 import classNames from "classnames";
 import React from "react";
 
