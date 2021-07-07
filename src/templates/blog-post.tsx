@@ -110,8 +110,8 @@ export const pageQuery = graphql`
         date
         summary
         featuredImage {
-            ...fluidImage
-        }  
+          ...fluidImage
+        }
       }
     }
   }

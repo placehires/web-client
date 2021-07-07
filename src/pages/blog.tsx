@@ -26,8 +26,8 @@ const query = graphql`
           summary
           title
           featuredImage {
-              ...fluidImage
-          }  
+            ...fluidImage
+          }
         }
       }
     }
