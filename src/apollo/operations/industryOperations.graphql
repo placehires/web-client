@@ -1,5 +1,5 @@
 query Industries {
-    industries {
-        ...IndustryFields
-    }
+  industries(active: true) {
+    ...IndustryFields
+  }
 }
