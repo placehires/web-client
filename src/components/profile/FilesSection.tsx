@@ -2,12 +2,11 @@ import { Link, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
-import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import BoxLayout from "../BoxLayout";
 import HeaderWithActions from "../HeaderWithActions";
 import UploadFilesModal from "./UploadFilesModal";
 
-interface GeneralUserInfoProps extends AuthInjectedProps {
+interface GeneralUserInfoProps {
   resumeUrl: string;
   isCurrentUser?: boolean;
 }
@@ -52,4 +51,4 @@ export const useStyles = makeStyles(() => ({
   }
 }));
 
-export default withAuthentication(FileSection);
+export default FileSection;

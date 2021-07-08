@@ -1,29 +1,29 @@
 query Company($id: ID!) {
-    company(id: $id) {
-        ...CompanyFields
-    }
+  company(id: $id) {
+    ...CompanyFields
+  }
 }
 
 query AutocompleteCompanies {
-    companies(sortNameBy: ASC) {
-        _id
-        name
-        avatarURL
-    }
+  companies(sortNameBy: ASC) {
+    _id
+    name
+    avatarURL
+  }
 }
 
 mutation UpdateCompany(
-    $id: ID!
-    $avatarFile: Upload
-    $backgroundFile: Upload
-    $basicInfo: CompanyBasicInfoInput
+  $id: ID!
+  $avatarFile: Upload
+  $backgroundFile: Upload
+  $basicInfo: CompanyBasicInfoInput
 ) {
-    updateCompany(
-        id: $id
-        avatarFile: $avatarFile
-        backgroundFile: $backgroundFile
-        basicInfo: $basicInfo
-    ) {
-        ...CompanyFields
-    }
+  updateCompany(
+    id: $id
+    avatarFile: $avatarFile
+    backgroundFile: $backgroundFile
+    basicInfo: $basicInfo
+  ) {
+    ...CompanyFields
+  }
 }

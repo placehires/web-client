@@ -1,17 +1,11 @@
-query LastFeedback{
-    lastFeedback{
-        createdAt
-    }
+query LastFeedback {
+  lastFeedback {
+    createdAt
+  }
 }
 
-mutation CreateFeedback(
-    $message: String!
-    $rating: PositiveInt!
-) {
-    createFeedback(
-        message: $message
-        rating: $rating
-    ){
-        ...FeedbackFields
-    }
+mutation CreateFeedback($message: String!, $rating: PositiveInt!) {
+  createFeedback(message: $message, rating: $rating) {
+    ...FeedbackFields
+  }
 }

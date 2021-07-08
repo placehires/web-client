@@ -93,10 +93,7 @@ const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
   }
 };
 
-/**
- * Create applicant profile (used with third-party signup/login)
- * only if it hasn't been created before
- */
+/** Create applicant profile (used with third-party signup/login) only if it hasn't been created before */
 export const createApplicantProfile = async (user: firebase.User) => {
   const { claims } = await user.getIdTokenResult();
   if (claims.role) return;

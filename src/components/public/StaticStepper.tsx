@@ -15,14 +15,11 @@ const defaultStyleOptions = {
 const numberDimensionLength = 50;
 
 type StepStyleProps = Partial<typeof defaultStyleOptions> & {
-  /**
-   * Breakpoint or screen width to switch from horizontal to vertical
-   * (from that breakpoint/width down)
-   */
+  /** Breakpoint or screen width to switch from horizontal to vertical (from that breakpoint/width down) */
   responsiveBreakpointOrWidth?: Breakpoint | number;
   /**
-   * By default the stepper is horizontal. If this is true, it will be vertical.
-   * This does not matter if *responsiveBreakpointOrWidth* is set
+   * By default the stepper is horizontal. If this is true, it will be vertical. This does not
+   * matter if *responsiveBreakpointOrWidth* is set
    */
   vertical?: boolean;
 };

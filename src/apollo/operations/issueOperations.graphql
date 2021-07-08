@@ -1,9 +1,5 @@
-mutation CreateIssue(
-    $message: String!
-) {
-    createIssue(
-        message: $message
-    ){
-        ...IssueFields
-    }
+mutation CreateIssue($message: String!) {
+  createIssue(message: $message) {
+    ...IssueFields
+  }
 }

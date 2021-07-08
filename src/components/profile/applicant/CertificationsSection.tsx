@@ -16,7 +16,7 @@ const visibleCertNum = 4;
 
 type CertificationSectionProps = {
   certifications: ApplicantCertification[];
-  isCurrentUser?: boolean;
+  isCurrentUser: boolean;
 };
 
 const CertificationSection: React.FC<CertificationSectionProps> = ({
@@ -41,46 +41,49 @@ const CertificationSection: React.FC<CertificationSectionProps> = ({
 
   const certificationNodes = (certs: ApplicantCertification[]) =>
     certs.map((certification, index) => (
-      <SectionWithHoverEdit
-        key={index}
-        onIconClick={() => {
-          setCertificationToUpdate(certification);
-          handleOpen();
-        }}
-      >
-        <div className={classes.item}>
-          <div className={classes.itemDetails}>
-            <Typography variant="h6">{certification.name}</Typography>
-            <Typography color="textSecondary">{certification.issuingOrganization}</Typography>
-            {certification.issueDate && (
-              <Typography color="textSecondary">
-                Issued {format(new Date(certification.issueDate), "MMM yyyy")} &middot;{" "}
-                {certification.expirationDate
-                  ? `Expires ${format(new Date(certification.expirationDate), "MMM yyyy")}`
-                  : "No Expiration Date"}
-              </Typography>
-            )}
-            {certification.credentialID && (
-              <Typography color="textSecondary">
-                Credential ID: {certification.credentialID}
-              </Typography>
-            )}
-            {certification.credentialURL && (
-              <Link
-                color="textSecondary"
-                target="_blank"
-                href={certification.credentialURL}
-                className={classes.url}
-              >
-                See Credential
-              </Link>
-            )}
-            {index != certs.length - 1 ? (
-              <Divider variant="fullWidth" className={classes.divider} />
-            ) : null}
+      <div key={index}>
+        <SectionWithHoverEdit
+          key={index}
+          onIconClick={() => {
+            setCertificationToUpdate(certification);
+            handleOpen();
+          }}
+          hideEdit={!isCurrentUser}
+        >
+          <div className={classes.item}>
+            <div className={classes.itemDetails}>
+              <Typography variant="h6">{certification.name}</Typography>
+              <Typography color="textSecondary">{certification.issuingOrganization}</Typography>
+              {certification.issueDate && (
+                <Typography color="textSecondary">
+                  Issued {format(new Date(certification.issueDate), "MMM yyyy")} &middot;{" "}
+                  {certification.expirationDate
+                    ? `Expires ${format(new Date(certification.expirationDate), "MMM yyyy")}`
+                    : "No Expiration Date"}
+                </Typography>
+              )}
+              {certification.credentialID && (
+                <Typography color="textSecondary">
+                  Credential ID: {certification.credentialID}
+                </Typography>
+              )}
+              {certification.credentialURL && (
+                <Link
+                  color="textSecondary"
+                  target="_blank"
+                  href={certification.credentialURL}
+                  className={classes.url}
+                >
+                  See Credential
+                </Link>
+              )}
+            </div>
           </div>
-        </div>
-      </SectionWithHoverEdit>
+        </SectionWithHoverEdit>
+        {index != certs.length - 1 ? (
+          <Divider variant="fullWidth" className={classes.divider} />
+        ) : null}
+      </div>
     ));
 
   return (

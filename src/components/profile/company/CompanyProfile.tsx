@@ -22,9 +22,10 @@ const CompanyProfile: React.FC<CompanyProfileProps> = ({ cid, canModify }) => {
     "_id",
     "overview",
     "website",
-    "industry",
+    "industryName",
     "companySize",
-    "headquarters"
+    "headquarters",
+    "industryId"
   ]);
 
   return (

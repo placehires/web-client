@@ -16,7 +16,7 @@ const RecruiterProfile: React.FC<RecruiterProfileProps> = ({ uid, user, recruite
   return (
     <>
       <GeneralUserInfo info={recruiter} isCurrentUser={isCurrentUser} />
-      <CompanyProfile cid={recruiter.companyId} canModify={isCurrentUser} />
+      {isCurrentUser && <CompanyProfile cid={recruiter.companyId} canModify={isCurrentUser} />}
     </>
   );
 };

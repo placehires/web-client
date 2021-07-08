@@ -5,6 +5,7 @@ import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
 import { Applicant } from "../../generated/graphqlTypes";
+import { useIsCurrentUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
@@ -14,7 +15,7 @@ import JobPreferencesModal from "./applicant/JobPreferencesModal";
 type AvatarIntroProps = {
   avatarURL: string;
   setAvatar?: (image: File) => void;
-  variant?: "rounded" | "square"; // defaults to circle
+  variant?: "rounded" | "square"; // Defaults to circle
   setEditModal?: (open: boolean) => void;
   applicant?: Applicant;
   title?: string;
@@ -33,12 +34,13 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   headline
 }) => {
   const { jobPreferences, industryId } = applicant || {};
-  const classes = useStyles({ setAvatar, avatarURL });
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
   const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
   const { data: positionsData, loading: loadingPositions } = useIndustryPositions(industryId);
+  const isCurrentUser = useIsCurrentUser(applicant?._id);
+  const classes = useStyles({ setAvatar, avatarURL, isCurrentUser });
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
@@ -68,7 +70,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
               <Card
                 className={classes.jobPreferencesWrapper}
                 variant="outlined"
-                onClick={openJobPref}
+                onClick={isCurrentUser ? openJobPref : undefined}
               >
                 <Typography variant="h6">
                   {jobPreferences.seeking ? "Currently seeking" : "Not currently seeking"}
@@ -119,54 +121,56 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<AvatarIntroProps>>((theme: Theme) => ({
-  header: {
-    position: "relative",
-    display: "flex",
-    width: "100%",
-    justifyContent: "center"
-  },
-  avatarWrapper: (props) => ({
-    padding: 0,
-    position: "relative",
-    alignSelf: "center",
-    "&:hover": {
-      opacity: props.setAvatar && 0.9
-    }
-  }),
-  avatar: {
-    width: 150,
-    height: 150
-  },
-  infoWrapper: {
-    flex: 1,
-    marginLeft: theme.spacing(1),
-    marginTop: theme.spacing(2),
-    [theme.breakpoints.only("sm")]: {
-      marginLeft: theme.spacing(2)
+const useStyles = makeStyles<Theme, Partial<AvatarIntroProps & { isCurrentUser: boolean }>>(
+  (theme: Theme) => ({
+    header: {
+      position: "relative",
+      display: "flex",
+      width: "100%",
+      justifyContent: "center"
     },
-    [theme.breakpoints.up("md")]: {
-      marginLeft: theme.spacing(3)
-    }
-  },
-  headline: {
-    paddingTop: theme.spacing(2)
-  },
-  actionArea: {
-    marginTop: theme.spacing(2)
-  },
-  editIcon: {
-    marginRight: theme.spacing(-1)
-  },
-  editButton: {
-    height: 40,
-    width: 150
-  },
-  jobPreferencesWrapper: {
-    cursor: "pointer",
-    padding: theme.spacing(2),
-    backgroundColor: "#4A148B0A"
-  }
-}));
+    avatarWrapper: (props) => ({
+      padding: 0,
+      position: "relative",
+      alignSelf: "center",
+      "&:hover": {
+        opacity: props.setAvatar && 0.9
+      }
+    }),
+    avatar: {
+      width: 150,
+      height: 150
+    },
+    infoWrapper: {
+      flex: 1,
+      marginLeft: theme.spacing(1),
+      marginTop: theme.spacing(2),
+      [theme.breakpoints.only("sm")]: {
+        marginLeft: theme.spacing(2)
+      },
+      [theme.breakpoints.up("md")]: {
+        marginLeft: theme.spacing(3)
+      }
+    },
+    headline: {
+      paddingTop: theme.spacing(2)
+    },
+    actionArea: {
+      marginTop: theme.spacing(2)
+    },
+    editIcon: {
+      marginRight: theme.spacing(-1)
+    },
+    editButton: {
+      height: 40,
+      width: 150
+    },
+    jobPreferencesWrapper: (props) => ({
+      cursor: props.isCurrentUser ? "pointer" : "unset",
+      padding: theme.spacing(2),
+      backgroundColor: "#4A148B0A"
+    })
+  })
+);
 
 export default AvatarIntro;

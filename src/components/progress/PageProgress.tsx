@@ -13,9 +13,7 @@ const defaultPageProgressProps = {
 
 export type PageProgressProps = Partial<typeof defaultPageProgressProps>;
 
-/**
- * A linear progress with custom height and border radius
- */
+/** A linear progress with custom height and border radius */
 const PageProgress: React.FC<PageProgressProps> = (props) => {
   props = {
     ...defaultPageProgressProps,

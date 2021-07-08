@@ -6,10 +6,10 @@ import NotificationPopup from "../components/NotificationPopup";
 import { Notification, ReadNotificationsDocument } from "../generated/graphqlTypes";
 
 /**
- * Creates an on screen notification when notification comes from subscription
- * also resets the cache, to make sure new content is displayed
- * Note: alternative would be to track the type of notification, and update all
- * data related to it, which gets harder and messier as the types of notifications grow
+ * Creates an on screen notification when notification comes from subscription also resets the
+ * cache, to make sure new content is displayed Note: alternative would be to track the type of
+ * notification, and update all data related to it, which gets harder and messier as the types of
+ * notifications grow
  */
 export const addNotification = async (notification: Notification & { photoURL?: string }) => {
   const { _id, message, photoURL, redirectLink } = notification;

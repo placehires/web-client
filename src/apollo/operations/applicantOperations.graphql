@@ -1,111 +1,111 @@
 query Applicant($id: ID!) {
-    applicant(id: $id) {
-        ...ApplicantFields
-    }
+  applicant(id: $id) {
+    ...ApplicantFields
+  }
 }
 
-mutation SignUpApplicant(
-    $signUpInput: UserSignUpInput!
-) {
-    signUpApplicant(signUpInput: $signUpInput) {
-        ...ApplicantIntroFields
-    }
+mutation SignUpApplicant($signUpInput: UserSignUpInput!) {
+  signUpApplicant(signUpInput: $signUpInput) {
+    ...ApplicantIntroFields
+  }
 }
 
-mutation CreateApplicantProfile(
-   $uid: String!
-) {
-    createApplicantProfile(uid: $uid) {
-        ...ApplicantIntroFields
-    }
+mutation CreateApplicantProfile($uid: String!) {
+  createApplicantProfile(uid: $uid) {
+    ...ApplicantIntroFields
+  }
 }
 
-mutation UpdateApplicantIntro(
-    $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
-) {
-    updateApplicant(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
-        ...ApplicantIntroFields
-    }
+mutation UpdateApplicantIntro($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
+  updateApplicant(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
+    ...ApplicantIntroFields
+  }
 }
 
 mutation UpdateApplicantJobPreferences($jobPreferences: JobPreferencesInput!) {
-    updateApplicantJobPreferences(jobPreferences: $jobPreferences) {
-        _id
-        jobPreferences {
-            ...JobPreferencesFields
-        }
+  updateApplicantJobPreferences(jobPreferences: $jobPreferences) {
+    _id
+    jobPreferences {
+      ...JobPreferencesFields
     }
+  }
 }
 
 mutation UpdateApplicantResume($resumeFile: Upload!) {
-    updateApplicant(resumeFile: $resumeFile) {
-        _id
-        resumeURL
-    }
+  updateApplicant(resumeFile: $resumeFile) {
+    _id
+    resumeURL
+  }
 }
 
 # Experience operations
 mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
-    addApplicantExperience(experienceFields: $experienceFields) {
-        ...ExperienceFields
-    }
+  addApplicantExperience(experienceFields: $experienceFields) {
+    ...ExperienceFields
+  }
 }
 
 mutation UpdateApplicantExperience($id: ID!, $experienceFields: ExperienceInput!) {
-    updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
-        ...ExperienceFields
-    }
+  updateApplicantExperience(id: $id, experienceFields: $experienceFields) {
+    ...ExperienceFields
+  }
 }
 
 mutation DeleteApplicantExperience($id: ID!) {
-    deleteApplicantExperience(id: $id) {
-        ...ExperienceFields
-    }
+  deleteApplicantExperience(id: $id) {
+    ...ExperienceFields
+  }
 }
 
 # Education operations
 mutation AddApplicantEducation($educationFields: EducationInput!) {
-    addApplicantEducation(educationFields: $educationFields) {
-        ...EducationFields
-    }
+  addApplicantEducation(educationFields: $educationFields) {
+    ...EducationFields
+  }
 }
 
 mutation UpdateApplicantEducation($id: ID!, $educationFields: EducationInput!) {
-    updateApplicantEducation(id: $id, educationFields: $educationFields) {
-        ...EducationFields
-    }
+  updateApplicantEducation(id: $id, educationFields: $educationFields) {
+    ...EducationFields
+  }
 }
 
 mutation DeleteApplicantEducation($id: ID!) {
-    deleteApplicantEducation(id: $id) {
-        ...EducationFields
-    }
+  deleteApplicantEducation(id: $id) {
+    ...EducationFields
+  }
 }
 
 # Certification operations
-mutation AddApplicantCertification($_id: ObjectID!, $certificationFields: ApplicantCertificationInput!) {
-    addApplicantCertification(_id: $_id, certificationFields: $certificationFields) {
-        ...ApplicantCertificationFields
-    }
+mutation AddApplicantCertification(
+  $_id: ObjectID!
+  $certificationFields: ApplicantCertificationInput!
+) {
+  addApplicantCertification(_id: $_id, certificationFields: $certificationFields) {
+    ...ApplicantCertificationFields
+  }
 }
 
-mutation UpdateApplicantCertification($id: ID!, $certificationFields: ApplicantCertificationInput!) {
-    updateApplicantCertification(id: $id, certificationFields: $certificationFields) {
-        ...ApplicantCertificationFields
-    }
+mutation UpdateApplicantCertification(
+  $id: ID!
+  $certificationFields: ApplicantCertificationInput!
+) {
+  updateApplicantCertification(id: $id, certificationFields: $certificationFields) {
+    ...ApplicantCertificationFields
+  }
 }
 
 mutation DeleteApplicantCertification($id: ID!) {
-    deleteApplicantCertification(id: $id) {
-        ...ApplicantCertificationFields
-    }
+  deleteApplicantCertification(id: $id) {
+    ...ApplicantCertificationFields
+  }
 }
 
 mutation UpdateApplicantSkills($skills: [ObjectID!]) {
-    updateApplicant(skills: $skills) {
-        _id
-        skills
-    }
+  updateApplicant(skills: $skills) {
+    _id
+    skills
+  }
 }
 
 #mutation UpdateApplicantProjects($id: ID!, $projects: [ProjectInput]) {

@@ -36,12 +36,11 @@ export const formatDistanceToNowWithoutApproximation = (
 };
 
 /**
- *  Returns items sorted by their start, end dates - items with end date further
- *  away come first.
- *  Original array is not mutated.
- *  @param items: original array to sort
- *  @param keys: keys corresponding to start and end date values.
- *    By default, are `startDate` and `endDate`
+ * Returns items sorted by their start, end dates - items with end date further away come first.
+ * Original array is not mutated.
+ *
+ * @param items: Original array to sort
+ * @param keys: Keys corresponding to start and end date values. By default, are `startDate` and `endDate`
  */
 export const sortByStartEndDates = <
   T extends { [k in StartKey | EndKey]?: Date },

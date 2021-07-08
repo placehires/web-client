@@ -14,9 +14,9 @@ type Applicant {
   headline: String
   summary: String
   industryId: ObjectID
-  backgroundURL: String
-  avatarURL: String
-  resumeURL: String
+  backgroundURL: URL
+  avatarURL: URL
+  resumeURL: URL
   jobPreferences: JobPreferences
   experience: [Experience!]
   projects: [Project!]
@@ -85,13 +85,14 @@ type Certification {
 """A company on the platform"""
 type Company {
   _id: ObjectID!
-  avatarURL: String
-  backgroundURL: String
+  avatarURL: URL
+  backgroundURL: URL
   name: String
   overview: String
   headquarters: String
   locations: [String]
-  industry: String
+  industryId: String
+  industryName: String
   website: URL
   companySize: Int
   images: [URL!]
@@ -102,7 +103,8 @@ input CompanyBasicInfoInput {
   overview: String
   headquarters: String
   locations: [String]
-  industry: String
+  industryId: String
+  industryName: String
   website: URL
   companySize: Int
   images: [URL!]
@@ -189,7 +191,7 @@ type Experience {
   endDate: DateTime
   companyId: String
   companyName: String
-  companyAvatarURL: String
+  companyAvatarURL: URL
 }
 
 """User's work experience details input"""
@@ -372,7 +374,7 @@ type Mutation {
   createIndustry(name: String!): Industry
 
   """Update industry information"""
-  updateIndustry(id: ID!, name: String, description: String): Industry
+  updateIndustry(id: ID!, name: String, active: Boolean): Industry
 
   """Delete a an industry by id"""
   deleteIndustry(id: ID!): Industry
@@ -535,7 +537,7 @@ type Query {
   industry(id: ID!): Industry
 
   """Get all industries"""
-  industries: [Industry!]
+  industries(active: Boolean): [Industry!]
 
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
@@ -591,8 +593,8 @@ type Recruiter {
   headline: String
   summary: String
   industryId: ObjectID
-  backgroundURL: String
-  avatarURL: String
+  backgroundURL: URL
+  avatarURL: URL
   companyId: ObjectID!
   verified: Boolean
   company: Company
@@ -626,7 +628,7 @@ enum SubscriptionPlan {
 }
 
 """
-A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
+Url scalar same as https://github.com/Urigo/graphql-scalars/blob/master/src/scalars/URL.ts, but treats empty string as null
 """
 scalar URL
 

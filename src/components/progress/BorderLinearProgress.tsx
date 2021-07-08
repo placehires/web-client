@@ -4,15 +4,11 @@ import React from "react";
 
 export type AdditionalLinearProgressProps = {
   height?: number;
-  /**
-   * Defaults to 70% of height
-   */
+  /** Defaults to 70% of height */
   borderRadius?: number;
 };
 
-/**
- * A linear progress with custom height and border radius
- */
+/** A linear progress with custom height and border radius */
 const BorderLinearProgress: React.FC<AdditionalLinearProgressProps & LinearProgressProps> = ({
   ...linearProgressProps
 }) => {

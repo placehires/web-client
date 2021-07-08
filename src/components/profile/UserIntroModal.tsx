@@ -50,7 +50,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
             applicantRecruiterIntroInput: {
               firstName,
               lastName,
-              headline: headline.replace(/\r?\n|\r/g, " "),
+              headline: (headline || "").replace(/\r?\n|\r/g, " "),
               industryId: industry._id
             }
           };
