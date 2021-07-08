@@ -1,36 +1,32 @@
 query JobBasic($id: ID!) {
-    job(id: $id) {
-        _id
-        positionId
-        location
-    }
+  job(id: $id) {
+    _id
+    positionId
+    location
+  }
 }
 
 query JobWithCompany($id: ID!) {
-    job(id: $id) {
-        ...JobFields
-        company {
-            _id
-            avatarURL
-            backgroundURL
-            name
-        }
-        recruiterId
+  job(id: $id) {
+    ...JobFields
+    company {
+      _id
+      avatarURL
+      backgroundURL
+      name
     }
+    recruiterId
+  }
 }
 
-mutation CreateJob(
-    $jobFields: JobFieldsInput!
-) {
-    createJob(
-    jobFields: $jobFields
-    ) {
-        ...JobFields
-    }
+mutation CreateJob($jobFields: JobFieldsInput!) {
+  createJob(jobFields: $jobFields) {
+    ...JobFields
+  }
 }
 
 query RecruiterJobs {
-    recruiterJobs {
-        ...JobFields
-    }
+  recruiterJobs {
+    ...JobFields
+  }
 }

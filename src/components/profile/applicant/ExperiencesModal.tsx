@@ -41,7 +41,7 @@ const ExperiencesModal: React.FC<ExperiencesModalProps> = ({
   const [deleteExperience] = useDeleteApplicantExperienceMutation();
 
   const { data: positionsData, loading } = useIndustryPositions(
-    applicantData?.applicant.industryId
+    applicantData?.applicant?.industryId
   );
 
   return (

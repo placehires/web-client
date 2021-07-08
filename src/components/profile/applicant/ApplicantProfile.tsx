@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { useUpdateApplicantSkillsMutation } from "../../../generated/graphqlHooks";
 import { Applicant } from "../../../generated/graphqlTypes";
-import CompleteProfile from "../CompleteProfile";
 import FileSection from "../FilesSection";
 import GeneralUserInfo from "../GeneralUserInfo";
 import CertificationsSection from "./CertificationsSection";
@@ -16,10 +15,9 @@ type ApplicantProfileProps = {
   applicant: Applicant;
 };
 
+/* TODO: state for hiding complete profile based on needs */
 const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant }) => {
   const isCurrentUser = user.uid == uid;
-  const [completeProfile, setCompleteProfile] =
-    useState(false); /* TODO: state for hiding complete profile based on needs */
   const [updateSkills] = useUpdateApplicantSkillsMutation();
 
   const handleSkillsUpdate = (skills: string[]) => {
@@ -32,7 +30,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 
   return (
     <>
-      {isCurrentUser && !completeProfile && <CompleteProfile info={applicant} />}
+      {/*{isCurrentUser && !completeProfile && <CompleteProfile info={applicant} />}*/}
       <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
       <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
       <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />

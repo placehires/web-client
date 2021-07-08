@@ -8,3 +8,5 @@ test-results
 src/markdown-pages
 storybook-static/
 .yalc/
+backend-schema.graphql
+frontend-schema.graphql

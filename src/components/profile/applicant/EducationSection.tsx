@@ -18,7 +18,7 @@ const visibleEduNum = 3;
 
 type EducationSectionProps = {
   education: Education[];
-  isCurrentUser?: boolean;
+  isCurrentUser: boolean;
 };
 
 const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurrentUser }) => {
@@ -34,34 +34,37 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurren
 
   const eduNodes = (education: Education[]) =>
     education.map((edu, index) => (
-      <SectionWithHoverEdit
-        key={index}
-        onIconClick={() => {
-          setEducationToUpdate(edu);
-          handleOpen();
-        }}
-      >
-        <div className={classes.item}>
-          <div className={classes.itemDetails}>
-            <Typography variant="h6">{edu.institution}</Typography>
-            <Typography color="textSecondary">
-              {findLabel(EDUCATION_DEGREE_OPTIONS, edu.degree)}
-              {edu.field ? `, ${edu.field}` : ""}
-              {edu.grade ? `, ${edu.grade}` : ""}
-            </Typography>
-            <Typography color="textSecondary" gutterBottom>
-              {format(new Date(edu.startDate), "MMM yyyy")} -{" "}
-              {format(new Date(edu.endDate), "MMM yyyy")}
-            </Typography>
-            <Typography className={classes.itemDescription} gutterBottom>
-              {edu.description}
-            </Typography>
-            {index != education.length - 1 ? (
-              <Divider variant="fullWidth" className={classes.divider} />
-            ) : null}
+      <div key={index}>
+        <SectionWithHoverEdit
+          key={index}
+          onIconClick={() => {
+            setEducationToUpdate(edu);
+            handleOpen();
+          }}
+          hideEdit={!isCurrentUser}
+        >
+          <div className={classes.item}>
+            <div className={classes.itemDetails}>
+              <Typography variant="h6">{edu.institution}</Typography>
+              <Typography color="textSecondary">
+                {findLabel(EDUCATION_DEGREE_OPTIONS, edu.degree)}
+                {edu.field ? `, ${edu.field}` : ""}
+                {edu.grade ? `, ${edu.grade}` : ""}
+              </Typography>
+              <Typography color="textSecondary" gutterBottom>
+                {format(new Date(edu.startDate), "MMM yyyy")} -{" "}
+                {format(new Date(edu.endDate), "MMM yyyy")}
+              </Typography>
+              <Typography className={classes.itemDescription} gutterBottom>
+                {edu.description}
+              </Typography>
+            </div>
           </div>
-        </div>
-      </SectionWithHoverEdit>
+        </SectionWithHoverEdit>
+        {index != education.length - 1 ? (
+          <Divider variant="fullWidth" className={classes.divider} />
+        ) : null}
+      </div>
     ));
 
   return (

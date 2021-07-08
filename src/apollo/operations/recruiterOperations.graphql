@@ -1,33 +1,26 @@
 query RecruiterWithCompany($id: ID!) {
-    recruiter(id: $id) {
-        ...RecruiterFields
-        company {
-            ...CompanyFields
-        }
+  recruiter(id: $id) {
+    ...RecruiterFields
+    company {
+      ...CompanyFields
     }
+  }
 }
 
 query RecruiterWithoutCompany($id: ID!) {
-    recruiter(id: $id) {
-        ...RecruiterFields
-    }
+  recruiter(id: $id) {
+    ...RecruiterFields
+  }
 }
 
-mutation SignUpRecruiter(
-    $userInput: UserSignUpInput!,
-    $companyInput: CompanySignUpInput!
-) {
-    signUpRecruiter(userInput: $userInput, companyInput: $companyInput) {
-        ...RecruiterFields
-    }
+mutation SignUpRecruiter($userInput: UserSignUpInput!, $companyInput: CompanySignUpInput!) {
+  signUpRecruiter(userInput: $userInput, companyInput: $companyInput) {
+    ...RecruiterFields
+  }
 }
 
-mutation UpdateRecruiter(
-    $applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!
-) {
-    updateRecruiter(
-        applicantRecruiterIntroInput: $applicantRecruiterIntroInput
-    ) {
-        ...RecruiterFields
-    }
+mutation UpdateRecruiter($applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!) {
+  updateRecruiter(applicantRecruiterIntroInput: $applicantRecruiterIntroInput) {
+    ...RecruiterFields
+  }
 }

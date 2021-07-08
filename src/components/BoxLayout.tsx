@@ -6,24 +6,16 @@ import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
 export type BoxLayoutProps = {
   children: React.ReactNode;
-  /**
-   * True to remove padding
-   */
+  /** True to remove padding */
   withoutPadding?: boolean;
-  /**
-   * Min height in theme spacing values
-   */
+  /** Min height in theme spacing values */
   minHeight?: number;
-  /**
-   * ClassName to be applied to Paper element inside the box
-   */
+  /** ClassName to be applied to Paper element inside the box */
   className?: string;
   expandableArea?: React.ReactNode;
 };
 
-/**
- * A box layout used throughout application to display
- */
+/** A box layout used throughout application to display */
 const BoxLayout: React.FC<BoxLayoutProps> = ({
   children,
   withoutPadding,

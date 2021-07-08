@@ -1,18 +1,18 @@
 query Notifications($receiver: ID!) {
-    notifications(receiver: $receiver) {
-        ...NotificationFields
-    }
+  notifications(receiver: $receiver) {
+    ...NotificationFields
+  }
 }
 
 mutation ReadNotifications($id: ID!) {
-    readNotification(id: $id) {
-        _id
-        read
-    }
+  readNotification(id: $id) {
+    _id
+    read
+  }
 }
 
 subscription SubscribeNotifications($receiver: ID!) {
-    notificationAdded(receiver: $receiver) {
-        ...NotificationFields
-    }
+  notificationAdded(receiver: $receiver) {
+    ...NotificationFields
+  }
 }
