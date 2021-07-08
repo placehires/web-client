@@ -6,20 +6,27 @@ import React from "react";
 type SectionWithHoverEditProps = {
   children: React.ReactNode;
   onIconClick: () => void;
+  hideEdit?: boolean;
 };
 
-const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({ children, onIconClick }) => {
+const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
+  children,
+  onIconClick,
+  hideEdit
+}) => {
   const classes = useStyles();
 
   return (
     <div className={classes.wrapper}>
       <div className={classes.content}>{children}</div>
 
-      <div className={classes.hoverIcon}>
-        <IconButton onClick={onIconClick}>
-          <EditIcon color="primary" />
-        </IconButton>
-      </div>
+      {!hideEdit && (
+        <div className={classes.hoverIcon}>
+          <IconButton onClick={onIconClick}>
+            <EditIcon color="primary" />
+          </IconButton>
+        </div>
+      )}
     </div>
   );
 };

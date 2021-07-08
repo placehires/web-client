@@ -1,6 +1,6 @@
 query Skills {
-    skills(sortNameBy: ASC) {
-        _id
-        name
-    }
+  skills(sortNameBy: ASC) {
+    _id
+    name
+  }
 }

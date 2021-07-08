@@ -11,16 +11,17 @@ import AvatarIntro from "../AvatarIntro";
 type CompanyIntroModalProps = {
   defaultValues: Company;
   open: boolean;
-  setOpen: (open: boolean) => void;
+  handleClose: () => void;
 };
 
-const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, open, setOpen }) => {
+const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({
+  defaultValues,
+  open,
+  handleClose
+}) => {
   const [name, setName] = useState(defaultValues.name);
   const [avatar, setAvatar] = useState<File>(undefined);
-  const [background, setBackground] = useState<File>(undefined);
   const [updateCompany, { loading }] = useUpdateCompanyMutation();
-
-  const handleClose = () => setOpen(false);
 
   const handleUpdate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,8 +31,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({ defaultValues, op
         basicInfo: {
           name
         },
-        avatarFile: avatar,
-        backgroundFile: background
+        avatarFile: avatar
       }
     }).then(handleClose);
   };

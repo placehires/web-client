@@ -17,7 +17,7 @@ const visibleExpNum = 5;
 
 type ExperiencesSectionProps = {
   experiences: Experience[];
-  isCurrentUser?: boolean;
+  isCurrentUser: boolean;
 };
 
 const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, isCurrentUser }) => {
@@ -33,38 +33,40 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
 
   const experienceNodes = (exps: Experience[]) =>
     exps.map((experience, index) => (
-      <SectionWithHoverEdit
-        key={index}
-        onIconClick={() => {
-          setExperienceToUpdate(experience);
-          handleOpen();
-        }}
-      >
-        <div className={classes.item}>
-          <Avatar
-            className={classes.avatar}
-            variant="square"
-            src={getCompanyAvatarURL(experience.companyAvatarURL)}
-          />
-          <div className={classes.itemDetails}>
-            <Typography variant="h6">{experience.position}</Typography>
-            <Typography color="textSecondary">
-              {experience.companyName}
-              {experience.employmentType
-                ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
-                : ""}
-            </Typography>
-            <Typography color="textSecondary" gutterBottom>
-              {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
-              {experience.endDate ? format(new Date(experience.endDate), "MMM yyyy") : "Present"}
-            </Typography>
-            <Typography className={classes.itemDescription}>{experience.description}</Typography>
+      <div key={index}>
+        <SectionWithHoverEdit
+          onIconClick={() => {
+            setExperienceToUpdate(experience);
+            handleOpen();
+          }}
+          hideEdit={!isCurrentUser}
+        >
+          <div className={classes.item}>
+            <Avatar
+              className={classes.avatar}
+              variant="square"
+              src={getCompanyAvatarURL(experience.companyAvatarURL)}
+            />
+            <div className={classes.itemDetails}>
+              <Typography variant="h6">{experience.position}</Typography>
+              <Typography color="textSecondary">
+                {experience.companyName}
+                {experience.employmentType
+                  ? ` \u00B7 ${employmentTypeToReadable(experience.employmentType)}`
+                  : ""}
+              </Typography>
+              <Typography color="textSecondary" gutterBottom>
+                {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
+                {experience.endDate ? format(new Date(experience.endDate), "MMM yyyy") : "Present"}
+              </Typography>
+              <Typography className={classes.itemDescription}>{experience.description}</Typography>
+            </div>
           </div>
-        </div>
+        </SectionWithHoverEdit>
         {index != exps.length - 1 ? (
           <Divider variant="fullWidth" className={classes.divider} />
         ) : null}
-      </SectionWithHoverEdit>
+      </div>
     ));
 
   return (

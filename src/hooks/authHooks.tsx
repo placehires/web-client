@@ -5,10 +5,19 @@ import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/gener
 import AuthUserContext from "../contexts/AuthUserContext";
 import { auth } from "../services/firebaseService";
 
+/** Gets the current user from context */
 export const useUser = () => useContext(AuthUserContext);
+
+/** Checks if given uid is same is current user's uid */
+export const useIsCurrentUser = (uid: string) => {
+  const user = useUser();
+
+  return user?.uid === uid;
+};
 
 /**
  * Redirects user to redirectedPath (or private home path) if user is logged in
+ *
  * @param redirectPath
  */
 export const useAuthRedirect = (redirectPath?: string) => {
@@ -30,11 +39,12 @@ export const useAuthRedirect = (redirectPath?: string) => {
 };
 
 /**
- * Hook for email password autofill bug fix (when autofill doesn't fire onChange event).
- * Email and password fields must have input names: email, password
+ * Hook for email password autofill bug fix (when autofill doesn't fire onChange event). Email and
+ * password fields must have input names: email, password
+ *
  * @param setEmail Function to set controlled email value
  * @param setPassword Function to set controlled password value
- * @return formRef Ref to form with email and password
+ * @returns FormRef Ref to form with email and password
  */
 export const useEmailPasswordAutofillRef = (
   setEmail: (email: string) => void,

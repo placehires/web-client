@@ -1,4 +1,4 @@
-import { Grid, Theme } from "@material-ui/core";
+import { Divider, Link, Theme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import React, { useState } from "react";
@@ -15,7 +15,8 @@ type CompanyOverviewProps = {
 };
 
 const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModify }) => {
-  const { overview, headquarters, industry, website, companySize } = overviewInfo;
+  const classes = useStyles();
+  const { overview, headquarters, industryName, website, companySize } = overviewInfo;
   const [openOverview, setOpenOverview] = useState(false);
   const companySizeValue = COMPANY_SIZE_OPTIONS.find((entry) => entry.value === companySize).label;
 
@@ -27,9 +28,10 @@ const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModi
           actions={canModify && ["edit"]}
           actionHandlers={[() => setOpenOverview(true)]}
         />
-        <Typography variant="subtitle1">{overview}</Typography>
+        <Typography className={classes.overview}>{overview}</Typography>
+        <Divider variant="fullWidth" className={classes.divider} />
         <SmallSection title="Website" body={website} link />
-        <SmallSection title="Industry" body={industry} />
+        <SmallSection title="Industry" body={industryName} />
         <SmallSection title="Company Size" body={companySizeValue} />
         <SmallSection title="Headquarters" body={headquarters} />
       </BoxLayout>
@@ -50,24 +52,28 @@ const SmallSection: React.FC<{
   const classes = useStyles();
 
   return (
-    <Grid container className={classes.section}>
-      <Grid item xs={12} sm={4}>
-        <Typography variant="subtitle1">
-          <strong>{title}</strong>
+    body && (
+      <div className={classes.section}>
+        <Typography variant="h6">{title}</Typography>
+
+        <Typography color="textSecondary">
+          {link ? <Link href={validatedLink(body)}>{body}</Link> : body}
         </Typography>
-      </Grid>
-      <Grid item xs={12} sm={8}>
-        <Typography variant="subtitle1">
-          {link ? <a href={validatedLink(body)}>{body}</a> : body}
-        </Typography>
-      </Grid>
-    </Grid>
+      </div>
+    )
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  overview: {
+    whiteSpace: "pre-line"
+  },
   section: {
-    paddingTop: theme.spacing(3)
+    paddingTop: theme.spacing(2)
+  },
+  divider: {
+    marginTop: theme.spacing(3),
+    marginBottom: theme.spacing(1)
   }
 }));
 

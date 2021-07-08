@@ -1,146 +1,146 @@
 fragment ApplicantIntroFields on Applicant {
-    _id
-    firstName
-    lastName
-    summary
-    avatarURL
-    headline
-    backgroundURL
-    industryId
+  _id
+  firstName
+  lastName
+  summary
+  avatarURL
+  headline
+  backgroundURL
+  industryId
 }
 
 fragment EducationFields on Education {
-    _id
-    institution
-    degree
-    startDate
-    endDate
-    field
-    grade
-    description
+  _id
+  institution
+  degree
+  startDate
+  endDate
+  field
+  grade
+  description
 }
 
 fragment ExperienceFields on Experience {
-    _id
-    position
-    employmentType
-    company
-    companyId
-    companyName
-    companyAvatarURL
-    description
-    startDate
-    endDate
+  _id
+  position
+  employmentType
+  company
+  companyId
+  companyName
+  companyAvatarURL
+  description
+  startDate
+  endDate
 }
 
 fragment ApplicantCertificationFields on ApplicantCertification {
-    _id
-    name
-    issuingOrganization
-    issueDate
-    expirationDate
-    credentialID
-    credentialURL
+  _id
+  name
+  issuingOrganization
+  issueDate
+  expirationDate
+  credentialID
+  credentialURL
 }
 
 fragment JobPreferencesFields on JobPreferences {
-    seeking
-    jobTypes
-    positionsIds
+  seeking
+  jobTypes
+  positionsIds
 }
 
 fragment ApplicantFields on Applicant {
-    ...ApplicantIntroFields
-    resumeURL
-    industryId
-    jobPreferences {
-        ...JobPreferencesFields
-    }
-    experience {
-        ...ExperienceFields
-    }
-    education {
-        ...EducationFields
-    }
-    certifications {
-        ...ApplicantCertificationFields
-    }
-    skills
+  ...ApplicantIntroFields
+  resumeURL
+  industryId
+  jobPreferences {
+    ...JobPreferencesFields
+  }
+  experience {
+    ...ExperienceFields
+  }
+  education {
+    ...EducationFields
+  }
+  certifications {
+    ...ApplicantCertificationFields
+  }
+  skills
 }
 
 fragment CompanyFields on Company {
-    _id
-    avatarURL
-    backgroundURL
-    name
-    overview
-    headquarters
-    locations
-    industry
-    website
-    companySize
+  _id
+  avatarURL
+  backgroundURL
+  name
+  overview
+  headquarters
+  locations
+  website
+  companySize
+  industryId
+  industryName
 }
 
 fragment RecruiterFields on Recruiter {
-    _id
-    avatarURL
-    backgroundURL
-    firstName
-    lastName
-    summary
-    headline
-    companyId
-    industryId
+  _id
+  avatarURL
+  backgroundURL
+  firstName
+  lastName
+  summary
+  headline
+  companyId
+  industryId
 }
 
 fragment NotificationFields on Notification {
-    _id
-    message
-    read
-    sender
-    createdAt
-    redirectLink
+  _id
+  message
+  read
+  sender
+  createdAt
+  redirectLink
 }
 
 fragment JobBaseFields on Job {
-    _id
-    positionId
-    employmentType
-    recruiterId
-    companyId
-    description
-    location
-    duration
-    yearsOfExperience
+  _id
+  positionId
+  employmentType
+  recruiterId
+  companyId
+  description
+  location
+  duration
+  yearsOfExperience
 }
 
 fragment JobFields on Job {
-    ...JobBaseFields
-    skills
-    certifications
+  ...JobBaseFields
+  skills
+  certifications
 }
 
-
 fragment FeedbackFields on Feedback {
-    _id
-    sender
-    message
-    rating
+  _id
+  sender
+  message
+  rating
 }
 
 fragment IssueFields on Issue {
-    _id
-    sender
-    message
+  _id
+  sender
+  message
 }
 
 fragment IndustryFields on Industry {
-    _id
-    name
+  _id
+  name
 }
 
 fragment PositionFields on Position {
-    _id
-    name
-    industries
+  _id
+  name
+  industries
 }

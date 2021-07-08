@@ -6,36 +6,21 @@ import React from "react";
 const DEFAULT_BACKGROUND_COLOR = "#8c8c8c";
 
 export type CircularProgressWithLabelProps = {
-  /**
-   * The value of the progress indicator for the determinate and static variants.
-   * Value between 0 and 100.
-   */
+  /** The value of the progress indicator for the determinate and static variants. Value between 0 and 100. */
   value: number;
-  /**
-   * The thickness of the circle in pixels.
-   */
+  /** The thickness of the circle in pixels. */
   thickness?: number;
-  /**
-   * The size of the circle in pixels.
-   */
+  /** The size of the circle in pixels. */
   size?: number;
-  /**
-   * Similar to size, but for xs screen (defaults to size)
-   */
+  /** Similar to size, but for xs screen (defaults to size) */
   xsSize?: number;
-  /**
-   * Color of progress. Defaults to primary,
-   */
+  /** Color of progress. Defaults to primary, */
   color?: "primary" | "secondary" | "inherit";
-  /**
-   * Background color of progress. Use "default" for default gray color
-   */
+  /** Background color of progress. Use "default" for default gray color */
   backgroundColor?: "default" | string;
 };
 
-/**
- * A circular progress with label and background color
- */
+/** A circular progress with label and background color */
 const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   value,
   size = 150,

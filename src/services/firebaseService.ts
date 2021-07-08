@@ -20,13 +20,16 @@ const firebaseConfig = {
 let firebaseAuth = null;
 let firebaseStorageRef = null;
 let firebaseAnalytics = null;
+let firebasePerformance = null;
 
 if (inBrowser()) {
   require("firebase/analytics");
+  require("firebase/performance");
   firebase.initializeApp(firebaseConfig);
   firebaseAuth = firebase.auth();
   firebaseStorageRef = firebase.storage().ref();
   firebaseAnalytics = firebase.analytics();
+  firebasePerformance = firebase.performance();
 }
 
 export const auth = firebaseAuth;
@@ -34,5 +37,7 @@ export const auth = firebaseAuth;
 export const storageRef = firebaseStorageRef;
 
 export const analytics = firebaseAnalytics;
+
+export const performance = firebasePerformance;
 
 export default firebase;

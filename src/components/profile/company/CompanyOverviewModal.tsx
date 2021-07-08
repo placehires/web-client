@@ -1,10 +1,16 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { Grid, TextField } from "@material-ui/core";
-import React, { useState } from "react";
+import {
+  findSelectedOption,
+  FormikDialog,
+  FormikTextField
+} from "@matchii-dev/react-component-library";
+import { Grid } from "@material-ui/core";
+import { omit } from "lodash";
+import React from "react";
+import * as yup from "yup";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
-import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
+import { useIndustriesQuery, useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
 import { Company } from "../../../generated/graphqlTypes";
-import { isValidURL } from "../../../utils/validate";
+import IndustryAutocomplete from "../../input/IndustryAutocomplete";
 
 type CompanyOverviewModalProps = {
   defaultValues: Company;
@@ -17,115 +23,65 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
   open,
   setOpen
 }) => {
-  const [formValues, setFormValues] = useState(defaultValues);
-  const [errorURL, setErrorURL] = useState("");
-  const [updateCompany, { loading }] = useUpdateCompanyMutation();
+  const [updateCompany] = useUpdateCompanyMutation();
 
-  const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    setFormValues({ ...formValues, [e.target.name]: e.target.value });
-  };
-
-  const handleCompanySizeChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>
-  ) => {
-    const { value } = e.target;
-    let size = defaultValues.companySize;
-    if (value) size = parseInt(value);
-    setFormValues({ ...formValues, companySize: size });
-  };
+  const { data: industriesData } = useIndustriesQuery();
 
   const handleClose = () => setOpen(false);
 
-  const handleUpdate = () => {
-    if (formValues.website && !isValidURL(formValues.website)) {
-      return setErrorURL("Please provide a valid URL");
-    }
-    const { _id, ...basicInfo } = formValues;
-    updateCompany({
-      variables: { id: _id, basicInfo }
-    }).then(handleClose);
-    setErrorURL("");
-  };
-
   return (
-    <ItemOperationsDialog
+    <FormikDialog
       open={open}
       onClose={handleClose}
       title="Edit Company Overview"
-      onSave={handleUpdate}
-      loadingSave={loading}
+      formikConfig={{
+        initialValues: {
+          ...omit(defaultValues, ["_id", "industryName"]),
+          industry: findSelectedOption(defaultValues.industryId, industriesData?.industries, "_id")
+        },
+        validationSchema: yup.object().shape({
+          website: yup.string().url("Please provide a valid URL").nullable()
+        }),
+        onSaveSubmit: async (values) => {
+          const { industry, ...basicInfo } = values;
+          await updateCompany({
+            variables: {
+              id: defaultValues._id,
+              basicInfo: {
+                ...basicInfo,
+                industryId: industry._id
+              }
+            }
+          });
+        }
+      }}
     >
       <Grid container spacing={2}>
         <Grid item xs={12}>
-          <TextField
-            value={formValues.overview || ""}
-            onChange={handleFormChange}
-            variant="outlined"
-            required
-            fullWidth
-            label="Overview"
-            name="overview"
-            multiline
-            rows={4}
-          />
+          <FormikTextField required fullWidth name="overview" multiline rows={4} />
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={formValues.website || ""}
-            onChange={handleFormChange}
-            name="website"
-            variant="outlined"
-            fullWidth
-            label="Website"
-            error={!!errorURL}
-            helperText={errorURL}
-          />
+        <Grid item xs={12}>
+          <IndustryAutocomplete required />
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={formValues.industry || ""}
-            onChange={handleFormChange}
-            name="industry"
-            variant="outlined"
-            required
-            fullWidth
-            label="Industry"
-          />
+        <Grid item xs={12}>
+          <FormikTextField name="website" fullWidth />
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={formValues.headquarters || ""}
-            onChange={handleFormChange}
-            name="headquarters"
-            variant="outlined"
-            required
-            fullWidth
-            label="Headquarters"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField
-            value={formValues.companySize}
-            onChange={handleCompanySizeChange}
+        <Grid item xs={12}>
+          <FormikTextField
             select
             required
             fullWidth
             name="companySize"
-            label="Company Size"
             SelectProps={{
-              native: true
+              options: COMPANY_SIZE_OPTIONS
             }}
-            variant="outlined"
-          >
-            {COMPANY_SIZE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </TextField>
+          />
+        </Grid>
+        <Grid item xs={12}>
+          <FormikTextField name="headquarters" fullWidth />
         </Grid>
       </Grid>
-    </ItemOperationsDialog>
+    </FormikDialog>
   );
 };
 

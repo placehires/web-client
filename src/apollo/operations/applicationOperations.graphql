@@ -1,74 +1,74 @@
 query ApplicantApplications {
-    applicantApplications {
+  applicantApplications {
+    _id
+    status
+    job {
+      ...JobBaseFields
+      company {
         _id
-        status
-        job {
-            ...JobBaseFields
-            company {
-                _id
-                name
-                avatarURL
-            }
-        }
+        name
+        avatarURL
+      }
     }
+  }
 }
 
 query RecruiterApplications($jobId: ID!) {
-    recruiterApplications(jobId: $jobId) {
-        _id
-        status
-        applicant {
-            _id
-            avatarURL
-            firstName
-            lastName
-        }
+  recruiterApplications(jobId: $jobId) {
+    _id
+    status
+    applicant {
+      _id
+      avatarURL
+      firstName
+      lastName
     }
+  }
 }
 
 query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
-    recruiterApplicationsByStatus(status: $status) {
-        _id
-        status
-        applicant {
-            _id
-            avatarURL
-            firstName
-            lastName
-        }
-        job {
-           ...JobBaseFields
-        }
+  recruiterApplicationsByStatus(status: $status) {
+    _id
+    status
+    applicant {
+      _id
+      avatarURL
+      firstName
+      lastName
     }
+    job {
+      ...JobBaseFields
+    }
+  }
 }
 
 mutation SendApplication($id: ID!) {
-    sendApplication(id: $id) {
-        _id
-        status
-    }
+  sendApplication(id: $id) {
+    _id
+    status
+  }
 }
 
 mutation RemoveApplication($id: ID!) {
-    removeApplication(id: $id) {
-        _id
-    }
+  removeApplication(id: $id) {
+    _id
+  }
 }
 
 mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
-    updateApplicationStatus(id: $id, status: $status) {
-        _id
-    }
+  updateApplicationStatus(id: $id, status: $status) {
+    _id
+  }
 }
 
 mutation SelectForInterview($id: ID!) {
-    updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
-        _id
-    }
+  updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
+    _id
+  }
 }
 
 mutation HireApplicant($id: ID!) {
-    updateApplicationStatus(id: $id, status: HIRED) {
-        _id
-    }
+  updateApplicationStatus(id: $id, status: HIRED) {
+    _id
+  }
 }

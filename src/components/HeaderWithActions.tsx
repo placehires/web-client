@@ -53,7 +53,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex"
   },
   title: {
-    flex: 1
+    flex: 1,
+    marginBottom: 20
   },
   actionArea: {
     position: "relative",
