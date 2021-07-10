@@ -88,6 +88,13 @@ jobs:
       - run:
           name: Deploying to staging
           command: npx netlify deploy -p
+      - when:
+          condition:
+            equal: [develop, << pipeline.git.branch >>]
+          steps:
+            - run:
+                name: Reset bundle file if on develop
+                command: git checkout @ -- bundle-report.html
       - run:
           name: Commiting and pushing changes (if any)
           command: |
