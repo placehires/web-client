@@ -563,6 +563,9 @@ type Query {
   """Get all job templates. Only admin users can do this."""
   jobTemplates: [JobTemplate!]
 
+  """Get all job template from position."""
+  jobTemplateByPosition(id: ID!): JobTemplate
+
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification!]
 

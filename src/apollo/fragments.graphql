@@ -154,3 +154,11 @@ fragment CertificationFields on Certification {
     _id
     name
 }
+
+fragment JobTemplateFields on JobTemplate {
+    _id
+    positionId
+    description
+    certifications
+    skills
+}

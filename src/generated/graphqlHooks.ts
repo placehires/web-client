@@ -970,6 +970,34 @@ export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJob
 export type RecruiterJobsQueryResult = Apollo.QueryResult<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>;
 
 /**
+ * __useJobTemplateByPositionQuery__
+ *
+ * To run a query within a React component, call `useJobTemplateByPositionQuery` and pass it any options that fit your needs.
+ * When your component renders, `useJobTemplateByPositionQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useJobTemplateByPositionQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useJobTemplateByPositionQuery(baseOptions: Apollo.QueryHookOptions<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>(Operations.JobTemplateByPositionDocument, options);
+      }
+export function useJobTemplateByPositionLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>(Operations.JobTemplateByPositionDocument, options);
+        }
+export type JobTemplateByPositionQueryHookResult = ReturnType<typeof useJobTemplateByPositionQuery>;
+export type JobTemplateByPositionLazyQueryHookResult = ReturnType<typeof useJobTemplateByPositionLazyQuery>;
+export type JobTemplateByPositionQueryResult = Apollo.QueryResult<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>;
+
+/**
  * __useNotificationsQuery__
  *
  * To run a query within a React component, call `useNotificationsQuery` and pass it any options that fit your needs.

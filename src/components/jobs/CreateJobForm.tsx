@@ -2,7 +2,9 @@ import {
   ExtendedButton,
   FormikAutocomplete,
   FormikRichTextField,
-  FormikTextField
+  FormikTextField,
+  FormikSlider,
+  findSelectedOptions, getInitialValues, findSelectedOption
 } from "@matchii-dev/react-component-library";
 import {
   Button,
@@ -16,20 +18,27 @@ import {
   useMediaQuery
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Form, Formik } from "formik";
+import { Form, Formik, useFormikContext } from "formik";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS } from "../../constants/general";
 import {
   useCertificationsQuery,
   useCreateJobMutation,
   usePositionsQuery,
-  useSkillsQuery
+  useSkillsQuery,
+  useJobTemplateByPositionQuery, useJobTemplateByPositionLazyQuery
 } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 
 function getSteps() {
   return ["Main Job Form", "Job Template", "Start Questionnaire", "Preview"];
 }
+
+function populate() {
+  const { setFieldValue } = useFormikContext();
+  setFieldValue("qualifications","Ha Ha Ha");
+}
+
 
 const CreateJobForm = () => {
   const classes = useStyles();
@@ -39,10 +48,20 @@ const CreateJobForm = () => {
   const { data: positionData, loading: positionLoading } = usePositionsQuery();
   const { data: skillData, loading: skillLoading } = useSkillsQuery();
   const { data: certificationData, loading: certificationLoading } = useCertificationsQuery();
-
   const skillOptions = skillData?.skills;
   const certificationOptions = certificationData?.certifications;
   const positionOptions = positionData?.positions;
+  const [positionID, setPositionID] = React.useState("");
+
+  const [populated, setPopulated] = React.useState(false);
+
+
+
+
+  const [getJobTemplate, {data: jobTemplateData, loading: jobTemplateLoading}] = useJobTemplateByPositionLazyQuery(
+    {variables: {id: positionID}}
+  );
+
 
   const languageOptions = [
     "English",
@@ -61,6 +80,7 @@ const CreateJobForm = () => {
 
   if (!positionOptions || !skillOptions || !certificationOptions) return null;
 
+
   const mainJobForm = () => {
     return (
       <div>
@@ -70,6 +90,7 @@ const CreateJobForm = () => {
               fullWidth
               options={positionOptions}
               getOptionLabel={(option) => {
+                setPositionID(option._id);
                 return option.name || "";
               }}
               label="Position"
@@ -91,8 +112,7 @@ const CreateJobForm = () => {
             />
           </Grid>
           <Grid item xs={12} sm={12}>
-            <Typography> Years of Experience </Typography>
-            <Slider
+            <FormikSlider
               defaultValue={0}
               getAriaValueText={valuetext}
               aria-labelledby="discrete-slider"
@@ -101,13 +121,6 @@ const CreateJobForm = () => {
               marks
               min={0}
               max={10}
-              onChange={(event, value) => {
-                if (typeof value == "number") {
-                  setYearsOfExperience(value);
-                } else {
-                  setYearsOfExperience(0);
-                }
-              }}
               name="yearsOfExperience"
               aria-label="Years of Experience"
             />
@@ -174,7 +187,11 @@ const CreateJobForm = () => {
     );
   };
 
+
+
+
   const jobFormBody = () => {
+
     return (
       <div>
         {activeStep === steps.length ? (
@@ -187,16 +204,14 @@ const CreateJobForm = () => {
         ) : (
           <div>
             {getStepContent(activeStep)}
-            <div>
-              <Button
-                variant="contained"
-                color="primary"
-                onClick={handleNext}
-                className={classes.buttonArea}
-              >
-                {activeStep === steps.length - 1 ? "Finish" : "Next"}
-              </Button>
-            </div>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleNext}
+              className={classes.buttonArea}
+            >
+              {activeStep === steps.length - 1 ? "Finish" : "Next"}
+            </Button>
           </div>
         )}
       </div>
@@ -204,6 +219,7 @@ const CreateJobForm = () => {
   };
 
   const jobTemplateForm = () => {
+
     return (
       <div>
         <Grid container spacing={3}>
@@ -215,6 +231,7 @@ const CreateJobForm = () => {
               label="Skills"
               name="skills"
               loading={certificationLoading}
+              //defaultValue={}
               options={skillOptions || []}
               getOptionSelected={(opt, val) => opt._id === val._id}
               getOptionLabel={(option) => {
@@ -270,6 +287,29 @@ const CreateJobForm = () => {
               fullWidth
             />
           </Grid>
+
+          <Grid>
+            <div>
+              <Button
+                variant="contained"
+                color="primary"
+                disabled={(positionID) ? false : true}
+                onClick={() => {
+
+                  if(positionID){
+                    setPopulated(true);
+                    getJobTemplate();
+                    console.log((findSelectedOptions(jobTemplateData?.jobTemplateByPosition.skills, skillOptions, "_id")));
+                  }else{
+                    console.log("No position selected");
+                  }
+                }}
+                className={classes.populateButtonArea}
+              >
+                Populate from template
+              </Button>
+            </div>
+          </Grid>
         </Grid>
       </div>
     );
@@ -312,20 +352,21 @@ const CreateJobForm = () => {
         Post a job so others can see it and apply through our matching system
       </Typography>
       <Formik
+        enableReinitialize
         initialValues={{
-          position: null,
+          position: populated ? (findSelectedOption(positionID, positionOptions, "_id")) : (null) || null,
           employmentType: null,
           duration: 0,
           salary: 0,
           language: "",
           languageLevel: "",
           location: "",
-          description: null || "",
-          skills: [],
-          certifications: []
+          description: populated ? (jobTemplateData?.jobTemplateByPosition.description) : ("") || "",  //null || "",
+          qualifications: "",
+          skills: populated ? (findSelectedOptions(jobTemplateData?.jobTemplateByPosition.skills, skillOptions, "_id")) : ([]) || [],
+          certifications: populated ? (findSelectedOptions(jobTemplateData?.jobTemplateByPosition.certifications, certificationOptions, "_id")) : ([]) || []
         }}
         onSubmit={async (values) => {
-          console.log("true or false: " + isVertical);
 
           const {
             position,
@@ -341,7 +382,7 @@ const CreateJobForm = () => {
           } = values;
 
           const jobFields = {
-            positionId: position._id,
+            positionId: position?._id,
             employmentType,
             active: true,
             description,
@@ -355,11 +396,11 @@ const CreateJobForm = () => {
             yearsOfExperience
           };
 
-          /*          const result = await createJob({
+          const result = await createJob({
             variables: {
                 jobFields
             }
-          });*/
+          });
         }}
       >
         <Form className={classes.form}>
@@ -388,9 +429,16 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginLeft: theme.spacing(3)
   },
   buttonArea: {
-    display: "flex",
+    display: "inline",
     justifyContent: "flex-end",
-    marginTop: theme.spacing(3)
+    marginTop: theme.spacing(3),
+    marginLeft: theme.spacing(0.5)
+  },
+  populateButtonArea: {
+    display: "inline",
+    justifyContent: "flex-end",
+    marginTop: theme.spacing(3),
+    marginLeft: theme.spacing(2)
   }
 }));
 

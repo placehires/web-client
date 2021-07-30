@@ -1,0 +1,5 @@
+query JobTemplateByPosition($id: ID!){
+    jobTemplateByPosition(id: $id) {
+        ...JobTemplateFields
+    }
+}

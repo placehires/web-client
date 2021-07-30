@@ -30,3 +30,4 @@ query RecruiterJobs {
     ...JobFields
   }
 }
+
