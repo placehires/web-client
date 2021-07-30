@@ -18,7 +18,7 @@ import {
   useMediaQuery
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Form, Formik, useFormikContext } from "formik";
+import { Form, Formik } from "formik";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS } from "../../constants/general";
 import {
@@ -26,19 +26,13 @@ import {
   useCreateJobMutation,
   usePositionsQuery,
   useSkillsQuery,
-  useJobTemplateByPositionQuery, useJobTemplateByPositionLazyQuery
+  useJobTemplateByPositionLazyQuery
 } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 
 function getSteps() {
   return ["Main Job Form", "Job Template", "Start Questionnaire", "Preview"];
 }
-
-function populate() {
-  const { setFieldValue } = useFormikContext();
-  setFieldValue("qualifications","Ha Ha Ha");
-}
-
 
 const CreateJobForm = () => {
   const classes = useStyles();
