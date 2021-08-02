@@ -203,7 +203,7 @@ const CreateJobForm = () => {
         <Grid container spacing={3}>
           <Grid item xs={12}>
             <Button
-              variant="contained"
+              variant="outlined"
               color="primary"
               disabled={
                 !isEqual(emptyJobDetails, pick(values, ["description", "skills", "certifications"]))
