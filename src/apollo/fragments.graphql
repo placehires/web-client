@@ -146,19 +146,19 @@ fragment PositionFields on Position {
 }
 
 fragment SkillFields on Skill {
-    _id
-    name
+  _id
+  name
 }
 
 fragment CertificationFields on Certification {
-    _id
-    name
+  _id
+  name
 }
 
 fragment JobTemplateFields on JobTemplate {
-    _id
-    positionId
-    description
-    certifications
-    skills
+  _id
+  positionId
+  description
+  certifications
+  skills
 }

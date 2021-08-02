@@ -1,12 +1,13 @@
-import { Button, Container, Typography } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
-import { Link } from "gatsby";
+import { navigate } from "gatsby";
 import React from "react";
 import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
+import PageTitle from "../components/PageTitle";
 import { RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import { useRecruiterJobsQuery } from "../generated/graphqlHooks";
@@ -30,21 +31,14 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
         <h1>{error.message}</h1>
       ) : (
         <>
-          <Container maxWidth="md" className={classes.container}>
-            <Typography component="h1" variant="h4">
-              Your Jobs
-            </Typography>
-            <Button
-              type="submit"
-              variant="contained"
-              color="primary"
-              component={Link}
-              to="/app/jobs/create"
-              className={classes.button}
-            >
-              Create New
-            </Button>
-          </Container>
+          <PageTitle
+            title="Your Jobs"
+            subtitle="View all your previous and current job postings"
+            action={{
+              icon: "add",
+              onClick: () => navigate("/app/jobs/create")
+            }}
+          />
           {data && !data.recruiterJobs.length ? (
             <BoxLayout>
               <Typography variant="h6" align="center">
