@@ -91,11 +91,11 @@ type Company {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
+  industryName: String
 }
 
 input CompanyBasicInfoInput {
@@ -103,8 +103,7 @@ input CompanyBasicInfoInput {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
@@ -241,8 +240,8 @@ type Job {
   language: String
   languageLevel: String
   duration: Int
-  salary: Int
-  yearsOfExperience: Int
+  salary: Range
+  yearsOfExperience: Range
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -256,8 +255,8 @@ input JobFieldsInput {
   language: String
   languageLevel: String
   duration: Int
-  salary: Int
-  yearsOfExperience: Int
+  salary: Range
+  yearsOfExperience: Range
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -293,6 +292,15 @@ input JobTemplateFieldsInput {
   description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
+}
+
+"""Language proficiency type"""
+enum LanguageProficiencyType {
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  ADVANCED
+  PROFICIENT
 }
 
 type Mutation {
@@ -587,6 +595,9 @@ type Query {
   """Get a specific skill"""
   skill(id: ID!): Skill
 }
+
+"""Range custom scalar type"""
+scalar Range
 
 """Recruiter user of the platform"""
 type Recruiter {

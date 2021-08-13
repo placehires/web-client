@@ -24,6 +24,8 @@ export type Scalars = {
   ObjectID: string;
   /** Integers that will have a value greater than 0. */
   PositiveInt: number;
+  /** Range custom scalar type */
+  Range: any;
   /** Url scalar same as https://github.com/Urigo/graphql-scalars/blob/master/src/scalars/URL.ts, but treats empty string as null */
   URL: string;
   /** The `Upload` scalar type represents a file upload. */
@@ -128,11 +130,11 @@ export type Company = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
+  industryName?: Maybe<Scalars['String']>;
 };
 
 export type CompanyBasicInfoInput = {
@@ -140,8 +142,7 @@ export type CompanyBasicInfoInput = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
@@ -272,8 +273,8 @@ export type Job = {
   language?: Maybe<Scalars['String']>;
   languageLevel?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
-  salary?: Maybe<Scalars['Int']>;
-  yearsOfExperience?: Maybe<Scalars['Int']>;
+  salary?: Maybe<Scalars['Range']>;
+  yearsOfExperience?: Maybe<Scalars['Range']>;
   positionId: Scalars['ObjectID'];
   description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
@@ -287,8 +288,8 @@ export type JobFieldsInput = {
   language?: Maybe<Scalars['String']>;
   languageLevel?: Maybe<Scalars['String']>;
   duration?: Maybe<Scalars['Int']>;
-  salary?: Maybe<Scalars['Int']>;
-  yearsOfExperience?: Maybe<Scalars['Int']>;
+  salary?: Maybe<Scalars['Range']>;
+  yearsOfExperience?: Maybe<Scalars['Range']>;
   positionId: Scalars['ObjectID'];
   description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
@@ -327,6 +328,15 @@ export type JobTemplateFieldsInput = {
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
 };
+
+/** Language proficiency type */
+export enum LanguageProficiencyType {
+  BEGINNER = 'BEGINNER',
+  ELEMENTARY = 'ELEMENTARY',
+  INTERMEDIATE = 'INTERMEDIATE',
+  ADVANCED = 'ADVANCED',
+  PROFICIENT = 'PROFICIENT'
+}
 
 export type Mutation = {
   __typename?: 'Mutation';
@@ -879,6 +889,7 @@ export type QuerySkillsArgs = {
 export type QuerySkillArgs = {
   id: Scalars['ID'];
 };
+
 
 /** Recruiter user of the platform */
 export type Recruiter = {

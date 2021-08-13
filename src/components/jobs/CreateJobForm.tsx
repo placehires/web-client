@@ -20,7 +20,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Form, Formik, FormikProps } from "formik";
 import { isEqual, pick } from "lodash";
 import React, { useRef } from "react";
-import { EMPLOYMENT_TYPE_OPTIONS } from "../../constants/general";
+import { EMPLOYMENT_TYPE_OPTIONS, LANGUAGE_LEVEL_OPTIONS } from "../../constants/general";
 import {
   useCertificationsQuery,
   useCreateJobMutation,
@@ -48,9 +48,10 @@ const emptyForm = {
   position: null as Position,
   employmentType: null as EmploymentType,
   duration: 0,
-  salary: 0,
+  salary: [0,0],
   language: "",
   languageLevel: "",
+  yearsOfExperience: [0,0],
   ...emptyJobDetails
 };
 
@@ -68,10 +69,7 @@ const CreateJobForm = () => {
   const certificationOptions = certificationData?.certifications;
   const positionOptions = positionData?.positions;
 
-  const [populated, setPopulated] = React.useState(false);
-
   const getJobTemplate = useCustomLazyQuery(JobTemplateByPositionDocument);
-
   const languageOptions = [
     "English",
     "French",
@@ -82,8 +80,6 @@ const CreateJobForm = () => {
     "Vietnamese",
     "Bark Bark"
   ];
-  const languageLevelOptions = ["Beginner", "Basic", "Intermediate", "Fluent", "Bark Bark"];
-
   const [activeStep, setActiveStep] = React.useState(0);
   const formRef = useRef<HTMLFormElement>();
 
@@ -115,24 +111,6 @@ const CreateJobForm = () => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormikTextField
-              variant="outlined"
-              type="number"
-              name="duration"
-              label="Length of Work Period"
-              fullWidth
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <FormikTextField
-              variant="outlined"
-              type="number"
-              name="salary"
-              label="Desired salary per hour"
-              fullWidth
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
             <FormikAutocomplete
               fullWidth
               name="language"
@@ -142,17 +120,28 @@ const CreateJobForm = () => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormikAutocomplete
+            <FormikTextField
               fullWidth
-              options={languageLevelOptions}
+              select
+              SelectProps={{
+                options: LANGUAGE_LEVEL_OPTIONS
+              }}
               name="languageLevel"
               label="Language Proficiency"
-              getOptionSelected={(opt, val) => opt === val}
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField
+              variant="outlined"
+              type="number"
+              name="duration"
+              label="Length of Work Period"
+              fullWidth
             />
           </Grid>
           <Grid item xs={12} sm={12}>
             <FormikSlider
-              defaultValue={0}
+              aria-labelledby="range-slider"
               valueLabelDisplay="auto"
               step={1}
               marks
@@ -160,6 +149,18 @@ const CreateJobForm = () => {
               max={10}
               name="yearsOfExperience"
               aria-label="Years of Experience"
+            />
+          </Grid>
+          <Grid item xs={12} sm={12}>
+            <FormikSlider
+              aria-labelledby="range-slider"
+              valueLabelDisplay="auto"
+              step={1}
+              marks
+              min={10}
+              max={30}
+              name="salary"
+              aria-label="Hourly salary"
             />
           </Grid>
         </Grid>
@@ -259,6 +260,7 @@ const CreateJobForm = () => {
               name="certifications"
               loading={skillLoading}
               options={certificationOptions || []}
+              getOptionSelected={(opt, val) => opt._id === val._id}
               getOptionLabel={(option) => option.name || ""}
             />
           </Grid>
@@ -302,7 +304,8 @@ const CreateJobForm = () => {
           languageLevel,
           description,
           skills = [],
-          certifications = []
+          certifications = [],
+          yearsOfExperience
         } = values;
 
         const jobFields = {
@@ -315,8 +318,8 @@ const CreateJobForm = () => {
           duration,
           salary,
           skills: skills.map((skill) => skill._id),
-          certifications: certifications.map((certification) => certification._id)
-          // yearsOfExperience
+          certifications: certifications.map((certification) => certification._id),
+          yearsOfExperience
         };
 
         await createJob({

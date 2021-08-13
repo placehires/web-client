@@ -1,7 +1,7 @@
 import { SelectOption } from "@matchii-dev/react-component-library";
 import { startCase } from "lodash";
 import companyPlaceholder from "../assets/icons/companyPlaceholder.png";
-import { ApplicationStatus, EducationDegree, EmploymentType } from "../generated/graphqlTypes";
+import { ApplicationStatus, EducationDegree, EmploymentType, LanguageProficiencyType } from "../generated/graphqlTypes";
 
 const enumToSelectOptions = <T extends string | number>(
   enumObj: Record<string, T>,
@@ -89,6 +89,15 @@ export const employmentTypeToReadable = (type: EmploymentType) =>
 export const EMPLOYMENT_TYPE_OPTIONS = enumToSelectOptions(
   EmploymentType,
   employmentTypeToReadable
+);
+
+export const languageLevelTypeToReadable = (type: LanguageProficiencyType) =>
+  startCase(type.toLowerCase());
+
+
+export const LANGUAGE_LEVEL_OPTIONS = enumToSelectOptions(
+  LanguageProficiencyType,
+  languageLevelTypeToReadable
 );
 
 export const EDUCATION_DEGREE_OPTIONS = [
