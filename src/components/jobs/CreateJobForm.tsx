@@ -30,6 +30,7 @@ import {
 import {
   Certification,
   EmploymentType,
+  LanguageProficiencyType,
   JobTemplateByPositionDocument,
   Position,
   Skill
@@ -50,7 +51,7 @@ const emptyForm = {
   duration: 0,
   salary: [0,0],
   language: "",
-  languageLevel: "",
+  languageLevel: null as LanguageProficiencyType,
   yearsOfExperience: [0,0],
   ...emptyJobDetails
 };

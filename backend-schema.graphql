@@ -238,7 +238,7 @@ type Job {
   active: Boolean
   location: String
   language: String
-  languageLevel: String
+  languageLevel: LanguageProficiencyType
   duration: Int
   salary: Range
   yearsOfExperience: Range
@@ -253,7 +253,7 @@ input JobFieldsInput {
   active: Boolean
   location: String
   language: String
-  languageLevel: String
+  languageLevel: LanguageProficiencyType
   duration: Int
   salary: Range
   yearsOfExperience: Range

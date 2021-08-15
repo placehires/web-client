@@ -271,7 +271,7 @@ export type Job = {
   active?: Maybe<Scalars['Boolean']>;
   location?: Maybe<Scalars['String']>;
   language?: Maybe<Scalars['String']>;
-  languageLevel?: Maybe<Scalars['String']>;
+  languageLevel?: Maybe<LanguageProficiencyType>;
   duration?: Maybe<Scalars['Int']>;
   salary?: Maybe<Scalars['Range']>;
   yearsOfExperience?: Maybe<Scalars['Range']>;
@@ -286,7 +286,7 @@ export type JobFieldsInput = {
   active?: Maybe<Scalars['Boolean']>;
   location?: Maybe<Scalars['String']>;
   language?: Maybe<Scalars['String']>;
-  languageLevel?: Maybe<Scalars['String']>;
+  languageLevel?: Maybe<LanguageProficiencyType>;
   duration?: Maybe<Scalars['Int']>;
   salary?: Maybe<Scalars['Range']>;
   yearsOfExperience?: Maybe<Scalars['Range']>;
