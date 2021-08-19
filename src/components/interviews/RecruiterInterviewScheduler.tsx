@@ -1,40 +1,230 @@
-import React from "react";
-import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
+import React, { useState } from "react";
+import {
+  Button, 
+  Typography, 
+  Grid, 
+  Select, 
+  FormControl, 
+  InputLabel, 
+  MenuItem 
+} from "@material-ui/core";
+import { KeyboardTimePicker } from '@material-ui/pickers';
 import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { LAYOUT_PADDING } from "../../constants/styles";
 
+import "react-big-calendar/lib/css/react-big-calendar.css";
+import { momentLocalizer } from "react-big-calendar";
+import moment from "moment";
+import Scheduler, { Event } from "./Scheduler";
+import TimeRangePicker from "./TimeRangePicker";
+
+const localizer = momentLocalizer(moment);
 
 const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
 
-    return (
-      <div>
-        <div className={classes.topCardFlexBox}>
-          <div>
-            <Typography variant="h4" color="inherit">
-              Schedule My Interview
+  const [events, setEvents] = useState<Event[]>([
+    {
+      start: new Date('Wed Aug 18 2021 10:30:00 GMT-0700 (Pacific Daylight Time)'),
+      end: new Date('Wed Aug 18 2021 12:30:00')
+    },
+    {
+      start: new Date('Wed Aug 18 2021 14:30:00'),
+      end: new Date('Wed Aug 18 2021 15:30:00')
+    },
+    {
+      start: new Date('Wed Aug 19 2021 11:00:00'),
+      end: new Date('Wed Aug 19 2021 15:30:00')
+    },
+  ])
+
+  const [workHours, setWorkHours] = useState<[string, string]>(["10", "17"])
+  const [duration, setDuration] = useState(10);
+  const [location, setLocation] = useState("");
+
+  const [minimumNotice, setMinimumNotice] = useState(1);
+  const [bufferTime, setBufferTime] = useState<Number>(0);
+  const [description, setDescription] = useState("");
+
+  const [timeLocation, setTimeLocation] = useState(0);
+
+  return (
+    <div>
+      <div className={classes.topCardFlexBox}>
+        <div>
+          <Typography variant="h4" color="inherit">
+            Schedule My Interview
+          </Typography>
+          <Typography variant="body1">
+            Select your best time slots.
+          </Typography>
+        </div>
+
+    </div>
+        <BoxLayout>
+          <div className={classes.cueText}>
+            <Typography variant="h5" color="inherit">
+              What is your availability?
             </Typography>
             <Typography variant="body1">
-              Select your best time slots.
+              Please click and drag your available time slots in the calendar.
             </Typography>
           </div>
-  
-      </div>
-          <BoxLayout>
-            yoyoyo
-          </BoxLayout>
-      </div>
+          <Scheduler 
+            events={events}
+            setEvents={setEvents}
+            localizer={localizer}
+            startHour={parseInt(workHours[0])}
+            endHour={parseInt(workHours[1])}
+          />
+
+          <Grid container spacing={3} className={classes.grid} justify="flex-end">
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Work Hours
+              </Typography>
+              <TimeRangePicker selectedTimes={workHours} setSelectedTimes={setWorkHours} />
+            </Grid>
+
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Duration
+              </Typography>
+              <FormControl variant="outlined" className={classes.formControl}>
+                <Select
+                  variant="outlined"
+                  value={duration}
+                  onChange={(event: any) => {setDuration(event.target.value);console.log(event.target.value)}}
+                >
+                  <MenuItem value={10}>10 minutes</MenuItem>
+                  <MenuItem value={15}>15 minutes</MenuItem>
+                  <MenuItem value={20}>20 minutes</MenuItem>
+                  <MenuItem value={30}>30 minutes</MenuItem>
+                  <MenuItem value={45}>45 minutes</MenuItem>
+                  <MenuItem value={60}>1 hour</MenuItem>
+                  <MenuItem value={120}>2 hours</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Location
+              </Typography>
+            </Grid>
+          </Grid>
+
+          <Grid container spacing={3} className={classes.grid} justify="flex-end">
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Minimum notice
+              </Typography>
+              <FormControl variant="outlined" className={classes.formControl}>
+                <Select
+                  variant="outlined"
+                  value={minimumNotice}
+                  onChange={(event: any) => {setMinimumNotice(event.target.value);console.log(event.target.value)}}
+                >
+                  <MenuItem value={1}>1 Day</MenuItem>
+                  <MenuItem value={2}>2 Days</MenuItem>
+                  <MenuItem value={3}>3 Days</MenuItem>
+                  <MenuItem value={7}>1 Week</MenuItem>
+                  <MenuItem value={14}>2 Weeks</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Buffer Time
+              </Typography>
+              <FormControl variant="outlined" className={classes.formControl}>
+                <Select
+                  variant="outlined"
+                  value={bufferTime}
+                  onChange={(event: any) => {setBufferTime(event.target.value);console.log(event.target.value)}}
+                >
+                  <MenuItem value={0}>none</MenuItem>
+                  <MenuItem value={5}>5 minutes</MenuItem>
+                  <MenuItem value={10}>10 minutes</MenuItem>
+                  <MenuItem value={15}>15 minutes</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={4}>
+              <Typography variant="h5">
+                Description
+              </Typography>
+            </Grid>
+          </Grid>
+
+          <hr/>
+
+          <div className={classes.schedulerFooter}>
+            <div className={classes.schedulerFooterInnerBox}>
+              <Typography variant="h6" color="inherit">
+                  All meeting times will be booked in: 
+              </Typography>
+              <FormControl variant="outlined" className={classes.formControl}>
+                <InputLabel>Localization</InputLabel>
+                <Select
+                  variant="outlined"
+                  value={timeLocation}
+                  onChange={(event: any) => {setTimeLocation(event.target.value);;console.log(event.target.value)}}
+                  label="Localization"
+                >
+                  <MenuItem value={0}>Eastern Time - US & CANADA</MenuItem>
+                  <MenuItem value={1}>Whatever Time</MenuItem>
+                  <MenuItem value={2}>Other Time</MenuItem>
+                </Select>
+              </FormControl>
+            </div>
+            <Button
+              className={classes.saveButton}
+              variant="contained" color="primary" size="small"
+              onClick={()=>{console.log(bufferTime)}}
+            >
+              Save
+            </Button>
+          </div>
+        </BoxLayout>
+    </div>
   )
 }
 
 const useStyles = makeStyles((theme: Theme) => ({
+  saveButton: {
+    width: 100,
+    height: 50
+  },
   topCardFlexBox: {
-    display: "flex",
     margin: "auto auto",
-    alignItems: "center",
     maxWidth: theme.breakpoints.values.md,
-    minHeight: 100
+    minHeight: 70,
+  },
+  cueText: {
+    marginBottom: "20px",
+  },
+  grid: {
+    marginTop: theme.spacing(LAYOUT_PADDING)
+  },
+  schedulerFooter: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center"
+  },
+  schedulerFooterInnerBox: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "left",
+    alignItems: "center"
+  },
+  formControl: {
+    margin: theme.spacing(1),
+    minWidth: 200,
   },
 }));
 
