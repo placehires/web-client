@@ -6,7 +6,8 @@ import {
   Select, 
   FormControl, 
   InputLabel, 
-  MenuItem 
+  MenuItem, 
+  TextField
 } from "@material-ui/core";
 import { KeyboardTimePicker } from '@material-ui/pickers';
 import BoxLayout from "../BoxLayout";
@@ -39,13 +40,14 @@ const RecruiterInterviewScheduler = () => {
     },
   ])
 
-  const [workHours, setWorkHours] = useState<[string, string]>(["10", "17"])
-  const [duration, setDuration] = useState(10);
-  const [location, setLocation] = useState("");
+  const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
+  const [interviewDuration, setInterviewDuration] = useState(10);
+  const [bufferTime, setBufferTime] = useState<Number>(0);
 
   const [minimumNotice, setMinimumNotice] = useState(1);
-  const [bufferTime, setBufferTime] = useState<Number>(0);
   const [description, setDescription] = useState("");
+  const [location, setLocation] = useState("");
+
 
   const [timeLocation, setTimeLocation] = useState(0);
 
@@ -60,136 +62,155 @@ const RecruiterInterviewScheduler = () => {
             Select your best time slots.
           </Typography>
         </div>
+      </div>
 
-    </div>
-        <BoxLayout>
-          <div className={classes.cueText}>
-            <Typography variant="h5" color="inherit">
-              What is your availability?
+      <BoxLayout>
+        <div className={classes.cueText}>
+          <Typography variant="h5" color="inherit">
+            What is your availability?
+          </Typography>
+          <Typography variant="body1">
+            Please click and drag your available time slots in the calendar.
+          </Typography>
+        </div>
+        <Scheduler 
+          events={events}
+          setEvents={setEvents}
+          localizer={localizer}
+          startHour={workHours[0]}
+          endHour={workHours[1]}
+        />
+
+        <Grid container spacing={3} className={classes.grid} justify="flex-end">
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Work Hours
             </Typography>
-            <Typography variant="body1">
-              Please click and drag your available time slots in the calendar.
-            </Typography>
-          </div>
-          <Scheduler 
-            events={events}
-            setEvents={setEvents}
-            localizer={localizer}
-            startHour={parseInt(workHours[0])}
-            endHour={parseInt(workHours[1])}
-          />
-
-          <Grid container spacing={3} className={classes.grid} justify="flex-end">
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Work Hours
-              </Typography>
-              <TimeRangePicker selectedTimes={workHours} setSelectedTimes={setWorkHours} />
-            </Grid>
-
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Duration
-              </Typography>
-              <FormControl variant="outlined" className={classes.formControl}>
-                <Select
-                  variant="outlined"
-                  value={duration}
-                  onChange={(event: any) => {setDuration(event.target.value);console.log(event.target.value)}}
-                >
-                  <MenuItem value={10}>10 minutes</MenuItem>
-                  <MenuItem value={15}>15 minutes</MenuItem>
-                  <MenuItem value={20}>20 minutes</MenuItem>
-                  <MenuItem value={30}>30 minutes</MenuItem>
-                  <MenuItem value={45}>45 minutes</MenuItem>
-                  <MenuItem value={60}>1 hour</MenuItem>
-                  <MenuItem value={120}>2 hours</MenuItem>
-                </Select>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Location
-              </Typography>
-            </Grid>
+            <TimeRangePicker selectedTimes={workHours} setSelectedTimes={setWorkHours} />
           </Grid>
 
-          <Grid container spacing={3} className={classes.grid} justify="flex-end">
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Minimum notice
-              </Typography>
-              <FormControl variant="outlined" className={classes.formControl}>
-                <Select
-                  variant="outlined"
-                  value={minimumNotice}
-                  onChange={(event: any) => {setMinimumNotice(event.target.value);console.log(event.target.value)}}
-                >
-                  <MenuItem value={1}>1 Day</MenuItem>
-                  <MenuItem value={2}>2 Days</MenuItem>
-                  <MenuItem value={3}>3 Days</MenuItem>
-                  <MenuItem value={7}>1 Week</MenuItem>
-                  <MenuItem value={14}>2 Weeks</MenuItem>
-                </Select>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Buffer Time
-              </Typography>
-              <FormControl variant="outlined" className={classes.formControl}>
-                <Select
-                  variant="outlined"
-                  value={bufferTime}
-                  onChange={(event: any) => {setBufferTime(event.target.value);console.log(event.target.value)}}
-                >
-                  <MenuItem value={0}>none</MenuItem>
-                  <MenuItem value={5}>5 minutes</MenuItem>
-                  <MenuItem value={10}>10 minutes</MenuItem>
-                  <MenuItem value={15}>15 minutes</MenuItem>
-                </Select>
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={4}>
-              <Typography variant="h5">
-                Description
-              </Typography>
-            </Grid>
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Interview Duration
+            </Typography>
+            <FormControl variant="outlined" className={classes.formControl}>
+              <Select
+                variant="outlined"
+                value={interviewDuration}
+                onChange={(event: any) => {setInterviewDuration(event.target.value);console.log(event.target.value)}}
+              >
+                <MenuItem value={10}>10 minutes</MenuItem>
+                <MenuItem value={15}>15 minutes</MenuItem>
+                <MenuItem value={20}>20 minutes</MenuItem>
+                <MenuItem value={30}>30 minutes</MenuItem>
+                <MenuItem value={45}>45 minutes</MenuItem>
+                <MenuItem value={60}>1 hour</MenuItem>
+                <MenuItem value={120}>2 hours</MenuItem>
+              </Select>
+            </FormControl>
           </Grid>
 
-          <hr/>
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Buffer Time
+            </Typography>
+            <FormControl variant="outlined" className={classes.formControl}>
+              <Select
+                variant="outlined"
+                value={bufferTime}
+                onChange={(event: any) => {setBufferTime(event.target.value);console.log(event.target.value)}}
+              >
+                <MenuItem value={0}>none</MenuItem>
+                <MenuItem value={5}>5 minutes</MenuItem>
+                <MenuItem value={10}>10 minutes</MenuItem>
+                <MenuItem value={15}>15 minutes</MenuItem>
+              </Select>
+            </FormControl>
+          </Grid>
+        </Grid>
 
-          <div className={classes.schedulerFooter}>
-            <div className={classes.schedulerFooterInnerBox}>
-              <Typography variant="h6" color="inherit">
-                  All meeting times will be booked in: 
-              </Typography>
-              <FormControl variant="outlined" className={classes.formControl}>
-                <InputLabel>Localization</InputLabel>
-                <Select
-                  variant="outlined"
-                  value={timeLocation}
-                  onChange={(event: any) => {setTimeLocation(event.target.value);;console.log(event.target.value)}}
-                  label="Localization"
-                >
-                  <MenuItem value={0}>Eastern Time - US & CANADA</MenuItem>
-                  <MenuItem value={1}>Whatever Time</MenuItem>
-                  <MenuItem value={2}>Other Time</MenuItem>
-                </Select>
-              </FormControl>
-            </div>
-            <Button
-              className={classes.saveButton}
-              variant="contained" color="primary" size="small"
-              onClick={()=>{console.log(bufferTime)}}
-            >
-              Save
-            </Button>
+        <Grid container spacing={3} className={classes.grid} justify="flex-end">
+          
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Description
+            </Typography>
+            <TextField
+              id="description"
+              type="text"
+              placeholder="Description"
+              variant="outlined"
+              className={classes.textField}
+              value={description}
+              onChange={(event)=>setDescription(event.target.value)}
+            />
+          </Grid>
+
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Location
+            </Typography>
+            <TextField
+              id="location"
+              type="text"
+              placeholder="Location"
+              variant="outlined"
+              className={classes.textField}
+              value={location}
+              onChange={(event)=>setLocation(event.target.value)}
+            />
+          </Grid>
+
+          <Grid item xs={4}>
+            <Typography variant="h5">
+              Minimum notice
+            </Typography>
+            <FormControl variant="outlined" className={classes.formControl}>
+              <Select
+                variant="outlined"
+                value={minimumNotice}
+                onChange={(event: any) => {setMinimumNotice(event.target.value);console.log(event.target.value)}}
+              >
+                <MenuItem value={1}>1 Day</MenuItem>
+                <MenuItem value={2}>2 Days</MenuItem>
+                <MenuItem value={3}>3 Days</MenuItem>
+                <MenuItem value={7}>1 Week</MenuItem>
+                <MenuItem value={14}>2 Weeks</MenuItem>
+              </Select>
+            </FormControl>
+          </Grid>
+        </Grid>
+
+        <hr/>
+
+        <div className={classes.schedulerFooter}>
+          <div className={classes.schedulerFooterInnerBox}>
+            <Typography variant="h6" color="inherit">
+                All meeting times will be booked in: 
+            </Typography>
+            <FormControl variant="outlined" className={classes.formControl}>
+              <InputLabel>Localization</InputLabel>
+              <Select
+                variant="outlined"
+                value={timeLocation}
+                onChange={(event: any) => {setTimeLocation(event.target.value);;console.log(event.target.value)}}
+                label="Localization"
+              >
+                <MenuItem value={0}>Eastern Time - US & CANADA</MenuItem>
+                <MenuItem value={1}>Whatever Time</MenuItem>
+                <MenuItem value={2}>Other Time</MenuItem>
+              </Select>
+            </FormControl>
           </div>
-        </BoxLayout>
+          <Button
+            className={classes.saveButton}
+            variant="contained" color="primary" size="small"
+            onClick={()=>{console.log(bufferTime)}}
+          >
+            Save
+          </Button>
+        </div>
+      </BoxLayout>
     </div>
   )
 }
@@ -208,7 +229,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginBottom: "20px",
   },
   grid: {
-    marginTop: theme.spacing(LAYOUT_PADDING)
+    marginTop: theme.spacing(LAYOUT_PADDING),
   },
   schedulerFooter: {
     display: "flex",
@@ -226,6 +247,9 @@ const useStyles = makeStyles((theme: Theme) => ({
     margin: theme.spacing(1),
     minWidth: 200,
   },
+  textField: {
+    margin: "0.5rem"
+  }
 }));
 
 export default RecruiterInterviewScheduler;
