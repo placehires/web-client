@@ -21,8 +21,6 @@ export type Event = {
 const Scheduler: React.FC<SchedulerProps> = ({localizer, events, setEvents, startHour, endHour}) => {
 
   const classes = useStyles();
-  console.log(startHour)
-  console.log(endHour)
 
   return (
     <>
@@ -43,9 +41,7 @@ const Scheduler: React.FC<SchedulerProps> = ({localizer, events, setEvents, star
           const start = slotInfo.start;
           const end = slotInfo.end;
           setEvents([...events, {start, end}]);
-          console.log( "start: " + slotInfo.start )
-        }
-        }
+        }}
       />
     </>
   );

@@ -28,28 +28,54 @@ const RecruiterInterviewScheduler = () => {
   const [events, setEvents] = useState<Event[]>([
     {
       start: new Date('Wed Aug 18 2021 10:30:00 GMT-0700 (Pacific Daylight Time)'),
-      end: new Date('Wed Aug 18 2021 12:30:00')
+      end: new Date('Wed Aug 18 2021 10:40:00')
     },
     {
-      start: new Date('Wed Aug 18 2021 14:30:00'),
-      end: new Date('Wed Aug 18 2021 15:30:00')
+      start: new Date('Wed Aug 18 2021 10:50:00'),
+      end: new Date('Wed Aug 18 2021 11:00:00')
     },
     {
-      start: new Date('Wed Aug 19 2021 11:00:00'),
-      end: new Date('Wed Aug 19 2021 15:30:00')
+      start: new Date('Wed Aug 18 2021 11:10:00'),
+      end: new Date('Wed Aug 18 2021 11:20:00')
+    },
+    {
+      start: new Date('Wed Aug 18 2021 11:30:00'),
+      end: new Date('Wed Aug 18 2021 11:40:00')
     },
   ])
 
   const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
   const [interviewDuration, setInterviewDuration] = useState(10);
-  const [bufferTime, setBufferTime] = useState<Number>(0);
+  const [bufferTime, setBufferTime] = useState(0);
 
   const [minimumNotice, setMinimumNotice] = useState(1);
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
 
-
   const [timeLocation, setTimeLocation] = useState(0);
+
+  const handleSave = () => {
+    console.log("%c" + "Save Clicked", "color:red; font-weight:bold;")
+    console.log("%c" + "Duration: " + interviewDuration, "color:blue; font-weight:bold;")
+    console.log("%c" + "Buffer: " + bufferTime, "color:blue; font-weight:bold;")
+
+    let newEvents: Event[] = [];
+    events.forEach((event) => {
+      let start = moment(event.start);
+      let end = moment(event.end);
+      let tempTime = moment(start);
+
+      while (tempTime.add(interviewDuration, "minutes") <= end) {
+        newEvents.push({
+          start: tempTime.subtract(interviewDuration, "minutes").format(),
+          end: tempTime.add(interviewDuration, "minutes").format()
+        })
+        tempTime.add(bufferTime, "minutes")
+      }
+    })
+    console.log(newEvents);
+    return newEvents;
+  }
 
   return (
     <div>
@@ -97,7 +123,7 @@ const RecruiterInterviewScheduler = () => {
               <Select
                 variant="outlined"
                 value={interviewDuration}
-                onChange={(event: any) => {setInterviewDuration(event.target.value);console.log(event.target.value)}}
+                onChange={(event: any) => {setInterviewDuration(event.target.value);}}
               >
                 <MenuItem value={10}>10 minutes</MenuItem>
                 <MenuItem value={15}>15 minutes</MenuItem>
@@ -118,7 +144,7 @@ const RecruiterInterviewScheduler = () => {
               <Select
                 variant="outlined"
                 value={bufferTime}
-                onChange={(event: any) => {setBufferTime(event.target.value);console.log(event.target.value)}}
+                onChange={(event: any) => {setBufferTime(event.target.value);}}
               >
                 <MenuItem value={0}>none</MenuItem>
                 <MenuItem value={5}>5 minutes</MenuItem>
@@ -157,7 +183,7 @@ const RecruiterInterviewScheduler = () => {
               variant="outlined"
               className={classes.textField}
               value={location}
-              onChange={(event)=>setLocation(event.target.value)}
+              onChange={(event)=>{setLocation(event.target.value)}}
             />
           </Grid>
 
@@ -169,7 +195,7 @@ const RecruiterInterviewScheduler = () => {
               <Select
                 variant="outlined"
                 value={minimumNotice}
-                onChange={(event: any) => {setMinimumNotice(event.target.value);console.log(event.target.value)}}
+                onChange={(event: any) => {setMinimumNotice(event.target.value);}}
               >
                 <MenuItem value={1}>1 Day</MenuItem>
                 <MenuItem value={2}>2 Days</MenuItem>
@@ -189,11 +215,12 @@ const RecruiterInterviewScheduler = () => {
                 All meeting times will be booked in: 
             </Typography>
             <FormControl variant="outlined" className={classes.formControl}>
+              {/* TODO: add actual locale functionality */}
               <InputLabel>Localization</InputLabel>
               <Select
                 variant="outlined"
                 value={timeLocation}
-                onChange={(event: any) => {setTimeLocation(event.target.value);;console.log(event.target.value)}}
+                onChange={(event: any) => {setTimeLocation(event.target.value);}}
                 label="Localization"
               >
                 <MenuItem value={0}>Eastern Time - US & CANADA</MenuItem>
@@ -205,7 +232,7 @@ const RecruiterInterviewScheduler = () => {
           <Button
             className={classes.saveButton}
             variant="contained" color="primary" size="small"
-            onClick={()=>{console.log(bufferTime)}}
+            onClick={handleSave}
           >
             Save
           </Button>
@@ -229,7 +256,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginBottom: "20px",
   },
   grid: {
-    marginTop: theme.spacing(LAYOUT_PADDING),
+    // marginTop: theme.spacing(LAYOUT_PADDING),
   },
   schedulerFooter: {
     display: "flex",
