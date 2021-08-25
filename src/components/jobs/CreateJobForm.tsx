@@ -36,6 +36,8 @@ import {
   Skill
 } from "../../generated/graphqlTypes";
 import { useCustomLazyQuery } from "../../hooks/apolloHooks";
+import ISO6391 from 'iso-639-1';
+
 
 const steps = ["Basic Information", "Job Details", "Preview"];
 
@@ -116,7 +118,7 @@ const CreateJobForm = () => {
               fullWidth
               name="language"
               label="Language"
-              options={languageOptions}
+              options={ISO6391.getAllNames()}
               getOptionSelected={(opt, val) => opt === val}
             />
           </Grid>
@@ -314,7 +316,7 @@ const CreateJobForm = () => {
           employmentType,
           active: true,
           description,
-          language,
+          language: ISO6391.getCode(language).toUpperCase(),
           languageLevel,
           duration,
           salary,
