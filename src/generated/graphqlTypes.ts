@@ -18,14 +18,16 @@ export type Scalars = {
   DateTime: Date;
   /** A field whose value conforms to the standard internet email address format as specified in RFC822: https://www.w3.org/Protocols/rfc822/. */
   EmailAddress: string;
+  /** Integer Range scalar */
+  IntRange: any;
+  /** Language scalar */
+  Language: any;
   /** Integers that will have a value of 0 or more. */
   NonNegativeInt: any;
   /** A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c */
   ObjectID: string;
   /** Integers that will have a value greater than 0. */
   PositiveInt: number;
-  /** Range custom scalar type */
-  Range: any;
   /** Url scalar same as https://github.com/Urigo/graphql-scalars/blob/master/src/scalars/URL.ts, but treats empty string as null */
   URL: string;
   /** The `Upload` scalar type represents a file upload. */
@@ -250,6 +252,7 @@ export type Industry = {
   active?: Maybe<Scalars['Boolean']>;
 };
 
+
 /** Issues reported by users */
 export type Issue = {
   __typename?: 'Issue';
@@ -270,11 +273,11 @@ export type Job = {
   employmentType: EmploymentType;
   active?: Maybe<Scalars['Boolean']>;
   location?: Maybe<Scalars['String']>;
-  language?: Maybe<Scalars['String']>;
+  language?: Maybe<Scalars['Language']>;
   languageLevel?: Maybe<LanguageProficiencyType>;
   duration?: Maybe<Scalars['Int']>;
-  salary?: Maybe<Scalars['Range']>;
-  yearsOfExperience?: Maybe<Scalars['Range']>;
+  salary?: Maybe<Scalars['IntRange']>;
+  yearsOfExperience?: Maybe<Scalars['IntRange']>;
   positionId: Scalars['ObjectID'];
   description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
@@ -285,11 +288,11 @@ export type JobFieldsInput = {
   employmentType: EmploymentType;
   active?: Maybe<Scalars['Boolean']>;
   location?: Maybe<Scalars['String']>;
-  language?: Maybe<Scalars['String']>;
+  language?: Maybe<Scalars['Language']>;
   languageLevel?: Maybe<LanguageProficiencyType>;
   duration?: Maybe<Scalars['Int']>;
-  salary?: Maybe<Scalars['Range']>;
-  yearsOfExperience?: Maybe<Scalars['Range']>;
+  salary?: Maybe<Scalars['IntRange']>;
+  yearsOfExperience?: Maybe<Scalars['IntRange']>;
   positionId: Scalars['ObjectID'];
   description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
@@ -328,6 +331,7 @@ export type JobTemplateFieldsInput = {
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
 };
+
 
 /** Language proficiency type */
 export enum LanguageProficiencyType {
@@ -759,7 +763,7 @@ export type Query = {
   jobTemplate?: Maybe<JobTemplate>;
   /** Get all job templates. Only admin users can do this. */
   jobTemplates?: Maybe<Array<JobTemplate>>;
-  /** Get all job template from position. */
+  /** Get job template of a position. */
   jobTemplateByPosition?: Maybe<JobTemplate>;
   /** Get all notifications of the current user (limited at 20) */
   notifications?: Maybe<Array<Notification>>;
@@ -889,7 +893,6 @@ export type QuerySkillsArgs = {
 export type QuerySkillArgs = {
   id: Scalars['ID'];
 };
-
 
 /** Recruiter user of the platform */
 export type Recruiter = {

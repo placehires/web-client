@@ -310,7 +310,7 @@ const CreateJobForm = () => {
           certifications = [],
           yearsOfExperience
         } = values;
-
+        
         const jobFields = {
           positionId: position?._id,
           employmentType,

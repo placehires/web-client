@@ -219,6 +219,9 @@ type Industry {
   active: Boolean
 }
 
+"""Integer Range scalar"""
+scalar IntRange
+
 """Issues reported by users"""
 type Issue {
   _id: ObjectID!
@@ -237,11 +240,11 @@ type Job {
   employmentType: EmploymentType!
   active: Boolean
   location: String
-  language: String
+  language: Language
   languageLevel: LanguageProficiencyType
   duration: Int
-  salary: Range
-  yearsOfExperience: Range
+  salary: IntRange
+  yearsOfExperience: IntRange
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -252,11 +255,11 @@ input JobFieldsInput {
   employmentType: EmploymentType!
   active: Boolean
   location: String
-  language: String
+  language: Language
   languageLevel: LanguageProficiencyType
   duration: Int
-  salary: Range
-  yearsOfExperience: Range
+  salary: IntRange
+  yearsOfExperience: IntRange
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -293,6 +296,9 @@ input JobTemplateFieldsInput {
   certifications: [ObjectID]
   skills: [ObjectID]
 }
+
+"""Language scalar"""
+scalar Language
 
 """Language proficiency type"""
 enum LanguageProficiencyType {
@@ -571,7 +577,7 @@ type Query {
   """Get all job templates. Only admin users can do this."""
   jobTemplates: [JobTemplate!]
 
-  """Get all job template from position."""
+  """Get job template of a position."""
   jobTemplateByPosition(id: ID!): JobTemplate
 
   """Get all notifications of the current user (limited at 20)"""
@@ -595,9 +601,6 @@ type Query {
   """Get a specific skill"""
   skill(id: ID!): Skill
 }
-
-"""Range custom scalar type"""
-scalar Range
 
 """Recruiter user of the platform"""
 type Recruiter {
