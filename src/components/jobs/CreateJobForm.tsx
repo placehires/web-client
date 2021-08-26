@@ -1,10 +1,10 @@
 import {
+  ExtendedButton,
   findSelectedOptions,
   FormikAutocomplete,
   FormikRichTextField,
   FormikSlider,
-  FormikTextField,
-  ExtendedButton
+  FormikTextField
 } from "@matchii-dev/react-component-library";
 import {
   Button,
@@ -18,6 +18,7 @@ import {
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { Form, Formik, FormikProps } from "formik";
+import ISO6391 from "iso-639-1";
 import { isEqual, pick } from "lodash";
 import React, { useRef } from "react";
 import { EMPLOYMENT_TYPE_OPTIONS, LANGUAGE_LEVEL_OPTIONS } from "../../constants/general";
@@ -30,14 +31,12 @@ import {
 import {
   Certification,
   EmploymentType,
-  LanguageProficiencyType,
   JobTemplateByPositionDocument,
+  LanguageProficiencyType,
   Position,
   Skill
 } from "../../generated/graphqlTypes";
 import { useCustomLazyQuery } from "../../hooks/apolloHooks";
-import ISO6391 from 'iso-639-1';
-
 
 const steps = ["Basic Information", "Job Details", "Preview"];
 
@@ -51,10 +50,10 @@ const emptyForm = {
   position: null as Position,
   employmentType: null as EmploymentType,
   duration: 0,
-  salary: [0,0],
+  salary: [0, 0],
   language: "",
   languageLevel: null as LanguageProficiencyType,
-  yearsOfExperience: [0,0],
+  yearsOfExperience: [0, 0],
   ...emptyJobDetails
 };
 
@@ -62,7 +61,7 @@ type JobForm = typeof emptyForm;
 
 const CreateJobForm = () => {
   const classes = useStyles();
-  const [createJob, { loading }] = useCreateJobMutation();
+  const [createJob] = useCreateJobMutation();
   const isVertical = useMediaQuery("(min-width:1000px)");
 
   const { data: positionData, loading: positionLoading } = usePositionsQuery();
@@ -73,16 +72,6 @@ const CreateJobForm = () => {
   const positionOptions = positionData?.positions;
 
   const getJobTemplate = useCustomLazyQuery(JobTemplateByPositionDocument);
-  const languageOptions = [
-    "English",
-    "French",
-    "Chinese",
-    "Russian",
-    "Italian",
-    "German",
-    "Vietnamese",
-    "Bark Bark"
-  ];
   const [activeStep, setActiveStep] = React.useState(0);
   const formRef = useRef<HTMLFormElement>();
 
@@ -142,7 +131,8 @@ const CreateJobForm = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={12} sm={12}>
+          <Grid item xs={12} sm={6}/>
+          <Grid item xs={12} sm={6}>
             <FormikSlider
               aria-labelledby="range-slider"
               valueLabelDisplay="auto"
@@ -154,7 +144,7 @@ const CreateJobForm = () => {
               aria-label="Years of Experience"
             />
           </Grid>
-          <Grid item xs={12} sm={12}>
+          <Grid item xs={12} sm={6}>
             <FormikSlider
               aria-labelledby="range-slider"
               valueLabelDisplay="auto"
@@ -163,6 +153,7 @@ const CreateJobForm = () => {
               min={10}
               max={30}
               name="salary"
+              label="Salary (hourly)"
               aria-label="Hourly salary"
             />
           </Grid>
@@ -310,13 +301,13 @@ const CreateJobForm = () => {
           certifications = [],
           yearsOfExperience
         } = values;
-        
+
         const jobFields = {
           positionId: position?._id,
           employmentType,
           active: true,
           description,
-          language: ISO6391.getCode(language).toUpperCase(),
+          language: ISO6391.getCode(language),
           languageLevel,
           duration,
           salary,
@@ -324,7 +315,6 @@ const CreateJobForm = () => {
           certifications: certifications.map((certification) => certification._id),
           yearsOfExperience
         };
-
         await createJob({
           variables: {
             jobFields
