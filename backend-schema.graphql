@@ -91,11 +91,11 @@ type Company {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
+  industryName: String
 }
 
 input CompanyBasicInfoInput {
@@ -103,8 +103,7 @@ input CompanyBasicInfoInput {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
@@ -220,6 +219,33 @@ type Industry {
   active: Boolean
 }
 
+"""Interview"""
+type Interview {
+  _id: ObjectID!
+  jobId: ObjectID!
+  applicantId: String
+  startTime: DateTime
+  endTime: DateTime
+}
+
+"""Interview details"""
+type InterviewDetails {
+  location: String
+  minimumNotice: String
+  description: String
+}
+
+input InterviewDetailsFieldsInput {
+  location: String
+  minimumNotice: String
+  description: String
+}
+
+input InterviewFieldsInput {
+  startTime: DateTime
+  endTime: DateTime
+}
+
 """Issues reported by users"""
 type Issue {
   _id: ObjectID!
@@ -247,6 +273,7 @@ type Job {
   description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
+  interviewDetails: InterviewDetails
 }
 
 input JobFieldsInput {
@@ -379,6 +406,15 @@ type Mutation {
   """Delete a an industry by id"""
   deleteIndustry(id: ID!): Industry
 
+  """Create a new interview slot"""
+  createInterview(jobId: ObjectID!, interviewFields: InterviewFieldsInput!): Interview
+
+  """Assign an applicantId to an interview"""
+  selectInterview(id: ID!, applicantId: String!): Interview
+
+  """Update an interview time"""
+  updateInterviewTime(id: ID!, interviewFields: InterviewFieldsInput!): Interview
+
   """Create (report) a new issue"""
   createIssue(message: String!): Issue!
 
@@ -393,6 +429,9 @@ type Mutation {
 
   """Update the details of a specific job posting"""
   updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Update the details of a specific job posting's interview"""
+  updateInterviewDetails(id: ID!, interviewDetailsFields: InterviewDetailsFieldsInput!): Job
 
   """Create a new job template"""
   createJobTemplate(jobTemplateFields: JobTemplateFieldsInput!): JobTemplate
@@ -538,6 +577,12 @@ type Query {
 
   """Get all industries"""
   industries(active: Boolean): [Industry!]
+
+  """Get a specific interview"""
+  interview(id: ID!): Interview
+
+  """Get all interviews"""
+  interviews: [Interview!]
 
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]

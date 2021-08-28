@@ -128,11 +128,11 @@ export type Company = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
+  industryName?: Maybe<Scalars['String']>;
 };
 
 export type CompanyBasicInfoInput = {
@@ -140,8 +140,7 @@ export type CompanyBasicInfoInput = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
@@ -249,6 +248,35 @@ export type Industry = {
   active?: Maybe<Scalars['Boolean']>;
 };
 
+/** Interview */
+export type Interview = {
+  __typename?: 'Interview';
+  _id: Scalars['ObjectID'];
+  jobId: Scalars['ObjectID'];
+  applicantId?: Maybe<Scalars['String']>;
+  startTime?: Maybe<Scalars['DateTime']>;
+  endTime?: Maybe<Scalars['DateTime']>;
+};
+
+/** Interview details */
+export type InterviewDetails = {
+  __typename?: 'InterviewDetails';
+  location?: Maybe<Scalars['String']>;
+  minimumNotice?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+};
+
+export type InterviewDetailsFieldsInput = {
+  location?: Maybe<Scalars['String']>;
+  minimumNotice?: Maybe<Scalars['String']>;
+  description?: Maybe<Scalars['String']>;
+};
+
+export type InterviewFieldsInput = {
+  startTime?: Maybe<Scalars['DateTime']>;
+  endTime?: Maybe<Scalars['DateTime']>;
+};
+
 /** Issues reported by users */
 export type Issue = {
   __typename?: 'Issue';
@@ -278,6 +306,7 @@ export type Job = {
   description: Scalars['String'];
   certifications?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   skills?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  interviewDetails?: Maybe<InterviewDetails>;
 };
 
 export type JobFieldsInput = {
@@ -380,6 +409,12 @@ export type Mutation = {
   updateIndustry?: Maybe<Industry>;
   /** Delete a an industry by id */
   deleteIndustry?: Maybe<Industry>;
+  /** Create a new interview slot */
+  createInterview?: Maybe<Interview>;
+  /** Assign an applicantId to an interview */
+  selectInterview?: Maybe<Interview>;
+  /** Update an interview time */
+  updateInterviewTime?: Maybe<Interview>;
   /** Create (report) a new issue */
   createIssue: Issue;
   /** Mark issue as resolved */
@@ -390,6 +425,8 @@ export type Mutation = {
   createJob?: Maybe<Job>;
   /** Update the details of a specific job posting */
   updateJob?: Maybe<Job>;
+  /** Update the details of a specific job posting's interview */
+  updateInterviewDetails?: Maybe<Job>;
   /** Create a new job template */
   createJobTemplate?: Maybe<JobTemplate>;
   /** Update the details of a specific job template */
@@ -567,6 +604,24 @@ export type MutationDeleteIndustryArgs = {
 };
 
 
+export type MutationCreateInterviewArgs = {
+  jobId: Scalars['ObjectID'];
+  interviewFields: InterviewFieldsInput;
+};
+
+
+export type MutationSelectInterviewArgs = {
+  id: Scalars['ID'];
+  applicantId: Scalars['String'];
+};
+
+
+export type MutationUpdateInterviewTimeArgs = {
+  id: Scalars['ID'];
+  interviewFields: InterviewFieldsInput;
+};
+
+
 export type MutationCreateIssueArgs = {
   message: Scalars['String'];
 };
@@ -590,6 +645,12 @@ export type MutationCreateJobArgs = {
 export type MutationUpdateJobArgs = {
   id: Scalars['ID'];
   jobFields: JobFieldsInput;
+};
+
+
+export type MutationUpdateInterviewDetailsArgs = {
+  id: Scalars['ID'];
+  interviewDetailsFields: InterviewDetailsFieldsInput;
 };
 
 
@@ -733,6 +794,10 @@ export type Query = {
   industry?: Maybe<Industry>;
   /** Get all industries */
   industries?: Maybe<Array<Industry>>;
+  /** Get a specific interview */
+  interview?: Maybe<Interview>;
+  /** Get all interviews */
+  interviews?: Maybe<Array<Interview>>;
   /** Get reported issues (paginated) */
   issues?: Maybe<Array<Issue>>;
   /** Get unresolved issues on the platform. Admin users allowed only */
@@ -824,6 +889,11 @@ export type QueryIndustryArgs = {
 
 export type QueryIndustriesArgs = {
   active?: Maybe<Scalars['Boolean']>;
+};
+
+
+export type QueryInterviewArgs = {
+  id: Scalars['ID'];
 };
 
 
