@@ -57,6 +57,28 @@ const emptyForm = {
   ...emptyJobDetails
 };
 
+const salarySliderMarks = [
+  {
+    value: 10,
+    label: '$10'
+  },
+  {
+    value: 30,
+    label: '$30'
+  }
+];
+
+const yearsOfExpSliderMarks = [
+  {
+    value: 0,
+    label: '0'
+  },
+  {
+    value: 10,
+    label: '10'
+  }
+];
+
 type JobForm = typeof emptyForm;
 
 const CreateJobForm = () => {
@@ -138,10 +160,10 @@ const CreateJobForm = () => {
               aria-labelledby="range-slider"
               valueLabelDisplay="auto"
               step={1}
-              marks
               min={0}
               max={10}
               name="yearsOfExperience"
+              marks={yearsOfExpSliderMarks}
               aria-label="Years of Experience"
             />
           </Grid>
@@ -150,11 +172,11 @@ const CreateJobForm = () => {
               aria-labelledby="range-slider"
               valueLabelDisplay="auto"
               step={1}
-              marks
               min={10}
               max={30}
               name="salary"
               label="Salary (hourly)"
+              marks={salarySliderMarks}
               aria-label="Hourly salary"
             />
           </Grid>
