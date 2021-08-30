@@ -50,10 +50,10 @@ const emptyForm = {
   position: null as Position,
   employmentType: null as EmploymentType,
   duration: 0,
-  salary: [0, 0],
+  salary: [10, 30],
   language: "",
   languageLevel: null as LanguageProficiencyType,
-  yearsOfExperience: [0, 0],
+  yearsOfExperience: [0, 10],
   ...emptyJobDetails
 };
 
@@ -75,7 +75,7 @@ const CreateJobForm = () => {
   const [activeStep, setActiveStep] = React.useState(0);
   const formRef = useRef<HTMLFormElement>();
 
-  const basicInfo = () => {
+  const basicInfo = ({ values, setValues }: FormikProps<JobForm>) => {
     return (
       <div>
         <Grid container spacing={3}>
@@ -118,6 +118,7 @@ const CreateJobForm = () => {
               SelectProps={{
                 options: LANGUAGE_LEVEL_OPTIONS
               }}
+              required={values.language ? true : false}
               name="languageLevel"
               label="Language Proficiency"
             />
@@ -266,7 +267,7 @@ const CreateJobForm = () => {
   const getStepContent = (formikProps: FormikProps<JobForm>, stepIndex: number) => {
     switch (stepIndex) {
       case 0:
-        return basicInfo();
+        return basicInfo(formikProps);
       case 1:
         return jobDetailsForm(formikProps);
       case 2:

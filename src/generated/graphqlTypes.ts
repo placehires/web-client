@@ -20,7 +20,7 @@ export type Scalars = {
   EmailAddress: string;
   /** Integer Range scalar */
   IntRange: any;
-  /** Language scalar */
+  /** Language scalar as specified by ISO 639-1. */
   Language: any;
   /** Integers that will have a value of 0 or more. */
   NonNegativeInt: any;
@@ -248,7 +248,7 @@ export type Feedback = {
 export type Industry = {
   __typename?: 'Industry';
   _id: Scalars['ObjectID'];
-  name?: Maybe<Scalars['String']>;
+  name: Scalars['String'];
   active?: Maybe<Scalars['Boolean']>;
 };
 
@@ -427,6 +427,22 @@ export type Mutation = {
   createPosition?: Maybe<Position>;
   /** Delete an existing position if unused */
   deletePosition?: Maybe<Position>;
+  /** Create a new option group */
+  createOptionGroup?: Maybe<OptionGroup>;
+  /** Delete a option group. This is only allowed if there aren't any questions that use this group */
+  deleteOptionGroup?: Maybe<OptionGroup>;
+  /** Create a new question */
+  createQuestion?: Maybe<Question>;
+  /** Create new questions */
+  createQuestions?: Maybe<Array<Maybe<Question>>>;
+  /** Delete a question. This is only if question is not used by questionnaire */
+  deleteQuestion?: Maybe<Question>;
+  /** Create a new questionnaire */
+  createQuestionnaire?: Maybe<Questionnaire>;
+  /** Create a new questionnaire variable */
+  createQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
+  /** Delete a questionnaire variable. This is only allowed if there aren't any questions that use this variable */
+  deleteQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Sign up a Recruiter user */
   signUpRecruiter?: Maybe<Recruiter>;
   /** Update the profile details of a specific recruiter user */
@@ -654,6 +670,46 @@ export type MutationDeletePositionArgs = {
 };
 
 
+export type MutationCreateOptionGroupArgs = {
+  optionGroupFields: OptionGroupInput;
+};
+
+
+export type MutationDeleteOptionGroupArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
+export type MutationCreateQuestionArgs = {
+  questionFields: QuestionInput;
+};
+
+
+export type MutationCreateQuestionsArgs = {
+  questionsFields: Array<QuestionInput>;
+};
+
+
+export type MutationDeleteQuestionArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
+export type MutationCreateQuestionnaireArgs = {
+  questionnaireFields: QuestionnaireInput;
+};
+
+
+export type MutationCreateQuestionnaireVariableArgs = {
+  name?: Maybe<Scalars['String']>;
+};
+
+
+export type MutationDeleteQuestionnaireVariableArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
 export type MutationSignUpRecruiterArgs = {
   userInput: UserSignUpInput;
   companyInput: CompanySignUpInput;
@@ -697,6 +753,20 @@ export type Notification = {
   read?: Maybe<Scalars['Boolean']>;
 };
 
+
+/** A group of reusable options */
+export type OptionGroup = {
+  __typename?: 'OptionGroup';
+  _id: Scalars['ObjectID'];
+  name: Scalars['String'];
+  options: Array<Maybe<QuestionOption>>;
+  withScores?: Maybe<Scalars['Boolean']>;
+};
+
+export type OptionGroupInput = {
+  name: Scalars['String'];
+  options: Array<QuestionOptionInput>;
+};
 
 /** A position on job template */
 export type Position = {
@@ -771,6 +841,16 @@ export type Query = {
   position?: Maybe<Position>;
   /** Get all position. Only admin users can do this. */
   positions?: Maybe<Array<Position>>;
+  /** Get all option groups */
+  optionGroups?: Maybe<Array<OptionGroup>>;
+  /** Get all questions with variables */
+  questionsWithVariables?: Maybe<Array<Question>>;
+  /** Get all questionnaires */
+  questionnaires?: Maybe<Array<Questionnaire>>;
+  /** Get all variables */
+  questionnaireVariables?: Maybe<Array<QuestionnaireVariable>>;
+  /** Get a specific variable */
+  questionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Get a specific recruiter user on the platform */
   recruiter?: Maybe<Recruiter>;
   /** Get unverified recruiters on the platform. Admin users allowed only. */
@@ -880,6 +960,11 @@ export type QueryPositionsArgs = {
 };
 
 
+export type QueryQuestionnaireVariableArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type QueryRecruiterArgs = {
   id: Scalars['ID'];
 };
@@ -892,6 +977,81 @@ export type QuerySkillsArgs = {
 
 export type QuerySkillArgs = {
   id: Scalars['ID'];
+};
+
+/** Question used in questionnaires */
+export type Question = {
+  __typename?: 'Question';
+  _id: Scalars['ObjectID'];
+  title: Scalars['String'];
+  type: QuestionType;
+  userTarget: Role;
+  optionGroupId?: Maybe<Scalars['ObjectID']>;
+  options: Array<QuestionOption>;
+  singleVariableDetails?: Maybe<SingleVariableDetails>;
+  twoVariablesDetails?: Maybe<TwoVariablesDetails>;
+};
+
+export type QuestionInput = {
+  title: Scalars['String'];
+  type: QuestionType;
+  userTarget: Role;
+  optionGroupId?: Maybe<Scalars['ObjectID']>;
+  options?: Maybe<Array<QuestionOptionInput>>;
+  singleVariableDetails?: Maybe<SingleVariableDetailsInput>;
+  twoVariablesDetails?: Maybe<TwoVariablesDetailsInput>;
+};
+
+/** An option in a question */
+export type QuestionOption = {
+  __typename?: 'QuestionOption';
+  _id: Scalars['ObjectID'];
+  text: Scalars['String'];
+  score?: Maybe<Scalars['Float']>;
+};
+
+export type QuestionOptionInput = {
+  text: Scalars['String'];
+  score?: Maybe<Scalars['Float']>;
+};
+
+/** Type of questionnaire question */
+export enum QuestionType {
+  TEXT_SHORT = 'TEXT_SHORT',
+  TEXT_LONG = 'TEXT_LONG',
+  MULTIPLE_CHOICE = 'MULTIPLE_CHOICE',
+  CHECKBOX = 'CHECKBOX',
+  SINGLE_VARIABLE = 'SINGLE_VARIABLE',
+  TWO_VARIABLES = 'TWO_VARIABLES'
+}
+
+/** Questionnaire used to help the matching */
+export type Questionnaire = {
+  __typename?: 'Questionnaire';
+  _id: Scalars['ObjectID'];
+  industryId: Scalars['ObjectID'];
+  userTarget: Role;
+  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  industryName: Scalars['String'];
+  singleVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
+  twoVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
+};
+
+export type QuestionnaireInput = {
+  industryId: Scalars['ObjectID'];
+  userTarget: Role;
+  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+};
+
+/** A variable to be measured using questionnaire */
+export type QuestionnaireVariable = {
+  __typename?: 'QuestionnaireVariable';
+  _id: Scalars['ObjectID'];
+  name: Scalars['String'];
 };
 
 /** Recruiter user of the platform */
@@ -908,6 +1068,26 @@ export type Recruiter = {
   companyId: Scalars['ObjectID'];
   verified?: Maybe<Scalars['Boolean']>;
   company?: Maybe<Company>;
+};
+
+/** User role */
+export enum Role {
+  APPLICANT = 'APPLICANT',
+  RECRUITER = 'RECRUITER',
+  ADMIN = 'ADMIN'
+}
+
+/** Details for `singleVariable` type questions */
+export type SingleVariableDetails = {
+  __typename?: 'SingleVariableDetails';
+  variableId: Scalars['ObjectID'];
+  variableResult: VariableResult;
+  variableName: Scalars['String'];
+};
+
+export type SingleVariableDetailsInput = {
+  variableId: Scalars['ObjectID'];
+  variableResult: VariableResult;
 };
 
 /** Skills for job template */
@@ -944,6 +1124,20 @@ export enum SubscriptionPlan {
   PREMIUM = 'PREMIUM'
 }
 
+/** Details for `twoVariables` type questions */
+export type TwoVariablesDetails = {
+  __typename?: 'TwoVariablesDetails';
+  negativeVariableId: Scalars['ObjectID'];
+  positiveVariableId: Scalars['ObjectID'];
+  negativeVariableName: Scalars['String'];
+  positiveVariableName: Scalars['String'];
+};
+
+export type TwoVariablesDetailsInput = {
+  negativeVariableId: Scalars['ObjectID'];
+  positiveVariableId: Scalars['ObjectID'];
+};
+
 
 
 /** Sign up fields to create a User */
@@ -954,6 +1148,13 @@ export type UserSignUpInput = {
   email: Scalars['EmailAddress'];
   password: Scalars['String'];
 };
+
+/** Variable result type */
+export enum VariableResult {
+  POSITIVE = 'POSITIVE',
+  NEGATIVE = 'NEGATIVE',
+  PLACEBO = 'PLACEBO'
+}
 
 export type ApplicantIntroFieldsFragment = (
   { __typename?: 'Applicant' }
