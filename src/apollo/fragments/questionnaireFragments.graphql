@@ -1,0 +1,27 @@
+fragment QuestionOptionFields on QuestionOption {
+  _id
+  text
+}
+
+fragment QuestionnaireAnswerFields on Answer {
+  optionId
+  questionId
+  question {
+    _id
+    title
+    type
+    optionGroupId
+    options {
+      ...QuestionOptionFields
+    }
+  }
+}
+
+fragment QuestionnaireResultFields on QuestionnaireResult {
+  _id
+  questionnaireId
+  completed
+  answers {
+    ...QuestionnaireAnswerFields
+  }
+}

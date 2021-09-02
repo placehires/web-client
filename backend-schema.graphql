@@ -6,6 +6,13 @@ type Admin {
   lastName: String!
 }
 
+"""Questionnaire answer for some question"""
+type Answer {
+  questionId: ObjectID!
+  optionId: ObjectID
+  question: Question!
+}
+
 """An applicant user on the platform"""
 type Applicant {
   _id: ID!
@@ -91,11 +98,11 @@ type Company {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
+  industryName: String
 }
 
 input CompanyBasicInfoInput {
@@ -103,8 +110,7 @@ input CompanyBasicInfoInput {
   overview: String
   headquarters: String
   locations: [String]
-  industryId: String
-  industryName: String
+  industryId: ObjectID
   website: URL
   companySize: Int
   images: [URL!]
@@ -216,7 +222,7 @@ type Feedback {
 """Industry that the app supports"""
 type Industry {
   _id: ObjectID!
-  name: String
+  name: String!
   active: Boolean
 }
 
@@ -433,6 +439,39 @@ type Mutation {
   """Delete an existing position if unused"""
   deletePosition(id: ID!): Position
 
+  """Create a new option group"""
+  createOptionGroup(optionGroupFields: OptionGroupInput!): OptionGroup
+
+  """
+  Delete a option group. This is only allowed if there aren't any questions that use this group
+  """
+  deleteOptionGroup(id: ID): OptionGroup
+
+  """Create a new question"""
+  createQuestion(questionFields: QuestionInput!): Question
+
+  """Create new questions"""
+  createQuestions(questionsFields: [QuestionInput!]!): [Question]
+
+  """
+  Delete a question. This is only if question is not used by questionnaire
+  """
+  deleteQuestion(id: ID): Question
+
+  """Create a new questionnaire"""
+  createQuestionnaire(questionnaireFields: QuestionnaireInput!): Questionnaire
+
+  """Update questionnaire answers"""
+  updateQuestionnaireAnswers(id: ID!, answers: [QuestionnaireAnswerInput]!): QuestionnaireResult
+
+  """Create a new questionnaire variable"""
+  createQuestionnaireVariable(name: String): QuestionnaireVariable
+
+  """
+  Delete a questionnaire variable. This is only allowed if there aren't any questions that use this variable
+  """
+  deleteQuestionnaireVariable(id: ID): QuestionnaireVariable
+
   """Sign up a Recruiter user"""
   signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
 
@@ -470,6 +509,19 @@ type Notification {
 A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c
 """
 scalar ObjectID
+
+"""A group of reusable options"""
+type OptionGroup {
+  _id: ObjectID!
+  name: String!
+  options: [QuestionOption]!
+  withScores: Boolean
+}
+
+input OptionGroupInput {
+  name: String!
+  options: [QuestionOptionInput!]!
+}
 
 """A position on job template"""
 type Position {
@@ -572,6 +624,24 @@ type Query {
   """Get all position. Only admin users can do this."""
   positions(industry: ObjectID): [Position!]
 
+  """Get all option groups"""
+  optionGroups: [OptionGroup!]
+
+  """Get all questions with variables"""
+  questionsWithVariables: [Question!]
+
+  """Get all questionnaires"""
+  questionnaires: [Questionnaire!]
+
+  """Get user questionnaire result"""
+  questionnaireResult: QuestionnaireResult!
+
+  """Get all variables"""
+  questionnaireVariables: [QuestionnaireVariable!]
+
+  """Get a specific variable"""
+  questionnaireVariable(id: ID!): QuestionnaireVariable
+
   """Get a specific recruiter user on the platform"""
   recruiter(id: ID!): Recruiter
 
@@ -583,6 +653,91 @@ type Query {
 
   """Get a specific skill"""
   skill(id: ID!): Skill
+}
+
+"""Question used in questionnaires"""
+type Question {
+  _id: ObjectID!
+  title: String!
+  type: QuestionType!
+  userTarget: Role!
+  optionGroupId: ObjectID
+  options: [QuestionOption!]!
+  singleVariableDetails: SingleVariableDetails
+  twoVariablesDetails: TwoVariablesDetails
+}
+
+input QuestionInput {
+  title: String!
+  type: QuestionType!
+  userTarget: Role!
+  optionGroupId: ObjectID
+  options: [QuestionOptionInput!]
+  singleVariableDetails: SingleVariableDetailsInput
+  twoVariablesDetails: TwoVariablesDetailsInput
+}
+
+"""An option in a question"""
+type QuestionOption {
+  _id: ObjectID!
+  text: String!
+  score: Float
+}
+
+input QuestionOptionInput {
+  text: String!
+  score: Float
+}
+
+"""Type of questionnaire question"""
+enum QuestionType {
+  TEXT_SHORT
+  TEXT_LONG
+  MULTIPLE_CHOICE
+  CHECKBOX
+  SINGLE_VARIABLE
+  TWO_VARIABLES
+}
+
+"""Questionnaire used to help the matching"""
+type Questionnaire {
+  _id: ObjectID!
+  industryId: ObjectID!
+  userTarget: Role!
+  singleVarIds: [ObjectID]
+  twoVarIds: [ObjectID]
+  nonVarQuestionsIds: [ObjectID]
+  industryName: String!
+  singleVariables: [QuestionnaireVariable]
+  twoVariables: [QuestionnaireVariable]
+}
+
+input QuestionnaireAnswerInput {
+  questionId: ObjectID!
+  optionId: ObjectID
+}
+
+input QuestionnaireInput {
+  industryId: ObjectID!
+  userTarget: Role!
+  singleVarIds: [ObjectID]
+  twoVarIds: [ObjectID]
+  nonVarQuestionsIds: [ObjectID]
+}
+
+"""User's questionnaire result object"""
+type QuestionnaireResult {
+  _id: ObjectID!
+  questionnaireId: ObjectID!
+  uid: String!
+  completed: Boolean!
+  answers: [Answer]!
+}
+
+"""A variable to be measured using questionnaire"""
+type QuestionnaireVariable {
+  _id: ObjectID!
+  name: String!
 }
 
 """Recruiter user of the platform"""
@@ -598,6 +753,25 @@ type Recruiter {
   companyId: ObjectID!
   verified: Boolean
   company: Company
+}
+
+"""User role"""
+enum Role {
+  APPLICANT
+  RECRUITER
+  ADMIN
+}
+
+"""Details for `singleVariable` type questions"""
+type SingleVariableDetails {
+  variableId: ObjectID!
+  variableResult: VariableResult!
+  variableName: String!
+}
+
+input SingleVariableDetailsInput {
+  variableId: ObjectID!
+  variableResult: VariableResult!
 }
 
 """Skills for job template"""
@@ -627,6 +801,19 @@ enum SubscriptionPlan {
   PREMIUM
 }
 
+"""Details for `twoVariables` type questions"""
+type TwoVariablesDetails {
+  negativeVariableId: ObjectID!
+  positiveVariableId: ObjectID!
+  negativeVariableName: String!
+  positiveVariableName: String!
+}
+
+input TwoVariablesDetailsInput {
+  negativeVariableId: ObjectID!
+  positiveVariableId: ObjectID!
+}
+
 """
 Url scalar same as https://github.com/Urigo/graphql-scalars/blob/master/src/scalars/URL.ts, but treats empty string as null
 """
@@ -642,4 +829,11 @@ input UserSignUpInput {
   industry: ObjectID!
   email: EmailAddress!
   password: String!
+}
+
+"""Variable result type"""
+enum VariableResult {
+  POSITIVE
+  NEGATIVE
+  PLACEBO
 }

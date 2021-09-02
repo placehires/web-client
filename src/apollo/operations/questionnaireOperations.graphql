@@ -1,0 +1,11 @@
+query QuestionnaireResult {
+  questionnaireResult {
+    ...QuestionnaireResultFields
+  }
+}
+
+mutation UpdateQuestionnaireAnswers($id: ID!, $answers: [QuestionnaireAnswerInput]!) {
+  updateQuestionnaireAnswers(id: $id, answers: $answers) {
+    _id
+  }
+}

@@ -38,6 +38,14 @@ export type Admin = {
   lastName: Scalars['String'];
 };
 
+/** Questionnaire answer for some question */
+export type Answer = {
+  __typename?: 'Answer';
+  questionId: Scalars['ObjectID'];
+  optionId?: Maybe<Scalars['ObjectID']>;
+  question: Question;
+};
+
 /** An applicant user on the platform */
 export type Applicant = {
   __typename?: 'Applicant';
@@ -128,11 +136,11 @@ export type Company = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
+  industryName?: Maybe<Scalars['String']>;
 };
 
 export type CompanyBasicInfoInput = {
@@ -140,8 +148,7 @@ export type CompanyBasicInfoInput = {
   overview?: Maybe<Scalars['String']>;
   headquarters?: Maybe<Scalars['String']>;
   locations?: Maybe<Array<Maybe<Scalars['String']>>>;
-  industryId?: Maybe<Scalars['String']>;
-  industryName?: Maybe<Scalars['String']>;
+  industryId?: Maybe<Scalars['ObjectID']>;
   website?: Maybe<Scalars['URL']>;
   companySize?: Maybe<Scalars['Int']>;
   images?: Maybe<Array<Scalars['URL']>>;
@@ -245,7 +252,7 @@ export type Feedback = {
 export type Industry = {
   __typename?: 'Industry';
   _id: Scalars['ObjectID'];
-  name?: Maybe<Scalars['String']>;
+  name: Scalars['String'];
   active?: Maybe<Scalars['Boolean']>;
 };
 
@@ -413,6 +420,24 @@ export type Mutation = {
   createPosition?: Maybe<Position>;
   /** Delete an existing position if unused */
   deletePosition?: Maybe<Position>;
+  /** Create a new option group */
+  createOptionGroup?: Maybe<OptionGroup>;
+  /** Delete a option group. This is only allowed if there aren't any questions that use this group */
+  deleteOptionGroup?: Maybe<OptionGroup>;
+  /** Create a new question */
+  createQuestion?: Maybe<Question>;
+  /** Create new questions */
+  createQuestions?: Maybe<Array<Maybe<Question>>>;
+  /** Delete a question. This is only if question is not used by questionnaire */
+  deleteQuestion?: Maybe<Question>;
+  /** Create a new questionnaire */
+  createQuestionnaire?: Maybe<Questionnaire>;
+  /** Update questionnaire answers */
+  updateQuestionnaireAnswers?: Maybe<QuestionnaireResult>;
+  /** Create a new questionnaire variable */
+  createQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
+  /** Delete a questionnaire variable. This is only allowed if there aren't any questions that use this variable */
+  deleteQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Sign up a Recruiter user */
   signUpRecruiter?: Maybe<Recruiter>;
   /** Update the profile details of a specific recruiter user */
@@ -640,6 +665,52 @@ export type MutationDeletePositionArgs = {
 };
 
 
+export type MutationCreateOptionGroupArgs = {
+  optionGroupFields: OptionGroupInput;
+};
+
+
+export type MutationDeleteOptionGroupArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
+export type MutationCreateQuestionArgs = {
+  questionFields: QuestionInput;
+};
+
+
+export type MutationCreateQuestionsArgs = {
+  questionsFields: Array<QuestionInput>;
+};
+
+
+export type MutationDeleteQuestionArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
+export type MutationCreateQuestionnaireArgs = {
+  questionnaireFields: QuestionnaireInput;
+};
+
+
+export type MutationUpdateQuestionnaireAnswersArgs = {
+  id: Scalars['ID'];
+  answers: Array<Maybe<QuestionnaireAnswerInput>>;
+};
+
+
+export type MutationCreateQuestionnaireVariableArgs = {
+  name?: Maybe<Scalars['String']>;
+};
+
+
+export type MutationDeleteQuestionnaireVariableArgs = {
+  id?: Maybe<Scalars['ID']>;
+};
+
+
 export type MutationSignUpRecruiterArgs = {
   userInput: UserSignUpInput;
   companyInput: CompanySignUpInput;
@@ -683,6 +754,20 @@ export type Notification = {
   read?: Maybe<Scalars['Boolean']>;
 };
 
+
+/** A group of reusable options */
+export type OptionGroup = {
+  __typename?: 'OptionGroup';
+  _id: Scalars['ObjectID'];
+  name: Scalars['String'];
+  options: Array<Maybe<QuestionOption>>;
+  withScores?: Maybe<Scalars['Boolean']>;
+};
+
+export type OptionGroupInput = {
+  name: Scalars['String'];
+  options: Array<QuestionOptionInput>;
+};
 
 /** A position on job template */
 export type Position = {
@@ -755,6 +840,18 @@ export type Query = {
   position?: Maybe<Position>;
   /** Get all position. Only admin users can do this. */
   positions?: Maybe<Array<Position>>;
+  /** Get all option groups */
+  optionGroups?: Maybe<Array<OptionGroup>>;
+  /** Get all questions with variables */
+  questionsWithVariables?: Maybe<Array<Question>>;
+  /** Get all questionnaires */
+  questionnaires?: Maybe<Array<Questionnaire>>;
+  /** Get user questionnaire result */
+  questionnaireResult: QuestionnaireResult;
+  /** Get all variables */
+  questionnaireVariables?: Maybe<Array<QuestionnaireVariable>>;
+  /** Get a specific variable */
+  questionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Get a specific recruiter user on the platform */
   recruiter?: Maybe<Recruiter>;
   /** Get unverified recruiters on the platform. Admin users allowed only. */
@@ -859,6 +956,11 @@ export type QueryPositionsArgs = {
 };
 
 
+export type QueryQuestionnaireVariableArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type QueryRecruiterArgs = {
   id: Scalars['ID'];
 };
@@ -871,6 +973,96 @@ export type QuerySkillsArgs = {
 
 export type QuerySkillArgs = {
   id: Scalars['ID'];
+};
+
+/** Question used in questionnaires */
+export type Question = {
+  __typename?: 'Question';
+  _id: Scalars['ObjectID'];
+  title: Scalars['String'];
+  type: QuestionType;
+  userTarget: Role;
+  optionGroupId?: Maybe<Scalars['ObjectID']>;
+  options: Array<QuestionOption>;
+  singleVariableDetails?: Maybe<SingleVariableDetails>;
+  twoVariablesDetails?: Maybe<TwoVariablesDetails>;
+};
+
+export type QuestionInput = {
+  title: Scalars['String'];
+  type: QuestionType;
+  userTarget: Role;
+  optionGroupId?: Maybe<Scalars['ObjectID']>;
+  options?: Maybe<Array<QuestionOptionInput>>;
+  singleVariableDetails?: Maybe<SingleVariableDetailsInput>;
+  twoVariablesDetails?: Maybe<TwoVariablesDetailsInput>;
+};
+
+/** An option in a question */
+export type QuestionOption = {
+  __typename?: 'QuestionOption';
+  _id: Scalars['ObjectID'];
+  text: Scalars['String'];
+  score?: Maybe<Scalars['Float']>;
+};
+
+export type QuestionOptionInput = {
+  text: Scalars['String'];
+  score?: Maybe<Scalars['Float']>;
+};
+
+/** Type of questionnaire question */
+export enum QuestionType {
+  TEXT_SHORT = 'TEXT_SHORT',
+  TEXT_LONG = 'TEXT_LONG',
+  MULTIPLE_CHOICE = 'MULTIPLE_CHOICE',
+  CHECKBOX = 'CHECKBOX',
+  SINGLE_VARIABLE = 'SINGLE_VARIABLE',
+  TWO_VARIABLES = 'TWO_VARIABLES'
+}
+
+/** Questionnaire used to help the matching */
+export type Questionnaire = {
+  __typename?: 'Questionnaire';
+  _id: Scalars['ObjectID'];
+  industryId: Scalars['ObjectID'];
+  userTarget: Role;
+  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  industryName: Scalars['String'];
+  singleVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
+  twoVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
+};
+
+export type QuestionnaireAnswerInput = {
+  questionId: Scalars['ObjectID'];
+  optionId?: Maybe<Scalars['ObjectID']>;
+};
+
+export type QuestionnaireInput = {
+  industryId: Scalars['ObjectID'];
+  userTarget: Role;
+  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+};
+
+/** User's questionnaire result object */
+export type QuestionnaireResult = {
+  __typename?: 'QuestionnaireResult';
+  _id: Scalars['ObjectID'];
+  questionnaireId: Scalars['ObjectID'];
+  uid: Scalars['String'];
+  completed: Scalars['Boolean'];
+  answers: Array<Maybe<Answer>>;
+};
+
+/** A variable to be measured using questionnaire */
+export type QuestionnaireVariable = {
+  __typename?: 'QuestionnaireVariable';
+  _id: Scalars['ObjectID'];
+  name: Scalars['String'];
 };
 
 /** Recruiter user of the platform */
@@ -887,6 +1079,26 @@ export type Recruiter = {
   companyId: Scalars['ObjectID'];
   verified?: Maybe<Scalars['Boolean']>;
   company?: Maybe<Company>;
+};
+
+/** User role */
+export enum Role {
+  APPLICANT = 'APPLICANT',
+  RECRUITER = 'RECRUITER',
+  ADMIN = 'ADMIN'
+}
+
+/** Details for `singleVariable` type questions */
+export type SingleVariableDetails = {
+  __typename?: 'SingleVariableDetails';
+  variableId: Scalars['ObjectID'];
+  variableResult: VariableResult;
+  variableName: Scalars['String'];
+};
+
+export type SingleVariableDetailsInput = {
+  variableId: Scalars['ObjectID'];
+  variableResult: VariableResult;
 };
 
 /** Skills for job template */
@@ -923,6 +1135,20 @@ export enum SubscriptionPlan {
   PREMIUM = 'PREMIUM'
 }
 
+/** Details for `twoVariables` type questions */
+export type TwoVariablesDetails = {
+  __typename?: 'TwoVariablesDetails';
+  negativeVariableId: Scalars['ObjectID'];
+  positiveVariableId: Scalars['ObjectID'];
+  negativeVariableName: Scalars['String'];
+  positiveVariableName: Scalars['String'];
+};
+
+export type TwoVariablesDetailsInput = {
+  negativeVariableId: Scalars['ObjectID'];
+  positiveVariableId: Scalars['ObjectID'];
+};
+
 
 
 /** Sign up fields to create a User */
@@ -933,6 +1159,13 @@ export type UserSignUpInput = {
   email: Scalars['EmailAddress'];
   password: Scalars['String'];
 };
+
+/** Variable result type */
+export enum VariableResult {
+  POSITIVE = 'POSITIVE',
+  NEGATIVE = 'NEGATIVE',
+  PLACEBO = 'PLACEBO'
+}
 
 export type ApplicantIntroFieldsFragment = (
   { __typename?: 'Applicant' }
@@ -1022,6 +1255,33 @@ export type IndustryFieldsFragment = (
 export type PositionFieldsFragment = (
   { __typename?: 'Position' }
   & Pick<Position, '_id' | 'name' | 'industries'>
+);
+
+export type QuestionOptionFieldsFragment = (
+  { __typename?: 'QuestionOption' }
+  & Pick<QuestionOption, '_id' | 'text'>
+);
+
+export type QuestionnaireAnswerFieldsFragment = (
+  { __typename?: 'Answer' }
+  & Pick<Answer, 'optionId' | 'questionId'>
+  & { question: (
+    { __typename?: 'Question' }
+    & Pick<Question, '_id' | 'title' | 'type' | 'optionGroupId'>
+    & { options: Array<(
+      { __typename?: 'QuestionOption' }
+      & QuestionOptionFieldsFragment
+    )> }
+  ) }
+);
+
+export type QuestionnaireResultFieldsFragment = (
+  { __typename?: 'QuestionnaireResult' }
+  & Pick<QuestionnaireResult, '_id' | 'questionnaireId' | 'completed'>
+  & { answers: Array<Maybe<(
+    { __typename?: 'Answer' }
+    & QuestionnaireAnswerFieldsFragment
+  )>> }
 );
 
 export type ApplicantQueryVariables = Exact<{
@@ -1607,6 +1867,31 @@ export type PositionsQuery = (
   )>> }
 );
 
+export type QuestionnaireResultQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type QuestionnaireResultQuery = (
+  { __typename?: 'Query' }
+  & { questionnaireResult: (
+    { __typename?: 'QuestionnaireResult' }
+    & QuestionnaireResultFieldsFragment
+  ) }
+);
+
+export type UpdateQuestionnaireAnswersMutationVariables = Exact<{
+  id: Scalars['ID'];
+  answers: Array<Maybe<QuestionnaireAnswerInput>> | Maybe<QuestionnaireAnswerInput>;
+}>;
+
+
+export type UpdateQuestionnaireAnswersMutation = (
+  { __typename?: 'Mutation' }
+  & { updateQuestionnaireAnswers?: Maybe<(
+    { __typename?: 'QuestionnaireResult' }
+    & Pick<QuestionnaireResult, '_id'>
+  )> }
+);
+
 export type RecruiterWithCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
@@ -1690,6 +1975,9 @@ export const FeedbackFieldsFragmentDoc = {"kind":"Document","definitions":[{"kin
 export const IssueFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"IssueFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Issue"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sender"}},{"kind":"Field","name":{"kind":"Name","value":"message"}}]}}]} as unknown as DocumentNode<IssueFieldsFragment, unknown>;
 export const IndustryFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"IndustryFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Industry"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}}]}}]} as unknown as DocumentNode<IndustryFieldsFragment, unknown>;
 export const PositionFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"PositionFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Position"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"industries"}}]}}]} as unknown as DocumentNode<PositionFieldsFragment, unknown>;
+export const QuestionOptionFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"QuestionOptionFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"QuestionOption"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]} as unknown as DocumentNode<QuestionOptionFieldsFragment, unknown>;
+export const QuestionnaireAnswerFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"QuestionnaireAnswerFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Answer"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"optionId"}},{"kind":"Field","name":{"kind":"Name","value":"questionId"}},{"kind":"Field","name":{"kind":"Name","value":"question"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"optionGroupId"}},{"kind":"Field","name":{"kind":"Name","value":"options"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"QuestionOptionFields"}}]}}]}}]}},...QuestionOptionFieldsFragmentDoc.definitions]} as unknown as DocumentNode<QuestionnaireAnswerFieldsFragment, unknown>;
+export const QuestionnaireResultFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"QuestionnaireResultFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"QuestionnaireResult"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"questionnaireId"}},{"kind":"Field","name":{"kind":"Name","value":"completed"}},{"kind":"Field","name":{"kind":"Name","value":"answers"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"QuestionnaireAnswerFields"}}]}}]}},...QuestionnaireAnswerFieldsFragmentDoc.definitions]} as unknown as DocumentNode<QuestionnaireResultFieldsFragment, unknown>;
 export const ApplicantDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Applicant"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"applicant"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ApplicantFields"}}]}}]}},...ApplicantFieldsFragmentDoc.definitions]} as unknown as DocumentNode<ApplicantQuery, ApplicantQueryVariables>;
 export const SignUpApplicantDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"SignUpApplicant"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"signUpInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"UserSignUpInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"signUpApplicant"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"signUpInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"signUpInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ApplicantIntroFields"}}]}}]}},...ApplicantIntroFieldsFragmentDoc.definitions]} as unknown as DocumentNode<SignUpApplicantMutation, SignUpApplicantMutationVariables>;
 export const CreateApplicantProfileDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateApplicantProfile"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"uid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createApplicantProfile"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"uid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"uid"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ApplicantIntroFields"}}]}}]}},...ApplicantIntroFieldsFragmentDoc.definitions]} as unknown as DocumentNode<CreateApplicantProfileMutation, CreateApplicantProfileMutationVariables>;
@@ -1734,6 +2022,8 @@ export const CreateSubscriptionCheckoutSessionDocument = {"kind":"Document","def
 export const ProcessSuccessfulCheckoutSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"ProcessSuccessfulCheckoutSession"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"processSuccessfulCheckoutSession"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sessionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}}}]}]}}]} as unknown as DocumentNode<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>;
 export const CreateBillingPortalSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateBillingPortalSession"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createBillingPortalSession"}}]}}]} as unknown as DocumentNode<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>;
 export const PositionsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Positions"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"industry"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ObjectID"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"positions"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"industry"},"value":{"kind":"Variable","name":{"kind":"Name","value":"industry"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"industries"}}]}}]}}]} as unknown as DocumentNode<PositionsQuery, PositionsQueryVariables>;
+export const QuestionnaireResultDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"QuestionnaireResult"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"questionnaireResult"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"QuestionnaireResultFields"}}]}}]}},...QuestionnaireResultFieldsFragmentDoc.definitions]} as unknown as DocumentNode<QuestionnaireResultQuery, QuestionnaireResultQueryVariables>;
+export const UpdateQuestionnaireAnswersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"UpdateQuestionnaireAnswers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"answers"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"QuestionnaireAnswerInput"}}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updateQuestionnaireAnswers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"Argument","name":{"kind":"Name","value":"answers"},"value":{"kind":"Variable","name":{"kind":"Name","value":"answers"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}}]}}]}}]} as unknown as DocumentNode<UpdateQuestionnaireAnswersMutation, UpdateQuestionnaireAnswersMutationVariables>;
 export const RecruiterWithCompanyDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"RecruiterWithCompany"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"recruiter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RecruiterFields"}},{"kind":"Field","name":{"kind":"Name","value":"company"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CompanyFields"}}]}}]}}]}},...RecruiterFieldsFragmentDoc.definitions,...CompanyFieldsFragmentDoc.definitions]} as unknown as DocumentNode<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>;
 export const RecruiterWithoutCompanyDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"RecruiterWithoutCompany"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"recruiter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RecruiterFields"}}]}}]}},...RecruiterFieldsFragmentDoc.definitions]} as unknown as DocumentNode<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;
 export const SignUpRecruiterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"SignUpRecruiter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"UserSignUpInput"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"companyInput"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CompanySignUpInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"signUpRecruiter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"userInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userInput"}}},{"kind":"Argument","name":{"kind":"Name","value":"companyInput"},"value":{"kind":"Variable","name":{"kind":"Name","value":"companyInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RecruiterFields"}}]}}]}},...RecruiterFieldsFragmentDoc.definitions]} as unknown as DocumentNode<SignUpRecruiterMutation, SignUpRecruiterMutationVariables>;

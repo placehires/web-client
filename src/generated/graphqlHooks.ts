@@ -1178,6 +1178,60 @@ export type PositionsLazyQueryHookResult = ReturnType<typeof usePositionsLazyQue
 export type PositionsQueryResult = Apollo.QueryResult<Types.PositionsQuery, Types.PositionsQueryVariables>;
 
 /**
+ * __useQuestionnaireResultQuery__
+ *
+ * To run a query within a React component, call `useQuestionnaireResultQuery` and pass it any options that fit your needs.
+ * When your component renders, `useQuestionnaireResultQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useQuestionnaireResultQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useQuestionnaireResultQuery(baseOptions?: Apollo.QueryHookOptions<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>(Operations.QuestionnaireResultDocument, options);
+      }
+export function useQuestionnaireResultLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>(Operations.QuestionnaireResultDocument, options);
+        }
+export type QuestionnaireResultQueryHookResult = ReturnType<typeof useQuestionnaireResultQuery>;
+export type QuestionnaireResultLazyQueryHookResult = ReturnType<typeof useQuestionnaireResultLazyQuery>;
+export type QuestionnaireResultQueryResult = Apollo.QueryResult<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>;
+export type UpdateQuestionnaireAnswersMutationFn = Apollo.MutationFunction<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>;
+
+/**
+ * __useUpdateQuestionnaireAnswersMutation__
+ *
+ * To run a mutation, you first call `useUpdateQuestionnaireAnswersMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateQuestionnaireAnswersMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateQuestionnaireAnswersMutation, { data, loading, error }] = useUpdateQuestionnaireAnswersMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      answers: // value for 'answers'
+ *   },
+ * });
+ */
+export function useUpdateQuestionnaireAnswersMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>(Operations.UpdateQuestionnaireAnswersDocument, options);
+      }
+export type UpdateQuestionnaireAnswersMutationHookResult = ReturnType<typeof useUpdateQuestionnaireAnswersMutation>;
+export type UpdateQuestionnaireAnswersMutationResult = Apollo.MutationResult<Types.UpdateQuestionnaireAnswersMutation>;
+export type UpdateQuestionnaireAnswersMutationOptions = Apollo.BaseMutationOptions<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>;
+
+/**
  * __useRecruiterWithCompanyQuery__
  *
  * To run a query within a React component, call `useRecruiterWithCompanyQuery` and pass it any options that fit your needs.
