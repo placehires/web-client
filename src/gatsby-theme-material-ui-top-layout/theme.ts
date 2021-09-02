@@ -1,6 +1,12 @@
 import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
+const flexFullHeight = {
+  display: "flex",
+  flexDirection: "column",
+  flex: 1
+};
+
 const headerFontFamily = {
   fontFamily: "Raleway"
 };
@@ -87,15 +93,10 @@ let theme = createMuiTheme({
           overflowX: "hidden",
           fontSize: "1rem",
           // work around for because height:100% on body is not allowed
-          "& #___gatsby": {
-            display: "flex",
-            flexDirection: "column",
-            flex: 1
-          },
+          "& #___gatsby": flexFullHeight,
           "& #gatsby-focus-wrapper": {
-            display: "flex",
-            flexDirection: "column",
-            flex: 1
+            ...flexFullHeight,
+            "& > div": flexFullHeight
           }
         }
       }
