@@ -1,4 +1,4 @@
-import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
+import { createTheme, responsiveFontSizes } from "@material-ui/core/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
 const flexFullHeight = {
@@ -20,7 +20,7 @@ const pickersIndividualSelected = {
   }
 };
 
-let theme = createMuiTheme({
+let theme = createTheme({
   palette: {
     primary: {
       main: "#4a148c"
@@ -154,7 +154,7 @@ theme.typography.h4 = {
   }
 };
 
-export const blogTheme = createMuiTheme(
+export const blogTheme = createTheme(
   {
     typography: {
       body1: {

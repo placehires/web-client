@@ -1,4 +1,4 @@
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { chunk, inRange, pick } from "lodash";
 import React, { useEffect, useState } from "react";
