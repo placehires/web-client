@@ -637,7 +637,7 @@ type Query {
   questionnaireResult: QuestionnaireResult!
 
   """Get user questionnaire result progress (% questions answered)"""
-  questionnaireResultProgress: PositiveInt!
+  questionnaireResultProgress: NonNegativeInt!
 
   """Get all variables"""
   questionnaireVariables: [QuestionnaireVariable!]

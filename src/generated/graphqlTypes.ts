@@ -160,8 +160,6 @@ export type CompanySignUpInput = {
   size: Scalars['NonNegativeInt'];
 };
 
-
-
 /** Education details */
 export type Education = {
   __typename?: 'Education';
@@ -191,7 +189,6 @@ export type EducationInput = {
   grade?: Maybe<Scalars['String']>;
   description?: Maybe<Scalars['String']>;
 };
-
 
 /** Employment type */
 export enum EmploymentType {
@@ -741,7 +738,6 @@ export type MutationDeleteSkillArgs = {
   id: Scalars['ID'];
 };
 
-
 /** A notification sent on the platform */
 export type Notification = {
   __typename?: 'Notification';
@@ -753,7 +749,6 @@ export type Notification = {
   createdAt?: Maybe<Scalars['DateTime']>;
   read?: Maybe<Scalars['Boolean']>;
 };
-
 
 /** A group of reusable options */
 export type OptionGroup = {
@@ -777,7 +772,6 @@ export type Position = {
   industries?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   jobTemplate?: Maybe<JobTemplate>;
 };
-
 
 /** Project details */
 export type Project = {
@@ -849,7 +843,7 @@ export type Query = {
   /** Get user questionnaire result */
   questionnaireResult: QuestionnaireResult;
   /** Get user questionnaire result progress (% questions answered) */
-  questionnaireResultProgress: Scalars['PositiveInt'];
+  questionnaireResultProgress: Scalars['NonNegativeInt'];
   /** Get all variables */
   questionnaireVariables?: Maybe<Array<QuestionnaireVariable>>;
   /** Get a specific variable */
@@ -1163,8 +1157,6 @@ export type TwoVariablesDetailsInput = {
   positiveVariableId: Scalars['ObjectID'];
 };
 
-
-
 /** Sign up fields to create a User */
 export type UserSignUpInput = {
   firstName: Scalars['String'];
@@ -1181,217 +1173,90 @@ export enum VariableResult {
   PLACEBO = 'PLACEBO'
 }
 
-export type ApplicantIntroFieldsFragment = (
-  { __typename?: 'Applicant' }
-  & Pick<Applicant, '_id' | 'firstName' | 'lastName' | 'summary' | 'avatarURL' | 'headline' | 'backgroundURL' | 'industryId'>
-);
+export type ApplicantIntroFieldsFragment = { __typename?: 'Applicant', _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, industryId?: Maybe<string> };
 
-export type EducationFieldsFragment = (
-  { __typename?: 'Education' }
-  & Pick<Education, '_id' | 'institution' | 'degree' | 'startDate' | 'endDate' | 'field' | 'grade' | 'description'>
-);
+export type EducationFieldsFragment = { __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> };
 
-export type ExperienceFieldsFragment = (
-  { __typename?: 'Experience' }
-  & Pick<Experience, '_id' | 'position' | 'employmentType' | 'company' | 'companyId' | 'companyName' | 'companyAvatarURL' | 'description' | 'startDate' | 'endDate'>
-);
+export type ExperienceFieldsFragment = { __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> };
 
-export type ApplicantCertificationFieldsFragment = (
-  { __typename?: 'ApplicantCertification' }
-  & Pick<ApplicantCertification, '_id' | 'name' | 'issuingOrganization' | 'issueDate' | 'expirationDate' | 'credentialID' | 'credentialURL'>
-);
+export type ApplicantCertificationFieldsFragment = { __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> };
 
-export type JobPreferencesFieldsFragment = (
-  { __typename?: 'JobPreferences' }
-  & Pick<JobPreferences, 'seeking' | 'jobTypes' | 'positionsIds'>
-);
+export type JobPreferencesFieldsFragment = { __typename?: 'JobPreferences', seeking?: Maybe<boolean>, jobTypes?: Maybe<Array<Maybe<EmploymentType>>>, positionsIds?: Maybe<Array<Maybe<string>>> };
 
-export type ApplicantFieldsFragment = (
-  { __typename?: 'Applicant' }
-  & Pick<Applicant, 'resumeURL' | 'industryId' | 'skills'>
-  & { jobPreferences?: Maybe<(
-    { __typename?: 'JobPreferences' }
-    & JobPreferencesFieldsFragment
-  )>, experience?: Maybe<Array<(
-    { __typename?: 'Experience' }
-    & ExperienceFieldsFragment
-  )>>, education?: Maybe<Array<(
-    { __typename?: 'Education' }
-    & EducationFieldsFragment
-  )>>, certifications?: Maybe<Array<(
-    { __typename?: 'ApplicantCertification' }
-    & ApplicantCertificationFieldsFragment
-  )>> }
-  & ApplicantIntroFieldsFragment
-);
+export type ApplicantFieldsFragment = { __typename?: 'Applicant', resumeURL?: Maybe<string>, industryId?: Maybe<string>, skills?: Maybe<Array<string>>, _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, jobPreferences?: Maybe<{ __typename?: 'JobPreferences', seeking?: Maybe<boolean>, jobTypes?: Maybe<Array<Maybe<EmploymentType>>>, positionsIds?: Maybe<Array<Maybe<string>>> }>, experience?: Maybe<Array<{ __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> }>>, education?: Maybe<Array<{ __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> }>>, certifications?: Maybe<Array<{ __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> }>> };
 
-export type CompanyFieldsFragment = (
-  { __typename?: 'Company' }
-  & Pick<Company, '_id' | 'avatarURL' | 'backgroundURL' | 'name' | 'overview' | 'headquarters' | 'locations' | 'website' | 'companySize' | 'industryId' | 'industryName'>
-);
+export type CompanyFieldsFragment = { __typename?: 'Company', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, name?: Maybe<string>, overview?: Maybe<string>, headquarters?: Maybe<string>, locations?: Maybe<Array<Maybe<string>>>, website?: Maybe<string>, companySize?: Maybe<number>, industryId?: Maybe<string>, industryName?: Maybe<string> };
 
-export type RecruiterFieldsFragment = (
-  { __typename?: 'Recruiter' }
-  & Pick<Recruiter, '_id' | 'avatarURL' | 'backgroundURL' | 'firstName' | 'lastName' | 'summary' | 'headline' | 'companyId' | 'industryId'>
-);
+export type RecruiterFieldsFragment = { __typename?: 'Recruiter', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, firstName: string, lastName: string, summary?: Maybe<string>, headline?: Maybe<string>, companyId: string, industryId?: Maybe<string> };
 
-export type NotificationFieldsFragment = (
-  { __typename?: 'Notification' }
-  & Pick<Notification, '_id' | 'message' | 'read' | 'sender' | 'createdAt' | 'redirectLink'>
-);
+export type NotificationFieldsFragment = { __typename?: 'Notification', _id: string, message?: Maybe<string>, read?: Maybe<boolean>, sender?: Maybe<string>, createdAt?: Maybe<Date>, redirectLink?: Maybe<string> };
 
-export type JobBaseFieldsFragment = (
-  { __typename?: 'Job' }
-  & Pick<Job, '_id' | 'positionId' | 'employmentType' | 'recruiterId' | 'companyId' | 'description' | 'location' | 'duration' | 'yearsOfExperience'>
-);
+export type JobBaseFieldsFragment = { __typename?: 'Job', _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number> };
 
-export type JobFieldsFragment = (
-  { __typename?: 'Job' }
-  & Pick<Job, 'skills' | 'certifications'>
-  & JobBaseFieldsFragment
-);
+export type JobFieldsFragment = { __typename?: 'Job', skills?: Maybe<Array<Maybe<string>>>, certifications?: Maybe<Array<Maybe<string>>>, _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number> };
 
-export type FeedbackFieldsFragment = (
-  { __typename?: 'Feedback' }
-  & Pick<Feedback, '_id' | 'sender' | 'message' | 'rating'>
-);
+export type FeedbackFieldsFragment = { __typename?: 'Feedback', _id: string, sender?: Maybe<string>, message?: Maybe<string>, rating?: Maybe<number> };
 
-export type IssueFieldsFragment = (
-  { __typename?: 'Issue' }
-  & Pick<Issue, '_id' | 'sender' | 'message'>
-);
+export type IssueFieldsFragment = { __typename?: 'Issue', _id: string, sender?: Maybe<string>, message?: Maybe<string> };
 
-export type IndustryFieldsFragment = (
-  { __typename?: 'Industry' }
-  & Pick<Industry, '_id' | 'name'>
-);
+export type IndustryFieldsFragment = { __typename?: 'Industry', _id: string, name: string };
 
-export type PositionFieldsFragment = (
-  { __typename?: 'Position' }
-  & Pick<Position, '_id' | 'name' | 'industries'>
-);
+export type PositionFieldsFragment = { __typename?: 'Position', _id: string, name?: Maybe<string>, industries?: Maybe<Array<Maybe<string>>> };
 
-export type QuestionOptionFieldsFragment = (
-  { __typename?: 'QuestionOption' }
-  & Pick<QuestionOption, '_id' | 'text'>
-);
+export type QuestionOptionFieldsFragment = { __typename?: 'QuestionOption', _id: string, text: string };
 
-export type QuestionnaireAnswerFieldsFragment = (
-  { __typename?: 'Answer' }
-  & Pick<Answer, 'optionId' | 'questionId'>
-  & { question: (
-    { __typename?: 'Question' }
-    & Pick<Question, '_id' | 'title' | 'type' | 'optionGroupId'>
-    & { options: Array<(
-      { __typename?: 'QuestionOption' }
-      & QuestionOptionFieldsFragment
-    )> }
-  ) }
-);
+export type QuestionnaireAnswerFieldsFragment = { __typename?: 'Answer', optionId?: Maybe<string>, questionId: string, question: { __typename?: 'Question', _id: string, title: string, type: QuestionType, optionGroupId?: Maybe<string>, options: Array<{ __typename?: 'QuestionOption', _id: string, text: string }> } };
 
-export type QuestionnaireResultFieldsFragment = (
-  { __typename?: 'QuestionnaireResult' }
-  & Pick<QuestionnaireResult, '_id' | 'questionnaireId' | 'completed'>
-  & { answers: Array<Maybe<(
-    { __typename?: 'Answer' }
-    & QuestionnaireAnswerFieldsFragment
-  )>> }
-);
+export type QuestionnaireResultFieldsFragment = { __typename?: 'QuestionnaireResult', _id: string, questionnaireId: string, completed: boolean, answers: Array<Maybe<{ __typename?: 'Answer', optionId?: Maybe<string>, questionId: string, question: { __typename?: 'Question', _id: string, title: string, type: QuestionType, optionGroupId?: Maybe<string>, options: Array<{ __typename?: 'QuestionOption', _id: string, text: string }> } }>> };
 
 export type ApplicantQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type ApplicantQuery = (
-  { __typename?: 'Query' }
-  & { applicant?: Maybe<(
-    { __typename?: 'Applicant' }
-    & ApplicantFieldsFragment
-  )> }
-);
+export type ApplicantQuery = { __typename?: 'Query', applicant?: Maybe<{ __typename?: 'Applicant', resumeURL?: Maybe<string>, industryId?: Maybe<string>, skills?: Maybe<Array<string>>, _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, jobPreferences?: Maybe<{ __typename?: 'JobPreferences', seeking?: Maybe<boolean>, jobTypes?: Maybe<Array<Maybe<EmploymentType>>>, positionsIds?: Maybe<Array<Maybe<string>>> }>, experience?: Maybe<Array<{ __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> }>>, education?: Maybe<Array<{ __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> }>>, certifications?: Maybe<Array<{ __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> }>> }> };
 
 export type SignUpApplicantMutationVariables = Exact<{
   signUpInput: UserSignUpInput;
 }>;
 
 
-export type SignUpApplicantMutation = (
-  { __typename?: 'Mutation' }
-  & { signUpApplicant?: Maybe<(
-    { __typename?: 'Applicant' }
-    & ApplicantIntroFieldsFragment
-  )> }
-);
+export type SignUpApplicantMutation = { __typename?: 'Mutation', signUpApplicant?: Maybe<{ __typename?: 'Applicant', _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, industryId?: Maybe<string> }> };
 
 export type CreateApplicantProfileMutationVariables = Exact<{
   uid: Scalars['String'];
 }>;
 
 
-export type CreateApplicantProfileMutation = (
-  { __typename?: 'Mutation' }
-  & { createApplicantProfile?: Maybe<(
-    { __typename?: 'Applicant' }
-    & ApplicantIntroFieldsFragment
-  )> }
-);
+export type CreateApplicantProfileMutation = { __typename?: 'Mutation', createApplicantProfile?: Maybe<{ __typename?: 'Applicant', _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, industryId?: Maybe<string> }> };
 
 export type UpdateApplicantIntroMutationVariables = Exact<{
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 }>;
 
 
-export type UpdateApplicantIntroMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicant?: Maybe<(
-    { __typename?: 'Applicant' }
-    & ApplicantIntroFieldsFragment
-  )> }
-);
+export type UpdateApplicantIntroMutation = { __typename?: 'Mutation', updateApplicant?: Maybe<{ __typename?: 'Applicant', _id: string, firstName: string, lastName: string, summary?: Maybe<string>, avatarURL?: Maybe<string>, headline?: Maybe<string>, backgroundURL?: Maybe<string>, industryId?: Maybe<string> }> };
 
 export type UpdateApplicantJobPreferencesMutationVariables = Exact<{
   jobPreferences: JobPreferencesInput;
 }>;
 
 
-export type UpdateApplicantJobPreferencesMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicantJobPreferences?: Maybe<(
-    { __typename?: 'Applicant' }
-    & Pick<Applicant, '_id'>
-    & { jobPreferences?: Maybe<(
-      { __typename?: 'JobPreferences' }
-      & JobPreferencesFieldsFragment
-    )> }
-  )> }
-);
+export type UpdateApplicantJobPreferencesMutation = { __typename?: 'Mutation', updateApplicantJobPreferences?: Maybe<{ __typename?: 'Applicant', _id: string, jobPreferences?: Maybe<{ __typename?: 'JobPreferences', seeking?: Maybe<boolean>, jobTypes?: Maybe<Array<Maybe<EmploymentType>>>, positionsIds?: Maybe<Array<Maybe<string>>> }> }> };
 
 export type UpdateApplicantResumeMutationVariables = Exact<{
   resumeFile: Scalars['Upload'];
 }>;
 
 
-export type UpdateApplicantResumeMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicant?: Maybe<(
-    { __typename?: 'Applicant' }
-    & Pick<Applicant, '_id' | 'resumeURL'>
-  )> }
-);
+export type UpdateApplicantResumeMutation = { __typename?: 'Mutation', updateApplicant?: Maybe<{ __typename?: 'Applicant', _id: string, resumeURL?: Maybe<string> }> };
 
 export type AddApplicantExperienceMutationVariables = Exact<{
   experienceFields: ExperienceInput;
 }>;
 
 
-export type AddApplicantExperienceMutation = (
-  { __typename?: 'Mutation' }
-  & { addApplicantExperience?: Maybe<(
-    { __typename?: 'Experience' }
-    & ExperienceFieldsFragment
-  )> }
-);
+export type AddApplicantExperienceMutation = { __typename?: 'Mutation', addApplicantExperience?: Maybe<{ __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> }> };
 
 export type UpdateApplicantExperienceMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1399,39 +1264,21 @@ export type UpdateApplicantExperienceMutationVariables = Exact<{
 }>;
 
 
-export type UpdateApplicantExperienceMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicantExperience?: Maybe<(
-    { __typename?: 'Experience' }
-    & ExperienceFieldsFragment
-  )> }
-);
+export type UpdateApplicantExperienceMutation = { __typename?: 'Mutation', updateApplicantExperience?: Maybe<{ __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> }> };
 
 export type DeleteApplicantExperienceMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type DeleteApplicantExperienceMutation = (
-  { __typename?: 'Mutation' }
-  & { deleteApplicantExperience?: Maybe<(
-    { __typename?: 'Experience' }
-    & ExperienceFieldsFragment
-  )> }
-);
+export type DeleteApplicantExperienceMutation = { __typename?: 'Mutation', deleteApplicantExperience?: Maybe<{ __typename?: 'Experience', _id: string, position: string, employmentType?: Maybe<EmploymentType>, company: string, companyId?: Maybe<string>, companyName?: Maybe<string>, companyAvatarURL?: Maybe<string>, description?: Maybe<string>, startDate: Date, endDate?: Maybe<Date> }> };
 
 export type AddApplicantEducationMutationVariables = Exact<{
   educationFields: EducationInput;
 }>;
 
 
-export type AddApplicantEducationMutation = (
-  { __typename?: 'Mutation' }
-  & { addApplicantEducation?: Maybe<(
-    { __typename?: 'Education' }
-    & EducationFieldsFragment
-  )> }
-);
+export type AddApplicantEducationMutation = { __typename?: 'Mutation', addApplicantEducation?: Maybe<{ __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> }> };
 
 export type UpdateApplicantEducationMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1439,26 +1286,14 @@ export type UpdateApplicantEducationMutationVariables = Exact<{
 }>;
 
 
-export type UpdateApplicantEducationMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicantEducation?: Maybe<(
-    { __typename?: 'Education' }
-    & EducationFieldsFragment
-  )> }
-);
+export type UpdateApplicantEducationMutation = { __typename?: 'Mutation', updateApplicantEducation?: Maybe<{ __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> }> };
 
 export type DeleteApplicantEducationMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type DeleteApplicantEducationMutation = (
-  { __typename?: 'Mutation' }
-  & { deleteApplicantEducation?: Maybe<(
-    { __typename?: 'Education' }
-    & EducationFieldsFragment
-  )> }
-);
+export type DeleteApplicantEducationMutation = { __typename?: 'Mutation', deleteApplicantEducation?: Maybe<{ __typename?: 'Education', _id: string, institution: string, degree: EducationDegree, startDate: Date, endDate: Date, field?: Maybe<string>, grade?: Maybe<string>, description?: Maybe<string> }> };
 
 export type AddApplicantCertificationMutationVariables = Exact<{
   _id: Scalars['ObjectID'];
@@ -1466,13 +1301,7 @@ export type AddApplicantCertificationMutationVariables = Exact<{
 }>;
 
 
-export type AddApplicantCertificationMutation = (
-  { __typename?: 'Mutation' }
-  & { addApplicantCertification?: Maybe<(
-    { __typename?: 'ApplicantCertification' }
-    & ApplicantCertificationFieldsFragment
-  )> }
-);
+export type AddApplicantCertificationMutation = { __typename?: 'Mutation', addApplicantCertification?: Maybe<{ __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> }> };
 
 export type UpdateApplicantCertificationMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1480,121 +1309,54 @@ export type UpdateApplicantCertificationMutationVariables = Exact<{
 }>;
 
 
-export type UpdateApplicantCertificationMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicantCertification?: Maybe<(
-    { __typename?: 'ApplicantCertification' }
-    & ApplicantCertificationFieldsFragment
-  )> }
-);
+export type UpdateApplicantCertificationMutation = { __typename?: 'Mutation', updateApplicantCertification?: Maybe<{ __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> }> };
 
 export type DeleteApplicantCertificationMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type DeleteApplicantCertificationMutation = (
-  { __typename?: 'Mutation' }
-  & { deleteApplicantCertification?: Maybe<(
-    { __typename?: 'ApplicantCertification' }
-    & ApplicantCertificationFieldsFragment
-  )> }
-);
+export type DeleteApplicantCertificationMutation = { __typename?: 'Mutation', deleteApplicantCertification?: Maybe<{ __typename?: 'ApplicantCertification', _id: string, name?: Maybe<string>, issuingOrganization: string, issueDate?: Maybe<Date>, expirationDate?: Maybe<Date>, credentialID?: Maybe<string>, credentialURL?: Maybe<string> }> };
 
 export type UpdateApplicantSkillsMutationVariables = Exact<{
   skills?: Maybe<Array<Scalars['ObjectID']> | Scalars['ObjectID']>;
 }>;
 
 
-export type UpdateApplicantSkillsMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicant?: Maybe<(
-    { __typename?: 'Applicant' }
-    & Pick<Applicant, '_id' | 'skills'>
-  )> }
-);
+export type UpdateApplicantSkillsMutation = { __typename?: 'Mutation', updateApplicant?: Maybe<{ __typename?: 'Applicant', _id: string, skills?: Maybe<Array<string>> }> };
 
 export type ApplicantApplicationsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ApplicantApplicationsQuery = (
-  { __typename?: 'Query' }
-  & { applicantApplications?: Maybe<Array<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id' | 'status'>
-    & { job?: Maybe<(
-      { __typename?: 'Job' }
-      & { company?: Maybe<(
-        { __typename?: 'Company' }
-        & Pick<Company, '_id' | 'name' | 'avatarURL'>
-      )> }
-      & JobBaseFieldsFragment
-    )> }
-  )>> }
-);
+export type ApplicantApplicationsQuery = { __typename?: 'Query', applicantApplications?: Maybe<Array<{ __typename?: 'Application', _id: string, status?: Maybe<ApplicationStatus>, job?: Maybe<{ __typename?: 'Job', _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number>, company?: Maybe<{ __typename?: 'Company', _id: string, name?: Maybe<string>, avatarURL?: Maybe<string> }> }> }>> };
 
 export type RecruiterApplicationsQueryVariables = Exact<{
   jobId: Scalars['ID'];
 }>;
 
 
-export type RecruiterApplicationsQuery = (
-  { __typename?: 'Query' }
-  & { recruiterApplications?: Maybe<Array<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id' | 'status'>
-    & { applicant?: Maybe<(
-      { __typename?: 'Applicant' }
-      & Pick<Applicant, '_id' | 'avatarURL' | 'firstName' | 'lastName'>
-    )> }
-  )>> }
-);
+export type RecruiterApplicationsQuery = { __typename?: 'Query', recruiterApplications?: Maybe<Array<{ __typename?: 'Application', _id: string, status?: Maybe<ApplicationStatus>, applicant?: Maybe<{ __typename?: 'Applicant', _id: string, avatarURL?: Maybe<string>, firstName: string, lastName: string }> }>> };
 
 export type RecruiterApplicationsByStatusQueryVariables = Exact<{
   status: ApplicationStatus;
 }>;
 
 
-export type RecruiterApplicationsByStatusQuery = (
-  { __typename?: 'Query' }
-  & { recruiterApplicationsByStatus?: Maybe<Array<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id' | 'status'>
-    & { applicant?: Maybe<(
-      { __typename?: 'Applicant' }
-      & Pick<Applicant, '_id' | 'avatarURL' | 'firstName' | 'lastName'>
-    )>, job?: Maybe<(
-      { __typename?: 'Job' }
-      & JobBaseFieldsFragment
-    )> }
-  )>> }
-);
+export type RecruiterApplicationsByStatusQuery = { __typename?: 'Query', recruiterApplicationsByStatus?: Maybe<Array<{ __typename?: 'Application', _id: string, status?: Maybe<ApplicationStatus>, applicant?: Maybe<{ __typename?: 'Applicant', _id: string, avatarURL?: Maybe<string>, firstName: string, lastName: string }>, job?: Maybe<{ __typename?: 'Job', _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number> }> }>> };
 
 export type SendApplicationMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type SendApplicationMutation = (
-  { __typename?: 'Mutation' }
-  & { sendApplication?: Maybe<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id' | 'status'>
-  )> }
-);
+export type SendApplicationMutation = { __typename?: 'Mutation', sendApplication?: Maybe<{ __typename?: 'Application', _id: string, status?: Maybe<ApplicationStatus> }> };
 
 export type RemoveApplicationMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type RemoveApplicationMutation = (
-  { __typename?: 'Mutation' }
-  & { removeApplication?: Maybe<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id'>
-  )> }
-);
+export type RemoveApplicationMutation = { __typename?: 'Mutation', removeApplication?: Maybe<{ __typename?: 'Application', _id: string }> };
 
 export type UpdateApplicationStatusMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1602,74 +1364,38 @@ export type UpdateApplicationStatusMutationVariables = Exact<{
 }>;
 
 
-export type UpdateApplicationStatusMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicationStatus?: Maybe<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id'>
-  )> }
-);
+export type UpdateApplicationStatusMutation = { __typename?: 'Mutation', updateApplicationStatus?: Maybe<{ __typename?: 'Application', _id: string }> };
 
 export type SelectForInterviewMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type SelectForInterviewMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicationStatus?: Maybe<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id'>
-  )> }
-);
+export type SelectForInterviewMutation = { __typename?: 'Mutation', updateApplicationStatus?: Maybe<{ __typename?: 'Application', _id: string }> };
 
 export type HireApplicantMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type HireApplicantMutation = (
-  { __typename?: 'Mutation' }
-  & { updateApplicationStatus?: Maybe<(
-    { __typename?: 'Application' }
-    & Pick<Application, '_id'>
-  )> }
-);
+export type HireApplicantMutation = { __typename?: 'Mutation', updateApplicationStatus?: Maybe<{ __typename?: 'Application', _id: string }> };
 
 export type CertificationsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type CertificationsQuery = (
-  { __typename?: 'Query' }
-  & { certifications?: Maybe<Array<(
-    { __typename?: 'Certification' }
-    & Pick<Certification, '_id' | 'name'>
-  )>> }
-);
+export type CertificationsQuery = { __typename?: 'Query', certifications?: Maybe<Array<{ __typename?: 'Certification', _id: string, name?: Maybe<string> }>> };
 
 export type CompanyQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type CompanyQuery = (
-  { __typename?: 'Query' }
-  & { company?: Maybe<(
-    { __typename?: 'Company' }
-    & CompanyFieldsFragment
-  )> }
-);
+export type CompanyQuery = { __typename?: 'Query', company?: Maybe<{ __typename?: 'Company', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, name?: Maybe<string>, overview?: Maybe<string>, headquarters?: Maybe<string>, locations?: Maybe<Array<Maybe<string>>>, website?: Maybe<string>, companySize?: Maybe<number>, industryId?: Maybe<string>, industryName?: Maybe<string> }> };
 
 export type AutocompleteCompaniesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type AutocompleteCompaniesQuery = (
-  { __typename?: 'Query' }
-  & { companies?: Maybe<Array<Maybe<(
-    { __typename?: 'Company' }
-    & Pick<Company, '_id' | 'name' | 'avatarURL'>
-  )>>> }
-);
+export type AutocompleteCompaniesQuery = { __typename?: 'Query', companies?: Maybe<Array<Maybe<{ __typename?: 'Company', _id: string, name?: Maybe<string>, avatarURL?: Maybe<string> }>>> };
 
 export type UpdateCompanyMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1679,24 +1405,12 @@ export type UpdateCompanyMutationVariables = Exact<{
 }>;
 
 
-export type UpdateCompanyMutation = (
-  { __typename?: 'Mutation' }
-  & { updateCompany?: Maybe<(
-    { __typename?: 'Company' }
-    & CompanyFieldsFragment
-  )> }
-);
+export type UpdateCompanyMutation = { __typename?: 'Mutation', updateCompany?: Maybe<{ __typename?: 'Company', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, name?: Maybe<string>, overview?: Maybe<string>, headquarters?: Maybe<string>, locations?: Maybe<Array<Maybe<string>>>, website?: Maybe<string>, companySize?: Maybe<number>, industryId?: Maybe<string>, industryName?: Maybe<string> }> };
 
 export type LastFeedbackQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type LastFeedbackQuery = (
-  { __typename?: 'Query' }
-  & { lastFeedback?: Maybe<(
-    { __typename?: 'Feedback' }
-    & Pick<Feedback, 'createdAt'>
-  )> }
-);
+export type LastFeedbackQuery = { __typename?: 'Query', lastFeedback?: Maybe<{ __typename?: 'Feedback', createdAt?: Maybe<Date> }> };
 
 export type CreateFeedbackMutationVariables = Exact<{
   message: Scalars['String'];
@@ -1704,201 +1418,109 @@ export type CreateFeedbackMutationVariables = Exact<{
 }>;
 
 
-export type CreateFeedbackMutation = (
-  { __typename?: 'Mutation' }
-  & { createFeedback?: Maybe<(
-    { __typename?: 'Feedback' }
-    & FeedbackFieldsFragment
-  )> }
-);
+export type CreateFeedbackMutation = { __typename?: 'Mutation', createFeedback?: Maybe<{ __typename?: 'Feedback', _id: string, sender?: Maybe<string>, message?: Maybe<string>, rating?: Maybe<number> }> };
 
 export type IndustriesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type IndustriesQuery = (
-  { __typename?: 'Query' }
-  & { industries?: Maybe<Array<(
-    { __typename?: 'Industry' }
-    & IndustryFieldsFragment
-  )>> }
-);
+export type IndustriesQuery = { __typename?: 'Query', industries?: Maybe<Array<{ __typename?: 'Industry', _id: string, name: string }>> };
 
 export type CreateIssueMutationVariables = Exact<{
   message: Scalars['String'];
 }>;
 
 
-export type CreateIssueMutation = (
-  { __typename?: 'Mutation' }
-  & { createIssue: (
-    { __typename?: 'Issue' }
-    & IssueFieldsFragment
-  ) }
-);
+export type CreateIssueMutation = { __typename?: 'Mutation', createIssue: { __typename?: 'Issue', _id: string, sender?: Maybe<string>, message?: Maybe<string> } };
 
 export type JobBasicQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type JobBasicQuery = (
-  { __typename?: 'Query' }
-  & { job?: Maybe<(
-    { __typename?: 'Job' }
-    & Pick<Job, '_id' | 'positionId' | 'location'>
-  )> }
-);
+export type JobBasicQuery = { __typename?: 'Query', job?: Maybe<{ __typename?: 'Job', _id: string, positionId: string, location?: Maybe<string> }> };
 
 export type JobWithCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type JobWithCompanyQuery = (
-  { __typename?: 'Query' }
-  & { job?: Maybe<(
-    { __typename?: 'Job' }
-    & Pick<Job, 'recruiterId'>
-    & { company?: Maybe<(
-      { __typename?: 'Company' }
-      & Pick<Company, '_id' | 'avatarURL' | 'backgroundURL' | 'name'>
-    )> }
-    & JobFieldsFragment
-  )> }
-);
+export type JobWithCompanyQuery = { __typename?: 'Query', job?: Maybe<{ __typename?: 'Job', recruiterId: string, skills?: Maybe<Array<Maybe<string>>>, certifications?: Maybe<Array<Maybe<string>>>, _id: string, positionId: string, employmentType: EmploymentType, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number>, company?: Maybe<{ __typename?: 'Company', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, name?: Maybe<string> }> }> };
 
 export type CreateJobMutationVariables = Exact<{
   jobFields: JobFieldsInput;
 }>;
 
 
-export type CreateJobMutation = (
-  { __typename?: 'Mutation' }
-  & { createJob?: Maybe<(
-    { __typename?: 'Job' }
-    & JobFieldsFragment
-  )> }
-);
+export type CreateJobMutation = { __typename?: 'Mutation', createJob?: Maybe<{ __typename?: 'Job', skills?: Maybe<Array<Maybe<string>>>, certifications?: Maybe<Array<Maybe<string>>>, _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number> }> };
 
 export type RecruiterJobsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type RecruiterJobsQuery = (
-  { __typename?: 'Query' }
-  & { recruiterJobs?: Maybe<Array<(
-    { __typename?: 'Job' }
-    & JobFieldsFragment
-  )>> }
-);
+export type RecruiterJobsQuery = { __typename?: 'Query', recruiterJobs?: Maybe<Array<{ __typename?: 'Job', skills?: Maybe<Array<Maybe<string>>>, certifications?: Maybe<Array<Maybe<string>>>, _id: string, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, location?: Maybe<string>, duration?: Maybe<number>, yearsOfExperience?: Maybe<number> }>> };
 
 export type NotificationsQueryVariables = Exact<{
   receiver: Scalars['ID'];
 }>;
 
 
-export type NotificationsQuery = (
-  { __typename?: 'Query' }
-  & { notifications?: Maybe<Array<(
-    { __typename?: 'Notification' }
-    & NotificationFieldsFragment
-  )>> }
-);
+export type NotificationsQuery = { __typename?: 'Query', notifications?: Maybe<Array<{ __typename?: 'Notification', _id: string, message?: Maybe<string>, read?: Maybe<boolean>, sender?: Maybe<string>, createdAt?: Maybe<Date>, redirectLink?: Maybe<string> }>> };
 
 export type ReadNotificationsMutationVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type ReadNotificationsMutation = (
-  { __typename?: 'Mutation' }
-  & { readNotification: (
-    { __typename?: 'Notification' }
-    & Pick<Notification, '_id' | 'read'>
-  ) }
-);
+export type ReadNotificationsMutation = { __typename?: 'Mutation', readNotification: { __typename?: 'Notification', _id: string, read?: Maybe<boolean> } };
 
 export type SubscribeNotificationsSubscriptionVariables = Exact<{
   receiver: Scalars['ID'];
 }>;
 
 
-export type SubscribeNotificationsSubscription = (
-  { __typename?: 'Subscription' }
-  & { notificationAdded?: Maybe<(
-    { __typename?: 'Notification' }
-    & NotificationFieldsFragment
-  )> }
-);
+export type SubscribeNotificationsSubscription = { __typename?: 'Subscription', notificationAdded?: Maybe<{ __typename?: 'Notification', _id: string, message?: Maybe<string>, read?: Maybe<boolean>, sender?: Maybe<string>, createdAt?: Maybe<Date>, redirectLink?: Maybe<string> }> };
 
 export type CreatePaymentCheckoutSessionMutationVariables = Exact<{
   quantity?: Maybe<Scalars['PositiveInt']>;
 }>;
 
 
-export type CreatePaymentCheckoutSessionMutation = (
-  { __typename?: 'Mutation' }
-  & Pick<Mutation, 'createPaymentCheckoutSession'>
-);
+export type CreatePaymentCheckoutSessionMutation = { __typename?: 'Mutation', createPaymentCheckoutSession: string };
 
 export type CreateSubscriptionCheckoutSessionMutationVariables = Exact<{
   plan: SubscriptionPlan;
 }>;
 
 
-export type CreateSubscriptionCheckoutSessionMutation = (
-  { __typename?: 'Mutation' }
-  & Pick<Mutation, 'createSubscriptionCheckoutSession'>
-);
+export type CreateSubscriptionCheckoutSessionMutation = { __typename?: 'Mutation', createSubscriptionCheckoutSession: string };
 
 export type ProcessSuccessfulCheckoutSessionMutationVariables = Exact<{
   sessionId: Scalars['ID'];
 }>;
 
 
-export type ProcessSuccessfulCheckoutSessionMutation = (
-  { __typename?: 'Mutation' }
-  & Pick<Mutation, 'processSuccessfulCheckoutSession'>
-);
+export type ProcessSuccessfulCheckoutSessionMutation = { __typename?: 'Mutation', processSuccessfulCheckoutSession: string };
 
 export type CreateBillingPortalSessionMutationVariables = Exact<{ [key: string]: never; }>;
 
 
-export type CreateBillingPortalSessionMutation = (
-  { __typename?: 'Mutation' }
-  & Pick<Mutation, 'createBillingPortalSession'>
-);
+export type CreateBillingPortalSessionMutation = { __typename?: 'Mutation', createBillingPortalSession: string };
 
 export type PositionsQueryVariables = Exact<{
   industry?: Maybe<Scalars['ObjectID']>;
 }>;
 
 
-export type PositionsQuery = (
-  { __typename?: 'Query' }
-  & { positions?: Maybe<Array<(
-    { __typename?: 'Position' }
-    & Pick<Position, '_id' | 'name' | 'industries'>
-  )>> }
-);
+export type PositionsQuery = { __typename?: 'Query', positions?: Maybe<Array<{ __typename?: 'Position', _id: string, name?: Maybe<string>, industries?: Maybe<Array<Maybe<string>>> }>> };
 
 export type QuestionnaireResultQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type QuestionnaireResultQuery = (
-  { __typename?: 'Query' }
-  & { questionnaireResult: (
-    { __typename?: 'QuestionnaireResult' }
-    & QuestionnaireResultFieldsFragment
-  ) }
-);
+export type QuestionnaireResultQuery = { __typename?: 'Query', questionnaireResult: { __typename?: 'QuestionnaireResult', _id: string, questionnaireId: string, completed: boolean, answers: Array<Maybe<{ __typename?: 'Answer', optionId?: Maybe<string>, questionId: string, question: { __typename?: 'Question', _id: string, title: string, type: QuestionType, optionGroupId?: Maybe<string>, options: Array<{ __typename?: 'QuestionOption', _id: string, text: string }> } }>> } };
 
 export type QuestionnaireResultProgressQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type QuestionnaireResultProgressQuery = (
-  { __typename?: 'Query' }
-  & Pick<Query, 'questionnaireResultProgress'>
-);
+export type QuestionnaireResultProgressQuery = { __typename?: 'Query', questionnaireResultProgress: any };
 
 export type UpdateQuestionnaireAnswersMutationVariables = Exact<{
   id: Scalars['ID'];
@@ -1906,43 +1528,21 @@ export type UpdateQuestionnaireAnswersMutationVariables = Exact<{
 }>;
 
 
-export type UpdateQuestionnaireAnswersMutation = (
-  { __typename?: 'Mutation' }
-  & { updateQuestionnaireAnswers?: Maybe<(
-    { __typename?: 'QuestionnaireResult' }
-    & Pick<QuestionnaireResult, '_id'>
-  )> }
-);
+export type UpdateQuestionnaireAnswersMutation = { __typename?: 'Mutation', updateQuestionnaireAnswers?: Maybe<{ __typename?: 'QuestionnaireResult', _id: string }> };
 
 export type RecruiterWithCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type RecruiterWithCompanyQuery = (
-  { __typename?: 'Query' }
-  & { recruiter?: Maybe<(
-    { __typename?: 'Recruiter' }
-    & { company?: Maybe<(
-      { __typename?: 'Company' }
-      & CompanyFieldsFragment
-    )> }
-    & RecruiterFieldsFragment
-  )> }
-);
+export type RecruiterWithCompanyQuery = { __typename?: 'Query', recruiter?: Maybe<{ __typename?: 'Recruiter', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, firstName: string, lastName: string, summary?: Maybe<string>, headline?: Maybe<string>, companyId: string, industryId?: Maybe<string>, company?: Maybe<{ __typename?: 'Company', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, name?: Maybe<string>, overview?: Maybe<string>, headquarters?: Maybe<string>, locations?: Maybe<Array<Maybe<string>>>, website?: Maybe<string>, companySize?: Maybe<number>, industryId?: Maybe<string>, industryName?: Maybe<string> }> }> };
 
 export type RecruiterWithoutCompanyQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
 
 
-export type RecruiterWithoutCompanyQuery = (
-  { __typename?: 'Query' }
-  & { recruiter?: Maybe<(
-    { __typename?: 'Recruiter' }
-    & RecruiterFieldsFragment
-  )> }
-);
+export type RecruiterWithoutCompanyQuery = { __typename?: 'Query', recruiter?: Maybe<{ __typename?: 'Recruiter', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, firstName: string, lastName: string, summary?: Maybe<string>, headline?: Maybe<string>, companyId: string, industryId?: Maybe<string> }> };
 
 export type SignUpRecruiterMutationVariables = Exact<{
   userInput: UserSignUpInput;
@@ -1950,37 +1550,19 @@ export type SignUpRecruiterMutationVariables = Exact<{
 }>;
 
 
-export type SignUpRecruiterMutation = (
-  { __typename?: 'Mutation' }
-  & { signUpRecruiter?: Maybe<(
-    { __typename?: 'Recruiter' }
-    & RecruiterFieldsFragment
-  )> }
-);
+export type SignUpRecruiterMutation = { __typename?: 'Mutation', signUpRecruiter?: Maybe<{ __typename?: 'Recruiter', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, firstName: string, lastName: string, summary?: Maybe<string>, headline?: Maybe<string>, companyId: string, industryId?: Maybe<string> }> };
 
 export type UpdateRecruiterMutationVariables = Exact<{
   applicantRecruiterIntroInput: ApplicantRecruiterIntroInput;
 }>;
 
 
-export type UpdateRecruiterMutation = (
-  { __typename?: 'Mutation' }
-  & { updateRecruiter?: Maybe<(
-    { __typename?: 'Recruiter' }
-    & RecruiterFieldsFragment
-  )> }
-);
+export type UpdateRecruiterMutation = { __typename?: 'Mutation', updateRecruiter?: Maybe<{ __typename?: 'Recruiter', _id: string, avatarURL?: Maybe<string>, backgroundURL?: Maybe<string>, firstName: string, lastName: string, summary?: Maybe<string>, headline?: Maybe<string>, companyId: string, industryId?: Maybe<string> }> };
 
 export type SkillsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type SkillsQuery = (
-  { __typename?: 'Query' }
-  & { skills?: Maybe<Array<(
-    { __typename?: 'Skill' }
-    & Pick<Skill, '_id' | 'name'>
-  )>> }
-);
+export type SkillsQuery = { __typename?: 'Query', skills?: Maybe<Array<{ __typename?: 'Skill', _id: string, name: string }>> };
 
 export const ApplicantIntroFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"ApplicantIntroFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Applicant"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"firstName"}},{"kind":"Field","name":{"kind":"Name","value":"lastName"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"avatarURL"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"backgroundURL"}},{"kind":"Field","name":{"kind":"Name","value":"industryId"}}]}}]} as unknown as DocumentNode<ApplicantIntroFieldsFragment, unknown>;
 export const JobPreferencesFieldsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"JobPreferencesFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"JobPreferences"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"seeking"}},{"kind":"Field","name":{"kind":"Name","value":"jobTypes"}},{"kind":"Field","name":{"kind":"Name","value":"positionsIds"}}]}}]} as unknown as DocumentNode<JobPreferencesFieldsFragment, unknown>;
