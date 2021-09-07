@@ -22,7 +22,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
 
   return (
     <AuthLayout {...authLayoutProps}>
-      <Grid container justify="center" spacing={6}>
+      <Grid container justifyContent="center" spacing={6}>
         <Grid item>
           <Link underline="none" component={GLink} to={`/${signUp ? "signup" : "login"}/business`}>
             <Card>

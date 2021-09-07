@@ -3,9 +3,13 @@ fragment QuestionOptionFields on QuestionOption {
   text
 }
 
-fragment QuestionnaireAnswerFields on Answer {
+fragment QuestionnaireBaseAnswerFields on Answer {
   optionId
   questionId
+}
+
+fragment QuestionnaireAnswerFields on Answer {
+  ...QuestionnaireBaseAnswerFields
   question {
     _id
     title

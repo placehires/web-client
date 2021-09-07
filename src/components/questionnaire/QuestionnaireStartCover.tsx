@@ -6,9 +6,15 @@ import BoxLayout from "../BoxLayout";
 
 type QuestionnaireStartCoverProps = {
   onContinue: () => void;
+  forRecruiter?: boolean;
+  progress: number;
 };
 
-const QuestionnaireStartCover: React.FC<QuestionnaireStartCoverProps> = ({ onContinue }) => {
+const QuestionnaireStartCover: React.FC<QuestionnaireStartCoverProps> = ({
+  onContinue,
+  progress,
+  forRecruiter
+}) => {
   const classes = useStyles({});
 
   const iconTitle = (title: string) => {
@@ -28,24 +34,25 @@ const QuestionnaireStartCover: React.FC<QuestionnaireStartCoverProps> = ({ onCon
         Matching Questionnaire
       </Typography>
       <Typography variant="subtitle1" align="center">
-        The following questions are for us to get to know you better
+        The following questions are to help us provide you with better matches
       </Typography>
       {iconTitle("Getting started")}
       <Typography>
         Our questionnaire is designed to ensure that you have the most seamless working experience
-        with a restaurant. Please make sure to answer as honest as you can to find the right fit for
-        you. Make sure you have a stable internet connection.
+        with {forRecruiter ? "applicants" : "restaurants"}. Please make sure to answer as honest as
+        you can to find the right fit for you. Make sure you have a stable internet connection.
       </Typography>
       {iconTitle("Overview")}
       <Typography>
-        Our questionnaire lasts 15 minutes, consisting of multiple choice questions.
+        Our questionnaire lasts 15 minutes, consisting of multiple choice questions. Your answers
+        will be saved after each page.
       </Typography>
       <Typography color="primary">
-        Note: Questionnaire can only be change every 3 months.
+        Note: Questionnaire can only be changed every 3 months.
       </Typography>
       <div className={classes.buttonWrapper}>
         <Button color="primary" variant="contained" size="large" onClick={onContinue}>
-          Start Questionnaire
+          {progress === 0 ? "Start" : "Resume"} Questionnaire
         </Button>
       </div>
     </BoxLayout>

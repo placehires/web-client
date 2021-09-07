@@ -151,7 +151,7 @@ const PrivateHeader: React.FC = () => {
     <AppBar position="static" color="primary">
       <Toolbar disableGutters>
         <Container maxWidth="lg">
-          <Grid container justify="space-between" alignItems="center">
+          <Grid container justifyContent="space-between" alignItems="center">
             <Grid item>
               <SiteTitle signedIn={true} />
             </Grid>

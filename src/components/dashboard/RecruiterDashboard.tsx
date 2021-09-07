@@ -52,7 +52,7 @@ const RecruiterDashboard = () => {
   return (
     <>
       <DashboardTop numNewMatches={numNewMatches} />
-      <Grid container spacing={3} className={classes.grid} justify="flex-end">
+      <Grid container spacing={3} className={classes.grid} justifyContent="flex-end">
         {questionnaireProgressData.questionnaireResultProgress !== 100 && (
           <Grid item xs={12}>
             <QuestionnaireBox
