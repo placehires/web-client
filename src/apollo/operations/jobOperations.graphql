@@ -36,7 +36,7 @@ mutation CreateJob($jobFields: JobFieldsInput!) {
   }
 }
 
-mutation CreateInterviewDetails($id: ID!, $interviewDetailsFields: InterviewDetailsFieldsInput!) {
+mutation UpdateInterviewDetails($id: ID!, $interviewDetailsFields: InterviewDetailsFieldsInput!) {
   updateInterviewDetails(id: $id, interviewDetailsFields: $interviewDetailsFields) {
     interviewDetails {
       location

@@ -1105,33 +1105,33 @@ export function useCreateJobMutation(baseOptions?: Apollo.MutationHookOptions<Ty
 export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
 export type CreateJobMutationResult = Apollo.MutationResult<Types.CreateJobMutation>;
 export type CreateJobMutationOptions = Apollo.BaseMutationOptions<Types.CreateJobMutation, Types.CreateJobMutationVariables>;
-export type CreateInterviewDetailsMutationFn = Apollo.MutationFunction<Types.CreateInterviewDetailsMutation, Types.CreateInterviewDetailsMutationVariables>;
+export type UpdateInterviewDetailsMutationFn = Apollo.MutationFunction<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>;
 
 /**
- * __useCreateInterviewDetailsMutation__
+ * __useUpdateInterviewDetailsMutation__
  *
- * To run a mutation, you first call `useCreateInterviewDetailsMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useCreateInterviewDetailsMutation` returns a tuple that includes:
+ * To run a mutation, you first call `useUpdateInterviewDetailsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateInterviewDetailsMutation` returns a tuple that includes:
  * - A mutate function that you can call at any time to execute the mutation
  * - An object with fields that represent the current status of the mutation's execution
  *
  * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
  *
  * @example
- * const [createInterviewDetailsMutation, { data, loading, error }] = useCreateInterviewDetailsMutation({
+ * const [updateInterviewDetailsMutation, { data, loading, error }] = useUpdateInterviewDetailsMutation({
  *   variables: {
  *      id: // value for 'id'
  *      interviewDetailsFields: // value for 'interviewDetailsFields'
  *   },
  * });
  */
-export function useCreateInterviewDetailsMutation(baseOptions?: Apollo.MutationHookOptions<Types.CreateInterviewDetailsMutation, Types.CreateInterviewDetailsMutationVariables>) {
+export function useUpdateInterviewDetailsMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.CreateInterviewDetailsMutation, Types.CreateInterviewDetailsMutationVariables>(Operations.CreateInterviewDetailsDocument, options);
+        return Apollo.useMutation<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>(Operations.UpdateInterviewDetailsDocument, options);
       }
-export type CreateInterviewDetailsMutationHookResult = ReturnType<typeof useCreateInterviewDetailsMutation>;
-export type CreateInterviewDetailsMutationResult = Apollo.MutationResult<Types.CreateInterviewDetailsMutation>;
-export type CreateInterviewDetailsMutationOptions = Apollo.BaseMutationOptions<Types.CreateInterviewDetailsMutation, Types.CreateInterviewDetailsMutationVariables>;
+export type UpdateInterviewDetailsMutationHookResult = ReturnType<typeof useUpdateInterviewDetailsMutation>;
+export type UpdateInterviewDetailsMutationResult = Apollo.MutationResult<Types.UpdateInterviewDetailsMutation>;
+export type UpdateInterviewDetailsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>;
 
 /**
  * __useRecruiterJobsQuery__

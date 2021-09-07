@@ -224,26 +224,26 @@ type Interview {
   _id: ObjectID!
   jobId: ObjectID!
   applicantId: String
-  startTime: DateTime
-  endTime: DateTime
+  start: DateTime
+  end: DateTime
 }
 
 """Interview details"""
 type InterviewDetails {
   location: String
-  minimumNotice: String
+  minimumNotice: Int
   description: String
 }
 
 input InterviewDetailsFieldsInput {
   location: String
-  minimumNotice: String
+  minimumNotice: Int
   description: String
 }
 
 input InterviewFieldsInput {
-  startTime: DateTime
-  endTime: DateTime
+  start: DateTime
+  end: DateTime
 }
 
 """Issues reported by users"""

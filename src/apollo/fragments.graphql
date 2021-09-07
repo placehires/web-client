@@ -159,8 +159,8 @@ fragment PositionFields on Position {
 fragment InterviewBaseFields on Interview {
     _id
     jobId
-    startTime
-    endTime
+    start
+    end
 }
 
 fragment InterviewFields on Interview {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Button, 
   Typography, 
@@ -9,40 +9,40 @@ import {
   MenuItem, 
   TextField
 } from "@material-ui/core";
-import { KeyboardTimePicker } from '@material-ui/pickers';
 import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../constants/styles";
-
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
 
+import {
+  useUpdateInterviewDetailsMutation,
+  useCreateInterviewMutation,
+  useJobWithInterviewQuery,
+  useInterviewsQuery
+} from "../../generated/graphqlHooks";
+
 const localizer = momentLocalizer(moment);
 
 const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
 
+  const jobId = "6136c69dd10ea03ed88d1acb"
+
+  const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
+
+  const { data: interviewsData } = useInterviewsQuery();
+
   const [events, setEvents] = useState<Event[]>([
     {
-      start: new Date('Wed Aug 18 2021 10:30:00 GMT-0700 (Pacific Daylight Time)'),
-      end: new Date('Wed Aug 18 2021 10:40:00')
-    },
-    {
-      start: new Date('Wed Aug 18 2021 10:50:00'),
-      end: new Date('Wed Aug 18 2021 11:00:00')
-    },
-    {
-      start: new Date('Wed Aug 18 2021 11:10:00'),
-      end: new Date('Wed Aug 18 2021 11:20:00')
-    },
-    {
-      start: new Date('Wed Aug 18 2021 11:30:00'),
-      end: new Date('Wed Aug 18 2021 11:40:00')
+      start: new Date('Wed Sep 06 2021 10:30:00 GMT-0700 (Pacific Daylight Time)'),
+      end: new Date('Wed Sep 06 2021 10:40:00')
     },
   ])
+
+  const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
 
   const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
   const [interviewDuration, setInterviewDuration] = useState(10);
@@ -54,6 +54,17 @@ const RecruiterInterviewScheduler = () => {
 
   const [timeLocation, setTimeLocation] = useState(0);
 
+  useEffect(() => {
+    if(jobData) {
+      setMinimumNotice(jobData.job.interviewDetails.minimumNotice);
+      setDescription(jobData.job.interviewDetails.description);
+      setLocation(jobData.job.interviewDetails.location);
+    }
+    if(interviewsData) {
+      console.log(interviewsData.interviews.filter((interview => interview.jobId == jobId)))
+    }
+  }, [jobData])
+  
   const handleSave = () => {
     console.log("%c" + "Save Clicked", "color:red; font-weight:bold;")
     console.log("%c" + "Duration: " + interviewDuration, "color:blue; font-weight:bold;")
@@ -74,6 +85,17 @@ const RecruiterInterviewScheduler = () => {
       }
     })
     console.log(newEvents);
+    updateInterviewDetails({
+      variables: {
+        id: jobId,
+        interviewDetailsFields: {
+          location: location,
+          minimumNotice: minimumNotice,
+          description: description
+        }
+      }
+    });
+
     return newEvents;
   }
 
