@@ -3,7 +3,10 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import { useApplicantApplicationsQuery } from "../../generated/graphqlHooks";
+import {
+  useApplicantApplicationsQuery,
+  useQuestionnaireResultProgressQuery
+} from "../../generated/graphqlHooks";
 import { ApplicationStatus } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
@@ -15,7 +18,8 @@ import QuestionnaireBox from "./QuestionnaireBox";
 const ApplicantDashboard = () => {
   const classes = useStyles();
   const { data, loading, error } = useApplicantApplicationsQuery();
-  const questionnaireProgressValue = 60; // TODO: get progress
+  const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
+    useQuestionnaireResultProgressQuery();
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
 
@@ -30,7 +34,7 @@ const ApplicantDashboard = () => {
   }
   const [upcomingInterviews, setUpcomingInterviews] = useState(numUpcomingInterviews);
 
-  if (loading) return <LoadingComponent fixed />;
+  if (loading || loadingQuestionnaireProgress) return <LoadingComponent fixed />;
   if (error) return <h1>{error.message}</h1>;
 
   const addInterview = () => {
@@ -41,9 +45,13 @@ const ApplicantDashboard = () => {
     <>
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
-        <Grid item xs={12}>
-          <QuestionnaireBox progressValue={questionnaireProgressValue} />
-        </Grid>
+        {questionnaireProgressData.questionnaireResultProgress !== 100 && (
+          <Grid item xs={12}>
+            <QuestionnaireBox
+              progressValue={questionnaireProgressData.questionnaireResultProgress}
+            />
+          </Grid>
+        )}
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>

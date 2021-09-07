@@ -113,7 +113,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     fontWeight: 500
   },
   titleCell: {
-    minWidth: 300
+    minWidth: 300,
+    padding: theme.spacing(1, 0)
   },
   radioCell: {
     display: "flex",
@@ -122,7 +123,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   arrowDownWrapper: {
     display: "flex",
     justifyContent: "center",
-    marginBottom: theme.spacing(-2)
+    margin: theme.spacing(1, 0, -1)
   }
 }));
 

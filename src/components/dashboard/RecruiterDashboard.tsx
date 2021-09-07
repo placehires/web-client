@@ -3,7 +3,10 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import React, { useState } from "react";
 import { RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
-import { useRecruiterApplicationsByStatusQuery } from "../../generated/graphqlHooks";
+import {
+  useQuestionnaireResultProgressQuery,
+  useRecruiterApplicationsByStatusQuery
+} from "../../generated/graphqlHooks";
 import { ApplicationStatus } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
@@ -27,13 +30,14 @@ const RecruiterDashboard = () => {
   } = useRecruiterApplicationsByStatusQuery({
     variables: { status: ApplicationStatus.SELECTED_FOR_INTERVIEW }
   });
+  const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
+    useQuestionnaireResultProgressQuery();
   const [numInterviews, setNumInterviews] = useState(
     selectedData?.recruiterApplicationsByStatus.length || 0
   );
-  const questionnaireProgressValue = 40; // TODO: get value
   const classes = useStyles();
 
-  const loading = underReviewLoading || selectedLoading;
+  const loading = underReviewLoading || selectedLoading || loadingQuestionnaireProgress;
   const error = underReviewError || selectedError;
 
   if (loading) return <LoadingComponent />;
@@ -49,9 +53,13 @@ const RecruiterDashboard = () => {
     <>
       <DashboardTop numNewMatches={numNewMatches} />
       <Grid container spacing={3} className={classes.grid} justify="flex-end">
-        <Grid item xs={12}>
-          <QuestionnaireBox progressValue={questionnaireProgressValue} />
-        </Grid>
+        {questionnaireProgressData.questionnaireResultProgress !== 100 && (
+          <Grid item xs={12}>
+            <QuestionnaireBox
+              progressValue={questionnaireProgressData.questionnaireResultProgress}
+            />
+          </Grid>
+        )}
         <Grid item xs={6}>
           <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>

@@ -848,6 +848,8 @@ export type Query = {
   questionnaires?: Maybe<Array<Questionnaire>>;
   /** Get user questionnaire result */
   questionnaireResult: QuestionnaireResult;
+  /** Get user questionnaire result progress (% questions answered) */
+  questionnaireResultProgress: Scalars['PositiveInt'];
   /** Get all variables */
   questionnaireVariables?: Maybe<Array<QuestionnaireVariable>>;
   /** Get a specific variable */
@@ -1027,11 +1029,10 @@ export type Questionnaire = {
   _id: Scalars['ObjectID'];
   industryId: Scalars['ObjectID'];
   userTarget: Role;
-  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  singleVarConfigs?: Maybe<Array<Maybe<SingleVarConfig>>>;
   industryName: Scalars['String'];
-  singleVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
   twoVariables?: Maybe<Array<Maybe<QuestionnaireVariable>>>;
 };
 
@@ -1043,9 +1044,9 @@ export type QuestionnaireAnswerInput = {
 export type QuestionnaireInput = {
   industryId: Scalars['ObjectID'];
   userTarget: Role;
-  singleVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   twoVarIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
   nonVarQuestionsIds?: Maybe<Array<Maybe<Scalars['ObjectID']>>>;
+  singleVarConfigs?: Maybe<Array<Maybe<SingleVarConfigInput>>>;
 };
 
 /** User's questionnaire result object */
@@ -1087,6 +1088,19 @@ export enum Role {
   RECRUITER = 'RECRUITER',
   ADMIN = 'ADMIN'
 }
+
+/** Configuration object for single variables within questionnaire */
+export type SingleVarConfig = {
+  __typename?: 'SingleVarConfig';
+  variableId: Scalars['ObjectID'];
+  numQuestions?: Maybe<Scalars['PositiveInt']>;
+  variable: QuestionnaireVariable;
+};
+
+export type SingleVarConfigInput = {
+  variableId: Scalars['ObjectID'];
+  numQuestions?: Maybe<Scalars['PositiveInt']>;
+};
 
 /** Details for `singleVariable` type questions */
 export type SingleVariableDetails = {
@@ -1878,6 +1892,14 @@ export type QuestionnaireResultQuery = (
   ) }
 );
 
+export type QuestionnaireResultProgressQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type QuestionnaireResultProgressQuery = (
+  { __typename?: 'Query' }
+  & Pick<Query, 'questionnaireResultProgress'>
+);
+
 export type UpdateQuestionnaireAnswersMutationVariables = Exact<{
   id: Scalars['ID'];
   answers: Array<Maybe<QuestionnaireAnswerInput>> | Maybe<QuestionnaireAnswerInput>;
@@ -2023,6 +2045,7 @@ export const ProcessSuccessfulCheckoutSessionDocument = {"kind":"Document","defi
 export const CreateBillingPortalSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateBillingPortalSession"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createBillingPortalSession"}}]}}]} as unknown as DocumentNode<CreateBillingPortalSessionMutation, CreateBillingPortalSessionMutationVariables>;
 export const PositionsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Positions"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"industry"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ObjectID"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"positions"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"industry"},"value":{"kind":"Variable","name":{"kind":"Name","value":"industry"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"industries"}}]}}]}}]} as unknown as DocumentNode<PositionsQuery, PositionsQueryVariables>;
 export const QuestionnaireResultDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"QuestionnaireResult"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"questionnaireResult"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"QuestionnaireResultFields"}}]}}]}},...QuestionnaireResultFieldsFragmentDoc.definitions]} as unknown as DocumentNode<QuestionnaireResultQuery, QuestionnaireResultQueryVariables>;
+export const QuestionnaireResultProgressDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"QuestionnaireResultProgress"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"questionnaireResultProgress"}}]}}]} as unknown as DocumentNode<QuestionnaireResultProgressQuery, QuestionnaireResultProgressQueryVariables>;
 export const UpdateQuestionnaireAnswersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"UpdateQuestionnaireAnswers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"answers"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"QuestionnaireAnswerInput"}}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updateQuestionnaireAnswers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"Argument","name":{"kind":"Name","value":"answers"},"value":{"kind":"Variable","name":{"kind":"Name","value":"answers"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}}]}}]}}]} as unknown as DocumentNode<UpdateQuestionnaireAnswersMutation, UpdateQuestionnaireAnswersMutationVariables>;
 export const RecruiterWithCompanyDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"RecruiterWithCompany"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"recruiter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RecruiterFields"}},{"kind":"Field","name":{"kind":"Name","value":"company"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CompanyFields"}}]}}]}}]}},...RecruiterFieldsFragmentDoc.definitions,...CompanyFieldsFragmentDoc.definitions]} as unknown as DocumentNode<RecruiterWithCompanyQuery, RecruiterWithCompanyQueryVariables>;
 export const RecruiterWithoutCompanyDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"RecruiterWithoutCompany"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"recruiter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RecruiterFields"}}]}}]}},...RecruiterFieldsFragmentDoc.definitions]} as unknown as DocumentNode<RecruiterWithoutCompanyQuery, RecruiterWithoutCompanyQueryVariables>;

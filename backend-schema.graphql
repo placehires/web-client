@@ -636,6 +636,9 @@ type Query {
   """Get user questionnaire result"""
   questionnaireResult: QuestionnaireResult!
 
+  """Get user questionnaire result progress (% questions answered)"""
+  questionnaireResultProgress: PositiveInt!
+
   """Get all variables"""
   questionnaireVariables: [QuestionnaireVariable!]
 
@@ -704,11 +707,10 @@ type Questionnaire {
   _id: ObjectID!
   industryId: ObjectID!
   userTarget: Role!
-  singleVarIds: [ObjectID]
   twoVarIds: [ObjectID]
   nonVarQuestionsIds: [ObjectID]
+  singleVarConfigs: [SingleVarConfig]
   industryName: String!
-  singleVariables: [QuestionnaireVariable]
   twoVariables: [QuestionnaireVariable]
 }
 
@@ -720,9 +722,9 @@ input QuestionnaireAnswerInput {
 input QuestionnaireInput {
   industryId: ObjectID!
   userTarget: Role!
-  singleVarIds: [ObjectID]
   twoVarIds: [ObjectID]
   nonVarQuestionsIds: [ObjectID]
+  singleVarConfigs: [SingleVarConfigInput]
 }
 
 """User's questionnaire result object"""
@@ -760,6 +762,18 @@ enum Role {
   APPLICANT
   RECRUITER
   ADMIN
+}
+
+"""Configuration object for single variables within questionnaire"""
+type SingleVarConfig {
+  variableId: ObjectID!
+  numQuestions: PositiveInt
+  variable: QuestionnaireVariable!
+}
+
+input SingleVarConfigInput {
+  variableId: ObjectID!
+  numQuestions: PositiveInt
 }
 
 """Details for `singleVariable` type questions"""
