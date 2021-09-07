@@ -80,6 +80,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
               variables: {
                 id: data.questionnaireResult._id,
                 answers: curChunk.map((answer) => pick(answer, ["questionId", "optionId"]))
+              },
+              update: (cache) => {
+                cache.evict({ fieldName: "questionnaireResultProgress" });
               }
             });
             // Move to next chunk
