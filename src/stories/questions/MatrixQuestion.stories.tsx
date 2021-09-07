@@ -90,37 +90,6 @@ Question.args = {
       }
     },
     {
-      questionId: "611c936e85d731280c2b2ddb",
-      optionId: null,
-      question: {
-        _id: "611c936e85d731280c2b2ddb",
-        title: "I value Leadership over Huminity",
-        optionGroupId: "610f31c985b0155d2e8e1080",
-        options: [
-          {
-            _id: "610f31c985b0155d2e8e1081",
-            text: "Very Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1082",
-            text: "Moderately Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1083",
-            text: "Neither Accurate Nor Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1084",
-            text: "Moderately Accurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1085",
-            text: "Very Accurate"
-          }
-        ]
-      }
-    },
-    {
       questionId: "611c936e85d731280c2b2dd8",
       optionId: null,
       question: {
@@ -156,37 +125,6 @@ Question.args = {
       optionId: null,
       question: {
         _id: "611c7e3cfa59a7273083d35f",
-        title: "I value Teamwork over Leadership",
-        optionGroupId: "610f31c985b0155d2e8e1080",
-        options: [
-          {
-            _id: "610f31c985b0155d2e8e1081",
-            text: "Very Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1082",
-            text: "Moderately Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1083",
-            text: "Neither Accurate Nor Inaccurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1084",
-            text: "Moderately Accurate"
-          },
-          {
-            _id: "610f31c985b0155d2e8e1085",
-            text: "Very Accurate"
-          }
-        ]
-      }
-    },
-    {
-      questionId: "611c936e85d731280c2b2dd7",
-      optionId: null,
-      question: {
-        _id: "611c936e85d731280c2b2dd7",
         title: "I value Teamwork over Leadership",
         optionGroupId: "610f31c985b0155d2e8e1080",
         options: [
