@@ -63,9 +63,6 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   wrapper: (props) => ({
-    display: "flex",
-    flexDirection: "column",
-    flex: 1,
     minHeight: "100%",
     ...(props.fullHeight && {
       position: "fixed",

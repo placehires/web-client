@@ -1,4 +1,4 @@
-import move from "array-move";
+import { arrayMoveImmutable } from "array-move";
 import { clamp, distance } from "popmotion";
 import { useEffect, useRef, useState } from "react";
 
@@ -30,7 +30,7 @@ export function usePositionReorder<T>(initialState: T[]) {
   const updateOrder = (index: number, dragOffset: number) => {
     const targetIndex = findIndex(index, dragOffset, positions);
     if (targetIndex !== index) {
-      setOrder(move(order, index, targetIndex));
+      setOrder(arrayMoveImmutable(order, index, targetIndex));
       return true;
     }
   };

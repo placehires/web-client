@@ -1,5 +1,11 @@
-import { createMuiTheme, responsiveFontSizes } from "@material-ui/core/styles";
+import { createTheme, responsiveFontSizes } from "@material-ui/core/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
+
+const flexFullHeight = {
+  display: "flex",
+  flexDirection: "column",
+  flex: 1
+};
 
 const headerFontFamily = {
   fontFamily: "Raleway"
@@ -14,7 +20,7 @@ const pickersIndividualSelected = {
   }
 };
 
-let theme = createMuiTheme({
+let theme = createTheme({
   palette: {
     primary: {
       main: "#4a148c"
@@ -87,15 +93,10 @@ let theme = createMuiTheme({
           overflowX: "hidden",
           fontSize: "1rem",
           // work around for because height:100% on body is not allowed
-          "& #___gatsby": {
-            display: "flex",
-            flexDirection: "column",
-            flex: 1
-          },
+          "& #___gatsby": flexFullHeight,
           "& #gatsby-focus-wrapper": {
-            display: "flex",
-            flexDirection: "column",
-            flex: 1
+            ...flexFullHeight,
+            "& > div": flexFullHeight
           }
         }
       }
@@ -153,7 +154,7 @@ theme.typography.h4 = {
   }
 };
 
-export const blogTheme = createMuiTheme(
+export const blogTheme = createTheme(
   {
     typography: {
       body1: {
