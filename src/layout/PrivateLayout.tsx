@@ -13,7 +13,8 @@ type PrivateLayoutProps = {
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
   disableHorizontalGuttersMobile?: boolean;
-  maxWidth?: "md" | "lg"; // default "md"
+  maxWidth?: "md" | "lg"; // default "md",
+  className?: string; // Classname applied to "main"
 };
 
 const PrivateLayout: React.FC<PrivateLayoutProps> = ({
@@ -22,22 +23,22 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   disableGuttersMobile,
   disableHorizontalGuttersMobile,
   fullHeight,
-  maxWidth = "md"
+  maxWidth = "md",
+  className = ""
 }) => {
-  const classes = useStyles({ disableGuttersMobile, disableHorizontalGuttersMobile });
+  const classes = useStyles({
+    disableGutters,
+    disableGuttersMobile,
+    disableHorizontalGuttersMobile
+  });
 
   return (
     <div className={fullHeight ? classes.outer : ""}>
       <SEO withoutSiteTitle />
       <EmailVerificationBar />
       <PrivateHeader />
-      <Container
-        component="div"
-        maxWidth={maxWidth}
-        disableGutters={disableGutters}
-        className={classNames(classes.body)}
-      >
-        <main className={fullHeight ? classes.main : ""}>{children}</main>
+      <Container component="div" maxWidth={maxWidth} className={classNames(classes.body)}>
+        <main className={`${classes.main} ${className}`}>{children}</main>
       </Container>
     </div>
   );
@@ -47,14 +48,20 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
   outer: {
     display: "flex",
     flexFlow: "column",
-    position: "fixed",
-    height: "100%",
-    width: "100%"
+    flex: 1
   },
   body: (props) => ({
+    display: "flex",
+    flexFlow: "column",
     flex: 1,
-    paddingTop: theme.spacing(LAYOUT_PADDING),
-    paddingBottom: theme.spacing(LAYOUT_PADDING),
+    ...(props.disableGutters
+      ? {
+          padding: 0
+        }
+      : {
+          paddingTop: theme.spacing(LAYOUT_PADDING),
+          paddingBottom: theme.spacing(LAYOUT_PADDING)
+        }),
     [theme.breakpoints.down("xs")]: {
       ...(props.disableGuttersMobile && {
         padding: 0
@@ -66,7 +73,9 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
     }
   }),
   main: {
-    height: "100%"
+    display: "flex",
+    flexDirection: "column",
+    flex: 1
   }
 }));
 

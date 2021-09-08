@@ -1,0 +1,18 @@
+query QuestionnaireResult {
+  questionnaireResult {
+    ...QuestionnaireResultFields
+  }
+}
+
+query QuestionnaireResultProgress {
+  questionnaireResultProgress
+}
+
+mutation UpdateQuestionnaireAnswers($id: ID!, $answers: [QuestionnaireAnswerInput]!) {
+  updateQuestionnaireAnswers(id: $id, answers: $answers) {
+    _id
+    answers {
+      ...QuestionnaireBaseAnswerFields
+    }
+  }
+}

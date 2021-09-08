@@ -1,5 +1,6 @@
 import { Button, Hidden, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Link } from "gatsby";
 import React from "react";
 import BoxLayout from "../BoxLayout";
 import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
@@ -30,7 +31,12 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) =>
           </Hidden>
         </Typography>
       </div>
-      <Button variant="contained" className={classes.questionnaireButton}>
+      <Button
+        component={Link}
+        to="/app/questionnaire"
+        variant="contained"
+        className={classes.questionnaireButton}
+      >
         <Typography noWrap color="primary">
           {progressValue ? "Resume" : "Start"}
         </Typography>

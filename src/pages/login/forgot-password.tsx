@@ -22,7 +22,7 @@ const PersonalAuth = () => {
     try {
       await sendPasswordResetLink(email);
       setErrorEmail(false);
-      await navigate("/");
+      await navigate("/login");
       alertSuccess("Password reset link sent. Please check your mail");
     } catch (err) {
       const data = err.response?.data;
