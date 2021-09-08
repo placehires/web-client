@@ -39,7 +39,7 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
         isCurrentUser={isCurrentUser}
       />
       <CertificationsSection
-        certifications={applicant.certifications}
+        certifications={applicant.certifications || []}
         isCurrentUser={isCurrentUser}
       />
       <SkillsSection

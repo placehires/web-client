@@ -73,13 +73,13 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
                 onClick={isCurrentUser ? openJobPref : undefined}
               >
                 <Typography variant="h6">
-                  {jobPreferences.seeking ? "Currently seeking" : "Not currently seeking"}
+                  {jobPreferences?.seeking ? "Currently seeking" : "Not currently seeking"}
                 </Typography>
-                {jobPreferences.seeking && (
+                {jobPreferences?.seeking && (
                   <Typography>
                     {convertListToReadable(
                       findSelectedOptions(
-                        jobPreferences.positionsIds,
+                        jobPreferences?.positionsIds,
                         positionsData?.positions,
                         "_id"
                       ).map((pos) => pos.name)
