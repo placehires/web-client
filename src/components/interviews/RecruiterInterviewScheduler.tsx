@@ -37,21 +37,26 @@ const RecruiterInterviewScheduler = () => {
 
   const [events, setEvents] = useState<Event[]>([
     {
-      start: new Date('Wed Sep 06 2021 10:30:00 GMT-0700 (Pacific Daylight Time)'),
+      start: new Date('Wed Sep 06 2021 10:30:00'),
       end: new Date('Wed Sep 06 2021 10:40:00')
     },
   ])
 
+  // Mutations
   const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
+  const [createInterviewSlot] = useCreateInterviewMutation();
 
+  // Fields to help with interview slots creation
   const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
   const [interviewDuration, setInterviewDuration] = useState(10);
   const [bufferTime, setBufferTime] = useState(0);
 
+  // Interview Details Fields
   const [minimumNotice, setMinimumNotice] = useState(1);
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
 
+  // Localization
   const [timeLocation, setTimeLocation] = useState(0);
 
   useEffect(() => {
@@ -61,14 +66,15 @@ const RecruiterInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
-      console.log(interviewsData.interviews.filter((interview => interview.jobId == jobId)))
+      console.log(interviewsData.interviews)
     }
   }, [jobData])
   
   const handleSave = () => {
     console.log("%c" + "Save Clicked", "color:red; font-weight:bold;")
-    console.log("%c" + "Duration: " + interviewDuration, "color:blue; font-weight:bold;")
-    console.log("%c" + "Buffer: " + bufferTime, "color:blue; font-weight:bold;")
+    console.log("%c" + "Location: " + location, "color:blue; font-weight:bold;")
+    console.log("%c" + "Min Notice: " + minimumNotice, "color:blue; font-weight:bold;")
+    console.log("%c" + "Description: " + description, "color:blue; font-weight:bold;")
 
     let newEvents: Event[] = [];
     events.forEach((event) => {
@@ -84,7 +90,10 @@ const RecruiterInterviewScheduler = () => {
         tempTime.add(bufferTime, "minutes")
       }
     })
+
     console.log(newEvents);
+    newEvents.forEach(interview => createInterviewSlot({variables: {jobId: jobId, interviewFields: {start: new Date(interview.start), end: new Date(interview.end)}}}))
+
     updateInterviewDetails({
       variables: {
         id: jobId,
