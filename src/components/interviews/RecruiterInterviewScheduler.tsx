@@ -16,13 +16,16 @@ import { momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
-
 import {
   useUpdateInterviewDetailsMutation,
   useCreateInterviewMutation,
   useJobWithInterviewQuery,
   useInterviewsQuery
 } from "../../generated/graphqlHooks";
+
+// Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
+//       New interview slots are created everytime we "Save"
+//       Need to add locale
 
 const localizer = momentLocalizer(moment);
 
@@ -66,7 +69,7 @@ const RecruiterInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
-      console.log(interviewsData.interviews)
+      console.log(interviewsData.interviews) // this data is grabbed to be used for editing later on
     }
   }, [jobData])
   
@@ -92,8 +95,10 @@ const RecruiterInterviewScheduler = () => {
     })
 
     console.log(newEvents);
+    // Create new interview slot in the db
     newEvents.forEach(interview => createInterviewSlot({variables: {jobId: jobId, interviewFields: {start: new Date(interview.start), end: new Date(interview.end)}}}))
 
+    // Update interview detail for job
     updateInterviewDetails({
       variables: {
         id: jobId,
