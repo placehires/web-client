@@ -55,8 +55,8 @@ const ApplicantInterviewScheduler = () => {
   const [location, setLocation] = useState("");
 
   const [selectedTimeId, setSelectedTimeId] = useState("");
-  let interviewer = "David Nicolson"
-  let restaurant = "Bar Burrito"
+  const interviewer = "David Nicolson"
+  const restaurant = "Bar Burrito"
 
   useEffect(() => {
     if(jobData) {

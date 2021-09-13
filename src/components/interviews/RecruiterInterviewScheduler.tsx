@@ -81,11 +81,11 @@ const RecruiterInterviewScheduler = () => {
     console.log("%c" + "Min Notice: " + minimumNotice, "color:blue; font-weight:bold;")
     console.log("%c" + "Description: " + description, "color:blue; font-weight:bold;")
 
-    let newEvents: Event[] = [];
+    const newEvents: Event[] = [];
     events.forEach((event) => {
-      let start = moment(event.start);
-      let end = moment(event.end);
-      let tempTime = moment(start);
+      const start = moment(event.start);
+      const end = moment(event.end);
+      const tempTime = moment(start);
 
       while (tempTime.add(interviewDuration, "minutes") <= end) {
         newEvents.push({
