@@ -2,8 +2,11 @@ import React, { useState, useEffect } from "react";
 import { Grid, Typography, Button } from "@material-ui/core";
 import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+import DateFnsUtils from '@date-io/date-fns';
+import {
+  MuiPickersUtilsProvider,
+  DatePicker,
+} from '@material-ui/pickers';
 import moment from "moment-timezone";
 
 import {
@@ -138,32 +141,35 @@ const ApplicantInterviewScheduler = () => {
               </Typography>
             </Grid>
 
-            <Grid item xs={4}>
+            <Grid item xs={8}>
               <Typography variant="h6">
-                Select a Date
-              </Typography>
-              <Typography variant="subtitle1">
-                Pick a date
-              </Typography>
-              <br/>
-              <DatePicker
-                selected={startDate}
-                onChange={(date: Date) => {setStartDate(date)}}
-                inline
-              />
-            </Grid>
-
-            <Grid item xs={4}>
-            <Typography variant="h6">
-                {moment(startDate).format("dddd, MMMM Do YYYY")}
+                Select a Date & Time
               </Typography>
               <Typography variant="subtitle1">
                 Pick an available time slot
               </Typography>
               <br/>
-              {displayTimeSlotsOfSelectedDate()}
+              <div className={classes.dateTimeSelectArea}>
+                <MuiPickersUtilsProvider utils={DateFnsUtils}>
+                    <DatePicker
+                      disableToolbar
+                      variant="static"
+                      format="MM/dd/yyyy"
+                      margin="normal"
+                      id="date-picker-inline"
+                      label="Date picker inline"
+                      value={moment(startDate).format()}
+                      onChange={(date: Date) => setStartDate(date)}
+                    />
+                </MuiPickersUtilsProvider>
+                <div>
+                  <Typography variant="h6">
+                    {moment(startDate).format("dddd, MMMM Do YYYY")}
+                  </Typography>
+                  {displayTimeSlotsOfSelectedDate()}
+                </div>
+              </div>
             </Grid>
-
           </Grid>
         </BoxLayout>
     </div>
@@ -172,6 +178,14 @@ const ApplicantInterviewScheduler = () => {
 
 
 const useStyles = makeStyles((theme: Theme) => ({
+  dateTimeSelectArea: {
+    display: "flex",
+    flexDirection: "row",
+  },
+  timeSelectArea: {
+    display: "flex",
+    flexDirection: "column",
+  },
   slot: {
     display: "flex",
     flexDirection: "row",
