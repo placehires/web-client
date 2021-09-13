@@ -35,9 +35,13 @@ const RecruiterInterviewScheduler = () => {
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
   const jobId = "6136c69dd10ea03ed88d1acb"
 
+  // Queries
   const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
-
   const { data: interviewsData } = useInterviewsQuery();
+
+  // Mutations
+  const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
+  const [createInterviewSlot] = useCreateInterviewMutation();
 
   const [events, setEvents] = useState<Event[]>([
     {
@@ -45,10 +49,6 @@ const RecruiterInterviewScheduler = () => {
       end: new Date('Wed Sep 06 2021 10:40:00')
     },
   ])
-
-  // Mutations
-  const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
-  const [createInterviewSlot] = useCreateInterviewMutation();
 
   // Fields to help with interview slots creation
   const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
