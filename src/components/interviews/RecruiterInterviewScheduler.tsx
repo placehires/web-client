@@ -32,6 +32,7 @@ const localizer = momentLocalizer(moment);
 const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
 
+  // TODO: get jobId from previous job page or wherever this page is supposed to be called from
   const jobId = "6136c69dd10ea03ed88d1acb"
 
   const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
@@ -250,8 +251,7 @@ const RecruiterInterviewScheduler = () => {
             <Typography variant="h6" color="inherit">
                 All meeting times will be booked in: 
             </Typography>
-            <FormControl variant="outlined" className={classes.formControl}>
-              {/* TODO: add actual locale functionality */}
+            {/* <FormControl variant="outlined" className={classes.formControl}>
               <InputLabel>Localization</InputLabel>
               <Select
                 variant="outlined"
@@ -263,7 +263,7 @@ const RecruiterInterviewScheduler = () => {
                 <MenuItem value={1}>Whatever Time</MenuItem>
                 <MenuItem value={2}>Other Time</MenuItem>
               </Select>
-            </FormControl>
+            </FormControl> */}
           </div>
           <Button
             className={classes.saveButton}

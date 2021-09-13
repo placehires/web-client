@@ -1,21 +1,107 @@
-import React, { useState } from "react";
-import { Avatar, Button, Card, Grid, IconButton, Typography } from "@material-ui/core";
+import React, { useState, useEffect } from "react";
+import { Grid, Typography, Button } from "@material-ui/core";
 import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../constants/styles";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import moment from "moment-timezone";
+
+import {
+  useSelectInterviewMutation,
+  useJobWithInterviewQuery,
+  useInterviewsQuery
+} from "../../generated/graphqlHooks";
+import { bold } from "chalk";
+
+type Interview = {
+  __typename?: string,
+  _id: string,
+  applicantId?: string,
+  start?: string | Date,
+  end?: string | Date,
+  jobId: string,
+}
+
+const convertDateTimeToCurrentLocale = (interviews: Interview[]): Interview[] => {
+  for (let i = 0; i < interviews.length; i++) {
+    interviews[i].start = new Date(moment(interviews[i].start).tz("GMT").format())
+    interviews[i].end = new Date(moment(interviews[i].end).tz("GMT").format())
+  }
+  return interviews;
+}
 
 const ApplicantInterviewScheduler = () => {
-
   const classes = useStyles();
-  const duration = "15 minutes"
-  const location = "15 Dundas St. Ontario L5S 5M3"
-  const description = "The Team reviewed your CV and they would love to schedule a quick 15 min phone call with you."
+
+  // TODO: get jobId from previous job page or wherever this page is supposed to be called from
+  const jobId = "6136c69dd10ea03ed88d1acb"
+  const applicantId = "DzW5124Q8YQeaxW83HajkfCuqWw2"
+
+  // Queries
+  const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
+  const { data: interviewsData } = useInterviewsQuery();
+
+  // Mutation
+  const [selectInterviewSlot] = useSelectInterviewMutation();
+
+  const [interviews, setInterviews] = useState<Interview[]>([])
+
+  // Interview Details Fields
+  const [minimumNotice, setMinimumNotice] = useState(1);
+  const [description, setDescription] = useState("");
+  const [location, setLocation] = useState("");
+
+  const [selectedTimeId, setSelectedTimeId] = useState("");
   let interviewer = "David Nicolson"
   let restaurant = "Bar Burrito"
 
+  useEffect(() => {
+    if(jobData) {
+      setMinimumNotice(jobData.job.interviewDetails.minimumNotice);
+      setDescription(jobData.job.interviewDetails.description);
+      setLocation(jobData.job.interviewDetails.location);
+    }
+    if(interviewsData) {
+      let relevantInterviews: Interview[] = interviewsData.interviews.filter(interview => interview.jobId==jobId);
+      relevantInterviews = convertDateTimeToCurrentLocale(relevantInterviews.map(interview => ({...interview})));
+      setInterviews(relevantInterviews)
+    }
+  }, [jobData, interviewsData])
+
+
   const [startDate, setStartDate] = useState(new Date());
+
+
+  // TODO: display some kind of success feedback to user.
+  // Problem: user can book multiple interviews of same job
+  // Problem: user can book interview already booked by another user
+  const handleConfirm = () => {
+    console.log(selectedTimeId);
+    selectInterviewSlot({variables: {id: selectedTimeId, applicantId: applicantId}})
+  }
+
+  const displayTimeSlotsOfSelectedDate = () => {
+    return (<>{interviews.map((interview) => {
+      if (moment(startDate).format("MMMM Do YYYY") == moment(interview.start).format("MMMM Do YYYY"))
+        return (
+          <div className={classes.slot}>
+            <div className={classes.time} onClick={() => setSelectedTimeId(interview._id)}>
+              {moment(interview.start).format("h:mm A").toString()}
+              {/* {" "}-{" "}
+              {moment(interview.end).format("h:mm A").toString()} */}
+            </div>
+            <Button
+              className={(interview._id == selectedTimeId) ? classes.saveButton : classes.hiddenButton}
+              variant="contained" color="primary" size="small"
+              onClick={handleConfirm}
+            >
+              Confirm
+            </Button>
+          </div>
+        );
+    })}</>)
+    
+  }
 
   return (
     <div>
@@ -42,29 +128,40 @@ const ApplicantInterviewScheduler = () => {
               </Typography>
               <br/>
               <Typography variant="body1">
-                Duration: {duration}
+                <b>Location:</b> {location}
               </Typography>
               <Typography variant="body1">
-                Location: {location}
+                <b>Minimum notice:</b> {minimumNotice} day(s)
               </Typography>
               <Typography variant="body1">
-                Description: {description}
+                <b>Description:</b> {description}
               </Typography>
             </Grid>
 
-            <Grid item xs={8}>
+            <Grid item xs={4}>
               <Typography variant="h6">
-                Select a Date & Time
+                Select a Date
+              </Typography>
+              <Typography variant="subtitle1">
+                Pick a date
+              </Typography>
+              <br/>
+              <DatePicker
+                selected={startDate}
+                onChange={(date: Date) => {setStartDate(date)}}
+                inline
+              />
+            </Grid>
+
+            <Grid item xs={4}>
+            <Typography variant="h6">
+                {moment(startDate).format("dddd, MMMM Do YYYY")}
               </Typography>
               <Typography variant="subtitle1">
                 Pick an available time slot
               </Typography>
               <br/>
-              <DatePicker
-                selected={startDate}
-                onChange={(date: Date) => setStartDate(date)}
-                inline
-              />
+              {displayTimeSlotsOfSelectedDate()}
             </Grid>
 
           </Grid>
@@ -75,9 +172,26 @@ const ApplicantInterviewScheduler = () => {
 
 
 const useStyles = makeStyles((theme: Theme) => ({
+  slot: {
+    display: "flex",
+    flexDirection: "row",
+    marginBottom: 10,
+  },
+  time: {
+    flex: "1",
+    border: "2px solid rgba(50,50,255,0.5)",
+    padding: 5,
+    borderRadius: 10,
+    marginRight: 5,
+    backgroundColor: "rgba(50,50,255,0.2)",
+    color: "rgba(0,0,255,0.9)",
+    textAlign: "center"
+  },
   saveButton: {
-    width: 100,
-    height: 50
+    borderRadius: 10,
+  },
+  hiddenButton: {
+    display: "none",
   },
   topCardFlexBox: {
     margin: "auto auto",
