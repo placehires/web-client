@@ -26,7 +26,8 @@ import {
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
 //       New interview slots are created everytime we "Save"
 //       Need to add locale
-
+//       When available time is selected on the calendar, the "events" are not merged,
+//        which results in error in the timeslot generator (ask Trung for more details)
 const localizer = momentLocalizer(moment);
 
 const RecruiterInterviewScheduler = () => {

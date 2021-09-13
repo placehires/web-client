@@ -89,9 +89,9 @@ const ApplicantInterviewScheduler = () => {
         return (
           <div className={classes.slot}>
             <div className={classes.time} onClick={() => setSelectedTimeId(interview._id)}>
-              {moment(interview.start).format("h:mm A").toString()}
-              {/* {" "}-{" "}
-              {moment(interview.end).format("h:mm A").toString()} */}
+              {moment(interview.start).format("HH:mm").toString()}
+              {" "}-{" "}
+              {moment(interview.end).format("HH:mm").toString()}
             </div>
             <Button
               className={(interview._id == selectedTimeId) ? classes.saveButton : classes.hiddenButton}
@@ -141,7 +141,7 @@ const ApplicantInterviewScheduler = () => {
               </Typography>
             </Grid>
 
-            <Grid item xs={8}>
+            <Grid item xs={8} className={classes.hasLeftBorder}>
               <Typography variant="h6">
                 Select a Date & Time
               </Typography>
@@ -153,6 +153,7 @@ const ApplicantInterviewScheduler = () => {
                 <MuiPickersUtilsProvider utils={DateFnsUtils}>
                     <DatePicker
                       disableToolbar
+                      disablePast
                       variant="static"
                       format="MM/dd/yyyy"
                       margin="normal"
@@ -178,6 +179,9 @@ const ApplicantInterviewScheduler = () => {
 
 
 const useStyles = makeStyles((theme: Theme) => ({
+  hasLeftBorder: {
+    borderLeft: "1px solid #33333333",
+  },
   dateTimeSelectArea: {
     display: "flex",
     flexDirection: "row",
@@ -189,7 +193,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   slot: {
     display: "flex",
     flexDirection: "row",
-    marginBottom: 10,
+    marginTop: 10,
   },
   time: {
     flex: "1",
@@ -212,9 +216,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     maxWidth: theme.breakpoints.values.md,
     minHeight: 70,
   },
-  cueText: {
-    marginBottom: "20px",
-  },
+
 }));
 
 export default ApplicantInterviewScheduler;
