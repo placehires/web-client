@@ -111,8 +111,9 @@ fragment JobBaseFields on Job {
   companyId
   description
   location
-  duration
   yearsOfExperience
+  filterDeadline
+  maxFilteredApplicants
 }
 
 fragment JobFields on Job {

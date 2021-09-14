@@ -2,6 +2,7 @@ import {
   ExtendedButton,
   findSelectedOptions,
   FormikAutocomplete,
+  FormikDatePicker,
   FormikRichTextField,
   FormikSlider,
   FormikTextField
@@ -17,6 +18,8 @@ import {
   useMediaQuery
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
+import { addDays } from "date-fns";
+import { convertToRaw, EditorState } from "draft-js";
 import { Form, Formik, FormikProps } from "formik";
 import ISO6391 from "iso-639-1";
 import { isEqual, pick } from "lodash";
@@ -49,33 +52,35 @@ const emptyJobDetails = {
 const emptyForm = {
   position: null as Position,
   employmentType: null as EmploymentType,
-  duration: 0,
-  salary: [10, 30],
+  location: "",
   language: "",
   languageLevel: null as LanguageProficiencyType,
+  salary: [10, 30],
   yearsOfExperience: [0, 10],
+  filterDeadline: addDays(new Date(), 14),
+  maxFilteredApplicants: 5,
   ...emptyJobDetails
 };
 
 const salarySliderMarks = [
   {
     value: 10,
-    label: '$10'
+    label: "$10"
   },
   {
     value: 30,
-    label: '$30'
+    label: "$30"
   }
 ];
 
 const yearsOfExpSliderMarks = [
   {
     value: 0,
-    label: '0'
+    label: "0"
   },
   {
     value: 10,
-    label: '10'
+    label: "10"
   }
 ];
 
@@ -96,12 +101,13 @@ const CreateJobForm = () => {
   const getJobTemplate = useCustomLazyQuery(JobTemplateByPositionDocument);
   const [activeStep, setActiveStep] = React.useState(0);
   const formRef = useRef<HTMLFormElement>();
+  const descriptionEditorStateRef = useRef<EditorState>();
 
-  const basicInfo = ({ values, setValues }: FormikProps<JobForm>) => {
+  const basicInfo = ({ values }: FormikProps<JobForm>) => {
     return (
       <div>
         <Grid container spacing={3}>
-          <Grid item xs={12} sm={6}>
+          <Grid item xs={12}>
             <FormikAutocomplete
               required
               fullWidth
@@ -112,8 +118,7 @@ const CreateJobForm = () => {
               loading={positionLoading}
             />
           </Grid>
-
-          <Grid item xs={12} sm={6}>
+          <Grid item xs={12}>
             <FormikTextField
               required
               select
@@ -123,6 +128,9 @@ const CreateJobForm = () => {
                 options: EMPLOYMENT_TYPE_OPTIONS
               }}
             />
+          </Grid>
+          <Grid item xs={12}>
+            <FormikTextField required fullWidth name="location" />
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormikAutocomplete
@@ -140,21 +148,30 @@ const CreateJobForm = () => {
               SelectProps={{
                 options: LANGUAGE_LEVEL_OPTIONS
               }}
-              required={values.language ? true : false}
+              required={!!values.language}
               name="languageLevel"
               label="Language Proficiency"
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormikTextField
-              variant="outlined"
-              type="number"
-              name="duration"
-              label="Length of Work Period"
+            <FormikDatePicker
+              name="filterDeadline"
+              required
+              minDate={addDays(new Date(), 14)}
               fullWidth
             />
           </Grid>
-          <Grid item xs={12} sm={6}/>
+          <Grid item xs={12} sm={6}>
+            <FormikTextField
+              name="maxFilteredApplicants"
+              required
+              fullWidth
+              type="number"
+              inputProps={{
+                min: 5
+              }}
+            />
+          </Grid>
           <Grid item xs={12} sm={6}>
             <FormikSlider
               aria-labelledby="range-slider"
@@ -201,7 +218,15 @@ const CreateJobForm = () => {
               onClick={() => {
                 if (activeStep < steps.length - 1) {
                   const nativelyValid = formRef.current.reportValidity();
-                  if (nativelyValid) setActiveStep((activeStep) => activeStep + 1);
+                  if (nativelyValid) {
+                    formikProps.setValues((values) => ({
+                      ...values,
+                      description: descriptionEditorStateRef.current ? JSON.stringify(
+                        convertToRaw(descriptionEditorStateRef.current.getCurrentContent())
+                      ) : ""
+                    }));
+                    setActiveStep((activeStep) => activeStep + 1);
+                  }
                 } else {
                   formikProps.submitForm();
                 }
@@ -251,10 +276,11 @@ const CreateJobForm = () => {
               variant="outlined"
               name="description"
               label="Job Description"
+              valueRef={descriptionEditorStateRef}
               minHeight={80}
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid item xs={12}>
             <FormikAutocomplete
               multiple
               fullWidth
@@ -269,7 +295,7 @@ const CreateJobForm = () => {
             />
           </Grid>
 
-          <Grid item xs={6}>
+          <Grid item xs={12}>
             <FormikAutocomplete
               multiple
               fullWidth
@@ -314,33 +340,22 @@ const CreateJobForm = () => {
       onSubmit={async (values) => {
         const {
           position,
-          employmentType,
-          duration,
-          salary,
           language,
-          languageLevel,
-          description,
           skills = [],
           certifications = [],
-          yearsOfExperience
-        } = values;
-
-        const jobFields = {
-          positionId: position?._id,
-          employmentType,
-          active: true,
-          description,
-          language: ISO6391.getCode(language),
           languageLevel,
-          duration,
-          salary,
-          skills: skills.map((skill) => skill._id),
-          certifications: certifications.map((certification) => certification._id),
-          yearsOfExperience
-        };
+          ...rest
+        } = values;
         await createJob({
           variables: {
-            jobFields
+            jobFields: {
+              ...rest,
+              positionId: position?._id,
+              language: language ? ISO6391.getCode(language) : null,
+              languageLevel: languageLevel || null,
+              skills: skills.map((skill) => skill._id),
+              certifications: certifications.map((certification) => certification._id)
+            }
           }
         });
       }}
@@ -369,7 +384,9 @@ const CreateJobForm = () => {
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
-  form: {},
+  form: {
+    padding: theme.spacing(1)
+  },
   stepper: {
     padding: theme.spacing(1, 0, 4)
   },

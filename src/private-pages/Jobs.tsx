@@ -17,7 +17,6 @@ import PrivateLayout from "../layout/PrivateLayout";
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 
 const Jobs: React.FC<JobsProps> = ({ user }) => {
-  const classes = useStyles();
   const { data, loading, error } = useRecruiterJobsQuery({
     skip: user.role != RECRUITER_ROLE
   });
@@ -55,19 +54,5 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
     </PrivateLayout>
   );
 };
-
-const useStyles = makeStyles((theme: Theme) => ({
-  container: {
-    position: "relative",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: theme.spacing(2)
-  },
-  button: {
-    position: "absolute",
-    right: theme.spacing(LAYOUT_PADDING)
-  }
-}));
 
 export default withAuthentication(Jobs);

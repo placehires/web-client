@@ -237,33 +237,35 @@ type Job {
   recruiterId: ID!
   companyId: ObjectID!
   company: Company
-  employmentType: EmploymentType!
-  active: Boolean
-  location: String
-  language: Language
-  languageLevel: LanguageProficiencyType
-  duration: Int
-  salary: IntRange
-  yearsOfExperience: IntRange
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
+  employmentType: EmploymentType!
+  location: String
+  language: Language
+  languageLevel: LanguageProficiencyType
+  salary: IntRange
+  yearsOfExperience: IntRange
+  filterDeadline: DateTime
+  maxFilteredApplicants: NonNegativeInt
+  active: Boolean
 }
 
 input JobFieldsInput {
-  employmentType: EmploymentType!
-  active: Boolean
-  location: String
-  language: Language
-  languageLevel: LanguageProficiencyType
-  duration: Int
-  salary: IntRange
-  yearsOfExperience: IntRange
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
   skills: [ObjectID]
+  employmentType: EmploymentType!
+  location: String
+  language: Language
+  languageLevel: LanguageProficiencyType
+  salary: IntRange
+  yearsOfExperience: IntRange
+  filterDeadline: DateTime
+  maxFilteredApplicants: NonNegativeInt
+  active: Boolean
 }
 
 """Applicant job preferences"""
