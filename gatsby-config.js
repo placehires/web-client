@@ -155,7 +155,8 @@ module.exports = {
               ...config.resolve.fallback,
               fs: false,
               child_process: false,
-              module: false
+              module: false,
+              stream: false
             }
           };
           if (stage === "build-javascript" || stage === "develop") {

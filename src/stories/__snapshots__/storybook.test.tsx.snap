@@ -2,72 +2,64 @@
 
 exports[`Storyshots Components/BoxLayout Box 1`] = `
 <div
-  className="MuiContainer-root makeStyles-container-1 MuiContainer-maxWidthMd"
+  className="MuiPaper-root makeStyles-paper-1 makeStyles-paper-4 undefined MuiPaper-outlined MuiPaper-rounded"
 >
-  <div
-    className="MuiPaper-root makeStyles-paper-2 makeStyles-paper-5 undefined MuiPaper-outlined MuiPaper-rounded"
-  >
-    Hello there
-  </div>
+  Hello there
 </div>
 `;
 
 exports[`Storyshots Components/BoxLayout With Expandable Area 1`] = `
 <div
-  className="MuiContainer-root makeStyles-container-7 MuiContainer-maxWidthMd"
+  className="MuiPaper-root makeStyles-paper-6 makeStyles-paper-9 undefined MuiPaper-outlined MuiPaper-rounded"
 >
+  <div>
+    I'm always visible ;)
+  </div>
   <div
-    className="MuiPaper-root makeStyles-paper-8 makeStyles-paper-11 undefined MuiPaper-outlined MuiPaper-rounded"
+    className="makeStyles-moreWrapper-7 makeStyles-moreWrapper-10"
   >
-    <div>
-      I'm always visible ;)
-    </div>
-    <div
-      className="makeStyles-moreWrapper-9 makeStyles-moreWrapper-12"
+    <button
+      className="MuiButtonBase-root MuiButton-root MuiButton-text makeStyles-moreButton-8"
+      disabled={false}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onDragLeave={[Function]}
+      onFocus={[Function]}
+      onKeyDown={[Function]}
+      onKeyUp={[Function]}
+      onMouseDown={[Function]}
+      onMouseLeave={[Function]}
+      onMouseUp={[Function]}
+      onTouchEnd={[Function]}
+      onTouchMove={[Function]}
+      onTouchStart={[Function]}
+      tabIndex={0}
+      type="button"
     >
-      <button
-        className="MuiButtonBase-root MuiButton-root MuiButton-text makeStyles-moreButton-10"
-        disabled={false}
-        onBlur={[Function]}
-        onClick={[Function]}
-        onDragLeave={[Function]}
-        onFocus={[Function]}
-        onKeyDown={[Function]}
-        onKeyUp={[Function]}
-        onMouseDown={[Function]}
-        onMouseLeave={[Function]}
-        onMouseUp={[Function]}
-        onTouchEnd={[Function]}
-        onTouchMove={[Function]}
-        onTouchStart={[Function]}
-        tabIndex={0}
-        type="button"
+      <span
+        className="MuiButton-label"
       >
-        <span
-          className="MuiButton-label"
+        <p
+          className="MuiTypography-root MuiTypography-body1 MuiTypography-colorInherit"
         >
-          <p
-            className="MuiTypography-root MuiTypography-body1 MuiTypography-colorInherit"
+          Show more
+        </p>
+        <span
+          className="MuiButton-endIcon MuiButton-iconSizeMedium"
+        >
+          <svg
+            aria-hidden={true}
+            className="MuiSvgIcon-root MuiSvgIcon-fontSizeLarge"
+            focusable="false"
+            viewBox="0 0 24 24"
           >
-            Show more
-          </p>
-          <span
-            className="MuiButton-endIcon MuiButton-iconSizeMedium"
-          >
-            <svg
-              aria-hidden={true}
-              className="MuiSvgIcon-root MuiSvgIcon-fontSizeLarge"
-              focusable="false"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"
-              />
-            </svg>
-          </span>
+            <path
+              d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"
+            />
+          </svg>
         </span>
-      </button>
-    </div>
+      </span>
+    </button>
   </div>
 </div>
 `;
@@ -75,16 +67,16 @@ exports[`Storyshots Components/BoxLayout With Expandable Area 1`] = `
 exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And Radius 1`] = `
 <div
   borderRadius={10}
-  className="MuiLinearProgress-root BorderLinearProgress-root-13 BorderLinearProgress-root-15 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
+  className="MuiLinearProgress-root BorderLinearProgress-root-11 BorderLinearProgress-root-13 MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate"
   height={20}
   role="progressbar"
 >
   <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-14 BorderLinearProgress-bar-16 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
+    className="MuiLinearProgress-bar BorderLinearProgress-bar-12 BorderLinearProgress-bar-14 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate"
     style={Object {}}
   />
   <div
-    className="MuiLinearProgress-bar BorderLinearProgress-bar-14 BorderLinearProgress-bar-16 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
+    className="MuiLinearProgress-bar BorderLinearProgress-bar-12 BorderLinearProgress-bar-14 MuiLinearProgress-bar2Indeterminate MuiLinearProgress-barColorPrimary"
     style={Object {}}
   />
 </div>
@@ -92,11 +84,11 @@ exports[`Storyshots Components/Progress/BorderLinearProgress Custom Height And R
 
 exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And Default Background Color 1`] = `
 <div
-  className="makeStyles-wrapper-17"
+  className="makeStyles-wrapper-15"
 >
   <div
     aria-valuenow={40}
-    className="MuiCircularProgress-root makeStyles-progress-18 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
+    className="MuiCircularProgress-root makeStyles-progress-16 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -127,7 +119,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
     </svg>
   </div>
   <div
-    className="makeStyles-label-19"
+    className="makeStyles-label-17"
   >
     <div
       className="MuiTypography-root MuiTypography-h6"
@@ -137,7 +129,7 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
   </div>
   <div
     aria-valuenow={100}
-    className="MuiCircularProgress-root makeStyles-backgroundCircle-20 makeStyles-backgroundCircle-21 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
+    className="MuiCircularProgress-root makeStyles-backgroundCircle-18 makeStyles-backgroundCircle-19 MuiCircularProgress-colorPrimary MuiCircularProgress-determinate"
     role="progressbar"
     style={
       Object {
@@ -172,2190 +164,2186 @@ exports[`Storyshots Components/Progress/CircularProgressWithLabel With Label And
 
 exports[`Storyshots Components/Questions/MatrixQuestion Question 1`] = `
 <div
-  className="MuiContainer-root makeStyles-container-185 MuiContainer-maxWidthMd"
+  className="MuiPaper-root makeStyles-paper-183 makeStyles-paper-186 makeStyles-box-177 MuiPaper-outlined MuiPaper-rounded"
 >
-  <div
-    className="MuiPaper-root makeStyles-paper-186 makeStyles-paper-189 makeStyles-box-179 MuiPaper-outlined MuiPaper-rounded"
+  <table
+    className="makeStyles-table-178"
   >
-    <table
-      className="makeStyles-table-180"
-    >
-      <thead>
-        <tr>
-          <th />
-          <th>
-            <p
-              className="MuiTypography-root makeStyles-header-181 MuiTypography-body1"
-            >
-              Very Inaccurate
-            </p>
-          </th>
-          <th>
-            <p
-              className="MuiTypography-root makeStyles-header-181 MuiTypography-body1"
-            >
-              Moderately Inaccurate
-            </p>
-          </th>
-          <th>
-            <p
-              className="MuiTypography-root makeStyles-header-181 MuiTypography-body1"
-            >
-              Neither Accurate Nor Inaccurate
-            </p>
-          </th>
-          <th>
-            <p
-              className="MuiTypography-root makeStyles-header-181 MuiTypography-body1"
-            >
-              Moderately Accurate
-            </p>
-          </th>
-          <th>
-            <p
-              className="MuiTypography-root makeStyles-header-181 MuiTypography-body1"
-            >
-              Very Accurate
-            </p>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+    <thead>
+      <tr>
+        <th />
+        <th>
+          <p
+            className="MuiTypography-root makeStyles-header-179 MuiTypography-body1"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Teamwork over Huminity
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            Very Inaccurate
+          </p>
+        </th>
+        <th>
+          <p
+            className="MuiTypography-root makeStyles-header-179 MuiTypography-body1"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Leadership over Huminity
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            Moderately Inaccurate
+          </p>
+        </th>
+        <th>
+          <p
+            className="MuiTypography-root makeStyles-header-179 MuiTypography-body1"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Huminity over Teamwork
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            Neither Accurate Nor Inaccurate
+          </p>
+        </th>
+        <th>
+          <p
+            className="MuiTypography-root makeStyles-header-179 MuiTypography-body1"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Teamwork over Leadership
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            Moderately Accurate
+          </p>
+        </th>
+        <th>
+          <p
+            className="MuiTypography-root makeStyles-header-179 MuiTypography-body1"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Huminity over Boom Shakala
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            Very Accurate
+          </p>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Teamwork over Boom Shakala
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th
-            className="makeStyles-titleCell-182"
+            I value Teamwork over Huminity
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
           >
-            <p
-              className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
-            >
-              I value Leadership over Boom Shakala
-            </p>
-          </th>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
-            >
-              <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
-              >
-                <span
-                  className="MuiIconButton-label"
-                >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1081"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
-                  >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
             >
               <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
+                className="MuiIconButton-label"
               >
-                <span
-                  className="MuiIconButton-label"
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
                 >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1082"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
                   >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
               </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
             >
               <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
+                className="MuiIconButton-label"
               >
-                <span
-                  className="MuiIconButton-label"
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
                 >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1083"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
                   >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
               </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
             >
               <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
+                className="MuiIconButton-label"
               >
-                <span
-                  className="MuiIconButton-label"
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
                 >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1084"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
                   >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
               </span>
-            </div>
-          </td>
-          <td>
-            <div
-              className="makeStyles-radioCell-183"
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
             >
               <span
-                aria-disabled={false}
-                className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-191 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
-                onBlur={[Function]}
-                onDragLeave={[Function]}
-                onFocus={[Function]}
-                onKeyDown={[Function]}
-                onKeyUp={[Function]}
-                onMouseDown={[Function]}
-                onMouseLeave={[Function]}
-                onMouseUp={[Function]}
-                onTouchEnd={[Function]}
-                onTouchMove={[Function]}
-                onTouchStart={[Function]}
-                tabIndex={null}
+                className="MuiIconButton-label"
               >
-                <span
-                  className="MuiIconButton-label"
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
                 >
-                  <input
-                    checked={false}
-                    className="PrivateSwitchBase-input-194"
-                    onChange={[Function]}
-                    type="radio"
-                    value="610f31c985b0155d2e8e1085"
-                  />
-                  <div
-                    className="PrivateRadioButtonIcon-root-195"
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
                   >
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                      />
-                    </svg>
-                    <svg
-                      aria-hidden={true}
-                      className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-196"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                      />
-                    </svg>
-                  </div>
-                </span>
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
               </span>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Leadership over Huminity
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Huminity over Teamwork
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Teamwork over Leadership
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Huminity over Boom Shakala
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Teamwork over Boom Shakala
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th
+          className="makeStyles-titleCell-180"
+        >
+          <p
+            className="MuiTypography-root MuiTypography-body1 MuiTypography-alignLeft"
+          >
+            I value Leadership over Boom Shakala
+          </p>
+        </th>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1081"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1082"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1083"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1084"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+        <td>
+          <div
+            className="makeStyles-radioCell-181"
+          >
+            <span
+              aria-disabled={false}
+              className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-188 MuiRadio-root MuiRadio-colorPrimary MuiIconButton-colorPrimary"
+              onBlur={[Function]}
+              onDragLeave={[Function]}
+              onFocus={[Function]}
+              onKeyDown={[Function]}
+              onKeyUp={[Function]}
+              onMouseDown={[Function]}
+              onMouseLeave={[Function]}
+              onMouseUp={[Function]}
+              onTouchEnd={[Function]}
+              onTouchMove={[Function]}
+              onTouchStart={[Function]}
+              tabIndex={null}
+            >
+              <span
+                className="MuiIconButton-label"
+              >
+                <input
+                  checked={false}
+                  className="PrivateSwitchBase-input-191"
+                  onChange={[Function]}
+                  type="radio"
+                  value="610f31c985b0155d2e8e1085"
+                />
+                <div
+                  className="PrivateRadioButtonIcon-root-192"
+                >
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                    />
+                  </svg>
+                  <svg
+                    aria-hidden={true}
+                    className="MuiSvgIcon-root PrivateRadioButtonIcon-layer-193"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
+                    />
+                  </svg>
+                </div>
+              </span>
+            </span>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 `;
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
 <div
-  className="makeStyles-wrapper-22 makeStyles-wrapper-25"
+  className="makeStyles-wrapper-20 makeStyles-wrapper-23"
 >
   <div
     className="MuiGrid-root MuiGrid-container"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-23 makeStyles-leftInfoSide-26 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-leftInfoSide-21 makeStyles-leftInfoSide-24 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-28 makeStyles-wrapper-31"
+        className="makeStyles-wrapper-26 makeStyles-wrapper-29"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-33 makeStyles-header-34 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-31 makeStyles-header-32 MuiTypography-h3"
           >
             I'm on the left
           </h2>
         </div>
         <div
-          className="makeStyles-body-29 makeStyles-body-32"
+          className="makeStyles-body-27 makeStyles-body-30"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -2374,20 +2362,20 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
       </p>
     </div>
     <div
-      className="MuiGrid-root makeStyles-rightInfoSide-24 makeStyles-rightInfoSide-27 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-rightInfoSide-22 makeStyles-rightInfoSide-25 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-28 makeStyles-wrapper-35"
+        className="makeStyles-wrapper-26 makeStyles-wrapper-33"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-33 makeStyles-header-37 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-31 makeStyles-header-35 MuiTypography-h3"
           >
             I'm on the left
           </h2>
         </div>
         <div
-          className="makeStyles-body-29 makeStyles-body-36"
+          className="makeStyles-body-27 makeStyles-body-34"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -2404,26 +2392,26 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Left Side Info 1`] = `
 
 exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = `
 <div
-  className="makeStyles-wrapper-38 makeStyles-wrapper-41"
+  className="makeStyles-wrapper-36 makeStyles-wrapper-39"
 >
   <div
     className="MuiGrid-root MuiGrid-container"
   >
     <div
-      className="MuiGrid-root makeStyles-leftInfoSide-39 makeStyles-leftInfoSide-42 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-leftInfoSide-37 makeStyles-leftInfoSide-40 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-44 makeStyles-wrapper-47"
+        className="makeStyles-wrapper-42 makeStyles-wrapper-45"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-49 makeStyles-header-50 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-47 makeStyles-header-48 MuiTypography-h3"
           >
             I'm in the middle
           </h2>
         </div>
         <div
-          className="makeStyles-body-45 makeStyles-body-48"
+          className="makeStyles-body-43 makeStyles-body-46"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -2441,20 +2429,20 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = 
       </p>
     </div>
     <div
-      className="MuiGrid-root makeStyles-rightInfoSide-40 makeStyles-rightInfoSide-43 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
+      className="MuiGrid-root makeStyles-rightInfoSide-38 makeStyles-rightInfoSide-41 MuiGrid-container MuiGrid-item MuiGrid-align-items-xs-center MuiGrid-grid-xs-12 MuiGrid-grid-md-6"
     >
       <div
-        className="makeStyles-wrapper-44 makeStyles-wrapper-51"
+        className="makeStyles-wrapper-42 makeStyles-wrapper-49"
       >
         <div>
           <h2
-            className="MuiTypography-root makeStyles-header-49 makeStyles-header-53 MuiTypography-h3"
+            className="MuiTypography-root makeStyles-header-47 makeStyles-header-51 MuiTypography-h3"
           >
             I'm in the middle
           </h2>
         </div>
         <div
-          className="makeStyles-body-45 makeStyles-body-52"
+          className="makeStyles-body-43 makeStyles-body-50"
         >
           <p
             className="MuiTypography-root MuiTypography-body1"
@@ -2471,7 +2459,7 @@ exports[`Storyshots Public Components/HalfHalfInfoSection Right Side Info 1`] = 
 exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
 <div>
   <h2
-    className="MuiTypography-root makeStyles-header-56 makeStyles-header-57 MuiTypography-h3 MuiTypography-alignCenter"
+    className="MuiTypography-root makeStyles-header-54 makeStyles-header-55 MuiTypography-h3 MuiTypography-alignCenter"
   >
     I'm in the middle
   </h2>
@@ -2481,7 +2469,7 @@ exports[`Storyshots Public Components/InfoHeader Centered Header 1`] = `
 exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
 <div>
   <h2
-    className="MuiTypography-root makeStyles-header-54 makeStyles-header-55 MuiTypography-h3"
+    className="MuiTypography-root makeStyles-header-52 makeStyles-header-53 MuiTypography-h3"
   >
     I'm on the left
   </h2>
@@ -2490,17 +2478,17 @@ exports[`Storyshots Public Components/InfoHeader Left Header 1`] = `
 
 exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
 <div
-  className="makeStyles-wrapper-65 makeStyles-wrapper-68"
+  className="makeStyles-wrapper-63 makeStyles-wrapper-66"
 >
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-70 makeStyles-header-71 MuiTypography-h3"
+      className="MuiTypography-root makeStyles-header-68 makeStyles-header-69 MuiTypography-h3"
     >
       I can have any children components
     </h2>
   </div>
   <div
-    className="makeStyles-body-66 makeStyles-body-69"
+    className="makeStyles-body-64 makeStyles-body-67"
   >
     <h1
       className="MuiTypography-root MuiTypography-h1"
@@ -2513,20 +2501,20 @@ exports[`Storyshots Public Components/InfoSection Centered Header 1`] = `
 
 exports[`Storyshots Public Components/InfoSection With Background 1`] = `
 <div
-  className="makeStyles-wrapper-72 makeStyles-wrapper-75"
+  className="makeStyles-wrapper-70 makeStyles-wrapper-73"
 >
   <div
     className="MuiContainer-root MuiContainer-maxWidthLg"
   >
     <div>
       <h2
-        className="MuiTypography-root makeStyles-header-77 makeStyles-header-78 MuiTypography-h3"
+        className="MuiTypography-root makeStyles-header-75 makeStyles-header-76 MuiTypography-h3"
       >
         With background
       </h2>
     </div>
     <div
-      className="makeStyles-body-73 makeStyles-body-76"
+      className="makeStyles-body-71 makeStyles-body-74"
     >
       <p
         className="MuiTypography-root MuiTypography-body1"
@@ -2540,17 +2528,17 @@ exports[`Storyshots Public Components/InfoSection With Background 1`] = `
 
 exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
 <div
-  className="makeStyles-wrapper-58 makeStyles-wrapper-61"
+  className="makeStyles-wrapper-56 makeStyles-wrapper-59"
 >
   <div>
     <h2
-      className="MuiTypography-root makeStyles-header-63 makeStyles-header-64 MuiTypography-h3"
+      className="MuiTypography-root makeStyles-header-61 makeStyles-header-62 MuiTypography-h3"
     >
       I have text
     </h2>
   </div>
   <div
-    className="makeStyles-body-59 makeStyles-body-62"
+    className="makeStyles-body-57 makeStyles-body-60"
   >
     <p
       className="MuiTypography-root MuiTypography-body1"
@@ -2564,18 +2552,18 @@ exports[`Storyshots Public Components/InfoSection With Text Content 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
 <div
-  className="makeStyles-wrapper-79 makeStyles-wrapper-84"
+  className="makeStyles-wrapper-77 makeStyles-wrapper-82"
 >
   <div
-    className="makeStyles-step-80 makeStyles-step-90"
+    className="makeStyles-step-78 makeStyles-step-88"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-91 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-79 makeStyles-labelNumber-89 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-83 makeStyles-labelInfo-93"
+      className="makeStyles-labelInfo-81 makeStyles-labelInfo-91"
     >
       <SvgrURL />
       <h4
@@ -2591,15 +2579,15 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
     </div>
   </div>
   <div
-    className="makeStyles-step-80 makeStyles-step-95"
+    className="makeStyles-step-78 makeStyles-step-93"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-96 makeStyles-withConnector-82 makeStyles-withConnector-97 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-79 makeStyles-labelNumber-94 makeStyles-withConnector-80 makeStyles-withConnector-95 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-83 makeStyles-labelInfo-98"
+      className="makeStyles-labelInfo-81 makeStyles-labelInfo-96"
     >
       <SvgrURL />
       <h4
@@ -2615,15 +2603,15 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
     </div>
   </div>
   <div
-    className="makeStyles-step-80 makeStyles-step-100"
+    className="makeStyles-step-78 makeStyles-step-98"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-81 makeStyles-labelNumber-101 makeStyles-withConnector-82 makeStyles-withConnector-102 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-79 makeStyles-labelNumber-99 makeStyles-withConnector-80 makeStyles-withConnector-100 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-83 makeStyles-labelInfo-103"
+      className="makeStyles-labelInfo-81 makeStyles-labelInfo-101"
     >
       <SvgrURL />
       <h4
@@ -2643,46 +2631,46 @@ exports[`Storyshots Public Components/StaticStepper Horizontal 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
 <div
-  className="makeStyles-wrapper-154 makeStyles-wrapper-159"
+  className="makeStyles-wrapper-152 makeStyles-wrapper-157"
 >
   <div
-    className="makeStyles-step-155 makeStyles-step-165"
+    className="makeStyles-step-153 makeStyles-step-163"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-166 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-154 makeStyles-labelNumber-164 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-158 makeStyles-labelInfo-168"
+      className="makeStyles-labelInfo-156 makeStyles-labelInfo-166"
     >
       I become vertical 
     </div>
   </div>
   <div
-    className="makeStyles-step-155 makeStyles-step-170"
+    className="makeStyles-step-153 makeStyles-step-168"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-171 makeStyles-withConnector-157 makeStyles-withConnector-172 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-154 makeStyles-labelNumber-169 makeStyles-withConnector-155 makeStyles-withConnector-170 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-158 makeStyles-labelInfo-173"
+      className="makeStyles-labelInfo-156 makeStyles-labelInfo-171"
     >
       when screen size
     </div>
   </div>
   <div
-    className="makeStyles-step-155 makeStyles-step-175"
+    className="makeStyles-step-153 makeStyles-step-173"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-156 makeStyles-labelNumber-176 makeStyles-withConnector-157 makeStyles-withConnector-177 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-154 makeStyles-labelNumber-174 makeStyles-withConnector-155 makeStyles-withConnector-175 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-158 makeStyles-labelInfo-178"
+      className="makeStyles-labelInfo-156 makeStyles-labelInfo-176"
     >
        is &lt; 'sm'
     </div>
@@ -2692,46 +2680,46 @@ exports[`Storyshots Public Components/StaticStepper Responsive 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
 <div
-  className="makeStyles-wrapper-104 makeStyles-wrapper-109"
+  className="makeStyles-wrapper-102 makeStyles-wrapper-107"
 >
   <div
-    className="makeStyles-step-105 makeStyles-step-115"
+    className="makeStyles-step-103 makeStyles-step-113"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-116 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-104 makeStyles-labelNumber-114 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-108 makeStyles-labelInfo-118"
+      className="makeStyles-labelInfo-106 makeStyles-labelInfo-116"
     >
       Step 1
     </div>
   </div>
   <div
-    className="makeStyles-step-105 makeStyles-step-120"
+    className="makeStyles-step-103 makeStyles-step-118"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-121 makeStyles-withConnector-107 makeStyles-withConnector-122 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-104 makeStyles-labelNumber-119 makeStyles-withConnector-105 makeStyles-withConnector-120 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-108 makeStyles-labelInfo-123"
+      className="makeStyles-labelInfo-106 makeStyles-labelInfo-121"
     >
       Step 2
     </div>
   </div>
   <div
-    className="makeStyles-step-105 makeStyles-step-125"
+    className="makeStyles-step-103 makeStyles-step-123"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-106 makeStyles-labelNumber-126 makeStyles-withConnector-107 makeStyles-withConnector-127 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-104 makeStyles-labelNumber-124 makeStyles-withConnector-105 makeStyles-withConnector-125 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-108 makeStyles-labelInfo-128"
+      className="makeStyles-labelInfo-106 makeStyles-labelInfo-126"
     >
       Step 3
     </div>
@@ -2741,46 +2729,46 @@ exports[`Storyshots Public Components/StaticStepper Vertical 1`] = `
 
 exports[`Storyshots Public Components/StaticStepper Vertical Full Width 1`] = `
 <div
-  className="makeStyles-wrapper-129 makeStyles-wrapper-134"
+  className="makeStyles-wrapper-127 makeStyles-wrapper-132"
 >
   <div
-    className="makeStyles-step-130 makeStyles-step-140"
+    className="makeStyles-step-128 makeStyles-step-138"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-141 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-129 makeStyles-labelNumber-139 MuiTypography-h4"
     >
       1
     </span>
     <div
-      className="makeStyles-labelInfo-133 makeStyles-labelInfo-143"
+      className="makeStyles-labelInfo-131 makeStyles-labelInfo-141"
     >
       Sooooo
     </div>
   </div>
   <div
-    className="makeStyles-step-130 makeStyles-step-145"
+    className="makeStyles-step-128 makeStyles-step-143"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-146 makeStyles-withConnector-132 makeStyles-withConnector-147 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-129 makeStyles-labelNumber-144 makeStyles-withConnector-130 makeStyles-withConnector-145 MuiTypography-h4"
     >
       2
     </span>
     <div
-      className="makeStyles-labelInfo-133 makeStyles-labelInfo-148"
+      className="makeStyles-labelInfo-131 makeStyles-labelInfo-146"
     >
       Muchhhh
     </div>
   </div>
   <div
-    className="makeStyles-step-130 makeStyles-step-150"
+    className="makeStyles-step-128 makeStyles-step-148"
   >
     <span
-      className="MuiTypography-root makeStyles-labelNumber-131 makeStyles-labelNumber-151 makeStyles-withConnector-132 makeStyles-withConnector-152 MuiTypography-h4"
+      className="MuiTypography-root makeStyles-labelNumber-129 makeStyles-labelNumber-149 makeStyles-withConnector-130 makeStyles-withConnector-150 MuiTypography-h4"
     >
       3
     </span>
     <div
-      className="makeStyles-labelInfo-133 makeStyles-labelInfo-153"
+      className="makeStyles-labelInfo-131 makeStyles-labelInfo-151"
     >
       Spaceeee
     </div>

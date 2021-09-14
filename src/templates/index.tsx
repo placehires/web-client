@@ -266,7 +266,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   boxContentWrapper: {
     position: "relative",
-    backgroundColor: "#fff"
+    backgroundColor: "#fff",
+    height: "100%"
   },
   boxContentBody: {
     padding: theme.spacing(3, 2)

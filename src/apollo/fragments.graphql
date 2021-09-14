@@ -111,8 +111,9 @@ fragment JobBaseFields on Job {
   companyId
   description
   location
-  duration
   yearsOfExperience
+  filterDeadline
+  maxFilteredApplicants
 }
 
 fragment JobFields on Job {
@@ -143,4 +144,22 @@ fragment PositionFields on Position {
   _id
   name
   industries
+}
+
+fragment SkillFields on Skill {
+  _id
+  name
+}
+
+fragment CertificationFields on Certification {
+  _id
+  name
+}
+
+fragment JobTemplateFields on JobTemplate {
+  _id
+  positionId
+  description
+  certifications
+  skills
 }

@@ -8,79 +8,79 @@ type Admin {
 
 """Questionnaire answer for some question"""
 type Answer {
-  questionId: ObjectID!
   optionId: ObjectID
   question: Question!
+  questionId: ObjectID!
 }
 
 """An applicant user on the platform"""
 type Applicant {
   _id: ID!
-  firstName: String!
-  lastName: String!
-  headline: String
-  summary: String
-  industryId: ObjectID
-  backgroundURL: URL
   avatarURL: URL
-  resumeURL: URL
-  jobPreferences: JobPreferences
-  experience: [Experience!]
-  projects: [Project!]
-  education: [Education!]
+  backgroundURL: URL
   certifications: [ApplicantCertification!]
+  education: [Education!]
+  experience: [Experience!]
+  firstName: String!
+  headline: String
+  industryId: ObjectID
+  jobPreferences: JobPreferences
+  lastName: String!
+  projects: [Project!]
+  resumeURL: URL
   skills: [ObjectID!]
+  summary: String
 }
 
 """Applicant Certification details"""
 type ApplicantCertification {
   """This _id must match _id of one of existing Certifications"""
   _id: ObjectID!
-  name: String
-  issuingOrganization: String!
-  issueDate: DateTime
-  expirationDate: DateTime
   credentialID: String
   credentialURL: URL
+  expirationDate: DateTime
+  issueDate: DateTime
+  issuingOrganization: String!
+  name: String
 }
 
 """Applicant's certification details input"""
 input ApplicantCertificationInput {
-  issuingOrganization: String!
-  issueDate: DateTime
-  expirationDate: DateTime
   credentialID: String
   credentialURL: URL
+  expirationDate: DateTime
+  issueDate: DateTime
+  issuingOrganization: String!
 }
 
 """Intro fields of applicant and recruiters"""
 input ApplicantRecruiterIntroInput {
-  headline: String
-  summary: String
-  industryId: ObjectID
-  firstName: String
-  lastName: String
   backgroundFile: Upload
+  firstName: String
+  headline: String
+  industryId: ObjectID
+  lastName: String
+  summary: String
 }
 
 """A job application sent on the platform"""
 type Application {
   _id: ObjectID!
-  status: ApplicationStatus
-  applicantId: ID
-  jobId: ObjectID
   applicant: Applicant
+  applicantId: ID
   job: Job
+  jobId: ObjectID
+  status: ApplicationStatus
 }
 
 """Status of an application"""
 enum ApplicationStatus {
   CREATED
-  UNDER_REVIEW
-  SELECTED_FOR_INTERVIEW
-  INTERVIEWED
   HIRED
+  INTERVIEWED
   NO_LONGER_UNDER_CONSIDERATION
+  SELECTED_FOR_INTERVIEW
+  UNDER_REVIEW
 }
 
 """Certifications for job template"""
@@ -94,26 +94,26 @@ type Company {
   _id: ObjectID!
   avatarURL: URL
   backgroundURL: URL
+  companySize: Int
+  headquarters: String
+  images: [URL!]
+  industryId: ObjectID
+  industryName: String
+  locations: [String]
   name: String
   overview: String
-  headquarters: String
-  locations: [String]
-  industryId: ObjectID
   website: URL
-  companySize: Int
-  images: [URL!]
-  industryName: String
 }
 
 input CompanyBasicInfoInput {
+  companySize: Int
+  headquarters: String
+  images: [URL!]
+  industryId: ObjectID
+  locations: [String]
   name: String
   overview: String
-  headquarters: String
-  locations: [String]
-  industryId: ObjectID
   website: URL
-  companySize: Int
-  images: [URL!]
 }
 
 """Input to create a Company (when signing up a recruiter)"""
@@ -135,13 +135,13 @@ scalar DateTime
 """Education details"""
 type Education {
   _id: ObjectID!
-  institution: String!
   degree: EducationDegree!
-  field: String
-  startDate: DateTime!
-  endDate: DateTime!
-  grade: String
   description: String
+  endDate: DateTime!
+  field: String
+  grade: String
+  institution: String!
+  startDate: DateTime!
 }
 
 """Education degree"""
@@ -152,13 +152,13 @@ enum EducationDegree {
 
 """User's education details input"""
 input EducationInput {
-  institution: String!
   degree: EducationDegree!
-  field: String
-  startDate: DateTime!
-  endDate: DateTime!
-  grade: String
   description: String
+  endDate: DateTime!
+  field: String
+  grade: String
+  institution: String!
+  startDate: DateTime!
 }
 
 """
@@ -168,145 +168,165 @@ scalar EmailAddress
 
 """Employment type"""
 enum EmploymentType {
-  FULL_TIME
-  PART_TIME
   CONTRACTOR
+  FULL_TIME
   INTERN
+  PART_TIME
 }
 
 """Error codes for Apollo Errors"""
 enum ErrorCode {
-  UNAUTHENTICATED
   BAD_USER_INPUT
-  GRAPHQL_VALIDATION_FAILED
-  FORBIDDEN
-  NOT_FOUND
-  CONFLICT
-  TOO_MANY_REQUESTS
   BATCH_INSERT_ERROR
+  CONFLICT
+  FORBIDDEN
+  GRAPHQL_VALIDATION_FAILED
+  NOT_FOUND
+  TOO_MANY_REQUESTS
+  UNAUTHENTICATED
 }
 
 """Work experience details"""
 type Experience {
   _id: ObjectID!
-  position: String!
-  employmentType: EmploymentType
   company: String!
-  description: String
-  startDate: DateTime!
-  endDate: DateTime
+  companyAvatarURL: URL
   companyId: String
   companyName: String
-  companyAvatarURL: URL
+  description: String
+  employmentType: EmploymentType
+  endDate: DateTime
+  position: String!
+  startDate: DateTime!
 }
 
 """User's work experience details input"""
 input ExperienceInput {
-  position: String!
-  employmentType: EmploymentType
   company: String!
   description: String
-  startDate: DateTime!
+  employmentType: EmploymentType
   endDate: DateTime
+  position: String!
+  startDate: DateTime!
 }
 
 """User feedback"""
 type Feedback {
   _id: ObjectID!
-  sender: String
-  message: String
   createdAt: DateTime
+  message: String
   rating: PositiveInt
+  sender: String
 }
 
 """Industry that the app supports"""
 type Industry {
   _id: ObjectID!
-  name: String!
   active: Boolean
+  name: String!
 }
+
+"""Integer Range scalar"""
+scalar IntRange
 
 """Issues reported by users"""
 type Issue {
   _id: ObjectID!
-  sender: String
-  message: String
   createdAt: DateTime
+  message: String
   resolved: Boolean
+  sender: String
 }
 
 """A job posting on the platform"""
 type Job {
   _id: ObjectID!
-  recruiterId: ID!
-  companyId: ObjectID!
-  company: Company
-  employmentType: EmploymentType!
   active: Boolean
-  location: String
-  language: String
-  languageLevel: String
-  duration: Int
-  salary: Int
-  yearsOfExperience: Int
-  positionId: ObjectID!
-  description: String!
   certifications: [ObjectID]
+  company: Company
+  companyId: ObjectID!
+  description: String!
+  employmentType: EmploymentType!
+  filterDeadline: DateTime!
+  language: Language
+  languageLevel: LanguageProficiencyType
+  location: String!
+  maxFilteredApplicants: NonNegativeInt!
+  positionId: ObjectID!
+  recruiterId: ID!
+  salary: IntRange
   skills: [ObjectID]
+  yearsOfExperience: IntRange
 }
 
 input JobFieldsInput {
-  employmentType: EmploymentType!
   active: Boolean
-  location: String
-  language: String
-  languageLevel: String
-  duration: Int
-  salary: Int
-  yearsOfExperience: Int
-  positionId: ObjectID!
-  description: String!
   certifications: [ObjectID]
+  description: String!
+  employmentType: EmploymentType!
+  filterDeadline: DateTime!
+  language: Language
+  languageLevel: LanguageProficiencyType
+  location: String!
+  maxFilteredApplicants: NonNegativeInt!
+  positionId: ObjectID!
+  salary: IntRange
   skills: [ObjectID]
+  yearsOfExperience: IntRange
 }
 
 """Applicant job preferences"""
 type JobPreferences {
-  seeking: Boolean
-  positionsIds: [ObjectID]
   jobTypes: [EmploymentType]
+  positionsIds: [ObjectID]
+  seeking: Boolean
 }
 
 """Applicant's job preferences details input"""
 input JobPreferencesInput {
-  seeking: Boolean
-  positionsIds: [ObjectID]
   jobTypes: [EmploymentType]
+  positionsIds: [ObjectID]
+  seeking: Boolean
 }
 
 """A job template on the platform"""
 type JobTemplate {
   _id: ObjectID!
-  positionId: ObjectID!
-  description: String!
   certifications: [ObjectID]
-  skills: [ObjectID]
+  description: String!
   position: Position
+  positionId: ObjectID!
+  skills: [ObjectID]
 }
 
 input JobTemplateFieldsInput {
-  positionId: ObjectID!
-  description: String!
   certifications: [ObjectID]
+  description: String!
+  positionId: ObjectID!
   skills: [ObjectID]
 }
 
-type Mutation {
-  """Sign up an Admin user. Only another admin can do this."""
-  signUpAdmin(userInput: UserSignUpInput!): Admin
+"""Language scalar as specified by ISO 639-1."""
+scalar Language
 
-  """Sign up an Applicant user"""
-  signUpApplicant(signUpInput: UserSignUpInput!): Applicant
+"""Language proficiency type"""
+enum LanguageProficiencyType {
+  ADVANCED
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  PROFICIENT
+}
+
+type Mutation {
+  """Add a new certification record to applicant"""
+  addApplicantCertification(_id: ObjectID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
+
+  """Add a new education record to applicant"""
+  addApplicantEducation(educationFields: EducationInput!): Education
+
+  """Add a new experience record to applicant"""
+  addApplicantExperience(experienceFields: ExperienceInput!): Experience
 
   """
   Create applicant profile for existing firebase user (used with third party sign up)
@@ -314,62 +334,12 @@ type Mutation {
   createApplicantProfile(uid: String!): Applicant
 
   """
-  (Partially) Update a specific applicant user profile details. Only provided fields will be updated
+  Create a billing portal session for a customer. Returns url of customer's billing portal. Only users with stripe id allowed
   """
-  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, resumeFile: Upload, skills: [ObjectID!], certifications: [ObjectID!]): Applicant
-
-  """Update a specific applicant user job details"""
-  updateApplicantJobPreferences(jobPreferences: JobPreferencesInput!): Applicant
-
-  """Add a new experience record to applicant"""
-  addApplicantExperience(experienceFields: ExperienceInput!): Experience
-
-  """Add a new education record to applicant"""
-  addApplicantEducation(educationFields: EducationInput!): Education
-
-  """Add a new certification record to applicant"""
-  addApplicantCertification(_id: ObjectID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
-
-  """Update an existing experience record from an applicant"""
-  updateApplicantExperience(id: ID!, experienceFields: ExperienceInput!): Experience
-
-  """Update an existing education record from an applicant"""
-  updateApplicantEducation(id: ID!, educationFields: EducationInput!): Education
-
-  """Update an existing certification record from an applicant"""
-  updateApplicantCertification(id: ID!, certificationFields: ApplicantCertificationInput!): ApplicantCertification
-
-  """Delete an existing experience record from an applicant"""
-  deleteApplicantExperience(id: ID!): Experience
-
-  """Delete an existing education record from an applicant"""
-  deleteApplicantEducation(id: ID!): Education
-
-  """Delete an existing education record from an applicant"""
-  deleteApplicantCertification(id: ID!): ApplicantCertification
-
-  """Update seeking status of an applicant"""
-  updateSeekingStatus(seeking: Boolean!): Applicant
-
-  """Send application, change application status to under review"""
-  sendApplication(id: ID!): Application
-
-  """
-  Remove application, used when applicant decides not to send the application
-  """
-  removeApplication(id: ID!): Application
-
-  """Update application status accordingly"""
-  updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
+  createBillingPortalSession: String!
 
   """Create a new certification"""
   createCertification(name: String!): Certification
-
-  """Delete a specific certification"""
-  deleteCertification(id: ID!): Certification
-
-  """Update a company's profile details"""
-  updateCompany(id: ID!, avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput): Company
 
   """
   Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago
@@ -379,107 +349,37 @@ type Mutation {
   """Create a new industry"""
   createIndustry(name: String!): Industry
 
-  """Update industry information"""
-  updateIndustry(id: ID!, name: String, active: Boolean): Industry
-
-  """Delete a an industry by id"""
-  deleteIndustry(id: ID!): Industry
-
   """Create (report) a new issue"""
   createIssue(message: String!): Issue!
-
-  """Mark issue as resolved"""
-  resolveIssue(id: ID!): Issue!
-
-  """Mark issue as unresolved"""
-  unresolveIssue(id: ID!): Issue!
 
   """Create a new job"""
   createJob(jobFields: JobFieldsInput!): Job
 
-  """Update the details of a specific job posting"""
-  updateJob(id: ID!, jobFields: JobFieldsInput!): Job
-
   """Create a new job template"""
   createJobTemplate(jobTemplateFields: JobTemplateFieldsInput!): JobTemplate
 
-  """Update the details of a specific job template"""
-  updateJobTemplate(id: ID!, updateFields: JobTemplateFieldsInput!): JobTemplate
-
-  """Delete a specific job template"""
-  deleteJobTemplate(id: ID!): JobTemplate
-
-  """Update the read status of a notification to true"""
-  readNotification(id: ID!): Notification!
+  """Create a new option group"""
+  createOptionGroup(optionGroupFields: OptionGroupInput!): OptionGroup
 
   """
   Create Stripe direct payment checkout session. Returns a Stripe session id
   """
   createPaymentCheckoutSession(quantity: PositiveInt): ID!
 
-  """
-  Create Stripe subscription checkout session. Returns a Stripe session id
-  """
-  createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
-
-  """
-  Post-process successful checkout . Returns the customer stripe id of the session.
-        Note: this may update user's custom claims, so refresh firebase token!
-  """
-  processSuccessfulCheckoutSession(sessionId: ID!): ID!
-
-  """
-  Create a billing portal session for a customer. Returns url of customer's billing portal. Only users with stripe id allowed
-  """
-  createBillingPortalSession: String!
-
   """Create a new position"""
-  createPosition(name: String!, industries: [ID]): Position
-
-  """Delete an existing position if unused"""
-  deletePosition(id: ID!): Position
-
-  """Create a new option group"""
-  createOptionGroup(optionGroupFields: OptionGroupInput!): OptionGroup
-
-  """
-  Delete a option group. This is only allowed if there aren't any questions that use this group
-  """
-  deleteOptionGroup(id: ID): OptionGroup
+  createPosition(industries: [ID], name: String!): Position
 
   """Create a new question"""
   createQuestion(questionFields: QuestionInput!): Question
 
-  """Create new questions"""
-  createQuestions(questionsFields: [QuestionInput!]!): [Question]
-
-  """
-  Delete a question. This is only if question is not used by questionnaire
-  """
-  deleteQuestion(id: ID): Question
-
   """Create a new questionnaire"""
   createQuestionnaire(questionnaireFields: QuestionnaireInput!): Questionnaire
-
-  """Update questionnaire answers"""
-  updateQuestionnaireAnswers(id: ID!, answers: [QuestionnaireAnswerInput]!): QuestionnaireResult
 
   """Create a new questionnaire variable"""
   createQuestionnaireVariable(name: String): QuestionnaireVariable
 
-  """
-  Delete a questionnaire variable. This is only allowed if there aren't any questions that use this variable
-  """
-  deleteQuestionnaireVariable(id: ID): QuestionnaireVariable
-
-  """Sign up a Recruiter user"""
-  signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
-
-  """Update the profile details of a specific recruiter user"""
-  updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
-
-  """Update verified status, only allowed by admins"""
-  verifyRecruiter(id: ID!): Recruiter
+  """Create new questions"""
+  createQuestions(questionsFields: [QuestionInput!]!): [Question]
 
   """Create a new skill"""
   createSkill(skillFields: SkillFieldsInput!): Skill
@@ -487,8 +387,125 @@ type Mutation {
   """Create new skills"""
   createSkills(skillsFields: [SkillFieldsInput!]!): [Skill]
 
+  """
+  Create Stripe subscription checkout session. Returns a Stripe session id
+  """
+  createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
+
+  """Delete an existing education record from an applicant"""
+  deleteApplicantCertification(id: ID!): ApplicantCertification
+
+  """Delete an existing education record from an applicant"""
+  deleteApplicantEducation(id: ID!): Education
+
+  """Delete an existing experience record from an applicant"""
+  deleteApplicantExperience(id: ID!): Experience
+
+  """Delete a specific certification"""
+  deleteCertification(id: ID!): Certification
+
+  """Delete a an industry by id"""
+  deleteIndustry(id: ID!): Industry
+
+  """Delete a specific job template"""
+  deleteJobTemplate(id: ID!): JobTemplate
+
+  """
+  Delete a option group. This is only allowed if there aren't any questions that use this group
+  """
+  deleteOptionGroup(id: ID): OptionGroup
+
+  """Delete an existing position if unused"""
+  deletePosition(id: ID!): Position
+
+  """
+  Delete a question. This is only if question is not used by questionnaire
+  """
+  deleteQuestion(id: ID): Question
+
+  """
+  Delete a questionnaire variable. This is only allowed if there aren't any questions that use this variable
+  """
+  deleteQuestionnaireVariable(id: ID): QuestionnaireVariable
+
   """Delete a specific skill"""
   deleteSkill(id: ID!): Skill
+
+  """
+  Post-process successful checkout . Returns the customer stripe id of the session.
+        Note: this may update user's custom claims, so refresh firebase token!
+  """
+  processSuccessfulCheckoutSession(sessionId: ID!): ID!
+
+  """Update the read status of a notification to true"""
+  readNotification(id: ID!): Notification!
+
+  """
+  Remove application, used when applicant decides not to send the application
+  """
+  removeApplication(id: ID!): Application
+
+  """Mark issue as resolved"""
+  resolveIssue(id: ID!): Issue!
+
+  """Send application, change application status to under review"""
+  sendApplication(id: ID!): Application
+
+  """Sign up an Admin user. Only another admin can do this."""
+  signUpAdmin(userInput: UserSignUpInput!): Admin
+
+  """Sign up an Applicant user"""
+  signUpApplicant(signUpInput: UserSignUpInput!): Applicant
+
+  """Sign up a Recruiter user"""
+  signUpRecruiter(companyInput: CompanySignUpInput!, userInput: UserSignUpInput!): Recruiter
+
+  """Mark issue as unresolved"""
+  unresolveIssue(id: ID!): Issue!
+
+  """
+  (Partially) Update a specific applicant user profile details. Only provided fields will be updated
+  """
+  updateApplicant(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput, certifications: [ObjectID!], resumeFile: Upload, skills: [ObjectID!]): Applicant
+
+  """Update an existing certification record from an applicant"""
+  updateApplicantCertification(certificationFields: ApplicantCertificationInput!, id: ID!): ApplicantCertification
+
+  """Update an existing education record from an applicant"""
+  updateApplicantEducation(educationFields: EducationInput!, id: ID!): Education
+
+  """Update an existing experience record from an applicant"""
+  updateApplicantExperience(experienceFields: ExperienceInput!, id: ID!): Experience
+
+  """Update a specific applicant user job details"""
+  updateApplicantJobPreferences(jobPreferences: JobPreferencesInput!): Applicant
+
+  """Update application status accordingly"""
+  updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
+
+  """Update a company's profile details"""
+  updateCompany(avatarFile: Upload, backgroundFile: Upload, basicInfo: CompanyBasicInfoInput, id: ID!): Company
+
+  """Update industry information"""
+  updateIndustry(active: Boolean, id: ID!, name: String): Industry
+
+  """Update the details of a specific job posting"""
+  updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Update the details of a specific job template"""
+  updateJobTemplate(id: ID!, updateFields: JobTemplateFieldsInput!): JobTemplate
+
+  """Update questionnaire answers"""
+  updateQuestionnaireAnswers(answers: [QuestionnaireAnswerInput]!, id: ID!): QuestionnaireResult
+
+  """Update the profile details of a specific recruiter user"""
+  updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
+
+  """Update seeking status of an applicant"""
+  updateSeekingStatus(seeking: Boolean!): Applicant
+
+  """Update verified status, only allowed by admins"""
+  verifyRecruiter(id: ID!): Recruiter
 }
 
 """Integers that will have a value of 0 or more."""
@@ -497,12 +514,12 @@ scalar NonNegativeInt
 """A notification sent on the platform"""
 type Notification {
   _id: ObjectID!
-  receiver: String
-  sender: String
-  message: String
-  redirectLink: String
   createdAt: DateTime
+  message: String
   read: Boolean
+  receiver: String
+  redirectLink: String
+  sender: String
 }
 
 """
@@ -526,9 +543,9 @@ input OptionGroupInput {
 """A position on job template"""
 type Position {
   _id: ObjectID!
-  name: String
   industries: [ObjectID]
   jobTemplate: JobTemplate
+  name: String
 }
 
 """Integers that will have a value greater than 0."""
@@ -537,25 +554,100 @@ scalar PositiveInt
 """Project details"""
 type Project {
   _id: ObjectID!
-  name: String!
   description: String!
   link: URL
+  name: String!
 }
 
 type Query {
+  """Get all active jobs. Only admin users can do this"""
+  activeJobs: [Job!]
+
   """Get a specific applicant user of the platform"""
   applicant(id: ID!): Applicant
+
+  """Get applications of the applicant"""
+  applicantApplications: [Application!]
+
+  """Get a specific job application"""
+  application(id: ID!): Application
+
+  """Get a specific certification"""
+  certification(id: ID!): Certification
+
+  """Get all certifications"""
+  certifications(sortNameBy: SortOrder): [Certification!]
+
+  """Get all companies on the platform"""
+  companies(sortNameBy: SortOrder): [Company]
+
+  """Get a specific company on the platform"""
+  company(id: ID!): Company
+
+  """Get user feedback (paginated)"""
+  feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
+
+  """Get all industries"""
+  industries(active: Boolean): [Industry!]
+
+  """Get a specific industry"""
+  industry(id: ID!): Industry
+
+  """Get reported issues (paginated)"""
+  issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
+
+  """Get a specific job posting"""
+  job(id: ID!): Job
+
+  """Get a specific job template"""
+  jobTemplate(id: ID!): JobTemplate
+
+  """Get job template of a position."""
+  jobTemplateByPosition(id: ID!): JobTemplate
+
+  """Get all job templates. Only admin users can do this."""
+  jobTemplates: [JobTemplate!]
+
+  """Get last user feedback"""
+  lastFeedback: Feedback
+
+  """Get all notifications of the current user (limited at 20)"""
+  notifications(receiver: ID!): [Notification!]
+
+  """Get all option groups"""
+  optionGroups: [OptionGroup!]
+
+  """Get a specific position"""
+  position(id: ID!): Position
+
+  """Get all position. Only admin users can do this."""
+  positions(industry: ObjectID): [Position!]
 
   """
   Get seeking applicants who pass "must have" requirements for a job (for admins)
   """
   qualifiedJobApplicants(jobId: ID!): [Applicant!]
 
-  """Get a specific job application"""
-  application(id: ID!): Application
+  """Get user questionnaire result"""
+  questionnaireResult: QuestionnaireResult!
 
-  """Get applications of the applicant"""
-  applicantApplications: [Application!]
+  """Get user questionnaire result progress (% questions answered)"""
+  questionnaireResultProgress: NonNegativeInt!
+
+  """Get a specific variable"""
+  questionnaireVariable(id: ID!): QuestionnaireVariable
+
+  """Get all variables"""
+  questionnaireVariables: [QuestionnaireVariable!]
+
+  """Get all questionnaires"""
+  questionnaires: [Questionnaire!]
+
+  """Get all questions with variables"""
+  questionsWithVariables: [Question!]
+
+  """Get a specific recruiter user on the platform"""
+  recruiter(id: ID!): Recruiter
 
   """
   Get all job applications of a job posted by this current recruiter user
@@ -567,138 +659,66 @@ type Query {
   """
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
-  """Get all certifications"""
-  certifications(sortNameBy: SortOrder): [Certification!]
-
-  """Get a specific certification"""
-  certification(id: ID!): Certification
-
-  """Get a specific company on the platform"""
-  company(id: ID!): Company
-
-  """Get all companies on the platform"""
-  companies(sortNameBy: SortOrder): [Company]
-
-  """Get user feedback (paginated)"""
-  feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
-
-  """Get last user feedback"""
-  lastFeedback: Feedback
-
-  """Get a specific industry"""
-  industry(id: ID!): Industry
-
-  """Get all industries"""
-  industries(active: Boolean): [Industry!]
-
-  """Get reported issues (paginated)"""
-  issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
-
-  """Get unresolved issues on the platform. Admin users allowed only"""
-  unresolvedIssues: [Issue!]
+  """Get current recruiter's jobs"""
+  recruiterJobs: [Job!]
 
   """Get resolved issues on the platform. Admin users allowed only"""
   resolvedIssues: [Issue!]
 
-  """Get a specific job posting"""
-  job(id: ID!): Job
-
-  """Get current recruiter's jobs"""
-  recruiterJobs: [Job!]
-
-  """Get all active jobs. Only admin users can do this"""
-  activeJobs: [Job!]
-
-  """Get a specific job template"""
-  jobTemplate(id: ID!): JobTemplate
-
-  """Get all job templates. Only admin users can do this."""
-  jobTemplates: [JobTemplate!]
-
-  """Get all notifications of the current user (limited at 20)"""
-  notifications(receiver: ID!): [Notification!]
-
-  """Get a specific position"""
-  position(id: ID!): Position
-
-  """Get all position. Only admin users can do this."""
-  positions(industry: ObjectID): [Position!]
-
-  """Get all option groups"""
-  optionGroups: [OptionGroup!]
-
-  """Get all questions with variables"""
-  questionsWithVariables: [Question!]
-
-  """Get all questionnaires"""
-  questionnaires: [Questionnaire!]
-
-  """Get user questionnaire result"""
-  questionnaireResult: QuestionnaireResult!
-
-  """Get user questionnaire result progress (% questions answered)"""
-  questionnaireResultProgress: NonNegativeInt!
-
-  """Get all variables"""
-  questionnaireVariables: [QuestionnaireVariable!]
-
-  """Get a specific variable"""
-  questionnaireVariable(id: ID!): QuestionnaireVariable
-
-  """Get a specific recruiter user on the platform"""
-  recruiter(id: ID!): Recruiter
-
-  """Get unverified recruiters on the platform. Admin users allowed only."""
-  unverifiedRecruiters: [Recruiter!]
+  """Get a specific skill"""
+  skill(id: ID!): Skill
 
   """Get all skills"""
   skills(sortNameBy: SortOrder): [Skill!]
 
-  """Get a specific skill"""
-  skill(id: ID!): Skill
+  """Get unresolved issues on the platform. Admin users allowed only"""
+  unresolvedIssues: [Issue!]
+
+  """Get unverified recruiters on the platform. Admin users allowed only."""
+  unverifiedRecruiters: [Recruiter!]
 }
 
 """Question used in questionnaires"""
 type Question {
   _id: ObjectID!
-  title: String!
-  type: QuestionType!
-  userTarget: Role!
   optionGroupId: ObjectID
   options: [QuestionOption!]!
   singleVariableDetails: SingleVariableDetails
+  title: String!
   twoVariablesDetails: TwoVariablesDetails
+  type: QuestionType!
+  userTarget: Role!
 }
 
 input QuestionInput {
-  title: String!
-  type: QuestionType!
-  userTarget: Role!
   optionGroupId: ObjectID
   options: [QuestionOptionInput!]
   singleVariableDetails: SingleVariableDetailsInput
+  title: String!
   twoVariablesDetails: TwoVariablesDetailsInput
+  type: QuestionType!
+  userTarget: Role!
 }
 
 """An option in a question"""
 type QuestionOption {
   _id: ObjectID!
-  text: String!
   score: Float
+  text: String!
 }
 
 input QuestionOptionInput {
-  text: String!
   score: Float
+  text: String!
 }
 
 """Type of questionnaire question"""
 enum QuestionType {
-  TEXT_SHORT
-  TEXT_LONG
-  MULTIPLE_CHOICE
   CHECKBOX
+  MULTIPLE_CHOICE
   SINGLE_VARIABLE
+  TEXT_LONG
+  TEXT_SHORT
   TWO_VARIABLES
 }
 
@@ -706,34 +726,34 @@ enum QuestionType {
 type Questionnaire {
   _id: ObjectID!
   industryId: ObjectID!
-  userTarget: Role!
-  twoVarIds: [ObjectID]
+  industryName: String!
   nonVarQuestionsIds: [ObjectID]
   singleVarConfigs: [SingleVarConfig]
-  industryName: String!
+  twoVarIds: [ObjectID]
   twoVariables: [QuestionnaireVariable]
+  userTarget: Role!
 }
 
 input QuestionnaireAnswerInput {
-  questionId: ObjectID!
   optionId: ObjectID
+  questionId: ObjectID!
 }
 
 input QuestionnaireInput {
   industryId: ObjectID!
-  userTarget: Role!
-  twoVarIds: [ObjectID]
   nonVarQuestionsIds: [ObjectID]
   singleVarConfigs: [SingleVarConfigInput]
+  twoVarIds: [ObjectID]
+  userTarget: Role!
 }
 
 """User's questionnaire result object"""
 type QuestionnaireResult {
   _id: ObjectID!
+  answers: [Answer]!
+  completed: Boolean!
   questionnaireId: ObjectID!
   uid: String!
-  completed: Boolean!
-  answers: [Answer]!
 }
 
 """A variable to be measured using questionnaire"""
@@ -745,42 +765,42 @@ type QuestionnaireVariable {
 """Recruiter user of the platform"""
 type Recruiter {
   _id: ID!
-  firstName: String!
-  lastName: String!
-  headline: String
-  summary: String
-  industryId: ObjectID
-  backgroundURL: URL
   avatarURL: URL
-  companyId: ObjectID!
-  verified: Boolean
+  backgroundURL: URL
   company: Company
+  companyId: ObjectID!
+  firstName: String!
+  headline: String
+  industryId: ObjectID
+  lastName: String!
+  summary: String
+  verified: Boolean
 }
 
 """User role"""
 enum Role {
+  ADMIN
   APPLICANT
   RECRUITER
-  ADMIN
 }
 
 """Configuration object for single variables within questionnaire"""
 type SingleVarConfig {
-  variableId: ObjectID!
   numQuestions: PositiveInt
   variable: QuestionnaireVariable!
+  variableId: ObjectID!
 }
 
 input SingleVarConfigInput {
-  variableId: ObjectID!
   numQuestions: PositiveInt
+  variableId: ObjectID!
 }
 
 """Details for `singleVariable` type questions"""
 type SingleVariableDetails {
   variableId: ObjectID!
-  variableResult: VariableResult!
   variableName: String!
+  variableResult: VariableResult!
 }
 
 input SingleVariableDetailsInput {
@@ -818,8 +838,8 @@ enum SubscriptionPlan {
 """Details for `twoVariables` type questions"""
 type TwoVariablesDetails {
   negativeVariableId: ObjectID!
-  positiveVariableId: ObjectID!
   negativeVariableName: String!
+  positiveVariableId: ObjectID!
   positiveVariableName: String!
 }
 
@@ -838,16 +858,16 @@ scalar Upload
 
 """Sign up fields to create a User"""
 input UserSignUpInput {
-  firstName: String!
-  lastName: String!
-  industry: ObjectID!
   email: EmailAddress!
+  firstName: String!
+  industry: ObjectID!
+  lastName: String!
   password: String!
 }
 
 """Variable result type"""
 enum VariableResult {
-  POSITIVE
   NEGATIVE
   PLACEBO
+  POSITIVE
 }
