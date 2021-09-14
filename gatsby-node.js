@@ -12,7 +12,8 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
         path: require.resolve("path-browserify")
       },
       fallback: {
-        fs: false
+        fs: false,
+        stream: false
       }
     },
     plugins: additionalPlugins
