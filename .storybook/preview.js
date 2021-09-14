@@ -6,7 +6,7 @@ import { addDecorator } from "@storybook/react";
 import React from "react";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
 
-// gatsby config
+// Gatsby config
 global.___loader = {
   enqueue: () => {},
   hovering: () => {}
@@ -18,7 +18,7 @@ if (window) {
   };
 }
 
-// inject theme, adjust generateClassName to always generate same className for snapshot testing
+// Inject theme, adjust generateClassName to always generate same className for snapshot testing
 // const generateClassName = (rule, styleSheet) => `${styleSheet.options.classNamePrefix}-${rule.key}`;
 const generateClassName = createGenerateClassName();
 
