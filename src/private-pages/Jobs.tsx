@@ -1,5 +1,4 @@
 import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import React from "react";
@@ -9,7 +8,6 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import PageTitle from "../components/PageTitle";
 import { RECRUITER_ROLE } from "../constants/general";
-import { LAYOUT_PADDING } from "../constants/styles";
 import { useRecruiterJobsQuery } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";

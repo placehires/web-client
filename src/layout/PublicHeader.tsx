@@ -50,7 +50,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const mainHeaderSection = (
     <Toolbar disableGutters className={classes.toolbar}>
       <Container maxWidth="lg" className={classes.container}>
-        <Grid container justify="space-between" alignItems="center">
+        <Grid container justifyContent="space-between" alignItems="center">
           <Grid item className={classes.title}>
             <SiteTitle />
           </Grid>

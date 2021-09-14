@@ -221,9 +221,11 @@ const CreateJobForm = () => {
                   if (nativelyValid) {
                     formikProps.setValues((values) => ({
                       ...values,
-                      description: descriptionEditorStateRef.current ? JSON.stringify(
-                        convertToRaw(descriptionEditorStateRef.current.getCurrentContent())
-                      ) : ""
+                      description: descriptionEditorStateRef.current
+                        ? JSON.stringify(
+                            convertToRaw(descriptionEditorStateRef.current.getCurrentContent())
+                          )
+                        : ""
                     }));
                     setActiveStep((activeStep) => activeStep + 1);
                   }

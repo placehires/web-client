@@ -94,7 +94,13 @@ const DiscoverRestaurant = () => {
             </Box>
 
             <Box mb={4}>
-              <Grid container direction="row" alignItems="center" justify="center" spacing={5}>
+              <Grid
+                container
+                direction="row"
+                alignItems="center"
+                justifyContent="center"
+                spacing={5}
+              >
                 <OptionSection text="Delivery" supported={restaurant.delivery} />
                 <OptionSection text="Dine In" supported={restaurant.dineIn} />
                 <OptionSection text="Take Out" supported={restaurant.takeOut} />
@@ -176,9 +182,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   button: {
     marginRight: theme.spacing(1),
     marginBottom: theme.spacing(1)
-  },
-  rating: {
-    marginLeft: theme.spacing(1)
   },
   card: {
     marginTop: theme.spacing(LAYOUT_PADDING)

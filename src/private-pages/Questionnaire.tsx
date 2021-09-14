@@ -1,152 +1,119 @@
-import { Box, Button, Grid, Typography } from "@material-ui/core";
-import { KeyboardArrowLeft, KeyboardArrowRight } from "@material-ui/icons";
+import { makeStyles } from "@material-ui/core/styles";
 import { RouteComponentProps } from "@reach/router";
-import React, { useEffect, useRef, useState } from "react";
-import BoxLayout from "../components/BoxLayout";
-import BorderLinearProgress from "../components/progress/BorderLinearProgress";
-import Question from "../components/questionnaire/Question";
+import { navigate } from "gatsby";
+import { chunk, inRange, pick } from "lodash";
+import React, { useEffect, useState } from "react";
+import LoadingComponent from "../components/LoadingComponent";
+import QuestionnaireCompletedCover from "../components/questionnaire/QuestionnaireCompletedCover";
+import QuestionnaireStartCover from "../components/questionnaire/QuestionnaireStartCover";
+import MatrixQuestion, { MatrixAnswer } from "../components/questionnaire/questions/MatrixQuestion";
+import {
+  useQuestionnaireResultProgressQuery,
+  useQuestionnaireResultQuery,
+  useUpdateQuestionnaireAnswersMutation
+} from "../generated/graphqlHooks";
 import PrivateLayout from "../layout/PrivateLayout";
-// TODO: BUGGY - needs updating
-const QUESTIONS_PER_SECTION = 3;
-
-interface QuestionData {
-  description: string;
-  guidingQuestion: string;
-  options: string[];
-}
 
 type QuestionnaireProps = RouteComponentProps;
 
-const q1: QuestionData = {
-  description:
-    "On a Saturday at 3pm, you have been working on an assignment " +
-    "and finished earlier than expected.",
-  guidingQuestion: "What would you do",
-  options: [
-    "Arrange a night out with your friends(Most Extrovert)",
-    "Call a friend and go to the movies",
-    "Stay at home watching a movie or reading a book" + "Going on a Walk(most introvert)"
-  ]
-};
-const q2: QuestionData = {
-  description: "Question Description2",
-  guidingQuestion: "Guiding Question2",
-  options: ["opt1", "opt2", "opt3"]
-};
-const q3: QuestionData = {
-  description: "Question Description3",
-  guidingQuestion: "Guiding Question3",
-  options: ["opt1", "opt2", "opt3"]
-};
-const q4: QuestionData = {
-  description: "Question Description4",
-  guidingQuestion: "Guiding Question3",
-  options: ["opt1", "opt2", "opt3"]
-};
-const q5: QuestionData = {
-  description: "Question Description5",
-  guidingQuestion: "Guiding Question3",
-  options: ["opt1", "opt2", "opt3"]
-};
-const q6: QuestionData = {
-  description: "Question Description6",
-  guidingQuestion: "Guiding Question3",
-  options: ["opt1", "opt2", "opt3"]
-};
-const q7: QuestionData = {
-  description: "Question Description7",
-  guidingQuestion: "Guiding Question3",
-  options: ["opt1", "opt2", "opt3"]
-};
-const questions = [q1, q2, q3, q4, q5, q6, q7];
-
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
-  //mock data TODO: Replace with Real Data
-  const [sectionNumber, setSectionNumber] = useState(1);
-  const [questionsToRender, setQuestionsToRender] = useState(
-    questions.slice(
-      (sectionNumber - 1) * QUESTIONS_PER_SECTION,
-      sectionNumber * QUESTIONS_PER_SECTION
-    )
-  );
-  const sectionsTotal = Math.ceil(questions.length / QUESTIONS_PER_SECTION);
-  const progress = (((sectionNumber - 1) * QUESTIONS_PER_SECTION) / questions.length) * 100;
-  const topBarRef = useRef(null);
+  const classes = useStyles();
+  const [showCover, setShowCover] = useState(true);
+  const { data: questionnaireResultData, loading: loadingQuestionnaireResult } =
+    useQuestionnaireResultQuery();
+  const {
+    data: questionnaireProgressData,
+    loading: loadingQuestionnaireProgress,
+    refetch: refetchQuestionnaireProgress
+  } = useQuestionnaireResultProgressQuery();
+  const [updateAnswers] = useUpdateQuestionnaireAnswersMutation();
 
-  const handleClickNext = () => {
-    setSectionNumber(sectionNumber + 1);
-    topBarRef.current.scrollIntoView();
-  };
-
-  const handleClickBack = () => {
-    setSectionNumber(sectionNumber - 1);
-    topBarRef.current.scrollIntoView();
-  };
+  const [chunkedAnswers, setChunkedAnswers] = useState<MatrixAnswer[][]>([]);
+  const [curChunkIndex, setCurChunkIndex] = useState(0);
+  const [curChunk, setCurChunk] = useState<MatrixAnswer[]>();
+  const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
-    const startQuestion = (sectionNumber - 1) * QUESTIONS_PER_SECTION;
-    setQuestionsToRender(
-      questions.slice(
-        (sectionNumber - 1) * QUESTIONS_PER_SECTION,
-        startQuestion + QUESTIONS_PER_SECTION
-      )
+    // Only create chunks the first time questionnaireResultData loads
+    if (questionnaireResultData && !curChunk) {
+      const ans = questionnaireResultData.questionnaireResult.answers;
+      const finished = questionnaireResultData.questionnaireResult.completed;
+      setCompleted(finished);
+      if (finished || !ans.length) return;
+      // Split answers into groups
+      const numQuestionsPerMatrix = inRange(ans.length % 10, 1, 3) ? 9 : 10;
+      const chunkedAns = chunk(ans, numQuestionsPerMatrix);
+      // If last group includes a single question, merge it into second last group
+      if (chunkedAns.length >= 2 && chunkedAns[chunkedAns.length - 1].length == 1) {
+        const lastChunk = chunkedAns.pop();
+        chunkedAns[chunkedAns.length - 1].push(...lastChunk);
+      }
+      setChunkedAnswers(chunkedAns);
+      // Calculate what chunk to start from
+      chunkedAns.some((answers, chunkIndex) => {
+        const needsAnswer = answers.some((answer) => !answer.optionId);
+        if (needsAnswer) {
+          setCurChunkIndex(chunkIndex);
+          setCurChunk(answers);
+        }
+        return needsAnswer;
+      });
+    }
+  }, [questionnaireResultData]); // eslint-disable-line
+
+  if (loadingQuestionnaireProgress)
+    return (
+      <PrivateLayout>
+        <LoadingComponent />
+      </PrivateLayout>
     );
-  }, [sectionNumber, questions]);
+
+  const progress = questionnaireProgressData.questionnaireResultProgress;
 
   return (
-    <PrivateLayout>
-      <div ref={topBarRef}>
-        <QuestionnaireTopBar sectionNumber={sectionNumber} progress={progress} />
-        {questionsToRender.map((question, index) => (
-          <Question
-            key={index}
-            questionNumber={(sectionNumber - 1) * QUESTIONS_PER_SECTION + index + 1}
-            question={question.description}
-            guidingQuestion={question.guidingQuestion}
-            options={question.options}
-          />
-        ))}
-        <Grid container justify="center">
-          {sectionNumber > 1 && (
-            <Button size="small" onClick={handleClickBack}>
-              <KeyboardArrowLeft /> Back
-            </Button>
-          )}
-          {sectionNumber < sectionsTotal ? (
-            <Button size="small" onClick={handleClickNext}>
-              Next <KeyboardArrowRight />
-            </Button>
-          ) : (
-            <Button size="small">Submit</Button>
-          )}
-        </Grid>
-      </div>
+    <PrivateLayout fullHeight className={classes.wrapper}>
+      {completed || progress === 100 ? (
+        <QuestionnaireCompletedCover onContinue={() => navigate("/app/dashboard")} />
+      ) : showCover ? (
+        <QuestionnaireStartCover progress={progress} onContinue={() => setShowCover(false)} />
+      ) : loadingQuestionnaireResult ? (
+        <LoadingComponent />
+      ) : (
+        <MatrixQuestion
+          answers={curChunk}
+          onChange={(questionId, index, newValue) => {
+            const newAnswer = { ...curChunk[index], optionId: newValue };
+            const newAnswers = [...curChunk];
+            newAnswers[index] = newAnswer;
+            setCurChunk(newAnswers);
+          }}
+          onNext={() => {
+            // Save
+            updateAnswers({
+              variables: {
+                id: questionnaireResultData.questionnaireResult._id,
+                answers: curChunk.map((answer) => pick(answer, ["questionId", "optionId"]))
+              }
+            }).then(refetchQuestionnaireProgress);
+            // Move to next chunk
+            if (curChunkIndex == chunkedAnswers.length - 1) {
+              setCompleted(true);
+            } else {
+              setCurChunk(chunkedAnswers[curChunkIndex + 1]);
+              setCurChunkIndex(curChunkIndex + 1);
+            }
+          }}
+        />
+      )}
     </PrivateLayout>
   );
 };
 
-type QuestionnaireTopBarProps = {
-  sectionNumber: number;
-  progress: number;
-  subtitle?: string;
-};
-
-const QuestionnaireTopBar: React.FC<QuestionnaireTopBarProps> = ({ sectionNumber, progress }) => {
-  const roundedProgress = Math.round(progress * 10) / 10;
-
-  return (
-    <BoxLayout>
-      <Box mb={2}>
-        <BorderLinearProgress color="secondary" variant="determinate" value={roundedProgress} />
-      </Box>
-      <Typography variant="h4" align="center">
-        Section {sectionNumber}
-      </Typography>
-      <Typography variant="subtitle1" align="center">
-        The following list of questions are for us to get to know you better.
-      </Typography>
-    </BoxLayout>
-  );
-};
+const useStyles = makeStyles(() => ({
+  wrapper: {
+    justifyContent: "center",
+    alignItems: "center"
+  }
+}));
 
 export default Questionnaire;
