@@ -103,6 +103,15 @@ const CreateJobForm = () => {
   const formRef = useRef<HTMLFormElement>();
   const descriptionEditorStateRef = useRef<EditorState>();
 
+  const updateDescription = (formikProps: FormikProps<JobForm>) => {
+    formikProps.setValues((values) => ({
+      ...values,
+      description: descriptionEditorStateRef.current
+        ? JSON.stringify(convertToRaw(descriptionEditorStateRef.current.getCurrentContent()))
+        : ""
+    }));
+  };
+
   const basicInfo = ({ values }: FormikProps<JobForm>) => {
     return (
       <div>
@@ -208,7 +217,11 @@ const CreateJobForm = () => {
         <div>
           {getStepContent(formikProps, activeStep)}
           <div className={classes.buttonArea}>
-            <Button disabled={activeStep === 0} onClick={handleBack} className={classes.backButton}>
+            <Button
+              disabled={activeStep === 0}
+              onClick={() => handleBack(formikProps)}
+              className={classes.backButton}
+            >
               Back
             </Button>
             <ExtendedButton
@@ -219,14 +232,7 @@ const CreateJobForm = () => {
                 if (activeStep < steps.length - 1) {
                   const nativelyValid = formRef.current.reportValidity();
                   if (nativelyValid) {
-                    formikProps.setValues((values) => ({
-                      ...values,
-                      description: descriptionEditorStateRef.current
-                        ? JSON.stringify(
-                            convertToRaw(descriptionEditorStateRef.current.getCurrentContent())
-                          )
-                        : ""
-                    }));
+                    updateDescription(formikProps);
                     setActiveStep((activeStep) => activeStep + 1);
                   }
                 } else {
@@ -332,7 +338,8 @@ const CreateJobForm = () => {
     }
   };
 
-  const handleBack = () => {
+  const handleBack = (formikProps: FormikProps<JobForm>) => {
+    updateDescription(formikProps);
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
