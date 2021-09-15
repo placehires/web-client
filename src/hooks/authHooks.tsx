@@ -8,11 +8,18 @@ import { auth } from "../services/firebaseService";
 /** Gets the current user from context */
 export const useUser = () => useContext(AuthUserContext);
 
-/** Checks if given uid is same is current user's uid */
+/** Returns true if given uid is same is current user's uid */
 export const useIsCurrentUser = (uid: string) => {
   const user = useUser();
 
   return user?.uid === uid;
+};
+
+/** Returns true if current user has verified their email */
+export const isUserEmailVerified = () => {
+  const user = useUser();
+
+  return user && user.emailVerified;
 };
 
 /**

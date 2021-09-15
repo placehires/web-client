@@ -8,7 +8,10 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import PageTitle from "../components/PageTitle";
 import { RECRUITER_ROLE } from "../constants/general";
-import { useRecruiterJobsQuery } from "../generated/graphqlHooks";
+import {
+  useQuestionnaireResultProgressQuery,
+  useRecruiterJobsQuery
+} from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -18,11 +21,14 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
   const { data, loading, error } = useRecruiterJobsQuery({
     skip: user.role != RECRUITER_ROLE
   });
+  const { data: progressData, loading: loadingProgress } = useQuestionnaireResultProgressQuery();
+  const canAddNewJob =
+    user.emailVerified && progressData && progressData.questionnaireResultProgress === 100;
   if (user.role != RECRUITER_ROLE) return <NotFoundComponent />;
 
   return (
     <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
-      {loading ? (
+      {loading || loadingProgress ? (
         <LoadingComponent />
       ) : error ? (
         <h1>{error.message}</h1>
@@ -33,7 +39,11 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
             subtitle="View all your previous and current job postings"
             action={{
               icon: "add",
-              onClick: () => navigate("/app/jobs/create")
+              onClick: () => navigate("/app/jobs/create"),
+              disabled: !canAddNewJob,
+              disabledTooltipText: user.emailVerified
+                ? "Please complete the questionnaire first"
+                : "Please verify your email first"
             }}
           />
           {data && !data.recruiterJobs.length ? (

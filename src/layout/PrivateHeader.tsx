@@ -205,8 +205,8 @@ const PrivateHeader: React.FC = () => {
                           Log Out
                         </MenuItem>,
                         <Tooltip
-                          key="errorToolTip"
-                          title={"You can only submit feedback once every 4 months"}
+                          key="feedbackTooltip"
+                          title="You can only submit feedback once every 4 months"
                         >
                           <span>
                             <MenuItem

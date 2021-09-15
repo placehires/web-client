@@ -1,4 +1,4 @@
-import { IconButton, Typography } from "@material-ui/core";
+import { IconButton, Tooltip, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { AddCircle, SvgIconComponent } from "@material-ui/icons";
 import React from "react";
@@ -9,6 +9,8 @@ type PageTitleProps = {
   action?: {
     icon: "add" | SvgIconComponent;
     onClick: () => void;
+    disabled?: boolean;
+    disabledTooltipText?: string;
   };
 };
 
@@ -21,13 +23,17 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action }) => {
         {title}
       </Typography>
       {action && (
-        <IconButton className={classes.action} onClick={action.onClick}>
-          {typeof action.icon === "string" ? (
-            <AddCircle color="primary" />
-          ) : (
-            <action.icon color="primary" />
-          )}
-        </IconButton>
+        <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
+          <span className={classes.action}>
+            <IconButton onClick={action.onClick} disabled={action.disabled}>
+              {typeof action.icon === "string" ? (
+                <AddCircle color="primary" />
+              ) : (
+                <action.icon color="primary" />
+              )}
+            </IconButton>
+          </span>
+        </Tooltip>
       )}
       {subtitle && <Typography variant="subtitle1">{subtitle}</Typography>}
     </div>
@@ -41,7 +47,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   action: {
     position: "absolute",
-    top: -5,
+    top: -2,
     marginLeft: theme.spacing(0.5)
   }
 }));
