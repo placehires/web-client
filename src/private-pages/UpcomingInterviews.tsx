@@ -14,7 +14,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import {
-  useApplicantApplicationsQuery,
+  useApplicantMatchedApplicationsQuery,
   useRecruiterApplicationsByStatusQuery
 } from "../generated/graphqlHooks";
 import { Application, ApplicationStatus } from "../generated/graphqlTypes";
@@ -111,7 +111,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
     data: applicantData,
     loading: applicantLoading,
     error: applicantError
-  } = useApplicantApplicationsQuery({ skip: user.role == RECRUITER_ROLE });
+  } = useApplicantMatchedApplicationsQuery({ skip: user.role == RECRUITER_ROLE });
   const {
     data: selectedData,
     loading: selectedLoading,
@@ -152,7 +152,7 @@ const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
 
       {user.role == APPLICANT_ROLE
         ? applicantData &&
-          applicantData.applicantApplications.map(
+          applicantData.applicantMatchedApplications.map(
             (application) =>
               (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
                 application.status === ApplicationStatus.INTERVIEWED) && (

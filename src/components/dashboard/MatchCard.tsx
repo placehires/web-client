@@ -19,11 +19,10 @@ import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   useRemoveApplicationMutation,
-  useSendApplicationMutation,
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
 import {
-  ApplicantApplicationsDocument,
+  ApplicantMatchedApplicationsDocument,
   Application,
   ApplicationStatus,
   RecruiterApplicationsByStatusDocument
@@ -68,7 +67,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await removeApplication({
         variables: { id: _id },
         update: (cache) => {
-          updateCacheAfterRemove(cache, ApplicantApplicationsDocument, _id);
+          updateCacheAfterRemove(cache, ApplicantMatchedApplicationsDocument, _id);
         }
       });
       alertSuccess("Your match was cancelled.");

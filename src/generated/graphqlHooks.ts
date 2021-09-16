@@ -429,31 +429,31 @@ export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.Up
 export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
 
 /**
- * __useApplicantApplicationsQuery__
+ * __useApplicantMatchedApplicationsQuery__
  *
- * To run a query within a React component, call `useApplicantApplicationsQuery` and pass it any options that fit your needs.
- * When your component renders, `useApplicantApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * To run a query within a React component, call `useApplicantMatchedApplicationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useApplicantMatchedApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
  * you can use to render your UI.
  *
  * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
  *
  * @example
- * const { data, loading, error } = useApplicantApplicationsQuery({
+ * const { data, loading, error } = useApplicantMatchedApplicationsQuery({
  *   variables: {
  *   },
  * });
  */
-export function useApplicantApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<Types.ApplicantApplicationsQuery, Types.ApplicantApplicationsQueryVariables>) {
+export function useApplicantMatchedApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<Types.ApplicantMatchedApplicationsQuery, Types.ApplicantMatchedApplicationsQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<Types.ApplicantApplicationsQuery, Types.ApplicantApplicationsQueryVariables>(Operations.ApplicantApplicationsDocument, options);
+        return Apollo.useQuery<Types.ApplicantMatchedApplicationsQuery, Types.ApplicantMatchedApplicationsQueryVariables>(Operations.ApplicantMatchedApplicationsDocument, options);
       }
-export function useApplicantApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.ApplicantApplicationsQuery, Types.ApplicantApplicationsQueryVariables>) {
+export function useApplicantMatchedApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.ApplicantMatchedApplicationsQuery, Types.ApplicantMatchedApplicationsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<Types.ApplicantApplicationsQuery, Types.ApplicantApplicationsQueryVariables>(Operations.ApplicantApplicationsDocument, options);
+          return Apollo.useLazyQuery<Types.ApplicantMatchedApplicationsQuery, Types.ApplicantMatchedApplicationsQueryVariables>(Operations.ApplicantMatchedApplicationsDocument, options);
         }
-export type ApplicantApplicationsQueryHookResult = ReturnType<typeof useApplicantApplicationsQuery>;
-export type ApplicantApplicationsLazyQueryHookResult = ReturnType<typeof useApplicantApplicationsLazyQuery>;
-export type ApplicantApplicationsQueryResult = Apollo.QueryResult<Types.ApplicantApplicationsQuery, Types.ApplicantApplicationsQueryVariables>;
+export type ApplicantMatchedApplicationsQueryHookResult = ReturnType<typeof useApplicantMatchedApplicationsQuery>;
+export type ApplicantMatchedApplicationsLazyQueryHookResult = ReturnType<typeof useApplicantMatchedApplicationsLazyQuery>;
+export type ApplicantMatchedApplicationsQueryResult = Apollo.QueryResult<Types.ApplicantMatchedApplicationsQuery, Types.ApplicantMatchedApplicationsQueryVariables>;
 
 /**
  * __useRecruiterApplicationsQuery__
@@ -510,32 +510,6 @@ export function useRecruiterApplicationsByStatusLazyQuery(baseOptions?: Apollo.L
 export type RecruiterApplicationsByStatusQueryHookResult = ReturnType<typeof useRecruiterApplicationsByStatusQuery>;
 export type RecruiterApplicationsByStatusLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsByStatusLazyQuery>;
 export type RecruiterApplicationsByStatusQueryResult = Apollo.QueryResult<Types.RecruiterApplicationsByStatusQuery, Types.RecruiterApplicationsByStatusQueryVariables>;
-export type SendApplicationMutationFn = Apollo.MutationFunction<Types.SendApplicationMutation, Types.SendApplicationMutationVariables>;
-
-/**
- * __useSendApplicationMutation__
- *
- * To run a mutation, you first call `useSendApplicationMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useSendApplicationMutation` returns a tuple that includes:
- * - A mutate function that you can call at any time to execute the mutation
- * - An object with fields that represent the current status of the mutation's execution
- *
- * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
- *
- * @example
- * const [sendApplicationMutation, { data, loading, error }] = useSendApplicationMutation({
- *   variables: {
- *      id: // value for 'id'
- *   },
- * });
- */
-export function useSendApplicationMutation(baseOptions?: Apollo.MutationHookOptions<Types.SendApplicationMutation, Types.SendApplicationMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.SendApplicationMutation, Types.SendApplicationMutationVariables>(Operations.SendApplicationDocument, options);
-      }
-export type SendApplicationMutationHookResult = ReturnType<typeof useSendApplicationMutation>;
-export type SendApplicationMutationResult = Apollo.MutationResult<Types.SendApplicationMutation>;
-export type SendApplicationMutationOptions = Apollo.BaseMutationOptions<Types.SendApplicationMutation, Types.SendApplicationMutationVariables>;
 export type RemoveApplicationMutationFn = Apollo.MutationFunction<Types.RemoveApplicationMutation, Types.RemoveApplicationMutationVariables>;
 
 /**
@@ -589,6 +563,58 @@ export function useUpdateApplicationStatusMutation(baseOptions?: Apollo.Mutation
 export type UpdateApplicationStatusMutationHookResult = ReturnType<typeof useUpdateApplicationStatusMutation>;
 export type UpdateApplicationStatusMutationResult = Apollo.MutationResult<Types.UpdateApplicationStatusMutation>;
 export type UpdateApplicationStatusMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicationStatusMutation, Types.UpdateApplicationStatusMutationVariables>;
+export type ShowInterestInJobMutationFn = Apollo.MutationFunction<Types.ShowInterestInJobMutation, Types.ShowInterestInJobMutationVariables>;
+
+/**
+ * __useShowInterestInJobMutation__
+ *
+ * To run a mutation, you first call `useShowInterestInJobMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useShowInterestInJobMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [showInterestInJobMutation, { data, loading, error }] = useShowInterestInJobMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useShowInterestInJobMutation(baseOptions?: Apollo.MutationHookOptions<Types.ShowInterestInJobMutation, Types.ShowInterestInJobMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.ShowInterestInJobMutation, Types.ShowInterestInJobMutationVariables>(Operations.ShowInterestInJobDocument, options);
+      }
+export type ShowInterestInJobMutationHookResult = ReturnType<typeof useShowInterestInJobMutation>;
+export type ShowInterestInJobMutationResult = Apollo.MutationResult<Types.ShowInterestInJobMutation>;
+export type ShowInterestInJobMutationOptions = Apollo.BaseMutationOptions<Types.ShowInterestInJobMutation, Types.ShowInterestInJobMutationVariables>;
+export type ConfirmInterestInJobMutationFn = Apollo.MutationFunction<Types.ConfirmInterestInJobMutation, Types.ConfirmInterestInJobMutationVariables>;
+
+/**
+ * __useConfirmInterestInJobMutation__
+ *
+ * To run a mutation, you first call `useConfirmInterestInJobMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useConfirmInterestInJobMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [confirmInterestInJobMutation, { data, loading, error }] = useConfirmInterestInJobMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useConfirmInterestInJobMutation(baseOptions?: Apollo.MutationHookOptions<Types.ConfirmInterestInJobMutation, Types.ConfirmInterestInJobMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.ConfirmInterestInJobMutation, Types.ConfirmInterestInJobMutationVariables>(Operations.ConfirmInterestInJobDocument, options);
+      }
+export type ConfirmInterestInJobMutationHookResult = ReturnType<typeof useConfirmInterestInJobMutation>;
+export type ConfirmInterestInJobMutationResult = Apollo.MutationResult<Types.ConfirmInterestInJobMutation>;
+export type ConfirmInterestInJobMutationOptions = Apollo.BaseMutationOptions<Types.ConfirmInterestInJobMutation, Types.ConfirmInterestInJobMutationVariables>;
 export type SelectForInterviewMutationFn = Apollo.MutationFunction<Types.SelectForInterviewMutation, Types.SelectForInterviewMutationVariables>;
 
 /**

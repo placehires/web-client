@@ -1,5 +1,5 @@
-query ApplicantApplications {
-  applicantApplications {
+query ApplicantMatchedApplications {
+  applicantMatchedApplications {
     _id
     status
     job {
@@ -42,13 +42,6 @@ query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
   }
 }
 
-mutation SendApplication($id: ID!) {
-  sendApplication(id: $id) {
-    _id
-    status
-  }
-}
-
 mutation RemoveApplication($id: ID!) {
   removeApplication(id: $id) {
     _id
@@ -58,12 +51,28 @@ mutation RemoveApplication($id: ID!) {
 mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
   updateApplicationStatus(id: $id, status: $status) {
     _id
+    status
+  }
+}
+
+mutation ShowInterestInJob($id: ID!) {
+  updateApplicationStatus(id: $id, status: INTERESTED) {
+    _id
+    status
+  }
+}
+
+mutation ConfirmInterestInJob($id: ID!) {
+  updateApplicationStatus(id: $id, status: UNDER_REVIEW) {
+    _id
+    status
   }
 }
 
 mutation SelectForInterview($id: ID!) {
   updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
     _id
+    status
   }
 }
 

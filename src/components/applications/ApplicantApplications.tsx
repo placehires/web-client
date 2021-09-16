@@ -1,13 +1,13 @@
 import Box from "@material-ui/core/Box";
 import Typography from "@material-ui/core/Typography";
 import React from "react";
-import { useApplicantApplicationsQuery } from "../../generated/graphqlHooks";
+import { useApplicantMatchedApplicationsQuery } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./ApplicantApplicationPreivew";
 
 const ApplicantApplications = () => {
-  const { data, loading, error } = useApplicantApplicationsQuery();
+  const { data, loading, error } = useApplicantMatchedApplicationsQuery();
 
   if (loading) return <LoadingComponent />;
   if (error) return <h1>{error.message}</h1>;
@@ -19,14 +19,14 @@ const ApplicantApplications = () => {
           Your Applications
         </Typography>
       </Box>
-      {data && !data.applicantApplications.length ? (
+      {data && !data.applicantMatchedApplications.length ? (
         <BoxLayout>
           <Typography variant="h6" align="center">
             This is where your applications would appear
           </Typography>
         </BoxLayout>
       ) : (
-        data.applicantApplications.map((application) => (
+        data.applicantMatchedApplications.map((application) => (
           <ApplicationPreview application={application} key={application._id} />
         ))
       )}
