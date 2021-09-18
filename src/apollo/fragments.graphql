@@ -110,6 +110,9 @@ fragment JobBaseFields on Job {
   recruiterId
   companyId
   description
+  language
+  languageLevel
+  salary
   location
   yearsOfExperience
   filterDeadline

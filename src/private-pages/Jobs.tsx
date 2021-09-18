@@ -5,12 +5,14 @@ import React from "react";
 import BoxLayout from "../components/BoxLayout";
 import JobPreview from "../components/jobs/JobPreview";
 import LoadingComponent from "../components/LoadingComponent";
-import NotFoundComponent from "../components/NotFoundComponent";
 import PageTitle from "../components/PageTitle";
-import { RECRUITER_ROLE } from "../constants/general";
+import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
+import { LAYOUT_PADDING } from "../constants/styles";
 import { useRecruiterJobsQuery } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
+import ApplicantJobs from "../components/jobs/ApplicantJobs";
+import NotFoundComponent from "../components/NotFoundComponent";
 
 interface JobsProps extends RouteComponentProps, AuthInjectedProps {}
 
@@ -18,9 +20,9 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
   const { data, loading, error } = useRecruiterJobsQuery({
     skip: user.role != RECRUITER_ROLE
   });
-  if (user.role != RECRUITER_ROLE) return <NotFoundComponent />;
+  if (user.role == APPLICANT_ROLE) return <ApplicantJobs />;
 
-  return (
+  else if (user.role == RECRUITER_ROLE) return (
     <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
       {loading ? (
         <LoadingComponent />
@@ -51,6 +53,7 @@ const Jobs: React.FC<JobsProps> = ({ user }) => {
       )}
     </PrivateLayout>
   );
+  else return <NotFoundComponent />;
 };
 
 export default withAuthentication(Jobs);
