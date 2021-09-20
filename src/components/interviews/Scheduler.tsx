@@ -36,8 +36,8 @@ const Scheduler: React.FC<SchedulerProps> = ({localizer, events, setEvents, star
         defaultDate={new Date()}
         onSelectEvent={(selectedEvent: Event) => setEvents(events.filter(event => event.start != selectedEvent.start && event.end != selectedEvent.end ))}
         onSelectSlot={(slotInfo: SlotInfo)=> {
-          const start = slotInfo.start;
-          const end = slotInfo.end;
+          const {start} = slotInfo;
+          const {end} = slotInfo;
           setEvents([...events, {start, end}]);
         }}
       />

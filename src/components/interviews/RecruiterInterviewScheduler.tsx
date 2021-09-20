@@ -5,7 +5,6 @@ import {
   Grid, 
   Select, 
   FormControl, 
-  InputLabel, 
   MenuItem, 
   TextField
 } from "@material-ui/core";
@@ -20,7 +19,7 @@ import {
   useUpdateInterviewDetailsMutation,
   useCreateInterviewMutation,
   useJobWithInterviewQuery,
-  useInterviewsQuery
+  useInterviewsForJobQuery
 } from "../../generated/graphqlHooks";
 
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
@@ -38,7 +37,7 @@ const RecruiterInterviewScheduler = () => {
 
   // Queries
   const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
-  const { data: interviewsData } = useInterviewsQuery();
+  const { data: interviewsData } = useInterviewsForJobQuery({variables:{jobId: jobId}});
 
   // Mutations
   const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
@@ -73,9 +72,9 @@ const RecruiterInterviewScheduler = () => {
   const handleSave = () => {
     let newEvents: Event[] = [];
     events.forEach((event) => {
-      let start = moment(event.start);
-      let end = moment(event.end);
-      let tempTime = moment(start);
+      const start = moment(event.start);
+      const end = moment(event.end);
+      const tempTime = moment(start);
 
       while (tempTime.add(interviewDuration, "minutes") <= end) {
         newEvents.push({
@@ -87,7 +86,7 @@ const RecruiterInterviewScheduler = () => {
     })
 
     // Create new interview slot in the db
-    newEvents.forEach(interview => createInterviewSlot({variables: {jobId: jobId, interviewFields: {start: new Date(interview.start), end: new Date(interview.end)}}}))
+    newEvents.forEach(interview => createInterviewSlot({variables: {interviewFields: {start: new Date(interview.start), end: new Date(interview.end), jobId: jobId}}}))
 
     // Update interview detail for job
     updateInterviewDetails({
