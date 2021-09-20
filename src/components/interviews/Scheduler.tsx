@@ -1,9 +1,7 @@
 import { Event } from "@material-ui/icons";
-import classNames from "classnames";
-import React, {useState} from "react";
+import React from "react";
 import { Calendar, Views, DateLocalizer, SlotInfo } from "react-big-calendar";
 import { makeStyles } from "@material-ui/core/styles";
-import { slice } from "lodash";
 
 interface SchedulerProps {
   localizer: DateLocalizer;
