@@ -958,7 +958,6 @@ export type SelectInterviewMutationFn = Apollo.MutationFunction<Types.SelectInte
  * const [selectInterviewMutation, { data, loading, error }] = useSelectInterviewMutation({
  *   variables: {
  *      id: // value for 'id'
- *      applicantId: // value for 'applicantId'
  *   },
  * });
  */

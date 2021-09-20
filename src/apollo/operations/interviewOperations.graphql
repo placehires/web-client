@@ -22,8 +22,8 @@ mutation CreateInterview($interviewFields: InterviewFieldsInput!) {
   }
 }
 
-mutation SelectInterview($id: ID!, $applicantId: String!) {
-  selectInterview(id: $id, applicantId: $applicantId) {
+mutation SelectInterview($id: ID!) {
+  selectInterview(id: $id) {
     ...InterviewFields
   }
 }

@@ -12,9 +12,8 @@ import moment from "moment-timezone";
 import {
   useSelectInterviewMutation,
   useJobWithInterviewQuery,
-  useInterviewsQuery
+  useInterviewsForJobQuery
 } from "../../generated/graphqlHooks";
-import { bold } from "chalk";
 
 type Interview = {
   __typename?: string,
@@ -37,12 +36,11 @@ const ApplicantInterviewScheduler = () => {
   const classes = useStyles();
 
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
-  const jobId = "6136c69dd10ea03ed88d1acb"
-  const applicantId = "DzW5124Q8YQeaxW83HajkfCuqWw2"
+  const jobId = "61479aee88c7f707848d05fc"
 
   // Queries
   const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
-  const { data: interviewsData } = useInterviewsQuery();
+  const { data: interviewsData } = useInterviewsForJobQuery({variables:{jobId: jobId}});
 
   // Mutation
   const [selectInterviewSlot] = useSelectInterviewMutation();
@@ -65,7 +63,7 @@ const ApplicantInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
-      let relevantInterviews: Interview[] = interviewsData.interviews.filter(interview => interview.jobId==jobId);
+      let relevantInterviews: Interview[] = interviewsData.interviewsForJob.filter(interview => interview.jobId==jobId);
       relevantInterviews = convertDateTimeToCurrentLocale(relevantInterviews.map(interview => ({...interview})));
       setInterviews(relevantInterviews)
     }
@@ -76,17 +74,15 @@ const ApplicantInterviewScheduler = () => {
 
 
   // TODO: display some kind of success feedback to user.
-  // Problem: user can book multiple interviews of same job
-  // Problem: user can book interview already booked by another user
   const handleConfirm = () => {
-    selectInterviewSlot({variables: {id: selectedTimeId, applicantId: applicantId}})
+    selectInterviewSlot({variables: {id: selectedTimeId}})
   }
 
   const displayTimeSlotsOfSelectedDate = () => {
     return (<>{interviews.map((interview) => {
       if (moment(startDate).format("MMMM Do YYYY") == moment(interview.start).format("MMMM Do YYYY"))
         return (
-          <div className={classes.slot}>
+          <div className={classes.slot} key={interview._id}>
             <div className={classes.time} onClick={() => setSelectedTimeId(interview._id)}>
               {moment(interview.start).format("HH:mm").toString()}
               {" "}-{" "}

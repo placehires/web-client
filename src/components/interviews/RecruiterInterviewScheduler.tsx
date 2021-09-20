@@ -33,7 +33,7 @@ const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
 
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
-  const jobId = "6136c69dd10ea03ed88d1acb"
+  const jobId = "61479aee88c7f707848d05fc"
 
   // Queries
   const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
@@ -56,7 +56,7 @@ const RecruiterInterviewScheduler = () => {
   const [location, setLocation] = useState("");
 
   // Localization
-  const [timeLocation, setTimeLocation] = useState(0);
+  // const [timeLocation, setTimeLocation] = useState(0);
 
   useEffect(() => {
     if(jobData) {
@@ -237,9 +237,9 @@ const RecruiterInterviewScheduler = () => {
 
         <div className={classes.schedulerFooter}>
           <div className={classes.schedulerFooterInnerBox}>
-            <Typography variant="h6" color="inherit">
+            {/* <Typography variant="h6" color="inherit">
                 All meeting times will be booked in: 
-            </Typography>
+            </Typography> */}
             {/* <FormControl variant="outlined" className={classes.formControl}>
               <InputLabel>Localization</InputLabel>
               <Select

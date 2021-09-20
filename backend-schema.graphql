@@ -411,7 +411,7 @@ type Mutation {
   createInterview(interviewFields: InterviewFieldsInput!): Interview
 
   """Assign an applicantId to an interview"""
-  selectInterview(id: ID!, applicantId: String!): Interview
+  selectInterview(id: ID!): Interview
 
   """Delete an interview slot"""
   deleteInterview(id: ID!): Interview
