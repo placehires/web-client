@@ -70,7 +70,7 @@ const RecruiterInterviewScheduler = () => {
   }, [jobData])
   
   const handleSave = () => {
-    let newEvents: Event[] = [];
+    const newEvents: Event[] = [];
     events.forEach((event) => {
       const start = moment(event.start);
       const end = moment(event.end);
