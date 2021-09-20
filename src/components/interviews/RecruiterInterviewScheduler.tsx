@@ -71,16 +71,11 @@ const RecruiterInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
-      console.log(interviewsData.interviews) // this data is grabbed to be used for editing later on
+      // this data is grabbed to be used for editing later on
     }
   }, [jobData])
   
   const handleSave = () => {
-    console.log("%c" + "Save Clicked", "color:red; font-weight:bold;")
-    console.log("%c" + "Location: " + location, "color:blue; font-weight:bold;")
-    console.log("%c" + "Min Notice: " + minimumNotice, "color:blue; font-weight:bold;")
-    console.log("%c" + "Description: " + description, "color:blue; font-weight:bold;")
-
     let newEvents: Event[] = [];
     events.forEach((event) => {
       let start = moment(event.start);
@@ -96,7 +91,6 @@ const RecruiterInterviewScheduler = () => {
       }
     })
 
-    console.log(newEvents);
     // Create new interview slot in the db
     newEvents.forEach(interview => createInterviewSlot({variables: {jobId: jobId, interviewFields: {start: new Date(interview.start), end: new Date(interview.end)}}}))
 

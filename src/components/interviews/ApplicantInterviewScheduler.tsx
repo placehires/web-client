@@ -79,7 +79,6 @@ const ApplicantInterviewScheduler = () => {
   // Problem: user can book multiple interviews of same job
   // Problem: user can book interview already booked by another user
   const handleConfirm = () => {
-    console.log(selectedTimeId);
     selectInterviewSlot({variables: {id: selectedTimeId, applicantId: applicantId}})
   }
 
