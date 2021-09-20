@@ -8,7 +8,7 @@ import {
   DatePicker,
 } from '@material-ui/pickers';
 import moment from "moment-timezone";
-
+import { alertSuccess } from "@matchii-dev/react-component-library";
 import {
   useSelectInterviewMutation,
   useJobWithInterviewQuery,
@@ -74,8 +74,10 @@ const ApplicantInterviewScheduler = () => {
 
 
   // TODO: display some kind of success feedback to user.
-  const handleConfirm = () => {
-    selectInterviewSlot({variables: {id: selectedTimeId}})
+  const handleConfirm = async () => {
+    await selectInterviewSlot({variables: {id: selectedTimeId}})
+    alertSuccess("Interview Selected");
+    // Maybe should just route to a different page as well
   }
 
   const displayTimeSlotsOfSelectedDate = () => {
