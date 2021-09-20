@@ -44,12 +44,7 @@ const RecruiterInterviewScheduler = () => {
   const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
   const [createInterviewSlot] = useCreateInterviewMutation();
 
-  const [events, setEvents] = useState<Event[]>([
-    {
-      start: new Date('Wed Sep 06 2021 10:30:00'),
-      end: new Date('Wed Sep 06 2021 10:40:00')
-    },
-  ])
+  const [events, setEvents] = useState<Event[]>([])
 
   // Fields to help with interview slots creation
   const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
