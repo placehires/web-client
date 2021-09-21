@@ -11,8 +11,16 @@ import {
 import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { momentLocalizer } from "react-big-calendar";
+import { dateFnsLocalizer } from "react-big-calendar";
+import format from 'date-fns/format'
+import parse from 'date-fns/parse'
+import startOfWeek from 'date-fns/startOfWeek'
+import getDay from 'date-fns/getDay'
+import enUS from 'date-fns/locale/en-US'
+
+import { addMinutes } from 'date-fns'
 import moment from "moment";
+
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
 import {
@@ -27,7 +35,18 @@ import {
 //       Need to add locale
 //       When available time is selected on the calendar, the "events" are not merged,
 //        which results in error in the timeslot generator (ask Trung for more details)
-const localizer = momentLocalizer(moment);
+
+const locales = {
+  'en-US': enUS
+}
+
+const localizer = dateFnsLocalizer({
+  format,
+  parse,
+  startOfWeek,
+  getDay,
+  locales,
+})
 
 const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
