@@ -17,10 +17,7 @@ import parse from 'date-fns/parse'
 import startOfWeek from 'date-fns/startOfWeek'
 import getDay from 'date-fns/getDay'
 import enUS from 'date-fns/locale/en-US'
-
 import { addMinutes } from 'date-fns'
-import moment from "moment";
-
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
 import {
@@ -91,16 +88,17 @@ const RecruiterInterviewScheduler = () => {
   const handleSave = () => {
     const newEvents: Event[] = [];
     events.forEach((event) => {
-      const start = moment(event.start);
-      const end = moment(event.end);
-      const tempTime = moment(start);
+      let start = new Date(event.start);
+      const end = new Date(event.end);
+      console.log("bruh")
 
-      while (tempTime.add(interviewDuration, "minutes") <= end) {
+      while (addMinutes(start, interviewDuration) <= end) {
+        console.log("bruh")
         newEvents.push({
-          start: tempTime.subtract(interviewDuration, "minutes").format(),
-          end: tempTime.add(interviewDuration, "minutes").format()
+          start: start,
+          end: addMinutes(start, interviewDuration)
         })
-        tempTime.add(bufferTime, "minutes")
+        start = addMinutes(start, interviewDuration)
       }
     })
 
