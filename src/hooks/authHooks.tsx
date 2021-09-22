@@ -16,7 +16,7 @@ export const useIsCurrentUser = (uid: string) => {
 };
 
 /** Returns true if current user has verified their email */
-export const isUserEmailVerified = () => {
+export const useIsUserEmailVerified = () => {
   const user = useUser();
 
   return user && user.emailVerified;
@@ -24,8 +24,6 @@ export const isUserEmailVerified = () => {
 
 /**
  * Redirects user to redirectedPath (or private home path) if user is logged in
- *
- * @param redirectPath
  */
 export const useAuthRedirect = (redirectPath?: string) => {
   const location = useLocation() as any;

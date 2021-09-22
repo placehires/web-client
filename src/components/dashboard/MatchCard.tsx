@@ -18,6 +18,7 @@ import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
+  useConfirmInterestInJobMutation,
   useRemoveApplicationMutation,
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
@@ -45,7 +46,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   callback
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [applyToJob, { loading: applyLoading }] = useSendApplicationMutation();
+  const [applyToJob, { loading: applyLoading }] = useConfirmInterestInJobMutation();
   const [removeApplication] = useRemoveApplicationMutation();
   const [updateApplicationStatus, { loading: updateLoading }] =
     useUpdateApplicationStatusMutation();
