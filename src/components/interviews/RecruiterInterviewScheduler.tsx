@@ -98,7 +98,7 @@ const RecruiterInterviewScheduler = () => {
           start: start,
           end: addMinutes(start, interviewDuration)
         })
-        start = addMinutes(start, interviewDuration)
+        start = addMinutes(start, interviewDuration + bufferTime)
       }
     })
 
