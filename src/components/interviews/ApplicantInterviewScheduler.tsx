@@ -7,7 +7,7 @@ import {
   MuiPickersUtilsProvider,
   DatePicker,
 } from '@material-ui/pickers';
-import moment from "moment-timezone";
+import { format } from "date-fns-tz"
 import { alertSuccess } from "@matchii-dev/react-component-library";
 import {
   useSelectInterviewMutation,
@@ -26,8 +26,8 @@ type Interview = {
 
 const convertDateTimeToCurrentLocale = (interviews: Interview[]): Interview[] => {
   for (let i = 0; i < interviews.length; i++) {
-    interviews[i].start = new Date(moment(interviews[i].start).tz("GMT").format())
-    interviews[i].end = new Date(moment(interviews[i].end).tz("GMT").format())
+    interviews[i].start = format(new Date(interviews[i].start), "yyyy-M-d HH:mm")
+    interviews[i].end = format(new Date(interviews[i].end), "yyyy-M-d HH:mm")
   }
   return interviews;
 }
@@ -63,8 +63,10 @@ const ApplicantInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
+      console.log(interviewsData)
       let relevantInterviews: Interview[] = interviewsData.interviewsForJob.filter(interview => interview.jobId==jobId);
       relevantInterviews = convertDateTimeToCurrentLocale(relevantInterviews.map(interview => ({...interview})));
+      console.log(relevantInterviews)
       setInterviews(relevantInterviews)
     }
   }, [jobData, interviewsData])
@@ -82,13 +84,13 @@ const ApplicantInterviewScheduler = () => {
 
   const displayTimeSlotsOfSelectedDate = () => {
     return (<>{interviews.map((interview) => {
-      if (moment(startDate).format("MMMM Do YYYY") == moment(interview.start).format("MMMM Do YYYY"))
+      if (format(startDate, "MMM Do yyyy") == format(new Date(interview.start), "MMM Do yyyy"))
         return (
           <div className={classes.slot} key={interview._id}>
             <div className={classes.time} onClick={() => setSelectedTimeId(interview._id)}>
-              {moment(interview.start).format("HH:mm").toString()}
+              {format(new Date(interview.start), "HH:mm").toString()}
               {" "}-{" "}
-              {moment(interview.end).format("HH:mm").toString()}
+              {format(new Date(interview.end), "HH:mm").toString()}
             </div>
             <Button
               className={(interview._id == selectedTimeId) ? classes.saveButton : classes.hiddenButton}
@@ -156,13 +158,13 @@ const ApplicantInterviewScheduler = () => {
                       margin="normal"
                       id="date-picker-inline"
                       label="Date picker inline"
-                      value={moment(startDate).format()}
+                      value={startDate}
                       onChange={(date: Date) => setStartDate(date)}
                     />
                 </MuiPickersUtilsProvider>
                 <div>
                   <Typography variant="h6">
-                    {moment(startDate).format("dddd, MMMM Do YYYY")}
+                    {format(startDate, "do, MMMM EEEE yyyy")}
                   </Typography>
                   {displayTimeSlotsOfSelectedDate()}
                 </div>
