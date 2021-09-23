@@ -1,92 +1,116 @@
-import Box from "@material-ui/core/Box";
-import Typography from "@material-ui/core/Typography";
-import React from "react";
-import { useActiveJobWithCompanyQuery } from "../../generated/graphqlHooks";
-import BoxLayout from "../BoxLayout";
+import { Grid, useMediaQuery } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import { LAYOUT_PADDING } from "../../constants/styles";
+import Typography from "@material-ui/core/Typography";
+import classNames from "classnames";
+import { navigate } from "gatsby";
+import React from "react";
+import { Helmet } from "react-helmet";
+import { TOOLBAR_HEIGHT } from "../../constants/styles";
+import { useActiveJobWithCompanyQuery } from "../../generated/graphqlHooks";
+import { Job } from "../../generated/graphqlTypes";
+import { useUser } from "../../hooks/authHooks";
+import PrivateLayout from "../../layout/PrivateLayout";
+import BoxLayout from "../BoxLayout";
+import LoadingComponent from "../LoadingComponent";
+import PageTitle from "../PageTitle";
 import ApplicantJobPreview from "./ApplicantJobPreview";
-import { Company, Job, JobBaseFieldsFragment } from "../../generated/graphqlTypes";
-import JobPreviewForm from "./JobPreviewForm";
-import {ExtendedButton} from "@matchii-dev/react-component-library";
+import JobDetails from "./JobDetails";
 
-const ApplicantJobs = ({}) => {
-  const {data, loading, error} = useActiveJobWithCompanyQuery();
+const ApplicantJobs = () => {
+  const { data, loading } = useActiveJobWithCompanyQuery();
   const classes = useStyles();
-  const [selectedCompany, setSelectedCompany] = React.useState<null | Company>(null);
-  const [selectedJobProps, setSelectedJobProps] = React.useState<null | Omit<JobBaseFieldsFragment, '_id' | 'companyId'| 'recruiterId'>>(null);
-
-  const handleSelectedJob = (job: Job) => {
-    setSelectedCompany(job.company);
-    setSelectedJobProps(job);
-  }
-  if(!data) return null;
+  const [selectedJob, setSelectedJob] = React.useState<Job>(null);
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+  const user = useUser();
 
   return (
-    <div>
-      <Box textAlign="center" mb={2}>
-        <Typography component="h1" variant="h2">
-          Applicant can see theirs jobs here !
-        </Typography>
-        <Typography component="h2" variant="h3">
-          Stay up to date with new postings !
-        </Typography>
-      </Box>
-      <div className={classes.body}>
-        <div>
-          <BoxLayout className={classes.jobList}>
-            {data && !data.activeJobs.length ? (
-              <BoxLayout>
-                <Typography variant="h6" align="center">
-                  This is where your applications would appear
-                </Typography>
+    <>
+      <Helmet>
+        <style>{`body { overflow-y: ${!smDown ? "hidden" : "initial"}; }`}</style>
+      </Helmet>
+      <PrivateLayout disableGutters={!smDown} className={classes.layout}>
+        <PageTitle title="Jobs" subtitle="View new job based on your job preferences" marginTop />
+        {loading ? (
+          <LoadingComponent />
+        ) : (
+          <Grid
+            container
+            className={classNames(classes.bodyContainer, {
+              [classes.fullHeightDesktop]: selectedJob
+            })}
+          >
+            <Grid item xs={12} md={selectedJob ? 5 : 12} className={classes.fullHeightDesktop}>
+              <BoxLayout withoutMargin={!smDown} className={classes.boxLayout}>
+                {!data || !data.activeJobs.length ? (
+                  <Typography variant="h6" align="center">
+                    This is where new jobs would appear
+                  </Typography>
+                ) : (
+                  <div>
+                    {data.activeJobs.map((job, index) => (
+                      <ApplicantJobPreview
+                        key={job._id}
+                        job={job}
+                        withDivider={index !== data.activeJobs.length - 1}
+                        onClick={() => {
+                          if (smDown) {
+                            navigate(job._id);
+                          } else {
+                            setSelectedJob(job);
+                          }
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
               </BoxLayout>
-            ) : (
-              data.activeJobs.map((job) => (
-                <BoxLayout >
-                  <ApplicantJobPreview job={job} company={job.company} key={job._id} />
-                  <ExtendedButton onClick={() => handleSelectedJob(job)} className={classes.button} variant={'contained'} color={'primary'}>
-                    I'm interested
-                  </ExtendedButton>
+            </Grid>
+            {!smDown && selectedJob && (
+              <Grid item md={7} className={classes.fullHeightDesktop}>
+                <BoxLayout withoutMargin className={classes.boxLayout}>
+                  <JobDetails
+                    job={selectedJob}
+                    company={selectedJob.company}
+                    application={{
+                      _id: "whatever",
+                      applicantId: user.uid // TODO: pull jobs with applications relevant to recruiter only
+                    }}
+                  />
                 </BoxLayout>
-              ))
+              </Grid>
             )}
-          </BoxLayout>
-        </div>
-
-        <div>
-          {
-            selectedCompany && selectedJobProps ? (
-            <div className={classes.jobPreview}>
-              <JobPreviewForm jobProps={selectedJobProps} company={selectedCompany}/>
-            </div>) : null
-          }
-        </div>
-
-      </div>
-    </div>
+            <Grid />
+          </Grid>
+        )}
+      </PrivateLayout>
+    </>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  body: {
-    display: "flex",
-    justifyContent: "center",
-    padding: theme.spacing(LAYOUT_PADDING)
-  },
-  jobList:{
-    width: "150%",
-    marginRight: theme.spacing(15),
-    justifyContent: "center",
+const fullHeightDesktop = (theme: Theme) => ({
+  [theme.breakpoints.up("md")]: {
+    height: "100%"
+  }
+});
 
+const useStyles = makeStyles((theme: Theme) => ({
+  layout: {
+    [theme.breakpoints.up("md")]: {
+      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
+    },
+    "& $bodyContainer": {
+      minHeight: 0
+    }
   },
-  jobPreview: {
-    display: "flex",
-    width: "85%",
-    marginLeft: theme.spacing(30)
+  bodyContainer: {
+    minHeight: 0
   },
-  button: {
-    left: "75%"
+  fullHeightDesktop: {
+    ...fullHeightDesktop(theme)
+  },
+  boxLayout: {
+    ...fullHeightDesktop(theme),
+    overflow: "auto"
   }
 }));
 

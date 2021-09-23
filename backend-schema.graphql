@@ -240,10 +240,6 @@ type Issue {
 
 """A job posting on the platform"""
 type Job {
-  _id: ObjectID!
-  recruiterId: ID!
-  companyId: ObjectID!
-  company: Company
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -257,6 +253,11 @@ type Job {
   filterDeadline: DateTime!
   maxFilteredApplicants: NonNegativeInt!
   active: Boolean
+  _id: ObjectID!
+  recruiterId: ID!
+  companyId: ObjectID!
+  company: Company
+  position: Position
 }
 
 input JobFieldsInput {

@@ -20,6 +20,7 @@ import {
   AccountBox,
   ExitToApp,
   Home,
+  Note,
   Notifications,
   NotificationsPaused,
   Work
@@ -30,7 +31,7 @@ import React, { useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
-import { RECRUITER_ROLE } from "../constants/general";
+import { APPLICANT_ROLE } from "../constants/general";
 import {
   useLastFeedbackQuery,
   useNotificationsQuery,
@@ -160,10 +161,12 @@ const PrivateHeader: React.FC = () => {
                 <HeaderItem onClick="/app/dashboard" text="Home">
                   <Home />
                 </HeaderItem>
-                <HeaderItem
-                  onClick={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
-                  text={user.role == RECRUITER_ROLE ? "Jobs" : "Applications"}
-                >
+                {user.role === APPLICANT_ROLE && (
+                  <HeaderItem onClick="/app/applications" text="Applications">
+                    <Note />
+                  </HeaderItem>
+                )}
+                <HeaderItem onClick="/app/jobs" text="Jobs">
                   <Work />
                 </HeaderItem>
                 <HeaderItem

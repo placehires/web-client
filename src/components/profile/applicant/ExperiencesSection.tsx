@@ -4,7 +4,11 @@ import Typography from "@material-ui/core/Typography";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
-import { profileItemDivider } from "../../../constants/styles";
+import {
+  COMPANY_AVATAR_DIMENSION,
+  COMPANY_AVATAR_DIMENSIONS,
+  profileItemDivider
+} from "../../../constants/styles";
 import { Experience } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
 import { sortByStartEndDates, splitArray } from "../../../utils/utils";
@@ -101,13 +105,11 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
   );
 };
 
-const avatarDim = 80;
 const avatarRightMargin = 2;
 
 export const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    width: avatarDim,
-    height: avatarDim
+    ...COMPANY_AVATAR_DIMENSIONS
   },
   item: {
     display: "flex"
@@ -121,7 +123,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
   },
   divider: {
     ...profileItemDivider(theme),
-    marginLeft: `calc(${avatarDim}px + ${theme.spacing(avatarRightMargin)})`
+    marginLeft: `calc(${COMPANY_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
   },
   showMoreDivider: {
     marginRight: 48

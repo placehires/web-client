@@ -117,12 +117,16 @@ fragment JobBaseFields on Job {
   yearsOfExperience
   filterDeadline
   maxFilteredApplicants
+  skills
+  certifications
 }
 
 fragment JobFields on Job {
   ...JobBaseFields
-  skills
-  certifications
+  position {
+    _id
+    name
+  }
 }
 
 fragment FeedbackFields on Feedback {

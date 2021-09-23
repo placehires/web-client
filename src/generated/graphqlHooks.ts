@@ -944,6 +944,33 @@ export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithComp
 export type JobWithCompanyQueryResult = Apollo.QueryResult<Types.JobWithCompanyQuery, Types.JobWithCompanyQueryVariables>;
 
 /**
+ * __useRecruiterJobsQuery__
+ *
+ * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterJobsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterJobsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useRecruiterJobsQuery(baseOptions?: Apollo.QueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+      }
+export function useRecruiterJobsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+        }
+export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
+export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
+export type RecruiterJobsQueryResult = Apollo.QueryResult<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>;
+
+/**
  * __useActiveJobWithCompanyQuery__
  *
  * To run a query within a React component, call `useActiveJobWithCompanyQuery` and pass it any options that fit your needs.
@@ -995,33 +1022,6 @@ export function useCreateJobMutation(baseOptions?: Apollo.MutationHookOptions<Ty
 export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
 export type CreateJobMutationResult = Apollo.MutationResult<Types.CreateJobMutation>;
 export type CreateJobMutationOptions = Apollo.BaseMutationOptions<Types.CreateJobMutation, Types.CreateJobMutationVariables>;
-
-/**
- * __useRecruiterJobsQuery__
- *
- * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
- * When your component renders, `useRecruiterJobsQuery` returns an object from Apollo Client that contains loading, error, and data properties
- * you can use to render your UI.
- *
- * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
- *
- * @example
- * const { data, loading, error } = useRecruiterJobsQuery({
- *   variables: {
- *   },
- * });
- */
-export function useRecruiterJobsQuery(baseOptions?: Apollo.QueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
-      }
-export function useRecruiterJobsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
-          const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
-        }
-export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
-export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
-export type RecruiterJobsQueryResult = Apollo.QueryResult<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>;
 
 /**
  * __useJobTemplateByPositionQuery__

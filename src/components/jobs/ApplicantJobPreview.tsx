@@ -1,76 +1,81 @@
-import { Avatar, Box, IconButton } from "@material-ui/core";
+import { Avatar, Divider, Link } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
+import { Link as GLink } from "gatsby";
 import React from "react";
-import {
-  employmentTypeToReadable,
-  getCompanyAvatarURL
-} from "../../constants/general";
-import { Company, Job } from "../../generated/graphqlTypes";
-import { Link } from "gatsby";
-import { usePositionBasicQuery } from "../../generated/graphqlHooks";
-
+import { getCompanyAvatarURL } from "../../constants/general";
+import { COMPANY_AVATAR_DIMENSIONS } from "../../constants/styles";
+import { Job } from "../../generated/graphqlTypes";
 
 type ApplicantJobPreviewProps = {
-  job: Job,
-  company: Company;
-  handleSelectedJob?: (job: Job) => void;
+  job: Job;
+  withDivider?: boolean;
+  onClick?: () => void;
 };
 
-const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({job,company,handleSelectedJob}) => {
+const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({ job, withDivider, onClick }) => {
   const classes = useStyles();
-  const {
-    data: positionData,
-    loading: positionLoading
-  } = usePositionBasicQuery({ variables: { id: job.positionId}});
 
-  if(!positionData) return null;
+  const companyLinkProps = {
+    component: GLink,
+    to: `/app/companies/${job.company._id}`
+  };
 
   return (
-      <Box display="flex">
+    <>
+      <div className={classes.wrapper} onClick={onClick}>
         <Avatar
-          src={getCompanyAvatarURL(company.avatarURL)}
+          src={getCompanyAvatarURL(job.company.avatarURL)}
           className={classes.avatar}
           variant="square"
-          component={Link}
-          to={`/app/companies/${company._id}`}
+          {...companyLinkProps}
         />
         <div className={classes.mainInfo}>
-          <Typography
-            variant="h6"
-            className={classes.position}
-          >
-            {positionData.position?.name}
+          <Typography variant="h6" className={classes.position}>
+            {job.position.name}
           </Typography>
-          <Typography variant="subtitle1">{company.name}</Typography>
-          <Typography variant="subtitle1">{employmentTypeToReadable(job.employmentType)}</Typography>
-          <Typography variant="subtitle2" className={classes.location}>
-            {job.location}
-          </Typography>
+          <div>
+            <Link
+              color="textSecondary"
+              underline="hover"
+              display="inline"
+              {...companyLinkProps}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {job.company.name}
+            </Link>
+          </div>
+          <Typography color="textSecondary">{job.location}</Typography>
         </div>
-      </Box>
+      </div>
+      {withDivider && <Divider variant="fullWidth" className={classes.divider} />}
+    </>
   );
 };
 
 const useStyles = makeStyles((theme: Theme) => ({
+  wrapper: {
+    display: "flex",
+    cursor: "pointer",
+    "& :hover": {
+      "& $position": {
+        textDecoration: "underline"
+      }
+    }
+  },
   avatar: {
-    width: 140,
-    height: 140
+    ...COMPANY_AVATAR_DIMENSIONS
   },
   mainInfo: {
+    flex: 1,
     display: "flex",
     flexDirection: "column",
-    flex: 1,
     marginLeft: theme.spacing(2)
   },
-  position: {
-    fontWeight: 600,
-    color: "inherit",
-    textDecoration: "none"
-  },
-  location: {
-    flex: 1
-  },
+  position: {},
+  divider: {
+    margin: theme.spacing(3, 0)
+  }
 }));
 
 export default ApplicantJobPreview;

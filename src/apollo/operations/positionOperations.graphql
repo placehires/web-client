@@ -5,6 +5,7 @@ query Positions($industry: ObjectID) {
     industries
   }
 }
+
 query PositionBasic($id: ID!) {
   position(id: $id) {
     _id

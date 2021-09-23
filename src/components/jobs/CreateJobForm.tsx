@@ -14,13 +14,13 @@ import {
   StepContent,
   StepLabel,
   Stepper,
-  Typography,
   useMediaQuery
 } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { addDays } from "date-fns";
 import { convertToRaw, EditorState } from "draft-js";
-import { Form, Formik, FormikProps, useFormikContext } from "formik";
+import { Form, Formik, FormikProps } from "formik";
+import { navigate } from "gatsby";
 import ISO6391 from "iso-639-1";
 import { isEqual, pick } from "lodash";
 import React, { useRef } from "react";
@@ -28,9 +28,9 @@ import { EMPLOYMENT_TYPE_OPTIONS, LANGUAGE_LEVEL_OPTIONS } from "../../constants
 import {
   useCertificationsQuery,
   useCreateJobMutation,
-  usePositionsQuery,
-  useSkillsQuery,
   useCurrentRecruiterCompanyQuery,
+  usePositionsQuery,
+  useSkillsQuery
 } from "../../generated/graphqlHooks";
 import {
   Certification,
@@ -41,7 +41,7 @@ import {
   Skill
 } from "../../generated/graphqlTypes";
 import { useCustomLazyQuery } from "../../hooks/apolloHooks";
-import JobPreviewForm from "./JobPreviewForm";
+import JobDetails from "./JobDetails";
 
 const steps = ["Basic Information", "Job Details", "Preview"];
 
@@ -96,7 +96,7 @@ const CreateJobForm = () => {
   const { data: positionData, loading: positionLoading } = usePositionsQuery();
   const { data: skillData, loading: skillLoading } = useSkillsQuery();
   const { data: certificationData, loading: certificationLoading } = useCertificationsQuery();
-  const { data: companyData, loading: companyLoading } = useCurrentRecruiterCompanyQuery();
+  const { data: companyData } = useCurrentRecruiterCompanyQuery();
   const skillOptions = skillData?.skills;
   const certificationOptions = certificationData?.certifications;
   const positionOptions = positionData?.positions;
@@ -319,18 +319,7 @@ const CreateJobForm = () => {
   };
 
   const getStepContent = (formikProps: FormikProps<JobForm>, stepIndex: number) => {
-    const { position, description, yearsOfExperience, employmentType, language, languageLevel, salary, location } = formikProps.values;
-
-    const jobFields = {
-      positionId: position?._id,
-      employmentType,
-      description,
-      language: language ? ISO6391.getCode(language) : null as String,
-      languageLevel,
-      location,
-      salary,
-      yearsOfExperience,
-    };
+    const { language } = formikProps.values;
 
     switch (stepIndex) {
       case 0:
@@ -338,13 +327,16 @@ const CreateJobForm = () => {
       case 1:
         return jobDetailsForm(formikProps);
       case 2:
-        return <JobPreviewForm jobProps={jobFields} company={recruiterCompany}/>
-      case 3:
         return (
-          <div></div>
+          <JobDetails
+            job={{
+              ...formikProps.values,
+              language: language ? ISO6391.getCode(language) : null
+            }}
+            company={recruiterCompany}
+            disableCompanyLink
+          />
         );
-      default:
-        return <Typography>Dont know what this is</Typography>;
     }
   };
 
@@ -352,13 +344,10 @@ const CreateJobForm = () => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
-
-
   return (
     <Formik
       initialValues={emptyForm}
       onSubmit={async (values) => {
-
         const {
           position,
           language,
@@ -367,7 +356,7 @@ const CreateJobForm = () => {
           languageLevel,
           ...rest
         } = values;
-        await createJob({
+        const { data: createdJobData } = await createJob({
           variables: {
             jobFields: {
               ...rest,
@@ -379,6 +368,7 @@ const CreateJobForm = () => {
             }
           }
         });
+        await navigate(`/app/jobs/${createdJobData.createJob._id}`);
       }}
     >
       {(formikProps) => (
