@@ -22,9 +22,7 @@ export const useIsUserEmailVerified = () => {
   return user && user.emailVerified;
 };
 
-/**
- * Redirects user to redirectedPath (or private home path) if user is logged in
- */
+/** Redirects user to redirectedPath (or private home path) if user is logged in */
 export const useAuthRedirect = (redirectPath?: string) => {
   const location = useLocation() as any;
 

@@ -19,14 +19,31 @@ query JobWithCompany($id: ID!) {
   }
 }
 
-mutation CreateJob($jobFields: JobFieldsInput!) {
-  createJob(jobFields: $jobFields) {
+query RecruiterJobs {
+  recruiterJobs {
     ...JobFields
+    company {
+      _id
+      avatarURL
+    }
   }
 }
 
-query RecruiterJobs {
-  recruiterJobs {
+query MatchedJobs {
+  matchedJobs {
+    ...JobFields
+    company {
+      _id
+      avatarURL
+      backgroundURL
+      name
+    }
+    recruiterId
+  }
+}
+
+mutation CreateJob($jobFields: JobFieldsInput!) {
+  createJob(jobFields: $jobFields) {
     ...JobFields
   }
 }

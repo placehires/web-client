@@ -242,10 +242,6 @@ type Issue {
 
 """A job posting on the platform"""
 type Job {
-  _id: ObjectID!
-  recruiterId: ID!
-  companyId: ObjectID!
-  company: Company
   positionId: ObjectID!
   description: String!
   certifications: [ObjectID]
@@ -258,7 +254,12 @@ type Job {
   yearsOfExperience: IntRange
   filterDeadline: DateTime!
   maxFilteredApplicants: NonNegativeInt!
-  active: Boolean
+  jobStatus: JobStatus
+  _id: ObjectID!
+  recruiterId: ID!
+  companyId: ObjectID!
+  company: Company
+  position: Position
 }
 
 input JobFieldsInput {
@@ -274,7 +275,7 @@ input JobFieldsInput {
   yearsOfExperience: IntRange
   filterDeadline: DateTime!
   maxFilteredApplicants: NonNegativeInt!
-  active: Boolean
+  jobStatus: JobStatus
 }
 
 """Applicant job preferences"""
@@ -289,6 +290,14 @@ input JobPreferencesInput {
   seeking: Boolean
   positionsIds: [ObjectID]
   jobTypes: [EmploymentType]
+}
+
+"""Status of a job posting"""
+enum JobStatus {
+  OPEN
+  MATCHED
+  FILTERED
+  HIRED
 }
 
 """A job template on the platform"""
@@ -594,6 +603,9 @@ type Query {
   """Get a specific company on the platform"""
   company(id: ID!): Company
 
+  """Get a specific company on the platform"""
+  currentRecruiterCompany: Company
+
   """Get all companies on the platform"""
   companies(sortNameBy: SortOrder): [Company]
 
@@ -624,8 +636,10 @@ type Query {
   """Get current recruiter's jobs"""
   recruiterJobs: [Job!]
 
-  """Get all active jobs. Only admin users can do this"""
-  activeJobs: [Job!]
+  """
+  Get all matched jobs - jobs that required applicant filtering. Only admin users can view them
+  """
+  matchedJobs: [Job!]
 
   """Get a specific job template"""
   jobTemplate(id: ID!): JobTemplate

@@ -6,9 +6,9 @@ export const TOOLBAR_HEIGHT = 64;
 
 export const EMAIL_BAR_HEIGHT = 45.4;
 
-export const LAYOUT_PADDING = 3; // do not change
+export const LAYOUT_PADDING = 3; // Do not change
 
-// background for the App (/app)
+// Background for the App (/app)
 export const APP_BACKGROUND = "#f3f2ef";
 
 export const BOX_BACKGROUND_COLOR = "#fff";
@@ -16,6 +16,13 @@ export const BOX_BACKGROUND_COLOR = "#fff";
 export const GOLDEN_BACKGROUND = "#fdb03f";
 
 export const PUBLIC_GREY_COLOR = "#F0F0EF";
+
+export const COMPANY_AVATAR_DIMENSION = 80;
+
+export const COMPANY_AVATAR_DIMENSIONS = {
+  width: COMPANY_AVATAR_DIMENSION,
+  height: COMPANY_AVATAR_DIMENSION
+};
 
 export const TEXT_CAPITALIZE = {
   textTransform: "capitalize" as const
