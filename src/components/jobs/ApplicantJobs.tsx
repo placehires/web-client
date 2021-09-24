@@ -6,8 +6,8 @@ import { navigate } from "gatsby";
 import React from "react";
 import { Helmet } from "react-helmet";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
-import { useMatchedJobsQuery } from "../../generated/graphqlHooks";
-import { Job } from "../../generated/graphqlTypes";
+import { useApplicantCreatedApplicationsQuery, useMatchedJobsQuery } from "../../generated/graphqlHooks";
+import { Application, Job } from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
 import PrivateLayout from "../../layout/PrivateLayout";
 import BoxLayout from "../BoxLayout";
@@ -17,9 +17,9 @@ import ApplicantJobPreview from "./ApplicantJobPreview";
 import JobDetails from "./JobDetails";
 
 const ApplicantJobs = () => {
-  const { data, loading } = useMatchedJobsQuery(); // TODO: update
+  const { data, loading } = useApplicantCreatedApplicationsQuery();
   const classes = useStyles();
-  const [selectedJob, setSelectedJob] = React.useState<Job>(null);
+  const [selectedApplication, setSelectedApplication] = React.useState<Application>(null);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   const user = useUser();
 
@@ -36,27 +36,27 @@ const ApplicantJobs = () => {
           <Grid
             container
             className={classNames(classes.bodyContainer, {
-              [classes.fullHeightDesktop]: selectedJob
+              [classes.fullHeightDesktop]: selectedApplication
             })}
           >
-            <Grid item xs={12} md={selectedJob ? 5 : 12} className={classes.fullHeightDesktop}>
+            <Grid item xs={12} md={selectedApplication ? 5 : 12} className={classes.fullHeightDesktop}>
               <BoxLayout withoutMargin={!smDown} className={classes.boxLayout}>
-                {!data || !data.matchedJobs.length ? (
+                {!data || !data.applicantCreatedApplications.length ? (
                   <Typography variant="h6" align="center">
                     This is where new jobs would appear
                   </Typography>
                 ) : (
                   <div>
-                    {data.matchedJobs.map((job, index) => (
+                    {data.applicantCreatedApplications.map((application, index) => (
                       <ApplicantJobPreview
-                        key={job._id}
-                        job={job}
-                        withDivider={index !== data.matchedJobs.length - 1}
+                        key={application.job._id}
+                        job={application.job}
+                        withDivider={index !== data.applicantCreatedApplications.length - 1}
                         onClick={() => {
                           if (smDown) {
-                            navigate(job._id);
+                            navigate(application.job._id);
                           } else {
-                            setSelectedJob(job);
+                            setSelectedApplication(application);
                           }
                         }}
                       />
@@ -65,16 +65,13 @@ const ApplicantJobs = () => {
                 )}
               </BoxLayout>
             </Grid>
-            {!smDown && selectedJob && (
+            {!smDown && selectedApplication && (
               <Grid item md={7} className={classes.fullHeightDesktop}>
                 <BoxLayout withoutMargin className={classes.boxLayout}>
                   <JobDetails
-                    job={selectedJob}
-                    company={selectedJob.company}
-                    application={{
-                      _id: "whatever",
-                      applicantId: user.uid // TODO: pull jobs with applications relevant to recruiter only
-                    }}
+                    job={selectedApplication.job}
+                    company={selectedApplication.job.company}
+                    application={selectedApplication}
                   />
                 </BoxLayout>
               </Grid>

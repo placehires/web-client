@@ -127,6 +127,11 @@ fragment JobFields on Job {
     _id
     name
   }
+  company {
+    _id
+    name
+    avatarURL
+  }
 }
 
 fragment FeedbackFields on Feedback {

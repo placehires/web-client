@@ -9,36 +9,18 @@ query JobBasic($id: ID!) {
 query JobWithCompany($id: ID!) {
   job(id: $id) {
     ...JobFields
-    company {
-      _id
-      avatarURL
-      backgroundURL
-      name
-    }
-    recruiterId
   }
 }
 
 query RecruiterJobs {
   recruiterJobs {
     ...JobFields
-    company {
-      _id
-      avatarURL
-    }
   }
 }
 
 query MatchedJobs {
   matchedJobs {
     ...JobFields
-    company {
-      _id
-      avatarURL
-      backgroundURL
-      name
-    }
-    recruiterId
   }
 }
 

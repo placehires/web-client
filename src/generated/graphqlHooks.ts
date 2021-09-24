@@ -429,6 +429,33 @@ export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.Up
 export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
 
 /**
+ * __useApplicantCreatedApplicationsQuery__
+ *
+ * To run a query within a React component, call `useApplicantCreatedApplicationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useApplicantCreatedApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useApplicantCreatedApplicationsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useApplicantCreatedApplicationsQuery(baseOptions?: Apollo.QueryHookOptions<Types.ApplicantCreatedApplicationsQuery, Types.ApplicantCreatedApplicationsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.ApplicantCreatedApplicationsQuery, Types.ApplicantCreatedApplicationsQueryVariables>(Operations.ApplicantCreatedApplicationsDocument, options);
+      }
+export function useApplicantCreatedApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.ApplicantCreatedApplicationsQuery, Types.ApplicantCreatedApplicationsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.ApplicantCreatedApplicationsQuery, Types.ApplicantCreatedApplicationsQueryVariables>(Operations.ApplicantCreatedApplicationsDocument, options);
+        }
+export type ApplicantCreatedApplicationsQueryHookResult = ReturnType<typeof useApplicantCreatedApplicationsQuery>;
+export type ApplicantCreatedApplicationsLazyQueryHookResult = ReturnType<typeof useApplicantCreatedApplicationsLazyQuery>;
+export type ApplicantCreatedApplicationsQueryResult = Apollo.QueryResult<Types.ApplicantCreatedApplicationsQuery, Types.ApplicantCreatedApplicationsQueryVariables>;
+
+/**
  * __useApplicantMatchedApplicationsQuery__
  *
  * To run a query within a React component, call `useApplicantMatchedApplicationsQuery` and pass it any options that fit your needs.

@@ -116,7 +116,7 @@ const BusinessSignupForm = () => {
         >
           Sign Up
         </ExtendedButton>
-        {/* TODO */}
+        {/* TODO terms and conditions */}
         <Box display="flex" alignItems="center">
           <Checkbox />
           <Typography>&nbsp;I agree with terms and conditions.</Typography>

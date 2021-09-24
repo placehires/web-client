@@ -187,19 +187,18 @@ const CreateJobForm = () => {
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormikSlider
-              aria-labelledby="range-slider"
+              aria-labelledby="Years of Experience"
               valueLabelDisplay="auto"
               step={1}
               min={0}
               max={10}
               name="yearsOfExperience"
               marks={yearsOfExpSliderMarks}
-              aria-label="Years of Experience"
             />
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormikSlider
-              aria-labelledby="range-slider"
+              aria-labelledby="Hourly salary"
               valueLabelDisplay="auto"
               step={1}
               min={10}
@@ -207,7 +206,6 @@ const CreateJobForm = () => {
               name="salary"
               label="Salary (hourly)"
               marks={salarySliderMarks}
-              aria-label="Hourly salary"
             />
           </Grid>
         </Grid>

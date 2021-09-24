@@ -1,14 +1,20 @@
+query ApplicantCreatedApplications {
+  applicantCreatedApplications {
+    _id
+    applicantId
+    status
+    job {
+      ...JobFields
+    }
+  }
+}
+
 query ApplicantMatchedApplications {
   applicantMatchedApplications {
     _id
     status
     job {
-      ...JobBaseFields
-      company {
-        _id
-        name
-        avatarURL
-      }
+      ...JobFields
     }
   }
 }
