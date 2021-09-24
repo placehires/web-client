@@ -12,6 +12,14 @@ query AutocompleteCompanies {
   }
 }
 
+query CurrentRecruiterCompany {
+  currentRecruiterCompany {
+    _id
+    name
+    avatarURL
+  }
+}
+
 mutation UpdateCompany(
   $id: ID!
   $avatarFile: Upload
