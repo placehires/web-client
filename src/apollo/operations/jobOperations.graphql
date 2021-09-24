@@ -23,6 +23,7 @@ query RecruiterJobs {
   recruiterJobs {
     ...JobFields
     company {
+      _id
       avatarURL
     }
   }
