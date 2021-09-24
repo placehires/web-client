@@ -4,12 +4,17 @@ import { ExpandLess, ExpandMore } from "@material-ui/icons";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
-export type BoxLayoutProps = {
-  children: React.ReactNode;
+type StyleProps = {
   /** True to remove padding */
   withoutPadding?: boolean;
+  /** True to remove margin */
+  withoutMargin?: boolean;
   /** Min height in theme spacing values */
   minHeight?: number;
+};
+
+export type BoxLayoutProps = StyleProps & {
+  children: React.ReactNode;
   /** ClassName to be applied to Paper element inside the box */
   className?: string;
   expandableArea?: React.ReactNode;
@@ -19,11 +24,12 @@ export type BoxLayoutProps = {
 const BoxLayout: React.FC<BoxLayoutProps> = ({
   children,
   withoutPadding,
+  withoutMargin,
   minHeight,
   className,
   expandableArea
 }) => {
-  const classes = useStyles({ withoutPadding, minHeight });
+  const classes = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
@@ -46,18 +52,13 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   );
 };
 
-type StyleProps = {
-  withoutPadding?: boolean;
-  minHeight: number;
-};
-
 const borderRadius = 10;
 const padding = 3;
 const paddingXs = 2;
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   paper: (props) => ({
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(props.withoutMargin ? 0 : 2),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
     borderRadius: borderRadius,

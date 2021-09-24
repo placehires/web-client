@@ -27,6 +27,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   className = ""
 }) => {
   const classes = useStyles({
+    fullHeight,
     disableGutters,
     disableGuttersMobile,
     disableHorizontalGuttersMobile
@@ -72,11 +73,13 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
       })
     }
   }),
-  main: {
+  main: (props) => ({
     display: "flex",
     flexDirection: "column",
-    flex: 1
-  }
+    ...(props.fullHeight && {
+      flex: 1
+    })
+  })
 }));
 
 export default PrivateLayout;
