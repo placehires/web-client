@@ -5,7 +5,8 @@ import {
   FormikDatePicker,
   FormikRichTextField,
   FormikSlider,
-  FormikTextField
+  FormikTextField,
+  updateCacheAfterAdd
 } from "@matchii-dev/react-component-library";
 import {
   Button,
@@ -38,6 +39,7 @@ import {
   JobTemplateByPositionDocument,
   LanguageProficiencyType,
   Position,
+  RecruiterJobsDocument,
   Skill
 } from "../../generated/graphqlTypes";
 import { useCustomLazyQuery } from "../../hooks/apolloHooks";
@@ -371,6 +373,11 @@ const CreateJobForm = () => {
               skills: skills.map((skill) => skill._id),
               certifications: certifications.map((certification) => certification._id)
             }
+          },
+          update: (cache, { data }) => {
+            updateCacheAfterAdd(cache, RecruiterJobsDocument, data.createJob, {
+              unshift: true
+            });
           }
         });
         await navigate(`/app/jobs/${createdJobData.createJob._id}`);

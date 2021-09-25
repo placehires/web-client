@@ -6,9 +6,7 @@ import { navigate } from "gatsby";
 import React from "react";
 import { Helmet } from "react-helmet";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
-import { useApplicantCreatedApplicationsQuery, useMatchedJobsQuery } from "../../generated/graphqlHooks";
-import { Application, Job } from "../../generated/graphqlTypes";
-import { useUser } from "../../hooks/authHooks";
+import { useApplicantCreatedApplicationsQuery } from "../../generated/graphqlHooks";
 import PrivateLayout from "../../layout/PrivateLayout";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
@@ -17,11 +15,14 @@ import ApplicantJobPreview from "./ApplicantJobPreview";
 import JobDetails from "./JobDetails";
 
 const ApplicantJobs = () => {
-  const { data, loading } = useApplicantCreatedApplicationsQuery();
+  const { data, loading } = useApplicantCreatedApplicationsQuery({
+    fetchPolicy: "network-only",
+    nextFetchPolicy: "cache-first"
+  });
   const classes = useStyles();
-  const [selectedApplication, setSelectedApplication] = React.useState<Application>(null);
+  const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(-1);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
-  const user = useUser();
+  const selectedApplication = (data?.applicantCreatedApplications || [])[selectedApplicationIndex];
 
   return (
     <>
@@ -39,7 +40,12 @@ const ApplicantJobs = () => {
               [classes.fullHeightDesktop]: selectedApplication
             })}
           >
-            <Grid item xs={12} md={selectedApplication ? 5 : 12} className={classes.fullHeightDesktop}>
+            <Grid
+              item
+              xs={12}
+              md={selectedApplication ? 5 : 12}
+              className={classes.fullHeightDesktop}
+            >
               <BoxLayout withoutMargin={!smDown} className={classes.boxLayout}>
                 {!data || !data.applicantCreatedApplications.length ? (
                   <Typography variant="h6" align="center">
@@ -56,7 +62,7 @@ const ApplicantJobs = () => {
                           if (smDown) {
                             navigate(application.job._id);
                           } else {
-                            setSelectedApplication(application);
+                            setSelectedApplicationIndex(index);
                           }
                         }}
                       />

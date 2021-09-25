@@ -21,22 +21,24 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
 
   return (
     <div className={classes.wrapper}>
-      <Typography variant="h3" display="inline">
-        {title}
-      </Typography>
-      {action && (
-        <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
-          <span className={classes.action}>
-            <IconButton onClick={action.onClick} disabled={action.disabled}>
-              {typeof action.icon === "string" ? (
-                <AddCircle color="primary" />
-              ) : (
-                <action.icon color="primary" />
-              )}
-            </IconButton>
-          </span>
-        </Tooltip>
-      )}
+      <div className={classes.titleRow}>
+        <Typography variant="h3" display="inline">
+          {title}
+        </Typography>
+        {action && (
+          <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
+            <span className={classes.action}>
+              <IconButton onClick={action.onClick} disabled={action.disabled}>
+                {typeof action.icon === "string" ? (
+                  <AddCircle color="primary" />
+                ) : (
+                  <action.icon color="primary" />
+                )}
+              </IconButton>
+            </span>
+          </Tooltip>
+        )}
+      </div>
       {subtitle && <Typography variant="subtitle1">{subtitle}</Typography>}
     </div>
   );
@@ -48,10 +50,15 @@ const useStyles = makeStyles<Theme, Pick<PageTitleProps, "marginTop">>((theme: T
     marginBottom: theme.spacing(2),
     position: "relative"
   }),
+  titleRow: {
+    display: "inline-flex",
+    alignItems: "center",
+    position: "relative"
+  },
   action: {
     position: "absolute",
-    top: -2,
-    marginLeft: theme.spacing(0.5)
+    right: -48,
+    marginTop: 2
   }
 }));
 

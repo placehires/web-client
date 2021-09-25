@@ -1,3 +1,14 @@
+query ApplicantApplication($jobId: ID!) {
+  applicantApplication(jobId: $jobId) {
+    _id
+    applicantId
+    status
+    job {
+      ...JobFields
+    }
+  }
+}
+
 query ApplicantCreatedApplications {
   applicantCreatedApplications {
     _id

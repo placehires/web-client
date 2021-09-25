@@ -38,7 +38,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
 const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
     display: "flex",
-    cursor: "pointer",
+    cursor: "pointer"
   },
   avatar: {
     ...COMPANY_AVATAR_DIMENSIONS

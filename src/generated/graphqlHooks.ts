@@ -429,6 +429,34 @@ export type UpdateApplicantSkillsMutationResult = Apollo.MutationResult<Types.Up
 export type UpdateApplicantSkillsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantSkillsMutation, Types.UpdateApplicantSkillsMutationVariables>;
 
 /**
+ * __useApplicantApplicationQuery__
+ *
+ * To run a query within a React component, call `useApplicantApplicationQuery` and pass it any options that fit your needs.
+ * When your component renders, `useApplicantApplicationQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useApplicantApplicationQuery({
+ *   variables: {
+ *      jobId: // value for 'jobId'
+ *   },
+ * });
+ */
+export function useApplicantApplicationQuery(baseOptions: Apollo.QueryHookOptions<Types.ApplicantApplicationQuery, Types.ApplicantApplicationQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.ApplicantApplicationQuery, Types.ApplicantApplicationQueryVariables>(Operations.ApplicantApplicationDocument, options);
+      }
+export function useApplicantApplicationLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.ApplicantApplicationQuery, Types.ApplicantApplicationQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.ApplicantApplicationQuery, Types.ApplicantApplicationQueryVariables>(Operations.ApplicantApplicationDocument, options);
+        }
+export type ApplicantApplicationQueryHookResult = ReturnType<typeof useApplicantApplicationQuery>;
+export type ApplicantApplicationLazyQueryHookResult = ReturnType<typeof useApplicantApplicationLazyQuery>;
+export type ApplicantApplicationQueryResult = Apollo.QueryResult<Types.ApplicantApplicationQuery, Types.ApplicantApplicationQueryVariables>;
+
+/**
  * __useApplicantCreatedApplicationsQuery__
  *
  * To run a query within a React component, call `useApplicantCreatedApplicationsQuery` and pass it any options that fit your needs.

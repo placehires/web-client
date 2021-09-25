@@ -576,6 +576,9 @@ type Query {
   """Get a specific job application"""
   application(id: ID!): Application
 
+  """Get applicant's job application"""
+  applicantApplication(jobId: ID!): Application
+
   """Get applicant's applications with MATCHED status"""
   applicantMatchedApplications: [Application!]
 
@@ -657,7 +660,7 @@ type Query {
   position(id: ID!): Position
 
   """Get all position. Only admin users can do this."""
-  positions(industry: ObjectID): [Position!]
+  positions(industry: ObjectID, sortNameBy: SortOrder): [Position!]
 
   """Get all option groups"""
   optionGroups: [OptionGroup!]
