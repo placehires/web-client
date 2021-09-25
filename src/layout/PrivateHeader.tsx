@@ -15,6 +15,7 @@ import {
   Tooltip,
   Typography
 } from "@material-ui/core";
+import { AvatarTypeMap } from "@material-ui/core/Avatar/Avatar";
 import { makeStyles } from "@material-ui/core/styles";
 import {
   AccountBox,
@@ -117,34 +118,40 @@ const PrivateHeader: React.FC = () => {
         You have no notifications
       </MenuItem>
     ) : (
-      data.notifications.map(({ _id, createdAt, read, message, redirectLink }) => (
-        <MenuItem
-          key={_id}
-          className={classes.notificationItem}
-          onClick={() => {
-            redirectLink && navigate(redirectLink);
-            readNotification({ variables: { id: _id } }).then(handleAnchorClose);
-          }}
-        >
-          <Avatar className={classes.menuImage}>
-            <Notifications />
-          </Avatar>
-          <div className={classes.notificationContent}>
-            <Typography className={classes.notificationText} variant="body2">
-              {message}
-            </Typography>
-            <Typography
-              variant="body2"
-              color={read ? "inherit" : "primary"}
-              className={read ? classes.readNotification : ""}
+      data.notifications.map(
+        ({ _id, createdAt, read, message, redirectLink, avatarURL, avatarVariant }) => (
+          <MenuItem
+            key={_id}
+            className={classes.notificationItem}
+            onClick={() => {
+              redirectLink && navigate(redirectLink);
+              readNotification({ variables: { id: _id } }).then(handleAnchorClose);
+            }}
+          >
+            <Avatar
+              className={classes.menuImage}
+              src={avatarURL}
+              variant={avatarVariant as AvatarTypeMap["props"]["variant"]}
             >
-              {formatDistanceToNow(new Date(createdAt), {
-                addSuffix: true
-              })}
-            </Typography>
-          </div>
-        </MenuItem>
-      ))
+              <Notifications />
+            </Avatar>
+            <div className={classes.notificationContent}>
+              <Typography className={classes.notificationText} variant="body2">
+                {message}
+              </Typography>
+              <Typography
+                variant="body2"
+                color={read ? "inherit" : "primary"}
+                className={read ? classes.readNotification : ""}
+              >
+                {formatDistanceToNow(new Date(createdAt), {
+                  addSuffix: true
+                })}
+              </Typography>
+            </div>
+          </MenuItem>
+        )
+      )
     );
   };
 

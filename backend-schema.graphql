@@ -525,6 +525,8 @@ type Notification {
   redirectLink: String
   createdAt: DateTime
   read: Boolean
+  avatarUrl: URL
+  avatarVariant: String
 }
 
 """

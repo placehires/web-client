@@ -1,4 +1,4 @@
-import { Avatar, Divider, Link } from "@material-ui/core";
+import { Avatar, Divider } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { Link as GLink } from "gatsby";
@@ -35,15 +35,9 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({ job, withDivi
             {job.position.name}
           </Typography>
           <div>
-            <Link
-              color="textSecondary"
-              underline="hover"
-              display="inline"
-              {...companyLinkProps}
-              onClick={(e) => e.stopPropagation()}
-            >
+            <Typography color="textSecondary" display="inline">
               {job.company.name}
-            </Link>
+            </Typography>
           </div>
           <Typography color="textSecondary">{job.location}</Typography>
         </div>

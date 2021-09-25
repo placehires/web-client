@@ -3,7 +3,7 @@ import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import classNames from "classnames";
 import { navigate } from "gatsby";
-import React from "react";
+import React, { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import { useApplicantCreatedApplicationsQuery } from "../../generated/graphqlHooks";
@@ -23,6 +23,11 @@ const ApplicantJobs = () => {
   const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(-1);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   const selectedApplication = (data?.applicantCreatedApplications || [])[selectedApplicationIndex];
+
+  useEffect(() => {
+    if (!selectedApplication && selectedApplicationIndex > 0)
+      setSelectedApplicationIndex(selectedApplicationIndex - 1);
+  }, [selectedApplication]);
 
   return (
     <>

@@ -1,11 +1,13 @@
 import { Avatar, Paper, Typography } from "@material-ui/core";
+import { AvatarTypeMap } from "@material-ui/core/Avatar/Avatar";
 import { StyleRulesCallback, Theme, withStyles } from "@material-ui/core/styles";
 import { Notifications } from "@material-ui/icons";
 import React from "react";
 
 type NotificationPopupProps = {
   message: string;
-  photoURL?: string;
+  avatarURL?: string;
+  avatarVariant?: string;
   onClick?: () => void;
   classes?: any;
 };
@@ -13,7 +15,8 @@ type NotificationPopupProps = {
 const NotificationPopup: React.FC<NotificationPopupProps> = ({
   classes,
   message,
-  photoURL,
+  avatarURL,
+  avatarVariant,
   onClick
 }) => {
   return (
@@ -21,7 +24,11 @@ const NotificationPopup: React.FC<NotificationPopupProps> = ({
       <Typography variant="subtitle2">New Notification</Typography>
       <div className={classes.closeButton}>&times;</div>
       <div className={classes.body}>
-        <Avatar src={photoURL} className={classes.image}>
+        <Avatar
+          src={avatarURL}
+          className={classes.image}
+          variant={avatarVariant as AvatarTypeMap["props"]["variant"]}
+        >
           <Notifications />
         </Avatar>
         <div className={classes.contentWrapper}>

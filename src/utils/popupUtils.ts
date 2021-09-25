@@ -11,8 +11,8 @@ import { Notification, ReadNotificationsDocument } from "../generated/graphqlTyp
  * notification, and update all data related to it, which gets harder and messier as the types of
  * notifications grow
  */
-export const addNotification = async (notification: Notification & { photoURL?: string }) => {
-  const { _id, message, photoURL, redirectLink } = notification;
+export const addNotification = async (notification: Notification) => {
+  const { _id, message, redirectLink, avatarURL, avatarVariant } = notification;
   // Reset instead of client.resetStore() as a workaround of the
   // "Store reset while query was in flight" issue
   // if somehow multiple notifications come at exact same time
@@ -22,7 +22,8 @@ export const addNotification = async (notification: Notification & { photoURL?: 
     message,
     content: React.createElement(NotificationPopup, {
       message,
-      photoURL,
+      avatarURL,
+      avatarVariant,
       onClick: () => {
         redirectLink && navigate(redirectLink);
         client.mutate({ mutation: ReadNotificationsDocument, variables: { id: _id } });

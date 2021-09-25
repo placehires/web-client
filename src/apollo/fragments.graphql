@@ -101,6 +101,8 @@ fragment NotificationFields on Notification {
   sender
   createdAt
   redirectLink
+  avatarURL
+  avatarVariant
 }
 
 fragment JobBaseFields on Job {
