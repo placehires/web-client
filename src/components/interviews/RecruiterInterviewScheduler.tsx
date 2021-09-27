@@ -122,7 +122,7 @@ const RecruiterInterviewScheduler = () => {
       <div className={classes.topCardFlexBox}>
         <div>
           <Typography variant="h4" color="inherit">
-            Schedule My Interview
+            Schedule My Interviews
           </Typography>
           <Typography variant="body1">
             Select your best time slots.
