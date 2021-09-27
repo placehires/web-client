@@ -46,6 +46,7 @@ const ApplicantInterviewScheduler = () => {
   const [selectInterviewSlot] = useSelectInterviewMutation();
 
   const [interviews, setInterviews] = useState<Interview[]>([])
+  const [bookedInterview, setBookedInterview] = useState<Interview>(null)
 
   // Interview Details Fields
   const [minimumNotice, setMinimumNotice] = useState(1);
@@ -63,11 +64,13 @@ const ApplicantInterviewScheduler = () => {
       setLocation(jobData.job.interviewDetails.location);
     }
     if(interviewsData) {
-      console.log(interviewsData)
-      let relevantInterviews: Interview[] = interviewsData.interviewsForJob.filter(interview => interview.jobId==jobId);
+      let relevantInterviews: Interview[] = interviewsData.interviewsForJob;
       relevantInterviews = convertDateTimeToCurrentLocale(relevantInterviews.map(interview => ({...interview})));
-      console.log(relevantInterviews)
       setInterviews(relevantInterviews)
+      relevantInterviews.forEach(interview => {
+        if (interview.applicantId)
+          setBookedInterview(interview)
+      })
     }
   }, [jobData, interviewsData])
 
@@ -140,36 +143,57 @@ const ApplicantInterviewScheduler = () => {
               </Typography>
             </Grid>
 
-            <Grid item xs={8} className={classes.hasLeftBorder}>
-              <Typography variant="h6">
-                Select a Date & Time
-              </Typography>
-              <Typography variant="subtitle1">
-                Pick an available time slot
-              </Typography>
-              <br/>
-              <div className={classes.dateTimeSelectArea}>
-                <MuiPickersUtilsProvider utils={DateFnsUtils}>
-                    <DatePicker
-                      disableToolbar
-                      disablePast
-                      variant="static"
-                      format="MM/dd/yyyy"
-                      margin="normal"
-                      id="date-picker-inline"
-                      label="Date picker inline"
-                      value={startDate}
-                      onChange={(date: Date) => setStartDate(date)}
-                    />
-                </MuiPickersUtilsProvider>
-                <div>
-                  <Typography variant="h6">
-                    {format(startDate, "do, MMMM EEEE yyyy")}
-                  </Typography>
-                  {displayTimeSlotsOfSelectedDate()}
+            {(!bookedInterview) ? 
+              <Grid item xs={8} className={classes.hasLeftBorder}>
+                <Typography variant="h6">
+                  Select a Date & Time
+                </Typography>
+                <Typography variant="subtitle1">
+                  Pick an available time slot
+                </Typography>
+                <br/>
+                <div className={classes.dateTimeSelectArea}>
+                  <MuiPickersUtilsProvider utils={DateFnsUtils}>
+                      <DatePicker
+                        disableToolbar
+                        disablePast
+                        variant="static"
+                        format="MM/dd/yyyy"
+                        margin="normal"
+                        id="date-picker-inline"
+                        label="Date picker inline"
+                        value={startDate}
+                        onChange={(date: Date) => setStartDate(date)}
+                      />
+                  </MuiPickersUtilsProvider>
+                  <div>
+                    <Typography variant="h6">
+                      {format(startDate, "do, MMMM EEEE yyyy")}
+                    </Typography>
+                    {displayTimeSlotsOfSelectedDate()}
+                  </div>
                 </div>
-              </div>
-            </Grid>
+              </Grid>
+            :
+              <Grid item xs={8} className={classes.hasLeftBorder}>
+                <Typography variant="h6">
+                  You have already booked an interview for this position.
+                </Typography>
+                <Typography variant="subtitle1">
+                  Here is your interview time
+                </Typography>
+                <br/>
+                <Typography variant="body1">
+                  <b>Booked date:</b> {format(new Date(bookedInterview.start), "do, MMMM EEEE yyyy")}
+                </Typography>
+                <Typography variant="body1">
+                  <b>Start time:</b> {format(new Date(bookedInterview.start), "h:mm a")}
+                </Typography>
+                <Typography variant="body1">
+                  <b>End time:</b> {format(new Date(bookedInterview.end), "h:mm a")}
+                </Typography>
+              </Grid>
+            }
           </Grid>
         </BoxLayout>
     </div>
