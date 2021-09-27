@@ -29,9 +29,6 @@ import {
 
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
 //       New interview slots are created everytime we "Save"
-//       Need to add locale
-//       When available time is selected on the calendar, the "events" are not merged,
-//        which results in error in the timeslot generator (ask Trung for more details)
 
 const locales = {
   'en-US': enUS
@@ -150,7 +147,7 @@ const RecruiterInterviewScheduler = () => {
           endHour={workHours[1]}
         />
 
-        <Grid container spacing={3} className={classes.grid} justify="flex-end">
+        <Grid container spacing={3} justify="flex-end">
           <Grid item xs={4}>
             <Typography variant="h5">
               Work Hours
@@ -198,7 +195,7 @@ const RecruiterInterviewScheduler = () => {
           </Grid>
         </Grid>
 
-        <Grid container spacing={3} className={classes.grid} justify="flex-end">
+        <Grid container spacing={3} justify="flex-end">
           
           <Grid item xs={4}>
             <Typography variant="h5">
@@ -296,9 +293,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   cueText: {
     marginBottom: "20px",
-  },
-  grid: {
-    // marginTop: theme.spacing(LAYOUT_PADDING),
   },
   schedulerFooter: {
     display: "flex",
