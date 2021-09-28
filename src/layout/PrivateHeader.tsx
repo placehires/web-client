@@ -84,7 +84,7 @@ const PrivateHeader: React.FC = () => {
     skip: !user,
     onSubscriptionData: ({ subscriptionData }) => {
       addNotification(subscriptionData.data.notificationAdded);
-      forceUpdate(); // needed because of bug when updating apollo cache
+      forceUpdate(); // Needed because of bug when updating apollo cache
     }
   });
 

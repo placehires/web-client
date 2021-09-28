@@ -46,6 +46,7 @@ import { useCustomLazyQuery } from "../../hooks/apolloHooks";
 import JobDetails from "./JobDetails";
 
 const steps = ["Basic Information", "Job Details", "Preview"];
+const minDaysTillFilterDeadline = process.env.GATSBY_ACTIVE_ENV === "production" ? 14 : 2;
 
 const emptyJobDetails = {
   description: "",
@@ -61,7 +62,7 @@ const emptyForm = {
   languageLevel: null as LanguageProficiencyType,
   salary: [10, 30],
   yearsOfExperience: [0, 10],
-  filterDeadline: addDays(new Date(), 14),
+  filterDeadline: addDays(new Date(), minDaysTillFilterDeadline),
   maxFilteredApplicants: 5,
   ...emptyJobDetails
 };
@@ -172,7 +173,7 @@ const CreateJobForm = () => {
             <FormikDatePicker
               name="filterDeadline"
               required
-              minDate={addDays(new Date(), 14)}
+              minDate={addDays(new Date(), minDaysTillFilterDeadline)}
               fullWidth
             />
           </Grid>
