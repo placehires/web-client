@@ -83,7 +83,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
 
   const primaryButtonMap: Record<string, Partial<ButtonProps>> = {
     [ApplicationStatus.CREATED]: {
-      children: "Show Interest",
+      children: "I'm Interested",
       onClick: () => {
         showInterestInJob().then(() =>
           alertSuccess(
