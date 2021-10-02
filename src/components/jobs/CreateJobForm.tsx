@@ -46,7 +46,13 @@ import { useCustomLazyQuery } from "../../hooks/apolloHooks";
 import JobDetails from "./JobDetails";
 
 const steps = ["Basic Information", "Job Details", "Preview"];
-const minDaysTillFilterDeadline = process.env.GATSBY_ACTIVE_ENV === "production" ? 14 : 2;
+const minDaysTillFilterDeadline = process.env.GATSBY_ACTIVE_ENV === "production" ? 14 : 4;
+const salaryMin = 10;
+const salaryMax = 30;
+const yoeMin = 0;
+const yoeMax = 10;
+const minMaxAppliedApplicants = 15;
+const minMaxFilteredApplicants = 5;
 
 const emptyJobDetails = {
   description: "",
@@ -60,10 +66,11 @@ const emptyForm = {
   location: "",
   language: "",
   languageLevel: null as LanguageProficiencyType,
-  salary: [10, 30],
-  yearsOfExperience: [0, 10],
+  salary: [salaryMin, salaryMax],
+  yearsOfExperience: [yoeMin, yoeMax],
   filterDeadline: addDays(new Date(), minDaysTillFilterDeadline),
-  maxFilteredApplicants: 5,
+  maxAppliedApplicants: minMaxAppliedApplicants,
+  maxFilteredApplicants: minMaxFilteredApplicants,
   ...emptyJobDetails
 };
 
@@ -170,11 +177,14 @@ const CreateJobForm = () => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormikDatePicker
-              name="filterDeadline"
+            <FormikTextField
+              name="maxAppliedApplicants"
               required
-              minDate={addDays(new Date(), minDaysTillFilterDeadline)}
               fullWidth
+              type="number"
+              inputProps={{
+                min: minMaxAppliedApplicants
+              }}
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -184,8 +194,16 @@ const CreateJobForm = () => {
               fullWidth
               type="number"
               inputProps={{
-                min: 5
+                min: minMaxFilteredApplicants
               }}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <FormikDatePicker
+              name="filterDeadline"
+              required
+              minDate={addDays(new Date(), minDaysTillFilterDeadline)}
+              fullWidth
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -193,8 +211,8 @@ const CreateJobForm = () => {
               aria-labelledby="Years of Experience"
               valueLabelDisplay="auto"
               step={1}
-              min={0}
-              max={10}
+              min={yoeMin}
+              max={yoeMax}
               name="yearsOfExperience"
               marks={yearsOfExpSliderMarks}
             />
@@ -204,8 +222,8 @@ const CreateJobForm = () => {
               aria-labelledby="Hourly salary"
               valueLabelDisplay="auto"
               step={1}
-              min={10}
-              max={30}
+              min={salaryMin}
+              max={salaryMax}
               name="salary"
               label="Salary (hourly)"
               marks={salarySliderMarks}
