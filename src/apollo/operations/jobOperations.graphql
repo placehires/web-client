@@ -12,6 +12,17 @@ query JobWithCompany($id: ID!) {
   }
 }
 
+query JobWithInterview($id: ID!) {
+  job(id: $id) {
+    ...JobFields
+    interviewDetails {
+      location
+      minimumNotice
+      description
+    }
+  }
+}
+
 query RecruiterJobs {
   recruiterJobs {
     ...JobFields
@@ -27,5 +38,15 @@ query MatchedJobs {
 mutation CreateJob($jobFields: JobFieldsInput!) {
   createJob(jobFields: $jobFields) {
     ...JobFields
+  }
+}
+
+mutation UpdateInterviewDetails($id: ID!, $interviewDetailsFields: InterviewDetailsFieldsInput!) {
+  updateInterviewDetails(id: $id, interviewDetailsFields: $interviewDetailsFields) {
+    interviewDetails {
+      location
+      minimumNotice
+      description
+    }
   }
 }

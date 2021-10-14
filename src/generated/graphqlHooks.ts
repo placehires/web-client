@@ -941,6 +941,167 @@ export function useIndustriesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions
 export type IndustriesQueryHookResult = ReturnType<typeof useIndustriesQuery>;
 export type IndustriesLazyQueryHookResult = ReturnType<typeof useIndustriesLazyQuery>;
 export type IndustriesQueryResult = Apollo.QueryResult<Types.IndustriesQuery, Types.IndustriesQueryVariables>;
+
+/**
+ * __useInterviewQuery__
+ *
+ * To run a query within a React component, call `useInterviewQuery` and pass it any options that fit your needs.
+ * When your component renders, `useInterviewQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useInterviewQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useInterviewQuery(baseOptions: Apollo.QueryHookOptions<Types.InterviewQuery, Types.InterviewQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.InterviewQuery, Types.InterviewQueryVariables>(Operations.InterviewDocument, options);
+      }
+export function useInterviewLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.InterviewQuery, Types.InterviewQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.InterviewQuery, Types.InterviewQueryVariables>(Operations.InterviewDocument, options);
+        }
+export type InterviewQueryHookResult = ReturnType<typeof useInterviewQuery>;
+export type InterviewLazyQueryHookResult = ReturnType<typeof useInterviewLazyQuery>;
+export type InterviewQueryResult = Apollo.QueryResult<Types.InterviewQuery, Types.InterviewQueryVariables>;
+
+/**
+ * __useInterviewsForApplicantQuery__
+ *
+ * To run a query within a React component, call `useInterviewsForApplicantQuery` and pass it any options that fit your needs.
+ * When your component renders, `useInterviewsForApplicantQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useInterviewsForApplicantQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useInterviewsForApplicantQuery(baseOptions?: Apollo.QueryHookOptions<Types.InterviewsForApplicantQuery, Types.InterviewsForApplicantQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.InterviewsForApplicantQuery, Types.InterviewsForApplicantQueryVariables>(Operations.InterviewsForApplicantDocument, options);
+      }
+export function useInterviewsForApplicantLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.InterviewsForApplicantQuery, Types.InterviewsForApplicantQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.InterviewsForApplicantQuery, Types.InterviewsForApplicantQueryVariables>(Operations.InterviewsForApplicantDocument, options);
+        }
+export type InterviewsForApplicantQueryHookResult = ReturnType<typeof useInterviewsForApplicantQuery>;
+export type InterviewsForApplicantLazyQueryHookResult = ReturnType<typeof useInterviewsForApplicantLazyQuery>;
+export type InterviewsForApplicantQueryResult = Apollo.QueryResult<Types.InterviewsForApplicantQuery, Types.InterviewsForApplicantQueryVariables>;
+
+/**
+ * __useInterviewsForJobQuery__
+ *
+ * To run a query within a React component, call `useInterviewsForJobQuery` and pass it any options that fit your needs.
+ * When your component renders, `useInterviewsForJobQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useInterviewsForJobQuery({
+ *   variables: {
+ *      jobId: // value for 'jobId'
+ *   },
+ * });
+ */
+export function useInterviewsForJobQuery(baseOptions: Apollo.QueryHookOptions<Types.InterviewsForJobQuery, Types.InterviewsForJobQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.InterviewsForJobQuery, Types.InterviewsForJobQueryVariables>(Operations.InterviewsForJobDocument, options);
+      }
+export function useInterviewsForJobLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.InterviewsForJobQuery, Types.InterviewsForJobQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.InterviewsForJobQuery, Types.InterviewsForJobQueryVariables>(Operations.InterviewsForJobDocument, options);
+        }
+export type InterviewsForJobQueryHookResult = ReturnType<typeof useInterviewsForJobQuery>;
+export type InterviewsForJobLazyQueryHookResult = ReturnType<typeof useInterviewsForJobLazyQuery>;
+export type InterviewsForJobQueryResult = Apollo.QueryResult<Types.InterviewsForJobQuery, Types.InterviewsForJobQueryVariables>;
+export type CreateInterviewMutationFn = Apollo.MutationFunction<Types.CreateInterviewMutation, Types.CreateInterviewMutationVariables>;
+
+/**
+ * __useCreateInterviewMutation__
+ *
+ * To run a mutation, you first call `useCreateInterviewMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateInterviewMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createInterviewMutation, { data, loading, error }] = useCreateInterviewMutation({
+ *   variables: {
+ *      interviewFields: // value for 'interviewFields'
+ *   },
+ * });
+ */
+export function useCreateInterviewMutation(baseOptions?: Apollo.MutationHookOptions<Types.CreateInterviewMutation, Types.CreateInterviewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.CreateInterviewMutation, Types.CreateInterviewMutationVariables>(Operations.CreateInterviewDocument, options);
+      }
+export type CreateInterviewMutationHookResult = ReturnType<typeof useCreateInterviewMutation>;
+export type CreateInterviewMutationResult = Apollo.MutationResult<Types.CreateInterviewMutation>;
+export type CreateInterviewMutationOptions = Apollo.BaseMutationOptions<Types.CreateInterviewMutation, Types.CreateInterviewMutationVariables>;
+export type SelectInterviewMutationFn = Apollo.MutationFunction<Types.SelectInterviewMutation, Types.SelectInterviewMutationVariables>;
+
+/**
+ * __useSelectInterviewMutation__
+ *
+ * To run a mutation, you first call `useSelectInterviewMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSelectInterviewMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [selectInterviewMutation, { data, loading, error }] = useSelectInterviewMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useSelectInterviewMutation(baseOptions?: Apollo.MutationHookOptions<Types.SelectInterviewMutation, Types.SelectInterviewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.SelectInterviewMutation, Types.SelectInterviewMutationVariables>(Operations.SelectInterviewDocument, options);
+      }
+export type SelectInterviewMutationHookResult = ReturnType<typeof useSelectInterviewMutation>;
+export type SelectInterviewMutationResult = Apollo.MutationResult<Types.SelectInterviewMutation>;
+export type SelectInterviewMutationOptions = Apollo.BaseMutationOptions<Types.SelectInterviewMutation, Types.SelectInterviewMutationVariables>;
+export type DeleteInterviewMutationFn = Apollo.MutationFunction<Types.DeleteInterviewMutation, Types.DeleteInterviewMutationVariables>;
+
+/**
+ * __useDeleteInterviewMutation__
+ *
+ * To run a mutation, you first call `useDeleteInterviewMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteInterviewMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteInterviewMutation, { data, loading, error }] = useDeleteInterviewMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useDeleteInterviewMutation(baseOptions?: Apollo.MutationHookOptions<Types.DeleteInterviewMutation, Types.DeleteInterviewMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.DeleteInterviewMutation, Types.DeleteInterviewMutationVariables>(Operations.DeleteInterviewDocument, options);
+      }
+export type DeleteInterviewMutationHookResult = ReturnType<typeof useDeleteInterviewMutation>;
+export type DeleteInterviewMutationResult = Apollo.MutationResult<Types.DeleteInterviewMutation>;
+export type DeleteInterviewMutationOptions = Apollo.BaseMutationOptions<Types.DeleteInterviewMutation, Types.DeleteInterviewMutationVariables>;
 export type CreateIssueMutationFn = Apollo.MutationFunction<Types.CreateIssueMutation, Types.CreateIssueMutationVariables>;
 
 /**
@@ -1025,6 +1186,34 @@ export type JobWithCompanyLazyQueryHookResult = ReturnType<typeof useJobWithComp
 export type JobWithCompanyQueryResult = Apollo.QueryResult<Types.JobWithCompanyQuery, Types.JobWithCompanyQueryVariables>;
 
 /**
+ * __useJobWithInterviewQuery__
+ *
+ * To run a query within a React component, call `useJobWithInterviewQuery` and pass it any options that fit your needs.
+ * When your component renders, `useJobWithInterviewQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useJobWithInterviewQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useJobWithInterviewQuery(baseOptions: Apollo.QueryHookOptions<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>(Operations.JobWithInterviewDocument, options);
+      }
+export function useJobWithInterviewLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>(Operations.JobWithInterviewDocument, options);
+        }
+export type JobWithInterviewQueryHookResult = ReturnType<typeof useJobWithInterviewQuery>;
+export type JobWithInterviewLazyQueryHookResult = ReturnType<typeof useJobWithInterviewLazyQuery>;
+export type JobWithInterviewQueryResult = Apollo.QueryResult<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>;
+
+/**
  * __useRecruiterJobsQuery__
  *
  * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
@@ -1103,6 +1292,33 @@ export function useCreateJobMutation(baseOptions?: Apollo.MutationHookOptions<Ty
 export type CreateJobMutationHookResult = ReturnType<typeof useCreateJobMutation>;
 export type CreateJobMutationResult = Apollo.MutationResult<Types.CreateJobMutation>;
 export type CreateJobMutationOptions = Apollo.BaseMutationOptions<Types.CreateJobMutation, Types.CreateJobMutationVariables>;
+export type UpdateInterviewDetailsMutationFn = Apollo.MutationFunction<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>;
+
+/**
+ * __useUpdateInterviewDetailsMutation__
+ *
+ * To run a mutation, you first call `useUpdateInterviewDetailsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateInterviewDetailsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateInterviewDetailsMutation, { data, loading, error }] = useUpdateInterviewDetailsMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      interviewDetailsFields: // value for 'interviewDetailsFields'
+ *   },
+ * });
+ */
+export function useUpdateInterviewDetailsMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>(Operations.UpdateInterviewDetailsDocument, options);
+      }
+export type UpdateInterviewDetailsMutationHookResult = ReturnType<typeof useUpdateInterviewDetailsMutation>;
+export type UpdateInterviewDetailsMutationResult = Apollo.MutationResult<Types.UpdateInterviewDetailsMutation>;
+export type UpdateInterviewDetailsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>;
 
 /**
  * __useJobTemplateByPositionQuery__

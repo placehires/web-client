@@ -6,6 +6,14 @@ type Admin {
   lastName: String!
 }
 
+"""Sign up fields to create an admin user"""
+input AdminSignUpInput {
+  firstName: String!
+  lastName: String!
+  email: EmailAddress!
+  password: String!
+}
+
 """Questionnaire answer for some question"""
 type Answer {
   questionId: ObjectID!
@@ -63,10 +71,20 @@ input ApplicantRecruiterIntroInput {
   backgroundFile: Upload
 }
 
+"""Sign up fields to create applicant or recruiter user"""
+input ApplicantRecruiterSignUpInput {
+  firstName: String!
+  lastName: String!
+  email: EmailAddress!
+  password: String!
+  industry: ObjectID!
+}
+
 """A job application sent on the platform"""
 type Application {
   _id: ObjectID!
   status: ApplicationStatus
+  matchDetails: MatchDetails
   applicantId: ID
   jobId: ObjectID
   applicant: Applicant
@@ -77,6 +95,7 @@ type Application {
 enum ApplicationStatus {
   CREATED
   INTERESTED
+  CONSIDERED_MATCH
   MATCHED
   UNDER_REVIEW
   SELECTED_FOR_INTERVIEW
@@ -231,6 +250,34 @@ type Industry {
 """Integer Range scalar"""
 scalar IntRange
 
+"""Interview"""
+type Interview {
+  _id: ObjectID!
+  jobId: ObjectID!
+  applicantId: String
+  start: DateTime
+  end: DateTime
+}
+
+"""Interview details"""
+type InterviewDetails {
+  location: String
+  minimumNotice: Int
+  description: String
+}
+
+input InterviewDetailsFieldsInput {
+  location: String
+  minimumNotice: Int
+  description: String
+}
+
+input InterviewFieldsInput {
+  start: DateTime
+  end: DateTime
+  jobId: ObjectID!
+}
+
 """Issues reported by users"""
 type Issue {
   _id: ObjectID!
@@ -253,12 +300,14 @@ type Job {
   salary: IntRange
   yearsOfExperience: IntRange
   filterDeadline: DateTime!
+  maxAppliedApplicants: NonNegativeInt
   maxFilteredApplicants: NonNegativeInt!
-  jobStatus: JobStatus
+  status: JobStatus
   _id: ObjectID!
   recruiterId: ID!
   companyId: ObjectID!
   company: Company
+  interviewDetails: InterviewDetails
   position: Position
 }
 
@@ -274,8 +323,9 @@ input JobFieldsInput {
   salary: IntRange
   yearsOfExperience: IntRange
   filterDeadline: DateTime!
+  maxAppliedApplicants: NonNegativeInt
   maxFilteredApplicants: NonNegativeInt!
-  jobStatus: JobStatus
+  status: JobStatus
 }
 
 """Applicant job preferences"""
@@ -329,12 +379,18 @@ enum LanguageProficiencyType {
   PROFICIENT
 }
 
+"""Match details of current application"""
+type MatchDetails {
+  questionnaireMatchScore: Float!
+  numSkillsMatched: NonNegativeInt!
+}
+
 type Mutation {
   """Sign up an Admin user. Only another admin can do this."""
-  signUpAdmin(userInput: UserSignUpInput!): Admin
+  signUpAdmin(userInput: AdminSignUpInput!): Admin
 
   """Sign up an Applicant user"""
-  signUpApplicant(signUpInput: UserSignUpInput!): Applicant
+  signUpApplicant(signUpInput: ApplicantRecruiterSignUpInput!): Applicant
 
   """
   Create applicant profile for existing firebase user (used with third party sign up)
@@ -384,6 +440,11 @@ type Mutation {
   """Update application status accordingly"""
   updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application
 
+  """
+  Update application status to MATCHED and ask applicants to confirm interest
+  """
+  filterApplications(ids: [ID!]!): [Application]!
+
   """Create a new certification"""
   createCertification(name: String!): Certification
 
@@ -407,6 +468,15 @@ type Mutation {
   """Delete a an industry by id"""
   deleteIndustry(id: ID!): Industry
 
+  """Create a new interview slot"""
+  createInterview(interviewFields: InterviewFieldsInput!): Interview
+
+  """Assign an applicantId to an interview"""
+  selectInterview(id: ID!): Interview
+
+  """Delete an interview slot"""
+  deleteInterview(id: ID!): Interview
+
   """Create (report) a new issue"""
   createIssue(message: String!): Issue!
 
@@ -421,6 +491,9 @@ type Mutation {
 
   """Update the details of a specific job posting"""
   updateJob(id: ID!, jobFields: JobFieldsInput!): Job
+
+  """Update the details of a specific job posting's interview"""
+  updateInterviewDetails(id: ID!, interviewDetailsFields: InterviewDetailsFieldsInput!): Job
 
   """Create a new job template"""
   createJobTemplate(jobTemplateFields: JobTemplateFieldsInput!): JobTemplate
@@ -495,7 +568,7 @@ type Mutation {
   deleteQuestionnaireVariable(id: ID): QuestionnaireVariable
 
   """Sign up a Recruiter user"""
-  signUpRecruiter(userInput: UserSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
+  signUpRecruiter(userInput: ApplicantRecruiterSignUpInput!, companyInput: CompanySignUpInput!): Recruiter
 
   """Update the profile details of a specific recruiter user"""
   updateRecruiter(applicantRecruiterIntroInput: ApplicantRecruiterIntroInput!): Recruiter
@@ -525,7 +598,7 @@ type Notification {
   redirectLink: String
   createdAt: DateTime
   read: Boolean
-  avatarUrl: URL
+  avatarURL: URL
   avatarVariant: String
 }
 
@@ -570,11 +643,6 @@ type Query {
   """Get a specific applicant user of the platform"""
   applicant(id: ID!): Applicant
 
-  """
-  Get seeking applicants who pass "must have" requirements for a job (for admins)
-  """
-  qualifiedJobApplicants(jobId: ID!): [Applicant!]
-
   """Get a specific job application"""
   application(id: ID!): Application
 
@@ -598,6 +666,19 @@ type Query {
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
+
+  """
+  Get applications of applicants with INTERESTED status. Used to show applicants that need filtering
+  """
+  jobInterestedApplications(jobId: ID!): [Application!]
+
+  """
+  Get applications of applicants with CONSIDERED_MATCH status - applicants we're considering to send to recruiter
+  """
+  jobConsideredMatchApplications(jobId: ID!): [Application!]
+
+  """Count number of applications filtered for the job"""
+  countJobMatchedApplications(jobId: ID!): Int!
 
   """Get all certifications"""
   certifications(sortNameBy: SortOrder): [Certification!]
@@ -625,6 +706,15 @@ type Query {
 
   """Get all industries"""
   industries(active: Boolean): [Industry!]
+
+  """Get a specific interview"""
+  interview(id: ID!): Interview
+
+  """Get all interviews for an applicant"""
+  interviewsForApplicant: [Interview!]
+
+  """Get all interviews for a job"""
+  interviewsForJob(jobId: ObjectID!): [Interview!]
 
   """Get reported issues (paginated)"""
   issues(itemsPerPage: PositiveInt!, page: PositiveInt!, resolved: Boolean): [Issue!]
@@ -875,15 +965,6 @@ scalar URL
 
 """The `Upload` scalar type represents a file upload."""
 scalar Upload
-
-"""Sign up fields to create a User"""
-input UserSignUpInput {
-  firstName: String!
-  lastName: String!
-  industry: ObjectID!
-  email: EmailAddress!
-  password: String!
-}
 
 """Variable result type"""
 enum VariableResult {

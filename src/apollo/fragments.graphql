@@ -136,6 +136,15 @@ fragment JobFields on Job {
   }
 }
 
+fragment JobFieldsWithInterview on Job {
+  ...JobFields
+  interviewDetails {
+      location
+      minimumNotice
+      description
+  }
+}
+
 fragment FeedbackFields on Feedback {
   _id
   sender
@@ -176,4 +185,16 @@ fragment JobTemplateFields on JobTemplate {
   description
   certifications
   skills
+}
+
+fragment InterviewBaseFields on Interview {
+    _id
+    jobId
+    start
+    end
+}
+
+fragment InterviewFields on Interview {
+    ...InterviewBaseFields
+    applicantId
 }
