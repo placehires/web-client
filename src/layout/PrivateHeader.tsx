@@ -20,6 +20,7 @@ import {
   AccountBox,
   ExitToApp,
   Home,
+  Note,
   Notifications,
   NotificationsPaused,
   Work
@@ -30,7 +31,7 @@ import React, { useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
-import { RECRUITER_ROLE } from "../constants/general";
+import { APPLICANT_ROLE } from "../constants/general";
 import {
   useLastFeedbackQuery,
   useNotificationsQuery,
@@ -38,8 +39,8 @@ import {
   useSubscribeNotificationsSubscription
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
-import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import useForceUpdate from "../hooks/useForceUpdate";
+import { useUser } from "../hooks/authHooks";
+import useForceRerender from "../hooks/useForceRerender";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
@@ -56,27 +57,30 @@ const computeBadgeCount = (data: NotificationsQuery) => {
 
 type MenuOptions = "profile" | "notifications";
 
-const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
+const PrivateHeader: React.FC = () => {
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const [openIssue, setOpenIssue] = useState(false);
   const [openFeedback, setOpenFeedback] = useState(false);
+  const user = useUser();
 
   const { data, loading } = useNotificationsQuery({
-    variables: { receiver: user.uid }
+    variables: { receiver: user?.uid },
+    skip: !user
   });
 
   const { data: lastFeedbackData } = useLastFeedbackQuery();
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
-  const forceUpdate = useForceUpdate();
+  const forceUpdate = useForceRerender();
   const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
   const classes = useStyles();
 
   useSubscribeNotificationsSubscription({
-    variables: { receiver: user.uid },
+    variables: { receiver: user?.uid },
+    skip: !user,
     onSubscriptionData: ({ subscriptionData }) => {
       addNotification(subscriptionData.data.notificationAdded);
       forceUpdate(); // needed because of bug when updating apollo cache
@@ -148,95 +152,99 @@ const PrivateHeader: React.FC<AuthInjectedProps> = ({ user }) => {
     <AppBar position="static" color="primary">
       <Toolbar disableGutters>
         <Container maxWidth="lg">
-          <Grid container justify="space-between" alignItems="center">
+          <Grid container justifyContent="space-between" alignItems="center">
             <Grid item>
               <SiteTitle signedIn={true} />
             </Grid>
-            <Grid item>
-              <HeaderItem onClick="/app/dashboard" text="Home">
-                <Home />
-              </HeaderItem>
-              <HeaderItem
-                onClick={user.role == RECRUITER_ROLE ? "/app/jobs" : "/app/applications"}
-                text={user.role == RECRUITER_ROLE ? "Jobs" : "Applications"}
-              >
-                <Work />
-              </HeaderItem>
-              <HeaderItem
-                onClick={(e) => handleOpenOptions(e, "notifications")}
-                text="Notifications"
-              >
-                <Badge
-                  badgeContent={notificationBadgeCount}
-                  color="secondary"
-                  className={classes.badge}
+            {user && (
+              <Grid item>
+                <HeaderItem onClick="/app/dashboard" text="Home">
+                  <Home />
+                </HeaderItem>
+                {user.role === APPLICANT_ROLE && (
+                  <HeaderItem onClick="/app/applications" text="Applications">
+                    <Note />
+                  </HeaderItem>
+                )}
+                <HeaderItem onClick="/app/jobs" text="Jobs">
+                  <Work />
+                </HeaderItem>
+                <HeaderItem
+                  onClick={(e) => handleOpenOptions(e, "notifications")}
+                  text="Notifications"
                 >
-                  <Notifications />
-                </Badge>
-              </HeaderItem>
-              <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
-                <Avatar src={user.photoURL} className={classes.avatar} />
-              </IconButton>
-              <Menu
-                id="menu-profile"
-                getContentAnchorEl={null}
-                anchorEl={anchorEl}
-                style={{ top: 45 }}
-                PaperProps={{ style: { width: 300 } }}
-                open={Boolean(anchorEl)}
-                onClose={handleAnchorClose}
-              >
-                {openMenu == "profile"
-                  ? [
-                      <MenuItem key="profile" onClick={handleProfileClick}>
-                        <ListItemIcon>
-                          <AccountBox />
-                        </ListItemIcon>
-                        {user.displayName}
-                      </MenuItem>,
-                      <MenuItem key="logout" onClick={() => logout()}>
-                        <ListItemIcon>
-                          <ExitToApp />
-                        </ListItemIcon>
-                        Log Out
-                      </MenuItem>,
-                      <Tooltip
-                        key="errorToolTip"
-                        title={"You can only submit feedback once every 4 months"}
-                      >
-                        <span>
-                          <MenuItem
-                            key="feedback"
-                            disabled={cantSubmitFeedback}
-                            onClick={() => {
-                              handleAnchorClose();
-                              setOpenFeedback(true);
-                            }}
-                          >
-                            Give us feedback
-                          </MenuItem>
-                        </span>
-                      </Tooltip>,
+                  <Badge
+                    badgeContent={notificationBadgeCount}
+                    color="secondary"
+                    className={classes.badge}
+                  >
+                    <Notifications />
+                  </Badge>
+                </HeaderItem>
+                <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
+                  <Avatar src={user.photoURL} className={classes.avatar} />
+                </IconButton>
+                <Menu
+                  id="menu-profile"
+                  getContentAnchorEl={null}
+                  anchorEl={anchorEl}
+                  style={{ top: 45 }}
+                  PaperProps={{ style: { width: 300 } }}
+                  open={Boolean(anchorEl)}
+                  onClose={handleAnchorClose}
+                >
+                  {openMenu == "profile"
+                    ? [
+                        <MenuItem key="profile" onClick={handleProfileClick}>
+                          <ListItemIcon>
+                            <AccountBox />
+                          </ListItemIcon>
+                          {user.displayName}
+                        </MenuItem>,
+                        <MenuItem key="logout" onClick={() => logout()}>
+                          <ListItemIcon>
+                            <ExitToApp />
+                          </ListItemIcon>
+                          Log Out
+                        </MenuItem>,
+                        <Tooltip
+                          key="errorToolTip"
+                          title={"You can only submit feedback once every 4 months"}
+                        >
+                          <span>
+                            <MenuItem
+                              key="feedback"
+                              disabled={cantSubmitFeedback}
+                              onClick={() => {
+                                handleAnchorClose();
+                                setOpenFeedback(true);
+                              }}
+                            >
+                              Give us feedback
+                            </MenuItem>
+                          </span>
+                        </Tooltip>,
 
-                      <MenuItem
-                        key="issues"
-                        onClick={() => {
-                          handleAnchorClose();
-                          setOpenIssue(true);
-                        }}
-                      >
-                        Report an issue
-                      </MenuItem>
-                    ]
-                  : renderNotifications()}
-              </Menu>
-              <GiveFeedbackModal
-                key="feedbackModal"
-                open={openFeedback}
-                setOpen={setOpenFeedback}
-              />
-              <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
-            </Grid>
+                        <MenuItem
+                          key="issues"
+                          onClick={() => {
+                            handleAnchorClose();
+                            setOpenIssue(true);
+                          }}
+                        >
+                          Report an issue
+                        </MenuItem>
+                      ]
+                    : renderNotifications()}
+                </Menu>
+                <GiveFeedbackModal
+                  key="feedbackModal"
+                  open={openFeedback}
+                  setOpen={setOpenFeedback}
+                />
+                <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
+              </Grid>
+            )}
           </Grid>
         </Container>
       </Toolbar>
@@ -307,4 +315,4 @@ const useStyles = makeStyles(() => ({
   }
 }));
 
-export default withAuthentication(PrivateHeader);
+export default PrivateHeader;

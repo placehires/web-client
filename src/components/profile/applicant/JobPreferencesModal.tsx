@@ -27,7 +27,7 @@ const JobPreferencesModal: React.FC<JobPreferencesModalProps> = ({
   loadingPositions
 }) => {
   const [updateJobPreferences] = useUpdateApplicantJobPreferencesMutation();
-  const { positionsIds, ...defaultForm } = defaultJobPreferences;
+  const { positionsIds, ...defaultForm } = defaultJobPreferences || {};
 
   return (
     <FormikDialog

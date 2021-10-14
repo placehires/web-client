@@ -53,6 +53,7 @@ export const sortByStartEndDates = <
     endKey: EndKey;
   }
 ) => {
+  if (!items) return [];
   const { startKey, endKey } = keys || {
     startKey: "startDate" as StartKey,
     endKey: "endDate" as EndKey

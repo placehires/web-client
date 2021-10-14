@@ -1,15 +1,20 @@
-import { Button, Container, Paper, Typography } from "@material-ui/core";
+import { Button, Paper, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import { ExpandLess, ExpandMore } from "@material-ui/icons";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
-export type BoxLayoutProps = {
-  children: React.ReactNode;
+type StyleProps = {
   /** True to remove padding */
   withoutPadding?: boolean;
+  /** True to remove margin */
+  withoutMargin?: boolean;
   /** Min height in theme spacing values */
   minHeight?: number;
+};
+
+export type BoxLayoutProps = StyleProps & {
+  children: React.ReactNode;
   /** ClassName to be applied to Paper element inside the box */
   className?: string;
   expandableArea?: React.ReactNode;
@@ -19,38 +24,32 @@ export type BoxLayoutProps = {
 const BoxLayout: React.FC<BoxLayoutProps> = ({
   children,
   withoutPadding,
+  withoutMargin,
   minHeight,
   className,
   expandableArea
 }) => {
-  const classes = useStyles({ withoutPadding, minHeight });
+  const classes = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Container className={classes.container} maxWidth="md">
-      <Paper className={`${classes.paper} ${className}`} variant="outlined">
-        {children}
-        {expanded && expandableArea}
-        {expandableArea && (
-          <div className={classes.moreWrapper}>
-            <Button
-              className={classes.moreButton}
-              onClick={() => setExpanded(!expanded)}
-              endIcon={<ExpandIcon fontSize="large" color="inherit" />}
-            >
-              <Typography color="inherit">{expanded ? "Show less" : "Show more"}</Typography>
-            </Button>
-          </div>
-        )}
-      </Paper>
-    </Container>
+    <Paper className={`${classes.paper} ${className}`} variant="outlined">
+      {children}
+      {expanded && expandableArea}
+      {expandableArea && (
+        <div className={classes.moreWrapper}>
+          <Button
+            className={classes.moreButton}
+            onClick={() => setExpanded(!expanded)}
+            endIcon={<ExpandIcon fontSize="large" color="inherit" />}
+          >
+            <Typography color="inherit">{expanded ? "Show less" : "Show more"}</Typography>
+          </Button>
+        </div>
+      )}
+    </Paper>
   );
-};
-
-type StyleProps = {
-  withoutPadding?: boolean;
-  minHeight: number;
 };
 
 const borderRadius = 10;
@@ -58,14 +57,8 @@ const padding = 3;
 const paddingXs = 2;
 
 const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
-  container: {
-    position: "relative",
-    marginBottom: theme.spacing(2),
-    [theme.breakpoints.down("sm")]: {
-      padding: 0
-    }
-  },
   paper: (props) => ({
+    marginBottom: theme.spacing(props.withoutMargin ? 0 : 2),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
     borderRadius: borderRadius,

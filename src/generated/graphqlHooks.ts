@@ -723,6 +723,33 @@ export function useAutocompleteCompaniesLazyQuery(baseOptions?: Apollo.LazyQuery
 export type AutocompleteCompaniesQueryHookResult = ReturnType<typeof useAutocompleteCompaniesQuery>;
 export type AutocompleteCompaniesLazyQueryHookResult = ReturnType<typeof useAutocompleteCompaniesLazyQuery>;
 export type AutocompleteCompaniesQueryResult = Apollo.QueryResult<Types.AutocompleteCompaniesQuery, Types.AutocompleteCompaniesQueryVariables>;
+
+/**
+ * __useCurrentRecruiterCompanyQuery__
+ *
+ * To run a query within a React component, call `useCurrentRecruiterCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCurrentRecruiterCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCurrentRecruiterCompanyQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useCurrentRecruiterCompanyQuery(baseOptions?: Apollo.QueryHookOptions<Types.CurrentRecruiterCompanyQuery, Types.CurrentRecruiterCompanyQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.CurrentRecruiterCompanyQuery, Types.CurrentRecruiterCompanyQueryVariables>(Operations.CurrentRecruiterCompanyDocument, options);
+      }
+export function useCurrentRecruiterCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.CurrentRecruiterCompanyQuery, Types.CurrentRecruiterCompanyQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.CurrentRecruiterCompanyQuery, Types.CurrentRecruiterCompanyQueryVariables>(Operations.CurrentRecruiterCompanyDocument, options);
+        }
+export type CurrentRecruiterCompanyQueryHookResult = ReturnType<typeof useCurrentRecruiterCompanyQuery>;
+export type CurrentRecruiterCompanyLazyQueryHookResult = ReturnType<typeof useCurrentRecruiterCompanyLazyQuery>;
+export type CurrentRecruiterCompanyQueryResult = Apollo.QueryResult<Types.CurrentRecruiterCompanyQuery, Types.CurrentRecruiterCompanyQueryVariables>;
 export type UpdateCompanyMutationFn = Apollo.MutationFunction<Types.UpdateCompanyMutation, Types.UpdateCompanyMutationVariables>;
 
 /**
@@ -1104,6 +1131,60 @@ export function useJobWithInterviewLazyQuery(baseOptions?: Apollo.LazyQueryHookO
 export type JobWithInterviewQueryHookResult = ReturnType<typeof useJobWithInterviewQuery>;
 export type JobWithInterviewLazyQueryHookResult = ReturnType<typeof useJobWithInterviewLazyQuery>;
 export type JobWithInterviewQueryResult = Apollo.QueryResult<Types.JobWithInterviewQuery, Types.JobWithInterviewQueryVariables>;
+
+/**
+ * __useRecruiterJobsQuery__
+ *
+ * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterJobsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRecruiterJobsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useRecruiterJobsQuery(baseOptions?: Apollo.QueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+      }
+export function useRecruiterJobsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+        }
+export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
+export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
+export type RecruiterJobsQueryResult = Apollo.QueryResult<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>;
+
+/**
+ * __useActiveJobWithCompanyQuery__
+ *
+ * To run a query within a React component, call `useActiveJobWithCompanyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useActiveJobWithCompanyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useActiveJobWithCompanyQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useActiveJobWithCompanyQuery(baseOptions?: Apollo.QueryHookOptions<Types.ActiveJobWithCompanyQuery, Types.ActiveJobWithCompanyQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.ActiveJobWithCompanyQuery, Types.ActiveJobWithCompanyQueryVariables>(Operations.ActiveJobWithCompanyDocument, options);
+      }
+export function useActiveJobWithCompanyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.ActiveJobWithCompanyQuery, Types.ActiveJobWithCompanyQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.ActiveJobWithCompanyQuery, Types.ActiveJobWithCompanyQueryVariables>(Operations.ActiveJobWithCompanyDocument, options);
+        }
+export type ActiveJobWithCompanyQueryHookResult = ReturnType<typeof useActiveJobWithCompanyQuery>;
+export type ActiveJobWithCompanyLazyQueryHookResult = ReturnType<typeof useActiveJobWithCompanyLazyQuery>;
+export type ActiveJobWithCompanyQueryResult = Apollo.QueryResult<Types.ActiveJobWithCompanyQuery, Types.ActiveJobWithCompanyQueryVariables>;
 export type CreateJobMutationFn = Apollo.MutationFunction<Types.CreateJobMutation, Types.CreateJobMutationVariables>;
 
 /**
@@ -1159,31 +1240,32 @@ export type UpdateInterviewDetailsMutationResult = Apollo.MutationResult<Types.U
 export type UpdateInterviewDetailsMutationOptions = Apollo.BaseMutationOptions<Types.UpdateInterviewDetailsMutation, Types.UpdateInterviewDetailsMutationVariables>;
 
 /**
- * __useRecruiterJobsQuery__
+ * __useJobTemplateByPositionQuery__
  *
- * To run a query within a React component, call `useRecruiterJobsQuery` and pass it any options that fit your needs.
- * When your component renders, `useRecruiterJobsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * To run a query within a React component, call `useJobTemplateByPositionQuery` and pass it any options that fit your needs.
+ * When your component renders, `useJobTemplateByPositionQuery` returns an object from Apollo Client that contains loading, error, and data properties
  * you can use to render your UI.
  *
  * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
  *
  * @example
- * const { data, loading, error } = useRecruiterJobsQuery({
+ * const { data, loading, error } = useJobTemplateByPositionQuery({
  *   variables: {
+ *      id: // value for 'id'
  *   },
  * });
  */
-export function useRecruiterJobsQuery(baseOptions?: Apollo.QueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+export function useJobTemplateByPositionQuery(baseOptions: Apollo.QueryHookOptions<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+        return Apollo.useQuery<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>(Operations.JobTemplateByPositionDocument, options);
       }
-export function useRecruiterJobsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>) {
+export function useJobTemplateByPositionLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>(Operations.RecruiterJobsDocument, options);
+          return Apollo.useLazyQuery<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>(Operations.JobTemplateByPositionDocument, options);
         }
-export type RecruiterJobsQueryHookResult = ReturnType<typeof useRecruiterJobsQuery>;
-export type RecruiterJobsLazyQueryHookResult = ReturnType<typeof useRecruiterJobsLazyQuery>;
-export type RecruiterJobsQueryResult = Apollo.QueryResult<Types.RecruiterJobsQuery, Types.RecruiterJobsQueryVariables>;
+export type JobTemplateByPositionQueryHookResult = ReturnType<typeof useJobTemplateByPositionQuery>;
+export type JobTemplateByPositionLazyQueryHookResult = ReturnType<typeof useJobTemplateByPositionLazyQuery>;
+export type JobTemplateByPositionQueryResult = Apollo.QueryResult<Types.JobTemplateByPositionQuery, Types.JobTemplateByPositionQueryVariables>;
 
 /**
  * __useNotificationsQuery__
@@ -1392,6 +1474,115 @@ export function usePositionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<
 export type PositionsQueryHookResult = ReturnType<typeof usePositionsQuery>;
 export type PositionsLazyQueryHookResult = ReturnType<typeof usePositionsLazyQuery>;
 export type PositionsQueryResult = Apollo.QueryResult<Types.PositionsQuery, Types.PositionsQueryVariables>;
+
+/**
+ * __usePositionBasicQuery__
+ *
+ * To run a query within a React component, call `usePositionBasicQuery` and pass it any options that fit your needs.
+ * When your component renders, `usePositionBasicQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = usePositionBasicQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function usePositionBasicQuery(baseOptions: Apollo.QueryHookOptions<Types.PositionBasicQuery, Types.PositionBasicQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.PositionBasicQuery, Types.PositionBasicQueryVariables>(Operations.PositionBasicDocument, options);
+      }
+export function usePositionBasicLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.PositionBasicQuery, Types.PositionBasicQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.PositionBasicQuery, Types.PositionBasicQueryVariables>(Operations.PositionBasicDocument, options);
+        }
+export type PositionBasicQueryHookResult = ReturnType<typeof usePositionBasicQuery>;
+export type PositionBasicLazyQueryHookResult = ReturnType<typeof usePositionBasicLazyQuery>;
+export type PositionBasicQueryResult = Apollo.QueryResult<Types.PositionBasicQuery, Types.PositionBasicQueryVariables>;
+
+/**
+ * __useQuestionnaireResultQuery__
+ *
+ * To run a query within a React component, call `useQuestionnaireResultQuery` and pass it any options that fit your needs.
+ * When your component renders, `useQuestionnaireResultQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useQuestionnaireResultQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useQuestionnaireResultQuery(baseOptions?: Apollo.QueryHookOptions<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>(Operations.QuestionnaireResultDocument, options);
+      }
+export function useQuestionnaireResultLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>(Operations.QuestionnaireResultDocument, options);
+        }
+export type QuestionnaireResultQueryHookResult = ReturnType<typeof useQuestionnaireResultQuery>;
+export type QuestionnaireResultLazyQueryHookResult = ReturnType<typeof useQuestionnaireResultLazyQuery>;
+export type QuestionnaireResultQueryResult = Apollo.QueryResult<Types.QuestionnaireResultQuery, Types.QuestionnaireResultQueryVariables>;
+
+/**
+ * __useQuestionnaireResultProgressQuery__
+ *
+ * To run a query within a React component, call `useQuestionnaireResultProgressQuery` and pass it any options that fit your needs.
+ * When your component renders, `useQuestionnaireResultProgressQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useQuestionnaireResultProgressQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useQuestionnaireResultProgressQuery(baseOptions?: Apollo.QueryHookOptions<Types.QuestionnaireResultProgressQuery, Types.QuestionnaireResultProgressQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.QuestionnaireResultProgressQuery, Types.QuestionnaireResultProgressQueryVariables>(Operations.QuestionnaireResultProgressDocument, options);
+      }
+export function useQuestionnaireResultProgressLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.QuestionnaireResultProgressQuery, Types.QuestionnaireResultProgressQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.QuestionnaireResultProgressQuery, Types.QuestionnaireResultProgressQueryVariables>(Operations.QuestionnaireResultProgressDocument, options);
+        }
+export type QuestionnaireResultProgressQueryHookResult = ReturnType<typeof useQuestionnaireResultProgressQuery>;
+export type QuestionnaireResultProgressLazyQueryHookResult = ReturnType<typeof useQuestionnaireResultProgressLazyQuery>;
+export type QuestionnaireResultProgressQueryResult = Apollo.QueryResult<Types.QuestionnaireResultProgressQuery, Types.QuestionnaireResultProgressQueryVariables>;
+export type UpdateQuestionnaireAnswersMutationFn = Apollo.MutationFunction<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>;
+
+/**
+ * __useUpdateQuestionnaireAnswersMutation__
+ *
+ * To run a mutation, you first call `useUpdateQuestionnaireAnswersMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateQuestionnaireAnswersMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateQuestionnaireAnswersMutation, { data, loading, error }] = useUpdateQuestionnaireAnswersMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      answers: // value for 'answers'
+ *   },
+ * });
+ */
+export function useUpdateQuestionnaireAnswersMutation(baseOptions?: Apollo.MutationHookOptions<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>(Operations.UpdateQuestionnaireAnswersDocument, options);
+      }
+export type UpdateQuestionnaireAnswersMutationHookResult = ReturnType<typeof useUpdateQuestionnaireAnswersMutation>;
+export type UpdateQuestionnaireAnswersMutationResult = Apollo.MutationResult<Types.UpdateQuestionnaireAnswersMutation>;
+export type UpdateQuestionnaireAnswersMutationOptions = Apollo.BaseMutationOptions<Types.UpdateQuestionnaireAnswersMutation, Types.UpdateQuestionnaireAnswersMutationVariables>;
 
 /**
  * __useRecruiterWithCompanyQuery__

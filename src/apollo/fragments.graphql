@@ -110,15 +110,23 @@ fragment JobBaseFields on Job {
   recruiterId
   companyId
   description
+  language
+  languageLevel
+  salary
   location
-  duration
   yearsOfExperience
+  filterDeadline
+  maxFilteredApplicants
+  skills
+  certifications
 }
 
 fragment JobFields on Job {
   ...JobBaseFields
-  skills
-  certifications
+  position {
+    _id
+    name
+  }
 }
 
 fragment JobFieldsWithInterview on Job {
@@ -154,7 +162,23 @@ fragment PositionFields on Position {
   industries
 }
 
+fragment SkillFields on Skill {
+  _id
+  name
+}
 
+fragment CertificationFields on Certification {
+  _id
+  name
+}
+
+fragment JobTemplateFields on JobTemplate {
+  _id
+  positionId
+  description
+  certifications
+  skills
+}
 
 fragment InterviewBaseFields on Interview {
     _id

@@ -30,6 +30,29 @@ query JobWithInterview($id: ID!) {
   }
 }
 
+query RecruiterJobs {
+  recruiterJobs {
+    ...JobFields
+    company {
+      _id
+      avatarURL
+    }
+  }
+}
+
+query ActiveJobWithCompany {
+  activeJobs {
+    ...JobFields
+    company {
+      _id
+      avatarURL
+      backgroundURL
+      name
+    }
+    recruiterId
+  }
+}
+
 mutation CreateJob($jobFields: JobFieldsInput!) {
   createJob(jobFields: $jobFields) {
     ...JobFields
@@ -43,11 +66,5 @@ mutation UpdateInterviewDetails($id: ID!, $interviewDetailsFields: InterviewDeta
       minimumNotice
       description
     }
-  }
-}
-
-query RecruiterJobs {
-  recruiterJobs {
-    ...JobFields
   }
 }
