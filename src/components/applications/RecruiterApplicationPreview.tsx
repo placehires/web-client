@@ -5,8 +5,7 @@ import {
   AssignmentTurnedInOutlined,
   Block,
   ChatBubbleOutline,
-  ExpandMore,
-  Help
+  ExpandMore
 } from "@material-ui/icons";
 import React, { useState } from "react";
 import { LAYOUT_PADDING } from "../../constants/styles";
@@ -21,6 +20,7 @@ type ApplicationPreviewProps = {
   application: Pick<Application, "_id" | "status" | "applicant">;
 };
 
+// TODO: REMAKE
 const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   application: { _id, status: appStatus, applicant }
 }) => {
@@ -78,7 +78,6 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   return (
     <Card className={classes.main}>
       <div className={classes.studentInfo}>
-        <Help />
         <Avatar src={avatarSRC} />
         <div className={classes.studentName}>
           <Typography variant="h6">{name}</Typography>
@@ -91,12 +90,14 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           <Typography variant="subtitle2">Experience Type</Typography>
         </div>
       </Hidden>
-      <div>
-        <Typography variant="h6">Status</Typography>
-        <Typography variant="subtitle2">{status}</Typography>
-      </div>
-      <ExtendedButton loading={loading} variant="contained" color="primary" onClick={handleClick}>
-        Action <ExpandMore />
+      <ExtendedButton
+        loading={loading}
+        variant="contained"
+        color="primary"
+        onClick={handleClick}
+        endIcon={<ExpandMore />}
+      >
+        Action
       </ExtendedButton>
       <Menu
         anchorEl={anchorEl}

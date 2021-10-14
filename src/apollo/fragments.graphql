@@ -139,9 +139,9 @@ fragment JobFields on Job {
 fragment JobFieldsWithInterview on Job {
   ...JobFields
   interviewDetails {
-      location
-      minimumNotice
-      description
+    location
+    minimumNotice
+    description
   }
 }
 
@@ -188,13 +188,13 @@ fragment JobTemplateFields on JobTemplate {
 }
 
 fragment InterviewBaseFields on Interview {
-    _id
-    jobId
-    start
-    end
+  _id
+  jobId
+  start
+  end
 }
 
 fragment InterviewFields on Interview {
-    ...InterviewBaseFields
-    applicantId
+  ...InterviewBaseFields
+  applicantId
 }
