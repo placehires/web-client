@@ -1,0 +1,35 @@
+query Interview($id: ID!) {
+  interview(id: $id) {
+    ...InterviewFields
+  }
+}
+
+query InterviewsForApplicant {
+  interviewsForApplicant {
+    ...InterviewFields
+  }
+}
+
+query InterviewsForJob($jobId: ObjectID!) {
+  interviewsForJob(jobId: $jobId) {
+    ...InterviewFields
+  }
+}
+
+mutation CreateInterview($interviewFields: InterviewFieldsInput!) {
+  createInterview(interviewFields: $interviewFields) {
+    ...InterviewFields
+  }
+}
+
+mutation SelectInterview($id: ID!) {
+  selectInterview(id: $id) {
+    ...InterviewFields
+  }
+}
+
+mutation DeleteInterview($id: ID!) {
+  deleteInterview(id: $id) {
+    ...InterviewFields
+  }
+}

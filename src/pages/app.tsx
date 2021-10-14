@@ -15,6 +15,7 @@ import Subscription from "../private-pages/checkout/Subscription";
 import Company from "../private-pages/Company";
 import CreateJob from "../private-pages/CreateJob";
 import Dashboard from "../private-pages/Dashboard";
+import Interviews from "../private-pages/Interviews";
 import Job from "../private-pages/Job";
 import Jobs from "../private-pages/Jobs";
 import Profile from "../private-pages/Profile";
@@ -32,6 +33,7 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
           <Application path="/applications" />
           <Dashboard path="/dashboard" />
           <CreateJob path="/jobs/create" />
+          <Interviews path="/interviews" />
           <Jobs path="/jobs" />
           <Job path="/jobs/:jobId" />
           <Questionnaire path="/questionnaire" />
