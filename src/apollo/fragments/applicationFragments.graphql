@@ -1,0 +1,24 @@
+fragment ApplicationWithJobFields on Application {
+  _id
+  applicantId
+  status
+  updatedAt
+  job {
+    ...JobFields
+  }
+}
+
+fragment ApplicationWithApplicantFields on Application {
+  _id
+  status
+  updatedAt
+  applicant {
+    ...ApplicantPreviewFields
+  }
+}
+
+fragment ApplicationUpdateFragment on Application {
+  _id
+  status
+  updatedAt
+}

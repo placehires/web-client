@@ -4,12 +4,14 @@ type Admin {
   _id: ID!
   firstName: String!
   lastName: String!
+  fullName: String
 }
 
 """Sign up fields to create an admin user"""
 input AdminSignUpInput {
   firstName: String!
   lastName: String!
+  fullName: String
   email: EmailAddress!
   password: String!
 }
@@ -26,6 +28,7 @@ type Applicant {
   _id: ID!
   firstName: String!
   lastName: String!
+  fullName: String
   headline: String
   summary: String
   industryId: ObjectID
@@ -75,6 +78,7 @@ input ApplicantRecruiterIntroInput {
 input ApplicantRecruiterSignUpInput {
   firstName: String!
   lastName: String!
+  fullName: String
   email: EmailAddress!
   password: String!
   industry: ObjectID!
@@ -87,6 +91,7 @@ type Application {
   matchDetails: MatchDetails
   applicantId: ID
   jobId: ObjectID
+  updatedAt: DateTime
   applicant: Applicant
   job: Job
 }
@@ -649,13 +654,13 @@ type Query {
   """Get applicant's job application"""
   applicantApplication(jobId: ID!): Application
 
-  """Get applicant's applications with MATCHED status"""
-  applicantMatchedApplications: [Application!]
-
   """
   Get applicant's applications with CREATED status (applications with CREATED status are applications to which applicants need to show interest in before the matching begins)
   """
   applicantCreatedApplications: [Application!]
+
+  """Get applicant's applications that he/she can view"""
+  applicantViewableApplications: [Application!]
 
   """
   Get all job applications of a job posted by this current recruiter user
@@ -877,6 +882,7 @@ type Recruiter {
   _id: ID!
   firstName: String!
   lastName: String!
+  fullName: String
   headline: String
   summary: String
   industryId: ObjectID

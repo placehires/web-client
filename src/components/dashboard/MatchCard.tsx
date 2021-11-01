@@ -23,7 +23,7 @@ import {
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
 import {
-  ApplicantMatchedApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
   Application,
   ApplicationStatus,
   RecruiterApplicationsByStatusDocument
@@ -68,7 +68,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await removeApplication({
         variables: { id: _id },
         update: (cache) => {
-          updateCacheAfterRemove(cache, ApplicantMatchedApplicationsDocument, _id);
+          updateCacheAfterRemove(cache, ApplicantViewableApplicationsDocument, _id);
         }
       });
       alertSuccess("Your match was cancelled.");

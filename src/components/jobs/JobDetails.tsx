@@ -11,7 +11,7 @@ import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
 import React from "react";
 import { employmentTypeToReadable, languageLevelTypeToReadable } from "../../constants/general";
-import { COMPANY_AVATAR_DIMENSION } from "../../constants/styles";
+import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
 import {
   useConfirmInterestInJobMutation,
   useRemoveApplicationMutation,
@@ -20,7 +20,7 @@ import {
 import {
   ApplicantApplicationDocument,
   ApplicantCreatedApplicationsDocument,
-  ApplicantMatchedApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
   Application,
   ApplicationStatus,
   Company,
@@ -71,7 +71,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
     ...mutationVariables,
     refetchQueries: [
       ApplicantCreatedApplicationsDocument,
-      ApplicantMatchedApplicationsDocument,
+      ApplicantViewableApplicationsDocument,
       ApplicantApplicationDocument
     ]
   });
@@ -202,8 +202,8 @@ const avatarRatio = 4 / 5;
 
 const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    height: avatarRatio * COMPANY_AVATAR_DIMENSION,
-    width: avatarRatio * COMPANY_AVATAR_DIMENSION,
+    height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
+    width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
     marginBottom: theme.spacing(2)
   },
   actionArea: {

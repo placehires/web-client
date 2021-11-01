@@ -1,45 +1,24 @@
 query ApplicantApplication($jobId: ID!) {
   applicantApplication(jobId: $jobId) {
-    _id
-    applicantId
-    status
-    job {
-      ...JobFields
-    }
+    ...ApplicationWithJobFields
   }
 }
 
 query ApplicantCreatedApplications {
   applicantCreatedApplications {
-    _id
-    applicantId
-    status
-    job {
-      ...JobFields
-    }
+    ...ApplicationWithJobFields
   }
 }
 
-query ApplicantMatchedApplications {
-  applicantMatchedApplications {
-    _id
-    status
-    job {
-      ...JobFields
-    }
+query ApplicantViewableApplications {
+  applicantViewableApplications {
+    ...ApplicationWithJobFields
   }
 }
 
 query RecruiterApplications($jobId: ID!) {
   recruiterApplications(jobId: $jobId) {
-    _id
-    status
-    applicant {
-      _id
-      avatarURL
-      firstName
-      lastName
-    }
+    ...ApplicationWithApplicantFields
   }
 }
 
@@ -48,10 +27,7 @@ query RecruiterApplicationsByStatus($status: ApplicationStatus!) {
     _id
     status
     applicant {
-      _id
-      avatarURL
-      firstName
-      lastName
+      ...ApplicantPreviewFields
     }
     job {
       ...JobBaseFields
@@ -67,34 +43,30 @@ mutation RemoveApplication($id: ID!) {
 
 mutation UpdateApplicationStatus($id: ID!, $status: ApplicationStatus!) {
   updateApplicationStatus(id: $id, status: $status) {
-    _id
-    status
+    ...ApplicationUpdateFragment
   }
 }
 
 mutation ShowInterestInJob($id: ID!) {
   updateApplicationStatus(id: $id, status: INTERESTED) {
-    _id
-    status
+    ...ApplicationUpdateFragment
   }
 }
 
 mutation ConfirmInterestInJob($id: ID!) {
   updateApplicationStatus(id: $id, status: UNDER_REVIEW) {
-    _id
-    status
+    ...ApplicationUpdateFragment
   }
 }
 
 mutation SelectForInterview($id: ID!) {
   updateApplicationStatus(id: $id, status: SELECTED_FOR_INTERVIEW) {
-    _id
-    status
+    ...ApplicationUpdateFragment
   }
 }
 
 mutation HireApplicant($id: ID!) {
   updateApplicationStatus(id: $id, status: HIRED) {
-    _id
+    ...ApplicationUpdateFragment
   }
 }

@@ -82,10 +82,7 @@ const PrivateHeader: React.FC = () => {
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },
     skip: !user,
-    onSubscriptionData: ({ subscriptionData }) => {
-      addNotification(subscriptionData.data.notificationAdded);
-      forceUpdate(); // Needed because of bug when updating apollo cache
-    }
+    onSubscriptionData: ({ subscriptionData }) => addNotification(subscriptionData.data.notificationAdded)
   });
 
   const handleAnchorClose = () => setAnchorEl(null);

@@ -4,7 +4,7 @@ import Typography from "@material-ui/core/Typography";
 import { navigate } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
-import { COMPANY_AVATAR_DIMENSIONS } from "../../constants/styles";
+import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Job } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 
@@ -41,7 +41,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     cursor: "pointer"
   },
   avatar: {
-    ...COMPANY_AVATAR_DIMENSIONS
+    ...PREVIEW_AVATAR_DIMENSIONS
   },
   mainInfo: {
     flex: 1,

@@ -1,5 +1,5 @@
 import { alertSuccess, ExtendedButton } from "@matchii-dev/react-component-library";
-import { Avatar, Card, Hidden, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
+import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
@@ -7,17 +7,24 @@ import {
   ChatBubbleOutline,
   ExpandMore
 } from "@material-ui/icons";
+import { Link } from "gatsby";
 import React, { useState } from "react";
-import { LAYOUT_PADDING } from "../../constants/styles";
+import { LAYOUT_PADDING, PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import {
   useHireApplicantMutation,
   useSelectForInterviewMutation,
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
-import { Application, ApplicationStatus } from "../../generated/graphqlTypes";
+import {
+  ApplicantPreviewFieldsFragment,
+  Application,
+  ApplicationStatus
+} from "../../generated/graphqlTypes";
 
 type ApplicationPreviewProps = {
-  application: Pick<Application, "_id" | "status" | "applicant">;
+  application: Pick<Application, "_id" | "status"> & {
+    applicant?: ApplicantPreviewFieldsFragment;
+  };
 };
 
 // TODO: REMAKE
@@ -30,8 +37,6 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const [selectForInterview, { loading: selectLoading }] = useSelectForInterviewMutation();
   const [hireApplicant, { loading: hireLoading }] = useHireApplicantMutation();
   const [status, setStatus] = useState<ApplicationStatus>(appStatus);
-  const avatarSRC = applicant.avatarURL;
-  const name = applicant.firstName.concat(` ${applicant.lastName}`);
   const classes = useStyles();
 
   const loading = updateLoading || selectLoading || hireLoading;
@@ -76,20 +81,14 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   };
 
   return (
-    <Card className={classes.main}>
-      <div className={classes.studentInfo}>
-        <Avatar src={avatarSRC} />
+    <Card className={classes.main} elevation={2}>
+      <Link className={classes.studentInfo} to={`/app/${applicant._id}`}>
+        <Avatar src={applicant.avatarURL} className={classes.avatar} />
         <div className={classes.studentName}>
-          <Typography variant="h6">{name}</Typography>
-          <Typography variant="subtitle2">Student</Typography>
+          <Typography variant="h6">{applicant.fullName}</Typography>
+          {/*<Typography variant="subtitle2">{applicant.headline}</Typography>*/}
         </div>
-      </div>
-      <Hidden mdDown>
-        <div>
-          <Typography variant="h6">Internship</Typography>
-          <Typography variant="subtitle2">Experience Type</Typography>
-        </div>
-      </Hidden>
+      </Link>
       <ExtendedButton
         loading={loading}
         variant="contained"
@@ -160,7 +159,12 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   studentInfo: {
     display: "flex",
-    alignItems: "center"
+    alignItems: "center",
+    textDecoration: "none",
+    color: "unset"
+  },
+  avatar: {
+    ...PREVIEW_AVATAR_DIMENSIONS
   },
   studentName: {
     marginLeft: theme.spacing(3)

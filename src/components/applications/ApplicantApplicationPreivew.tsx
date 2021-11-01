@@ -16,7 +16,7 @@ import {
   useRemoveApplicationMutation
 } from "../../generated/graphqlHooks";
 import {
-  ApplicantMatchedApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
   Application,
   ApplicationStatus
 } from "../../generated/graphqlTypes";
@@ -47,7 +47,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await removeApplication({
       variables: { id: _id },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantMatchedApplicationsDocument, _id);
+        updateCacheAfterRemove(cache, ApplicantViewableApplicationsDocument, _id);
       }
     });
   };

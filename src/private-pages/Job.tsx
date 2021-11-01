@@ -28,7 +28,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
     }
   });
 
-  const isCurrentUser = user.uid == data?.job?.recruiterId;
+  const isJobPoster = user.uid == data?.job?.recruiterId;
 
   return (
     <PrivateLayout>
@@ -42,7 +42,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
             application={applicationData?.applicantApplication}
             withCompanyAvatar
           />
-          {isCurrentUser && (
+          {isJobPoster && (
             <>
               <Typography variant="h6" className={classes.subtitle} gutterBottom>
                 <strong>Applications</strong>

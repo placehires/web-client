@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
-  useApplicantMatchedApplicationsQuery,
+  useApplicantViewableApplicationsQuery,
   useQuestionnaireResultProgressQuery
 } from "../../generated/graphqlHooks";
 import { ApplicationStatus } from "../../generated/graphqlTypes";
@@ -17,14 +17,14 @@ import QuestionnaireBox from "./QuestionnaireBox";
 
 const ApplicantDashboard = () => {
   const classes = useStyles();
-  const { data, loading, error } = useApplicantMatchedApplicationsQuery();
+  const { data, loading, error } = useApplicantViewableApplicationsQuery();
   const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
     useQuestionnaireResultProgressQuery();
   let numNewMatches = 0;
   let numUpcomingInterviews = 0;
 
   if (data) {
-    data.applicantMatchedApplications.forEach(({ status }) => {
+    data.applicantViewableApplications.forEach(({ status }) => {
       if (status == ApplicationStatus.CREATED) {
         numNewMatches++;
       } else if (status == ApplicationStatus.SELECTED_FOR_INTERVIEW) {
@@ -70,9 +70,10 @@ const ApplicantDashboard = () => {
                   You don't have any new matches today. Try again tomorrow maybe!
                 </Typography>
               ) : (
-                data.applicantMatchedApplications.map(
+                data.applicantViewableApplications.map(
                   (application) =>
                     application.status == ApplicationStatus.CREATED && (
+                      // TODO: update or remove
                       <MatchCard
                         application={application}
                         userRole={APPLICANT_ROLE}

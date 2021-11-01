@@ -14,7 +14,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import { LAYOUT_PADDING } from "../constants/styles";
 import {
-  useApplicantMatchedApplicationsQuery,
+  useApplicantViewableApplicationsQuery,
   useRecruiterApplicationsByStatusQuery
 } from "../generated/graphqlHooks";
 import { Application, ApplicationStatus } from "../generated/graphqlTypes";
@@ -22,8 +22,86 @@ import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthenticatio
 
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 
+const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
+  const classes = useStyles();
+  const {
+    data: applicantData,
+    loading: applicantLoading,
+    error: applicantError
+  } = useApplicantViewableApplicationsQuery({ skip: user.role == RECRUITER_ROLE });
+  const {
+    data: selectedData,
+    loading: selectedLoading,
+    error: selectedError
+  } = useRecruiterApplicationsByStatusQuery({
+    variables: { status: ApplicationStatus.SELECTED_FOR_INTERVIEW },
+    skip: user.role == APPLICANT_ROLE
+  });
+  const {
+    data: interviewedData,
+    loading: interviewedLoading,
+    error: interviewedError
+  } = useRecruiterApplicationsByStatusQuery({
+    variables: { status: ApplicationStatus.INTERVIEWED },
+    skip: user.role == APPLICANT_ROLE
+  });
+  const recruiterData =
+    selectedData &&
+    interviewedData &&
+    selectedData.recruiterApplicationsByStatus.concat(
+      interviewedData.recruiterApplicationsByStatus
+    );
+
+  const [atLeastOne, setAtLeastOne] = useState(false);
+
+  const loading = applicantLoading || selectedLoading || interviewedLoading;
+  const error = applicantError || selectedError || interviewedError;
+
+  if (loading) return <LoadingComponent />;
+  if (error) return <h1>{error.message}</h1>;
+
+  return (
+    <div className={classes.main}>
+      <Typography variant="h4" gutterBottom>
+        Upcoming Interviews
+      </Typography>
+      <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
+
+      {user.role == APPLICANT_ROLE
+        ? applicantData &&
+          applicantData.applicantViewableApplications.map(
+            (application) =>
+              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
+                application.status === ApplicationStatus.INTERVIEWED) && (
+                <InterviewCard
+                  key={application._id}
+                  application={application}
+                  setAtLeastOne={() => setAtLeastOne(true)}
+                  userRole={user.role}
+                />
+              )
+          )
+        : recruiterData &&
+          recruiterData.map(
+            (application) =>
+              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
+                application.status === ApplicationStatus.INTERVIEWED) && (
+                <InterviewCard
+                  key={application._id}
+                  application={application}
+                  setAtLeastOne={() => setAtLeastOne(true)}
+                  userRole={user.role}
+                />
+              )
+          )}
+
+      {!atLeastOne && <h2>You have no interviews. Apply to jobs now!</h2>}
+    </div>
+  );
+};
+
 type InterviewCardProps = {
-  application: Application;
+  application: Partial<Application>;
   setAtLeastOne: (atLeastOne: boolean) => void;
   userRole: string;
 };
@@ -102,84 +180,6 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
         </div>
       </div>
     </Card>
-  );
-};
-
-const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
-  const classes = useStyles();
-  const {
-    data: applicantData,
-    loading: applicantLoading,
-    error: applicantError
-  } = useApplicantMatchedApplicationsQuery({ skip: user.role == RECRUITER_ROLE });
-  const {
-    data: selectedData,
-    loading: selectedLoading,
-    error: selectedError
-  } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: ApplicationStatus.SELECTED_FOR_INTERVIEW },
-    skip: user.role == APPLICANT_ROLE
-  });
-  const {
-    data: interviewedData,
-    loading: interviewedLoading,
-    error: interviewedError
-  } = useRecruiterApplicationsByStatusQuery({
-    variables: { status: ApplicationStatus.INTERVIEWED },
-    skip: user.role == APPLICANT_ROLE
-  });
-  const recruiterData =
-    selectedData &&
-    interviewedData &&
-    selectedData.recruiterApplicationsByStatus.concat(
-      interviewedData.recruiterApplicationsByStatus
-    );
-
-  const [atLeastOne, setAtLeastOne] = useState(false);
-
-  const loading = applicantLoading || selectedLoading || interviewedLoading;
-  const error = applicantError || selectedError || interviewedError;
-
-  if (loading) return <LoadingComponent />;
-  if (error) return <h1>{error.message}</h1>;
-
-  return (
-    <div className={classes.main}>
-      <Typography variant="h4" gutterBottom>
-        Upcoming Interviews
-      </Typography>
-      <Typography variant="caption">View your scheduled interviews' time and location.</Typography>
-
-      {user.role == APPLICANT_ROLE
-        ? applicantData &&
-          applicantData.applicantMatchedApplications.map(
-            (application) =>
-              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
-                application.status === ApplicationStatus.INTERVIEWED) && (
-                <InterviewCard
-                  key={application._id}
-                  application={application}
-                  setAtLeastOne={() => setAtLeastOne(true)}
-                  userRole={user.role}
-                />
-              )
-          )
-        : recruiterData &&
-          recruiterData.map(
-            (application) =>
-              (application.status === ApplicationStatus.SELECTED_FOR_INTERVIEW ||
-                application.status === ApplicationStatus.INTERVIEWED) && (
-                <InterviewCard
-                  key={application._id}
-                  application={application}
-                  setAtLeastOne={() => setAtLeastOne(true)}
-                  userRole={user.role}
-                />
-              )
-          )}
-
-      {!atLeastOne && <h2>You have no interviews. Apply to jobs now!</h2>}
-    </div>
   );
 };
 
