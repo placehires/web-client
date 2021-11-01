@@ -1,36 +1,20 @@
-import Box from "@material-ui/core/Box";
-import Typography from "@material-ui/core/Typography";
 import React from "react";
-import { useApplicantApplicationsQuery } from "../../generated/graphqlHooks";
-import BoxLayout from "../BoxLayout";
-import LoadingComponent from "../LoadingComponent";
-import ApplicationPreview from "./ApplicantApplicationPreivew";
+import { useApplicantViewableApplicationsQuery } from "../../generated/graphqlHooks";
+import ApplicationsWithJobView from "./ApplicationsWithJobView";
 
 const ApplicantApplications = () => {
-  const { data, loading, error } = useApplicantApplicationsQuery();
-
-  if (loading) return <LoadingComponent />;
-  if (error) return <h1>{error.message}</h1>;
+  const { data, loading } = useApplicantViewableApplicationsQuery();
 
   return (
-    <>
-      <Box textAlign="center" mb={2}>
-        <Typography component="h1" variant="h4">
-          Your Applications
-        </Typography>
-      </Box>
-      {data && !data.applicantApplications.length ? (
-        <BoxLayout>
-          <Typography variant="h6" align="center">
-            This is where your applications would appear
-          </Typography>
-        </BoxLayout>
-      ) : (
-        data.applicantApplications.map((application) => (
-          <ApplicationPreview application={application} key={application._id} />
-        ))
-      )}
-    </>
+    <ApplicationsWithJobView
+      title="Your Applications"
+      subtitle="View your applications"
+      emptyDataText="This is where your applications would appear"
+      applications={data?.applicantViewableApplications}
+      loading={loading}
+      getNavigationPath={(application) => `/app/jobs/${application.job._id}`}
+      showApplicationInfo
+    />
   );
 };
 

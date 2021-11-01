@@ -5,8 +5,8 @@ import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
 import {
-  COMPANY_AVATAR_DIMENSION,
-  COMPANY_AVATAR_DIMENSIONS,
+  PREVIEW_AVATAR_DIMENSION,
+  PREVIEW_AVATAR_DIMENSIONS,
   profileItemDivider
 } from "../../../constants/styles";
 import { Experience } from "../../../generated/graphqlTypes";
@@ -109,7 +109,7 @@ const avatarRightMargin = 2;
 
 export const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    ...COMPANY_AVATAR_DIMENSIONS
+    ...PREVIEW_AVATAR_DIMENSIONS
   },
   item: {
     display: "flex"
@@ -123,7 +123,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
   },
   divider: {
     ...profileItemDivider(theme),
-    marginLeft: `calc(${COMPANY_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
+    marginLeft: `calc(${PREVIEW_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
   },
   showMoreDivider: {
     marginRight: 48

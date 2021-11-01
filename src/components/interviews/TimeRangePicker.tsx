@@ -1,13 +1,13 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import TextField from "@material-ui/core/TextField";
+import React from "react";
 
 interface TimeRangePickerProps {
   selectedTimes: [string, string];
   setSelectedTimes: (selectedEvent: [string, string]) => void;
 }
 
-const TimeRangePicker: React.FC<TimeRangePickerProps> = ({selectedTimes, setSelectedTimes}) => {
+const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ selectedTimes, setSelectedTimes }) => {
   const classes = useStyles();
 
   return (
@@ -18,7 +18,9 @@ const TimeRangePicker: React.FC<TimeRangePickerProps> = ({selectedTimes, setSele
         type="time"
         defaultValue={selectedTimes[0]}
         variant="outlined"
-        onChange={(event)=>{setSelectedTimes([event.target.value, selectedTimes[1]])}}
+        onChange={(event) => {
+          setSelectedTimes([event.target.value, selectedTimes[1]]);
+        }}
         className={classes.textField}
         InputLabelProps={{
           shrink: true
@@ -30,7 +32,9 @@ const TimeRangePicker: React.FC<TimeRangePickerProps> = ({selectedTimes, setSele
         type="time"
         defaultValue={selectedTimes[1]}
         variant="outlined"
-        onChange={(event)=>{setSelectedTimes([selectedTimes[0], event.target.value])}}
+        onChange={(event) => {
+          setSelectedTimes([selectedTimes[0], event.target.value]);
+        }}
         className={classes.textField}
         InputLabelProps={{
           shrink: true
@@ -38,7 +42,7 @@ const TimeRangePicker: React.FC<TimeRangePickerProps> = ({selectedTimes, setSele
       />
     </div>
   );
-}
+};
 
 const useStyles = makeStyles(() => ({
   timeRangePicker: {

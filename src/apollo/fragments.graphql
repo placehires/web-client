@@ -1,72 +1,4 @@
-fragment ApplicantIntroFields on Applicant {
-  _id
-  firstName
-  lastName
-  summary
-  avatarURL
-  headline
-  backgroundURL
-  industryId
-}
-
-fragment EducationFields on Education {
-  _id
-  institution
-  degree
-  startDate
-  endDate
-  field
-  grade
-  description
-}
-
-fragment ExperienceFields on Experience {
-  _id
-  position
-  employmentType
-  company
-  companyId
-  companyName
-  companyAvatarURL
-  description
-  startDate
-  endDate
-}
-
-fragment ApplicantCertificationFields on ApplicantCertification {
-  _id
-  name
-  issuingOrganization
-  issueDate
-  expirationDate
-  credentialID
-  credentialURL
-}
-
-fragment JobPreferencesFields on JobPreferences {
-  seeking
-  jobTypes
-  positionsIds
-}
-
-fragment ApplicantFields on Applicant {
-  ...ApplicantIntroFields
-  resumeURL
-  industryId
-  jobPreferences {
-    ...JobPreferencesFields
-  }
-  experience {
-    ...ExperienceFields
-  }
-  education {
-    ...EducationFields
-  }
-  certifications {
-    ...ApplicantCertificationFields
-  }
-  skills
-}
+# TODO: move to separate files in fragments folder
 
 fragment CompanyFields on Company {
   _id
@@ -101,6 +33,8 @@ fragment NotificationFields on Notification {
   sender
   createdAt
   redirectLink
+  avatarURL
+  avatarVariant
 }
 
 fragment JobBaseFields on Job {
@@ -127,14 +61,19 @@ fragment JobFields on Job {
     _id
     name
   }
+  company {
+    _id
+    name
+    avatarURL
+  }
 }
 
 fragment JobFieldsWithInterview on Job {
   ...JobFields
   interviewDetails {
-      location
-      minimumNotice
-      description
+    location
+    minimumNotice
+    description
   }
 }
 
@@ -181,13 +120,13 @@ fragment JobTemplateFields on JobTemplate {
 }
 
 fragment InterviewBaseFields on Interview {
-    _id
-    jobId
-    start
-    end
+  _id
+  jobId
+  start
+  end
 }
 
 fragment InterviewFields on Interview {
-    ...InterviewBaseFields
-    applicantId
+  ...InterviewBaseFields
+  applicantId
 }

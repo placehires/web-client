@@ -4,7 +4,7 @@ import Typography from "@material-ui/core/Typography";
 import { navigate } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
-import { COMPANY_AVATAR_DIMENSIONS } from "../../constants/styles";
+import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Job } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 
@@ -38,25 +38,16 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
 const useStyles = makeStyles((theme: Theme) => ({
   wrapper: {
     display: "flex",
-    cursor: "pointer",
-    "& :hover": {
-      "& $position": {
-        textDecoration: "underline"
-      }
-    }
+    cursor: "pointer"
   },
   avatar: {
-    ...COMPANY_AVATAR_DIMENSIONS
+    ...PREVIEW_AVATAR_DIMENSIONS
   },
   mainInfo: {
     flex: 1,
     display: "flex",
     flexDirection: "column",
     marginLeft: theme.spacing(2)
-  },
-  position: {},
-  divider: {
-    margin: theme.spacing(3, 0)
   }
 }));
 

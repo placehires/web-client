@@ -1,9 +1,10 @@
 import { findSelectedOptions } from "@matchii-dev/react-component-library";
-import { Avatar, Button, Card, IconButton, Typography } from "@material-ui/core";
+import { Avatar, Button, Card, IconButton, Tooltip, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
 import { Edit } from "@material-ui/icons";
 import React, { useRef, useState } from "react";
+import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
 import { Applicant } from "../../generated/graphqlTypes";
 import { useIsCurrentUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
@@ -40,6 +41,9 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
   const { data: positionsData, loading: loadingPositions } = useIndustryPositions(industryId);
   const isCurrentUser = useIsCurrentUser(applicant?._id);
+  const { data: progressData } = useQuestionnaireResultProgressQuery();
+  const canEditJobPreferences = progressData && progressData.questionnaireResultProgress === 100;
+
   const classes = useStyles({ setAvatar, avatarURL, isCurrentUser });
 
   const handleClick = () => setAvatar && avatarInput.current.click();
@@ -67,27 +71,42 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           </Typography>
           {applicant && (
             <>
-              <Card
-                className={classes.jobPreferencesWrapper}
-                variant="outlined"
-                onClick={isCurrentUser ? openJobPref : undefined}
+              <Tooltip
+                title={
+                  canEditJobPreferences
+                    ? ""
+                    : "Complete the questionnaire first before updating job preferences"
+                }
               >
-                <Typography variant="h6">
-                  {jobPreferences?.seeking ? "Currently seeking" : "Not currently seeking"}
-                </Typography>
-                {jobPreferences?.seeking && (
-                  <Typography>
-                    {convertListToReadable(
-                      findSelectedOptions(
-                        jobPreferences?.positionsIds,
-                        positionsData?.positions,
-                        "_id"
-                      ).map((pos) => pos.name)
-                    )}{" "}
-                    roles
+                <Card
+                  className={classes.jobPreferencesWrapper}
+                  variant="outlined"
+                  onClick={isCurrentUser && canEditJobPreferences ? openJobPref : undefined}
+                  style={{
+                    cursor: isCurrentUser
+                      ? canEditJobPreferences
+                        ? "pointer"
+                        : "not-allowed"
+                      : "unset"
+                  }}
+                >
+                  <Typography variant="h6">
+                    {jobPreferences?.seeking ? "Currently seeking" : "Not currently seeking"}
                   </Typography>
-                )}
-              </Card>
+                  {jobPreferences?.seeking && (
+                    <Typography>
+                      {convertListToReadable(
+                        findSelectedOptions(
+                          jobPreferences?.positionsIds,
+                          positionsData?.positions,
+                          "_id"
+                        ).map((pos) => pos.name)
+                      )}{" "}
+                      roles
+                    </Typography>
+                  )}
+                </Card>
+              </Tooltip>
               <JobPreferencesModal
                 defaultJobPreferences={jobPreferences}
                 open={jobPrefOpen}
@@ -165,11 +184,10 @@ const useStyles = makeStyles<Theme, Partial<AvatarIntroProps & { isCurrentUser: 
       height: 40,
       width: 150
     },
-    jobPreferencesWrapper: (props) => ({
-      cursor: props.isCurrentUser ? "pointer" : "unset",
+    jobPreferencesWrapper: {
       padding: theme.spacing(2),
       backgroundColor: "#4A148B0A"
-    })
+    }
   })
 );
 

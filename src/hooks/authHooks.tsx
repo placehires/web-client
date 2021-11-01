@@ -8,18 +8,21 @@ import { auth } from "../services/firebaseService";
 /** Gets the current user from context */
 export const useUser = () => useContext(AuthUserContext);
 
-/** Checks if given uid is same is current user's uid */
+/** Returns true if given uid is same is current user's uid */
 export const useIsCurrentUser = (uid: string) => {
   const user = useUser();
 
   return user?.uid === uid;
 };
 
-/**
- * Redirects user to redirectedPath (or private home path) if user is logged in
- *
- * @param redirectPath
- */
+/** Returns true if current user has verified their email */
+export const useIsUserEmailVerified = () => {
+  const user = useUser();
+
+  return user && user.emailVerified;
+};
+
+/** Redirects user to redirectedPath (or private home path) if user is logged in */
 export const useAuthRedirect = (redirectPath?: string) => {
   const location = useLocation() as any;
 

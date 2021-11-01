@@ -15,6 +15,7 @@ import {
   Tooltip,
   Typography
 } from "@material-ui/core";
+import { AvatarTypeMap } from "@material-ui/core/Avatar/Avatar";
 import { makeStyles } from "@material-ui/core/styles";
 import {
   AccountBox,
@@ -81,10 +82,7 @@ const PrivateHeader: React.FC = () => {
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },
     skip: !user,
-    onSubscriptionData: ({ subscriptionData }) => {
-      addNotification(subscriptionData.data.notificationAdded);
-      forceUpdate(); // needed because of bug when updating apollo cache
-    }
+    onSubscriptionData: ({ subscriptionData }) => addNotification(subscriptionData.data.notificationAdded)
   });
 
   const handleAnchorClose = () => setAnchorEl(null);
@@ -117,34 +115,40 @@ const PrivateHeader: React.FC = () => {
         You have no notifications
       </MenuItem>
     ) : (
-      data.notifications.map(({ _id, createdAt, read, message, redirectLink }) => (
-        <MenuItem
-          key={_id}
-          className={classes.notificationItem}
-          onClick={() => {
-            redirectLink && navigate(redirectLink);
-            readNotification({ variables: { id: _id } }).then(handleAnchorClose);
-          }}
-        >
-          <Avatar className={classes.menuImage}>
-            <Notifications />
-          </Avatar>
-          <div className={classes.notificationContent}>
-            <Typography className={classes.notificationText} variant="body2">
-              {message}
-            </Typography>
-            <Typography
-              variant="body2"
-              color={read ? "inherit" : "primary"}
-              className={read ? classes.readNotification : ""}
+      data.notifications.map(
+        ({ _id, createdAt, read, message, redirectLink, avatarURL, avatarVariant }) => (
+          <MenuItem
+            key={_id}
+            className={classes.notificationItem}
+            onClick={() => {
+              redirectLink && navigate(redirectLink);
+              readNotification({ variables: { id: _id } }).then(handleAnchorClose);
+            }}
+          >
+            <Avatar
+              className={classes.menuImage}
+              src={avatarURL}
+              variant={avatarVariant as AvatarTypeMap["props"]["variant"]}
             >
-              {formatDistanceToNow(new Date(createdAt), {
-                addSuffix: true
-              })}
-            </Typography>
-          </div>
-        </MenuItem>
-      ))
+              <Notifications />
+            </Avatar>
+            <div className={classes.notificationContent}>
+              <Typography className={classes.notificationText} variant="body2">
+                {message}
+              </Typography>
+              <Typography
+                variant="body2"
+                color={read ? "inherit" : "primary"}
+                className={read ? classes.readNotification : ""}
+              >
+                {formatDistanceToNow(new Date(createdAt), {
+                  addSuffix: true
+                })}
+              </Typography>
+            </div>
+          </MenuItem>
+        )
+      )
     );
   };
 
@@ -208,8 +212,8 @@ const PrivateHeader: React.FC = () => {
                           Log Out
                         </MenuItem>,
                         <Tooltip
-                          key="errorToolTip"
-                          title={"You can only submit feedback once every 4 months"}
+                          key="feedbackTooltip"
+                          title="You can only submit feedback once every 4 months"
                         >
                           <span>
                             <MenuItem

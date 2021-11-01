@@ -1,65 +1,65 @@
-import React, { useState, useEffect } from "react";
 import {
-  Button, 
-  Typography, 
-  Grid, 
-  Select, 
-  FormControl, 
-  MenuItem, 
-  TextField
+  Button,
+  FormControl,
+  Grid,
+  MenuItem,
+  Select,
+  TextField,
+  Typography
 } from "@material-ui/core";
-import BoxLayout from "../BoxLayout";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import "react-big-calendar/lib/css/react-big-calendar.css";
+import { addMinutes } from "date-fns";
+import format from "date-fns/format";
+import getDay from "date-fns/getDay";
+import enUS from "date-fns/locale/en-US";
+import parse from "date-fns/parse";
+import startOfWeek from "date-fns/startOfWeek";
+import React, { useEffect, useState } from "react";
 import { dateFnsLocalizer } from "react-big-calendar";
-import format from 'date-fns/format'
-import parse from 'date-fns/parse'
-import startOfWeek from 'date-fns/startOfWeek'
-import getDay from 'date-fns/getDay'
-import enUS from 'date-fns/locale/en-US'
-import { addMinutes } from 'date-fns'
+import "react-big-calendar/lib/css/react-big-calendar.css";
+import {
+  useCreateInterviewMutation,
+  useInterviewsForJobQuery,
+  useJobWithInterviewQuery,
+  useUpdateInterviewDetailsMutation
+} from "../../generated/graphqlHooks";
+import BoxLayout from "../BoxLayout";
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
-import {
-  useUpdateInterviewDetailsMutation,
-  useCreateInterviewMutation,
-  useJobWithInterviewQuery,
-  useInterviewsForJobQuery
-} from "../../generated/graphqlHooks";
 
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
 //       New interview slots are created everytime we "Save"
 
 const locales = {
-  'en-US': enUS
-}
+  "en-US": enUS
+};
 
 const localizer = dateFnsLocalizer({
   format,
   parse,
   startOfWeek,
   getDay,
-  locales,
-})
+  locales
+});
 
 const RecruiterInterviewScheduler = () => {
   const classes = useStyles();
 
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
-  const jobId = "61479aee88c7f707848d05fc"
+  const jobId = "61479aee88c7f707848d05fc";
 
   // Queries
-  const { data: jobData } = useJobWithInterviewQuery({variables:{id: jobId}});
-  const { data: interviewsData } = useInterviewsForJobQuery({variables:{jobId: jobId}});
+  const { data: jobData } = useJobWithInterviewQuery({ variables: { id: jobId } });
+  const { data: interviewsData } = useInterviewsForJobQuery({ variables: { jobId: jobId } });
 
   // Mutations
   const [updateInterviewDetails] = useUpdateInterviewDetailsMutation();
   const [createInterviewSlot] = useCreateInterviewMutation();
 
-  const [events, setEvents] = useState<Event[]>([])
+  const [events, setEvents] = useState<Event[]>([]);
 
   // Fields to help with interview slots creation
-  const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"])
+  const [workHours, setWorkHours] = useState<[string, string]>(["09:00", "17:00"]);
   const [interviewDuration, setInterviewDuration] = useState(10);
   const [bufferTime, setBufferTime] = useState(0);
 
@@ -72,35 +72,45 @@ const RecruiterInterviewScheduler = () => {
   // const [timeLocation, setTimeLocation] = useState(0);
 
   useEffect(() => {
-    if(jobData) {
+    if (jobData) {
       setMinimumNotice(jobData.job.interviewDetails.minimumNotice);
       setDescription(jobData.job.interviewDetails.description);
       setLocation(jobData.job.interviewDetails.location);
     }
-    if(interviewsData) {
+    if (interviewsData) {
       // this data is grabbed to be used for editing later on
     }
-  }, [jobData])
-  
+  }, [jobData]);
+
   const handleSave = () => {
     const newEvents: Event[] = [];
     events.forEach((event) => {
       let start = new Date(event.start);
       const end = new Date(event.end);
-      console.log("bruh")
+      console.log("bruh");
 
       while (addMinutes(start, interviewDuration) <= end) {
-        console.log("bruh")
+        console.log("bruh");
         newEvents.push({
           start: start,
           end: addMinutes(start, interviewDuration)
-        })
-        start = addMinutes(start, interviewDuration + bufferTime)
+        });
+        start = addMinutes(start, interviewDuration + bufferTime);
       }
-    })
+    });
 
     // Create new interview slot in the db
-    newEvents.forEach(interview => createInterviewSlot({variables: {interviewFields: {start: new Date(interview.start), end: new Date(interview.end), jobId: jobId}}}))
+    newEvents.forEach((interview) =>
+      createInterviewSlot({
+        variables: {
+          interviewFields: {
+            start: new Date(interview.start),
+            end: new Date(interview.end),
+            jobId: jobId
+          }
+        }
+      })
+    );
 
     // Update interview detail for job
     updateInterviewDetails({
@@ -115,7 +125,7 @@ const RecruiterInterviewScheduler = () => {
     });
 
     return newEvents;
-  }
+  };
 
   return (
     <div>
@@ -124,9 +134,7 @@ const RecruiterInterviewScheduler = () => {
           <Typography variant="h4" color="inherit">
             Schedule My Interviews
           </Typography>
-          <Typography variant="body1">
-            Select your best time slots.
-          </Typography>
+          <Typography variant="body1">Select your best time slots.</Typography>
         </div>
       </div>
 
@@ -139,7 +147,7 @@ const RecruiterInterviewScheduler = () => {
             Please click and drag your available time slots in the calendar.
           </Typography>
         </div>
-        <Scheduler 
+        <Scheduler
           events={events}
           setEvents={setEvents}
           localizer={localizer}
@@ -149,21 +157,19 @@ const RecruiterInterviewScheduler = () => {
 
         <Grid container spacing={3} justify="flex-end">
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Work Hours
-            </Typography>
+            <Typography variant="h5">Work Hours</Typography>
             <TimeRangePicker selectedTimes={workHours} setSelectedTimes={setWorkHours} />
           </Grid>
 
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Interview Duration
-            </Typography>
+            <Typography variant="h5">Interview Duration</Typography>
             <FormControl variant="outlined" className={classes.formControl}>
               <Select
                 variant="outlined"
                 value={interviewDuration}
-                onChange={(event: any) => {setInterviewDuration(event.target.value);}}
+                onChange={(event: any) => {
+                  setInterviewDuration(event.target.value);
+                }}
               >
                 <MenuItem value={10}>10 minutes</MenuItem>
                 <MenuItem value={15}>15 minutes</MenuItem>
@@ -177,14 +183,14 @@ const RecruiterInterviewScheduler = () => {
           </Grid>
 
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Buffer Time
-            </Typography>
+            <Typography variant="h5">Buffer Time</Typography>
             <FormControl variant="outlined" className={classes.formControl}>
               <Select
                 variant="outlined"
                 value={bufferTime}
-                onChange={(event: any) => {setBufferTime(event.target.value);}}
+                onChange={(event: any) => {
+                  setBufferTime(event.target.value);
+                }}
               >
                 <MenuItem value={0}>none</MenuItem>
                 <MenuItem value={5}>5 minutes</MenuItem>
@@ -196,11 +202,8 @@ const RecruiterInterviewScheduler = () => {
         </Grid>
 
         <Grid container spacing={3} justify="flex-end">
-          
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Description
-            </Typography>
+            <Typography variant="h5">Description</Typography>
             <TextField
               id="description"
               type="text"
@@ -208,14 +211,12 @@ const RecruiterInterviewScheduler = () => {
               variant="outlined"
               className={classes.textField}
               value={description}
-              onChange={(event)=>setDescription(event.target.value)}
+              onChange={(event) => setDescription(event.target.value)}
             />
           </Grid>
 
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Location
-            </Typography>
+            <Typography variant="h5">Location</Typography>
             <TextField
               id="location"
               type="text"
@@ -223,19 +224,21 @@ const RecruiterInterviewScheduler = () => {
               variant="outlined"
               className={classes.textField}
               value={location}
-              onChange={(event)=>{setLocation(event.target.value)}}
+              onChange={(event) => {
+                setLocation(event.target.value);
+              }}
             />
           </Grid>
 
           <Grid item xs={4}>
-            <Typography variant="h5">
-              Minimum notice
-            </Typography>
+            <Typography variant="h5">Minimum notice</Typography>
             <FormControl variant="outlined" className={classes.formControl}>
               <Select
                 variant="outlined"
                 value={minimumNotice}
-                onChange={(event: any) => {setMinimumNotice(event.target.value);}}
+                onChange={(event: any) => {
+                  setMinimumNotice(event.target.value);
+                }}
               >
                 <MenuItem value={1}>1 Day</MenuItem>
                 <MenuItem value={2}>2 Days</MenuItem>
@@ -247,7 +250,7 @@ const RecruiterInterviewScheduler = () => {
           </Grid>
         </Grid>
 
-        <hr/>
+        <hr />
 
         <div className={classes.schedulerFooter}>
           <div className={classes.schedulerFooterInnerBox}>
@@ -270,7 +273,9 @@ const RecruiterInterviewScheduler = () => {
           </div>
           <Button
             className={classes.saveButton}
-            variant="contained" color="primary" size="small"
+            variant="contained"
+            color="primary"
+            size="small"
             onClick={handleSave}
           >
             Save
@@ -278,8 +283,8 @@ const RecruiterInterviewScheduler = () => {
         </div>
       </BoxLayout>
     </div>
-  )
-}
+  );
+};
 
 const useStyles = makeStyles((theme: Theme) => ({
   saveButton: {
@@ -289,10 +294,10 @@ const useStyles = makeStyles((theme: Theme) => ({
   topCardFlexBox: {
     margin: "auto auto",
     maxWidth: theme.breakpoints.values.md,
-    minHeight: 70,
+    minHeight: 70
   },
   cueText: {
-    marginBottom: "20px",
+    marginBottom: "20px"
   },
   schedulerFooter: {
     display: "flex",
@@ -308,7 +313,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   formControl: {
     margin: theme.spacing(1),
-    minWidth: 200,
+    minWidth: 200
   },
   textField: {
     margin: "0.5rem"
