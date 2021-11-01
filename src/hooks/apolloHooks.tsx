@@ -10,10 +10,10 @@ export function useCustomLazyQuery<TData = any, TVariables = OperationVariables>
     (variables: TVariables) =>
       client
         .query<TData, TVariables>({
-          query: query,
+          query,
           variables: variables
         })
         .then((res) => res.data),
-    [client]
+    [client, query]
   );
 }

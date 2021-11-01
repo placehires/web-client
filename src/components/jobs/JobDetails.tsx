@@ -1,4 +1,9 @@
-import { Avatar, Button, Divider, Link } from "@material-ui/core";
+import {
+  alertSuccess,
+  updateCacheAfterRemove,
+  useConfirm
+} from "@matchii-dev/react-component-library";
+import { Avatar, Button, ButtonProps, Divider, Link } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import { Link as GLink } from "gatsby";
@@ -6,11 +11,24 @@ import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
 import React from "react";
 import { employmentTypeToReadable, languageLevelTypeToReadable } from "../../constants/general";
-import { COMPANY_AVATAR_DIMENSION } from "../../constants/styles";
-import { Application, Company, Job } from "../../generated/graphqlTypes";
+import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
+import {
+  useConfirmInterestInJobMutation,
+  useRemoveApplicationMutation,
+  useShowInterestInJobMutation
+} from "../../generated/graphqlHooks";
+import {
+  ApplicantApplicationDocument,
+  ApplicantCreatedApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
+  Application,
+  ApplicationStatus,
+  Company,
+  Job
+} from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
 
-type JovDetailsProps = {
+type JobDetailsProps = {
   job: Omit<
     Job,
     | "_id"
@@ -28,7 +46,7 @@ type JovDetailsProps = {
   withCompanyAvatar?: boolean;
 };
 
-const JobDetails: React.FC<JovDetailsProps> = ({
+const JobDetails: React.FC<JobDetailsProps> = ({
   job,
   company,
   application,
@@ -37,6 +55,58 @@ const JobDetails: React.FC<JovDetailsProps> = ({
 }) => {
   const classes = useStyles();
   const user = useUser();
+  const mutationVariables = {
+    variables: {
+      id: application?._id
+    }
+  };
+  const [showInterestInJob] = useShowInterestInJobMutation({
+    ...mutationVariables,
+    update: (cache) => {
+      updateCacheAfterRemove(cache, ApplicantCreatedApplicationsDocument, application._id);
+    }
+  });
+  const [confirmInterestInJob] = useConfirmInterestInJobMutation(mutationVariables);
+  const [removeApplication] = useRemoveApplicationMutation({
+    ...mutationVariables,
+    refetchQueries: [
+      ApplicantCreatedApplicationsDocument,
+      ApplicantViewableApplicationsDocument,
+      ApplicantApplicationDocument
+    ]
+  });
+
+  const confirmDiscard = useConfirm({
+    title: "Confirm discard",
+    text: "Are you sure you want discard this job? You will not be able to apply to this job after discarding it."
+  });
+
+  const primaryButtonMap: Record<string, Partial<ButtonProps>> = {
+    [ApplicationStatus.CREATED]: {
+      children: "I'm Interested",
+      onClick: () => {
+        showInterestInJob().then(() =>
+          alertSuccess(
+            "You've shown interest in this job. This job will appear under applications if you get matched with it"
+          )
+        );
+      }
+    },
+    [ApplicationStatus.MATCHED]: {
+      children: "Apply",
+      onClick: () => confirmInterestInJob().then(() => alertSuccess("You've applied to this job."))
+    },
+    [ApplicationStatus.INTERESTED]: {
+      children: "Showed Interest",
+      disabled: true
+    },
+    [ApplicationStatus.UNDER_REVIEW]: {
+      children: "Applied",
+      disabled: true
+    }
+  };
+
+  const statusesWithDiscardButton = [ApplicationStatus.CREATED, ApplicationStatus.MATCHED];
 
   const companyLinkProps = {
     ...(!disableCompanyLink && {
@@ -63,16 +133,29 @@ const JobDetails: React.FC<JovDetailsProps> = ({
       </Link>
       <Typography color="textSecondary">{employmentTypeToReadable(job.employmentType)}</Typography>
       <Typography color="textSecondary">{job.location}</Typography>
-      {application && application.applicantId === user.uid && (
-        <div className={classes.actionArea}>
-          <Button color="primary" variant="contained" className={classes.primaryAction}>
-            Apply
-          </Button>
-          <Button color="primary" variant="outlined">
-            Discard
-          </Button>
-        </div>
-      )}
+      {application &&
+        application.applicantId === user.uid &&
+        Object.keys(primaryButtonMap).includes(application.status) && (
+          <div className={classes.actionArea}>
+            <Button
+              color="primary"
+              variant="contained"
+              className={classes.primaryAction}
+              {...primaryButtonMap[application.status]}
+            />
+            {statusesWithDiscardButton.includes(application.status) && (
+              <Button
+                color="primary"
+                variant="outlined"
+                onClick={() => {
+                  confirmDiscard(removeApplication);
+                }}
+              >
+                Discard
+              </Button>
+            )}
+          </div>
+        )}
       <Divider className={classes.headerDivider} />
 
       <Typography variant="h6" gutterBottom>
@@ -119,8 +202,8 @@ const avatarRatio = 4 / 5;
 
 const useStyles = makeStyles((theme: Theme) => ({
   avatar: {
-    height: avatarRatio * COMPANY_AVATAR_DIMENSION,
-    width: avatarRatio * COMPANY_AVATAR_DIMENSION,
+    height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
+    width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
     marginBottom: theme.spacing(2)
   },
   actionArea: {

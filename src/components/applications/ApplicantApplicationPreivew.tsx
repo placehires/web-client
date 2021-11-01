@@ -12,11 +12,11 @@ import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_APPLICATION_STATUS_OPTIONS } from "../../constants/general";
 import {
-  useRemoveApplicationMutation,
-  useSendApplicationMutation
+  useConfirmInterestInJobMutation,
+  useRemoveApplicationMutation
 } from "../../generated/graphqlHooks";
 import {
-  ApplicantApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
   Application,
   ApplicationStatus
 } from "../../generated/graphqlTypes";
@@ -35,7 +35,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
 }) => {
   const applied = status != ApplicationStatus.CREATED;
   const classes = useStyles({ applied });
-  const [applyToJob, { loading }] = useSendApplicationMutation();
+  const [applyToJob, { loading }] = useConfirmInterestInJobMutation();
   const [removeApplication] = useRemoveApplicationMutation();
 
   const handleApply = async () => {
@@ -47,7 +47,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
     await removeApplication({
       variables: { id: _id },
       update: (cache) => {
-        updateCacheAfterRemove(cache, ApplicantApplicationsDocument, _id);
+        updateCacheAfterRemove(cache, ApplicantViewableApplicationsDocument, _id);
       }
     });
   };

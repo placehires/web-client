@@ -1,18 +1,17 @@
 import { Grid, Typography } from "@material-ui/core";
 import { makeStyles, Theme } from "@material-ui/core/styles";
-import React, { useState } from "react";
-import { RECRUITER_ROLE } from "../../constants/general";
+import React from "react";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
   useQuestionnaireResultProgressQuery,
   useRecruiterApplicationsByStatusQuery
 } from "../../generated/graphqlHooks";
 import { ApplicationStatus } from "../../generated/graphqlTypes";
+import ApplicationPreview from "../applications/RecruiterApplicationPreview";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import DashboardTop from "./DashboardTop";
 import InfoBox from "./InfoBox";
-import MatchCard from "./MatchCard";
 import QuestionnaireBox from "./QuestionnaireBox";
 
 const RecruiterDashboard = () => {
@@ -32,9 +31,6 @@ const RecruiterDashboard = () => {
   });
   const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
     useQuestionnaireResultProgressQuery();
-  const [numInterviews, setNumInterviews] = useState(
-    selectedData?.recruiterApplicationsByStatus.length || 0
-  );
   const classes = useStyles();
 
   const loading = underReviewLoading || selectedLoading || loadingQuestionnaireProgress;
@@ -44,10 +40,6 @@ const RecruiterDashboard = () => {
   if (error) return <h1>{error.message}</h1>;
 
   const numNewMatches = underReviewData?.recruiterApplicationsByStatus.length || 0;
-
-  const addInterview = () => {
-    setNumInterviews(numInterviews + 1);
-  };
 
   return (
     <>
@@ -64,7 +56,10 @@ const RecruiterDashboard = () => {
           <InfoBox type="newMatches" value={numNewMatches} />
         </Grid>
         <Grid item xs={6}>
-          <InfoBox type="upcomingInterviews" value={numInterviews} />
+          <InfoBox
+            type="upcomingInterviews"
+            value={selectedData?.recruiterApplicationsByStatus?.length || 0}
+          />
         </Grid>
         <Grid item xs={12}>
           <BoxLayout>
@@ -79,12 +74,7 @@ const RecruiterDashboard = () => {
                 </Typography>
               ) : (
                 underReviewData.recruiterApplicationsByStatus.map((application) => (
-                  <MatchCard
-                    application={application}
-                    userRole={RECRUITER_ROLE}
-                    key={application._id}
-                    callback={addInterview}
-                  />
+                  <ApplicationPreview application={application} key={application._id} />
                 ))
               )}
             </div>

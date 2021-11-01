@@ -43,12 +43,13 @@ const CompanyOverviewModal: React.FC<CompanyOverviewModalProps> = ({
           website: yup.string().url("Please provide a valid URL").nullable()
         }),
         onSaveSubmit: async (values) => {
-          const { industry, ...basicInfo } = values;
+          const { industry, companySize, ...basicInfo } = values;
           await updateCompany({
             variables: {
               id: defaultValues._id,
               basicInfo: {
                 ...basicInfo,
+                companySize: Number(companySize),
                 industryId: industry._id
               }
             }

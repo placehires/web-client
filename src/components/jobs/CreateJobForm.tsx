@@ -5,7 +5,8 @@ import {
   FormikDatePicker,
   FormikRichTextField,
   FormikSlider,
-  FormikTextField
+  FormikTextField,
+  updateCacheAfterAdd
 } from "@matchii-dev/react-component-library";
 import {
   Button,
@@ -38,12 +39,20 @@ import {
   JobTemplateByPositionDocument,
   LanguageProficiencyType,
   Position,
+  RecruiterJobsDocument,
   Skill
 } from "../../generated/graphqlTypes";
 import { useCustomLazyQuery } from "../../hooks/apolloHooks";
 import JobDetails from "./JobDetails";
 
 const steps = ["Basic Information", "Job Details", "Preview"];
+const minDaysTillFilterDeadline = process.env.GATSBY_ACTIVE_ENV === "production" ? 14 : 4;
+const salaryMin = 10;
+const salaryMax = 30;
+const yoeMin = 0;
+const yoeMax = 10;
+const minMaxAppliedApplicants = 15;
+const minMaxFilteredApplicants = 5;
 
 const emptyJobDetails = {
   description: "",
@@ -57,10 +66,11 @@ const emptyForm = {
   location: "",
   language: "",
   languageLevel: null as LanguageProficiencyType,
-  salary: [10, 30],
-  yearsOfExperience: [0, 10],
-  filterDeadline: addDays(new Date(), 14),
-  maxFilteredApplicants: 5,
+  salary: [salaryMin, salaryMax],
+  yearsOfExperience: [yoeMin, yoeMax],
+  filterDeadline: addDays(new Date(), minDaysTillFilterDeadline),
+  maxAppliedApplicants: minMaxAppliedApplicants,
+  maxFilteredApplicants: minMaxFilteredApplicants,
   ...emptyJobDetails
 };
 
@@ -106,6 +116,15 @@ const CreateJobForm = () => {
   const [activeStep, setActiveStep] = React.useState(0);
   const formRef = useRef<HTMLFormElement>();
   const descriptionEditorStateRef = useRef<EditorState>();
+
+  const updateDescription = (formikProps: FormikProps<JobForm>) => {
+    formikProps.setValues((values) => ({
+      ...values,
+      description: descriptionEditorStateRef.current
+        ? JSON.stringify(convertToRaw(descriptionEditorStateRef.current.getCurrentContent()))
+        : ""
+    }));
+  };
 
   const basicInfo = ({ values }: FormikProps<JobForm>) => {
     return (
@@ -158,11 +177,14 @@ const CreateJobForm = () => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <FormikDatePicker
-              name="filterDeadline"
+            <FormikTextField
+              name="maxAppliedApplicants"
               required
-              minDate={addDays(new Date(), 14)}
               fullWidth
+              type="number"
+              inputProps={{
+                min: minMaxAppliedApplicants
+              }}
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -172,33 +194,39 @@ const CreateJobForm = () => {
               fullWidth
               type="number"
               inputProps={{
-                min: 5
+                min: minMaxFilteredApplicants
               }}
             />
           </Grid>
-          <Grid item xs={12} sm={6}>
-            <FormikSlider
-              aria-labelledby="range-slider"
-              valueLabelDisplay="auto"
-              step={1}
-              min={0}
-              max={10}
-              name="yearsOfExperience"
-              marks={yearsOfExpSliderMarks}
-              aria-label="Years of Experience"
+          <Grid item xs={12}>
+            <FormikDatePicker
+              name="filterDeadline"
+              required
+              minDate={addDays(new Date(), minDaysTillFilterDeadline)}
+              fullWidth
             />
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormikSlider
-              aria-labelledby="range-slider"
+              aria-labelledby="Years of Experience"
               valueLabelDisplay="auto"
               step={1}
-              min={10}
-              max={30}
+              min={yoeMin}
+              max={yoeMax}
+              name="yearsOfExperience"
+              marks={yearsOfExpSliderMarks}
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormikSlider
+              aria-labelledby="Hourly salary"
+              valueLabelDisplay="auto"
+              step={1}
+              min={salaryMin}
+              max={salaryMax}
               name="salary"
               label="Salary (hourly)"
               marks={salarySliderMarks}
-              aria-label="Hourly salary"
             />
           </Grid>
         </Grid>
@@ -212,7 +240,11 @@ const CreateJobForm = () => {
         <div>
           {getStepContent(formikProps, activeStep)}
           <div className={classes.buttonArea}>
-            <Button disabled={activeStep === 0} onClick={handleBack} className={classes.backButton}>
+            <Button
+              disabled={activeStep === 0}
+              onClick={() => handleBack(formikProps)}
+              className={classes.backButton}
+            >
               Back
             </Button>
             <ExtendedButton
@@ -223,14 +255,7 @@ const CreateJobForm = () => {
                 if (activeStep < steps.length - 1) {
                   const nativelyValid = formRef.current.reportValidity();
                   if (nativelyValid) {
-                    formikProps.setValues((values) => ({
-                      ...values,
-                      description: descriptionEditorStateRef.current
-                        ? JSON.stringify(
-                            convertToRaw(descriptionEditorStateRef.current.getCurrentContent())
-                          )
-                        : ""
-                    }));
+                    updateDescription(formikProps);
                     setActiveStep((activeStep) => activeStep + 1);
                   }
                 } else {
@@ -340,7 +365,8 @@ const CreateJobForm = () => {
     }
   };
 
-  const handleBack = () => {
+  const handleBack = (formikProps: FormikProps<JobForm>) => {
+    updateDescription(formikProps);
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
@@ -366,6 +392,11 @@ const CreateJobForm = () => {
               skills: skills.map((skill) => skill._id),
               certifications: certifications.map((certification) => certification._id)
             }
+          },
+          update: (cache, { data }) => {
+            updateCacheAfterAdd(cache, RecruiterJobsDocument, data.createJob, {
+              unshift: true
+            });
           }
         });
         await navigate(`/app/jobs/${createdJobData.createJob._id}`);

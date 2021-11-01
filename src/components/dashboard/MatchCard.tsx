@@ -18,12 +18,12 @@ import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
+  useConfirmInterestInJobMutation,
   useRemoveApplicationMutation,
-  useSendApplicationMutation,
   useUpdateApplicationStatusMutation
 } from "../../generated/graphqlHooks";
 import {
-  ApplicantApplicationsDocument,
+  ApplicantViewableApplicationsDocument,
   Application,
   ApplicationStatus,
   RecruiterApplicationsByStatusDocument
@@ -46,7 +46,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   callback
 }) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const [applyToJob, { loading: applyLoading }] = useSendApplicationMutation();
+  const [applyToJob, { loading: applyLoading }] = useConfirmInterestInJobMutation();
   const [removeApplication] = useRemoveApplicationMutation();
   const [updateApplicationStatus, { loading: updateLoading }] =
     useUpdateApplicationStatusMutation();
@@ -68,7 +68,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       await removeApplication({
         variables: { id: _id },
         update: (cache) => {
-          updateCacheAfterRemove(cache, ApplicantApplicationsDocument, _id);
+          updateCacheAfterRemove(cache, ApplicantViewableApplicationsDocument, _id);
         }
       });
       alertSuccess("Your match was cancelled.");

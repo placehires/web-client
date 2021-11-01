@@ -1,7 +1,11 @@
 import { Typography } from "@material-ui/core";
 import { navigate } from "gatsby";
 import React from "react";
-import { useRecruiterJobsQuery } from "../../generated/graphqlHooks";
+import {
+  useQuestionnaireResultProgressQuery,
+  useRecruiterJobsQuery
+} from "../../generated/graphqlHooks";
+import { useUser } from "../../hooks/authHooks";
 import PrivateLayout from "../../layout/PrivateLayout";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
@@ -10,6 +14,10 @@ import RecruiterJobPreview from "./RecruiterJobPreview";
 
 const RecruiterJobs = () => {
   const { data, loading } = useRecruiterJobsQuery();
+  const { data: progressData, loading: loadingProgress } = useQuestionnaireResultProgressQuery();
+  const user = useUser();
+  const canAddNewJob =
+    user.emailVerified && progressData && progressData.questionnaireResultProgress === 100;
 
   return (
     <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
@@ -19,10 +27,14 @@ const RecruiterJobs = () => {
           subtitle="View all your previous and current job postings"
           action={{
             icon: "add",
-            onClick: () => navigate("/app/jobs/create")
+            onClick: () => navigate("/app/jobs/create"),
+            disabled: !canAddNewJob,
+            disabledTooltipText: user.emailVerified
+              ? "Please complete the questionnaire first"
+              : "Please verify your email first"
           }}
         />
-        {loading ? (
+        {loading || loadingProgress ? (
           <LoadingComponent />
         ) : data && !data.recruiterJobs.length ? (
           <BoxLayout>

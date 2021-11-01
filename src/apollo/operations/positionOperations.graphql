@@ -1,5 +1,5 @@
 query Positions($industry: ObjectID) {
-  positions(industry: $industry) {
+  positions(industry: $industry, sortNameBy: ASC) {
     _id
     name
     industries

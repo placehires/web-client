@@ -41,8 +41,7 @@ const OurStory: React.FC<any> = ({ data }) => {
     headerImage: headerImageRes,
     hoang,
     seb,
-    dylan,
-    mariana
+    dylan
   } = data;
   const classes = useStyles();
   const headerImage = getImage(headerImageRes);
@@ -72,13 +71,6 @@ const OurStory: React.FC<any> = ({ data }) => {
             linkedInUsername="hoangbn"
             title="CTO"
             name="Hoang Nguyen"
-          />
-          <AvatarItem
-            fluid={getImage(mariana)}
-            alt="Matchii Designer Mariana Marquez Avatar"
-            linkedInUsername="mariana-marquez-fransi-763780118"
-            title="UX/UI Designer"
-            name="Mariana Marquez"
           />
         </Grid>
         {(infoSections as any[]).map(({ header, content }, index) => (
@@ -118,9 +110,6 @@ export const ourStoryPageQuery = graphql`
     dylan: file(relativePath: { eq: "dylan.png" }) {
       ...fluidImage
     }
-    mariana: file(relativePath: { eq: "mariana.png" }) {
-      ...fluidImage
-    }
   }
 `;
 
@@ -137,6 +126,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     ...noBackgroundWrapper()
   },
   avatarsWrapper: {
+    justifyContent: "center",
     paddingTop: theme.spacing(4),
     [theme.breakpoints.only("sm")]: {
       ...gridWidthAndMargin(theme, 2)
