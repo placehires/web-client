@@ -41,7 +41,6 @@ import {
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
-import useForceRerender from "../hooks/useForceRerender";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
@@ -74,7 +73,6 @@ const PrivateHeader: React.FC = () => {
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
-  const forceUpdate = useForceRerender();
   const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
   const classes = useStyles();
@@ -82,7 +80,8 @@ const PrivateHeader: React.FC = () => {
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },
     skip: !user,
-    onSubscriptionData: ({ subscriptionData }) => addNotification(subscriptionData.data.notificationAdded)
+    onSubscriptionData: ({ subscriptionData }) =>
+      addNotification(subscriptionData.data.notificationAdded)
   });
 
   const handleAnchorClose = () => setAnchorEl(null);

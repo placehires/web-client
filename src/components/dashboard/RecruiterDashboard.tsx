@@ -88,11 +88,6 @@ const RecruiterDashboard = () => {
 const useStyles = makeStyles((theme: Theme) => ({
   grid: {
     marginTop: theme.spacing(LAYOUT_PADDING)
-  },
-  matchingApplication: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between"
   }
 }));
 

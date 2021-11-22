@@ -98,7 +98,7 @@ const useStyles = makeStyles<Theme, Pick<ApplicantJobPreviewProps, "applicationI
     applicationInfo: {
       marginTop: theme.spacing(1)
     },
-    divider:{
+    divider: {
       margin: theme.spacing(3, 0)
     }
   })

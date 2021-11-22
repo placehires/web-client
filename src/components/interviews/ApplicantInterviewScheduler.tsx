@@ -194,10 +194,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     flexDirection: "row"
   },
-  timeSelectArea: {
-    display: "flex",
-    flexDirection: "column"
-  },
   slot: {
     display: "flex",
     flexDirection: "row",
