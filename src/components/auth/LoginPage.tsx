@@ -1,6 +1,6 @@
-import { Avatar, Box, Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import { Avatar, Box, Button, Typography } from "@mui/material";
 import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import React from "react";
 import LoginForm from "../../components/auth/LoginForm";
@@ -22,7 +22,7 @@ type LoginPageProps = {
 };
 
 const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
-  const classes = useStyles({ business });
+  const { classes } = useStyles({ business });
   const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
   const seoTitle = "Login as " + (business ? "Business" : "Applicant");
   useAuthRedirect(redirectLink);
@@ -61,10 +61,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
   );
 };
 
-const useStyles = makeStyles<Theme, LoginPageProps>((theme: Theme) => ({
-  title: (props) => ({
+const useStyles = makeStyles<LoginPageProps>()((theme, props) => ({
+  title: {
     marginBottom: theme.spacing(props.business ? 3 : 2)
-  }),
+  },
   avatar: {
     margin: theme.spacing(1),
     backgroundColor: theme.palette.secondary.main

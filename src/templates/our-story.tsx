@@ -1,5 +1,6 @@
-import { Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Grid, Typography } from "@mui/material";
+import { Theme } from "@mui/material/styles";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import React from "react";
@@ -9,7 +10,7 @@ import { noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <Grid item xs={3} className={classes.avatarWrapper}>
@@ -43,7 +44,7 @@ const OurStory: React.FC<any> = ({ data }) => {
     seb,
     dylan
   } = data;
-  const classes = useStyles();
+  const { classes } = useStyles();
   const headerImage = getImage(headerImageRes);
 
   return (
@@ -113,45 +114,51 @@ export const ourStoryPageQuery = graphql`
   }
 `;
 
-const gridWidthAndMargin = (theme: Theme, spacing: number) => ({
-  width: `calc(100% + ${theme.spacing(spacing)})`,
-  margin: theme.spacing(-spacing / 2),
-  "& $avatarWrapper": {
-    padding: theme.spacing(spacing / 2)
-  }
-});
+const useStyles = makeStyles()((theme, _, createRef) => {
+  const avatarWrapper = {
+    ref: createRef()
+  };
 
-const useStyles = makeStyles((theme: Theme) => ({
-  bodyWrapper: {
-    ...noBackgroundWrapper()
-  },
-  avatarsWrapper: {
-    justifyContent: "center",
-    paddingTop: theme.spacing(4),
-    [theme.breakpoints.only("sm")]: {
-      ...gridWidthAndMargin(theme, 2)
-    },
-    [theme.breakpoints.only("md")]: {
-      ...gridWidthAndMargin(theme, 4)
-    },
-    [theme.breakpoints.up("lg")]: {
-      ...gridWidthAndMargin(theme, 8)
+  const gridWidthAndMargin = (theme: Theme, spacing: number) => ({
+    width: `calc(100% + ${theme.spacing(spacing)})`,
+    margin: theme.spacing(-spacing / 2),
+    [`& .${avatarWrapper.ref}`]: {
+      padding: theme.spacing(spacing / 2)
     }
-  },
-  avatarWrapper: {},
-  avatar: {
-    width: "100%",
-    marginBottom: theme.spacing(0.5)
-  },
-  link: {
-    textDecoration: "none",
-    color: "inherit"
-  },
-  label: {
-    [theme.breakpoints.down("xs")]: {
-      display: "none"
+  });
+
+  return {
+    bodyWrapper: {
+      ...noBackgroundWrapper()
+    },
+    avatarsWrapper: {
+      justifyContent: "center",
+      paddingTop: theme.spacing(4),
+      [theme.breakpoints.only("sm")]: {
+        ...gridWidthAndMargin(theme, 2)
+      },
+      [theme.breakpoints.only("md")]: {
+        ...gridWidthAndMargin(theme, 4)
+      },
+      [theme.breakpoints.up("lg")]: {
+        ...gridWidthAndMargin(theme, 8)
+      }
+    },
+    avatarWrapper,
+    avatar: {
+      width: "100%",
+      marginBottom: theme.spacing(0.5)
+    },
+    link: {
+      textDecoration: "none",
+      color: "inherit"
+    },
+    label: {
+      [theme.breakpoints.down("sm")]: {
+        display: "none"
+      }
     }
-  }
-}));
+  };
+});
 
 export default OurStory;

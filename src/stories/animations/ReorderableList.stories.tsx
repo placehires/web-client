@@ -1,6 +1,6 @@
-import { IconButton, Theme, Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import DeleteIcon from "@material-ui/icons/Delete";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { IconButton, Typography } from "@mui/material";
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";
@@ -18,7 +18,7 @@ const skills = [
 ];
 
 const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (args) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <ReorderableList
@@ -29,7 +29,7 @@ const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (arg
             <Typography variant="h6" className={classes.title}>
               {skill.name}
             </Typography>
-            <IconButton onClick={() => console.log("YA")}>
+            <IconButton onClick={() => console.log("YA")} size="large">
               <DeleteIcon />
             </IconButton>
           </>
@@ -60,7 +60,7 @@ ListWithOverflow.args = {
   ]
 };
 
-const useStyles = makeStyles<Theme>((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   title: {
     flex: 1
   },

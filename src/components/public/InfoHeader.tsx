@@ -1,5 +1,5 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Typography } from "@mui/material";
 import React from "react";
 import { headerBottomBorder } from "../../constants/styles";
 
@@ -16,7 +16,7 @@ const InfoHeader: React.FC<InfoHeaderProps> = ({
   maxWidth = 655,
   center
 }) => {
-  const classes = useStyles({ headerBorderWidth, maxWidth, center: center });
+  const { classes } = useStyles({ headerBorderWidth, maxWidth, center: center });
   const align = center ? "center" : "inherit";
 
   return (
@@ -28,8 +28,8 @@ const InfoHeader: React.FC<InfoHeaderProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<InfoHeaderProps>>((theme: Theme) => ({
-  header: (props) => ({
+const useStyles = makeStyles<Partial<InfoHeaderProps>>()((theme, props) => ({
+  header: {
     maxWidth: props.maxWidth,
     ...headerBottomBorder(theme, {
       width: props.headerBorderWidth,
@@ -42,7 +42,7 @@ const useStyles = makeStyles<Theme, Partial<InfoHeaderProps>>((theme: Theme) => 
       marginRight: "auto",
       marginLeft: "auto"
     })
-  })
+  }
 }));
 
 export default InfoHeader;

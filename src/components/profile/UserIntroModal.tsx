@@ -4,7 +4,7 @@ import {
   FormikDialog,
   FormikTextField
 } from "@matchii-dev/react-component-library";
-import { Box, Grid } from "@material-ui/core";
+import { Box, Grid } from "@mui/material";
 import { pick } from "lodash";
 import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";

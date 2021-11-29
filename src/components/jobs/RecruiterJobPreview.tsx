@@ -1,6 +1,6 @@
-import { Avatar } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Avatar } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { navigate } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
@@ -15,7 +15,7 @@ type RecruiterJobPreviewProps = {
 const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
   job: { _id, position, location, company, employmentType }
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <BoxLayout>
@@ -35,7 +35,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   wrapper: {
     display: "flex",
     cursor: "pointer"

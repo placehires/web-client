@@ -1,13 +1,13 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import { MDXProvider, MDXProviderProps } from "@mdx-js/react";
+import { Typography } from "@mui/material";
 import classNames from "classnames";
 import React, { useMemo } from "react";
 
 const MDXProviderWithComponents: React.FC<Omit<MDXProviderProps, "components">> = ({
   children
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const headerComponents = useMemo(() => {
     const result = {} as any;
@@ -38,7 +38,7 @@ const MDXProviderWithComponents: React.FC<Omit<MDXProviderProps, "components">> 
   );
 };
 
-const useStyles = makeStyles({
+const useStyles = makeStyles()({
   typography: {
     margin: "revert"
   },

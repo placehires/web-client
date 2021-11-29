@@ -1,7 +1,7 @@
-import Divider from "@material-ui/core/Divider";
-import Grid from "@material-ui/core/Grid";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import Divider from "@mui/material/Divider";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 import BlogPostCard from "../components/public/BlogPostCard";
@@ -36,7 +36,7 @@ const query = graphql`
 
 const Blog = () => {
   const { allMdx, headerImage } = useStaticQuery(query);
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <PublicLayout headerImage={headerImage.childImageSharp.gatsbyImageData} headerPageTitle="Blog">
@@ -65,7 +65,7 @@ const Blog = () => {
 
 export default Blog;
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   panelRow: {
     margin: theme.spacing(3, 0, 2)
   },

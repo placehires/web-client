@@ -1,6 +1,6 @@
-import { Button, Paper, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExpandLess, ExpandMore } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { ExpandLess, ExpandMore } from "@mui/icons-material";
+import { Button, Paper, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
@@ -29,7 +29,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   className,
   expandableArea
 }) => {
-  const classes = useStyles({ withoutPadding, withoutMargin, minHeight });
+  const { classes } = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
@@ -41,6 +41,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
         <div className={classes.moreWrapper}>
           <Button
             className={classes.moreButton}
+            color="inherit"
             onClick={() => setExpanded(!expanded)}
             endIcon={<ExpandIcon fontSize="large" color="inherit" />}
           >
@@ -56,24 +57,24 @@ const borderRadius = 10;
 const padding = 3;
 const paddingXs = 2;
 
-const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
-  paper: (props) => ({
+const useStyles = makeStyles<StyleProps>()((theme, props) => ({
+  paper: {
     marginBottom: theme.spacing(props.withoutMargin ? 0 : 2),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
     borderRadius: borderRadius,
     padding: props.withoutPadding ? 0 : theme.spacing(padding),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       padding: props.withoutPadding ? 0 : theme.spacing(paddingXs)
     }
-  }),
-  moreWrapper: (props) => ({
+  },
+  moreWrapper: {
     borderTop: "1px solid rgba(0, 0, 0, 0.12)",
     margin: props.withoutPadding ? 0 : theme.spacing(padding, -padding, -padding),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       margin: props.withoutPadding ? 0 : theme.spacing(paddingXs, -paddingXs, -paddingXs)
     }
-  }),
+  },
   moreButton: {
     width: "100%",
     textTransform: "none",

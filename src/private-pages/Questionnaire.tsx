@@ -1,4 +1,4 @@
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import { chunk, inRange, pick } from "lodash";
@@ -17,7 +17,7 @@ import PrivateLayout from "../layout/PrivateLayout";
 type QuestionnaireProps = RouteComponentProps;
 
 const Questionnaire: React.FC<QuestionnaireProps> = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [showCover, setShowCover] = useState(true);
   const { data: questionnaireResultData, loading: loadingQuestionnaireResult } =
     useQuestionnaireResultQuery();
@@ -109,7 +109,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   wrapper: {
     justifyContent: "center",
     alignItems: "center"

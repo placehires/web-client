@@ -1,6 +1,6 @@
-import { Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { CheckCircle } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { CheckCircle } from "@mui/icons-material";
+import { Button, Typography } from "@mui/material";
 import React from "react";
 import BoxLayout from "../BoxLayout";
 
@@ -15,7 +15,7 @@ const QuestionnaireStartCover: React.FC<QuestionnaireStartCoverProps> = ({
   progress,
   forRecruiter
 }) => {
-  const classes = useStyles({});
+  const { classes } = useStyles();
 
   const iconTitle = (title: string) => {
     return (
@@ -59,7 +59,7 @@ const QuestionnaireStartCover: React.FC<QuestionnaireStartCoverProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   root: {
     padding: theme.spacing(6),
     marginTop: theme.spacing(-2)

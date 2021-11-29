@@ -1,4 +1,4 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
+import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import {
   Checkbox,
   FormControl,
@@ -10,8 +10,7 @@ import {
   RadioGroup,
   TextField,
   Typography
-} from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+} from "@mui/material";
 import { useLocation } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";
@@ -34,7 +33,7 @@ const IMAGE_QUERY = graphql`
 `;
 
 const ContactUs = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const userType = ((useLocation().state as any)?.userType || "") as "applicant" | "recruiter";
   const imagesQueryResult = useStaticQuery(IMAGE_QUERY);
   const headerImage = imagesQueryResult.headerImage.childImageSharp.gatsbyImageData;
@@ -185,7 +184,6 @@ const ContactUs = () => {
               <Grid item xs={12}>
                 <TextField
                   onChange={handleInputChange}
-                  autoComplete="tel-national"
                   name="comments"
                   label="Comments"
                   multiline
@@ -193,9 +191,6 @@ const ContactUs = () => {
                   variant="outlined"
                   className={classes.textArea}
                   {...TEXT_FIELD_OPTIONS}
-                  InputProps={{
-                    notched: false
-                  }}
                 />
                 <FormGroup>
                   <FormControlLabel
@@ -239,7 +234,7 @@ const ContactUs = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   bodyWrapper: {
     padding: theme.spacing(4, 0)
   },
@@ -247,13 +242,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     margin: theme.spacing(2, 0)
   },
   textArea: {
-    marginBottom: theme.spacing(2),
-    "& .MuiInputLabel-outlined.MuiInputLabel-shrink": {
-      transform: "translate(0, -6px) scale(0.75)"
-    },
-    "& .MuiOutlinedInput-multiline": {
-      marginTop: theme.spacing(2)
-    }
+    marginBottom: theme.spacing(2)
   },
   submit: {
     marginTop: theme.spacing(2)

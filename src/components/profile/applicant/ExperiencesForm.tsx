@@ -1,5 +1,5 @@
 import { FormikAutocomplete, FormikTextField } from "@matchii-dev/react-component-library";
-import { Avatar, Checkbox, FormControlLabel, Grid } from "@material-ui/core";
+import { Avatar, Checkbox, FormControlLabel, Grid } from "@mui/material";
 import { useField } from "formik";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../../constants/general";

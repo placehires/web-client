@@ -1,7 +1,7 @@
-import { Box, Button, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import CheckIcon from "@material-ui/icons/Check";
-import ClearIcon from "@material-ui/icons/Clear";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import CheckIcon from "@mui/icons-material/Check";
+import ClearIcon from "@mui/icons-material/Clear";
+import { Box, Button, Grid, Typography } from "@mui/material";
 import React from "react";
 import PreviewCard from "../components/PreviewCard";
 import { LAYOUT_PADDING } from "../constants/styles";
@@ -60,7 +60,7 @@ const MORE = [
 ];
 
 const DiscoverRestaurant = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const restaurant = RESTAURANT;
   const moreRestaurants = MORE;
 
@@ -175,7 +175,7 @@ const OptionSection = ({ supported, text }: any) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   main: {
     padding: theme.spacing(LAYOUT_PADDING)
   },
@@ -189,7 +189,7 @@ const useStyles = makeStyles((theme: Theme) => ({
   moreRestaurant: {
     padding: theme.spacing(LAYOUT_PADDING),
     borderLeft: "2px solid #EDEDED",
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       display: "none"
     }
   },

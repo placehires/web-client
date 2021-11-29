@@ -1,6 +1,5 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
-import { Container, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
+import { Container, Grid, Typography } from "@mui/material";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
 import React from "react";
@@ -16,7 +15,7 @@ import { PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
 const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <Grid item xs={12} md={4}>
@@ -78,7 +77,7 @@ const HomePage: React.FC<any> = ({ data }) => {
     theHub,
     theBridge
   } = data;
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const headerImage = getImage(image1);
   const restaurantsImage = getImage(restaurants);
@@ -233,12 +232,12 @@ export const homePageQuery = graphql`
   }
 `;
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   main: {
     color: "#fff",
     height: "100%",
     alignItems: "center",
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       textAlign: "center"
     }
   },
@@ -246,7 +245,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     width: "100%",
     display: "flex",
     flexWrap: "wrap",
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       marginTop: theme.spacing(-6)
     }
   },
@@ -260,7 +259,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     display: "flex",
     width: "100%",
     justifyContent: "flex-end",
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       justifyContent: "center"
     }
   },

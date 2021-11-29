@@ -3,7 +3,7 @@ import {
   FormikDialog,
   FormikTextField
 } from "@matchii-dev/react-component-library";
-import { Grid } from "@material-ui/core";
+import { Grid } from "@mui/material";
 import { omit } from "lodash";
 import React from "react";
 import * as yup from "yup";

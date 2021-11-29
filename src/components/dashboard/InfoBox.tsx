@@ -1,5 +1,5 @@
-import { Hidden, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Hidden, Typography } from "@mui/material";
 import React from "react";
 import newInterviewsImg from "../../assets/newInterviewsIcon.png";
 import newMatchesImg from "../../assets/newMatchesIcon.png";
@@ -12,7 +12,7 @@ type InfoBoxProps = {
 
 // To use the InfoBox element, provide the header and desc as props and put the icon as a child element.
 const InfoBox: React.FC<InfoBoxProps> = ({ type, value }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <BoxLayout>
@@ -28,7 +28,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({ type, value }) => {
             {value != 1 && (type == "upcomingInterviews" ? "s" : "es")}
           </Typography>
           <Typography variant="body1" color="textSecondary">
-            <Hidden mdDown>
+            <Hidden lgDown>
               {type == "upcomingInterviews" ? "Check your schedule" : "Jobs you have matched with."}
             </Hidden>
           </Typography>
@@ -38,7 +38,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({ type, value }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   container: {
     display: "flex",
     alignItems: "center"

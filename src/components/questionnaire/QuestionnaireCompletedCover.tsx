@@ -1,5 +1,5 @@
-import { Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Typography } from "@mui/material";
 import React from "react";
 import BoxLayout from "../BoxLayout";
 
@@ -10,7 +10,7 @@ type QuestionnaireCompletedCoverProps = {
 const QuestionnaireCompletedCover: React.FC<QuestionnaireCompletedCoverProps> = ({
   onContinue
 }) => {
-  const classes = useStyles({});
+  const { classes } = useStyles();
 
   return (
     <BoxLayout className={classes.root}>
@@ -29,7 +29,7 @@ const QuestionnaireCompletedCover: React.FC<QuestionnaireCompletedCoverProps> = 
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   root: {
     padding: theme.spacing(6),
     marginTop: theme.spacing(-2)

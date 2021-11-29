@@ -1,5 +1,5 @@
-import { Button, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Grid, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
@@ -15,7 +15,7 @@ const HalfHalfImageSection: React.FC<HalfHalfSectionProps> = ({
   leftSectionProps,
   rightSectionProps
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div className={classes.wrapper}>
@@ -50,7 +50,7 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   extraWidth,
   imageStyle
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <Grid item xs={12} md={6}>
@@ -95,7 +95,7 @@ const HalfSection: React.FC<HalfSectionProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   wrapper: {
     ...FULL_SCREEN_WIDTH,
     backgroundColor: "rgb(44, 12, 84)",
@@ -119,7 +119,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     alignItems: "center"
   },
   halfSectionTitle: {
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       padding: theme.spacing(0, 4)
     },
     marginBottom: theme.spacing(1),

@@ -1,5 +1,5 @@
-import { Link, Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Link, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
 import BoxLayout from "../BoxLayout";
@@ -12,7 +12,7 @@ interface GeneralUserInfoProps {
 }
 
 const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [openUploadFile, setOpenUploadFile] = useState(false);
 
   return (
@@ -39,7 +39,7 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
   );
 };
 
-export const useStyles = makeStyles(() => ({
+export const useStyles = makeStyles()(() => ({
   fileWrapper: {
     display: "flex",
     alignItems: "center",

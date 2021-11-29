@@ -1,10 +1,10 @@
 import {
   catchAndDisplayFieldError,
   ExtendedButton,
-  FormikTextField
+  FormikTextField,
+  makeStyles
 } from "@matchii-dev/react-component-library";
-import Grid from "@material-ui/core/Grid";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import Grid from "@mui/material/Grid";
 import { Formik } from "formik";
 import React from "react";
 import * as yup from "yup";
@@ -17,7 +17,7 @@ import IndustryAutocomplete from "../input/IndustryAutocomplete";
 import OAuthOptions from "./OAuthOptions";
 
 const ApplicantSignupForm = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [signUpApplicant, { loading }] = useSignUpApplicantMutation();
 
   return (
@@ -103,7 +103,7 @@ const ApplicantSignupForm = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   form: {
     width: "100%"
   },

@@ -1,7 +1,7 @@
 import initStoryshots, { snapshotWithOptions } from "@storybook/addon-storyshots";
 import React from "react";
 
-jest.mock("@material-ui/core/Modal", () => () => <div id="modal" />);
+jest.mock("@mui/material/Modal", () => () => <div id="modal" />);
 
 initStoryshots({
   test: snapshotWithOptions({

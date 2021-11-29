@@ -1,8 +1,8 @@
-import { findSelectedOptions } from "@matchii-dev/react-component-library";
-import { Avatar, Button, Card, IconButton, Tooltip, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
-import { Edit } from "@material-ui/icons";
+import { findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
+import { Edit } from "@mui/icons-material";
+import { Avatar, Button, Card, IconButton, Tooltip, Typography } from "@mui/material";
+import { Theme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
 import React, { useRef, useState } from "react";
 import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
 import { Applicant } from "../../generated/graphqlTypes";
@@ -35,7 +35,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   headline
 }) => {
   const { jobPreferences, industryId } = applicant || {};
-  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
+  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   const [avatarPreview, setAvatarPreview] = useState(null);
   const avatarInput = useRef(null);
   const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
@@ -44,13 +44,13 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const { data: progressData } = useQuestionnaireResultProgressQuery();
   const canEditJobPreferences = progressData && progressData.questionnaireResultProgress === 100;
 
-  const classes = useStyles({ setAvatar, avatarURL, isCurrentUser });
+  const { classes } = useStyles({ setAvatar, avatarURL, isCurrentUser });
 
   const handleClick = () => setAvatar && avatarInput.current.click();
 
   return (
     <div className={classes.header}>
-      <IconButton className={classes.avatarWrapper} onClick={handleClick}>
+      <IconButton className={classes.avatarWrapper} onClick={handleClick} size="large">
         <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant} />
       </IconButton>
       <input
@@ -62,9 +62,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       />
       {!setAvatar && (
         <div className={classes.infoWrapper}>
-          <Typography variant="h4" className={classes.title}>
-            {title}
-          </Typography>
+          <Typography variant="h4">{title}</Typography>
           <Typography color="textSecondary">{location}</Typography>
           <Typography gutterBottom className={classes.headline}>
             {headline || ""}
@@ -121,7 +119,11 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       {setEditModal && (
         <div className={classes.actionArea}>
           {xsScreen ? (
-            <IconButton onClick={() => setEditModal(true)} className={classes.editIcon}>
+            <IconButton
+              onClick={() => setEditModal(true)}
+              className={classes.editIcon}
+              size="large"
+            >
               <Edit color="primary" />
             </IconButton>
           ) : (
@@ -140,22 +142,22 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<AvatarIntroProps & { isCurrentUser: boolean }>>(
-  (theme: Theme) => ({
+const useStyles = makeStyles<Partial<AvatarIntroProps & { isCurrentUser: boolean }>>()(
+  (theme, props) => ({
     header: {
       position: "relative",
       display: "flex",
       width: "100%",
       justifyContent: "center"
     },
-    avatarWrapper: (props) => ({
+    avatarWrapper: {
       padding: 0,
       position: "relative",
       alignSelf: "center",
       "&:hover": {
         opacity: props.setAvatar && 0.9
       }
-    }),
+    },
     avatar: {
       width: 150,
       height: 150

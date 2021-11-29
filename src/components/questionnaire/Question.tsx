@@ -1,6 +1,6 @@
-import { Divider, FormControl, FormControlLabel, Grid, Radio, RadioGroup } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Divider, FormControl, FormControlLabel, Grid, Radio, RadioGroup } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import React from "react";
 import BoxLayout from "../BoxLayout";
 
@@ -17,7 +17,7 @@ const Question: React.FC<QuestionProps> = ({
   guidingQuestion,
   options
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [value, setValue] = React.useState(options[0]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,7 +55,7 @@ const Question: React.FC<QuestionProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   guidingQuestion: {
     paddingBottom: theme.spacing(1),
     fontWeight: 600

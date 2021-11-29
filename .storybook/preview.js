@@ -1,6 +1,8 @@
 import { MockedProvider } from "@apollo/client/testing";
-import CssBaseline from "@material-ui/core/CssBaseline";
-import { createGenerateClassName, StylesProvider, ThemeProvider } from "@material-ui/core/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
+import createGenerateClassName from "@mui/styles/createGenerateClassName";
+import StylesProvider from "@mui/styles/StylesProvider";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
@@ -25,7 +27,9 @@ const generateClassName = createGenerateClassName();
 const StylesDecorator = (storyFn) => (
   <StylesProvider injectFirst generateClassName={generateClassName}>
     <CssBaseline />
-    <ThemeProvider theme={theme}>{storyFn()}</ThemeProvider>
+    <StyledEngineProvider injectFirst>
+      <ThemeProvider theme={theme}>{storyFn()}</ThemeProvider>
+    </StyledEngineProvider>
   </StylesProvider>
 );
 

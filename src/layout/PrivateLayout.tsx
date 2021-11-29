@@ -1,5 +1,5 @@
-import Container from "@material-ui/core/Container";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import Container from "@mui/material/Container";
 import classNames from "classnames";
 import React from "react";
 import EmailVerificationBar from "../components/EmailVerificationBar";
@@ -26,7 +26,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   maxWidth = "md",
   className = ""
 }) => {
-  const classes = useStyles({
+  const { classes } = useStyles({
     fullHeight,
     disableGutters,
     disableGuttersMobile,
@@ -45,13 +45,13 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) => ({
+const useStyles = makeStyles<Partial<PrivateLayoutProps>>()((theme, props) => ({
   outer: {
     display: "flex",
     flexFlow: "column",
     flex: 1
   },
-  body: (props) => ({
+  body: {
     display: "flex",
     flexFlow: "column",
     flex: 1,
@@ -63,7 +63,7 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
           paddingTop: theme.spacing(LAYOUT_PADDING),
           paddingBottom: theme.spacing(LAYOUT_PADDING)
         }),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       ...(props.disableGuttersMobile && {
         padding: 0
       }),
@@ -72,14 +72,14 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
         paddingRight: 0
       })
     }
-  }),
-  main: (props) => ({
+  },
+  main: {
     display: "flex",
     flexDirection: "column",
     ...(props.fullHeight && {
       flex: 1
     })
-  })
+  }
 }));
 
 export default PrivateLayout;

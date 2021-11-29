@@ -1,4 +1,4 @@
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import { useLocation } from "@reach/router";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
@@ -21,7 +21,7 @@ const LoadingComponent: React.FC<LoadingComponentProps> = ({
   const { pathname } = useLocation();
   const showingEmailBar = user && !user.emailVerified && pathname.startsWith("/app");
   const fixedHeightOffset = showingEmailBar ? TOOLBAR_HEIGHT + EMAIL_BAR_HEIGHT : TOOLBAR_HEIGHT;
-  const classes = useStyles({ fixed, fixedHeightOffset });
+  const { classes } = useStyles({ fixed, fixedHeightOffset });
 
   return (
     <div className={classes.loaderWrapper}>
@@ -30,9 +30,9 @@ const LoadingComponent: React.FC<LoadingComponentProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<LoadingComponentProps & { fixedHeightOffset: number }>>(
-  (theme: Theme) => ({
-    loaderWrapper: (props) => ({
+const useStyles = makeStyles<Partial<LoadingComponentProps & { fixedHeightOffset: number }>>()(
+  (theme, props) => ({
+    loaderWrapper: {
       display: "flex",
       justifyContent: "center",
       width: "100%",
@@ -42,7 +42,7 @@ const useStyles = makeStyles<Theme, Partial<LoadingComponentProps & { fixedHeigh
         left: 0,
         right: 0
       })
-    })
+    }
   })
 );
 

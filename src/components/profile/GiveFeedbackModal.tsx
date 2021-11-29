@@ -1,7 +1,10 @@
-import { alertSuccess, ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { TextField, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Rating from "@material-ui/lab/Rating";
+import {
+  alertSuccess,
+  ItemOperationsDialog,
+  makeStyles
+} from "@matchii-dev/react-component-library";
+import { TextField, Typography } from "@mui/material";
+import Rating from "@mui/material/Rating";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
 import { handleInputChangeWithName } from "../../utils/inputUtils";
@@ -12,7 +15,7 @@ interface GiveFeedbackModalProps {
 }
 
 const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const [formValues, setFormValues] = useState({ rating: 0, message: "" });
   const [createFeedback, { loading }] = useCreateFeedbackMutation();
@@ -64,7 +67,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) 
         variant="outlined"
         multiline
         rows={4}
-        rowsMax={6}
+        maxRows={6}
         onChange={handleFormChange}
         label="Details"
         fullWidth
@@ -73,7 +76,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) 
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   ratingContainer: {
     display: "flex",
     justifyContent: "center",

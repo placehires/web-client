@@ -1,6 +1,6 @@
-import { Radio, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { KeyboardArrowDown } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { KeyboardArrowDown } from "@mui/icons-material";
+import { Radio, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { QuestionOption } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
@@ -23,7 +23,7 @@ export type MatrixQuestionProps = {
 };
 
 const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNext }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
@@ -102,7 +102,7 @@ const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNe
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   box: {
     overflowX: "auto"
   },

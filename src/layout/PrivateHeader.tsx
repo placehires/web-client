@@ -1,3 +1,13 @@
+import { makeStyles } from "@matchii-dev/react-component-library";
+import {
+  AccountBox,
+  ExitToApp,
+  Home,
+  Note,
+  Notifications,
+  NotificationsPaused,
+  Work
+} from "@mui/icons-material";
 import {
   AppBar,
   Avatar,
@@ -14,18 +24,8 @@ import {
   Toolbar,
   Tooltip,
   Typography
-} from "@material-ui/core";
-import { AvatarTypeMap } from "@material-ui/core/Avatar/Avatar";
-import { makeStyles } from "@material-ui/core/styles";
-import {
-  AccountBox,
-  ExitToApp,
-  Home,
-  Note,
-  Notifications,
-  NotificationsPaused,
-  Work
-} from "@material-ui/icons";
+} from "@mui/material";
+import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
@@ -75,7 +75,7 @@ const PrivateHeader: React.FC = () => {
 
   const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },
@@ -160,7 +160,7 @@ const PrivateHeader: React.FC = () => {
               <SiteTitle signedIn={true} />
             </Grid>
             {user && (
-              <Grid item>
+              <Grid item display="flex">
                 <HeaderItem onClick="/app/dashboard" text="Home">
                   <Home />
                 </HeaderItem>
@@ -184,15 +184,17 @@ const PrivateHeader: React.FC = () => {
                     <Notifications />
                   </Badge>
                 </HeaderItem>
-                <IconButton color="inherit" onClick={(e) => handleOpenOptions(e, "profile")}>
+                <IconButton
+                  color="inherit"
+                  onClick={(e) => handleOpenOptions(e, "profile")}
+                  size="large"
+                >
                   <Avatar src={user.photoURL} className={classes.avatar} />
                 </IconButton>
                 <Menu
-                  id="menu-profile"
-                  getContentAnchorEl={null}
+                  id="appbar-menu"
                   anchorEl={anchorEl}
-                  style={{ top: 45 }}
-                  PaperProps={{ style: { width: 300 } }}
+                  PaperProps={{ style: { width: 300, maxHeight: "max(50%, 500px)" } }}
                   open={Boolean(anchorEl)}
                   onClose={handleAnchorClose}
                 >
@@ -275,10 +277,10 @@ const HeaderItem: React.FC<HeaderProps> = ({ onClick, text, children }) => {
   } as IconButtonProps;
 
   return (
-    <IconButton {...buttonProps} disableRipple>
+    <IconButton {...buttonProps} disableRipple size="large">
       <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
         {children}
-        <Hidden xsDown>
+        <Hidden smDown>
           <Typography variant="body2">{text}</Typography>
         </Hidden>
       </Box>
@@ -286,7 +288,7 @@ const HeaderItem: React.FC<HeaderProps> = ({ onClick, text, children }) => {
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   avatar: {
     width: "1.75rem",
     height: "1.75rem"

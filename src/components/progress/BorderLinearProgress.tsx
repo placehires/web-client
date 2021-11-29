@@ -1,5 +1,5 @@
-import { LinearProgress, LinearProgressProps } from "@material-ui/core";
-import { withStyles } from "@material-ui/core/styles";
+import { withStyles } from "@matchii-dev/react-component-library";
+import { LinearProgress, LinearProgressProps } from "@mui/material";
 import React from "react";
 
 export type AdditionalLinearProgressProps = {
@@ -15,12 +15,12 @@ const BorderLinearProgress: React.FC<AdditionalLinearProgressProps & LinearProgr
   return <LinearProgress {...linearProgressProps} />;
 };
 
-export default withStyles<any, any, AdditionalLinearProgressProps>(() => ({
-  root: (props) => ({
+export default withStyles(BorderLinearProgress, (_, props) => ({
+  root: {
     height: props.height || 10,
     borderRadius: props.borderRadius || props.height * 0.7 || 7
-  }),
-  bar: (props) => ({
+  },
+  bar: {
     borderRadius: props.borderRadius || props.height * 0.7 || 7
-  })
-}))(BorderLinearProgress);
+  }
+}));

@@ -1,6 +1,6 @@
-import { Container, Grid, Link as MLink, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Facebook, Instagram, LinkedIn, YouTube } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Facebook, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
+import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
@@ -21,7 +21,7 @@ const LOGO_QUERY = graphql`
 `;
 
 const Footer: React.FC = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const imagesQuery = useStaticQuery(LOGO_QUERY);
   const logoFixed = imagesQuery.logo.childImageSharp.gatsbyImageData;
   const footer = imagesQuery.footer.childImageSharp.gatsbyImageData;
@@ -123,7 +123,7 @@ const Footer: React.FC = () => {
 };
 
 const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <MLink
@@ -138,7 +138,7 @@ const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   wrapper: {
     color: "#fff",
     padding: theme.spacing(6)
@@ -152,7 +152,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     padding: "0 !important"
   },
   halfSeparator: {
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       display: "none"
     },
     flex: 1,

@@ -31,6 +31,10 @@ To view GraphQL schema and docs, go to http://localhost:3999/graphq
 
 ## Developing Components
 
+### Styling solution
+
+We use [tss-react](https://github.com/garronej/tss-react) as a replacement of [@mui/styles](https://mui.com/styles/basics/) after migrating from mui v4 to v5
+
 ### Storybook
 
 Isolate reusable components, and develop them using StoryBook. To run StoryBook, use the following command:

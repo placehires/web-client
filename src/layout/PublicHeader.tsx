@@ -1,5 +1,8 @@
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
+  Button,
   Collapse,
   Container,
   Grid,
@@ -10,9 +13,8 @@ import {
   ListItemText,
   Toolbar,
   Typography
-} from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ArrowForwardIos } from "@material-ui/icons";
+} from "@mui/material";
+import { Theme } from "@mui/material/styles";
 import classNames from "classnames";
 import { Link as GLink } from "gatsby";
 import { IGatsbyImageData } from "gatsby-plugin-image";
@@ -26,9 +28,7 @@ import SiteTitle from "./SiteTitle";
 
 const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
 
-const OPTIONS = PUBLIC_LINKS.slice(1, -1);
-
-const RIGHT_LINK = PUBLIC_LINKS.slice(-1);
+const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
@@ -45,7 +45,7 @@ type PublicHeaderProps = {
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
   const withBackground = !!(props.image || props.pageTitleOnBackground);
-  const classes = useStyles({ ...props, open, withBackground });
+  const { classes } = useStyles({ ...props, open, withBackground });
 
   const mainHeaderSection = (
     <Toolbar disableGutters className={classes.toolbar}>
@@ -82,19 +82,12 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             ))}
           </Grid>
           <Grid item className={classes.rightLinks}>
-            {/*{RIGHT_LINK.map((option) => (*/}
-            {/*  <Link*/}
-            {/*    key={option.to}*/}
-            {/*    component={GLink}*/}
-            {/*    to={option.to}*/}
-            {/*    underline="none"*/}
-            {/*    color="inherit"*/}
-            {/*    variant="h6"*/}
-            {/*    className={classes.rightTextLink}*/}
-            {/*  >*/}
-            {/*    {option.name}*/}
-            {/*  </Link>*/}
-            {/*))}*/}
+            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+              Sign up
+            </Button>
+            <Button variant="contained" color="primary" component={GLink} to="/login">
+              Sign In
+            </Button>
             <div className={classes.menuButton}>
               <Hamburger
                 toggled={open}
@@ -198,26 +191,26 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 };
 
 const hideMobile = (theme: Theme) => ({
-  [theme.breakpoints.down("sm")]: {
+  [theme.breakpoints.down("md")]: {
     display: "none"
   }
 });
 
-const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean; withBackground: boolean }>(
-  (theme: Theme) => ({
-    appBar: (props) => ({
+const useStyles = makeStyles<PublicHeaderProps & { open: boolean; withBackground: boolean }>()(
+  (theme, props) => ({
+    appBar: {
       color: props.withBackground ? "#fff" : props.color
-    }),
-    toolbar: (props) => ({
+    },
+    toolbar: {
       backgroundColor:
         props.withBackground && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
       transitionDelay: props.withBackground && props.open ? "0s" : "0.3s"
-    }),
-    backgroundWrapper: (props) => ({
+    },
+    backgroundWrapper: {
       height: props.backgroundHeight || props.children ? 500 : 300,
       position: "relative",
       backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
-    }),
+    },
     backgroundContent: {
       display: "flex",
       flexDirection: "column",
@@ -268,12 +261,12 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean; withBac
       width: "100%",
       zIndex: 1200
     },
-    drawer: (props) => ({
+    drawer: {
       color: props.withBackground ? "#fff" : "inherit",
       height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
       position: "relative",
       backgroundColor: props.withBackground ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
-    }),
+    },
     mobileSignUpSignIn: {
       display: "flex",
       justifyContent: "space-evenly",
@@ -282,12 +275,12 @@ const useStyles = makeStyles<Theme, PublicHeaderProps & { open: boolean; withBac
     list: {
       width: "100%"
     },
-    listItem: (props) => ({
+    listItem: {
       padding: theme.spacing(2, 0),
       margin: theme.spacing(0, LAYOUT_PADDING),
       borderBottom: `2px solid ${props.withBackground ? "#5c3e7f" : "#e8ebf2"}`,
       width: "initial"
-    }),
+    },
     listIcon: {
       minWidth: "unset",
       color: "inherit"

@@ -1,7 +1,10 @@
-import { findSelectedOptions, ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { IconButton, Theme, Typography, useMediaQuery } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import DeleteIcon from "@material-ui/icons/Delete";
+import {
+  findSelectedOptions,
+  ItemOperationsDialog,
+  makeStyles
+} from "@matchii-dev/react-component-library";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { IconButton, Typography, useMediaQuery } from "@mui/material";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
 import { Skill } from "../../../generated/graphqlTypes";
@@ -24,7 +27,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 }) => {
   const [skills, setSkills] = useState(defaultSkills);
   const reorderedSkillsRef = useRef(defaultSkills.map((skill) => skill._id));
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   useEffect(() => setSkills(defaultSkills), [defaultSkills]);
 
@@ -69,7 +72,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
               <Typography variant="h6" className={classes.title}>
                 {skill.name}
               </Typography>
-              <IconButton onClick={() => handleDelete(skill._id)}>
+              <IconButton onClick={() => handleDelete(skill._id)} size="large">
                 <DeleteIcon />
               </IconButton>
             </>
@@ -84,7 +87,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme>((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   title: {
     flex: 1
   },
