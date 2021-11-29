@@ -1,5 +1,5 @@
 import { FormikTextField } from "@matchii-dev/react-component-library";
-import { Grid } from "@material-ui/core";
+import { Grid } from "@mui/material";
 import React from "react";
 import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";
 import StartEndDates from "../../input/StartEndDates";

@@ -1,4 +1,4 @@
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import classNames from "classnames";
 import { GatsbyImage, GatsbyImageProps } from "gatsby-plugin-image";
 import React from "react";
@@ -17,7 +17,7 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
   children,
   ...gatsbyImageProps
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div
@@ -35,7 +35,7 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   backgroundWrapper: {
     position: "relative"
   },

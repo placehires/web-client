@@ -1,6 +1,6 @@
-import DateFnsUtils from "@date-io/date-fns";
 import { ConfirmProvider } from "@matchii-dev/react-component-library";
-import { MuiPickersUtilsProvider } from "@material-ui/pickers";
+import AdapterDateFns from "@mui/lab/AdapterDateFns";
+import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import { Router } from "@reach/router";
 import React, { memo } from "react";
 import Helmet from "react-helmet";
@@ -24,7 +24,7 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 
 const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
-    <MuiPickersUtilsProvider utils={DateFnsUtils}>
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
       <ConfirmProvider>
         <Helmet>
           <style>{`body { background-color: ${APP_BACKGROUND};`}</style>
@@ -46,7 +46,7 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
           <NotFoundComponent default />
         </Router>
       </ConfirmProvider>
-    </MuiPickersUtilsProvider>
+    </LocalizationProvider>
   );
 });
 

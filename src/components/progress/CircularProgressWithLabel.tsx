@@ -1,6 +1,7 @@
-import { CircularProgress, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { CircularProgress, Typography } from "@mui/material";
+import { Theme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import React from "react";
 
 const DEFAULT_BACKGROUND_COLOR = "#8c8c8c";
@@ -30,7 +31,7 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   backgroundColor
 }) => {
   if (backgroundColor === "default") backgroundColor = DEFAULT_BACKGROUND_COLOR;
-  const classes = useStyles({ backgroundColor });
+  const { classes } = useStyles({ backgroundColor });
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.only("xs"));
   if (xsScreen && xsSize) size = xsSize;
 
@@ -58,7 +59,7 @@ const CircularProgressWithLabel: React.FC<CircularProgressWithLabelProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<CircularProgressWithLabelProps>>(() => ({
+const useStyles = makeStyles<Partial<CircularProgressWithLabelProps>>()((theme, props) => ({
   wrapper: {
     display: "inline-flex",
     position: "relative"
@@ -76,11 +77,11 @@ const useStyles = makeStyles<Theme, Partial<CircularProgressWithLabelProps>>(() 
     alignItems: "center",
     justifyContent: "center"
   },
-  backgroundCircle: (props) => ({
+  backgroundCircle: {
     position: "absolute",
     color: props.backgroundColor,
     ...(!props.backgroundColor && { display: "none" })
-  })
+  }
 }));
 
 export default CircularProgressWithLabel;

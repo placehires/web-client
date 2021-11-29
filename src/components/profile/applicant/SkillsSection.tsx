@@ -1,8 +1,8 @@
 import { findSelectedOptions } from "@matchii-dev/react-component-library";
-import { Box, useMediaQuery } from "@material-ui/core";
-import Grid from "@material-ui/core/Grid";
-import { Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { Box, useMediaQuery } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import { Theme } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
 import { useSkillsQuery } from "../../../generated/graphqlHooks";

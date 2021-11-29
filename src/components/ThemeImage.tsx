@@ -1,4 +1,4 @@
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import React, { useRef, useState } from "react";
 import { handleImagePreview } from "../utils/inputUtils";
 
@@ -8,7 +8,7 @@ type ThemeImageProps = {
 };
 
 const ThemeImage: React.FC<ThemeImageProps> = ({ imageLink, setImage }) => {
-  const classes = useStyles({ setImage });
+  const { classes } = useStyles({ setImage });
   const [themePreview, setThemePreview] = useState(null);
   const themeInput = useRef(null);
 
@@ -28,8 +28,8 @@ const ThemeImage: React.FC<ThemeImageProps> = ({ imageLink, setImage }) => {
   );
 };
 
-const useStyles = makeStyles<Theme, ThemeImageProps>(() => ({
-  defaultThemeImg: (props) => ({
+const useStyles = makeStyles<ThemeImageProps>()((theme, props) => ({
+  defaultThemeImg: {
     position: "relative",
     width: "100%",
     height: 250,
@@ -42,7 +42,7 @@ const useStyles = makeStyles<Theme, ThemeImageProps>(() => ({
     "&:hover": {
       opacity: props.setImage && 0.7
     }
-  }),
+  },
   themeImg: {
     width: "100%",
     objectFit: "cover",

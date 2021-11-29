@@ -1,5 +1,5 @@
-import { Theme } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery";
+import { Theme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { m as motion, useTransform, useViewportScroll } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";

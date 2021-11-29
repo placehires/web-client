@@ -1,12 +1,11 @@
-import { alertSuccess, ExtendedButton } from "@matchii-dev/react-component-library";
-import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { alertSuccess, ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import {
   AssignmentTurnedInOutlined,
   Block,
   ChatBubbleOutline,
   ExpandMore
-} from "@material-ui/icons";
+} from "@mui/icons-material";
+import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React, { useState } from "react";
 import { LAYOUT_PADDING, PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
@@ -37,7 +36,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   const [selectForInterview, { loading: selectLoading }] = useSelectForInterviewMutation();
   const [hireApplicant, { loading: hireLoading }] = useHireApplicantMutation();
   const [status, setStatus] = useState<ApplicationStatus>(appStatus);
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const loading = updateLoading || selectLoading || hireLoading;
 
@@ -102,7 +101,6 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        getContentAnchorEl={null}
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "center"
@@ -148,7 +146,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   main: {
     width: "100%",
     display: "flex",

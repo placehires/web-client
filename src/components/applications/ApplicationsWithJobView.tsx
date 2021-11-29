@@ -1,6 +1,7 @@
-import { Grid, useMediaQuery } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Grid, useMediaQuery } from "@mui/material";
+import { Theme } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
 import classNames from "classnames";
 import { navigate } from "gatsby";
 import React, { useEffect } from "react";
@@ -33,9 +34,9 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
   getNavigationPath,
   showApplicationInfo
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(-1);
-  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
   const selectedApplication = (applications || [])[selectedApplicationIndex];
 
   useEffect(() => {
@@ -116,25 +117,30 @@ const fullHeightDesktop = (theme: Theme) => ({
   }
 });
 
-const useStyles = makeStyles((theme: Theme) => ({
-  layout: {
-    [theme.breakpoints.up("md")]: {
-      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
-    },
-    "& $bodyContainer": {
-      minHeight: 0
-    }
-  },
-  bodyContainer: {
+const useStyles = makeStyles()((theme, _, createRef) => {
+  const bodyContainer = {
+    ref: createRef(),
     minHeight: 0
-  },
-  fullHeightDesktop: {
-    ...fullHeightDesktop(theme)
-  },
-  boxLayout: {
-    ...fullHeightDesktop(theme),
-    overflow: "auto"
-  }
-}));
+  };
+
+  return {
+    layout: {
+      [theme.breakpoints.up("md")]: {
+        height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
+      },
+      [`& .${bodyContainer.ref}`]: {
+        minHeight: 0
+      }
+    },
+    bodyContainer,
+    fullHeightDesktop: {
+      ...fullHeightDesktop(theme)
+    },
+    boxLayout: {
+      ...fullHeightDesktop(theme),
+      overflow: "auto"
+    }
+  };
+});
 
 export default ApplicationsWithJobView;

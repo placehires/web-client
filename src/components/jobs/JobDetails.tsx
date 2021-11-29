@@ -1,11 +1,11 @@
 import {
   alertSuccess,
+  makeStyles,
   updateCacheAfterRemove,
   useConfirm
 } from "@matchii-dev/react-component-library";
-import { Avatar, Button, ButtonProps, Divider, Link } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { Avatar, Button, ButtonProps, Divider, Link } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
@@ -53,7 +53,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
   disableCompanyLink,
   withCompanyAvatar
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const user = useUser();
   const mutationVariables = {
     variables: {
@@ -200,7 +200,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
 
 const avatarRatio = 4 / 5;
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   avatar: {
     height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
     width: avatarRatio * PREVIEW_AVATAR_DIMENSION,

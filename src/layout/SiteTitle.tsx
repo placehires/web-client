@@ -1,4 +1,4 @@
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
 import { Link as GLink } from "gatsby";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
@@ -9,7 +9,7 @@ type SiteTitleProps = {
 };
 
 const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div className={classes.wrapper}>
@@ -24,7 +24,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   wrapper: {
     display: "flex",
     alignItems: "center"

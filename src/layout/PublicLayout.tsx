@@ -1,5 +1,5 @@
-import { Container } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Container } from "@mui/material";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { LAYOUT_PADDING } from "../constants/styles";
@@ -40,7 +40,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   headerColor,
   ...styleProps
 }) => {
-  const classes = useStyles(styleProps);
+  const { classes } = useStyles(styleProps);
 
   return (
     <div className={classes.wrapper}>
@@ -61,8 +61,8 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<StyleProps>()((theme, props) => ({
+  wrapper: {
     minHeight: "100%",
     ...(props.fullHeight && {
       position: "fixed",
@@ -71,8 +71,8 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
       left: 0,
       right: 0
     })
-  }),
-  body: (props) => ({
+  },
+  body: {
     flex: 1,
     ...((props.bodyPadding || props.contentHeavy) && {
       paddingTop: theme.spacing(LAYOUT_PADDING),
@@ -82,13 +82,13 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
         paddingBottom: theme.spacing(LAYOUT_PADDING + 1)
       }
     })
-  }),
-  bodyMain: (props) => ({
+  },
+  bodyMain: {
     ...(props.contentHeavy && {
       maxWidth: 900,
       margin: "auto"
     })
-  })
+  }
 }));
 
 export default PublicLayout;

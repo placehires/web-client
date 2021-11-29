@@ -1,9 +1,9 @@
-import Card from "@material-ui/core/Card";
-import CardActionArea from "@material-ui/core/CardActionArea";
-import CardContent from "@material-ui/core/CardContent";
-import CardMedia from "@material-ui/core/CardMedia";
-import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
+import CardContent from "@mui/material/CardContent";
+import CardMedia from "@mui/material/CardMedia";
+import Typography from "@mui/material/Typography";
 import React from "react";
 
 type PreviewCardProps = {
@@ -23,7 +23,7 @@ const PreviewCard: React.FC<PreviewCardProps> = ({
   onClick,
   className
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <CardActionArea onClick={onClick} className={className}>
@@ -39,7 +39,7 @@ const PreviewCard: React.FC<PreviewCardProps> = ({
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   media: {
     height: 140,
     width: "auto",

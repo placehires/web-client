@@ -1,5 +1,5 @@
-import { Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Grid, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import { LAYOUT_PADDING } from "../../constants/styles";
@@ -16,7 +16,7 @@ import MatchCard from "./MatchCard";
 import QuestionnaireBox from "./QuestionnaireBox";
 
 const ApplicantDashboard = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const { data, loading, error } = useApplicantViewableApplicationsQuery();
   const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
     useQuestionnaireResultProgressQuery();
@@ -91,7 +91,7 @@ const ApplicantDashboard = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   grid: {
     marginTop: theme.spacing(LAYOUT_PADDING)
   }

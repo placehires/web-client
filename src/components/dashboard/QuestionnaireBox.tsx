@@ -1,5 +1,5 @@
-import { Button, Hidden, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Hidden, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React from "react";
 import BoxLayout from "../BoxLayout";
@@ -10,7 +10,7 @@ type QuestionnaireBoxProps = {
 };
 
 const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <BoxLayout className={classes.matchingApplicationWrapper}>
@@ -25,7 +25,7 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) =>
           Matching Application
         </Typography>
         <Typography variant="body1">
-          <Hidden mdDown>
+          <Hidden lgDown>
             Complete the application for accurate matching. By fulfilling one <br />
             application, you can get matched with others.
           </Hidden>
@@ -45,7 +45,7 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) =>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   matchingApplicationWrapper: {
     backgroundColor: "#513291",
     border: "1px solid #BCBCBC",

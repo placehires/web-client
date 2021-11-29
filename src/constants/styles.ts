@@ -1,5 +1,5 @@
-import { Theme } from "@material-ui/core/styles";
-import { CSSProperties } from "@material-ui/core/styles/withStyles";
+import { Theme } from "@mui/material/styles";
+// import { CSSProperties } from "@mui/styles";
 import theme from "../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
@@ -47,7 +47,7 @@ export const addExtraLines = (lines: number) =>
       content: `"${"\\a".repeat(lines + 1)}"`,
       whiteSpace: "pre"
     }
-  } as CSSProperties);
+  } as const);
 
 const headerBottomBorderDefaultOptions = (theme: Theme) => ({
   borderColor: theme.palette.primary.main,
@@ -92,7 +92,7 @@ export const noBackgroundWrapper = (minHeight = 500, noPadding = false) => ({
 });
 
 export const customButtonColor = (backgroundColor: string) => {
-  const { dark } = theme.palette.augmentColor({ main: backgroundColor });
+  const { dark } = theme.palette.augmentColor({ color: { main: backgroundColor } });
   return {
     backgroundColor,
     color: theme.palette.getContrastText(backgroundColor),
@@ -133,7 +133,7 @@ export const dividerWithContent = (
       padding: theme.spacing(0, options.contentHorizontalPadding),
       background: "#fff"
     }
-  } as CSSProperties;
+  } as const;
 };
 
 export const profileItemDivider = (theme: Theme) => ({

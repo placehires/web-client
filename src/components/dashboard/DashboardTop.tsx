@@ -1,5 +1,5 @@
-import { Avatar, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Avatar, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React from "react";
 import { LAYOUT_PADDING } from "../../constants/styles";
@@ -10,7 +10,7 @@ interface DashboardTopProps extends AuthInjectedProps {
 }
 
 const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div className={classes.topCard}>
@@ -35,7 +35,7 @@ const DashboardTop: React.FC<DashboardTopProps> = ({ user, numNewMatches }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   topCard: {
     width: "100vw",
     marginLeft: "calc(-50vw + 50%)",

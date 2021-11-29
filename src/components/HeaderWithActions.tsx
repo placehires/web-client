@@ -1,6 +1,6 @@
-import { Button, IconButton, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { AddCircle, Edit } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { AddCircle, Edit } from "@mui/icons-material";
+import { Button, IconButton, Typography } from "@mui/material";
 import React from "react";
 
 type ActionOptions = "edit" | "add" | string; // pass string to have a button
@@ -16,7 +16,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   actions = [],
   actionHandlers = []
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <header className={classes.header}>
@@ -27,7 +27,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
         <div className={classes.actionArea}>
           {actions.map((action, index) =>
             action === "add" || action === "edit" ? (
-              <IconButton onClick={actionHandlers[index]} key={index}>
+              <IconButton onClick={actionHandlers[index]} key={index} size="large">
                 {action == "edit" ? <Edit color="primary" /> : <AddCircle color="primary" />}
               </IconButton>
             ) : (
@@ -47,7 +47,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   header: {
     position: "relative",
     display: "flex"

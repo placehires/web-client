@@ -1,6 +1,6 @@
-import { Divider, Link, Theme } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Divider, Link } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company } from "../../../generated/graphqlTypes";
@@ -15,7 +15,7 @@ type CompanyOverviewProps = {
 };
 
 const CompanyOverview: React.FC<CompanyOverviewProps> = ({ overviewInfo, canModify }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const { overview, headquarters, industryName, website, companySize } = overviewInfo;
   const [openOverview, setOpenOverview] = useState(false);
   const companySizeValue = COMPANY_SIZE_OPTIONS.find((entry) => entry.value === companySize).label;
@@ -49,7 +49,7 @@ const SmallSection: React.FC<{
   body: string;
   link?: boolean;
 }> = ({ title, body, link = false }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     body && (
@@ -64,7 +64,7 @@ const SmallSection: React.FC<{
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   overview: {
     whiteSpace: "pre-line"
   },

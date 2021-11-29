@@ -1,6 +1,5 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
-import Grid from "@material-ui/core/Grid";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
+import Grid from "@mui/material/Grid";
 import React, { useState } from "react";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login } from "../../services/authService";
@@ -11,7 +10,7 @@ type LoginFormProps = {
 };
 
 const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorEmail, setErrorEmail] = useState(false);
@@ -74,7 +73,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   form: {
     width: "100%"
   },

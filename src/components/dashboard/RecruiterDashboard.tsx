@@ -1,5 +1,5 @@
-import { Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Grid, Typography } from "@mui/material";
 import React from "react";
 import { LAYOUT_PADDING } from "../../constants/styles";
 import {
@@ -31,7 +31,7 @@ const RecruiterDashboard = () => {
   });
   const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
     useQuestionnaireResultProgressQuery();
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const loading = underReviewLoading || selectedLoading || loadingQuestionnaireProgress;
   const error = underReviewError || selectedError;
@@ -85,7 +85,7 @@ const RecruiterDashboard = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   grid: {
     marginTop: theme.spacing(LAYOUT_PADDING)
   }

@@ -1,13 +1,5 @@
-import {
-  Button,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  TextField,
-  Typography
-} from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, FormControl, Grid, MenuItem, Select, TextField, Typography } from "@mui/material";
 import { addMinutes } from "date-fns";
 import format from "date-fns/format";
 import getDay from "date-fns/getDay";
@@ -26,6 +18,7 @@ import {
 import BoxLayout from "../BoxLayout";
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
+import PageTitle from "../PageTitle";
 
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
 //       New interview slots are created everytime we "Save"
@@ -43,7 +36,7 @@ const localizer = dateFnsLocalizer({
 });
 
 const RecruiterInterviewScheduler = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
   const jobId = "61479aee88c7f707848d05fc";
@@ -128,15 +121,8 @@ const RecruiterInterviewScheduler = () => {
   };
 
   return (
-    <div>
-      <div className={classes.topCardFlexBox}>
-        <div>
-          <Typography variant="h4" color="inherit">
-            Schedule My Interviews
-          </Typography>
-          <Typography variant="body1">Select your best time slots.</Typography>
-        </div>
-      </div>
+    <>
+      <PageTitle title="Schedule Interviews" subtitle="Select your best time slots"/>
 
       <BoxLayout>
         <div className={classes.cueText}>
@@ -155,7 +141,7 @@ const RecruiterInterviewScheduler = () => {
           endHour={workHours[1]}
         />
 
-        <Grid container spacing={3} justify="flex-end">
+        <Grid container spacing={3} justifyContent="flex-end">
           <Grid item xs={4}>
             <Typography variant="h5">Work Hours</Typography>
             <TimeRangePicker selectedTimes={workHours} setSelectedTimes={setWorkHours} />
@@ -201,7 +187,7 @@ const RecruiterInterviewScheduler = () => {
           </Grid>
         </Grid>
 
-        <Grid container spacing={3} justify="flex-end">
+        <Grid container spacing={3} justifyContent="flex-end">
           <Grid item xs={4}>
             <Typography variant="h5">Description</Typography>
             <TextField
@@ -282,19 +268,14 @@ const RecruiterInterviewScheduler = () => {
           </Button>
         </div>
       </BoxLayout>
-    </div>
+    </>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   saveButton: {
     width: 100,
     height: 50
-  },
-  topCardFlexBox: {
-    margin: "auto auto",
-    maxWidth: theme.breakpoints.values.md,
-    minHeight: 70
   },
   cueText: {
     marginBottom: "20px"

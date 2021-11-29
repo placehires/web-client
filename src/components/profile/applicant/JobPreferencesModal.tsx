@@ -5,7 +5,7 @@ import {
   FormikDialog,
   FormikTextField
 } from "@matchii-dev/react-component-library";
-import { Grid } from "@material-ui/core";
+import { Grid } from "@mui/material";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS } from "../../../constants/general";
 import { useUpdateApplicantJobPreferencesMutation } from "../../../generated/graphqlHooks";

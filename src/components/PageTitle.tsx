@@ -1,6 +1,6 @@
-import { IconButton, Tooltip, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { AddCircle, SvgIconComponent } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { AddCircle, SvgIconComponent } from "@mui/icons-material";
+import { IconButton, Tooltip, Typography } from "@mui/material";
 import React from "react";
 import { LAYOUT_PADDING } from "../constants/styles";
 
@@ -17,7 +17,7 @@ type PageTitleProps = {
 };
 
 const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTop }) => {
-  const classes = useStyles({ marginTop });
+  const { classes } = useStyles({ marginTop });
 
   return (
     <div className={classes.wrapper}>
@@ -28,7 +28,7 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
         {action && (
           <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
             <span className={classes.action}>
-              <IconButton onClick={action.onClick} disabled={action.disabled}>
+              <IconButton onClick={action.onClick} disabled={action.disabled} size="large">
                 {typeof action.icon === "string" ? (
                   <AddCircle color="primary" />
                 ) : (
@@ -44,12 +44,12 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
   );
 };
 
-const useStyles = makeStyles<Theme, Pick<PageTitleProps, "marginTop">>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme, props) => ({
+  wrapper: {
     marginTop: props.marginTop ? theme.spacing(LAYOUT_PADDING) : 0,
     marginBottom: theme.spacing(2),
     position: "relative"
-  }),
+  },
   titleRow: {
     display: "inline-flex",
     alignItems: "center",

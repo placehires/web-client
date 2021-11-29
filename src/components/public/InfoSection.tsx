@@ -1,5 +1,5 @@
-import { Button, Container, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Container, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React from "react";
 import { FULL_SCREEN_WIDTH, noBackgroundWrapper } from "../../constants/styles";
@@ -32,7 +32,13 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   content,
   noPadding
 }) => {
-  const classes = useStyles({ headerBorderWidth, header, minHeight, backgroundColor, noPadding });
+  const { classes } = useStyles({
+    headerBorderWidth,
+    header,
+    minHeight,
+    backgroundColor,
+    noPadding
+  });
   const body = (
     <>
       {header && (
@@ -84,18 +90,18 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<Partial<InfoSectionProps>>()((theme, props) => ({
+  wrapper: {
     ...noBackgroundWrapper(props.minHeight, props.noPadding),
     ...(props.backgroundColor && {
       ...FULL_SCREEN_WIDTH,
       backgroundColor: props.backgroundColor
     })
-  }),
-  body: (props) => ({
+  },
+  body: {
     ...(props.header && { marginTop: theme.spacing(4) }),
     whiteSpace: "pre-line"
-  }),
+  },
   actionButton: {
     marginTop: theme.spacing(4),
     display: "flex",

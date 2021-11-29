@@ -1,6 +1,6 @@
-import { Avatar, Divider } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Avatar, Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { Link as GLink } from "gatsby";
 import { startCase } from "lodash";
 import React from "react";
@@ -26,7 +26,7 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
   onClick,
   applicationInfo
 }) => {
-  const classes = useStyles({ applicationInfo });
+  const { classes } = useStyles();
 
   const companyLinkProps = {
     component: GLink,
@@ -74,13 +74,17 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Pick<ApplicantJobPreviewProps, "applicationInfo">>(
-  (theme: Theme) => ({
+const useStyles = makeStyles()((theme, _, createRef) => {
+  const position = {
+    ref: createRef()
+  };
+
+  return {
     wrapper: {
       display: "flex",
       cursor: "pointer",
       "& :hover": {
-        "& $position": {
+        [`& .${position.ref}`]: {
           textDecoration: "underline"
         }
       }
@@ -94,14 +98,14 @@ const useStyles = makeStyles<Theme, Pick<ApplicantJobPreviewProps, "applicationI
       flexDirection: "column",
       marginLeft: theme.spacing(2)
     },
-    position: {},
+    position,
     applicationInfo: {
       marginTop: theme.spacing(1)
     },
     divider: {
       margin: theme.spacing(3, 0)
     }
-  })
-);
+  };
+});
 
 export default ApplicantJobPreview;

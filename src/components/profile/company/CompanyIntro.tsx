@@ -1,7 +1,8 @@
-import { Avatar, Button, IconButton, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery/useMediaQuery";
-import { Edit } from "@material-ui/icons";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Edit } from "@mui/icons-material";
+import { Avatar, Button, IconButton, Typography } from "@mui/material";
+import { Theme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
 import React from "react";
 import { Company } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
@@ -15,9 +16,9 @@ type CompanyTopInfoProps = {
 
 const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify }) => {
   const { name, avatarURL, industryName } = companyInfo;
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [introOpen, openIntro, closeIntro] = useModalState();
-  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("xs"));
+  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
 
   return (
     <BoxLayout>
@@ -30,7 +31,7 @@ const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify })
         {canModify && (
           <div className={classes.actionArea}>
             {xsScreen ? (
-              <IconButton onClick={openIntro} className={classes.editIcon}>
+              <IconButton onClick={openIntro} className={classes.editIcon} size="large">
                 <Edit color="primary" />
               </IconButton>
             ) : (
@@ -51,7 +52,7 @@ const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify })
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   header: {
     position: "relative",
     display: "flex",

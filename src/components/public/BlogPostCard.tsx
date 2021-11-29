@@ -1,12 +1,12 @@
-import Card from "@material-ui/core/Card";
-import CardContent from "@material-ui/core/CardContent";
-import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
 import { format, isSameYear } from "date-fns";
 import { Link } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
-import readingTime from "reading-time";
+import readingTime from "reading-time/lib/reading-time";
 import { multiLineTrim } from "../../constants/styles";
 
 type BlogPostCardProps = {
@@ -28,7 +28,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
   slug,
   content
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const publishedDate = new Date(date);
   const dateFormat = `MMM d${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
 
@@ -55,7 +55,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles()((theme) => ({
   link: {
     display: "block",
     textDecoration: "none",

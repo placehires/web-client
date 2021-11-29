@@ -1,5 +1,5 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Typography } from "@mui/material";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
@@ -15,7 +15,7 @@ interface GeneralUserInfoProps {
 
 const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }) => {
   const { firstName, lastName, summary, avatarURL, headline } = info;
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
   const location = "Toronto, Ontario"; // TODO: LOCATION
@@ -48,7 +48,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }
   );
 };
 
-export const useStyles = makeStyles(() => ({
+export const useStyles = makeStyles()(() => ({
   summary: {
     whiteSpace: "pre-line"
   }

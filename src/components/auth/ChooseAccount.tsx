@@ -1,5 +1,5 @@
-import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@mui/material";
 import { Link as GLink } from "gatsby";
 import React from "react";
 import applicantImage from "../../assets/applicantChoose.png";
@@ -17,7 +17,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
   redirectLink,
   ...authLayoutProps
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   useAuthRedirect();
 
   return (
@@ -64,7 +64,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   cardAction: {
     width: 150,
     height: 150,

@@ -4,7 +4,7 @@ import {
   alertSuccess,
   navigateOut
 } from "@matchii-dev/react-component-library";
-import { Button } from "@material-ui/core";
+import { Button } from "@mui/material";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {

@@ -1,7 +1,11 @@
-import { alertError, alertSuccess, ExtendedButton } from "@matchii-dev/react-component-library";
-import { Container, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import TextField from "@material-ui/core/TextField";
+import {
+  alertError,
+  alertSuccess,
+  ExtendedButton,
+  makeStyles
+} from "@matchii-dev/react-component-library";
+import { Container, Typography } from "@mui/material";
+import TextField from "@mui/material/TextField";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
 import Helmet from "react-helmet";
@@ -10,7 +14,7 @@ import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
 
 const PersonalAuth = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [errorEmail, setErrorEmail] = useState(false);
@@ -79,7 +83,7 @@ const PersonalAuth = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   container: {
     marginTop: theme.spacing(14),
     paddingTop: theme.spacing(3),

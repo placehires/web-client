@@ -1,5 +1,4 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import React, { useState } from "react";
 
 type OauthButtonProps = {
@@ -17,7 +16,7 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   providerName,
   onClick
 }) => {
-  const classes = useStyles({ color });
+  const { classes } = useStyles({ color });
   const [loading, setLoading] = useState(false);
 
   const handleClick = async () => {
@@ -48,14 +47,14 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<OauthButtonProps>>((theme: Theme) => ({
-  button: (props) => ({
+const useStyles = makeStyles<Partial<OauthButtonProps>>()((theme, props) => ({
+  button: {
     marginBottom: theme.spacing(2),
     color: props.color,
     textTransform: "none",
     padding: "8px calc((100% - 195px)/2)",
     justifyContent: "flex-start"
-  }),
+  },
   icon: {
     height: 18,
     width: 18

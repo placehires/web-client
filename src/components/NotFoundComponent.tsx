@@ -1,5 +1,5 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Typography } from "@mui/material";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
@@ -15,7 +15,7 @@ const IMAGE_QUERY = graphql`
 `;
 
 const NotFoundComponent: React.FC<RouteComponentProps> = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
   return (
@@ -39,7 +39,7 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   wrapper: {
     display: "flex",
     flexDirection: "column",

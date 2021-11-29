@@ -1,8 +1,6 @@
-import DateFnsUtils from "@date-io/date-fns";
-import { alertSuccess } from "@matchii-dev/react-component-library";
-import { Button, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { DatePicker, MuiPickersUtilsProvider } from "@material-ui/pickers";
+import { alertSuccess, makeStyles } from "@matchii-dev/react-component-library";
+import { StaticDatePicker } from "@mui/lab";
+import { Button, Grid, Typography } from "@mui/material";
 import { format } from "date-fns-tz";
 import React, { useEffect, useState } from "react";
 import {
@@ -11,6 +9,9 @@ import {
   useSelectInterviewMutation
 } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
+import PageTitle from "../PageTitle";
+
+const displayDateFormat = "EEEE, MMMM do";
 
 type Interview = {
   __typename?: string;
@@ -30,7 +31,7 @@ const convertDateTimeToCurrentLocale = (interviews: Interview[]): Interview[] =>
 };
 
 const ApplicantInterviewScheduler = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   // TODO: get jobId from previous job page or wherever this page is supposed to be called from
   const jobId = "61479aee88c7f707848d05fc";
@@ -111,17 +112,10 @@ const ApplicantInterviewScheduler = () => {
   };
 
   return (
-    <div>
-      <div className={classes.topCardFlexBox}>
-        <div>
-          <Typography variant="h4" color="inherit">
-            Book My Interview
-          </Typography>
-          <Typography variant="body1">Select your best time slot.</Typography>
-        </div>
-      </div>
+    <>
+      <PageTitle title="Book Interview" subtitle="Select your best time slot" />
       <BoxLayout>
-        <Grid container spacing={2} justify="flex-end">
+        <Grid container spacing={2} justifyContent="flex-end">
           <Grid item xs={4}>
             <Typography variant="h6">Interview with {interviewer}</Typography>
             <Typography variant="subtitle1">From {restaurant}</Typography>
@@ -141,23 +135,19 @@ const ApplicantInterviewScheduler = () => {
             <Grid item xs={8} className={classes.hasLeftBorder}>
               <Typography variant="h6">Select a Date & Time</Typography>
               <Typography variant="subtitle1">Pick an available time slot</Typography>
-              <br />
               <div className={classes.dateTimeSelectArea}>
-                <MuiPickersUtilsProvider utils={DateFnsUtils}>
-                  <DatePicker
-                    disableToolbar
-                    disablePast
-                    variant="static"
-                    format="MM/dd/yyyy"
-                    margin="normal"
-                    id="date-picker-inline"
-                    label="Date picker inline"
-                    value={startDate}
-                    onChange={(date: Date) => setStartDate(date)}
-                  />
-                </MuiPickersUtilsProvider>
+                <StaticDatePicker
+                  minDate={new Date()}
+                  value={startDate}
+                  onChange={(date: Date) => setStartDate(date)}
+                  renderInput={null}
+                  displayStaticWrapperAs="desktop"
+                  views={["day"]}
+                />
                 <div>
-                  <Typography variant="h6">{format(startDate, "do, MMMM EEEE yyyy")}</Typography>
+                  <Typography variant="h6" className={classes.selectedDate}>
+                    {format(startDate, displayDateFormat)}
+                  </Typography>
                   {displayTimeSlotsOfSelectedDate()}
                 </div>
               </div>
@@ -170,7 +160,7 @@ const ApplicantInterviewScheduler = () => {
               <Typography variant="subtitle1">Here is your interview time</Typography>
               <br />
               <Typography variant="body1">
-                <b>Booked date:</b> {format(new Date(bookedInterview.start), "do, MMMM EEEE yyyy")}
+                <b>Booked date:</b> {format(new Date(bookedInterview.start), displayDateFormat)}
               </Typography>
               <Typography variant="body1">
                 <b>Start time:</b> {format(new Date(bookedInterview.start), "h:mm a")}
@@ -182,11 +172,11 @@ const ApplicantInterviewScheduler = () => {
           )}
         </Grid>
       </BoxLayout>
-    </div>
+    </>
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   hasLeftBorder: {
     borderLeft: "1px solid #33333333"
   },
@@ -209,16 +199,14 @@ const useStyles = makeStyles((theme: Theme) => ({
     color: "rgba(0,0,255,0.9)",
     textAlign: "center"
   },
+  selectedDate: {
+    marginTop: theme.spacing(2)
+  },
   saveButton: {
     borderRadius: 10
   },
   hiddenButton: {
     display: "none"
-  },
-  topCardFlexBox: {
-    margin: "auto auto",
-    maxWidth: theme.breakpoints.values.md,
-    minHeight: 70
   }
 }));
 

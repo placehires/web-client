@@ -1,5 +1,5 @@
-import { makeStyles } from "@material-ui/core/styles";
-import TextField from "@material-ui/core/TextField";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import TextField from "@mui/material/TextField";
 import React from "react";
 
 interface TimeRangePickerProps {
@@ -8,7 +8,7 @@ interface TimeRangePickerProps {
 }
 
 const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ selectedTimes, setSelectedTimes }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div className={classes.timeRangePicker}>
@@ -44,7 +44,7 @@ const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ selectedTimes, setSel
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   timeRangePicker: {
     display: "flex",
     flexDirection: "row",

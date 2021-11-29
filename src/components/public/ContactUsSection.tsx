@@ -1,5 +1,5 @@
-import { Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React from "react";
 import { noBackgroundWrapper, TEXT_CAPITALIZE } from "../../constants/styles";
@@ -10,7 +10,7 @@ type ContactUsSectionProps = {
 };
 
 const ContactUsSection: React.FC<ContactUsSectionProps> = ({ userType = "", minHeight }) => {
-  const classes = useStyles({ minHeight });
+  const { classes } = useStyles({ minHeight });
 
   return (
     <div className={classes.wrapper}>
@@ -34,11 +34,11 @@ const ContactUsSection: React.FC<ContactUsSectionProps> = ({ userType = "", minH
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<ContactUsSectionProps>>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<Partial<ContactUsSectionProps>>()((theme, props) => ({
+  wrapper: {
     ...noBackgroundWrapper(props.minHeight),
     alignItems: "center"
-  }),
+  },
   header: {
     marginBottom: theme.spacing(1)
   },

@@ -1,5 +1,5 @@
-import { Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Button, Typography } from "@mui/material";
 import React from "react";
 import { signUpFormUrl } from "../../constants/general";
 import { noBackgroundWrapper } from "../../constants/styles";
@@ -11,7 +11,7 @@ type SignUpFormLinkProps = {
 };
 
 const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ minHeight, subtitle, title }) => {
-  const classes = useStyles({ minHeight });
+  const { classes } = useStyles({ minHeight });
 
   return (
     <div className={classes.wrapper}>
@@ -33,11 +33,11 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ minHeight, subtitle, ti
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<SignUpFormLinkProps>>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<Partial<SignUpFormLinkProps>>()((theme, props) => ({
+  wrapper: {
     ...noBackgroundWrapper(props.minHeight),
     alignItems: "center"
-  }),
+  },
   header: {
     marginBottom: theme.spacing(1)
   }

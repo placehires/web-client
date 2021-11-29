@@ -1,6 +1,6 @@
-import { Avatar, Divider } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@matchii-dev/react-component-library";
+import { Avatar, Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
@@ -27,7 +27,7 @@ type ExperiencesSectionProps = {
 const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, isCurrentUser }) => {
   const [open, handleOpen, handleClose] = useModalState();
   const [experienceToUpdate, setExperienceToUpdate] = useState<Experience>();
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const sortedExperiences = useMemo(() => {
     return sortByStartEndDates(experiences);
@@ -107,7 +107,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
 
 const avatarRightMargin = 2;
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles()((theme) => ({
   avatar: {
     ...PREVIEW_AVATAR_DIMENSIONS
   },

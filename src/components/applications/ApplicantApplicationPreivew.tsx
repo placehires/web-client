@@ -2,12 +2,12 @@ import {
   alertSuccess,
   ExtendedButton,
   findLabel,
+  makeStyles,
   updateCacheAfterRemove
 } from "@matchii-dev/react-component-library";
-import { Avatar, Box, IconButton } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
-import CloseIcon from "@material-ui/icons/Close";
+import CloseIcon from "@mui/icons-material/Close";
+import { Avatar, Box, IconButton } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_APPLICATION_STATUS_OPTIONS } from "../../constants/general";
@@ -34,7 +34,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
   }
 }) => {
   const applied = status != ApplicationStatus.CREATED;
-  const classes = useStyles({ applied });
+  const { classes } = useStyles({ applied });
   const [applyToJob, { loading }] = useConfirmInterestInJobMutation();
   const [removeApplication] = useRemoveApplicationMutation();
 
@@ -89,7 +89,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
           >
             Apply
           </ExtendedButton>
-          <IconButton className={classes.closeButton} onClick={handleRemove}>
+          <IconButton className={classes.closeButton} onClick={handleRemove} size="large">
             <CloseIcon />
           </IconButton>
         </div>
@@ -102,7 +102,7 @@ type StyleProps = {
   applied: boolean;
 };
 
-const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
+const useStyles = makeStyles<StyleProps>()((theme, props) => ({
   avatar: {
     width: 140,
     height: 140
@@ -121,13 +121,13 @@ const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
   location: {
     flex: 1
   },
-  applyButton: (props) => ({
+  applyButton: {
     marginRight: theme.spacing(1),
     display: props.applied ? "none" : "inline-flex"
-  }),
-  closeButton: (props) => ({
+  },
+  closeButton: {
     display: props.applied ? "none" : "inline-flex"
-  })
+  }
 }));
 
 export default ApplicationPreview;

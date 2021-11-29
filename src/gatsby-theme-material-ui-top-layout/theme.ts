@@ -1,4 +1,4 @@
-import { createTheme, responsiveFontSizes } from "@material-ui/core/styles";
+import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
 const flexFullHeight = {
@@ -12,13 +12,6 @@ const headerFontFamily = {
 };
 
 const h5FontWeight = 500;
-
-const pickersIndividualSelected = {
-  fontWeight: h5FontWeight,
-  "&:focus": {
-    fontWeight: h5FontWeight
-  }
-};
 
 let theme = createTheme({
   palette: {
@@ -77,11 +70,11 @@ let theme = createTheme({
       fontWeight: 600
     }
   },
-  spacing: (factor) => `${0.5 * factor}rem`,
-  overrides: {
-    // global css
+  spacing: (factor: number) => `${0.5 * factor}rem`,
+  components: {
+    // Global css
     MuiCssBaseline: {
-      "@global": {
+      styleOverrides: {
         html: {
           height: "100%"
         },
@@ -101,46 +94,41 @@ let theme = createTheme({
         }
       }
     },
-    // input
+    // Input
     MuiInputBase: {
-      input: {
-        "&$disabled": {
-          cursor: "not-allowed"
+      styleOverrides: {
+        root: {
+          ".Mui-disabled": {
+            cursor: "not-allowed"
+          }
         }
       }
     },
-    // max-width lg of container
+    // Container max-width lg
     MuiContainer: {
-      maxWidthLg: {
-        "@media (min-width:960px)": {
-          maxWidth: 1128
+      styleOverrides: {
+        maxWidthLg: {
+          "@media (min-width:960px)": {
+            maxWidth: 1128
+          }
         }
       }
     },
-    // header toolbar height
+    // Header toolbar height
     MuiToolbar: {
-      regular: {
-        minHeight: TOOLBAR_HEIGHT,
-        backgroundColor: "inherit",
-        boxShadow: "inherit"
-      }
-    },
-    // pickers
-    MuiPickersYear: {
-      yearSelected: {
-        ...pickersIndividualSelected
-      }
-    },
-    MuiPickersMonth: {
-      monthSelected: {
-        ...pickersIndividualSelected
+      styleOverrides: {
+        regular: {
+          minHeight: TOOLBAR_HEIGHT,
+          backgroundColor: "inherit",
+          boxShadow: "inherit"
+        }
       }
     }
   }
 });
 
 theme = responsiveFontSizes(theme);
-// manually handle h4 responsiveness
+// Manually handle h4 responsiveness
 theme.typography.h4 = {
   ...theme.typography.h4,
   "@media (min-width:600px)": {
