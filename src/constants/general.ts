@@ -52,7 +52,7 @@ export const PUBLIC_LINKS = [
     name: "Blog",
     to: "/blog"
   },
-  { name: "Social", to: "/social" }
+  // { name: "Social", to: "/social" }
 ];
 
 export const APPLICANT_ROLE = "applicant";
