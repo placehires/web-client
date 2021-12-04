@@ -2,7 +2,7 @@ import { RouteComponentProps } from "@reach/router";
 import * as Sentry from "@sentry/gatsby";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
-import AuthUserContext, { AuthUser } from "../../../contexts/AuthUserContext";
+import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
 import { auth } from "../../../services/firebaseService";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(
@@ -17,19 +17,16 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
           if (user) {
             user.getIdTokenResult(!prev).then(({ claims }) => {
               const { email, uid, emailVerified, displayName, photoURL } = user;
-              Sentry.setUser({
-                email,
-                uid,
-                role: claims.role
-              });
-              setAuthUser({
+              const userInfo = {
                 email,
                 uid,
                 emailVerified,
                 displayName,
                 photoURL,
-                role: claims.role
-              });
+                ...claims as AuthUserClaims
+              }
+              Sentry.setUser(userInfo);
+              setAuthUser(userInfo);
             });
           } else {
             Sentry.setUser(null);

@@ -463,11 +463,17 @@ export type Mutation = {
   createQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Create new questions */
   createQuestions?: Maybe<Array<Maybe<Question>>>;
+  /** Create Stripe setup checkout session. Returns a Stripe session id */
+  createSetupCheckoutSession: Scalars['ID'];
   /** Create a new skill */
   createSkill?: Maybe<Skill>;
   /** Create new skills */
   createSkills?: Maybe<Array<Maybe<Skill>>>;
-  /** Create Stripe subscription checkout session. Returns a Stripe session id */
+  /**
+   * Create Stripe subscription checkout session. Returns a Stripe session id.
+   *         Throws ConflictError if user already has a subscription.
+   *
+   */
   createSubscriptionCheckoutSession: Scalars['ID'];
   /** Delete an existing education record from an applicant */
   deleteApplicantCertification?: Maybe<ApplicantCertification>;
@@ -497,9 +503,10 @@ export type Mutation = {
   filterApplications: Array<Maybe<Application>>;
   /**
    * Post-process successful checkout . Returns the customer stripe id of the session.
-   *       Note: this may update user's custom claims, so refresh firebase token!
+   *         Note: this may update user's custom claims, so refresh firebase token!
+   *
    */
-  processSuccessfulCheckoutSession: Scalars['ID'];
+  processSuccessfulCheckoutSession?: Maybe<Scalars['ID']>;
   /** Update the read status of a notification to true */
   readNotification: Notification;
   /** Remove application, used when applicant decides not to send the application */
@@ -1304,8 +1311,7 @@ export type SubscriptionNotificationAddedArgs = {
 
 /** Recruiter subscription plans */
 export enum SubscriptionPlan {
-  BASIC = 'BASIC',
-  PREMIUM = 'PREMIUM'
+  Basic = 'Basic'
 }
 
 /** Details for `twoVariables` type questions */
@@ -1748,6 +1754,11 @@ export type SubscribeNotificationsSubscriptionVariables = Exact<{
 
 export type SubscribeNotificationsSubscription = { __typename?: 'Subscription', notificationAdded?: { __typename?: 'Notification', _id: string, message?: string, read?: boolean, sender?: string, createdAt?: Date, redirectLink?: string, avatarURL?: string, avatarVariant?: string } };
 
+export type CreateSetupCheckoutSessionMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CreateSetupCheckoutSessionMutation = { __typename?: 'Mutation', createSetupCheckoutSession: string };
+
 export type CreatePaymentCheckoutSessionMutationVariables = Exact<{
   quantity?: InputMaybe<Scalars['PositiveInt']>;
 }>;
@@ -1767,7 +1778,7 @@ export type ProcessSuccessfulCheckoutSessionMutationVariables = Exact<{
 }>;
 
 
-export type ProcessSuccessfulCheckoutSessionMutation = { __typename?: 'Mutation', processSuccessfulCheckoutSession: string };
+export type ProcessSuccessfulCheckoutSessionMutation = { __typename?: 'Mutation', processSuccessfulCheckoutSession?: string };
 
 export type CreateBillingPortalSessionMutationVariables = Exact<{ [key: string]: never; }>;
 
@@ -1922,6 +1933,7 @@ export const JobTemplateByPositionDocument = {"kind":"Document","definitions":[{
 export const NotificationsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Notifications"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"receiver"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"notifications"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"receiver"},"value":{"kind":"Variable","name":{"kind":"Name","value":"receiver"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"NotificationFields"}}]}}]}},...NotificationFieldsFragmentDoc.definitions]} as unknown as DocumentNode<NotificationsQuery, NotificationsQueryVariables>;
 export const ReadNotificationsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"ReadNotifications"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"readNotification"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"read"}}]}}]}}]} as unknown as DocumentNode<ReadNotificationsMutation, ReadNotificationsMutationVariables>;
 export const SubscribeNotificationsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"subscription","name":{"kind":"Name","value":"SubscribeNotifications"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"receiver"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"notificationAdded"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"receiver"},"value":{"kind":"Variable","name":{"kind":"Name","value":"receiver"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"NotificationFields"}}]}}]}},...NotificationFieldsFragmentDoc.definitions]} as unknown as DocumentNode<SubscribeNotificationsSubscription, SubscribeNotificationsSubscriptionVariables>;
+export const CreateSetupCheckoutSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateSetupCheckoutSession"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createSetupCheckoutSession"}}]}}]} as unknown as DocumentNode<CreateSetupCheckoutSessionMutation, CreateSetupCheckoutSessionMutationVariables>;
 export const CreatePaymentCheckoutSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreatePaymentCheckoutSession"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"quantity"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PositiveInt"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createPaymentCheckoutSession"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"quantity"},"value":{"kind":"Variable","name":{"kind":"Name","value":"quantity"}}}]}]}}]} as unknown as DocumentNode<CreatePaymentCheckoutSessionMutation, CreatePaymentCheckoutSessionMutationVariables>;
 export const CreateSubscriptionCheckoutSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateSubscriptionCheckoutSession"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"plan"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"SubscriptionPlan"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createSubscriptionCheckoutSession"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"plan"},"value":{"kind":"Variable","name":{"kind":"Name","value":"plan"}}}]}]}}]} as unknown as DocumentNode<CreateSubscriptionCheckoutSessionMutation, CreateSubscriptionCheckoutSessionMutationVariables>;
 export const ProcessSuccessfulCheckoutSessionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"ProcessSuccessfulCheckoutSession"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"processSuccessfulCheckoutSession"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"sessionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}}}]}]}}]} as unknown as DocumentNode<ProcessSuccessfulCheckoutSessionMutation, ProcessSuccessfulCheckoutSessionMutationVariables>;

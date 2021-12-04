@@ -11,6 +11,7 @@ import withGlobalContextProvider from "../hocs/providers/app/withGlobalContextPr
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import Application from "../private-pages/Applications";
 import DirectPayment from "../private-pages/checkout/DirectPayment";
+import Setup from "../private-pages/checkout/Setup";
 import Subscription from "../private-pages/checkout/Subscription";
 import Company from "../private-pages/Company";
 import CreateJob from "../private-pages/CreateJob";
@@ -41,6 +42,7 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
           <Company path="/companies/:cid" />
           <Subscription path="/subscribe" />
           <DirectPayment path="/direct-payment" />
+          <Setup path="/payment-setup" />
           <Profile path="/:uid" />
           <Profile path="/" />
           <NotFoundComponent default />

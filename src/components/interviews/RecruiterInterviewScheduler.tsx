@@ -16,9 +16,9 @@ import {
   useUpdateInterviewDetailsMutation
 } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
+import PageTitle from "../PageTitle";
 import Scheduler, { Event } from "./Scheduler";
 import TimeRangePicker from "./TimeRangePicker";
-import PageTitle from "../PageTitle";
 
 // Note: Currently, only interview details can be editted front to back when the "Save" button is clicked
 //       New interview slots are created everytime we "Save"
@@ -122,7 +122,7 @@ const RecruiterInterviewScheduler = () => {
 
   return (
     <>
-      <PageTitle title="Schedule Interviews" subtitle="Select your best time slots"/>
+      <PageTitle title="Schedule Interviews" subtitle="Select your best time slots" />
 
       <BoxLayout>
         <div className={classes.cueText}>

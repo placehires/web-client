@@ -1,5 +1,23 @@
 const path = require("path");
 
+// Location of root node_modules
+const modulesDir = path.join(process.cwd(), "node_modules");
+
+// https://github.com/storybookjs/storybook/pull/13300#issuecomment-756675536
+const updateEmotionAliases = config => ({
+  ...config,
+  resolve: {
+    ...config.resolve,
+    alias: {
+      ...config.resolve.alias,
+      "@emotion/core": path.join(modulesDir, "@emotion/react"),
+      "@emotion/styled": path.join(modulesDir, "@emotion/styled"),
+      "@emotion/styled-base": path.join(modulesDir, "@emotion/styled"),
+      "emotion-theming": path.join(modulesDir, "@emotion/react"),
+    },
+  },
+});
+
 module.exports = {
   stories: ["../src/**/*.stories.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
@@ -10,6 +28,11 @@ module.exports = {
   core: {
     builder: "webpack5"
   },
+  // https://github.com/storybookjs/storybook/issues/15336
+  typescript: {
+    reactDocgen: false
+  },
+  managerWebpack: updateEmotionAliases,
   webpackFinal: async (config) => {
     // Transpile Gatsby module because Gatsby includes un-transpiled ES6 code.
     config.module.rules[0].exclude = [/node_modules\/(?!(gatsby)\/)/];
@@ -52,6 +75,6 @@ module.exports = {
       exclude: /fonts\/.*\.svg/,
       include: path.resolve(__dirname, "../")
     });
-    return config;
+    return updateEmotionAliases(config);
   }
 };

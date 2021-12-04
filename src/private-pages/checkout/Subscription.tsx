@@ -13,8 +13,8 @@ import {
   useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlHooks";
 import { SubscriptionPlan } from "../../generated/graphqlTypes";
-import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
+import { useStripePromise } from "../../hooks/stripeHooks";
 import { auth } from "../../services/firebaseService";
 
 type SubscriptionProps = RouteComponentProps;
@@ -55,7 +55,7 @@ const Subscription: React.FC<SubscriptionProps> = () => {
         variables: {
           sessionId
         }
-      }).then(() => console.log(auth.currentUser.getIdToken(true)));
+      }).then(() => auth.currentUser.getIdToken(true)); // force refresh to make sure stripe id is included
     }
   }, []);
 
@@ -68,11 +68,8 @@ const Subscription: React.FC<SubscriptionProps> = () => {
           <h5>$10.00</h5>
         </div>
       </div>
-      <Button color="primary" onClick={() => selectPlan(SubscriptionPlan.BASIC)}>
+      <Button color="primary" onClick={() => selectPlan(SubscriptionPlan.Basic)}>
         Basic Plan
-      </Button>
-      <Button color="secondary" onClick={() => selectPlan(SubscriptionPlan.PREMIUM)}>
-        Checkout
       </Button>
       <Button
         onClick={async () => {
