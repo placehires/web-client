@@ -6,8 +6,8 @@ import {
   useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlHooks";
 import { useUser } from "../../hooks/authHooks";
-import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
+import { useStripePromise } from "../../hooks/stripeHooks";
 import { auth } from "../../services/firebaseService";
 
 type DirectPaymentProps = RouteComponentProps;

@@ -1,3 +1,7 @@
+mutation CreateSetupCheckoutSession {
+  createSetupCheckoutSession
+}
+
 mutation CreatePaymentCheckoutSession($quantity: PositiveInt) {
   createPaymentCheckoutSession(quantity: $quantity)
 }

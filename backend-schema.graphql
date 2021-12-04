@@ -456,6 +456,9 @@ type Mutation {
   """Create new questions"""
   createQuestions(questionsFields: [QuestionInput!]!): [Question]
 
+  """Create Stripe setup checkout session. Returns a Stripe session id"""
+  createSetupCheckoutSession: ID!
+
   """Create a new skill"""
   createSkill(skillFields: SkillFieldsInput!): Skill
 
@@ -463,7 +466,9 @@ type Mutation {
   createSkills(skillsFields: [SkillFieldsInput!]!): [Skill]
 
   """
-  Create Stripe subscription checkout session. Returns a Stripe session id
+  Create Stripe subscription checkout session. Returns a Stripe session id.
+          Throws ConflictError if user already has a subscription.
+        
   """
   createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
 
@@ -516,9 +521,10 @@ type Mutation {
 
   """
   Post-process successful checkout . Returns the customer stripe id of the session.
-        Note: this may update user's custom claims, so refresh firebase token!
+          Note: this may update user's custom claims, so refresh firebase token!
+        
   """
-  processSuccessfulCheckoutSession(sessionId: ID!): ID!
+  processSuccessfulCheckoutSession(sessionId: ID!): ID
 
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification!
@@ -947,8 +953,7 @@ type Subscription {
 
 """Recruiter subscription plans"""
 enum SubscriptionPlan {
-  BASIC
-  PREMIUM
+  Basic
 }
 
 """Details for `twoVariables` type questions"""
