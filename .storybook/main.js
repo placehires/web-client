@@ -4,7 +4,7 @@ const path = require("path");
 const modulesDir = path.join(process.cwd(), "node_modules");
 
 // https://github.com/storybookjs/storybook/pull/13300#issuecomment-756675536
-const updateEmotionAliases = config => ({
+const updateEmotionAliases = (config) => ({
   ...config,
   resolve: {
     ...config.resolve,
@@ -13,9 +13,9 @@ const updateEmotionAliases = config => ({
       "@emotion/core": path.join(modulesDir, "@emotion/react"),
       "@emotion/styled": path.join(modulesDir, "@emotion/styled"),
       "@emotion/styled-base": path.join(modulesDir, "@emotion/styled"),
-      "emotion-theming": path.join(modulesDir, "@emotion/react"),
-    },
-  },
+      "emotion-theming": path.join(modulesDir, "@emotion/react")
+    }
+  }
 });
 
 module.exports = {

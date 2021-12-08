@@ -4,8 +4,8 @@ import { SubscriptionPlan } from "../generated/graphqlTypes";
 
 export type AuthUserClaims = {
   role: typeof APPLICANT_ROLE | typeof RECRUITER_ROLE;
-  accessLevel?: SubscriptionPlan
-}
+  accessLevel?: SubscriptionPlan;
+};
 
 export type AuthUser = AuthUserClaims & {
   email: string;
@@ -14,8 +14,6 @@ export type AuthUser = AuthUserClaims & {
   displayName: string;
   photoURL: string;
 };
-
-
 
 const AuthUserContext: React.Context<AuthUser> = React.createContext(null);
 

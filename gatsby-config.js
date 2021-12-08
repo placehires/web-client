@@ -136,7 +136,7 @@ module.exports = {
         ]
       }
     },
-    `gatsby-plugin-lodash`,
+    `gatsby-plugin-lodash`
     // TODO: fix netlify cms setup
     // {
     //   resolve: "gatsby-plugin-netlify-cms",
