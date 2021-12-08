@@ -1,6 +1,4 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { IconButton, Typography } from "@mui/material";
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";
@@ -20,26 +18,28 @@ const skills = [
 const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (args) => {
   const { classes } = useStyles();
 
-  return (
-    <ReorderableList
-      items={args.skills.map((skill) => ({
-        id: skill._id,
-        node: (
-          <>
-            <Typography variant="h6" className={classes.title}>
-              {skill.name}
-            </Typography>
-            <IconButton onClick={() => console.log("YA")} size="large">
-              <DeleteIcon />
-            </IconButton>
-          </>
-        )
-      }))}
-      itemClassName={classes.skill}
-      className={classes.skills}
-      {...args}
-    />
-  );
+  // TODO: fix after upgrade
+  return <>Upgrading</>;
+  // return (
+  //   <ReorderableList
+  //     items={args.skills.map((skill) => ({
+  //       id: skill._id,
+  //       node: (
+  //         <>
+  //           <Typography variant="h6" className={classes.title}>
+  //             {skill.name}
+  //           </Typography>
+  //           <IconButton onClick={() => console.log("YA")} size="large">
+  //             <DeleteIcon />
+  //           </IconButton>
+  //         </>
+  //       )
+  //     }))}
+  //     itemClassName={classes.skill}
+  //     className={classes.skills}
+  //     {...args}
+  //   />
+  // );
 };
 
 export const List = Template.bind({});

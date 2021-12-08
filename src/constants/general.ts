@@ -51,7 +51,7 @@ export const PUBLIC_LINKS = [
   {
     name: "Blog",
     to: "/blog"
-  },
+  }
   // { name: "Social", to: "/social" }
 ];
 

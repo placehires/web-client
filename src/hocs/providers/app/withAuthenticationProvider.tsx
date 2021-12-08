@@ -23,8 +23,8 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 emailVerified,
                 displayName,
                 photoURL,
-                ...claims as AuthUserClaims
-              }
+                ...(claims as AuthUserClaims)
+              };
               Sentry.setUser(userInfo);
               setAuthUser(userInfo);
             });
