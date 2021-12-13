@@ -4,11 +4,10 @@ import {
   ExtendedButton,
   makeStyles
 } from "@matchii-dev/react-component-library";
-import { Container, Typography } from "@mui/material";
+import { Container, GlobalStyles, Typography } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
-import Helmet from "react-helmet";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
@@ -42,9 +41,7 @@ const PersonalAuth = () => {
 
   return (
     <PublicLayout noFooter seoTitle="Forgot Password">
-      <Helmet>
-        <style>{`body { background-color: #fff }`}</style>
-      </Helmet>
+      <GlobalStyles styles={`body { background-color: #fff }`} />
       <Container className={classes.container} maxWidth="xs">
         <form onSubmit={onSubmit}>
           <Typography component="h1" variant="h5" align="center">

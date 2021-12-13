@@ -41,6 +41,7 @@ To view GraphQL schema and docs, go to http://localhost:3999/graphql
   - **`generated`**: contains generated files (do not edit them manually).
   - **`hocs`**: contains higher order components
   - **`hooks`**: contains react hooks
+  - **`layout`**: contains general page layout components
   - **`markdown-pages`**: contains markdown files with data that map into template components in `templates` folder to become static pages that Gatsby renders. These are also the files that are edited by the CMS
   - **`pages`**: contains react page components that are rendered by Gatsby. `app.tsx` is the entry point for client-only routes
   - **`private-pages`**: contains private pages that are only accessible to authenticated users. These should be imported in `pages/app.tsx` file

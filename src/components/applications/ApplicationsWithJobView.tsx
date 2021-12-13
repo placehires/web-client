@@ -1,11 +1,10 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Grid, useMediaQuery } from "@mui/material";
+import { GlobalStyles, Grid, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import classNames from "classnames";
 import { navigate } from "gatsby";
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import { ApplicationWithJobFieldsFragment } from "../../generated/graphqlTypes";
 import PrivateLayout from "../../layout/PrivateLayout";
@@ -46,9 +45,7 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
 
   return (
     <>
-      <Helmet>
-        <style>{`body { overflow-y: ${!smDown ? "hidden" : "initial"}; }`}</style>
-      </Helmet>
+      <GlobalStyles styles={`body { overflow-y: ${!smDown ? "hidden" : "initial"}; }`} />
       <PrivateLayout disableGutters={!smDown} className={classes.layout}>
         <PageTitle title={title} subtitle={subtitle} marginTop />
         {loading ? (
