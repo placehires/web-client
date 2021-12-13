@@ -31,30 +31,25 @@ const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
   );
 };
 
-const useStyles = makeStyles()((theme, _, createRef) => {
-  const hoverIcon = {
-    ref: createRef(),
+const useStyles = makeStyles<void, "hoverIcon">()((theme, _, classes) => ({
+  wrapper: {
+    position: "relative",
+    display: "flex",
+    "&:hover": {
+      [`& .${classes.hoverIcon}`]: {
+        opacity: 1
+      }
+    }
+  },
+  content: {
+    flex: 1
+  },
+  hoverIcon: {
     position: "relative",
     right: theme.spacing(-1),
     top: -12,
     opacity: 0
-  } as const;
-
-  return {
-    wrapper: {
-      position: "relative",
-      display: "flex",
-      "&:hover": {
-        [`& .${hoverIcon.ref}`]: {
-          opacity: 1
-        }
-      }
-    },
-    content: {
-      flex: 1
-    },
-    hoverIcon
-  };
-});
+  }
+}));
 
 export default SectionWithHoverEdit;

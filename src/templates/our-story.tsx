@@ -114,15 +114,11 @@ export const ourStoryPageQuery = graphql`
   }
 `;
 
-const useStyles = makeStyles()((theme, _, createRef) => {
-  const avatarWrapper = {
-    ref: createRef()
-  };
-
+const useStyles = makeStyles<void, "avatarWrapper">()((theme, _, classes) => {
   const gridWidthAndMargin = (theme: Theme, spacing: number) => ({
     width: `calc(100% + ${theme.spacing(spacing)})`,
     margin: theme.spacing(-spacing / 2),
-    [`& .${avatarWrapper.ref}`]: {
+    [`& .${classes.avatarWrapper}`]: {
       padding: theme.spacing(spacing / 2)
     }
   });
@@ -144,7 +140,7 @@ const useStyles = makeStyles()((theme, _, createRef) => {
         ...gridWidthAndMargin(theme, 8)
       }
     },
-    avatarWrapper,
+    avatarWrapper: {},
     avatar: {
       width: "100%",
       marginBottom: theme.spacing(0.5)

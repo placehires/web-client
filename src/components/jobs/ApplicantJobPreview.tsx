@@ -74,38 +74,32 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
   );
 };
 
-const useStyles = makeStyles()((theme, _, createRef) => {
-  const position = {
-    ref: createRef()
-  };
-
-  return {
-    wrapper: {
-      display: "flex",
-      cursor: "pointer",
-      "& :hover": {
-        [`& .${position.ref}`]: {
-          textDecoration: "underline"
-        }
+const useStyles = makeStyles<void, "position">()((theme, _, classes) => ({
+  wrapper: {
+    display: "flex",
+    cursor: "pointer",
+    "& :hover": {
+      [`& .${classes.position}`]: {
+        textDecoration: "underline"
       }
-    },
-    avatar: {
-      ...PREVIEW_AVATAR_DIMENSIONS
-    },
-    mainInfo: {
-      flex: 1,
-      display: "flex",
-      flexDirection: "column",
-      marginLeft: theme.spacing(2)
-    },
-    position,
-    applicationInfo: {
-      marginTop: theme.spacing(1)
-    },
-    divider: {
-      margin: theme.spacing(3, 0)
     }
-  };
-});
+  },
+  avatar: {
+    ...PREVIEW_AVATAR_DIMENSIONS
+  },
+  mainInfo: {
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    marginLeft: theme.spacing(2)
+  },
+  position: {},
+  applicationInfo: {
+    marginTop: theme.spacing(1)
+  },
+  divider: {
+    margin: theme.spacing(3, 0)
+  }
+}));
 
 export default ApplicantJobPreview;

@@ -114,30 +114,25 @@ const fullHeightDesktop = (theme: Theme) => ({
   }
 });
 
-const useStyles = makeStyles()((theme, _, createRef) => {
-  const bodyContainer = {
-    ref: createRef(),
-    minHeight: 0
-  };
-
-  return {
-    layout: {
-      [theme.breakpoints.up("md")]: {
-        height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
-      },
-      [`& .${bodyContainer.ref}`]: {
-        minHeight: 0
-      }
+const useStyles = makeStyles<void, "bodyContainer">()((theme, _, classes) => ({
+  layout: {
+    [theme.breakpoints.up("md")]: {
+      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
     },
-    bodyContainer,
-    fullHeightDesktop: {
-      ...fullHeightDesktop(theme)
-    },
-    boxLayout: {
-      ...fullHeightDesktop(theme),
-      overflow: "auto"
+    [`& .${classes.bodyContainer}`]: {
+      minHeight: 0
     }
-  };
-});
+  },
+  bodyContainer: {
+    minHeight: 0
+  },
+  fullHeightDesktop: {
+    ...fullHeightDesktop(theme)
+  },
+  boxLayout: {
+    ...fullHeightDesktop(theme),
+    overflow: "auto"
+  }
+}));
 
 export default ApplicationsWithJobView;
