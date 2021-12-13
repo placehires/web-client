@@ -1,9 +1,9 @@
 import { ConfirmProvider } from "@matchii-dev/react-component-library";
 import AdapterDateFns from "@mui/lab/AdapterDateFns";
 import LocalizationProvider from "@mui/lab/LocalizationProvider";
+import { GlobalStyles } from "@mui/material";
 import { Router } from "@reach/router";
 import React, { memo } from "react";
-import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APP_BACKGROUND } from "../constants/styles";
 import withAuthenticationProvider from "../hocs/providers/app/withAuthenticationProvider";
@@ -27,9 +27,7 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <ConfirmProvider>
-        <Helmet>
-          <style>{`body { background-color: ${APP_BACKGROUND};`}</style>
-        </Helmet>
+        <GlobalStyles styles={`body { background-color: ${APP_BACKGROUND};`} />
         <Router basepath="/app">
           <Application path="/applications" />
           <Dashboard path="/dashboard" />

@@ -5,6 +5,7 @@ import {
   Button,
   Collapse,
   Container,
+  GlobalStyles,
   Grid,
   Link,
   List,
@@ -20,7 +21,6 @@ import { Link as GLink } from "gatsby";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
-import Helmet from "react-helmet";
 import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
@@ -118,9 +118,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
   return (
     <>
-      <Helmet>
-        <style>{`body { overflow-y: ${open ? "hidden" : "initial"}; }`}</style>
-      </Helmet>
+      <GlobalStyles styles={`body { overflow-y: ${open ? "hidden" : "initial"}; }`} />
       <AppBar
         position={props.sticky ? "sticky" : "static"}
         color="inherit"

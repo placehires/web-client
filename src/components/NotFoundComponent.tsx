@@ -1,10 +1,9 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Typography } from "@mui/material";
+import { GlobalStyles, Typography } from "@mui/material";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
-import Helmet from "react-helmet";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -20,9 +19,7 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
 
   return (
     <>
-      <Helmet>
-        <style>{`body { overflow-y: hidden; }`}</style>
-      </Helmet>
+      <GlobalStyles styles={`body { overflow-y: hidden; }`} />
       <div className={classes.wrapper}>
         <Typography variant="h1" className={classes.title}>
           Page not found
