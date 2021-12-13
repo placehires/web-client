@@ -41,6 +41,7 @@ const ApplicantDashboard = () => {
     setUpcomingInterviews(upcomingInterviews + 1);
   };
 
+  numNewMatches = 0; // TODO: remove
   return (
     <>
       <DashboardTop numNewMatches={numNewMatches} />
