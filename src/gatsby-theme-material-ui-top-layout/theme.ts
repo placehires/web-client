@@ -1,5 +1,4 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
-import { TOOLBAR_HEIGHT } from "../constants/styles";
 
 const flexFullHeight = {
   display: "flex",
@@ -16,7 +15,8 @@ const h5FontWeight = 500;
 let theme = createTheme({
   palette: {
     primary: {
-      main: "#4a148c"
+      main: "#4A148C",
+      light: "#ECE2FF",
     },
     secondary: {
       main: "#8d0982"
@@ -114,16 +114,13 @@ let theme = createTheme({
         }
       }
     },
-    // Header toolbar height
-    MuiToolbar: {
+    MuiButton: {
       styleOverrides: {
-        regular: {
-          minHeight: TOOLBAR_HEIGHT,
-          backgroundColor: "inherit",
-          boxShadow: "inherit"
+        root: {
+          fontWeight: 500
         }
       }
-    }
+    },
   }
 });
 
