@@ -48,41 +48,34 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const { classes } = useStyles({ ...props, open, withBackground });
 
   const mainHeaderSection = (
-    <Toolbar disableGutters className={classes.toolbar}>
-      <Container maxWidth="lg" className={classes.container}>
+    <Toolbar sx={{bgcolor: 'primary.light', py: {md: '0.875rem', xs: 0}}} >
+      <Container >
         <Grid container justifyContent="space-between" alignItems="center">
-          <Grid item className={classes.title}>
+          <Grid item>
             <SiteTitle />
           </Grid>
 
           <Grid item className={classes.leftLinks}>
-            {OPTIONS.map((option, index) => (
-              <div key={option.to}>
+            {OPTIONS.map((option) => (
                 <Link
                   component={GLink}
                   to={option.to}
                   underline="none"
                   color="inherit"
                   variant="h6"
+                  key={option.to}
+                  sx={{
+                    px: '1rem',
+                    color: 'text.primary',
+                    fontSize: '1rem',
+                  }}
                 >
                   {option.name}
                 </Link>
-                {index !== OPTIONS.length - 1 && (
-                  <Typography
-                    display="inline"
-                    color="inherit"
-                    variant="h6"
-                    component="h4"
-                    className={classes.navigationSeparator}
-                  >
-                    |
-                  </Typography>
-                )}
-              </div>
             ))}
           </Grid>
           <Grid item className={classes.rightLinks}>
-            <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>
+            <Button color="primary" component={GLink} to="/signup" variant="outlined" className={classes.signUp}>
               Sign up
             </Button>
             <Button variant="contained" color="primary" component={GLink} to="/login">
@@ -174,14 +167,6 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               </Link>
             ))}
           </List>
-          {/*<div className={classes.mobileSignUpSignIn}>*/}
-          {/*  <Button color="inherit" component={GLink} to="/signup" className={classes.signUp}>*/}
-          {/*    Sign up*/}
-          {/*  </Button>*/}
-          {/*  <Button variant="contained" color="primary" component={GLink} to="/login">*/}
-          {/*    Sign In*/}
-          {/*  </Button>*/}
-          {/*</div>*/}
         </div>
       </Collapse>
     </>
