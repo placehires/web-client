@@ -9,6 +9,7 @@ import profileStep from "../assets/profileStep.png";
 import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
 import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
 import InfoSection from "../components/public/InfoSection";
+import IntroSection from "../components/public/IntroSection";
 import StaticStepper from "../components/public/StaticStepper";
 import { signUpFormUrl } from "../constants/general";
 import { PUBLIC_GREY_COLOR } from "../constants/styles";
@@ -102,14 +103,12 @@ const HomePage: React.FC<any> = ({ data }) => {
   ];
 
   return (
-    <PublicLayout
-      seoTitle={seoTitle}
-      headerImage={headerImage}
-      headerContent={
+    <PublicLayout seoTitle={seoTitle} headerImage={headerImage}>
+      <IntroSection>
         <Grid container className={classes.main}>
           <Container maxWidth="lg" className={classes.content}>
-            <Grid item sm={7} md={5} lg={5}>
-              <Typography variant="h3" component="h1">
+            <Grid item sm={7} md={5} lg={6}>
+              <Typography variant="h2" component="h1" fontWeight={800}>
                 {mastheadTitle}
               </Typography>
               <Typography className={classes.paragraph}>{mastheadContent}</Typography>
@@ -127,8 +126,7 @@ const HomePage: React.FC<any> = ({ data }) => {
             </Grid>
           </Container>
         </Grid>
-      }
-    >
+      </IntroSection>
       <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
         <div className={classes.experienceWrapper}>
           <StaticImage src="../assets/home2.png" alt="" height={300} />
@@ -210,7 +208,7 @@ export const homePageQuery = graphql`
       }
     }
 
-    image1: file(relativePath: { eq: "home1.png" }) {
+    image1: file(relativePath: { eq: "home3.png" }) {
       ...fluidImage
     }
 
