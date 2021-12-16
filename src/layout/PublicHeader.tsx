@@ -2,18 +2,18 @@ import { makeStyles } from "@matchii-dev/react-component-library";
 import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
+  Box,
   Button,
   Collapse,
   Container,
   GlobalStyles,
-  Grid,
   Link,
   List,
   ListItem,
   ListItemIcon,
   ListItemText,
   Toolbar,
-  Typography
+  useTheme
 } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import classNames from "classnames";
@@ -21,7 +21,6 @@ import { Link as GLink } from "gatsby";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
-import BackgroundImage from "../components/BackgroundImage";
 import { PUBLIC_LINKS } from "../constants/general";
 import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import SiteTitle from "./SiteTitle";
@@ -46,68 +45,118 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
   const withBackground = !!(props.image || props.pageTitleOnBackground);
   const { classes } = useStyles({ ...props, open, withBackground });
+  const theme = useTheme();
 
   const mainHeaderSection = (
-    <Toolbar sx={{bgcolor: 'primary.light', py: {md: '0.875rem', xs: 0}}} >
-      <Container >
-        <Grid container justifyContent="space-between" alignItems="center">
-          <Grid item>
-            <SiteTitle />
-          </Grid>
-
-          <Grid item className={classes.leftLinks}>
-            {OPTIONS.map((option) => (
-                <Link
-                  component={GLink}
-                  to={option.to}
-                  underline="none"
-                  color="inherit"
-                  variant="h6"
-                  key={option.to}
-                  sx={{
-                    px: '1rem',
-                    color: 'text.primary',
-                    fontSize: '1rem',
-                  }}
-                >
-                  {option.name}
-                </Link>
-            ))}
-          </Grid>
-          <Grid item className={classes.rightLinks}>
-            <Button color="primary" component={GLink} to="/signup" variant="outlined" className={classes.signUp}>
-              Sign up
-            </Button>
-            <Button variant="contained" color="primary" component={GLink} to="/login">
-              Sign In
-            </Button>
-            <div className={classes.menuButton}>
-              <Hamburger
-                toggled={open}
-                toggle={setOpen}
-                size={18}
-                label="Matchii Mobile Navigation Drawer Hamburger"
-              />
-            </div>
-          </Grid>
-        </Grid>
+    <Toolbar sx={{ bgcolor: "primary.light", py: { md: "0.875rem", xs: 0 }, minHeight: 64 }}>
+      <Container
+        disableGutters
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          color: "text.primary"
+        }}
+      >
+        <Box
+          sx={{
+            [theme.breakpoints.between("sm", "md")]: {
+              position: "absolute",
+              left: "50%",
+              transform: "translateX(-50%)"
+            }
+          }}
+        >
+          <SiteTitle />
+        </Box>
+        <Box
+          sx={{
+            display: {
+              md: "flex",
+              xs: "none"
+            },
+            ml: "1rem",
+            alignItems: "center",
+            flex: "1 1 0",
+            width: "100%"
+          }}
+        >
+          {OPTIONS.map((option) => (
+            <Link
+              component={GLink}
+              to={option.to}
+              underline="none"
+              color="inherit"
+              variant="h6"
+              key={option.to}
+              sx={{
+                px: "1rem",
+                color: "text.primary",
+                fontSize: "1rem"
+              }}
+            >
+              {option.name}
+            </Link>
+          ))}
+        </Box>
+        <Box
+          sx={{
+            display: {
+              sm: "flex",
+              xs: "none"
+            },
+            order: {
+              md: "inherit",
+              sm: 3
+            },
+            alignItems: "center"
+          }}
+        >
+          <Button
+            color="primary"
+            component={GLink}
+            to="/signup"
+            variant="outlined"
+            className={classes.signUp}
+          >
+            Sign up
+          </Button>
+          <Button variant="contained" color="primary" component={GLink} to="/login">
+            Sign In
+          </Button>
+        </Box>
+        <Box
+          sx={{
+            display: {
+              md: "none",
+              sm: "block"
+            }
+          }}
+        >
+          <Hamburger
+            toggled={open}
+            toggle={setOpen}
+            size={18}
+            label="Matchii Mobile Navigation Drawer Hamburger"
+          />
+        </Box>
       </Container>
     </Toolbar>
   );
 
-  const headerChildren = (
-    <>
-      {props.pageTitleOnBackground ? (
-        <div className={classes.pageTitleWrapper}>
-          <Typography variant="h2" component="h1" className={classes.pageTitle}>
-            {props.pageTitleOnBackground}
-          </Typography>
-        </div>
-      ) : (
-        props.children
-      )}
-    </>
-  );
+  // const headerChildren = (
+  //   <>
+  //     {props.pageTitleOnBackground ? (
+  //       <div className={classes.pageTitleWrapper}>
+  //         <Typography variant="h2" component="h1" className={classes.pageTitle}>
+  //           {props.pageTitleOnBackground}
+  //         </Typography>
+  //       </div>
+  //     ) : (
+  //       props.children
+  //     )}
+  //   </>
+  // );
 
   return (
     <>
@@ -118,31 +167,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
-        elevation={1}
+        elevation={0}
       >
-        {withBackground ? (
-          <div className={classes.backgroundWrapper}>
-            {props.image ? (
-              <BackgroundImage
-                alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
-                image={props.image}
-                loading="eager"
-                contentClassName={classes.backgroundContent}
-                fullHeight
-              >
-                {mainHeaderSection}
-                {headerChildren}
-              </BackgroundImage>
-            ) : (
-              <>
-                {mainHeaderSection}
-                {headerChildren}
-              </>
-            )}
-          </div>
-        ) : (
-          mainHeaderSection
-        )}
+        {mainHeaderSection}
       </AppBar>
       <Collapse in={open} className={classes.drawerWrapper}>
         <div className={classes.drawer}>
