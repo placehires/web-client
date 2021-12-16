@@ -1,8 +1,6 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Container } from "@mui/material";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
-import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";
 import PublicHeader from "./PublicHeader";
 import SEO from "./SEO";
@@ -53,9 +51,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
       >
         {headerContent}
       </PublicHeader>
-      <Container component="div" maxWidth="lg" className={classes.body}>
-        <main className={classes.bodyMain}>{children}</main>
-      </Container>
+      <main>{children}</main>
       {!noFooter && <Footer />}
     </div>
   );
@@ -70,23 +66,6 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
       bottom: 0,
       left: 0,
       right: 0
-    })
-  },
-  body: {
-    flex: 1,
-    ...((props.bodyPadding || props.contentHeavy) && {
-      paddingTop: theme.spacing(LAYOUT_PADDING),
-      paddingBottom: theme.spacing(LAYOUT_PADDING),
-      [theme.breakpoints.up("md")]: {
-        paddingTop: theme.spacing(LAYOUT_PADDING + 1),
-        paddingBottom: theme.spacing(LAYOUT_PADDING + 1)
-      }
-    })
-  },
-  bodyMain: {
-    ...(props.contentHeavy && {
-      maxWidth: 900,
-      margin: "auto"
     })
   }
 }));

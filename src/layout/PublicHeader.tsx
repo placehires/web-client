@@ -48,7 +48,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const theme = useTheme();
 
   const mainHeaderSection = (
-    <Toolbar sx={{ bgcolor: "primary.light", py: { md: "0.875rem", xs: 0 }, minHeight: 64 }}>
+    <Toolbar
+      sx={{ bgcolor: "primary.light", py: { md: "0.875rem", xs: 0 }, minHeight: TOOLBAR_HEIGHT }}
+    >
       <Container
         disableGutters
         sx={{

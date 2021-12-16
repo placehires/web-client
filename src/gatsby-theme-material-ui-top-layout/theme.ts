@@ -16,7 +16,7 @@ let theme = createTheme({
   palette: {
     primary: {
       main: "#4A148C",
-      light: "#ECE2FF",
+      light: "#ECE2FF"
     },
     secondary: {
       main: "#8d0982"
@@ -117,10 +117,11 @@ let theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          fontWeight: 500
+          fontWeight: 500,
+          borderRadius: "7px"
         }
       }
-    },
+    }
   }
 });
 

@@ -1,5 +1,5 @@
 import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
-import { Container, Grid, Typography } from "@mui/material";
+import { Box, Container, Grid, Typography } from "@mui/material";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
 import React from "react";
@@ -104,78 +104,102 @@ const HomePage: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout seoTitle={seoTitle} headerImage={headerImage}>
-      <IntroSection>
-        <Grid container className={classes.main}>
-          <Container maxWidth="lg" className={classes.content}>
-            <Grid item sm={7} md={5} lg={6}>
-              <Typography variant="h2" component="h1" fontWeight={800}>
-                {mastheadTitle}
-              </Typography>
-              <Typography className={classes.paragraph}>{mastheadContent}</Typography>
-              <ExtendedButton
-                href={signUpFormUrl}
-                target="_blank"
-                rel="noreferrer"
-                variant="contained"
-                color="primary"
-                size="large"
-                className={classes.actionButton}
-              >
-                Sign Up for launch
-              </ExtendedButton>
-            </Grid>
-          </Container>
-        </Grid>
+      <IntroSection
+        image={headerImage}
+        title={mastheadTitle}
+        imageSx={{
+          "picture img": {
+            objectPosition: {
+              xs: "67% 0px"
+            }
+          }
+        }}
+      >
+        <Box
+          sx={{
+            maxWidth: "600px",
+            textAlign: {
+              sm: "left",
+              xs: "center"
+            }
+          }}
+        >
+          <Typography variant="h1" component="h1" fontWeight={800} mb="1rem">
+            {mastheadTitle}
+          </Typography>
+          <Typography
+            sx={{
+              mb: {
+                sm: "1.5rem",
+                xs: "8rem"
+              }
+            }}
+          >
+            {mastheadContent}
+          </Typography>
+          <ExtendedButton
+            href={signUpFormUrl}
+            target="_blank"
+            rel="noreferrer"
+            variant="contained"
+            color="primary"
+            size="large"
+          >
+            Sign Up for launch
+          </ExtendedButton>
+        </Box>
       </IntroSection>
-      <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
-        <div className={classes.experienceWrapper}>
-          <StaticImage src="../assets/home2.png" alt="" height={300} />
-        </div>
-      </HalfHalfInfoSection>
-      <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>
-        <Grid container spacing={6}>
-          <BoxContent iconSrc={benefit1Icon} header={benefit1Title} content={benefit1Content} />
-          <BoxContent iconSrc={benefit2Icon} header={benefit2Title} content={benefit2Content} />
-          <BoxContent iconSrc={benefit3Icon} header={benefit3Title} content={benefit3Content} />
-        </Grid>
-      </InfoSection>
-      <InfoSection header="How it works">
-        <StaticStepper
-          responsiveBreakpointOrWidth={760}
-          verticalFullWidth
-          numberLabelSpace={2}
-          items={howItWorksItems.map(({ img, title, bodyText }, index) => (
-            <Step key={index} img={img} title={title} bodyText={bodyText} />
-          ))}
-        />
-      </InfoSection>
-      <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
-        <div className={classes.logosWrapper}>
-          {partnershipLogos.map((fluidImage, index) => (
-            <div className={classes.partnershipLogo} key={index}>
-              <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
-            </div>
-          ))}
-        </div>
-      </InfoSection>
+      <Container>
+        <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
+          <div className={classes.experienceWrapper}>
+            <StaticImage src="../assets/home2.png" alt="" height={300} />
+          </div>
+        </HalfHalfInfoSection>
+        <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>
+          <Grid container spacing={6}>
+            <BoxContent iconSrc={benefit1Icon} header={benefit1Title} content={benefit1Content} />
+            <BoxContent iconSrc={benefit2Icon} header={benefit2Title} content={benefit2Content} />
+            <BoxContent iconSrc={benefit3Icon} header={benefit3Title} content={benefit3Content} />
+          </Grid>
+        </InfoSection>
+        <InfoSection header="How it works">
+          <StaticStepper
+            responsiveBreakpointOrWidth={760}
+            verticalFullWidth
+            numberLabelSpace={2}
+            items={howItWorksItems.map(({ img, title, bodyText }, index) => (
+              <Step key={index} img={img} title={title} bodyText={bodyText} />
+            ))}
+          />
+        </InfoSection>
+        <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
+          <div className={classes.logosWrapper}>
+            {partnershipLogos.map((fluidImage, index) => (
+              <div className={classes.partnershipLogo} key={index}>
+                <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
+              </div>
+            ))}
+          </div>
+        </InfoSection>
 
-      <HalfHalfImageSection
-        leftSectionProps={{
-          image: restaurantsImage,
-          subtitle: "FOR RESTAURANTS",
-          title: forRestaurantsTitle,
-          buttonText: "For Restaurants",
-          to: "/restaurants"
-        }}
-        rightSectionProps={{
-          image: applicantsImage,
-          subtitle: "FOR APPLICANTS",
-          title: forApplicantsTitle,
-          buttonText: "For Applicants",
-          to: "/applicants",
-          imageStyle: { objectPosition: "center top" }
-        }}
-      />
+        <HalfHalfImageSection
+          leftSectionProps={{
+            image: restaurantsImage,
+            subtitle: "FOR RESTAURANTS",
+            title: forRestaurantsTitle,
+            buttonText: "For Restaurants",
+            to: "/restaurants"
+          }}
+          rightSectionProps={{
+            image: applicantsImage,
+            subtitle: "FOR APPLICANTS",
+            title: forApplicantsTitle,
+            buttonText: "For Applicants",
+            to: "/applicants",
+            imageStyle: { objectPosition: "center top" }
+          }}
+        />
+      </Container>
     </PublicLayout>
   );
 };
