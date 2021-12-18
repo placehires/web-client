@@ -1,49 +1,17 @@
-import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
-import { Box, Container, Grid, Typography } from "@mui/material";
+import { Container } from "@mui/material";
 import { graphql } from "gatsby";
-import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
+import { getImage } from "gatsby-plugin-image";
 import React from "react";
-import interviewStep from "../assets/interviewStep.svg";
-import matchingStep from "../assets/matchingStep.svg";
-import profileStep from "../assets/profileStep.png";
-import HalfHalfImageSection from "../components/public/HalfHalfImageSection";
-import HalfHalfInfoSection from "../components/public/HalfHalfInfoSection";
-import InfoSection from "../components/public/InfoSection";
-import IntroSection from "../components/public/IntroSection";
-import StaticStepper from "../components/public/StaticStepper";
+import LandingSection1 from "../components/landing/LandingSection1";
+import LandingSection2 from "../components/landing/LandingSection2";
+import LandingSection3 from "../components/landing/LandingSection3";
+import LandingSection4 from "../components/landing/LandingSection4";
+import LandingSection5 from "../components/landing/LandingSection5";
+import LandingSection6 from "../components/landing/LandingSection6";
+import LandingSection7 from "../components/landing/LandingSection7";
+import LandingSection8 from "../components/landing/LandingSection8";
 import { signUpFormUrl } from "../constants/general";
-import { PUBLIC_GREY_COLOR } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
-
-const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
-  const { classes } = useStyles();
-
-  return (
-    <Grid item xs={12} md={4}>
-      <div className={classes.boxContentWrapper}>
-        <Grid container direction="column" className={classes.boxContentBody}>
-          <img src={iconSrc} alt="" width={40} height={40} />
-          <Typography variant="h4" className={classes.boxContentHeader}>
-            {header}
-          </Typography>
-          <Typography className={classes.boxContentText}>{content}</Typography>
-        </Grid>
-      </div>
-    </Grid>
-  );
-};
-
-const Step: React.FC<any> = ({ img, title, bodyText }) => {
-  return (
-    <>
-      <img src={img} alt={title} height={150} />
-      <Typography variant="h4" gutterBottom>
-        {title}
-      </Typography>
-      <Typography align="center">{bodyText}</Typography>
-    </>
-  );
-};
 
 const HomePage: React.FC<any> = ({ data }) => {
   const {
@@ -78,128 +46,64 @@ const HomePage: React.FC<any> = ({ data }) => {
     theHub,
     theBridge
   } = data;
-  const { classes } = useStyles();
 
   const headerImage = getImage(image1);
   const restaurantsImage = getImage(restaurants);
   const applicantsImage = getImage(applicants);
-  const partnershipLogos = [getImage(theHub), getImage(theBridge)];
-  const howItWorksItems = [
+  const bridgeImage = getImage(theBridge);
+  const hubImage = getImage(theHub);
+  const benefits = [
     {
-      img: profileStep,
-      title: step1Title,
-      bodyText: step1Content
+      icon: benefit1Icon,
+      title: benefit1Title,
+      description: benefit1Content
     },
     {
-      img: matchingStep,
-      title: step2Title,
-      bodyText: step2Content
+      icon: benefit2Icon,
+      title: benefit2Title,
+      description: benefit2Content
     },
     {
-      img: interviewStep,
-      title: step3Title,
-      bodyText: step3Content
+      icon: benefit3Icon,
+      title: benefit3Title,
+      description: benefit3Content
     }
   ];
-
+  const linkList = [
+    {
+      image: restaurantsImage,
+      subtitle: "FOR RESTAURANTS",
+      title: forRestaurantsTitle,
+      buttonText: "For Restaurants",
+      to: "/restaurants"
+    },
+    {
+      image: applicantsImage,
+      subtitle: "FOR APPLICANTS",
+      title: forApplicantsTitle,
+      buttonText: "For Applicants",
+      to: "/applicants",
+      imageStyle: { objectPosition: "center top" }
+    }
+  ];
   return (
     <PublicLayout seoTitle={seoTitle} headerImage={headerImage}>
-      <IntroSection
+      <LandingSection1
         image={headerImage}
         title={mastheadTitle}
-        imageSx={{
-          "picture img": {
-            objectPosition: {
-              xs: "67% 0px"
-            }
-          }
-        }}
-      >
-        <Box
-          sx={{
-            maxWidth: "600px",
-            textAlign: {
-              sm: "left",
-              xs: "center"
-            }
-          }}
-        >
-          <Typography variant="h1" component="h1" fontWeight={800} mb="1rem">
-            {mastheadTitle}
-          </Typography>
-          <Typography
-            sx={{
-              mb: {
-                sm: "1.5rem",
-                xs: "8rem"
-              }
-            }}
-          >
-            {mastheadContent}
-          </Typography>
-          <ExtendedButton
-            href={signUpFormUrl}
-            target="_blank"
-            rel="noreferrer"
-            variant="contained"
-            color="primary"
-            size="large"
-          >
-            Sign Up for launch
-          </ExtendedButton>
-        </Box>
-      </IntroSection>
-      <Container>
-        <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
-          <div className={classes.experienceWrapper}>
-            <StaticImage src="../assets/home2.png" alt="" height={300} />
-          </div>
-        </HalfHalfInfoSection>
-        <InfoSection header="Benefits of Matchii Experience" backgroundColor={PUBLIC_GREY_COLOR}>
-          <Grid container spacing={6}>
-            <BoxContent iconSrc={benefit1Icon} header={benefit1Title} content={benefit1Content} />
-            <BoxContent iconSrc={benefit2Icon} header={benefit2Title} content={benefit2Content} />
-            <BoxContent iconSrc={benefit3Icon} header={benefit3Title} content={benefit3Content} />
-          </Grid>
-        </InfoSection>
-        <InfoSection header="How it works">
-          <StaticStepper
-            responsiveBreakpointOrWidth={760}
-            verticalFullWidth
-            numberLabelSpace={2}
-            items={howItWorksItems.map(({ img, title, bodyText }, index) => (
-              <Step key={index} img={img} title={title} bodyText={bodyText} />
-            ))}
-          />
-        </InfoSection>
-        <InfoSection header="Organizations that trust us" backgroundColor={PUBLIC_GREY_COLOR}>
-          <div className={classes.logosWrapper}>
-            {partnershipLogos.map((fluidImage, index) => (
-              <div className={classes.partnershipLogo} key={index}>
-                <GatsbyImage image={fluidImage} loading="eager" alt="Partner Logo" />
-              </div>
-            ))}
-          </div>
-        </InfoSection>
+        description={mastheadContent}
+        signUpFormUrl={signUpFormUrl}
+      />
 
-        <HalfHalfImageSection
-          leftSectionProps={{
-            image: restaurantsImage,
-            subtitle: "FOR RESTAURANTS",
-            title: forRestaurantsTitle,
-            buttonText: "For Restaurants",
-            to: "/restaurants"
-          }}
-          rightSectionProps={{
-            image: applicantsImage,
-            subtitle: "FOR APPLICANTS",
-            title: forApplicantsTitle,
-            buttonText: "For Applicants",
-            to: "/applicants",
-            imageStyle: { objectPosition: "center top" }
-          }}
-        />
+      <Container>
+        <LandingSection2 bridgeImage={bridgeImage} hubImage={hubImage} />
+        <LandingSection3 experienceContent={experienceContent} />
+        <LandingSection4 benefits={benefits} />
       </Container>
+      <LandingSection5 title={step1Title} description={step1Content} />
+      <LandingSection6 title={step2Title} description={step2Content} />
+      <LandingSection7 title={step3Title} description={step3Content} />
+      <LandingSection8 data={linkList} />
     </PublicLayout>
   );
 };
@@ -253,67 +157,5 @@ export const homePageQuery = graphql`
     }
   }
 `;
-
-const useStyles = makeStyles()((theme) => ({
-  main: {
-    color: "#fff",
-    height: "100%",
-    alignItems: "center",
-    [theme.breakpoints.down("sm")]: {
-      textAlign: "center"
-    }
-  },
-  content: {
-    width: "100%",
-    display: "flex",
-    flexWrap: "wrap",
-    [theme.breakpoints.down("md")]: {
-      marginTop: theme.spacing(-6)
-    }
-  },
-  paragraph: {
-    margin: theme.spacing(1, 0, 2)
-  },
-  actionButton: {
-    whiteSpace: "nowrap"
-  },
-  experienceWrapper: {
-    display: "flex",
-    width: "100%",
-    justifyContent: "flex-end",
-    [theme.breakpoints.down("md")]: {
-      justifyContent: "center"
-    }
-  },
-  boxContentWrapper: {
-    position: "relative",
-    backgroundColor: "#fff",
-    height: "100%"
-  },
-  boxContentBody: {
-    padding: theme.spacing(3, 2)
-  },
-  boxContentHeader: {
-    padding: theme.spacing(1, 0)
-  },
-  boxContentText: {
-    [theme.breakpoints.up("md")]: {
-      minHeight: 72
-    }
-  },
-  logosWrapper: {
-    display: "flex",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    flex: 1,
-    flexFlow: "wrap",
-    alignContent: "space-evenly",
-    marginTop: theme.spacing(-2)
-  },
-  partnershipLogo: {
-    width: 200,
-    margin: theme.spacing(2)
-  }
-}));
 
 export default HomePage;

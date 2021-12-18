@@ -5,7 +5,7 @@ import React from "react";
 export type IntroSectionProps = {
   children: React.ReactNode;
   image: any;
-  title: string;
+  title?: string;
   containerSx?: SxProps;
   imageSx?: SxProps;
 };
@@ -46,7 +46,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
           ...imageSx
         }}
       >
-        <GatsbyImage className="img" image={image} alt={title} loading="eager" />
+        <GatsbyImage className="img" image={image} alt={title || "hero"} loading="eager" />
       </Box>
       <Container
         sx={{
@@ -63,29 +63,6 @@ const IntroSection: React.FC<IntroSectionProps> = ({
       >
         {children}
       </Container>
-      {/* {withBackground ? (
-          <div className={classes.backgroundWrapper}>
-            {props.image ? (
-              <BackgroundImage
-                alt={`Matchii ${props.pageTitleOnBackground || ""} Hero Image`}
-                image={props.image}
-                loading="eager"
-                contentClassName={classes.backgroundContent}
-                fullHeight
-              >
-                {mainHeaderSection}
-                {headerChildren}
-              </BackgroundImage>
-            ) : (
-              <>
-                {mainHeaderSection}
-                {headerChildren}
-              </>
-            )}
-          </div>
-        ) : (
-          mainHeaderSection
-        )} */}
     </Box>
   );
 };
