@@ -19,7 +19,7 @@ let theme = createTheme({
       light: "#ECE2FF"
     },
     secondary: {
-      main: "#8d0982"
+      main: "#73CCFF"
     },
     error: {
       main: "#d32f2f"
@@ -118,6 +118,14 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           fontWeight: 500,
+          borderRadius: "7px",
+          textTransform: "none"
+        }
+      }
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
           borderRadius: "7px"
         }
       }
