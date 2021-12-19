@@ -68,6 +68,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
               color: "white",
               mb: "1.75rem",
               fontWeight: 500,
+              ...multiLineTrim(2),
               fontSize: {
                 md: featured ? 28 : 20,
                 xs: featured ? 24 : 18
