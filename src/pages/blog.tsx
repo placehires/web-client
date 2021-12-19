@@ -1,9 +1,9 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
-import { Container } from "@mui/material";
-import Divider from "@mui/material/Divider";
+import { ArrowRightAlt } from "@mui/icons-material";
+import { Button, Container } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import { graphql, useStaticQuery } from "gatsby";
+import { Box } from "@mui/system";
+import { graphql, Link, useStaticQuery } from "gatsby";
 import React from "react";
 import BlogPostCard from "../components/public/BlogPostCard";
 import IntroSection from "../components/public/IntroSection";
@@ -38,7 +38,6 @@ const query = graphql`
 
 const Blog = () => {
   const { allMdx, headerImage } = useStaticQuery(query);
-  const { classes } = useStyles();
 
   return (
     <PublicLayout>
@@ -51,13 +50,32 @@ const Blog = () => {
           Blog
         </Typography>
       </IntroSection>
-      <Container>
-        <Typography variant="h4" className={classes.panelRow}>
+      <Container sx={{ mb: "5rem" }}>
+        <Typography variant="h4" color="primary.main" mt="5rem" mb="1rem">
           Featured
         </Typography>
-        <Divider />
-        <Grid container className={classes.panel} spacing={3}>
-          {allMdx.nodes.map(({ slug, frontmatter, body }: any) => (
+        <Typography paragraph mb="1rem" maxWidth={600} sx={{ mb: "3.75rem" }}>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget facilisis ut massa egestas.
+          Pellentesque odioa urna urna.
+        </Typography>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {allMdx.nodes.slice(0, 2).map(({ slug, frontmatter, body }: any) => (
+            <Grid item xs={12} md={6} key={slug}>
+              <BlogPostCard
+                image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
+                title={frontmatter.title}
+                author={frontmatter.author}
+                date={frontmatter.date}
+                summary={frontmatter.summary}
+                slug={slug}
+                content={body}
+                featured
+              />
+            </Grid>
+          ))}
+        </Grid>
+        <Grid container spacing={3}>
+          {allMdx.nodes.slice(2, 5).map(({ slug, frontmatter, body }: any) => (
             <Grid item xs={12} sm={6} md={4} key={slug}>
               <BlogPostCard
                 image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
@@ -71,18 +89,22 @@ const Blog = () => {
             </Grid>
           ))}
         </Grid>
+        {allMdx.nodes.length > 5 && (
+          <Box display="flex" justifyContent="center" mt="3rem">
+            <Button
+              variant="outlined"
+              color="primary"
+              component={Link}
+              to="/blog"
+              sx={{ mx: "auto" }}
+            >
+              More articles <ArrowRightAlt fontSize="small" sx={{ ml: "0.5rem" }} />
+            </Button>
+          </Box>
+        )}
       </Container>
     </PublicLayout>
   );
 };
 
 export default Blog;
-
-const useStyles = makeStyles()((theme) => ({
-  panelRow: {
-    margin: theme.spacing(3, 0, 2)
-  },
-  panel: {
-    padding: theme.spacing(3, 0)
-  }
-}));

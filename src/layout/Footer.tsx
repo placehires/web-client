@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
                 sx={{
                   height: 80,
                   width: 80,
-                  bgcolor: "rgba(0,0,0,0.1)",
+                  bgcolor: "rgba(0,0,0,0.05)",
                   mb: "1rem",
                   display: "inline-flex"
                 }}

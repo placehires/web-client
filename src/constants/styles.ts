@@ -35,7 +35,7 @@ export const FULL_SCREEN_WIDTH = {
 
 export const multiLineTrim = (lines: number) => ({
   display: "-webkit-box",
-  "-webkit-line-clamp": lines,
+  "-webkit-line-clamp": `${lines}`,
   "-webkit-box-orient": "vertical",
   overflow: "hidden",
   textOverflow: "ellipsis"
