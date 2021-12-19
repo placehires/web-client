@@ -31,7 +31,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
 }) => {
   const { classes } = useStyles();
   const publishedDate = new Date(date);
-  const dateFormat = `MMM d${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
+  const dateFormat = `dd MMM ${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
 
   return (
     <Link to={`/${slug}`} className={classes.link}>
@@ -41,41 +41,59 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
           padding: {
             md: "2rem",
             xs: "1rem"
+          },
+          minHeight: {
+            md: featured ? 600 : "unset",
+            sm: featured ? 352 : "unset"
           }
         }}
       >
         <GatsbyImage className={classes.media} image={image} alt="" />
-        <Chip
-          label={featured ? "FEATURED" : ""}
-          sx={{
-            bgcolor: featured ? "white" : "transparent",
-            color: "success.main",
-            fontWeight: 600,
-            fontSize: "12px",
-            mb: "180px"
-          }}
-        />
-        <Typography gutterBottom variant="h5" component="h2" className={classes.title}>
-          {title}
-        </Typography>
-
-        <Box display="flex" justifyContent="space-between" mt="1rem">
-          <Box display="flex" color="white">
-            <Avatar sx={{ height: 40, width: 40, mr: "1rem" }} />
-            <div>
-              <Typography color="white" fontWeight={500} lineHeight={1}>
-                {author}
-              </Typography>
-              <Box display="flex" alignItems="center" color="white" mt="0.5rem">
-                <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />
-                <Typography variant="caption" color="inherit">
-                  <i>Verified writer</i>
+        <div>
+          <Chip
+            label={featured ? "FEATURED" : ""}
+            sx={{
+              bgcolor: featured ? "white" : "transparent",
+              color: "success.main",
+              fontWeight: 600,
+              fontSize: "12px",
+              mb: "180px"
+            }}
+          />
+        </div>
+        <div>
+          <Typography
+            component="h2"
+            sx={{
+              color: "white",
+              mb: "1.75rem",
+              fontWeight: 500,
+              fontSize: {
+                md: featured ? 28 : 20,
+                xs: featured ? 24 : 18
+              }
+            }}
+          >
+            {title}
+          </Typography>
+          <Box display="flex" justifyContent="space-between" mt="1rem">
+            <Box display="flex" color="white">
+              <Avatar sx={{ height: 40, width: 40, mr: "1rem" }} />
+              <div>
+                <Typography color="white" fontWeight={500} lineHeight={1}>
+                  {author}
                 </Typography>
-              </Box>
-            </div>
+                <Box display="flex" alignItems="center" color="white" mt="0.5rem">
+                  <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />
+                  <Typography variant="caption" color="inherit">
+                    <i>Verified writer</i>
+                  </Typography>
+                </Box>
+              </div>
+            </Box>
+            <Typography className={classes.date}>{format(new Date(date), dateFormat)}</Typography>
           </Box>
-          <Typography className={classes.date}>{format(new Date(date), dateFormat)}</Typography>
-        </Box>
+        </div>
       </Card>
     </Link>
   );
@@ -88,6 +106,9 @@ const useStyles = makeStyles()((theme) => ({
     height: "100%"
   },
   card: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
     position: "relative",
     height: "100%",
     borderRadius: "8px",
@@ -114,9 +135,7 @@ const useStyles = makeStyles()((theme) => ({
   title: {
     color: "white",
     marginBottom: "1.75rem",
-    fontSize: 36,
-    fontWeight: 800,
-    height: 100,
+    fontWeight: 600,
     ...multiLineTrim(2)
   },
   summary: {
