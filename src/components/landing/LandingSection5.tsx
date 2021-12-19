@@ -31,7 +31,10 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
           },
           ".img": {
             mt: "1rem",
-            mb: "-4rem"
+            mb: {
+              sm: "-4rem",
+              xs: 0
+            }
           },
           ".innerImage": {
             objectFit: "contain !important" as any
@@ -45,6 +48,7 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
             left: "calc(-1 * (100vw - 100%))",
             right: {
               md: 200,
+              sm: 80,
               xs: 50
             },
             borderRadius: "0 7px 7px 0",
@@ -61,10 +65,7 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
         />
         <Box
           sx={{
-            padding: {
-              xs: "0.5rem 0.5rem 0.5rem 1rem",
-              sm: "1rem"
-            },
+            padding: "1rem",
             maxWidth: 310
           }}
         >
@@ -73,26 +74,12 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
             sx={{
               color: "primary.main",
               fontWeight: 800,
-              fontSize: {
-                xs: "1rem",
-                sm: "1.5rem"
-              },
-              mb: {
-                xs: "0.5rem",
-                sm: "1rem",
-                md: "1.5rem"
-              }
+              mb: "1rem"
             }}
           >
             {title}
           </Typography>
-          <Typography
-            paragraph
-            mb={0}
-            sx={{
-              fontSize: { xs: 11, sm: "1rem" }
-            }}
-          >
+          <Typography paragraph mb={0}>
             {description}
           </Typography>
         </Box>

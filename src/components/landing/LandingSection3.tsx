@@ -27,12 +27,14 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
           ".topAbstract": {
             transform: "rotate(-170deg)",
             marginLeft: "-200px",
-            marginBottom: "-2rem"
+            marginBottom: "-2rem",
+            objectPosition: "contain !important"
           },
           ".bottomAbstract": {
             transform: "rotate(10deg)",
             marginRight: "-200px",
-            marginTop: "-2rem"
+            marginTop: "-2rem",
+            objectPosition: "contain !important"
           }
         }}
       >
@@ -59,7 +61,12 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
             More
           </Avatar>
         </Box>
-        <StaticImage className="bottomAbstract" width={120} src="../assets/abstract-1.png" alt="" />
+        <StaticImage
+          className="bottomAbstract"
+          width={120}
+          src="../../assets/abstract-1.png"
+          alt=""
+        />
       </Grid>
     </Grid>
   );

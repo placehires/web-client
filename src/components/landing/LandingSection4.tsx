@@ -98,7 +98,7 @@ const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
             ".slick-dots": {
               bottom: "-2rem",
               "li button:before": {
-                fontSize: 12,
+                fontSize: 10,
                 color: "primary.main"
               }
             }
