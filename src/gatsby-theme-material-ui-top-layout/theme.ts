@@ -24,6 +24,9 @@ let theme = createTheme({
     error: {
       main: "#d32f2f"
     },
+    success: {
+      main: "#36B37E"
+    },
     background: {
       default: "#fff"
     }
