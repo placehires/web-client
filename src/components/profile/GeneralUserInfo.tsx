@@ -1,9 +1,7 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Typography } from "@mui/material";
+import { Card } from "@mui/material";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import BoxLayout from "../BoxLayout";
-import HeaderWithActions from "../HeaderWithActions";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
@@ -21,30 +19,43 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }
   const location = "Toronto, Ontario"; // TODO: LOCATION
 
   return (
-    <>
-      <BoxLayout>
-        <AvatarIntro
-          avatarURL={avatarURL}
-          setEditModal={isCurrentUser && setOpenIntro}
-          title={`${firstName} ${lastName}`}
-          location={location}
-          headline={headline}
-          applicant={"jobPreferences" in info && info}
-        />
-      </BoxLayout>
+    <Card
+      sx={{
+        position: "relative",
+        p: { sm: "1.5rem", xs: "1rem" },
+        zIndex: 1,
+        ":after": {
+          content: "''",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          height: 115,
+          width: "100%",
+          bgcolor: "primary.light",
+          zIndex: -1
+        }
+      }}
+    >
+      <AvatarIntro
+        avatarURL={avatarURL}
+        setEditModal={isCurrentUser && setOpenIntro}
+        title={`${firstName} ${lastName}`}
+        location={location}
+        headline={headline}
+        applicant={"jobPreferences" in info && info}
+        about={summary}
+      />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
-      <BoxLayout>
-        <HeaderWithActions
-          title="About"
-          actions={isCurrentUser && ["edit"]}
-          actionHandlers={[() => setOpenAbout(true)]}
-        />
-        <Typography variant="subtitle1" className={classes.summary}>
-          {summary}
-        </Typography>
-      </BoxLayout>
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
-    </>
+      {/* <HeaderWithActions
+        title="About"
+        actions={isCurrentUser && ["edit"]}
+        actionHandlers={[() => setOpenAbout(true)]}
+      /> */}
+      {/* <Typography variant="subtitle1" className={classes.summary}>
+        {summary}dsfads
+      </Typography> */}
+    </Card>
   );
 };
 
