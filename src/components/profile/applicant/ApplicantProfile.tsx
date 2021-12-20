@@ -1,3 +1,4 @@
+import { Grid } from "@mui/material";
 import React from "react";
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { useUpdateApplicantSkillsMutation } from "../../../generated/graphqlHooks";
@@ -30,23 +31,29 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
 
   return (
     <>
+      <Grid container spacing={3}>
+        <Grid item sm={4} xs={12}>
+          <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
+        </Grid>
+        <Grid item sm={8} xs={12}>
+          <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
+          <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
+          <EducationSection
+            education={applicant.education.slice().reverse()}
+            isCurrentUser={isCurrentUser}
+          />
+          <CertificationsSection
+            certifications={applicant.certifications || []}
+            isCurrentUser={isCurrentUser}
+          />
+          <SkillsSection
+            skills={applicant.skills}
+            isCurrentUser={isCurrentUser}
+            updateSkills={handleSkillsUpdate}
+          />
+        </Grid>
+      </Grid>
       {/*{isCurrentUser && !completeProfile && <CompleteProfile info={applicant} />}*/}
-      <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
-      <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
-      <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
-      <EducationSection
-        education={applicant.education.slice().reverse()}
-        isCurrentUser={isCurrentUser}
-      />
-      <CertificationsSection
-        certifications={applicant.certifications || []}
-        isCurrentUser={isCurrentUser}
-      />
-      <SkillsSection
-        skills={applicant.skills}
-        isCurrentUser={isCurrentUser}
-        updateSkills={handleSkillsUpdate}
-      />
     </>
   );
 };

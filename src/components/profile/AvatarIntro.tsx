@@ -1,8 +1,9 @@
 import { findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
-import { Edit } from "@mui/icons-material";
-import { Avatar, Button, Card, IconButton, Tooltip, Typography } from "@mui/material";
+import { CallOutlined, EditOutlined, LocationOnOutlined, MailOutline } from "@mui/icons-material";
+import { Avatar, Chip, Divider, IconButton, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
+import { Box } from "@mui/system";
 import React, { useRef, useState } from "react";
 import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
 import { Applicant } from "../../generated/graphqlTypes";
@@ -10,8 +11,6 @@ import { useIsCurrentUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
-import { convertListToReadable } from "../../utils/utils";
-import JobPreferencesModal from "./applicant/JobPreferencesModal";
 
 type AvatarIntroProps = {
   avatarURL: string;
@@ -22,6 +21,7 @@ type AvatarIntroProps = {
   title?: string;
   location?: string;
   headline?: string;
+  about?: string;
 };
 
 const AvatarIntro: React.FC<AvatarIntroProps> = ({
@@ -32,7 +32,8 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   applicant,
   title,
   location,
-  headline
+  headline,
+  about
 }) => {
   const { jobPreferences, industryId } = applicant || {};
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
@@ -49,10 +50,19 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   const handleClick = () => setAvatar && avatarInput.current.click();
 
   return (
-    <div className={classes.header}>
-      <IconButton className={classes.avatarWrapper} onClick={handleClick} size="large">
-        <Avatar src={avatarPreview || avatarURL} className={classes.avatar} variant={variant} />
+    <div className={classes.root}>
+      <IconButton
+        sx={{ position: "absolute", right: "-1rem", top: "-1rem" }}
+        onClick={() => setEditModal(true)}
+      >
+        <EditOutlined sx={{ color: "primary.contrastText" }} />
       </IconButton>
+      <Avatar
+        className={classes.avatar}
+        src={avatarPreview || avatarURL}
+        variant={variant}
+        onClick={handleClick}
+      />
       <input
         hidden
         ref={avatarInput}
@@ -62,12 +72,57 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
       />
       {!setAvatar && (
         <div className={classes.infoWrapper}>
-          <Typography variant="h4">{title}</Typography>
-          <Typography color="textSecondary">{location}</Typography>
-          <Typography gutterBottom className={classes.headline}>
-            {headline || ""}
+          <Typography variant="h4" gutterBottom>
+            {title}
           </Typography>
-          {applicant && (
+          <Box display="flex" justifyContent="center" alignItems="center" mb="2rem">
+            <LocationOnOutlined fontSize="small" sx={{ mr: "0.25rem", color: "text.secondary" }} />
+            <Typography>{location}</Typography>
+          </Box>
+          <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
+            About
+          </Typography>
+          <Typography>{about || ""}</Typography>
+
+          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
+
+          <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
+            Education
+          </Typography>
+          <Typography gutterBottom>Post Secondary Degree: Computer Science</Typography>
+          <Typography fontWeight={500} mb="0.5rem">
+            University of Toronto
+          </Typography>
+          <Divider sx={{ maxWidth: 176, mx: "auto", mb: "0.5rem" }} />
+          <Typography gutterBottom>Post Secondary Degree: Computer Science</Typography>
+          <Typography fontWeight={500} mb="2rem">
+            University of Toronto
+          </Typography>
+
+          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
+
+          <Typography variant="h4" color="primary" fontWeight={600} mb="1rem">
+            Currently Seeking
+          </Typography>
+          <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap" mb="2rem">
+            {findSelectedOptions(jobPreferences?.positionsIds, positionsData?.positions, "_id").map(
+              (pos) => (
+                <Chip variant="outlined" label={pos.name} key={pos._id} sx={{ m: "0.25rem" }} />
+              )
+            )}
+          </Box>
+
+          <Box display="flex" justifyContent="center" alignItems="center">
+            <MailOutline fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
+            <Typography>Jhonderode@gmail.com</Typography>
+          </Box>
+          <Divider sx={{ bgcolor: "primary.light", my: "0.25rem" }} />
+          <Box display="flex" justifyContent="center" alignItems="center" mb="2rem">
+            <CallOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
+            <Typography>+1 234 476890 90</Typography>
+          </Box>
+
+          {/* {applicant && (
             <>
               <Tooltip
                 title={
@@ -113,10 +168,10 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
                 loadingPositions={loadingPositions}
               />
             </>
-          )}
+          )} */}
         </div>
       )}
-      {setEditModal && (
+      {/* {setEditModal && (
         <div className={classes.actionArea}>
           {xsScreen ? (
             <IconButton
@@ -137,60 +192,56 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             </Button>
           )}
         </div>
-      )}
+      )} */}
     </div>
   );
 };
 
-const useStyles = makeStyles<Partial<AvatarIntroProps & { isCurrentUser: boolean }>>()(
-  (theme, props) => ({
-    header: {
-      position: "relative",
-      display: "flex",
-      width: "100%",
-      justifyContent: "center"
+const useStyles = makeStyles<Partial<AvatarIntroProps & { isCurrentUser: boolean }>>()((theme) => ({
+  root: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    width: "100%"
+  },
+  avatar: {
+    position: "relative",
+    cursor: "pointer",
+    width: 120,
+    height: 120,
+    boxShadow: "0px 4px 14px rgba(0, 0, 0, 0.15)"
+  },
+  infoWrapper: {
+    flex: 1,
+    marginLeft: theme.spacing(1),
+    marginTop: theme.spacing(2),
+    [theme.breakpoints.only("sm")]: {
+      marginLeft: theme.spacing(2)
     },
-    avatarWrapper: {
-      padding: 0,
-      position: "relative",
-      alignSelf: "center",
-      "&:hover": {
-        opacity: props.setAvatar && 0.9
-      }
-    },
-    avatar: {
-      width: 150,
-      height: 150
-    },
-    infoWrapper: {
-      flex: 1,
-      marginLeft: theme.spacing(1),
-      marginTop: theme.spacing(2),
-      [theme.breakpoints.only("sm")]: {
-        marginLeft: theme.spacing(2)
-      },
-      [theme.breakpoints.up("md")]: {
-        marginLeft: theme.spacing(3)
-      }
-    },
-    headline: {
-      paddingTop: theme.spacing(2)
-    },
-    actionArea: {
-      marginTop: theme.spacing(2)
-    },
-    editIcon: {
-      marginRight: theme.spacing(-1)
-    },
-    editButton: {
-      height: 40,
-      width: 150
-    },
-    jobPreferencesWrapper: {
-      padding: theme.spacing(2),
-      backgroundColor: "#4A148B0A"
+    [theme.breakpoints.up("md")]: {
+      marginLeft: theme.spacing(3)
     }
-  })
-);
+  },
+  headline: {
+    paddingTop: theme.spacing(2)
+  },
+  actionArea: {
+    marginTop: theme.spacing(2)
+  },
+  editIcon: {
+    marginRight: theme.spacing(-1)
+  },
+  editButton: {
+    height: 40,
+    width: 150
+  },
+  jobPreferencesWrapper: {
+    padding: theme.spacing(2),
+    backgroundColor: "#4A148B0A"
+  }
+}));
 
 export default AvatarIntro;
