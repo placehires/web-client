@@ -20,6 +20,7 @@ const LandingSection1: React.FC<LandingSection1Props> = ({
     <IntroSection
       image={image}
       title={title}
+      imageOverlay={false}
       imageSx={{
         "picture img": {
           objectPosition: {

@@ -8,6 +8,7 @@ export type IntroSectionProps = {
   title?: string;
   containerSx?: SxProps;
   imageSx?: SxProps;
+  imageOverlay?: boolean;
 };
 
 const IntroSection: React.FC<IntroSectionProps> = ({
@@ -15,10 +16,16 @@ const IntroSection: React.FC<IntroSectionProps> = ({
   image,
   title,
   containerSx,
-  imageSx
+  imageSx,
+  imageOverlay = true
 }) => {
   return (
-    <Box position="relative">
+    <Box
+      sx={{
+        position: "relative",
+        background: imageOverlay ? "rgba(0,0,0,0.37)" : "transparent"
+      }}
+    >
       <Box
         sx={{
           position: "absolute",

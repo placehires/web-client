@@ -11,8 +11,10 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
   return (
     <Card
       sx={{
+        position: "relative",
         p: "1.5rem 1.5rem 2rem",
         bgcolor: "primary.light",
+        zIndex: 1,
         mt: {
           xs: "-3rem",
           sm: "-2.5rem"
