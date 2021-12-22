@@ -1,7 +1,7 @@
 import { Box, Grid, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
+import { navigate } from "gatsby";
 import React, { useEffect } from "react";
-import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
@@ -32,29 +32,13 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
   showApplicationInfo
 }) => {
   const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(0);
-  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
   const selectedApplication = (applications || [])[selectedApplicationIndex];
 
   useEffect(() => {
     if (!selectedApplication && selectedApplicationIndex > 0)
       setSelectedApplicationIndex(selectedApplicationIndex - 1);
   }, [selectedApplication]); // eslint-disable-line
-
-  const applicationCardList = applications?.map((application, index) => (
-    <ApplicantJobPreview
-      key={application.job._id}
-      job={application.job}
-      applicationInfo={showApplicationInfo ? application : undefined}
-      isSelected={index === selectedApplicationIndex}
-      onClick={() => {
-        setSelectedApplicationIndex(index);
-        // if (smDown) {
-        //   navigate(getNavigationPath(application));
-        // } else {
-        // }
-      }}
-    />
-  ));
 
   return (
     <>
@@ -68,45 +52,36 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
               <Box
                 sx={{
                   display: {
-                    xs: "none",
                     sm: "block",
                     overflow: "auto",
-                    maxHeight: `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                    maxHeight: smDown ? "auto" : `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
                   }
                 }}
               >
-                {applicationCardList}
-              </Box>
-              <Box
-                sx={{
-                  display: {
-                    xs: "block",
-                    sm: "none"
-                  },
-                  ".customSlider": {
-                    ".slick-dots": {
-                      position: "relative",
-                      bottom: 0,
-                      "li button:before": {
-                        fontSize: 10,
-                        color: "primary.main"
+                {applications?.map((application, index) => (
+                  <ApplicantJobPreview
+                    key={application.job._id}
+                    job={application.job}
+                    applicationInfo={showApplicationInfo ? application : undefined}
+                    isSelected={index === selectedApplicationIndex}
+                    onClick={() => {
+                      if (smDown) {
+                        navigate(getNavigationPath(application));
+                      } else {
+                        setSelectedApplicationIndex(index);
                       }
-                    }
-                  }
-                }}
-              >
-                <Slider className="customSlider" dots adaptiveHeight arrows={false}>
-                  {applicationCardList}
-                </Slider>
+                    }}
+                  />
+                ))}
               </Box>
             </Grid>
-            {selectedApplication && (
+            {selectedApplication && !smDown && (
               <Grid item xs={12} sm={8}>
                 <BoxLayout
                   withoutMargin
                   sx={{
                     overflow: "auto",
-                    maxHeight: `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                    maxHeight: smDown ? "auto" : `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
                   }}
                 >
                   <JobDetails

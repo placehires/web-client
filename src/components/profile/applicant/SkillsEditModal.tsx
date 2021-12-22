@@ -96,10 +96,10 @@ const useStyles = makeStyles()((theme) => ({
     position: "relative",
     display: "flex",
     alignItems: "center",
-    padding: theme.spacing(1, 3),
-    "&:not(:first-child)": {
-      borderTop: "1px solid rgba(0, 0, 0, 0.12)"
-    }
+    padding: theme.spacing(1, 3)
+    // ":not(:first-child)": {
+    //   borderTop: "1px solid rgba(0, 0, 0, 0.12)"
+    // }
   }
 }));
 

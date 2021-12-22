@@ -46,7 +46,7 @@ const useStyles = makeStyles<void, "hoverIcon">()((theme, _, classes) => ({
   },
   hoverIcon: {
     position: "relative",
-    top: -4,
+    // top: -4,
     right: -4,
     opacity: 0
   }

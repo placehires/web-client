@@ -1,23 +1,25 @@
-import { findLabel, findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
+import { findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
 import { CallOutlined, EditOutlined, LocationOnOutlined, MailOutline } from "@mui/icons-material";
 import { Avatar, Chip, Divider, IconButton, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
 import { Box } from "@mui/system";
-import React, { Fragment, useRef, useState } from "react";
-import { EDUCATION_DEGREE_OPTIONS } from "../../constants/general";
+import React, { useRef, useState } from "react";
 import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
 import { Applicant } from "../../generated/graphqlTypes";
 import { useIsCurrentUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
 import { handleImagePreview } from "../../utils/inputUtils";
+import SectionWithHoverEdit from "../SectionWithHoverEdit";
+import JobPreferencesModal from "./applicant/JobPreferencesModal";
 
 type AvatarIntroProps = {
   avatarURL: string;
   setAvatar?: (image: File) => void;
   variant?: "rounded" | "square"; // Defaults to circle
   setEditModal?: (open: boolean) => void;
+  setOpenAbout?: (open: boolean) => void;
   applicant?: Applicant;
   title?: string;
   location?: string;
@@ -35,7 +37,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   title,
   location,
   about,
-  education
+  setOpenAbout
 }) => {
   const { jobPreferences, industryId } = applicant || {};
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
@@ -81,14 +83,21 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             <LocationOnOutlined fontSize="small" sx={{ mr: "0.25rem", color: "text.secondary" }} />
             <Typography>{location}</Typography>
           </Box>
-          <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
-            About
-          </Typography>
+          <SectionWithHoverEdit
+            onIconClick={() => {
+              setOpenAbout(true);
+            }}
+            hideEdit={!isCurrentUser}
+          >
+            <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
+              About
+            </Typography>
+          </SectionWithHoverEdit>
           <Typography>{about || ""}</Typography>
 
           <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
 
-          <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
+          {/* <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
             Education
           </Typography>
           {education?.map((item, index) => (
@@ -103,11 +112,18 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             </Fragment>
           ))}
 
-          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
+          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} /> */}
 
-          <Typography variant="h4" color="primary" fontWeight={600} mb="1rem">
-            Currently Seeking
-          </Typography>
+          <SectionWithHoverEdit
+            onIconClick={() => {
+              canEditJobPreferences ? openJobPref() : undefined;
+            }}
+            hideEdit={!isCurrentUser}
+          >
+            <Typography variant="h4" color="primary" fontWeight={600} mb="1rem">
+              Currently Seeking
+            </Typography>
+          </SectionWithHoverEdit>
           <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap" mb="2rem">
             {findSelectedOptions(jobPreferences?.positionsIds, positionsData?.positions, "_id").map(
               (pos) => (
@@ -175,28 +191,13 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           )} */}
         </div>
       )}
-      {/* {setEditModal && (
-        <div className={classes.actionArea}>
-          {xsScreen ? (
-            <IconButton
-              onClick={() => setEditModal(true)}
-              className={classes.editIcon}
-              size="large"
-            >
-              <Edit color="primary" />
-            </IconButton>
-          ) : (
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={() => setEditModal(true)}
-              className={classes.editButton}
-            >
-              Edit Profile
-            </Button>
-          )}
-        </div>
-      )} */}
+      <JobPreferencesModal
+        defaultJobPreferences={jobPreferences}
+        open={jobPrefOpen}
+        onClose={closeJobPref}
+        positions={positionsData?.positions}
+        loadingPositions={loadingPositions}
+      />
     </div>
   );
 };
