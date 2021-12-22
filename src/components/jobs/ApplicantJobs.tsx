@@ -16,6 +16,7 @@ const ApplicantJobs = () => {
       applications={data?.applicantCreatedApplications}
       loading={loading}
       getNavigationPath={(application) => application.job._id}
+      showApplicationInfo
     />
   );
 };

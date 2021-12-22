@@ -1,10 +1,9 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
-import { GlobalStyles, Grid, useMediaQuery } from "@mui/material";
+import { Box, Grid, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
-import Typography from "@mui/material/Typography";
-import classNames from "classnames";
-import { navigate } from "gatsby";
 import React, { useEffect } from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import { ApplicationWithJobFieldsFragment } from "../../generated/graphqlTypes";
 import PrivateLayout from "../../layout/PrivateLayout";
@@ -27,14 +26,12 @@ type ApplicationsWithJobViewProps = {
 const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
   title,
   subtitle,
-  emptyDataText,
   applications,
   loading,
   getNavigationPath,
   showApplicationInfo
 }) => {
-  const { classes } = useStyles();
-  const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(-1);
+  const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(0);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
   const selectedApplication = (applications || [])[selectedApplicationIndex];
 
@@ -43,59 +40,80 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
       setSelectedApplicationIndex(selectedApplicationIndex - 1);
   }, [selectedApplication]); // eslint-disable-line
 
+  const applicationCardList = applications?.map((application, index) => (
+    <ApplicantJobPreview
+      key={application.job._id}
+      job={application.job}
+      applicationInfo={showApplicationInfo ? application : undefined}
+      isSelected={index === selectedApplicationIndex}
+      onClick={() => {
+        setSelectedApplicationIndex(index);
+        // if (smDown) {
+        //   navigate(getNavigationPath(application));
+        // } else {
+        // }
+      }}
+    />
+  ));
+
   return (
     <>
-      <GlobalStyles styles={`body { overflow-y: ${!smDown ? "hidden" : "initial"}; }`} />
-      <PrivateLayout disableGutters={!smDown} className={classes.layout}>
+      <PrivateLayout>
         <PageTitle title={title} subtitle={subtitle} marginTop />
         {loading ? (
           <LoadingComponent />
         ) : (
-          <Grid
-            container
-            className={classNames(classes.bodyContainer, {
-              [classes.fullHeightDesktop]: selectedApplication
-            })}
-          >
-            <Grid
-              item
-              xs={12}
-              md={selectedApplication ? 5 : 12}
-              className={classes.fullHeightDesktop}
-            >
-              <BoxLayout withoutMargin={!smDown} className={classes.boxLayout}>
-                {!applications?.length ? (
-                  <Typography variant="h6" align="center">
-                    {emptyDataText}
-                  </Typography>
-                ) : (
-                  <div>
-                    {applications.map((application, index) => (
-                      <ApplicantJobPreview
-                        key={application.job._id}
-                        job={application.job}
-                        applicationInfo={showApplicationInfo ? application : undefined}
-                        withDivider={index !== applications.length - 1}
-                        onClick={() => {
-                          if (smDown) {
-                            navigate(getNavigationPath(application));
-                          } else {
-                            setSelectedApplicationIndex(index);
-                          }
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
-              </BoxLayout>
+          <Grid container spacing={3}>
+            <Grid item sm={4} xs={12}>
+              <Box
+                sx={{
+                  display: {
+                    xs: "none",
+                    sm: "block",
+                    overflow: "auto",
+                    maxHeight: `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                  }
+                }}
+              >
+                {applicationCardList}
+              </Box>
+              <Box
+                sx={{
+                  display: {
+                    xs: "block",
+                    sm: "none"
+                  },
+                  ".customSlider": {
+                    ".slick-dots": {
+                      position: "relative",
+                      bottom: 0,
+                      "li button:before": {
+                        fontSize: 10,
+                        color: "primary.main"
+                      }
+                    }
+                  }
+                }}
+              >
+                <Slider className="customSlider" dots adaptiveHeight arrows={false}>
+                  {applicationCardList}
+                </Slider>
+              </Box>
             </Grid>
-            {!smDown && selectedApplication && (
-              <Grid item md={7} className={classes.fullHeightDesktop}>
-                <BoxLayout withoutMargin className={classes.boxLayout}>
+            {selectedApplication && (
+              <Grid item xs={12} sm={8}>
+                <BoxLayout
+                  withoutMargin
+                  sx={{
+                    overflow: "auto",
+                    maxHeight: `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                  }}
+                >
                   <JobDetails
                     job={selectedApplication.job}
                     company={selectedApplication.job.company}
                     application={selectedApplication}
+                    withCompanyAvatar
                   />
                 </BoxLayout>
               </Grid>
@@ -107,32 +125,5 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
     </>
   );
 };
-
-const fullHeightDesktop = (theme: Theme) => ({
-  [theme.breakpoints.up("md")]: {
-    height: "100%"
-  }
-});
-
-const useStyles = makeStyles<void, "bodyContainer">()((theme, _, classes) => ({
-  layout: {
-    [theme.breakpoints.up("md")]: {
-      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)})`
-    },
-    [`& .${classes.bodyContainer}`]: {
-      minHeight: 0
-    }
-  },
-  bodyContainer: {
-    minHeight: 0
-  },
-  fullHeightDesktop: {
-    ...fullHeightDesktop(theme)
-  },
-  boxLayout: {
-    ...fullHeightDesktop(theme),
-    overflow: "auto"
-  }
-}));
 
 export default ApplicationsWithJobView;

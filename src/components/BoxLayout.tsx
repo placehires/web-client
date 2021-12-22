@@ -1,6 +1,6 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Button, Card, Typography } from "@mui/material";
+import { Button, Card, SxProps, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
@@ -19,6 +19,7 @@ export type BoxLayoutProps = StyleProps & {
   className?: string;
   expandableArea?: React.ReactNode;
   variant?: "outlined" | "elevation";
+  sx?: SxProps;
 };
 
 /** A box layout used throughout application to display */
@@ -29,14 +30,15 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   minHeight,
   className,
   expandableArea,
-  variant = "elevation"
+  variant = "elevation",
+  sx
 }) => {
   const { classes } = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Card className={`${classes.paper} ${className}`} variant={variant}>
+    <Card className={`${classes.paper} ${className}`} variant={variant} sx={sx}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (

@@ -105,7 +105,7 @@ const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
           }
         }}
       >
-        <Slider className="customSlider" dots adaptiveHeight>
+        <Slider className="customSlider" dots adaptiveHeight arrows={false}>
           {cardList}
         </Slider>
       </Box>

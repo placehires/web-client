@@ -4,8 +4,10 @@ import {
   updateCacheAfterRemove,
   useConfirm
 } from "@matchii-dev/react-component-library";
+import { AccessTimeOutlined, LocationOnOutlined, StorefrontOutlined } from "@mui/icons-material";
 import { Avatar, Button, ButtonProps, Divider, Link } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { Box } from "@mui/system";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
@@ -117,45 +119,74 @@ const JobDetails: React.FC<JobDetailsProps> = ({
 
   return (
     <div>
-      {withCompanyAvatar && company.avatarURL && (
-        <Avatar
-          src={company.avatarURL}
-          className={classes.avatar}
-          variant="square"
-          {...companyLinkProps}
-        />
-      )}
-      <Typography variant="h5" gutterBottom>
-        {job.position.name}
-      </Typography>
-      <Link color="textSecondary" underline="hover" {...companyLinkProps}>
-        {company.name}
-      </Link>
-      <Typography color="textSecondary">{employmentTypeToReadable(job.employmentType)}</Typography>
-      <Typography color="textSecondary">{job.location}</Typography>
-      {application &&
-        application.applicantId === user.uid &&
-        Object.keys(primaryButtonMap).includes(application.status) && (
-          <div className={classes.actionArea}>
-            <Button
-              color="primary"
-              variant="contained"
-              className={classes.primaryAction}
-              {...primaryButtonMap[application.status]}
-            />
-            {statusesWithDiscardButton.includes(application.status) && (
-              <Button
-                color="primary"
-                variant="outlined"
-                onClick={() => {
-                  confirmDiscard(removeApplication);
-                }}
-              >
-                Discard
-              </Button>
-            )}
-          </div>
+      <Box
+        sx={{
+          display: "grid",
+          gap: "1.5rem",
+          gridTemplateColumns: {
+            sm: "auto 1fr",
+            xs: "1fr"
+          },
+          justifyItems: {
+            sm: "flex-start",
+            xs: "center"
+          },
+          alignItems: "center"
+        }}
+      >
+        {withCompanyAvatar && company.avatarURL && (
+          <Avatar
+            src={company.avatarURL}
+            className={classes.avatar}
+            variant="square"
+            {...companyLinkProps}
+          />
         )}
+        <div>
+          <Typography variant="h5" color="primary.main" fontWeight={800} mb="0.75rem">
+            {job.position.name}
+          </Typography>
+          <Box display="flex" alignItems="center" mb="0.5rem">
+            <StorefrontOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
+            <Link color="textSecondary" underline="hover" {...companyLinkProps}>
+              {company.name}
+            </Link>
+          </Box>
+          <Box display="flex" alignItems="center" mb="0.5rem">
+            <AccessTimeOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
+            <Typography color="textSecondary">
+              {employmentTypeToReadable(job.employmentType)}
+            </Typography>
+          </Box>
+          <Box display="flex" alignItems="center" mb="0.5rem">
+            <LocationOnOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
+            <Typography color="textSecondary">{job.location}</Typography>
+          </Box>
+          {application &&
+            application.applicantId === user.uid &&
+            Object.keys(primaryButtonMap).includes(application.status) && (
+              <div className={classes.actionArea}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  className={classes.primaryAction}
+                  {...primaryButtonMap[application.status]}
+                />
+                {statusesWithDiscardButton.includes(application.status) && (
+                  <Button
+                    color="primary"
+                    variant="outlined"
+                    onClick={() => {
+                      confirmDiscard(removeApplication);
+                    }}
+                  >
+                    Discard
+                  </Button>
+                )}
+              </div>
+            )}
+        </div>
+      </Box>
       <Divider className={classes.headerDivider} />
 
       <Typography variant="h6" gutterBottom>
@@ -198,13 +229,13 @@ const JobDetails: React.FC<JobDetailsProps> = ({
   );
 };
 
-const avatarRatio = 4 / 5;
+const avatarRatio = 1.5;
 
 const useStyles = makeStyles()((theme) => ({
   avatar: {
     height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
     width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    marginBottom: theme.spacing(2)
+    borderRadius: "7px"
   },
   actionArea: {
     marginTop: theme.spacing(1),
