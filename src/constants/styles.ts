@@ -17,7 +17,7 @@ export const GOLDEN_BACKGROUND = "#fdb03f";
 
 export const PUBLIC_GREY_COLOR = "#F0F0EF";
 
-export const PREVIEW_AVATAR_DIMENSION = 80;
+export const PREVIEW_AVATAR_DIMENSION = 105;
 
 export const PREVIEW_AVATAR_DIMENSIONS = {
   width: PREVIEW_AVATAR_DIMENSION,

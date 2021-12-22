@@ -33,15 +33,21 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
     <>
       <Grid container spacing={3}>
         <Grid item sm={4} xs={12}>
-          <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
+          <GeneralUserInfo
+            info={applicant}
+            isCurrentUser={isCurrentUser}
+            education={applicant.education.slice().reverse()}
+          />
         </Grid>
         <Grid item sm={8} xs={12}>
           <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
           <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
-          <EducationSection
-            education={applicant.education.slice().reverse()}
-            isCurrentUser={isCurrentUser}
-          />
+          {isCurrentUser && (
+            <EducationSection
+              education={applicant.education.slice().reverse()}
+              isCurrentUser={isCurrentUser}
+            />
+          )}
           <CertificationsSection
             certifications={applicant.certifications || []}
             isCurrentUser={isCurrentUser}
