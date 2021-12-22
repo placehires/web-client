@@ -102,8 +102,8 @@ export const useStyles = makeStyles()((theme) => ({
     borderRadius: "7px"
   },
   item: {
-    display: "flex",
-    alignItems: "center"
+    display: "flex"
+    // alignItems: "center"
   },
   itemDetails: {
     flex: 1,

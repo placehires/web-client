@@ -1,4 +1,4 @@
-import { AccessTimeOutlined, LocationOnOutlined } from "@mui/icons-material";
+import { AccessTimeOutlined, LocationOnOutlined, StorefrontOutlined } from "@mui/icons-material";
 import { Box, Card, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { startCase } from "lodash";
@@ -40,11 +40,15 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
       </Typography>
       <Divider sx={{ bgcolor: "primary.contrastText", mb: "1rem", mx: "-1.5rem" }} />
       <Box display="flex" alignItems="center">
+        <StorefrontOutlined fontSize="small" sx={{ mr: "0.5rem", color: "inherit" }} />
+        <Typography>{job.company.name}</Typography>
+      </Box>
+      <Box display="flex" alignItems="center" mt="0.5rem">
         <LocationOnOutlined fontSize="small" sx={{ mr: "0.5rem", color: "inherit" }} />
         <Typography>{job.location}</Typography>
       </Box>
       {applicationInfo && (
-        <Box display="flex" alignItems="center" mt="1rem">
+        <Box display="flex" alignItems="center" mt="0.5rem">
           <AccessTimeOutlined fontSize="small" sx={{ mr: "0.5rem", color: "inherit" }} />
           <Typography>
             {startCase(

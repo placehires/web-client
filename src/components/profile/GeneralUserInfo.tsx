@@ -39,6 +39,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
       <AvatarIntro
         avatarURL={avatarURL}
         setEditModal={isCurrentUser && setOpenIntro}
+        setOpenAbout={isCurrentUser && setOpenAbout}
         title={`${firstName} ${lastName}`}
         location={location}
         headline={headline}
@@ -48,14 +49,6 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
-      {/* <HeaderWithActions
-        title="About"
-        actions={isCurrentUser && ["edit"]}
-        actionHandlers={[() => setOpenAbout(true)]}
-      /> */}
-      {/* <Typography variant="subtitle1" className={classes.summary}>
-        {summary}dsfads
-      </Typography> */}
     </Card>
   );
 };
