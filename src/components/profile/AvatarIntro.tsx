@@ -1,10 +1,11 @@
-import { findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
+import { findLabel, findSelectedOptions, makeStyles } from "@matchii-dev/react-component-library";
 import { CallOutlined, EditOutlined, LocationOnOutlined, MailOutline } from "@mui/icons-material";
 import { Avatar, Chip, Divider, IconButton, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
 import { Box } from "@mui/system";
-import React, { useRef, useState } from "react";
+import React, { Fragment, useRef, useState } from "react";
+import { EDUCATION_DEGREE_OPTIONS } from "../../constants/general";
 import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
 import { Applicant } from "../../generated/graphqlTypes";
 import { useIsCurrentUser } from "../../hooks/authHooks";
@@ -22,6 +23,7 @@ type AvatarIntroProps = {
   location?: string;
   headline?: string;
   about?: string;
+  education?: any[];
 };
 
 const AvatarIntro: React.FC<AvatarIntroProps> = ({
@@ -32,8 +34,8 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   applicant,
   title,
   location,
-  headline,
-  about
+  about,
+  education
 }) => {
   const { jobPreferences, industryId } = applicant || {};
   const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
@@ -89,15 +91,17 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
             Education
           </Typography>
-          <Typography gutterBottom>Post Secondary Degree: Computer Science</Typography>
-          <Typography fontWeight={500} mb="0.5rem">
-            University of Toronto
-          </Typography>
-          <Divider sx={{ maxWidth: 176, mx: "auto", mb: "0.5rem" }} />
-          <Typography gutterBottom>Post Secondary Degree: Computer Science</Typography>
-          <Typography fontWeight={500} mb="2rem">
-            University of Toronto
-          </Typography>
+          {education?.map((item, index) => (
+            <Fragment key={item.degree}>
+              <Typography gutterBottom>
+                {findLabel(EDUCATION_DEGREE_OPTIONS, item.degree)}: {item.field}
+              </Typography>
+              <Typography fontWeight={500}>{item.institution}</Typography>
+              {index < education?.length - 1 && (
+                <Divider sx={{ maxWidth: 176, mx: "auto", my: "0.5rem" }} />
+              )}
+            </Fragment>
+          ))}
 
           <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
 
@@ -114,7 +118,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
 
           <Box display="flex" justifyContent="center" alignItems="center">
             <MailOutline fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
-            <Typography>Jhonderode@gmail.com</Typography>
+            <Typography>{"Jhonderode@gmail.com".toLowerCase()}</Typography>
           </Box>
           <Divider sx={{ bgcolor: "primary.light", my: "0.25rem" }} />
           <Box display="flex" justifyContent="center" alignItems="center" mb="2rem">

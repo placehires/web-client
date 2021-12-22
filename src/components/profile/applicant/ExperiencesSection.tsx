@@ -1,5 +1,5 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Avatar, Divider } from "@mui/material";
+import { Avatar } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
@@ -37,7 +37,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
 
   const experienceNodes = (exps: Experience[]) =>
     exps.map((experience, index) => (
-      <div key={index}>
+      <BoxLayout variant="outlined" key={index}>
         <SectionWithHoverEdit
           onIconClick={() => {
             setExperienceToUpdate(experience);
@@ -61,32 +61,21 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
               </Typography>
               <Typography color="textSecondary" gutterBottom>
                 {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
-                {experience.endDate ? format(new Date(experience.endDate), "MMM yyyy") : "Present"}
+                {experience.endDate
+                  ? format(new Date(experience.endDate), "MMM yyyy")
+                  : "Currently"}
               </Typography>
               <Typography className={classes.itemDescription}>{experience.description}</Typography>
             </div>
           </div>
         </SectionWithHoverEdit>
-        {index != exps.length - 1 ? (
-          <Divider variant="fullWidth" className={classes.divider} />
-        ) : null}
-      </div>
+      </BoxLayout>
     ));
 
   return (
     <>
       <BoxLayout
-        expandableArea={
-          !!expandableExperiences.length && (
-            <>
-              <Divider
-                variant="fullWidth"
-                className={`${classes.divider} ${classes.showMoreDivider}`}
-              />
-              {experienceNodes(expandableExperiences)}
-            </>
-          )
-        }
+        expandableArea={!!expandableExperiences.length && experienceNodes(expandableExperiences)}
       >
         <HeaderWithActions
           title="Experiences"
@@ -109,10 +98,12 @@ const avatarRightMargin = 2;
 
 export const useStyles = makeStyles()((theme) => ({
   avatar: {
-    ...PREVIEW_AVATAR_DIMENSIONS
+    ...PREVIEW_AVATAR_DIMENSIONS,
+    borderRadius: "7px"
   },
   item: {
-    display: "flex"
+    display: "flex",
+    alignItems: "center"
   },
   itemDetails: {
     flex: 1,

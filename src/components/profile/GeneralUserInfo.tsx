@@ -9,11 +9,11 @@ import UserIntroModal from "./UserIntroModal";
 interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
   isCurrentUser?: boolean;
+  education?: any[];
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }) => {
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, education }) => {
   const { firstName, lastName, summary, avatarURL, headline } = info;
-  const { classes } = useStyles();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
   const location = "Toronto, Ontario"; // TODO: LOCATION
@@ -44,6 +44,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info }
         headline={headline}
         applicant={"jobPreferences" in info && info}
         about={summary}
+        education={education}
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />

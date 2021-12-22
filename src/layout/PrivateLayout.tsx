@@ -35,7 +35,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
       <SEO withoutSiteTitle />
       <EmailVerificationBar />
       <PrivateHeader />
-      <Container component="main" className={`${classes.main} ${className}`} sx={{ mt: "1.5rem" }}>
+      <Container component="main" className={`${classes.main}`} sx={{ mt: "1.5rem" }}>
         {children}
       </Container>
     </div>

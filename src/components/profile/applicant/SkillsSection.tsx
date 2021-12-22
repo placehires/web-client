@@ -1,4 +1,5 @@
 import { findSelectedOptions } from "@matchii-dev/react-component-library";
+import { FiberManualRecord } from "@mui/icons-material";
 import { Box, useMediaQuery } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { Theme } from "@mui/material/styles";
@@ -42,10 +43,13 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
   if (loading) return <LoadingComponent />;
 
   const skillColumns = (skills: typeof skillsObjs) => (
-    <Grid container spacing={3}>
+    <Grid container columnSpacing={3} rowSpacing={1}>
       {skills.map(({ _id, name }) => (
-        <Grid key={_id} item xs={12} sm={6}>
-          <Typography variant="h6">{name}</Typography>
+        <Grid key={_id} item xs={12} sm={6} sx={{ display: "flex", alignItems: "center" }}>
+          <FiberManualRecord fontSize="small" color="primary" sx={{ fontSize: 8, mr: "0.5rem" }} />
+          <Typography color="textSecondary" fontWeight={400}>
+            {name}
+          </Typography>
         </Grid>
       ))}
     </Grid>
