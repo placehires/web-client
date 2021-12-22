@@ -2,7 +2,6 @@ import { makeStyles } from "@matchii-dev/react-component-library";
 import { AddCircle, SvgIconComponent } from "@mui/icons-material";
 import { IconButton, Tooltip, Typography } from "@mui/material";
 import React from "react";
-import { LAYOUT_PADDING } from "../constants/styles";
 
 type PageTitleProps = {
   title: string;
@@ -22,7 +21,7 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
   return (
     <div className={classes.wrapper}>
       <div className={classes.titleRow}>
-        <Typography variant="h3" display="inline">
+        <Typography variant="h3" display="inline" color="primary.main" mb="0.5rem">
           {title}
         </Typography>
         {action && (
@@ -39,15 +38,18 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
           </Tooltip>
         )}
       </div>
-      {subtitle && <Typography variant="subtitle1">{subtitle}</Typography>}
+      {subtitle && (
+        <Typography paragraph mb="0" color="textSecondary" fontSize="18px">
+          {subtitle}
+        </Typography>
+      )}
     </div>
   );
 };
 
-const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme, props) => ({
+const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
   wrapper: {
-    marginTop: props.marginTop ? theme.spacing(LAYOUT_PADDING) : 0,
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(3),
     position: "relative"
   },
   titleRow: {

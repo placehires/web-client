@@ -1,11 +1,8 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
-import { Avatar, Divider } from "@mui/material";
+import { AccessTimeOutlined, LocationOnOutlined } from "@mui/icons-material";
+import { Box, Card, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
-import { Link as GLink } from "gatsby";
 import { startCase } from "lodash";
 import React from "react";
-import { getCompanyAvatarURL } from "../../constants/general";
-import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Application, ApplicationStatus, Job } from "../../generated/graphqlTypes";
 import { formatDistanceToNowWithoutApproximation } from "../../utils/utils";
 
@@ -15,91 +12,53 @@ const applicationStatusToText: Record<string, string> = {
 
 type ApplicantJobPreviewProps = {
   job: Job;
-  withDivider?: boolean;
+  isSelected?: boolean;
   onClick?: () => void;
   applicationInfo?: Pick<Application, "status" | "updatedAt">;
 };
 
 const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
   job,
-  withDivider,
   onClick,
-  applicationInfo
+  applicationInfo,
+  isSelected
 }) => {
-  const { classes } = useStyles();
-
-  const companyLinkProps = {
-    component: GLink,
-    to: `/app/companies/${job.company._id}`
-  };
-
   return (
-    <>
-      <div className={classes.wrapper} onClick={onClick}>
-        <Avatar
-          src={getCompanyAvatarURL(job.company.avatarURL)}
-          className={classes.avatar}
-          variant="square"
-          {...companyLinkProps}
-        />
-        <div className={classes.mainInfo}>
-          <Typography variant="h6" className={classes.position}>
-            {job.position.name}
+    <Card
+      sx={{
+        p: "1rem 1.5rem",
+        bgcolor: isSelected ? "primary.main" : "background.paper",
+        color: isSelected ? "primary.contrastText" : "inherit",
+        mb: "1rem",
+        cursor: "pointer",
+        transition: "background-color 0.2s ease-in-out"
+      }}
+      onClick={onClick}
+    >
+      <Typography variant="h5" fontWeight={800} mb="1rem">
+        {job.position.name}
+      </Typography>
+      <Divider sx={{ bgcolor: "primary.contrastText", mb: "1rem", mx: "-1.5rem" }} />
+      <Box display="flex" alignItems="center">
+        <LocationOnOutlined fontSize="small" sx={{ mr: "0.5rem", color: "inherit" }} />
+        <Typography>{job.location}</Typography>
+      </Box>
+      {applicationInfo && (
+        <Box display="flex" alignItems="center" mt="1rem">
+          <AccessTimeOutlined fontSize="small" sx={{ mr: "0.5rem", color: "inherit" }} />
+          <Typography>
+            {startCase(
+              applicationStatusToText[applicationInfo.status] ||
+                applicationInfo.status.toLowerCase()
+            )}{" "}
+            {formatDistanceToNowWithoutApproximation(new Date(applicationInfo.updatedAt), {
+              addSuffix: true
+            })}
           </Typography>
-          <div>
-            <Typography color="textSecondary" display="inline">
-              {job.company.name}
-            </Typography>
-          </div>
-          <Typography color="textSecondary">{job.location}</Typography>
-          {applicationInfo && (
-            <Typography
-              color="textSecondary"
-              className={classes.applicationInfo}
-              variant="subtitle2"
-            >
-              {startCase(
-                applicationStatusToText[applicationInfo.status] ||
-                  applicationInfo.status.toLowerCase()
-              )}{" "}
-              {formatDistanceToNowWithoutApproximation(new Date(applicationInfo.updatedAt), {
-                addSuffix: true
-              })}
-            </Typography>
-          )}
-        </div>
-      </div>
-      {withDivider && <Divider variant="fullWidth" className={classes.divider} />}
-    </>
+        </Box>
+      )}
+    </Card>
   );
 };
-
-const useStyles = makeStyles<void, "position">()((theme, _, classes) => ({
-  wrapper: {
-    display: "flex",
-    cursor: "pointer",
-    "& :hover": {
-      [`& .${classes.position}`]: {
-        textDecoration: "underline"
-      }
-    }
-  },
-  avatar: {
-    ...PREVIEW_AVATAR_DIMENSIONS
-  },
-  mainInfo: {
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-    marginLeft: theme.spacing(2)
-  },
-  position: {},
-  applicationInfo: {
-    marginTop: theme.spacing(1)
-  },
-  divider: {
-    margin: theme.spacing(3, 0)
-  }
-}));
 
 export default ApplicantJobPreview;
