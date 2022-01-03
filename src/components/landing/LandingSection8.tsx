@@ -6,7 +6,6 @@ import IntroSection from "../public/IntroSection";
 interface LandingSection8Props {
   data: Array<{
     image: any;
-    subtitle: string;
     title: string;
     buttonText: string;
     to: string;
