@@ -1,6 +1,7 @@
 import { Avatar, Box, Container, Typography } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
+import { hiwAvatarNumber, hiwBox, hiwBoxWrapper } from "../../constants/styles/landing";
 
 interface LandingSection6Props {
   title: string;
@@ -9,50 +10,20 @@ interface LandingSection6Props {
 
 const LandingSection6: React.FC<LandingSection6Props> = ({ title, description }) => {
   return (
-    <Box sx={{ bgcolor: "primary.light", mb: { xs: "4rem", sm: "7rem" } }}>
+    <Box sx={{ bgcolor: "secondary.main", ...hiwBoxWrapper }}>
       <Container>
         <Box
           sx={{
-            position: "relative",
-            display: "grid",
-            alignItems: "center",
+            ...hiwBox,
             gridTemplateColumns: {
               md: "200px 2fr 1fr",
               xs: "50px 2fr 1fr"
-            },
-            ".img": {
-              mt: "1rem",
-              mb: {
-                sm: "-4rem",
-                xs: 0
-              }
-            },
-            ".innerImage": {
-              objectFit: "contain !important" as any
             }
           }}
         >
           <Avatar
             sx={{
-              color: "text.primary",
-              border: "1px solid",
-              borderColor: "text.primary",
-              bgcolor: "transparent",
-              height: {
-                xs: 36,
-                sm: 48,
-                md: 84
-              },
-              width: {
-                xs: 36,
-                sm: 48,
-                md: 84
-              },
-              fontSize: {
-                xs: 14,
-                sm: 20,
-                md: 32
-              },
+              ...hiwAvatarNumber,
               justifySelf: "flex-start"
             }}
           >
@@ -62,19 +33,12 @@ const LandingSection6: React.FC<LandingSection6Props> = ({ title, description })
             sx={{
               padding: {
                 xs: "1rem 0.5rem 1rem",
-                sm: "1rem"
+                sm: 2
               },
               maxWidth: 310
             }}
           >
-            <Typography
-              variant="h4"
-              sx={{
-                color: "primary.main",
-                fontWeight: 800,
-                mb: "1rem"
-              }}
-            >
+            <Typography variant="h4" color="primary" mb={2}>
               {title}
             </Typography>
             <Typography paragraph mb={0}>

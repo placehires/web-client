@@ -27,7 +27,7 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
     <Card
       sx={{
         p: "1rem 1.5rem",
-        bgcolor: isSelected ? "primary.main" : "background.paper",
+        bgcolor: isSelected ? "primary" : "background.paper",
         color: isSelected ? "primary.contrastText" : "inherit",
         mb: "1rem",
         cursor: "pointer",

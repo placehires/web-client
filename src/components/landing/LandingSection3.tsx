@@ -1,6 +1,7 @@
-import { Avatar, Box, Grid, Typography } from "@mui/material";
+import { Avatar, Box } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
+import HalfHalfInfoSection from "../public/HalfHalfInfoSection";
 
 interface LandingSection3Props {
   experienceContent: string;
@@ -8,32 +9,24 @@ interface LandingSection3Props {
 
 const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) => {
   return (
-    <Grid container spacing={3} alignItems="center" mt="3rem" mb="5rem">
-      <Grid item xs={12} sm={6}>
-        <Typography variant="h3" component="h2" color="primary.main" mb="1.875rem" fontWeight={800}>
-          The Matchii Experience
-        </Typography>
-        <Typography paragraph>{experienceContent}</Typography>
-      </Grid>
-      <Grid
-        item
-        xs={12}
-        sm={6}
+    <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
+      <Box
         sx={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
+          mx: "auto",
           ".topAbstract": {
             transform: "rotate(-170deg)",
             marginLeft: "-200px",
-            marginBottom: "-2rem",
+            marginBottom: -4,
             objectPosition: "contain !important"
           },
           ".bottomAbstract": {
             transform: "rotate(10deg)",
             marginRight: "-200px",
-            marginTop: "-2rem",
+            marginTop: -4,
             objectPosition: "contain !important"
           }
         }}
@@ -42,7 +35,7 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
         <Box
           sx={{
             display: "grid",
-            gap: "1.5rem",
+            gap: 3,
             gridTemplateColumns: "64px 64px"
           }}
         >
@@ -67,8 +60,8 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
           src="../../assets/abstract-1.png"
           alt=""
         />
-      </Grid>
-    </Grid>
+      </Box>
+    </HalfHalfInfoSection>
   );
 };
 

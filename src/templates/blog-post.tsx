@@ -1,6 +1,6 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
 import { Typography } from "@mui/material";
-import { StyledEngineProvider, Theme, ThemeProvider } from "@mui/material/styles";
+import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
 import { graphql } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
@@ -10,11 +10,6 @@ import PageProgress from "../components/progress/PageProgress";
 import { blogTheme } from "../gatsby-theme-material-ui-top-layout/theme";
 import PublicLayout from "../layout/PublicLayout";
 import { formatDistanceToNowWithoutApproximation } from "../utils/utils";
-
-declare module "@mui/styles/defaultTheme" {
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface
-  interface DefaultTheme extends Theme {}
-}
 
 type BlogPostTemplateProps = {
   content: string;

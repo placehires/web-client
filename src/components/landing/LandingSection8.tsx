@@ -27,11 +27,11 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
         value={selectedIndex}
         TabIndicatorProps={{ style: { height: 3 } }}
         indicatorColor="primary"
-        sx={{ mb: "1.5rem" }}
+        sx={{ mb: 3 }}
         onChange={handleTabChange}
       >
-        <Tab label="For Restaurants" value={0} sx={{ fontWeight: 800 }} />
-        <Tab label="For Applicants" value={1} sx={{ fontWeight: 800 }} />
+        <Tab label="For Restaurants" value={0} />
+        <Tab label="For Applicants" value={1} />
       </Tabs>
 
       <IntroSection
@@ -43,10 +43,7 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
         }}
         containerSx={{ height: 511, color: "primary.contrastText" }}
       >
-        <Typography align="center" color="inherit">
-          {currentTab.subtitle}
-        </Typography>
-        <Typography variant="h2" component="h2" align="center" py="1rem" mb="1.5rem">
+        <Typography variant="h3" align="center" py={2} mb={2}>
           {currentTab.title}
         </Typography>
         <Button
@@ -57,7 +54,7 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
           variant="contained"
           color="primary"
           size="large"
-          sx={{ mx: "auto", fontSize: { xs: 16, sm: 20 }, fontWeight: 800, px: "2rem" }}
+          sx={{ mx: "auto" }}
         >
           {currentTab.buttonText}
         </Button>

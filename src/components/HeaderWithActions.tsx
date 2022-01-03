@@ -38,7 +38,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
                 onClick={actionHandlers[index]}
                 key={index}
                 size="small"
-                sx={{ bgcolor: "primary.light", ml: "0.5rem" }}
+                sx={{ bgcolor: "secondary.main", ml: "0.5rem" }}
               >
                 {action == "edit" ? (
                   <EditOutlined color="primary" fontSize="small" />

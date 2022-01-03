@@ -1,6 +1,5 @@
 import { Theme } from "@mui/material/styles";
-// import { CSSProperties } from "@mui/styles";
-import theme from "../gatsby-theme-material-ui-top-layout/theme";
+import theme from "../../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
 
@@ -48,40 +47,6 @@ export const addExtraLines = (lines: number) =>
       whiteSpace: "pre"
     }
   } as const);
-
-const headerBottomBorderDefaultOptions = (theme: Theme) => ({
-  borderColor: theme.palette.primary.main,
-  width: 96,
-  position: "left" as "left" | "center",
-  bottomSpacing: -1
-});
-
-// border for header, given width applies to md+ screens, for smaller screens, it's shorter
-export const headerBottomBorder = (
-  theme: Theme,
-  options?: Partial<ReturnType<typeof headerBottomBorderDefaultOptions>>
-) => {
-  const { width, borderColor, position, bottomSpacing } = {
-    ...headerBottomBorderDefaultOptions(theme),
-    ...options
-  };
-  return {
-    position: "relative" as const,
-    marginBottom: theme.spacing(-bottomSpacing),
-    "&::after": {
-      position: "absolute" as const,
-      left: 0,
-      bottom: theme.spacing(bottomSpacing),
-      width: width - 16,
-      borderTop: `6px solid ${borderColor}`,
-      content: "''",
-      ...(position === "center" && { right: 0, margin: "auto" }),
-      [theme.breakpoints.up("md")]: {
-        width: width
-      }
-    }
-  };
-};
 
 export const noBackgroundWrapper = (minHeight = 500, noPadding = false) => ({
   minHeight: minHeight,

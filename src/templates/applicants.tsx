@@ -40,25 +40,11 @@ const ForApplicants: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout seoTitle={seoTitle}>
-      <IntroSection
-        image={headerImage}
-        title="For Applicants"
-        containerSx={{ height: { sm: 585, xs: 350 } }}
-      >
-        <Typography variant="h1" align="center" color="primary.contrastText">
-          Applicants
-        </Typography>
-      </IntroSection>
+      <IntroSection image={headerImage} imageOverlay title="Applicants" />
       <Container sx={{ mt: "5rem" }}>
         <Grid container spacing={3}>
           <Grid item xs={12} md={6}>
-            <Typography
-              variant="h3"
-              component="h2"
-              color="primary.main"
-              mb="1.875rem"
-              fontWeight={800}
-            >
+            <Typography variant="h3" component="h2" color="primary" mb="1.875rem" fontWeight={800}>
               {header}
             </Typography>
             <Typography paragraph sx={{ whiteSpace: "pre-line" }}>
@@ -80,7 +66,7 @@ const ForApplicants: React.FC<any> = ({ data }) => {
                   bottom: { sm: "-1rem", xs: "-0.5rem" },
                   width: "100%",
                   height: "100%",
-                  bgcolor: "primary.main",
+                  bgcolor: "primary",
                   borderRadius: "7px",
                   zIndex: -1
                 }

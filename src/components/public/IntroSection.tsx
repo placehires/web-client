@@ -1,10 +1,11 @@
-import { Box, Container, SxProps } from "@mui/material";
+import { Box, Container, SxProps, Typography } from "@mui/material";
 import { GatsbyImage } from "gatsby-plugin-image";
+import { IGatsbyImageData } from "gatsby-plugin-image/dist/src/components/gatsby-image.browser";
 import React from "react";
 
 export type IntroSectionProps = {
-  children: React.ReactNode;
-  image: any;
+  image?: IGatsbyImageData;
+  children?: React.ReactNode;
   title?: string;
   containerSx?: SxProps;
   imageSx?: SxProps;
@@ -17,7 +18,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
   title,
   containerSx,
   imageSx,
-  imageOverlay = true
+  imageOverlay
 }) => {
   return (
     <Box
@@ -29,6 +30,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
       <Box
         sx={{
           position: "absolute",
+          bgcolor: "secondary.main",
           width: "100%",
           height: "100%",
           top: 0,
@@ -53,14 +55,23 @@ const IntroSection: React.FC<IntroSectionProps> = ({
           ...imageSx
         }}
       >
-        <GatsbyImage className="img" image={image} alt={title || "hero"} loading="eager" />
+        {image && (
+          <GatsbyImage className="img" image={image} alt={title || "hero"} loading="eager" />
+        )}
       </Box>
       <Container
         sx={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          height: 761,
+          height: children
+            ? 600
+            : {
+                xl: 500,
+                lg: 400,
+                md: 350,
+                xs: 300
+              },
           color: {
             sm: "text.primary",
             xs: "primary.contrastText"
@@ -68,7 +79,15 @@ const IntroSection: React.FC<IntroSectionProps> = ({
           ...containerSx
         }}
       >
-        {children}
+        {children || (
+          <Typography
+            variant="h1"
+            align="center"
+            color={image ? "primary.contrastText" : "secondary.contrastText"}
+          >
+            {title}
+          </Typography>
+        )}
       </Container>
     </Box>
   );

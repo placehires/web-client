@@ -42,17 +42,9 @@ const Blog = () => {
 
   return (
     <PublicLayout>
-      <IntroSection
-        image={headerImage.childImageSharp.gatsbyImageData}
-        title="Blog"
-        containerSx={{ height: { sm: 585, xs: 350 } }}
-      >
-        <Typography variant="h1" align="center" color="primary.contrastText">
-          Blog
-        </Typography>
-      </IntroSection>
+      <IntroSection image={headerImage.childImageSharp.gatsbyImageData} title="Blog" imageOverlay />
       <Container sx={{ mb: "5rem" }}>
-        <Typography variant="h4" color="primary.main" mt="5rem" mb="1rem">
+        <Typography variant="h4" color="primary" mt="5rem" mb="1rem">
           Featured
         </Typography>
         <Typography paragraph mb="1rem" maxWidth={600} sx={{ mb: "3.75rem" }}>

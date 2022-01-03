@@ -1,10 +1,11 @@
 import { Box, Card, Typography } from "@mui/material";
 import { GatsbyImage } from "gatsby-plugin-image";
+import { IGatsbyImageData } from "gatsby-plugin-image/dist/src/components/gatsby-image.browser";
 import React from "react";
 
 interface LandingSection2Props {
-  hubImage: any;
-  bridgeImage: any;
+  hubImage: IGatsbyImageData;
+  bridgeImage: IGatsbyImageData;
 }
 
 const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage }) => {
@@ -13,11 +14,11 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
       sx={{
         position: "relative",
         p: "1.5rem 1.5rem 2rem",
-        bgcolor: "primary.light",
+        bgcolor: "secondary.main",
         zIndex: 1,
         mt: {
-          xs: "-3rem",
-          sm: "-2.5rem"
+          xs: -6,
+          sm: -5
         },
         boxShadow: {
           xs: "0px 2px 15px rgba(0, 0, 0, 0.16)",
@@ -25,14 +26,7 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
         }
       }}
     >
-      <Typography
-        variant="h4"
-        component="h4"
-        color="primary.main"
-        textAlign="center"
-        mb="2rem"
-        fontWeight={800}
-      >
+      <Typography variant="h4" color="primary" textAlign="center" mb={4}>
         Organizations that trust us
       </Typography>
       <Box
@@ -45,7 +39,7 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
           ".img": {
             width: "120px",
             ":not(:last-child)": {
-              mr: "2rem"
+              mr: 4
             }
           }
         }}
