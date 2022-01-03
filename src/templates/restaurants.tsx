@@ -1,4 +1,4 @@
-import { Container, Typography } from "@mui/material";
+import { Container } from "@mui/material";
 import { graphql } from "gatsby";
 import { getImage } from "gatsby-plugin-image";
 import React from "react";
@@ -20,15 +20,8 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout seoTitle={seoTitle}>
-      <IntroSection
-        image={headerImage}
-        title="For Restaurants"
-        containerSx={{ height: { sm: 585, xs: 350 } }}
-      >
-        <Typography variant="h1" align="center" color="primary.contrastText">
-          Restaurants
-        </Typography>
-      </IntroSection>
+      <IntroSection image={headerImage} title="Restaurants" />
+
       <Container>
         <InfoWithVideo
           header={header}

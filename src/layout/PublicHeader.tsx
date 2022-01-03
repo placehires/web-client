@@ -48,9 +48,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const theme = useTheme();
 
   const mainHeaderSection = (
-    <Toolbar
-      sx={{ bgcolor: "primary.light", py: { md: "0.875rem", xs: 0 }, minHeight: TOOLBAR_HEIGHT }}
-    >
+    <Toolbar sx={{ bgcolor: "secondary.main" }}>
       <Container
         disableGutters
         sx={{
@@ -77,7 +75,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               md: "flex",
               xs: "none"
             },
-            ml: "1rem",
+            ml: 2,
             alignItems: "center",
             flex: "1 1 0",
             width: "100%"
@@ -169,7 +167,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
-        elevation={0}
+        elevation={1}
       >
         {mainHeaderSection}
       </AppBar>

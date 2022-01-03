@@ -95,7 +95,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
           </SectionWithHoverEdit>
           <Typography>{about || ""}</Typography>
 
-          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} />
+          <Divider sx={{ bgcolor: "secondary.main", my: "2rem" }} />
 
           {/* <Typography variant="h4" color="primary" fontWeight={600} gutterBottom>
             Education
@@ -112,7 +112,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             </Fragment>
           ))}
 
-          <Divider sx={{ bgcolor: "primary.light", my: "2rem" }} /> */}
+          <Divider sx={{ bgcolor: "secondary.main", my: "2rem" }} /> */}
 
           <SectionWithHoverEdit
             onIconClick={() => {
@@ -136,7 +136,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
             <MailOutline fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
             <Typography>{"Jhonderode@gmail.com".toLowerCase()}</Typography>
           </Box>
-          <Divider sx={{ bgcolor: "primary.light", my: "0.25rem" }} />
+          <Divider sx={{ bgcolor: "secondary.main", my: "0.25rem" }} />
           <Box display="flex" justifyContent="center" alignItems="center" mb="2rem">
             <CallOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
             <Typography>+1 234 476890 90</Typography>

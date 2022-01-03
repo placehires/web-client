@@ -50,15 +50,7 @@ const OurStory: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout>
-      <IntroSection
-        image={headerImage}
-        title="Our Story"
-        containerSx={{ height: { sm: 585, xs: 350 } }}
-      >
-        <Typography variant="h1" align="center" color="primary.contrastText">
-          Our Story
-        </Typography>
-      </IntroSection>
+      <IntroSection image={headerImage} title="Our Story" />
       <Container>
         <div className={classes.bodyWrapper}>
           <InfoHeader header="ONCE UPON A TIME IT ALL BEGAN WITH…" maxWidth={700} center />

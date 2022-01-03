@@ -143,7 +143,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
           />
         )}
         <div>
-          <Typography variant="h5" color="primary.main" fontWeight={800} mb="0.75rem">
+          <Typography variant="h5" color="primary" fontWeight={800} mb="0.75rem">
             {job.position.name}
           </Typography>
           <Box display="flex" alignItems="center" mb="0.5rem">

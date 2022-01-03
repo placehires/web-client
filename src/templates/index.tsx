@@ -136,7 +136,7 @@ export const homePageQuery = graphql`
       }
     }
 
-    image1: file(relativePath: { eq: "home3.png" }) {
+    image1: file(relativePath: { eq: "home1.png" }) {
       ...fluidImage
     }
 

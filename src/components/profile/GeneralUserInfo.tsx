@@ -31,7 +31,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
           left: 0,
           height: 115,
           width: "100%",
-          bgcolor: "primary.light",
+          bgcolor: "secondary.main",
           zIndex: -1
         }
       }}
