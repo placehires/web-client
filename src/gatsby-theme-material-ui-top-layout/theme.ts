@@ -132,6 +132,15 @@ let theme = createTheme({
           fontWeight: 500,
           borderRadius: "7px",
           textTransform: "none"
+        },
+        sizeSmall: {
+          padding: "6px 12px"
+        },
+        sizeMedium: {
+          padding: "8px 18px"
+        },
+        sizeLarge: {
+          padding: "10px 24px"
         }
       }
     },

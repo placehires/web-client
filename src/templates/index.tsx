@@ -72,14 +72,12 @@ const HomePage: React.FC<any> = ({ data }) => {
   const linkList = [
     {
       image: restaurantsImage,
-      subtitle: "FOR RESTAURANTS",
       title: forRestaurantsTitle,
       buttonText: "For Restaurants",
       to: "/restaurants"
     },
     {
       image: applicantsImage,
-      subtitle: "FOR APPLICANTS",
       title: forApplicantsTitle,
       buttonText: "For Applicants",
       to: "/applicants",
