@@ -18,37 +18,29 @@ import {
 import { Theme } from "@mui/material/styles";
 import classNames from "classnames";
 import { Link as GLink } from "gatsby";
-import { IGatsbyImageData } from "gatsby-plugin-image";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
 import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
 import SiteTitle from "./SiteTitle";
 
-const HEADER_BACKGROUND_COLOR_WITH_IMAGE = "#2c0c54";
-
 const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
 type PublicHeaderProps = {
-  image?: IGatsbyImageData;
-  backgroundHeight?: number;
   color?: string;
-  children?: React.ReactNode;
-  pageTitleOnBackground?: string;
-  hideXl?: boolean;
   sticky?: boolean;
+  hideXl?: boolean;
 };
 
 const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
-  const withBackground = !!(props.image || props.pageTitleOnBackground);
-  const { classes } = useStyles({ ...props, open, withBackground });
+  const { classes } = useStyles();
   const theme = useTheme();
 
   const mainHeaderSection = (
-    <Toolbar sx={{ bgcolor: "secondary.main" }}>
+    <Toolbar>
       <Container
         disableGutters
         sx={{
@@ -163,8 +155,8 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       <GlobalStyles styles={`body { overflow-y: ${open ? "hidden" : "initial"}; }`} />
       <AppBar
         position={props.sticky ? "sticky" : "static"}
-        color="inherit"
-        className={classNames(classes.appBar, {
+        color="secondary"
+        className={classNames({
           [classes.hideXl]: props.hideXl
         })}
         elevation={1}
@@ -206,114 +198,55 @@ const hideMobile = (theme: Theme) => ({
   }
 });
 
-const useStyles = makeStyles<PublicHeaderProps & { open: boolean; withBackground: boolean }>()(
-  (theme, props) => ({
-    appBar: {
-      color: props.withBackground ? "#fff" : props.color
-    },
-    toolbar: {
-      backgroundColor:
-        props.withBackground && props.open ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "inherit",
-      transitionDelay: props.withBackground && props.open ? "0s" : "0.3s"
-    },
-    backgroundWrapper: {
-      height: props.backgroundHeight || props.children ? 500 : 300,
-      position: "relative",
-      backgroundColor: HEADER_BACKGROUND_COLOR_WITH_IMAGE
-    },
-    backgroundContent: {
-      display: "flex",
-      flexDirection: "column",
-      height: "100%"
-    },
-    container: {
-      padding: theme.spacing(0, LAYOUT_PADDING),
-      fontWeight: 500
-    },
-    root: {
-      display: "flex",
-      alignItems: "flex-end"
-    },
-    menuButton: {
-      [theme.breakpoints.up("md")]: {
-        display: "none"
-      },
-      marginLeft: theme.spacing(2)
-    },
-    title: {
-      display: "flex",
-      alignItems: "center"
-    },
-    leftLinks: {
-      display: "flex",
-      flex: 1,
-      padding: theme.spacing(0, 4),
-      alignItems: "center",
-      ...hideMobile(theme)
-    },
-    navigationSeparator: {
-      margin: theme.spacing(0, 2)
-    },
-    rightLinks: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "flex-end"
-    },
-    rightTextLink: {
-      ...hideMobile(theme)
-    },
-    signInSignUp: {
-      ...hideMobile(theme)
-    },
-    drawerWrapper: {
-      position: "fixed",
-      top: TOOLBAR_HEIGHT,
-      width: "100%",
-      zIndex: 1200
-    },
-    drawer: {
-      color: props.withBackground ? "#fff" : "inherit",
-      height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
-      position: "relative",
-      backgroundColor: props.withBackground ? HEADER_BACKGROUND_COLOR_WITH_IMAGE : "#fff"
-    },
-    mobileSignUpSignIn: {
-      display: "flex",
-      justifyContent: "space-evenly",
-      marginTop: theme.spacing(3)
-    },
-    list: {
-      width: "100%"
-    },
-    listItem: {
-      padding: theme.spacing(2, 0),
-      margin: theme.spacing(0, LAYOUT_PADDING),
-      borderBottom: `2px solid ${props.withBackground ? "#5c3e7f" : "#e8ebf2"}`,
-      width: "initial"
-    },
-    listIcon: {
-      minWidth: "unset",
-      color: "inherit"
-    },
-    signUp: {
-      margin: theme.spacing(0, 2)
-    },
-    pageTitleWrapper: {
-      height: `calc(100% - ${TOOLBAR_HEIGHT}px)`,
-      flex: 1,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center"
-    },
-    pageTitle: {
-      marginTop: theme.spacing(-2)
-    },
-    hideXl: {
-      [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
-        display: "none"
-      }
+const useStyles = makeStyles()((theme) => ({
+  drawerWrapper: {
+    position: "fixed",
+    top: TOOLBAR_HEIGHT,
+    width: "100%",
+    zIndex: 1200
+  },
+  drawer: {
+    color: "inherit",
+    height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
+    position: "relative",
+    backgroundColor: theme.palette.secondary.main
+  },
+  mobileSignUpSignIn: {
+    display: "flex",
+    justifyContent: "space-evenly",
+    marginTop: theme.spacing(3)
+  },
+  list: {
+    width: "100%"
+  },
+  listItem: {
+    padding: theme.spacing(2, 0),
+    margin: theme.spacing(0, LAYOUT_PADDING),
+    borderBottom: `2px solid ${theme.palette.primary.light}`,
+    width: "initial"
+  },
+  listIcon: {
+    minWidth: "unset",
+    color: "inherit"
+  },
+  signUp: {
+    margin: theme.spacing(0, 2)
+  },
+  pageTitleWrapper: {
+    height: `calc(100% - ${TOOLBAR_HEIGHT}px)`,
+    flex: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  pageTitle: {
+    marginTop: theme.spacing(-2)
+  },
+  hideXl: {
+    [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
+      display: "none"
     }
-  })
-);
+  }
+}));
 
 export default PublicHeader;

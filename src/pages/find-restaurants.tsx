@@ -63,7 +63,7 @@ const MORE = [
 const FindRestaurants = () => {
   const { classes } = useStyles();
   return (
-    <PublicLayout>
+    <PublicLayout seoTitle="Find Restaurants">
       <Typography variant="h4">Restaurants that you'll love</Typography>
       <Typography variant="body2" className={classes.margin}>
         Browse the restaurants currently open for hire

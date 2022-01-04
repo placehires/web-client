@@ -1,7 +1,7 @@
 ---
 templateKey: restaurants
 seoTitle: High Quality, Low Cost Applicants
-header: TIME SAVING AND COST EFFECTIVE SOLUTION
+header: Time Saving and Cost Effective Solution
 contentText: Never worry about finding the perfect candidate that fits anymore. With the Matchii
     Experience, recruitment no longer feels like a cost and time-consuming procedure. Gone
     are the days of waiting and filtering through individual candidates for the right fit in

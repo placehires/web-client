@@ -5,7 +5,7 @@ import { CatchError } from "./CatchError";
 
 type RenderMarkdownProps = {
   children: string;
-  // option for parse and render in runtime
+  // Option for parse and render in runtime
   runtime?: boolean;
 };
 

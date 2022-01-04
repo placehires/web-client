@@ -49,11 +49,11 @@ const OurStory: React.FC<any> = ({ data }) => {
   const headerImage = getImage(headerImageRes);
 
   return (
-    <PublicLayout>
+    <PublicLayout seoTitle="Our Story">
       <IntroSection image={headerImage} title="Our Story" />
       <Container>
         <div className={classes.bodyWrapper}>
-          <InfoHeader header="ONCE UPON A TIME IT ALL BEGAN WITH…" maxWidth={700} center />
+          <InfoHeader header="Once upon a time it all began with..." maxWidth={700} center />
           <Grid container className={classes.avatarsWrapper}>
             <AvatarItem
               fluid={getImage(seb)}
@@ -78,13 +78,7 @@ const OurStory: React.FC<any> = ({ data }) => {
             />
           </Grid>
           {(infoSections as any[]).map(({ header, content }, index) => (
-            <InfoSection
-              key={index}
-              header={header}
-              headerBorderWidth={112}
-              minHeight={0}
-              content={content}
-            />
+            <InfoSection key={index} header={header} minHeight={0} content={content} />
           ))}
         </div>
       </Container>

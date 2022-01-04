@@ -42,16 +42,15 @@ const Footer: React.FC = () => {
                 sx={{
                   height: 80,
                   width: 80,
-                  bgcolor: "rgba(0,0,0,0.05)",
-                  mb: "1rem",
+                  bgcolor: "transparent",
+                  mb: 2,
                   display: "inline-flex"
                 }}
               >
                 <GatsbyImage image={logoFixed} loading="eager" alt="" />
               </Avatar>
               <Typography paragraph>
-                © 2021 Matchii. All Rights Reserved <br /> 5 Bryant Park, New York, NY 10018 • (212)
-                729-5712
+                © 2021 Matchii. All Rights Reserved <br /> support@matchii.io
               </Typography>
               <MLink
                 component={Link}
@@ -59,7 +58,7 @@ const Footer: React.FC = () => {
                 variant="body1"
                 underline="none"
                 color="inherit"
-                sx={{ mr: "1rem" }}
+                sx={{ mr: 2 }}
               >
                 Privacy Policy
               </MLink>
@@ -74,7 +73,7 @@ const Footer: React.FC = () => {
               </MLink>
             </Grid>
             <Grid item md={3} xs={6}>
-              <Typography variant="h4" component="h3" mb="0.75rem">
+              <Typography variant="h4" component="h3" mb={1.5}>
                 Quick Links
               </Typography>
               {PUBLIC_LINKS.map(({ name, to }) => (
@@ -87,7 +86,7 @@ const Footer: React.FC = () => {
                     textDecoration: "none",
                     color: "primary.contrastText",
                     display: "block",
-                    py: "0.25rem"
+                    py: 0.5
                   }}
                 >
                   {name}
@@ -95,7 +94,7 @@ const Footer: React.FC = () => {
               ))}
             </Grid>
             <Grid item md={3} xs={6}>
-              <Typography variant="h4" component="h3" mb="2rem" textAlign="center">
+              <Typography variant="h4" component="h3" mb={4} textAlign="center">
                 Social
               </Typography>
               <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
@@ -143,7 +142,7 @@ const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
         width: 44,
         borderRadius: 44,
         border: "1px solid rgba(255, 255, 255, 0.1)",
-        m: "0.5rem"
+        m: 1
       }}
     >
       <Icon titleAccess={titleAccess} />

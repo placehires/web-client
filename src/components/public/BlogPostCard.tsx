@@ -1,5 +1,4 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { CheckCircle } from "@mui/icons-material";
 import { Avatar, Chip } from "@mui/material";
 import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
@@ -31,7 +30,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
 }) => {
   const { classes } = useStyles();
   const publishedDate = new Date(date);
-  const dateFormat = `dd MMM ${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
+  const dateFormat = `dd MMM${isSameYear(new Date(), publishedDate) ? "" : ", yyy'"}`;
 
   return (
     <Link to={`/${slug}`} className={classes.link}>
@@ -39,12 +38,12 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
         className={classes.card}
         sx={{
           padding: {
-            md: "2rem",
-            xs: "1rem"
+            md: 4,
+            xs: 2
           },
           minHeight: {
-            md: featured ? 600 : "unset",
-            sm: featured ? 352 : "unset"
+            md: featured ? 500 : "unset",
+            sm: featured ? 300 : "unset"
           }
         }}
       >
@@ -66,7 +65,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
             component="h2"
             sx={{
               color: "white",
-              mb: "1.75rem",
+              mb: 3.5,
               fontWeight: 500,
               ...multiLineTrim(2),
               fontSize: {
@@ -77,20 +76,21 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
           >
             {title}
           </Typography>
-          <Box display="flex" justifyContent="space-between" mt="1rem">
+          <Box display="flex" justifyContent="space-between" alignItems="center" mt={2}>
             <Box display="flex" color="white">
-              <Avatar sx={{ height: 40, width: 40, mr: "1rem" }} />
-              <div>
+              <Avatar sx={{ height: 40, width: 40, mr: 2 }} />
+              <Box display="flex" flexDirection="column" justifyContent="center">
                 <Typography color="white" fontWeight={500} lineHeight={1}>
                   {author}
                 </Typography>
-                <Box display="flex" alignItems="center" color="white" mt="0.5rem">
-                  <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />
-                  <Typography variant="caption" color="inherit">
-                    <i>Verified writer</i>
-                  </Typography>
-                </Box>
-              </div>
+                {/* Verified writer */}
+                {/*<Box display="flex" alignItems="center" color="white" mt="0.5rem">*/}
+                {/*  <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />*/}
+                {/*  <Typography variant="caption" color="inherit">*/}
+                {/*    <i>Verified writer</i>*/}
+                {/*  </Typography>*/}
+                {/*</Box>*/}
+              </Box>
             </Box>
             <Typography className={classes.date}>{format(new Date(date), dateFormat)}</Typography>
           </Box>

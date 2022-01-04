@@ -2,6 +2,7 @@ import { Box, Container, SxProps, Typography } from "@mui/material";
 import { GatsbyImage } from "gatsby-plugin-image";
 import { IGatsbyImageData } from "gatsby-plugin-image/dist/src/components/gatsby-image.browser";
 import React from "react";
+import { OVERLAY_BACKGROUND } from "../../constants/styles";
 
 export type IntroSectionProps = {
   image?: IGatsbyImageData;
@@ -24,7 +25,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
     <Box
       sx={{
         position: "relative",
-        background: imageOverlay ? "rgba(0,0,0,0.37)" : "transparent"
+        background: imageOverlay ? OVERLAY_BACKGROUND : "transparent"
       }}
     >
       <Box

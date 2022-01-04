@@ -20,6 +20,7 @@ const MDXProviderWithComponents: React.FC<Omit<MDXProviderProps, "components">> 
             component={curHeader}
             variant={curHeader}
             className={classNames(classes.typography, classes.header)}
+            color="primary"
             {...props}
           />
         );

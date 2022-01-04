@@ -85,14 +85,13 @@ const HomePage: React.FC<any> = ({ data }) => {
     }
   ];
   return (
-    <PublicLayout seoTitle={seoTitle} headerImage={headerImage}>
+    <PublicLayout seoTitle={seoTitle}>
       <LandingSection1
         image={headerImage}
         title={mastheadTitle}
         description={mastheadContent}
         signUpFormUrl={signUpFormUrl}
       />
-
       <Container>
         <LandingSection2 bridgeImage={bridgeImage} hubImage={hubImage} />
         <LandingSection3 experienceContent={experienceContent} />

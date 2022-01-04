@@ -13,11 +13,12 @@ export type HalfHalfInfoSectionProps = {
   /** Side on which text info is. Defaults to left */
   infoSide?: "left" | "right";
   minHeight?: number; // defaults to 500
+  spacing?: number; // defaults to 0
 };
 
 const HalfHalfInfoSection: React.FC<HalfHalfInfoSectionProps> = (props) => {
-  const { header, content, children, infoSide = "left", minHeight } = props;
-  const { classes } = useStyles({ infoSide, minHeight });
+  const { header, content, children, infoSide = "left", minHeight, spacing } = props;
+  const { classes } = useStyles({ infoSide, minHeight, spacing });
   const infoHalf = (side: "left" | "right") => (
     <Grid item xs={12} md={6} container alignItems="center" className={classes[`${side}InfoSide`]}>
       <InfoSection header={header} minHeight={0} content={content} noPadding />
@@ -26,7 +27,7 @@ const HalfHalfInfoSection: React.FC<HalfHalfInfoSectionProps> = (props) => {
 
   return (
     <div className={classes.wrapper}>
-      <Grid container>
+      <Grid container spacing={spacing}>
         {infoHalf("left")}
         <Grid item xs={12} md={6} container alignItems="center">
           {children}
@@ -51,7 +52,7 @@ const useStyles = makeStyles<Partial<HalfHalfInfoSectionProps>>()((theme, props)
   leftInfoSide: {
     ...(props.infoSide !== "left" && hideMdUp(theme)),
     [theme.breakpoints.down("md")]: {
-      marginBottom: theme.spacing(4)
+      marginBottom: theme.spacing(props.spacing ?? 4)
     }
   },
   // eslint-disable-next-line

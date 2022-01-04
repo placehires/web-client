@@ -20,8 +20,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   disableGutters,
   disableGuttersMobile,
   disableHorizontalGuttersMobile,
-  fullHeight,
-  className = ""
+  fullHeight
 }) => {
   const { classes } = useStyles({
     fullHeight,
