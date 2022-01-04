@@ -15,7 +15,6 @@ import {
   Toolbar,
   useTheme
 } from "@mui/material";
-import { Theme } from "@mui/material/styles";
 import classNames from "classnames";
 import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
@@ -38,6 +37,23 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const [open, setOpen] = React.useState(false);
   const { classes } = useStyles();
   const theme = useTheme();
+
+  const signInSignUpButtons = (
+    <>
+      <Button
+        color="primary"
+        component={GLink}
+        to="/signup"
+        variant="outlined"
+        className={classes.signUp}
+      >
+        Sign up
+      </Button>
+      <Button variant="contained" color="primary" component={GLink} to="/login">
+        Sign In
+      </Button>
+    </>
+  );
 
   const mainHeaderSection = (
     <Toolbar>
@@ -82,7 +98,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               variant="h6"
               key={option.to}
               sx={{
-                px: "1rem",
+                px: 2,
                 color: "text.primary",
                 fontSize: "1rem"
               }}
@@ -104,18 +120,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             alignItems: "center"
           }}
         >
-          <Button
-            color="primary"
-            component={GLink}
-            to="/signup"
-            variant="outlined"
-            className={classes.signUp}
-          >
-            Sign up
-          </Button>
-          <Button variant="contained" color="primary" component={GLink} to="/login">
-            Sign In
-          </Button>
+          {signInSignUpButtons}
         </Box>
         <Box
           sx={{
@@ -135,20 +140,6 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
       </Container>
     </Toolbar>
   );
-
-  // const headerChildren = (
-  //   <>
-  //     {props.pageTitleOnBackground ? (
-  //       <div className={classes.pageTitleWrapper}>
-  //         <Typography variant="h2" component="h1" className={classes.pageTitle}>
-  //           {props.pageTitleOnBackground}
-  //         </Typography>
-  //       </div>
-  //     ) : (
-  //       props.children
-  //     )}
-  //   </>
-  // );
 
   return (
     <>
@@ -186,17 +177,12 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               </Link>
             ))}
           </List>
+          <div className={classes.mobileSignUpSignIn}>{signInSignUpButtons}</div>
         </div>
       </Collapse>
     </>
   );
 };
-
-const hideMobile = (theme: Theme) => ({
-  [theme.breakpoints.down("md")]: {
-    display: "none"
-  }
-});
 
 const useStyles = makeStyles()((theme) => ({
   drawerWrapper: {
@@ -214,7 +200,10 @@ const useStyles = makeStyles()((theme) => ({
   mobileSignUpSignIn: {
     display: "flex",
     justifyContent: "space-evenly",
-    marginTop: theme.spacing(3)
+    marginTop: theme.spacing(3),
+    [theme.breakpoints.up("sm")]: {
+      display: "none"
+    }
   },
   list: {
     width: "100%"

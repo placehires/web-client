@@ -94,8 +94,7 @@ const Blog = () => {
               sx={{ mx: "auto" }}
               onClick={() => setShowAll(!showAll)}
             >
-              {showAll ? "Less" : "More"} articles{" "}
-              <ArrowRightAlt fontSize="small" sx={{ ml: 1 }} />
+              {showAll ? "Less" : "More"} articles <ArrowRightAlt fontSize="small" sx={{ ml: 1 }} />
             </Button>
           </Box>
         )}
