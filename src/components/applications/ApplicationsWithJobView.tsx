@@ -2,8 +2,6 @@ import { Box, Grid, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { navigate } from "gatsby";
 import React, { useEffect } from "react";
-import "slick-carousel/slick/slick-theme.css";
-import "slick-carousel/slick/slick.css";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import { ApplicationWithJobFieldsFragment } from "../../generated/graphqlTypes";
 import PrivateLayout from "../../layout/PrivateLayout";
