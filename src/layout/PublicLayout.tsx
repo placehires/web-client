@@ -1,5 +1,4 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";
@@ -13,23 +12,17 @@ type StyleProps = {
 
 type PublicLayoutProps = StyleProps & {
   children: React.ReactNode;
-  headerImage?: IGatsbyImageData;
-  headerContent?: React.ReactNode;
+  seoTitle: string;
   headerColor?: string;
-  headerPageTitle?: string;
   stickyHeader?: boolean;
-  seoTitle?: string;
   withoutSiteTitle?: boolean;
   noFooter?: boolean;
 };
 
 const PublicLayout: React.FC<PublicLayoutProps> = ({
   children,
-  headerImage,
-  headerContent,
-  headerPageTitle,
   stickyHeader,
-  seoTitle = headerPageTitle,
+  seoTitle,
   withoutSiteTitle,
   noFooter,
   headerColor,
@@ -40,14 +33,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   return (
     <div className={classes.wrapper}>
       <SEO title={seoTitle} withoutSiteTitle={withoutSiteTitle} />
-      <PublicHeader
-        image={headerImage}
-        pageTitleOnBackground={headerPageTitle}
-        color={headerColor}
-        sticky={stickyHeader}
-      >
-        {headerContent}
-      </PublicHeader>
+      <PublicHeader color={headerColor} sticky={stickyHeader} />
       <main className={classes.body}>{children}</main>
       {!noFooter && <Footer />}
     </div>

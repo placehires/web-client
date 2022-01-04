@@ -65,7 +65,7 @@ const DiscoverRestaurant = () => {
   const moreRestaurants = MORE;
 
   return (
-    <PublicLayout>
+    <PublicLayout seoTitle="Discover Restaurants">
       <Grid container component="main">
         <Grid item sm={12} md={8} className={classes.main}>
           <div>

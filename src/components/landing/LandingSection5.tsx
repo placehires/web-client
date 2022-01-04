@@ -17,7 +17,7 @@ interface LandingSection5Props {
 const LandingSection5: React.FC<LandingSection5Props> = ({ title, description }) => {
   return (
     <Container sx={hiwBoxWrapper}>
-      <InfoHeader header=" How it works" center />
+      <InfoHeader header="How It Works" center />
       <Box
         sx={{
           ...hiwBox,

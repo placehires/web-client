@@ -40,7 +40,7 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
     <StyledEngineProvider injectFirst>
       <ThemeProvider theme={blogTheme}>
         <div className={classes.intro}>
-          <Typography variant="h2" align="center" className={classes.title}>
+          <Typography variant="h2" align="center" className={classes.title} color="primary">
             {title}
           </Typography>
           <Typography color="textSecondary" className={classes.summary}>

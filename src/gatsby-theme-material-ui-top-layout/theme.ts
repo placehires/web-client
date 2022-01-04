@@ -1,6 +1,8 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
+export const borderRadius = "7px";
+
 const flexFullHeight = {
   display: "flex",
   flexDirection: "column",
@@ -130,7 +132,7 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           fontWeight: 500,
-          borderRadius: "7px",
+          borderRadius,
           textTransform: "none"
         },
         sizeSmall: {
@@ -147,7 +149,7 @@ let theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: "7px"
+          borderRadius
         }
       }
     }

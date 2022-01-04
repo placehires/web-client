@@ -52,6 +52,10 @@ export const PUBLIC_LINKS = [
     name: "Blog",
     to: "/blog"
   }
+  // {
+  //   name: "Contact Us",
+  //   to: "/contact-us"
+  // }
   // { name: "Social", to: "/social" }
 ];
 

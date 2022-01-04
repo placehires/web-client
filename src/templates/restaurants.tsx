@@ -5,7 +5,6 @@ import React from "react";
 import InfoWithVideo from "../components/public/InfoWithVideo";
 import IntroSection from "../components/public/IntroSection";
 import SignUpFormLink from "../components/public/SignUpFormLink";
-import { useVideoAnalytics } from "../hooks/analyticsHooks";
 import PublicLayout from "../layout/PublicLayout";
 
 const ForRestaurants: React.FC<any> = ({ data }) => {
@@ -16,19 +15,17 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
     headerImage: headerImageRes
   } = data;
   const headerImage = getImage(headerImageRes);
-  const videoEventProps1 = useVideoAnalytics(videoTitle);
 
   return (
     <PublicLayout seoTitle={seoTitle}>
       <IntroSection image={headerImage} title="Restaurants" />
-
       <Container>
         <InfoWithVideo
           header={header}
           content={contentText}
-          videos={[{ label: videoTitle, src: video, eventProps: videoEventProps1 }]}
+          video={{ src: video, title: videoTitle }}
         />
-        <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} minHeight={375} />
+        <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} />
       </Container>
       {/*<ContactUsSection userType="recruiter" minHeight={325} />*/}
     </PublicLayout>
