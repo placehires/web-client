@@ -64,9 +64,9 @@ jobs:
             git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
             git push --set-upstream origin ${CIRCLE_BRANCH}
             fi
-#      - run:
-#          name: Running local tests
-#          command: npm test
+      #      - run:
+      #          name: Running local tests
+      #          command: npm test
       - store_test_results:
           path: test-results
       - store_artifacts:
