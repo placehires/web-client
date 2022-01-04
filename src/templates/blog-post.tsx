@@ -1,5 +1,5 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Typography } from "@mui/material";
+import { Container, Typography } from "@mui/material";
 import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
 import { graphql } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
@@ -18,9 +18,9 @@ type BlogPostTemplateProps = {
   title: string;
   date: string;
   preview?: boolean;
-  // used when not in preview
+  // Used when not in preview
   featuredImage?: IGatsbyImageData;
-  // used when in preview
+  // Used when in preview
   imgSrc?: string;
 };
 
@@ -87,15 +87,17 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
   } = data;
   return (
     <PublicLayout seoTitle={title} stickyHeader bodyPadding>
-      <PageProgress />
-      <BlogPostTemplate
-        content={body}
-        author={author}
-        title={title}
-        date={date}
-        summary={summary}
-        featuredImage={featuredImage.childImageSharp.gatsbyImageData}
-      />
+      <Container>
+        <PageProgress />
+        <BlogPostTemplate
+          content={body}
+          author={author}
+          title={title}
+          date={date}
+          summary={summary}
+          featuredImage={featuredImage.childImageSharp.gatsbyImageData}
+        />
+      </Container>
     </PublicLayout>
   );
 };

@@ -54,50 +54,53 @@ const Blog = () => {
   return (
     <PublicLayout seoTitle="Blog">
       <IntroSection image={headerImage.childImageSharp.gatsbyImageData} title="Blog" imageOverlay />
-      <Container sx={{ ...noBackgroundWrapper() }}>
-        <Grid container spacing={3} sx={{ mb: 3 }}>
-          {featured.map(({ slug, frontmatter, body }: any) => (
-            <Grid item xs={12} md={6} key={slug}>
-              <BlogPostCard
-                image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
-                title={frontmatter.title}
-                author={frontmatter.author}
-                date={frontmatter.date}
-                summary={frontmatter.summary}
-                slug={slug}
-                content={body}
-                featured
-              />
-            </Grid>
-          ))}
-        </Grid>
-        <Grid container spacing={3}>
-          {rest.slice(0, showAll ? rest.length : 6).map(({ slug, frontmatter, body }: any) => (
-            <Grid item xs={12} sm={6} md={4} key={slug}>
-              <BlogPostCard
-                image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
-                title={frontmatter.title}
-                author={frontmatter.author}
-                date={frontmatter.date}
-                summary={frontmatter.summary}
-                slug={slug}
-                content={body}
-              />
-            </Grid>
-          ))}
-        </Grid>
-        {rest.length > 6 && (
-          <Box display="flex" justifyContent="center" mt={6}>
-            <Button
-              variant="outlined"
-              color="primary"
-              sx={{ mx: "auto" }}
-              onClick={() => setShowAll(!showAll)}
-            >
-              {showAll ? "Less" : "More"} articles <ArrowRightAlt fontSize="small" sx={{ ml: 1 }} />
-            </Button>
-          </Box>
-        )}
+      <Container>
+        <Box sx={noBackgroundWrapper()}>
+          <Grid container spacing={3} mb={3}>
+            {featured.map(({ slug, frontmatter, body }: any) => (
+              <Grid item xs={12} md={6} key={slug}>
+                <BlogPostCard
+                  image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
+                  title={frontmatter.title}
+                  author={frontmatter.author}
+                  date={frontmatter.date}
+                  summary={frontmatter.summary}
+                  slug={slug}
+                  content={body}
+                  featured
+                />
+              </Grid>
+            ))}
+          </Grid>
+          <Grid container spacing={3}>
+            {rest.slice(0, showAll ? rest.length : 6).map(({ slug, frontmatter, body }: any) => (
+              <Grid item xs={12} sm={6} md={4} key={slug}>
+                <BlogPostCard
+                  image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
+                  title={frontmatter.title}
+                  author={frontmatter.author}
+                  date={frontmatter.date}
+                  summary={frontmatter.summary}
+                  slug={slug}
+                  content={body}
+                />
+              </Grid>
+            ))}
+          </Grid>
+          {rest.length > 6 && (
+            <Box display="flex" justifyContent="center" mt={6}>
+              <Button
+                variant="outlined"
+                color="primary"
+                sx={{ mx: "auto" }}
+                onClick={() => setShowAll(!showAll)}
+              >
+                {showAll ? "Less" : "More"} articles{" "}
+                <ArrowRightAlt fontSize="small" sx={{ ml: 1 }} />
+              </Button>
+            </Box>
+          )}
+        </Box>
       </Container>
     </PublicLayout>
   );
