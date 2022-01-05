@@ -17,19 +17,21 @@ const query = graphql`
     }
 
     allMdx(
-      filter: { frontmatter: { templateKey: { eq: "blog-post" }, featuredPost: { eq: true } } }
+      filter: { frontmatter: { templateKey: { eq: "blog-post" } } }
       sort: { order: DESC, fields: [frontmatter___date] }
     ) {
       nodes {
         slug
         body
-        frontmatter {
-          author
-          date
-          summary
-          title
-          featuredImage {
-            ...fluidImage
+        fields {
+          frontmatter {
+            author
+            date
+            summary
+            title
+            featuredImage {
+              ...fluidImage
+            }
           }
         }
       }
@@ -45,7 +47,7 @@ const Blog = () => {
   } = useStaticQuery(query);
 
   const [featured, rest] = useMemo(() => {
-    const allFeatured = nodes.filter((node: any) => node.frontmatter.featuredPost);
+    const allFeatured = nodes.filter((node: any) => node.fields.frontmatter.featuredPost);
     const featured = uniq(allFeatured.slice(0, 2).concat(nodes.slice(0, 2))).slice(0, 2);
     const rest = difference(nodes, featured);
     return [featured, rest];
@@ -57,7 +59,7 @@ const Blog = () => {
       <Container>
         <Box sx={noBackgroundWrapper()}>
           <Grid container spacing={3} mb={3}>
-            {featured.map(({ slug, frontmatter, body }: any) => (
+            {featured.map(({ slug, fields: { frontmatter }, body }: any) => (
               <Grid item xs={12} md={6} key={slug}>
                 <BlogPostCard
                   image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
@@ -73,7 +75,7 @@ const Blog = () => {
             ))}
           </Grid>
           <Grid container spacing={3}>
-            {rest.slice(0, showAll ? rest.length : 6).map(({ slug, frontmatter, body }: any) => (
+            {rest.slice(0, showAll ? rest.length : 6).map(({ slug, fields: {frontmatter}, body }: any) => (
               <Grid item xs={12} sm={6} md={4} key={slug}>
                 <BlogPostCard
                   image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}

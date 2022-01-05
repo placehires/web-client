@@ -10,16 +10,18 @@ import PublicLayout from "../layout/PublicLayout";
 const ForApplicants: React.FC<any> = ({ data }) => {
   const {
     mdx: {
-      frontmatter: {
-        seoTitle,
-        header,
-        contentText,
-        video1Title,
-        // video2Title,
-        video1,
-        // video2,
-        actionSubtitle,
-        actionTitle
+      fields: {
+        frontmatter: {
+          seoTitle,
+          header,
+          contentText,
+          video1Title,
+          // video2Title,
+          video1,
+          // video2,
+          actionSubtitle,
+          actionTitle
+        }
       }
     },
     headerImage: headerImageRes
@@ -44,16 +46,18 @@ const ForApplicants: React.FC<any> = ({ data }) => {
 export const applicantsPageQuery = graphql`
   query ApplicantsPage($id: String!) {
     mdx(id: { eq: $id }) {
-      frontmatter {
-        seoTitle
-        header
-        contentText
-        video1Title
-        video2Title
-        video1
-        video2
-        actionSubtitle
-        actionTitle
+      fields {
+        frontmatter {
+          seoTitle
+          header
+          contentText
+          video1Title
+          video2Title
+          video1
+          video2
+          actionSubtitle
+          actionTitle
+        }
       }
     }
 

@@ -10,7 +10,17 @@ import PublicLayout from "../layout/PublicLayout";
 const ForRestaurants: React.FC<any> = ({ data }) => {
   const {
     mdx: {
-      frontmatter: { seoTitle, header, contentText, videoTitle, video, actionSubtitle, actionTitle }
+      fields: {
+        frontmatter: {
+          seoTitle,
+          header,
+          contentText,
+          videoTitle,
+          video,
+          actionSubtitle,
+          actionTitle
+        }
+      }
     },
     headerImage: headerImageRes
   } = data;
@@ -35,14 +45,16 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
 export const restaurantsPageQuery = graphql`
   query RestaurantsPage($id: String!) {
     mdx(id: { eq: $id }) {
-      frontmatter {
-        seoTitle
-        header
-        contentText
-        video1Title
-        video1
-        actionSubtitle
-        actionTitle
+      fields {
+        frontmatter {
+          seoTitle
+          header
+          contentText
+          video1Title
+          video1
+          actionSubtitle
+          actionTitle
+        }
       }
     }
 
