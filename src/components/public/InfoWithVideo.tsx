@@ -32,6 +32,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
       <Box
         sx={{
           position: "relative",
+          width: "100%",
           video: {
             borderRadius,
             display: "block"
