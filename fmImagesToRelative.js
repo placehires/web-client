@@ -1,8 +1,8 @@
+// https://github.com/danielmahon/gatsby-remark-relative-images/blob/1d13946cb5fa54a9cfce7767cda23286d2ea8828/src/index.ts
 const path = require("path");
 const { defaults, isString, find } = require("lodash");
 const traverse = require("traverse");
 
-// https://github.com/danielmahon/gatsby-remark-relative-images/blob/1d13946cb5fa54a9cfce7767cda23286d2ea8828/src/index.ts
 const defaultFrontmatterOptions = {
   staticFolderName: "static",
   include: [],

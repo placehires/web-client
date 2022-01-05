@@ -8,6 +8,7 @@ import { Link } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { multiLineTrim } from "../../constants/styles";
+import BackgroundImage from "../BackgroundImage";
 
 type BlogPostCardProps = {
   image: IGatsbyImageData;
@@ -37,64 +38,62 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
       <Card
         className={classes.card}
         sx={{
-          padding: {
-            md: 4,
-            xs: 2
-          },
           minHeight: {
             md: featured ? 500 : "unset",
             sm: featured ? 300 : "unset"
           }
         }}
       >
-        <GatsbyImage className={classes.media} image={image} alt="" />
-        <div>
-          <Chip
-            label={featured ? "FEATURED" : ""}
-            sx={{
-              bgcolor: featured ? "white" : "transparent",
-              color: "success.main",
-              fontWeight: 600,
-              fontSize: "12px",
-              mb: "180px"
-            }}
-          />
-        </div>
-        <div>
-          <Typography
-            component="h2"
-            sx={{
-              color: "white",
-              mb: 3.5,
-              fontWeight: 500,
-              ...multiLineTrim(2),
-              fontSize: {
-                md: featured ? 28 : 20,
-                xs: featured ? 24 : 18
-              }
-            }}
-          >
-            {title}
-          </Typography>
-          <Box display="flex" justifyContent="space-between" alignItems="center" mt={2}>
-            <Box display="flex" color="white">
-              <Avatar sx={{ height: 40, width: 40, mr: 2 }} />
-              <Box display="flex" flexDirection="column" justifyContent="center">
-                <Typography color="white" fontWeight={500} lineHeight={1}>
-                  {author}
-                </Typography>
-                {/* Verified writer */}
-                {/*<Box display="flex" alignItems="center" color="white" mt="0.5rem">*/}
-                {/*  <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />*/}
-                {/*  <Typography variant="caption" color="inherit">*/}
-                {/*    <i>Verified writer</i>*/}
-                {/*  </Typography>*/}
-                {/*</Box>*/}
+        <BackgroundImage alt={`blog-${title}`} image={image} contentClassName={classes.cardContent} fullHeight>
+
+          <div>
+            <Chip
+              label={featured ? "FEATURED" : ""}
+              sx={{
+                bgcolor: featured ? "white" : "transparent",
+                color: "success.main",
+                fontWeight: 600,
+                fontSize: "12px",
+                mb: "180px"
+              }}
+            />
+          </div>
+          <div>
+            <Typography
+              component="h2"
+              sx={{
+                color: "white",
+                mb: featured? 3 : 2,
+                fontWeight: 500,
+                ...multiLineTrim(2),
+                fontSize: {
+                  md: featured ? 28 : 20,
+                  xs: featured ? 24 : 18
+                }
+              }}
+            >
+              {title}
+            </Typography>
+            <Box display="flex" justifyContent="space-between" alignItems="center">
+              <Box display="flex" color="white">
+                <Avatar sx={{ height: 40, width: 40, mr: 2 }} />
+                <Box display="flex" flexDirection="column" justifyContent="center">
+                  <Typography color="white" fontWeight={500} lineHeight={1}>
+                    {author}
+                  </Typography>
+                  {/* Verified writer */}
+                  {/*<Box display="flex" alignItems="center" color="white" mt="0.5rem">*/}
+                  {/*  <CheckCircle fontSize="small" color="success" sx={{ mr: "0.5rem" }} />*/}
+                  {/*  <Typography variant="caption" color="inherit">*/}
+                  {/*    <i>Verified writer</i>*/}
+                  {/*  </Typography>*/}
+                  {/*</Box>*/}
+                </Box>
               </Box>
+              <Typography className={classes.date}>{format(new Date(date), dateFormat)}</Typography>
             </Box>
-            <Typography className={classes.date}>{format(new Date(date), dateFormat)}</Typography>
-          </Box>
-        </div>
+          </div>
+        </BackgroundImage>
       </Card>
     </Link>
   );
@@ -107,26 +106,23 @@ const useStyles = makeStyles()((theme) => ({
     height: "100%"
   },
   card: {
+    height: "100%",
+    borderRadius: "8px",
+  },
+  cardContent: {
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    position: "relative",
-    height: "100%",
-    borderRadius: "8px",
     background:
       "linear-gradient(180deg, rgba(24, 59, 86, 0.0001) 0%, rgba(22, 49, 70, 0.453847) 72.92%, #152532 100%)",
     color: "primary.contrastText",
     "&:hover": {
       boxShadow: theme.shadows[8]
+    },
+    padding: theme.spacing(2),
+    [theme.breakpoints.up("md")]: {
+      padding: theme.spacing(4)
     }
-  },
-  media: {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: -1
   },
   author: {
     display: "flex",
