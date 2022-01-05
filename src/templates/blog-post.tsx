@@ -1,8 +1,8 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Container, Typography } from "@mui/material";
-import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
+import { Container,Typography } from "@mui/material";
+import { StyledEngineProvider,ThemeProvider } from "@mui/material/styles";
 import { graphql } from "gatsby";
-import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
+import { GatsbyImage,IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import readingTime from "reading-time/lib/reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
@@ -82,7 +82,9 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
   const {
     mdx: {
       body,
-      frontmatter: { author, title, date, summary, featuredImage }
+      fields: {
+        frontmatter: { author, title, date, summary, featuredImage }
+      }
     }
   } = data;
   return (
@@ -109,13 +111,15 @@ export const pageQuery = graphql`
     mdx(id: { eq: $id }) {
       body
       slug
-      frontmatter {
-        title
-        author
-        date
-        summary
-        featuredImage {
-          ...fluidImage
+      fields {
+        frontmatter {
+          title
+          author
+          date
+          summary
+          featuredImage {
+            ...fluidImage
+          }
         }
       }
     }

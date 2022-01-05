@@ -1,8 +1,8 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Container, Grid, Typography } from "@mui/material";
+import { Container,Grid,Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { graphql } from "gatsby";
-import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import { GatsbyImage,getImage } from "gatsby-plugin-image";
 import React from "react";
 import InfoHeader from "../components/public/InfoHeader";
 import InfoSection from "../components/public/InfoSection";
@@ -38,7 +38,9 @@ const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }
 const OurStory: React.FC<any> = ({ data }) => {
   const {
     mdx: {
-      frontmatter: { infoSections }
+      fields: {
+        frontmatter: { infoSections }
+      }
     },
     headerImage: headerImageRes,
     hoang,
@@ -89,10 +91,12 @@ const OurStory: React.FC<any> = ({ data }) => {
 export const ourStoryPageQuery = graphql`
   query OurStoryPage($id: String!) {
     mdx(id: { eq: $id }) {
-      frontmatter {
-        infoSections {
-          header
-          content
+      fields {
+        frontmatter {
+          infoSections {
+            header
+            content
+          }
         }
       }
     }

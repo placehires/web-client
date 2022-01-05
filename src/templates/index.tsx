@@ -16,28 +16,30 @@ import PublicLayout from "../layout/PublicLayout";
 const HomePage: React.FC<any> = ({ data }) => {
   const {
     mdx: {
-      frontmatter: {
-        seoTitle,
-        mastheadTitle,
-        mastheadContent,
-        experienceContent,
-        benefit1Icon,
-        benefit2Icon,
-        benefit3Icon,
-        benefit1Title,
-        benefit1Content,
-        benefit2Title,
-        benefit2Content,
-        benefit3Title,
-        benefit3Content,
-        step1Title,
-        step2Title,
-        step3Title,
-        step1Content,
-        step2Content,
-        step3Content,
-        forRestaurantsTitle,
-        forApplicantsTitle
+      fields: {
+        frontmatter: {
+          seoTitle,
+          mastheadTitle,
+          mastheadContent,
+          experienceContent,
+          benefit1Icon,
+          benefit2Icon,
+          benefit3Icon,
+          benefit1Title,
+          benefit1Content,
+          benefit2Title,
+          benefit2Content,
+          benefit3Title,
+          benefit3Content,
+          step1Title,
+          step2Title,
+          step3Title,
+          step1Content,
+          step2Content,
+          step3Content,
+          forRestaurantsTitle,
+          forApplicantsTitle
+        }
       }
     },
     image1,
@@ -108,28 +110,30 @@ const HomePage: React.FC<any> = ({ data }) => {
 export const homePageQuery = graphql`
   query HomePage($id: String!) {
     mdx(id: { eq: $id }) {
-      frontmatter {
-        seoTitle
-        mastheadTitle
-        mastheadContent
-        experienceContent
-        benefit1Icon
-        benefit1Title
-        benefit1Content
-        benefit2Icon
-        benefit2Title
-        benefit2Content
-        benefit3Icon
-        benefit3Title
-        benefit3Content
-        step1Title
-        step2Title
-        step3Title
-        step1Content
-        step2Content
-        step3Content
-        forRestaurantsTitle
-        forApplicantsTitle
+      fields {
+        frontmatter {
+          seoTitle
+          mastheadTitle
+          mastheadContent
+          experienceContent
+          benefit1Icon
+          benefit1Title
+          benefit1Content
+          benefit2Icon
+          benefit2Title
+          benefit2Content
+          benefit3Icon
+          benefit3Title
+          benefit3Content
+          step1Title
+          step2Title
+          step3Title
+          step1Content
+          step2Content
+          step3Content
+          forRestaurantsTitle
+          forApplicantsTitle
+        }
       }
     }
 
