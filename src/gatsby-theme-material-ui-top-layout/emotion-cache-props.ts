@@ -1,6 +1,6 @@
 const emotionCacheProps = {
-  "key": "mui",
-  "prepend": true,
-}
+  key: "mui",
+  prepend: true
+};
 
 export default emotionCacheProps;

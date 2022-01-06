@@ -1,16 +1,16 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
+import { Box, SxProps } from "@mui/material";
+import { Theme } from "@mui/material/styles";
 import classNames from "classnames";
 import { GatsbyImage, GatsbyImageProps } from "gatsby-plugin-image";
 import React from "react";
-import { Box, SxProps } from "@mui/material";
-import { Theme } from "@mui/material/styles";
 
 type BackgroundImageProps = GatsbyImageProps & {
   className?: string;
   fullHeight?: boolean;
   contentClassName?: string;
   children?: React.ReactNode;
-  sx?: SxProps<Theme>
+  sx?: SxProps<Theme>;
 };
 
 const BackgroundImage: React.FC<BackgroundImageProps> = ({
@@ -35,7 +35,13 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
       <div className={classes.imgWrapper}>
         <GatsbyImage className={classes.img} {...gatsbyImageProps} />
       </div>
-      <div className={classNames(classes.content, contentClassName, { [classes.fullHeight]: fullHeight },)}>{children}</div>
+      <div
+        className={classNames(classes.content, contentClassName, {
+          [classes.fullHeight]: fullHeight
+        })}
+      >
+        {children}
+      </div>
     </Box>
   );
 };

@@ -1,10 +1,10 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { IconButton, Typography } from "@mui/material";
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";
 import { Skill } from "../../generated/graphqlTypes";
-import { IconButton, Typography } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
 
 export default {
   title: "Components/Animations/ReorderableList",

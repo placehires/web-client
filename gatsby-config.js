@@ -21,7 +21,7 @@ module.exports = {
       resolve: `gatsby-theme-material-ui`,
       options: {
         muiPluginConfig: {
-          pathToEmotionCacheProps: `src/gatsby-theme-material-ui-top-layout/emotion-cache-props`,
+          pathToEmotionCacheProps: `src/gatsby-theme-material-ui-top-layout/emotion-cache-props`
         },
         webFontsConfig: {
           fonts: {

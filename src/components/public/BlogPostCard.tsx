@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import { Box } from "@mui/system";
 import { format, isSameYear } from "date-fns";
 import { Link } from "gatsby";
-import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import { multiLineTrim } from "../../constants/styles";
 import BackgroundImage from "../BackgroundImage";
@@ -44,8 +44,12 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
           }
         }}
       >
-        <BackgroundImage alt={`blog-${title}`} image={image} contentClassName={classes.cardContent} fullHeight>
-
+        <BackgroundImage
+          alt={`blog-${title}`}
+          image={image}
+          contentClassName={classes.cardContent}
+          fullHeight
+        >
           <div>
             <Chip
               label={featured ? "FEATURED" : ""}
@@ -63,7 +67,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
               component="h2"
               sx={{
                 color: "white",
-                mb: featured? 3 : 2,
+                mb: featured ? 3 : 2,
                 fontWeight: 500,
                 ...multiLineTrim(2),
                 fontSize: {
@@ -107,7 +111,7 @@ const useStyles = makeStyles()((theme) => ({
   },
   card: {
     height: "100%",
-    borderRadius: "8px",
+    borderRadius: "8px"
   },
   cardContent: {
     display: "flex",
