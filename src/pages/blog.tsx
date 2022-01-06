@@ -75,19 +75,21 @@ const Blog = () => {
             ))}
           </Grid>
           <Grid container spacing={3}>
-            {rest.slice(0, showAll ? rest.length : 6).map(({ slug, fields: {frontmatter}, body }: any) => (
-              <Grid item xs={12} sm={6} md={4} key={slug}>
-                <BlogPostCard
-                  image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
-                  title={frontmatter.title}
-                  author={frontmatter.author}
-                  date={frontmatter.date}
-                  summary={frontmatter.summary}
-                  slug={slug}
-                  content={body}
-                />
-              </Grid>
-            ))}
+            {rest
+              .slice(0, showAll ? rest.length : 6)
+              .map(({ slug, fields: { frontmatter }, body }: any) => (
+                <Grid item xs={12} sm={6} md={4} key={slug}>
+                  <BlogPostCard
+                    image={frontmatter.featuredImage?.childImageSharp?.gatsbyImageData}
+                    title={frontmatter.title}
+                    author={frontmatter.author}
+                    date={frontmatter.date}
+                    summary={frontmatter.summary}
+                    slug={slug}
+                    content={body}
+                  />
+                </Grid>
+              ))}
           </Grid>
           {rest.length > 6 && (
             <Box display="flex" justifyContent="center" mt={6}>

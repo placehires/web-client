@@ -1,8 +1,8 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Container,Grid,Typography } from "@mui/material";
+import { Container, Grid, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { graphql } from "gatsby";
-import { GatsbyImage,getImage } from "gatsby-plugin-image";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import React from "react";
 import InfoHeader from "../components/public/InfoHeader";
 import InfoSection from "../components/public/InfoSection";
