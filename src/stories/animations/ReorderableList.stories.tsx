@@ -3,6 +3,8 @@ import { Meta, Story } from "@storybook/react";
 import React from "react";
 import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";
 import { Skill } from "../../generated/graphqlTypes";
+import { IconButton, Typography } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 export default {
   title: "Components/Animations/ReorderableList",
@@ -19,27 +21,27 @@ const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (arg
   const { classes } = useStyles();
 
   // TODO: fix after upgrade
-  return <>Upgrading</>;
-  // return (
-  //   <ReorderableList
-  //     items={args.skills.map((skill) => ({
-  //       id: skill._id,
-  //       node: (
-  //         <>
-  //           <Typography variant="h6" className={classes.title}>
-  //             {skill.name}
-  //           </Typography>
-  //           <IconButton onClick={() => console.log("YA")} size="large">
-  //             <DeleteIcon />
-  //           </IconButton>
-  //         </>
-  //       )
-  //     }))}
-  //     itemClassName={classes.skill}
-  //     className={classes.skills}
-  //     {...args}
-  //   />
-  // );
+  // return <>Upgrading</>;
+  return (
+    <ReorderableList
+      items={args.skills.map((skill) => ({
+        id: skill._id,
+        node: (
+          <>
+            <Typography variant="h6" className={classes.title}>
+              {skill.name}
+            </Typography>
+            <IconButton onClick={() => console.log("YA")} size="large">
+              <DeleteIcon />
+            </IconButton>
+          </>
+        )
+      }))}
+      itemClassName={classes.skill}
+      className={classes.skills}
+      {...args}
+    />
+  );
 };
 
 export const List = Template.bind({});
