@@ -17,26 +17,23 @@ const skills = [
   { _id: "60b555c2c24b2d0ccdce55cb", name: "Manual Dexterity" }
 ];
 
-const Template: Story<ReorderableListProps<string> & { skills: Skill[] }> = (args) => {
+const Template: Story<ReorderableListProps<Skill> & { skills: Skill[] }> = (args) => {
   const { classes } = useStyles();
 
-  // TODO: fix after upgrade
-  // return <>Upgrading</>;
   return (
     <ReorderableList
-      items={args.skills.map((skill) => ({
-        id: skill._id,
-        node: (
-          <>
-            <Typography variant="h6" className={classes.title}>
-              {skill.name}
-            </Typography>
-            <IconButton onClick={() => console.log("YA")} size="large">
-              <DeleteIcon />
-            </IconButton>
-          </>
-        )
-      }))}
+      items={args.skills}
+      getId={(item) => item._id}
+      renderItem={(skill) => (
+        <>
+          <Typography variant="h6" className={classes.title}>
+            {skill.name}
+          </Typography>
+          <IconButton onClick={() => console.log("YA")} size="large">
+            <DeleteIcon />
+          </IconButton>
+        </>
+      )}
       itemClassName={classes.skill}
       className={classes.skills}
       {...args}

@@ -9,7 +9,6 @@ import { getTssDefaultEmotionCache } from "tss-react";
 import emotionCacheProps from "./src/gatsby-theme-material-ui-top-layout/emotion-cache-props";
 
 const serverToHeadComponents = (server, html) => {
-  console.log()
   return server
     .extractCriticalToChunks(html)
     .styles.map((style) => (

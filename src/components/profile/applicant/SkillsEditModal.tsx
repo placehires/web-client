@@ -65,22 +65,22 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
     >
       <ReorderableList
         constraintRef={modalRef}
-        items={skills.map((skill) => ({
-          id: skill._id,
-          node: (
-            <>
-              <Typography variant="h6" className={classes.title}>
-                {skill.name}
-              </Typography>
-              <IconButton onClick={() => handleDelete(skill._id)} size="large">
-                <DeleteIcon />
-              </IconButton>
-            </>
-          )
-        }))}
+        className={classes.skills}
+        items={skills}
+        getId={(skill) => skill._id}
+        renderItem={(skill) => (
+          <>
+            <Typography variant="h6" className={classes.title}>
+              {skill.name}
+            </Typography>
+            <IconButton onClick={() => handleDelete(skill._id)} size="large">
+              <DeleteIcon />
+            </IconButton>
+          </>
+        )}
         itemClassName={classes.skill}
         onOrderChange={(reorderedObjs) => {
-          reorderedSkillsRef.current = reorderedObjs.map((item) => item.id);
+          reorderedSkillsRef.current = reorderedObjs.map((item) => item._id);
         }}
       />
     </ItemOperationsDialog>
@@ -91,15 +91,18 @@ const useStyles = makeStyles()((theme) => ({
   title: {
     flex: 1
   },
+  skills: {
+    overflowY: "initial"
+  },
   skill: {
     backgroundColor: "#fff",
     position: "relative",
     display: "flex",
     alignItems: "center",
-    padding: theme.spacing(1, 3)
-    // ":not(:first-child)": {
-    //   borderTop: "1px solid rgba(0, 0, 0, 0.12)"
-    // }
+    padding: theme.spacing(1, 3),
+    ":not(:first-child)": {
+      borderTop: "1px solid rgba(0, 0, 0, 0.12)"
+    }
   }
 }));
 
