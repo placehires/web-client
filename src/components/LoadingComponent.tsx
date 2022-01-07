@@ -14,12 +14,13 @@ type LoadingComponentProps = {
 };
 
 const LoadingComponent: React.FC<LoadingComponentProps> = ({ css = "", color, fixed }) => {
-  if (!color) color = useTheme().palette.primary.main;
+  const theme = useTheme();
   const user = useUser();
   const { pathname } = useLocation();
   const showingEmailBar = user && !user.emailVerified && pathname.startsWith("/app");
   const fixedHeightOffset = showingEmailBar ? TOOLBAR_HEIGHT + EMAIL_BAR_HEIGHT : TOOLBAR_HEIGHT;
   const { classes } = useStyles({ fixed, fixedHeightOffset });
+  if (!color) color = theme.palette.primary.main;
 
   return (
     <div className={classes.loaderWrapper}>
