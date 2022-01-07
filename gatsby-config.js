@@ -130,37 +130,36 @@ module.exports = {
         extensions: [`.md`, `.mdx`]
       }
     },
-    `gatsby-plugin-lodash`
-    // TODO: fix netlify cms setup
-    // {
-    //   resolve: "gatsby-plugin-netlify-cms",
-    //   options: {
-    //     manualInit: true,
-    //     modulePath: `${__dirname}/src/cms/cms.ts`,
-    //     publicPath: "cms",
-    //     htmlFavicon: "src/assets/logoCircle.png",
-    //     customizeWebpackConfig: (config, { stage, plugins }) => {
-    //       config.resolve = {
-    //         ...config.resolve,
-    //         alias: {
-    //           ...config.resolve.alias,
-    //           path: require.resolve("path-browserify")
-    //         },
-    //         fallback: {
-    //           ...config.resolve.fallback,
-    //           fs: false,
-    //           child_process: false,
-    //           module: false,
-    //           stream: false
-    //         }
-    //       };
-    //       if (stage === "build-javascript" || stage === "develop") {
-    //         config.plugins.push(plugins.provide({ process: "process/browser" }));
-    //       }
-    //       config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
-    //     }
-    //   }
-    // },
-    // `gatsby-plugin-netlify`
+    `gatsby-plugin-lodash`,
+    {
+      resolve: "gatsby-plugin-netlify-cms",
+      options: {
+        manualInit: true,
+        modulePath: `${__dirname}/src/cms/cms.ts`,
+        publicPath: "cms",
+        htmlFavicon: "src/assets/logoCircle.png",
+        customizeWebpackConfig: (config, { stage, plugins }) => {
+          config.resolve = {
+            ...config.resolve,
+            alias: {
+              ...config.resolve.alias,
+              path: require.resolve("path-browserify")
+            },
+            fallback: {
+              ...config.resolve.fallback,
+              fs: false,
+              child_process: false,
+              module: false,
+              stream: false
+            }
+          };
+          if (stage === "build-javascript" || stage === "develop") {
+            config.plugins.push(plugins.provide({ process: "process/browser" }));
+          }
+          config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
+        }
+      }
+    },
+    `gatsby-plugin-netlify`
   ]
 };
