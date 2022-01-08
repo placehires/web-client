@@ -23,6 +23,7 @@ jobs:
   lint_build_test_deploy:
     docker:
       - image: circleci/node:16.13.1
+    resource_class: medium+
     steps:
       - checkout
       - run:
