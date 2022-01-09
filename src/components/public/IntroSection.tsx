@@ -36,7 +36,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
           height: "100%",
           top: 0,
           zIndex: -1,
-          ".img": {
+          ".hero": {
             width: "100%",
             height: "100%"
           },
@@ -57,7 +57,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
         }}
       >
         {image && (
-          <GatsbyImage className="img" image={image} alt={title || "hero"} loading="eager" />
+          <GatsbyImage className="hero" image={image} alt={title || "hero"} loading="eager" />
         )}
       </Box>
       <Container

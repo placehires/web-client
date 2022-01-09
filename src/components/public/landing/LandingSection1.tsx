@@ -22,7 +22,7 @@ const LandingSection1: React.FC<LandingSection1Props> = ({
       image={image}
       title={title}
       imageSx={{
-        "picture img": {
+        "img": {
           objectPosition: {
             xs: "67% 0px",
             md: "unset"
