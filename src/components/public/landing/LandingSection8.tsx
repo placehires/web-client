@@ -1,7 +1,7 @@
 import { Button, Container, Tab, Tabs, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React, { useState } from "react";
-import IntroSection from "../public/IntroSection";
+import IntroSection from "../IntroSection";
 
 interface LandingSection8Props {
   data: Array<{

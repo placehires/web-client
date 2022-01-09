@@ -1,10 +1,11 @@
 import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Box, Typography } from "@mui/material";
 import React from "react";
-import IntroSection from "../public/IntroSection";
+import IntroSection from "../IntroSection";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 
 interface LandingSection1Props {
-  image: any;
+  image: IGatsbyImageData;
   title: string;
   description: string;
   signUpFormUrl: string;

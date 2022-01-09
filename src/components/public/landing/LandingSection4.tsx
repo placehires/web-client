@@ -1,6 +1,6 @@
 import { Box, Card, Grid, Typography, useTheme } from "@mui/material";
 import React from "react";
-import InfoHeader from "../public/InfoHeader";
+import InfoHeader from "../InfoHeader";
 
 interface LandingSection4Props {
   benefits: Array<{

@@ -36,7 +36,7 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
         }
       }}
     >
-      <StaticImage className="topAbstract" width={120} src="../../assets/abstract-1.png" alt="" />
+      <StaticImage className="topAbstract" width={120} src="../../assets/abstract1.png" alt="" />
       <div className="content">
         <Typography variant="subtitle1" gutterBottom>
           {subtitle}
@@ -58,7 +58,7 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
       <StaticImage
         className="bottomAbstract"
         width={120}
-        src="../../assets/abstract-1.png"
+        src="../../assets/abstract1.png"
         alt=""
       />
     </Box>
