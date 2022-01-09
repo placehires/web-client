@@ -99,7 +99,6 @@ let theme = createTheme({
         }
       }
     },
-    // Input
     MuiInputBase: {
       styleOverrides: {
         root: {
@@ -109,7 +108,6 @@ let theme = createTheme({
         }
       }
     },
-    // Container max-width lg
     MuiContainer: {
       styleOverrides: {
         maxWidthLg: {
@@ -152,7 +150,14 @@ let theme = createTheme({
           borderRadius
         }
       }
-    }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          overflowX: "hidden"
+        }
+      }
+    },
   }
 });
 
