@@ -1,7 +1,7 @@
 import { Avatar, Box, Container, Typography } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import { hiwAvatarNumber, hiwBox, hiwBoxWrapper } from "../../constants/styles/landing";
+import { hiwAvatarNumber, hiwBox, hiwBoxWrapper } from "../../../constants/styles/landing";
 
 interface LandingSection6Props {
   title: string;
@@ -48,7 +48,7 @@ const LandingSection6: React.FC<LandingSection6Props> = ({ title, description })
           <StaticImage
             className="img"
             imgClassName="innerImage"
-            src="../../assets/matching.png"
+            src="../../../assets/matching.png"
             alt=""
           />
         </Box>

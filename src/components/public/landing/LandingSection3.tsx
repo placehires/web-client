@@ -1,7 +1,11 @@
 import { Avatar, Box } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import HalfHalfInfoSection from "../public/HalfHalfInfoSection";
+import HalfHalfInfoSection from "../HalfHalfInfoSection";
+import avatar1 from "../../../assets/homeA1.png";
+import avatar2 from "../../../assets/homeA2.png";
+import avatar3 from "../../../assets/homeA3.png";
+import avatar4 from "../../../assets/homeA4.png";
 
 interface LandingSection3Props {
   experienceContent: string;
@@ -31,7 +35,7 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
           }
         }}
       >
-        <StaticImage className="topAbstract" width={120} src="../../assets/abstract-1.png" alt="" />
+        <StaticImage className="topAbstract" width={120} src="../../../assets/abstract1.png" alt="" />
         <Box
           sx={{
             display: "grid",
@@ -39,25 +43,14 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
             gridTemplateColumns: "64px 64px"
           }}
         >
-          {[1, 2, 3].map((item) => (
-            <Avatar sx={{ height: 64, width: 64 }} key={item} />
+          {[avatar1, avatar2, avatar3, avatar4].map((src, index) => (
+            <Avatar sx={{ height: 64, width: 64 }} src={src} key={index} />
           ))}
-          <Avatar
-            sx={{
-              height: 64,
-              width: 64,
-              fontSize: "14px",
-              bgcolor: "secondary.main",
-              cursor: "pointer"
-            }}
-          >
-            More
-          </Avatar>
         </Box>
         <StaticImage
           className="bottomAbstract"
           width={120}
-          src="../../assets/abstract-1.png"
+          src="../../../assets/abstract1.png"
           alt=""
         />
       </Box>
