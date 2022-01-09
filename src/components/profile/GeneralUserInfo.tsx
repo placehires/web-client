@@ -22,7 +22,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
     <Card
       sx={{
         position: "relative",
-        p: { sm: "1.5rem", xs: "1rem" },
+        p: { sm: 3, xs: 2 },
         zIndex: 1,
         ":after": {
           content: "''",
@@ -52,11 +52,5 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
     </Card>
   );
 };
-
-export const useStyles = makeStyles()(() => ({
-  summary: {
-    whiteSpace: "pre-line"
-  }
-}));
 
 export default GeneralUserInfo;
