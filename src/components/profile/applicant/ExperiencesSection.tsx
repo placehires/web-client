@@ -1,5 +1,5 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Avatar } from "@mui/material";
+import { Avatar, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
@@ -32,12 +32,11 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
   const sortedExperiences = useMemo(() => {
     return sortByStartEndDates(experiences);
   }, [experiences]);
-
   const [visibleExperiences, expandableExperiences] = splitArray(sortedExperiences, visibleExpNum);
 
   const experienceNodes = (exps: Experience[]) =>
     exps.map((experience, index) => (
-      <BoxLayout variant="outlined" key={index}>
+      <div key={index}>
         <SectionWithHoverEdit
           onIconClick={() => {
             setExperienceToUpdate(experience);
@@ -48,7 +47,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
           <div className={classes.item}>
             <Avatar
               className={classes.avatar}
-              variant="square"
+              variant="rounded"
               src={getCompanyAvatarURL(experience.companyAvatarURL)}
             />
             <div className={classes.itemDetails}>
@@ -61,21 +60,32 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
               </Typography>
               <Typography color="textSecondary" gutterBottom>
                 {format(new Date(experience.startDate), "MMM yyyy")} -{" "}
-                {experience.endDate
-                  ? format(new Date(experience.endDate), "MMM yyyy")
-                  : "Currently"}
+                {experience.endDate ? format(new Date(experience.endDate), "MMM yyyy") : "Present"}
               </Typography>
               <Typography className={classes.itemDescription}>{experience.description}</Typography>
             </div>
           </div>
         </SectionWithHoverEdit>
-      </BoxLayout>
+        {index != exps.length - 1 ? (
+          <Divider variant="fullWidth" className={classes.divider} />
+        ) : null}
+      </div>
     ));
 
   return (
     <>
       <BoxLayout
-        expandableArea={!!expandableExperiences.length && experienceNodes(expandableExperiences)}
+        expandableArea={
+          !!expandableExperiences.length && (
+            <>
+              <Divider
+                variant="fullWidth"
+                className={`${classes.divider} ${classes.showMoreDivider}`}
+              />
+              {experienceNodes(expandableExperiences)}
+            </>
+          )
+        }
       >
         <HeaderWithActions
           title="Experiences"
@@ -98,12 +108,10 @@ const avatarRightMargin = 2;
 
 export const useStyles = makeStyles()((theme) => ({
   avatar: {
-    ...PREVIEW_AVATAR_DIMENSIONS,
-    borderRadius: "7px"
+    ...PREVIEW_AVATAR_DIMENSIONS
   },
   item: {
     display: "flex"
-    // alignItems: "center"
   },
   itemDetails: {
     flex: 1,

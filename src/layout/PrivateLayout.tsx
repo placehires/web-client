@@ -2,6 +2,7 @@ import { makeStyles } from "@matchii-dev/react-component-library";
 import Container from "@mui/material/Container";
 import React from "react";
 import EmailVerificationBar from "../components/EmailVerificationBar";
+import { LAYOUT_PADDING } from "../constants/styles";
 import PrivateHeader from "./PrivateHeader";
 import SEO from "./SEO";
 
@@ -11,7 +12,6 @@ type PrivateLayoutProps = {
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
   disableHorizontalGuttersMobile?: boolean;
-  maxWidth?: "md" | "lg"; // default "md",
   className?: string; // Classname applied to "main"
 };
 
@@ -20,9 +20,10 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   disableGutters,
   disableGuttersMobile,
   disableHorizontalGuttersMobile,
-  fullHeight
+  fullHeight,
+  className
 }) => {
-  const { classes } = useStyles({
+  const { classes, cx } = useStyles({
     fullHeight,
     disableGutters,
     disableGuttersMobile,
@@ -34,7 +35,7 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
       <SEO withoutSiteTitle />
       <EmailVerificationBar />
       <PrivateHeader />
-      <Container component="main" className={`${classes.main}`} sx={{ mt: "1.5rem" }}>
+      <Container component="main" className={cx(classes.main, className)}>
         {children}
       </Container>
     </div>
@@ -52,7 +53,24 @@ const useStyles = makeStyles<Partial<PrivateLayoutProps>>()((theme, props) => ({
     flexDirection: "column",
     ...(props.fullHeight && {
       flex: 1
-    })
+    }),
+    ...(props.disableGutters
+      ? {
+          padding: 0
+        }
+      : {
+          paddingTop: theme.spacing(LAYOUT_PADDING),
+          paddingBottom: theme.spacing(LAYOUT_PADDING)
+        }),
+    [theme.breakpoints.down("sm")]: {
+      ...(props.disableGuttersMobile && {
+        padding: 0
+      }),
+      ...(props.disableHorizontalGuttersMobile && {
+        paddingLeft: 0,
+        paddingRight: 0
+      })
+    }
   }
 }));
 

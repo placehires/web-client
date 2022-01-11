@@ -41,7 +41,7 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
         <Typography variant="subtitle1" gutterBottom>
           {subtitle}
         </Typography>
-        <Typography variant="h3" component="h2" color="primary" mb="1.875rem" fontWeight={800}>
+        <Typography variant="h3" color="primary" mb={3.5}>
           {title}
         </Typography>
         <Button
@@ -55,12 +55,7 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
           Sign Up for Lounch
         </Button>
       </div>
-      <StaticImage
-        className="bottomAbstract"
-        width={120}
-        src="../../assets/abstract1.png"
-        alt=""
-      />
+      <StaticImage className="bottomAbstract" width={120} src="../../assets/abstract1.png" alt="" />
     </Box>
   );
 };

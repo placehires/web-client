@@ -75,15 +75,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
           <FormikTextField required fullWidth name="lastName" />
         </Grid>
         <Grid item xs={12}>
-          <FormikTextField
-            fullWidth
-            name="headline"
-            inputProps={{ maxLength: 100 }}
-            multiline
-            rows={2}
-          />
-        </Grid>
-        <Grid item xs={12}>
           <IndustryAutocomplete required />
         </Grid>
       </Grid>

@@ -1,8 +1,8 @@
 import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Box, Typography } from "@mui/material";
+import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import IntroSection from "../IntroSection";
-import { IGatsbyImageData } from "gatsby-plugin-image";
 
 interface LandingSection1Props {
   image: IGatsbyImageData;
@@ -22,7 +22,7 @@ const LandingSection1: React.FC<LandingSection1Props> = ({
       image={image}
       title={title}
       imageSx={{
-        "img": {
+        img: {
           objectPosition: {
             xs: "67% 0px",
             md: "unset"

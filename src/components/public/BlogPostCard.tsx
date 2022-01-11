@@ -82,7 +82,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({
               <Box display="flex" color="white">
                 <Avatar sx={{ height: 40, width: 40, mr: 2 }} />
                 <Box display="flex" flexDirection="column" justifyContent="center">
-                  <Typography color="white" fontWeight={500} lineHeight={1}>
+                  <Typography color="white" variant="h6" lineHeight={1}>
                     {author}
                   </Typography>
                   {/* Verified writer */}
@@ -132,12 +132,6 @@ const useStyles = makeStyles()((theme) => ({
     display: "flex",
     justifyContent: "flex-start",
     whiteSpace: "nowrap"
-  },
-  title: {
-    color: "white",
-    marginBottom: "1.75rem",
-    fontWeight: 600,
-    ...multiLineTrim(2)
   },
   summary: {
     ...multiLineTrim(3)

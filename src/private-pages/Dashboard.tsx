@@ -9,7 +9,7 @@ import PrivateLayout from "../layout/PrivateLayout";
 
 const Applications: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   return (
-    <PrivateLayout disableGuttersMobile maxWidth="md">
+    <PrivateLayout disableGuttersMobile>
       {user.role === APPLICANT_ROLE ? (
         <ApplicantDashboard />
       ) : user.role === RECRUITER_ROLE ? (

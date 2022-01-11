@@ -14,6 +14,7 @@ import MUIRichTextEditor from "mui-rte";
 import React from "react";
 import { employmentTypeToReadable, languageLevelTypeToReadable } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
+import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
 import {
   useConfirmInterestInJobMutation,
   useRemoveApplicationMutation,
@@ -235,7 +236,7 @@ const useStyles = makeStyles()((theme) => ({
   avatar: {
     height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
     width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    borderRadius: "7px"
+    borderRadius: CARD_BORDER_RADIUS
   },
   actionArea: {
     marginTop: theme.spacing(1),

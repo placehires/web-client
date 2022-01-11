@@ -3,6 +3,8 @@ import { Close, CloudUploadOutlined } from "@mui/icons-material";
 import { Box, Button, IconButton, Link, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
+import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
+import { useRemoveApplicantResumeMutation } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 import UploadFilesModal from "./UploadFilesModal";
 
@@ -14,17 +16,11 @@ interface GeneralUserInfoProps {
 const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser }) => {
   const { classes } = useStyles();
   const [openUploadFile, setOpenUploadFile] = useState(false);
+  const [removeResume, { loading: loadingRemoveResume }] = useRemoveApplicantResumeMutation();
 
   return (
     <BoxLayout>
-      <Typography
-        variant="h4"
-        color="primary"
-        fontWeight={600}
-        flexGrow={1}
-        lineHeight={1}
-        mb="1rem"
-      >
+      <Typography variant="h4" color="primary" flexGrow={1} lineHeight={1} mb="1rem">
         Supporting Documents
       </Typography>
       <Box
@@ -36,25 +32,15 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
             alignItems: "center",
             border: "2px dashed rgba(0, 0, 0, 0.1)",
             padding: "0.25rem 0.5rem",
-            borderRadius: "7px",
+            borderRadius: CARD_BORDER_RADIUS,
             bgcolor: "rgba(196, 196, 196, 0.5)",
-            minWidth: {
-              sm: 260,
-              xs: "100%"
-            },
-            mr: {
-              sm: "1rem",
-              xs: 0
-            },
-            mb: {
-              xs: "1rem",
-              sm: 0
-            }
+            mr: 2,
+            mb: 2
           }
         }}
       >
-        <div className="upload-box">
-          {resumeUrl && (
+        {resumeUrl && (
+          <div className="upload-box">
             <Link
               href={resumeUrl}
               target="_blank"
@@ -66,21 +52,25 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
               <PdfSvg className={classes.pdfIcon} />
               <Typography variant="h6">Resume.pdf</Typography>
             </Link>
-          )}
-          <IconButton size="small">
-            <Close fontSize="small" color="error" />
-          </IconButton>
-        </div>
+
+            {isCurrentUser && (
+              <IconButton
+                size="small"
+                onClick={() => removeResume()}
+                disabled={loadingRemoveResume}
+              >
+                <Close fontSize="small" color="error" />
+              </IconButton>
+            )}
+          </div>
+        )}
         {isCurrentUser && (
-          <Button
-            variant="contained"
-            color="primary"
-            disableElevation
-            onClick={() => setOpenUploadFile(true)}
-          >
-            <CloudUploadOutlined fontSize="small" sx={{ mr: "0.5rem" }} />
-            Upload
-          </Button>
+          <div>
+            <Button variant="contained" color="primary" onClick={() => setOpenUploadFile(true)}>
+              <CloudUploadOutlined fontSize="small" sx={{ mr: 1 }} />
+              Upload
+            </Button>
+          </div>
         )}
       </Box>
       <UploadFilesModal open={openUploadFile} setOpen={setOpenUploadFile} />
@@ -92,13 +82,14 @@ export const useStyles = makeStyles()((theme) => ({
   fileWrapper: {
     display: "flex",
     alignItems: "center",
-    width: "max-content"
+    width: "max-content",
+    marginRight: theme.spacing(2)
   },
   pdfIcon: {
     width: 20,
     height: 20,
     fill: theme.palette.error.main,
-    marginRight: "0.5rem"
+    marginRight: theme.spacing(1)
   }
 }));
 

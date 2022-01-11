@@ -1,7 +1,7 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
-export const borderRadius = "7px";
+export const CARD_BORDER_RADIUS = "7px";
 
 const flexFullHeight = {
   display: "flex",
@@ -13,7 +13,7 @@ const headerFontFamily = {
   fontFamily: "Raleway"
 };
 
-const h5FontWeight = 500;
+const h5FontWeight = 600;
 
 let theme = createTheme({
   palette: {
@@ -54,7 +54,7 @@ let theme = createTheme({
       // h4 responsiveness is manually handled below
       // if this value is changed, changed below too
       fontSize: "1.5rem",
-      fontWeight: 800
+      fontWeight: 700
     },
     h5: {
       ...headerFontFamily,
@@ -67,8 +67,7 @@ let theme = createTheme({
       fontWeight: 600
     },
     subtitle1: {
-      ...headerFontFamily,
-      fontWeight: 300
+      ...headerFontFamily
     },
     subtitle2: {
       ...headerFontFamily,
@@ -130,7 +129,7 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           fontWeight: 500,
-          borderRadius,
+          borderRadius: CARD_BORDER_RADIUS,
           textTransform: "none"
         },
         sizeSmall: {
@@ -147,7 +146,14 @@ let theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius
+          borderRadius: CARD_BORDER_RADIUS
+        }
+      }
+    },
+    MuiAvatar: {
+      styleOverrides: {
+        rounded: {
+          borderRadius: CARD_BORDER_RADIUS
         }
       }
     },
@@ -157,7 +163,7 @@ let theme = createTheme({
           overflowX: "hidden"
         }
       }
-    },
+    }
   }
 });
 
@@ -179,6 +185,21 @@ theme.typography.h4 = {
 export const blogTheme = createTheme(
   {
     typography: {
+      h5: {
+        ...headerFontFamily,
+        fontSize: "1.375rem",
+        fontWeight: h5FontWeight
+      },
+      h6: {
+        ...headerFontFamily,
+        [theme.breakpoints.up("sm")]: {
+          fontSize: "1.125rem"
+        },
+        [theme.breakpoints.up("md")]: {
+          fontSize: "1.25rem"
+        },
+        fontWeight: 600
+      },
       body1: {
         [theme.breakpoints.up("sm")]: {
           fontSize: "1.125rem",

@@ -7,21 +7,23 @@ type SectionWithHoverEditProps = {
   children: React.ReactNode;
   onIconClick: () => void;
   hideEdit?: boolean;
+  hoverIconClassName?: string;
 };
 
 const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
   children,
   onIconClick,
-  hideEdit
+  hideEdit,
+  hoverIconClassName
 }) => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
 
   return (
     <div className={classes.wrapper}>
       <div className={classes.content}>{children}</div>
 
       {!hideEdit && (
-        <div className={classes.hoverIcon}>
+        <div className={cx(classes.hoverIcon, hoverIconClassName)}>
           <IconButton onClick={onIconClick} size="small">
             <EditOutlined color="primary" fontSize="small" />
           </IconButton>
@@ -31,7 +33,7 @@ const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
   );
 };
 
-const useStyles = makeStyles<void, "hoverIcon">()((theme, _, classes) => ({
+const useStyles = makeStyles<void, "hoverIcon">()((theme, props, classes) => ({
   wrapper: {
     position: "relative",
     display: "flex",
@@ -46,8 +48,7 @@ const useStyles = makeStyles<void, "hoverIcon">()((theme, _, classes) => ({
   },
   hoverIcon: {
     position: "relative",
-    // top: -4,
-    right: -4,
+    right: theme.spacing(-1),
     opacity: 0
   }
 }));

@@ -8,7 +8,7 @@ type SiteTitleProps = {
   signedIn?: boolean;
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
   const { classes } = useStyles();
 
   return (
