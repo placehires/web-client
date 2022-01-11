@@ -20,7 +20,7 @@ const RecruiterJobs = () => {
     user.emailVerified && progressData && progressData.questionnaireResultProgress === 100;
 
   return (
-    <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
+    <PrivateLayout disableHorizontalGuttersMobile>
       <>
         <PageTitle
           title="Your Jobs"

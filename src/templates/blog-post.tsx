@@ -47,7 +47,7 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
             {summary}
           </Typography>
           <div className={classes.authorDate}>
-            <Typography color="primary" className={classes.author}>
+            <Typography color="primary" variant="h6" className={classes.author}>
               {author}
             </Typography>
             <Typography color="textSecondary">
@@ -144,8 +144,7 @@ const useStyles = makeStyles()((theme) => ({
     margin: theme.spacing(2, 0, 2.5)
   },
   author: {
-    marginRight: theme.spacing(1.5),
-    fontWeight: 400
+    marginRight: theme.spacing(1.5)
   },
   featuredImage: {
     maxWidth: 930,

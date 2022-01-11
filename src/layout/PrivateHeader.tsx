@@ -2,16 +2,18 @@ import { makeStyles } from "@matchii-dev/react-component-library";
 import {
   AccountBox,
   ExitToApp,
-  Menu as HomeIcon,
+  Home,
+  Note,
   Notifications,
-  NotificationsPaused
+  NotificationsPaused,
+  SvgIconComponent,
+  Work
 } from "@mui/icons-material";
 import {
   AppBar,
   Avatar,
   Badge,
   Container,
-  Drawer,
   IconButton,
   Link as MuiLink,
   ListItemIcon,
@@ -55,7 +57,6 @@ const computeBadgeCount = (data: NotificationsQuery) => {
 type MenuOptions = "profile" | "notifications";
 
 const PrivateHeader: React.FC = () => {
-  const [openDrawer, setOpenDrawer] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuOptions>("profile");
   const [anchorEl, setAnchorEl] = useState(null);
   const [openIssue, setOpenIssue] = useState(false);
@@ -151,38 +152,32 @@ const PrivateHeader: React.FC = () => {
 
   return (
     <AppBar position="static" color="primary">
-      <Toolbar disableGutters sx={{ color: "primary.contrastText" }}>
+      <Toolbar disableGutters>
         <Container
           maxWidth="lg"
           sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
         >
-          <IconButton
-            sx={{ display: { xs: "inline-flex", md: "none" } }}
-            onClick={() => setOpenDrawer(true)}
-          >
-            <HomeIcon sx={{ color: "primary.contrastText" }} />
-          </IconButton>
-          <SiteTitle signedIn={true} />
+          <SiteTitle signedIn />
           {user && (
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Box
                 sx={{
-                  display: {
-                    md: "flex",
-                    xs: "none"
-                  },
+                  display: "flex",
                   alignItems: "center"
                 }}
               >
-                <HeaderItem href="/app/dashboard">Dashboard</HeaderItem>
+                <HeaderItem href="/app/dashboard" icon={Home}>
+                  Dashboard
+                </HeaderItem>
                 {user.role === APPLICANT_ROLE && (
-                  <HeaderItem href="/app/applications">Applications</HeaderItem>
+                  <HeaderItem href="/app/applications" icon={Note}>
+                    Applications
+                  </HeaderItem>
                 )}
-                <HeaderItem href="/app/jobs">Jobs</HeaderItem>
-                <IconButton
-                  onClick={(e) => handleOpenOptions(e, "notifications")}
-                  sx={{ mx: "0.5rem" }}
-                >
+                <HeaderItem href="/app/jobs" icon={Work}>
+                  Jobs
+                </HeaderItem>
+                <IconButton onClick={(e) => handleOpenOptions(e, "notifications")} sx={{ mx: 1 }}>
                   <Badge
                     badgeContent={notificationBadgeCount}
                     color="secondary"
@@ -258,28 +253,6 @@ const PrivateHeader: React.FC = () => {
               <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
             </Box>
           )}
-          <Drawer
-            anchor="left"
-            open={openDrawer}
-            onClose={() => setOpenDrawer(false)}
-            PaperProps={{
-              sx: {
-                minWidth: 260
-              }
-            }}
-          >
-            <MenuItem component={Link} to="/app/dashboard">
-              Dashboard
-            </MenuItem>
-            {user.role === APPLICANT_ROLE && (
-              <MenuItem component={Link} to="/app/applications">
-                Applications
-              </MenuItem>
-            )}
-            <MenuItem component={Link} to="/app/jobs">
-              Jobs
-            </MenuItem>
-          </Drawer>
         </Container>
       </Toolbar>
     </AppBar>
@@ -287,20 +260,40 @@ const PrivateHeader: React.FC = () => {
 };
 
 type HeaderProps = {
-  children: React.ReactNode; // for icon itself
+  children: React.ReactNode;
   href: string;
+  icon: SvgIconComponent;
 };
 
-const HeaderItem: React.FC<HeaderProps> = ({ href, children }) => {
+const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
   return (
-    <MuiLink
-      component={Link}
-      to={href}
-      sx={{ color: "inherit", display: "block", fontWeight: 600, px: "1rem" }}
-      underline="none"
-    >
-      <Typography>{children}</Typography>
-    </MuiLink>
+    <>
+      <MuiLink
+        component={Link}
+        to={href}
+        sx={{
+          color: "inherit",
+          fontWeight: 600,
+          px: {
+            xs: 1,
+            md: 2
+          }
+        }}
+        underline="none"
+      >
+        <Typography sx={{ display: { xs: "none", md: "block" } }}>{children}</Typography>
+        <IconButton
+          sx={{
+            color: "inherit",
+            display: { xs: "flex", md: "none" },
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Icon />
+        </IconButton>
+      </MuiLink>
+    </>
   );
 };
 

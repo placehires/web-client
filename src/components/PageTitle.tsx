@@ -21,7 +21,7 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
   return (
     <div className={classes.wrapper}>
       <div className={classes.titleRow}>
-        <Typography variant="h3" display="inline" color="primary" mb="0.5rem">
+        <Typography variant="h3" display="inline" color="primary" mb={1}>
           {title}
         </Typography>
         {action && (
@@ -39,7 +39,7 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
         )}
       </div>
       {subtitle && (
-        <Typography paragraph mb="0" color="textSecondary" fontSize="18px">
+        <Typography paragraph mb={0} variant="h5" color="textSecondary">
           {subtitle}
         </Typography>
       )}

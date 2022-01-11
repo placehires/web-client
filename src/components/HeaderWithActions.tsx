@@ -20,14 +20,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
 
   return (
     <header className={classes.header}>
-      <Typography
-        variant="h4"
-        color="primary"
-        fontWeight={600}
-        flexGrow={1}
-        lineHeight={1}
-        gutterBottom
-      >
+      <Typography variant="h4" color="primary" flexGrow={1} lineHeight={1} gutterBottom>
         {title}
       </Typography>
       {actions && (
@@ -63,7 +56,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
   );
 };
 
-const useStyles = makeStyles()(() => ({
+const useStyles = makeStyles()((theme) => ({
   header: {
     position: "relative",
     display: "flex",
@@ -71,7 +64,7 @@ const useStyles = makeStyles()(() => ({
   },
   actionArea: {
     position: "relative",
-    right: -4,
+    right: theme.spacing(-1),
     top: -4
   }
 }));

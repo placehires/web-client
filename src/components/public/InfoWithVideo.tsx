@@ -1,7 +1,7 @@
 import { Box } from "@mui/system";
 import React, { useRef } from "react";
 import videoThumbnail from "../../assets/videoThumbnail.png";
-import { borderRadius } from "../../gatsby-theme-material-ui-top-layout/theme";
+import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
 import { useVideoAnalytics } from "../../hooks/analyticsHooks";
 import HalfHalfInfoSection from "./HalfHalfInfoSection";
 
@@ -34,7 +34,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
           position: "relative",
           width: "100%",
           video: {
-            borderRadius,
+            borderRadius: CARD_BORDER_RADIUS,
             display: "block"
           },
           ":after": {
@@ -45,7 +45,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
             width: "100%",
             height: "100%",
             bgcolor: "primary.main",
-            borderRadius,
+            borderRadius: CARD_BORDER_RADIUS,
             zIndex: -1
           }
         }}

@@ -1,7 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
-import { Card } from "@mui/material";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
+import BoxLayout from "../BoxLayout";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
@@ -19,10 +18,10 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
   const location = "Toronto, Ontario"; // TODO: LOCATION
 
   return (
-    <Card
+    <BoxLayout
+      withoutMargin
       sx={{
         position: "relative",
-        p: { sm: 3, xs: 2 },
         zIndex: 1,
         ":after": {
           content: "''",
@@ -49,7 +48,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, 
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
-    </Card>
+    </BoxLayout>
   );
 };
 

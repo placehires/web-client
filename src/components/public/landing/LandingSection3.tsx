@@ -1,11 +1,11 @@
 import { Avatar, Box } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import HalfHalfInfoSection from "../HalfHalfInfoSection";
 import avatar1 from "../../../assets/homeA1.png";
 import avatar2 from "../../../assets/homeA2.png";
 import avatar3 from "../../../assets/homeA3.png";
 import avatar4 from "../../../assets/homeA4.png";
+import HalfHalfInfoSection from "../HalfHalfInfoSection";
 
 interface LandingSection3Props {
   experienceContent: string;
@@ -35,7 +35,12 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
           }
         }}
       >
-        <StaticImage className="topAbstract" width={120} src="../../../assets/abstract1.png" alt="" />
+        <StaticImage
+          className="topAbstract"
+          width={120}
+          src="../../../assets/abstract1.png"
+          alt=""
+        />
         <Box
           sx={{
             display: "grid",

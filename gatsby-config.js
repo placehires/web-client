@@ -28,7 +28,7 @@ module.exports = {
             google: [
               {
                 family: "Raleway",
-                variants: ["300", "500", "600", "800"],
+                variants: ["400", "600", "700", "800"],
                 strategy: "cdn"
               },
               {

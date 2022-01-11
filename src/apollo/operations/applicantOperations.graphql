@@ -38,6 +38,13 @@ mutation UpdateApplicantResume($resumeFile: Upload!) {
   }
 }
 
+mutation RemoveApplicantResume {
+  updateApplicant(resumeFile: null) {
+    _id
+    resumeURL
+  }
+}
+
 # Experience operations
 mutation AddApplicantExperience($experienceFields: ExperienceInput!) {
   addApplicantExperience(experienceFields: $experienceFields) {

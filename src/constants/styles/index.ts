@@ -18,7 +18,7 @@ export const PUBLIC_GREY_COLOR = "#F0F0EF";
 
 export const OVERLAY_BACKGROUND = "rgba(0,0,0,0.37)";
 
-export const PREVIEW_AVATAR_DIMENSION = 105;
+export const PREVIEW_AVATAR_DIMENSION = 95;
 
 export const PREVIEW_AVATAR_DIMENSIONS = {
   width: PREVIEW_AVATAR_DIMENSION,
@@ -105,5 +105,6 @@ export const dividerWithContent = (
 
 export const profileItemDivider = (theme: Theme) => ({
   marginTop: theme.spacing(2),
-  marginBottom: theme.spacing(3)
+  marginBottom: theme.spacing(3),
+  backgroundColor: theme.palette.secondary.main
 });

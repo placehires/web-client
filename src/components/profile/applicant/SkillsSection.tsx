@@ -46,10 +46,8 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
     <Grid container columnSpacing={3} rowSpacing={1}>
       {skills.map(({ _id, name }) => (
         <Grid key={_id} item xs={12} sm={6} sx={{ display: "flex", alignItems: "center" }}>
-          <FiberManualRecord fontSize="small" color="primary" sx={{ fontSize: 8, mr: "0.5rem" }} />
-          <Typography color="textSecondary" fontWeight={400}>
-            {name}
-          </Typography>
+          <FiberManualRecord fontSize="small" color="primary" sx={{ fontSize: 8, mr: 1 }} />
+          <Typography color="textSecondary">{name}</Typography>
         </Grid>
       ))}
     </Grid>
