@@ -78,10 +78,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
         expandableArea={
           !!expandableExperiences.length && (
             <>
-              <Divider
-                variant="fullWidth"
-                className={classes.divider}
-              />
+              <Divider variant="fullWidth" className={classes.divider} />
               {experienceNodes(expandableExperiences)}
             </>
           )

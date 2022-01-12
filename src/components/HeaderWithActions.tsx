@@ -31,7 +31,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
                 onClick={actionHandlers[index]}
                 key={index}
                 size="small"
-                sx={{ bgcolor: "secondary.main", ml: "0.5rem" }}
+                sx={{ bgcolor: "secondary.main", ml: 1 }}
               >
                 {action == "edit" ? (
                   <EditOutlined color="primary" fontSize="small" />
@@ -60,7 +60,7 @@ const useStyles = makeStyles()((theme) => ({
   header: {
     position: "relative",
     display: "flex",
-    marginBottom: "0.75rem"
+    marginBottom: theme.spacing(1.5)
   },
   actionArea: {
     position: "relative",

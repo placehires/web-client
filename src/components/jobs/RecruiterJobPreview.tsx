@@ -23,7 +23,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
         <Avatar
           src={getCompanyAvatarURL(company.avatarURL)}
           className={classes.avatar}
-          variant="square"
+          variant="rounded"
         />
         <div className={classes.mainInfo}>
           <Typography variant="h6">{position.name}</Typography>

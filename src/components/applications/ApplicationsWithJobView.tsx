@@ -31,12 +31,17 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
 }) => {
   const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(0);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+  const mdDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
   const selectedApplication = (applications || [])[selectedApplicationIndex];
 
   useEffect(() => {
     if (!selectedApplication && selectedApplicationIndex > 0)
       setSelectedApplicationIndex(selectedApplicationIndex - 1);
   }, [selectedApplication]); // eslint-disable-line
+
+  const maxHeight = smDown
+    ? "auto"
+    : `calc(100vh - ${TOOLBAR_HEIGHT}px - ${mdDown ? "76" : "80"}px - 4rem)`;
 
   return (
     <>
@@ -52,7 +57,7 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
                   display: {
                     sm: "block",
                     overflow: "auto",
-                    maxHeight: smDown ? "auto" : `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                    maxHeight
                   }
                 }}
               >
@@ -62,6 +67,7 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
                     job={application.job}
                     applicationInfo={showApplicationInfo ? application : undefined}
                     isSelected={index === selectedApplicationIndex}
+                    withMb={index !== applications.length - 1}
                     onClick={() => {
                       if (smDown) {
                         navigate(getNavigationPath(application));
@@ -79,7 +85,7 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
                   withoutMargin
                   sx={{
                     overflow: "auto",
-                    maxHeight: smDown ? "auto" : `calc(100vh - ${TOOLBAR_HEIGHT}px - 75px - 3rem)`
+                    maxHeight
                   }}
                 >
                   <JobDetails
