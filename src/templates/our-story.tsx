@@ -1,11 +1,12 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Grid, Typography } from "@mui/material";
+import { Container, Grid, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import React from "react";
 import InfoHeader from "../components/public/InfoHeader";
 import InfoSection from "../components/public/InfoSection";
+import IntroSection from "../components/public/IntroSection";
 import { noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -37,7 +38,9 @@ const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }
 const OurStory: React.FC<any> = ({ data }) => {
   const {
     mdx: {
-      frontmatter: { infoSections }
+      fields: {
+        frontmatter: { infoSections }
+      }
     },
     headerImage: headerImageRes,
     hoang,
@@ -48,42 +51,39 @@ const OurStory: React.FC<any> = ({ data }) => {
   const headerImage = getImage(headerImageRes);
 
   return (
-    <PublicLayout headerImage={headerImage} headerPageTitle="Our Story">
-      <div className={classes.bodyWrapper}>
-        <InfoHeader header="ONCE UPON A TIME IT ALL BEGAN WITH…" maxWidth={700} center />
-        <Grid container className={classes.avatarsWrapper}>
-          <AvatarItem
-            fluid={getImage(seb)}
-            alt="Matchii CEO Sebastian Rosas Avatar"
-            linkedInUsername="sebastian-gustavo-rosas"
-            title="CEO"
-            name="Sebastian Rosas"
-          />
-          <AvatarItem
-            fluid={getImage(dylan)}
-            alt="Matchii COO Dylan Koordi Avatar"
-            linkedInUsername="dylan-koordi-950576137"
-            title="COO"
-            name="Dylan Koordi"
-          />
-          <AvatarItem
-            fluid={getImage(hoang)}
-            alt="Matchii CTO Hoang Nguyen Avatar"
-            linkedInUsername="hoangbn"
-            title="CTO"
-            name="Hoang Nguyen"
-          />
-        </Grid>
-        {(infoSections as any[]).map(({ header, content }, index) => (
-          <InfoSection
-            key={index}
-            header={header}
-            headerBorderWidth={112}
-            minHeight={0}
-            content={content}
-          />
-        ))}
-      </div>
+    <PublicLayout seoTitle="Our Story">
+      <IntroSection image={headerImage} title="Our Story" />
+      <Container>
+        <div className={classes.bodyWrapper}>
+          <InfoHeader header="Once upon a time it all began with..." maxWidth={700} center />
+          <Grid container className={classes.avatarsWrapper}>
+            <AvatarItem
+              fluid={getImage(seb)}
+              alt="Matchii CEO Sebastian Rosas Avatar"
+              linkedInUsername="sebastian-gustavo-rosas"
+              title="CEO"
+              name="Sebastian Rosas"
+            />
+            <AvatarItem
+              fluid={getImage(dylan)}
+              alt="Matchii COO Dylan Koordi Avatar"
+              linkedInUsername="dylan-koordi-950576137"
+              title="COO"
+              name="Dylan Koordi"
+            />
+            <AvatarItem
+              fluid={getImage(hoang)}
+              alt="Matchii CTO Hoang Nguyen Avatar"
+              linkedInUsername="hoangbn"
+              title="CTO"
+              name="Hoang Nguyen"
+            />
+          </Grid>
+          {(infoSections as any[]).map(({ header, content }, index) => (
+            <InfoSection key={index} header={header} minHeight={0} content={content} />
+          ))}
+        </div>
+      </Container>
     </PublicLayout>
   );
 };
@@ -91,10 +91,12 @@ const OurStory: React.FC<any> = ({ data }) => {
 export const ourStoryPageQuery = graphql`
   query OurStoryPage($id: String!) {
     mdx(id: { eq: $id }) {
-      frontmatter {
-        infoSections {
-          header
-          content
+      fields {
+        frontmatter {
+          infoSections {
+            header
+            content
+          }
         }
       }
     }

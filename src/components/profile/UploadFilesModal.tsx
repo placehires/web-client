@@ -10,13 +10,13 @@ interface UploadFilesModalProps {
 
 const UploadFilesModal: React.FC<UploadFilesModalProps> = ({ open, setOpen }) => {
   const [resumeFile, setResumeFile] = useState(null as File);
-  const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation({
-    variables: { resumeFile }
-  });
+  const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation();
   const handleClose = () => setOpen(false);
 
   const handleUpdate = async () => {
-    updateApplicant().then(handleClose);
+    updateApplicant({
+      variables: { resumeFile }
+    }).then(handleClose);
   };
 
   return (

@@ -1,6 +1,8 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
 
+export const CARD_BORDER_RADIUS = "7px";
+
 const flexFullHeight = {
   display: "flex",
   flexDirection: "column",
@@ -11,18 +13,21 @@ const headerFontFamily = {
   fontFamily: "Raleway"
 };
 
-const h5FontWeight = 500;
+const h5FontWeight = 600;
 
 let theme = createTheme({
   palette: {
     primary: {
-      main: "#4a148c"
+      main: "#4A148C"
     },
     secondary: {
-      main: "#8d0982"
+      main: "#ECE2FF"
     },
     error: {
       main: "#d32f2f"
+    },
+    success: {
+      main: "#36B37E"
     },
     background: {
       default: "#fff"
@@ -49,7 +54,7 @@ let theme = createTheme({
       // h4 responsiveness is manually handled below
       // if this value is changed, changed below too
       fontSize: "1.5rem",
-      fontWeight: 800
+      fontWeight: 700
     },
     h5: {
       ...headerFontFamily,
@@ -62,8 +67,7 @@ let theme = createTheme({
       fontWeight: 600
     },
     subtitle1: {
-      ...headerFontFamily,
-      fontWeight: 300
+      ...headerFontFamily
     },
     subtitle2: {
       ...headerFontFamily,
@@ -94,7 +98,6 @@ let theme = createTheme({
         }
       }
     },
-    // Input
     MuiInputBase: {
       styleOverrides: {
         root: {
@@ -104,7 +107,6 @@ let theme = createTheme({
         }
       }
     },
-    // Container max-width lg
     MuiContainer: {
       styleOverrides: {
         maxWidthLg: {
@@ -114,13 +116,51 @@ let theme = createTheme({
         }
       }
     },
-    // Header toolbar height
     MuiToolbar: {
       styleOverrides: {
-        regular: {
+        root: {
           minHeight: TOOLBAR_HEIGHT,
-          backgroundColor: "inherit",
-          boxShadow: "inherit"
+          paddingTop: 0,
+          paddingBottom: 0
+        }
+      }
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          fontWeight: 500,
+          borderRadius: CARD_BORDER_RADIUS,
+          textTransform: "none"
+        },
+        sizeSmall: {
+          padding: "6px 12px"
+        },
+        sizeMedium: {
+          padding: "8px 18px"
+        },
+        sizeLarge: {
+          padding: "10px 24px"
+        }
+      }
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: CARD_BORDER_RADIUS
+        }
+      }
+    },
+    MuiAvatar: {
+      styleOverrides: {
+        rounded: {
+          borderRadius: CARD_BORDER_RADIUS
+        }
+      }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          overflowX: "hidden"
         }
       }
     }
@@ -145,6 +185,21 @@ theme.typography.h4 = {
 export const blogTheme = createTheme(
   {
     typography: {
+      h5: {
+        ...headerFontFamily,
+        fontSize: "1.375rem",
+        fontWeight: h5FontWeight
+      },
+      h6: {
+        ...headerFontFamily,
+        [theme.breakpoints.up("sm")]: {
+          fontSize: "1.125rem"
+        },
+        [theme.breakpoints.up("md")]: {
+          fontSize: "1.25rem"
+        },
+        fontWeight: 600
+      },
       body1: {
         [theme.breakpoints.up("sm")]: {
           fontSize: "1.125rem",

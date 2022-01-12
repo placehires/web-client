@@ -58,7 +58,7 @@ const ApplicationPreview: React.FC<ApplicationPreviewProps> = ({
         <Avatar
           src={company.avatarURL}
           className={classes.avatar}
-          variant="square"
+          variant="rounded"
           component={Link}
           to={`/app/companies/${company._id}`}
         />

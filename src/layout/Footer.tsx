@@ -1,6 +1,7 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Facebook, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
-import { Container, Grid, Link as MLink, Typography } from "@mui/material";
+import { FacebookOutlined, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
+import { Avatar, Container, Grid, Link as MLink, Typography } from "@mui/material";
+import { Box } from "@mui/system";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
@@ -34,41 +35,73 @@ const Footer: React.FC = () => {
         contentClassName={classes.wrapper}
         alt="Matchii Footer Purple Image"
       >
-        <Container component="div" maxWidth="lg">
+        <Container>
           <Grid container spacing={4}>
-            <Grid item sm={7}>
-              <Grid container>
-                <Grid item sm={10}>
-                  <GatsbyImage image={logoFixed} loading="eager" className={classes.logo} alt="" />
-                  <Typography>A brighter tomorrow starts with you.</Typography>
-                </Grid>
-              </Grid>
+            <Grid item md={6} xs={12} sx={{ textAlign: { xs: "center", md: "unset" } }}>
+              <Avatar
+                sx={{
+                  height: 80,
+                  width: 80,
+                  bgcolor: "transparent",
+                  mb: 2,
+                  display: "inline-flex"
+                }}
+              >
+                <GatsbyImage image={logoFixed} loading="eager" alt="" />
+              </Avatar>
+              <Typography paragraph>
+                © 2021 Matchii. All Rights Reserved <br /> support@matchii.io
+              </Typography>
+              <MLink
+                component={Link}
+                to="/privacy-policy"
+                variant="body1"
+                underline="none"
+                color="inherit"
+                sx={{ mr: 2 }}
+              >
+                Privacy Policy
+              </MLink>
+              <MLink
+                component={Link}
+                to="/terms-of-service"
+                variant="body1"
+                underline="none"
+                color="inherit"
+              >
+                Terms of Service
+              </MLink>
             </Grid>
-            <Grid item sm={5}>
-              <Typography variant="h4" component="h3">
+            <Grid item md={3} xs={6}>
+              <Typography variant="h4" component="h3" mb={1.5}>
                 Quick Links
               </Typography>
-              <div className={classes.linksWrapper}>
-                {PUBLIC_LINKS.map(({ name, to }) => (
-                  <Typography
-                    key={to}
-                    variant="h6"
-                    component={Link}
-                    to={to}
-                    className={classes.link}
-                  >
-                    {name}
-                  </Typography>
-                ))}
-              </div>
+              {PUBLIC_LINKS.map(({ name, to }) => (
+                <Typography
+                  key={to}
+                  variant="h6"
+                  component={Link}
+                  to={to}
+                  sx={{
+                    textDecoration: "none",
+                    color: "primary.contrastText",
+                    display: "block",
+                    py: 0.5
+                  }}
+                >
+                  {name}
+                </Typography>
+              ))}
             </Grid>
-            <Grid item xs={12} className={classes.socialMediaWrapper}>
-              <div className={classes.halfSeparator} />
-              <div className={classes.socialMediaLogoWrapper}>
+            <Grid item md={3} xs={6}>
+              <Typography variant="h4" component="h3" mb={4} textAlign="center">
+                Social
+              </Typography>
+              <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
                 <SocialMediaLogo
-                  href="https://linkedin.com/company/matchii"
-                  Icon={LinkedIn}
-                  titleAccess="Matchii LinkedIn Link"
+                  href="https://www.facebook.com/matchii.io/"
+                  Icon={FacebookOutlined}
+                  titleAccess="Matchii Facebook Link"
                 />
                 <SocialMediaLogo
                   href="https://www.instagram.com/matchii.io/"
@@ -76,44 +109,16 @@ const Footer: React.FC = () => {
                   titleAccess="Matchii Instagram Link"
                 />
                 <SocialMediaLogo
-                  href="https://www.facebook.com/matchii.io/"
-                  Icon={Facebook}
-                  titleAccess="Matchii Facebook Link"
-                />
-                <SocialMediaLogo
                   href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"
                   Icon={YouTube}
                   titleAccess="Matchii Youtube Link"
                 />
-              </div>
-              <div className={classes.halfSeparator} />
-            </Grid>
-            <Grid item xs={12}>
-              <Typography align="center" className={classes.copyright}>
-                &copy; {new Date().getFullYear()} Matchii. All Rights Reserved
-              </Typography>
-              <Typography variant="h3" color="inherit" align="center">
-                <MLink
-                  component={Link}
-                  to="/privacy-policy"
-                  variant="body1"
-                  underline="none"
-                  color="inherit"
-                  className={classes.legalLink}
-                >
-                  Privacy Policy
-                </MLink>
-                <MLink
-                  component={Link}
-                  to="/terms-of-service"
-                  variant="body1"
-                  underline="none"
-                  color="inherit"
-                  className={classes.legalLink}
-                >
-                  Terms of Service
-                </MLink>
-              </Typography>
+                <SocialMediaLogo
+                  href="https://linkedin.com/company/matchii"
+                  Icon={LinkedIn}
+                  titleAccess="Matchii LinkedIn Link"
+                />
+              </Box>
             </Grid>
           </Grid>
         </Container>
@@ -123,17 +128,24 @@ const Footer: React.FC = () => {
 };
 
 const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
-  const { classes } = useStyles();
-
   return (
     <MLink
       href={href}
-      className={classes.socialMediaLogo}
       color="inherit"
       target="_blank"
       rel="noreferrer"
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: 44,
+        width: 44,
+        borderRadius: 44,
+        border: "1px solid rgba(255, 255, 255, 0.1)",
+        m: 1
+      }}
     >
-      <Icon fontSize="large" titleAccess={titleAccess} />
+      <Icon titleAccess={titleAccess} />
     </MLink>
   );
 };
@@ -142,60 +154,6 @@ const useStyles = makeStyles()((theme) => ({
   wrapper: {
     color: "#fff",
     padding: theme.spacing(6)
-  },
-  logo: {
-    top: -12
-  },
-  socialMediaWrapper: {
-    display: "flex",
-    justifyContent: "center",
-    padding: "0 !important"
-  },
-  halfSeparator: {
-    [theme.breakpoints.down("sm")]: {
-      display: "none"
-    },
-    flex: 1,
-    position: "relative",
-    textAlign: "center",
-    "&::before": {
-      position: "absolute",
-      top: "50%",
-      left: 0,
-      width: "100%",
-      borderTop: `1px solid white`,
-      content: "''"
-    }
-  },
-  socialMediaLogoWrapper: {
-    display: "flex",
-    margin: theme.spacing(0, 2)
-  },
-  socialMediaLogo: {
-    margin: theme.spacing(0, 1),
-    display: "flex",
-    alignSelf: "center",
-    "& :hover": {
-      color: "#9A64DD"
-    }
-  },
-  linksWrapper: {
-    marginTop: 14,
-    display: "flex",
-    flexDirection: "column"
-  },
-  link: {
-    color: "inherit",
-    textDecoration: "none",
-    marginBottom: theme.spacing(1)
-  },
-  copyright: {
-    [theme.breakpoints.up("md")]: {
-      marginTop: theme.spacing(2)
-    }
-  },
-  legalLink: {
-    margin: theme.spacing(0, 2)
   }
 }));
 

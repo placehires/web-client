@@ -30,6 +30,7 @@ type Applicant {
   backgroundURL: URL
   certifications: [ApplicantCertification!]
   education: [Education!]
+  email: String
   experience: [Experience!]
   firstName: String!
   fullName: String
@@ -890,6 +891,7 @@ type Recruiter {
   backgroundURL: URL
   company: Company
   companyId: ObjectID!
+  email: String
   firstName: String!
   fullName: String
   headline: String

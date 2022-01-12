@@ -1,6 +1,6 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Button, Paper, Typography } from "@mui/material";
+import { Button, Card, SxProps, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
@@ -18,6 +18,8 @@ export type BoxLayoutProps = StyleProps & {
   /** ClassName to be applied to Paper element inside the box */
   className?: string;
   expandableArea?: React.ReactNode;
+  variant?: "outlined" | "elevation";
+  sx?: SxProps;
 };
 
 /** A box layout used throughout application to display */
@@ -27,14 +29,16 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   withoutMargin,
   minHeight,
   className,
-  expandableArea
+  expandableArea,
+  variant = "elevation",
+  sx
 }) => {
   const { classes } = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Paper className={`${classes.paper} ${className}`} variant="outlined">
+    <Card className={`${classes.paper} ${className}`} variant={variant} sx={sx}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (
@@ -49,7 +53,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
           </Button>
         </div>
       )}
-    </Paper>
+    </Card>
   );
 };
 
@@ -69,7 +73,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
     }
   },
   moreWrapper: {
-    borderTop: "1px solid rgba(0, 0, 0, 0.12)",
+    borderTop: `1.5px solid ${theme.palette.secondary.main}`,
     margin: props.withoutPadding ? 0 : theme.spacing(padding, -padding, -padding),
     [theme.breakpoints.down("sm")]: {
       margin: props.withoutPadding ? 0 : theme.spacing(paddingXs, -paddingXs, -paddingXs)

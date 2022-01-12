@@ -6,18 +6,16 @@ import {
   Note,
   Notifications,
   NotificationsPaused,
+  SvgIconComponent,
   Work
 } from "@mui/icons-material";
 import {
   AppBar,
   Avatar,
   Badge,
-  Box,
   Container,
-  Grid,
-  Hidden,
   IconButton,
-  IconButtonProps,
+  Link as MuiLink,
   ListItemIcon,
   Menu,
   MenuItem,
@@ -26,6 +24,7 @@ import {
   Typography
 } from "@mui/material";
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
+import { Box } from "@mui/system";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
@@ -154,103 +153,106 @@ const PrivateHeader: React.FC = () => {
   return (
     <AppBar position="static" color="primary">
       <Toolbar disableGutters>
-        <Container maxWidth="lg">
-          <Grid container justifyContent="space-between" alignItems="center">
-            <Grid item>
-              <SiteTitle signedIn={true} />
-            </Grid>
-            {user && (
-              <Grid item display="flex">
-                <HeaderItem onClick="/app/dashboard" text="Home">
-                  <Home />
+        <Container
+          maxWidth="lg"
+          sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
+        >
+          <SiteTitle signedIn />
+          {user && (
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center"
+                }}
+              >
+                <HeaderItem href="/app/dashboard" icon={Home}>
+                  Dashboard
                 </HeaderItem>
                 {user.role === APPLICANT_ROLE && (
-                  <HeaderItem onClick="/app/applications" text="Applications">
-                    <Note />
+                  <HeaderItem href="/app/applications" icon={Note}>
+                    Applications
                   </HeaderItem>
                 )}
-                <HeaderItem onClick="/app/jobs" text="Jobs">
-                  <Work />
+                <HeaderItem href="/app/jobs" icon={Work}>
+                  Jobs
                 </HeaderItem>
-                <HeaderItem
-                  onClick={(e) => handleOpenOptions(e, "notifications")}
-                  text="Notifications"
-                >
+                <IconButton onClick={(e) => handleOpenOptions(e, "notifications")} sx={{ mx: 1 }}>
                   <Badge
                     badgeContent={notificationBadgeCount}
                     color="secondary"
                     className={classes.badge}
                   >
-                    <Notifications />
+                    <Notifications sx={{ color: "white" }} />
                   </Badge>
-                </HeaderItem>
-                <IconButton
-                  color="inherit"
-                  onClick={(e) => handleOpenOptions(e, "profile")}
-                  size="large"
-                >
-                  <Avatar src={user.photoURL} className={classes.avatar} />
                 </IconButton>
-                <Menu
-                  id="appbar-menu"
-                  anchorEl={anchorEl}
-                  PaperProps={{ style: { width: 300, maxHeight: "max(50%, 500px)" } }}
-                  open={Boolean(anchorEl)}
-                  onClose={handleAnchorClose}
-                >
-                  {openMenu == "profile"
-                    ? [
-                        <MenuItem key="profile" onClick={handleProfileClick}>
-                          <ListItemIcon>
-                            <AccountBox />
-                          </ListItemIcon>
-                          {user.displayName}
-                        </MenuItem>,
-                        <MenuItem key="logout" onClick={() => logout()}>
-                          <ListItemIcon>
-                            <ExitToApp />
-                          </ListItemIcon>
-                          Log Out
-                        </MenuItem>,
-                        <Tooltip
-                          key="feedbackTooltip"
-                          title="You can only submit feedback once every 4 months"
-                        >
-                          <span>
-                            <MenuItem
-                              key="feedback"
-                              disabled={cantSubmitFeedback}
-                              onClick={() => {
-                                handleAnchorClose();
-                                setOpenFeedback(true);
-                              }}
-                            >
-                              Give us feedback
-                            </MenuItem>
-                          </span>
-                        </Tooltip>,
+              </Box>
+              <IconButton
+                color="inherit"
+                onClick={(e) => handleOpenOptions(e, "profile")}
+                size="large"
+              >
+                <Avatar src={user.photoURL} sx={{ height: 32, width: 32 }} />
+              </IconButton>
+              <Menu
+                id="appbar-menu"
+                anchorEl={anchorEl}
+                PaperProps={{ style: { width: 300, maxHeight: "max(50%, 500px)" } }}
+                open={Boolean(anchorEl)}
+                onClose={handleAnchorClose}
+              >
+                {openMenu == "profile"
+                  ? [
+                      <MenuItem key="profile" onClick={handleProfileClick}>
+                        <ListItemIcon>
+                          <AccountBox />
+                        </ListItemIcon>
+                        {user.displayName}
+                      </MenuItem>,
+                      <MenuItem key="logout" onClick={() => logout()}>
+                        <ListItemIcon>
+                          <ExitToApp />
+                        </ListItemIcon>
+                        Log Out
+                      </MenuItem>,
+                      <Tooltip
+                        key="feedbackTooltip"
+                        title="You can only submit feedback once every 4 months"
+                      >
+                        <span>
+                          <MenuItem
+                            key="feedback"
+                            disabled={cantSubmitFeedback}
+                            onClick={() => {
+                              handleAnchorClose();
+                              setOpenFeedback(true);
+                            }}
+                          >
+                            Give us feedback
+                          </MenuItem>
+                        </span>
+                      </Tooltip>,
 
-                        <MenuItem
-                          key="issues"
-                          onClick={() => {
-                            handleAnchorClose();
-                            setOpenIssue(true);
-                          }}
-                        >
-                          Report an issue
-                        </MenuItem>
-                      ]
-                    : renderNotifications()}
-                </Menu>
-                <GiveFeedbackModal
-                  key="feedbackModal"
-                  open={openFeedback}
-                  setOpen={setOpenFeedback}
-                />
-                <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
-              </Grid>
-            )}
-          </Grid>
+                      <MenuItem
+                        key="issues"
+                        onClick={() => {
+                          handleAnchorClose();
+                          setOpenIssue(true);
+                        }}
+                      >
+                        Report an issue
+                      </MenuItem>
+                    ]
+                  : renderNotifications()}
+              </Menu>
+              <GiveFeedbackModal
+                key="feedbackModal"
+                open={openFeedback}
+                setOpen={setOpenFeedback}
+              />
+              <ReportIssueModal key="issueModal" open={openIssue} setOpen={setOpenIssue} />
+            </Box>
+          )}
         </Container>
       </Toolbar>
     </AppBar>
@@ -258,41 +260,44 @@ const PrivateHeader: React.FC = () => {
 };
 
 type HeaderProps = {
-  children: React.ReactNode; // for icon itself
-  onClick?: string | ((e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void); // use string for navigation path
-  text: string;
+  children: React.ReactNode;
+  href: string;
+  icon: SvgIconComponent;
 };
 
-const HeaderItem: React.FC<HeaderProps> = ({ onClick, text, children }) => {
-  const buttonProps = {
-    color: "inherit",
-    ...(typeof onClick === "string"
-      ? {
-          component: Link,
-          to: onClick
-        }
-      : {
-          onClick
-        })
-  } as IconButtonProps;
-
+const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
   return (
-    <IconButton {...buttonProps} disableRipple size="large">
-      <Box display="flex" flexDirection="column" justifyContent="center" alignItems="center">
-        {children}
-        <Hidden smDown>
-          <Typography variant="body2">{text}</Typography>
-        </Hidden>
-      </Box>
-    </IconButton>
+    <>
+      <MuiLink
+        component={Link}
+        to={href}
+        sx={{
+          color: "inherit",
+          fontWeight: 600,
+          px: {
+            xs: 1,
+            md: 2
+          }
+        }}
+        underline="none"
+      >
+        <Typography sx={{ display: { xs: "none", md: "block" } }}>{children}</Typography>
+        <IconButton
+          sx={{
+            color: "inherit",
+            display: { xs: "flex", md: "none" },
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Icon />
+        </IconButton>
+      </MuiLink>
+    </>
   );
 };
 
 const useStyles = makeStyles()(() => ({
-  avatar: {
-    width: "1.75rem",
-    height: "1.75rem"
-  },
   badge: {
     wordBreak: "keep-all"
   },

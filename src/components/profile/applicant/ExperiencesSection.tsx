@@ -32,7 +32,6 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
   const sortedExperiences = useMemo(() => {
     return sortByStartEndDates(experiences);
   }, [experiences]);
-
   const [visibleExperiences, expandableExperiences] = splitArray(sortedExperiences, visibleExpNum);
 
   const experienceNodes = (exps: Experience[]) =>
@@ -48,7 +47,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
           <div className={classes.item}>
             <Avatar
               className={classes.avatar}
-              variant="square"
+              variant="rounded"
               src={getCompanyAvatarURL(experience.companyAvatarURL)}
             />
             <div className={classes.itemDetails}>
@@ -79,10 +78,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
         expandableArea={
           !!expandableExperiences.length && (
             <>
-              <Divider
-                variant="fullWidth"
-                className={`${classes.divider} ${classes.showMoreDivider}`}
-              />
+              <Divider variant="fullWidth" className={classes.divider} />
               {experienceNodes(expandableExperiences)}
             </>
           )
@@ -124,9 +120,6 @@ export const useStyles = makeStyles()((theme) => ({
   divider: {
     ...profileItemDivider(theme),
     marginLeft: `calc(${PREVIEW_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
-  },
-  showMoreDivider: {
-    marginRight: 48
   }
 }));
 

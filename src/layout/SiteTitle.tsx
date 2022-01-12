@@ -8,7 +8,7 @@ type SiteTitleProps = {
   signedIn?: boolean;
 };
 
-const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
+const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
   const { classes } = useStyles();
 
   return (
@@ -18,7 +18,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn = false }) => {
         className={classes.title}
         aria-label="Matchii Home Link"
       >
-        <StaticImage src="../assets/logoCircle.png" loading="eager" alt="" width={50} height={50} />
+        <StaticImage src="../assets/logoCircle.png" loading="eager" alt="" width={44} height={44} />
       </GLink>
     </div>
   );

@@ -13,7 +13,6 @@ module.exports = {
   },
   flags: {
     DEV_SSR: false,
-    PRESERVE_WEBPACK_CACHE: true,
     PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   plugins: [
@@ -21,12 +20,15 @@ module.exports = {
     {
       resolve: `gatsby-theme-material-ui`,
       options: {
+        muiPluginConfig: {
+          pathToEmotionCacheProps: `src/gatsby-theme-material-ui-top-layout/emotion-cache-props`
+        },
         webFontsConfig: {
           fonts: {
             google: [
               {
                 family: "Raleway",
-                variants: ["300", "500", "600", "800"],
+                variants: ["400", "600", "700", "800"],
                 strategy: "cdn"
               },
               {
@@ -125,48 +127,39 @@ module.exports = {
     {
       resolve: `gatsby-plugin-mdx`,
       options: {
-        extensions: [`.md`, `.mdx`],
-        gatsbyRemarkPlugins: [
-          {
-            resolve: `gatsby-remark-relative-images`,
-            options: {
-              staticFolderName: "static"
-            }
-          }
-        ]
+        extensions: [`.md`, `.mdx`]
       }
     },
-    `gatsby-plugin-lodash`
-    // TODO: fix netlify cms setup
-    // {
-    //   resolve: "gatsby-plugin-netlify-cms",
-    //   options: {
-    //     manualInit: true,
-    //     modulePath: `${__dirname}/src/cms/cms.ts`,
-    //     publicPath: "cms",
-    //     htmlFavicon: "src/assets/logoCircle.png",
-    //     customizeWebpackConfig: (config, { stage, plugins }) => {
-    //       config.resolve = {
-    //         ...config.resolve,
-    //         alias: {
-    //           ...config.resolve.alias,
-    //           path: require.resolve("path-browserify")
-    //         },
-    //         fallback: {
-    //           ...config.resolve.fallback,
-    //           fs: false,
-    //           child_process: false,
-    //           module: false,
-    //           stream: false
-    //         }
-    //       };
-    //       if (stage === "build-javascript" || stage === "develop") {
-    //         config.plugins.push(plugins.provide({ process: "process/browser" }));
-    //       }
-    //       config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
-    //     }
-    //   }
-    // },
-    // `gatsby-plugin-netlify`
+    `gatsby-plugin-lodash`,
+    {
+      resolve: "gatsby-plugin-netlify-cms",
+      options: {
+        manualInit: true,
+        modulePath: `${__dirname}/src/cms/cms.ts`,
+        publicPath: "cms",
+        htmlFavicon: "src/assets/logoCircle.png",
+        customizeWebpackConfig: (config, { stage, plugins }) => {
+          config.resolve = {
+            ...config.resolve,
+            alias: {
+              ...config.resolve.alias,
+              path: require.resolve("path-browserify")
+            },
+            fallback: {
+              ...config.resolve.fallback,
+              fs: false,
+              child_process: false,
+              module: false,
+              stream: false
+            }
+          };
+          if (stage === "build-javascript" || stage === "develop") {
+            config.plugins.push(plugins.provide({ process: "process/browser" }));
+          }
+          config.plugins.push(plugins.provide({ Buffer: ["buffer", "Buffer"] }));
+        }
+      }
+    },
+    `gatsby-plugin-netlify`
   ]
 };

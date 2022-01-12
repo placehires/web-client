@@ -59,7 +59,8 @@ const useStyles = makeStyles()({
     height: "100%"
   },
   root: {
-    flex: 1
+    flex: 1,
+    overflowY: "auto"
   },
   paperWrapper: {
     display: "flex",

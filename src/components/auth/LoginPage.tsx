@@ -67,7 +67,7 @@ const useStyles = makeStyles<LoginPageProps>()((theme, props) => ({
   },
   avatar: {
     margin: theme.spacing(1),
-    backgroundColor: theme.palette.secondary.main
+    backgroundColor: theme.palette.primary.main
   },
   link: {
     textDecoration: "none",

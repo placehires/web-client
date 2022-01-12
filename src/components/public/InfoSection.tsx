@@ -10,7 +10,6 @@ export type InfoSectionProps = {
   header?: string | React.ReactNode;
   content?: string;
   children?: React.ReactNode;
-  headerBorderWidth?: number;
   middleHeader?: boolean;
   buttons?: Array<{
     buttonText: string;
@@ -25,7 +24,6 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   children,
   minHeight,
   header,
-  headerBorderWidth = 96,
   middleHeader,
   buttons,
   backgroundColor,
@@ -33,7 +31,6 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   noPadding
 }) => {
   const { classes } = useStyles({
-    headerBorderWidth,
     header,
     minHeight,
     backgroundColor,
@@ -41,9 +38,7 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   });
   const body = (
     <>
-      {header && (
-        <InfoHeader header={header} headerBorderWidth={headerBorderWidth} center={middleHeader} />
-      )}
+      {header && <InfoHeader header={header} center={middleHeader} />}
       <div className={classes.body}>
         {content && <Typography>{content.replace(/(\\n)/g, "\n")}</Typography>}
         {children}
@@ -99,7 +94,6 @@ const useStyles = makeStyles<Partial<InfoSectionProps>>()((theme, props) => ({
     })
   },
   body: {
-    ...(props.header && { marginTop: theme.spacing(4) }),
     whiteSpace: "pre-line"
   },
   actionButton: {

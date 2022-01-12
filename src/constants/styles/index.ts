@@ -1,6 +1,5 @@
 import { Theme } from "@mui/material/styles";
-// import { CSSProperties } from "@mui/styles";
-import theme from "../gatsby-theme-material-ui-top-layout/theme";
+import theme from "../../gatsby-theme-material-ui-top-layout/theme";
 
 export const TOOLBAR_HEIGHT = 64;
 
@@ -17,7 +16,9 @@ export const GOLDEN_BACKGROUND = "#fdb03f";
 
 export const PUBLIC_GREY_COLOR = "#F0F0EF";
 
-export const PREVIEW_AVATAR_DIMENSION = 80;
+export const OVERLAY_BACKGROUND = "rgba(0,0,0,0.37)";
+
+export const PREVIEW_AVATAR_DIMENSION = 95;
 
 export const PREVIEW_AVATAR_DIMENSIONS = {
   width: PREVIEW_AVATAR_DIMENSION,
@@ -35,7 +36,7 @@ export const FULL_SCREEN_WIDTH = {
 
 export const multiLineTrim = (lines: number) => ({
   display: "-webkit-box",
-  "-webkit-line-clamp": lines,
+  "-webkit-line-clamp": `${lines}`,
   "-webkit-box-orient": "vertical",
   overflow: "hidden",
   textOverflow: "ellipsis"
@@ -48,40 +49,6 @@ export const addExtraLines = (lines: number) =>
       whiteSpace: "pre"
     }
   } as const);
-
-const headerBottomBorderDefaultOptions = (theme: Theme) => ({
-  borderColor: theme.palette.primary.main,
-  width: 96,
-  position: "left" as "left" | "center",
-  bottomSpacing: -1
-});
-
-// border for header, given width applies to md+ screens, for smaller screens, it's shorter
-export const headerBottomBorder = (
-  theme: Theme,
-  options?: Partial<ReturnType<typeof headerBottomBorderDefaultOptions>>
-) => {
-  const { width, borderColor, position, bottomSpacing } = {
-    ...headerBottomBorderDefaultOptions(theme),
-    ...options
-  };
-  return {
-    position: "relative" as const,
-    marginBottom: theme.spacing(-bottomSpacing),
-    "&::after": {
-      position: "absolute" as const,
-      left: 0,
-      bottom: theme.spacing(bottomSpacing),
-      width: width - 16,
-      borderTop: `6px solid ${borderColor}`,
-      content: "''",
-      ...(position === "center" && { right: 0, margin: "auto" }),
-      [theme.breakpoints.up("md")]: {
-        width: width
-      }
-    }
-  };
-};
 
 export const noBackgroundWrapper = (minHeight = 500, noPadding = false) => ({
   minHeight: minHeight,
@@ -138,5 +105,6 @@ export const dividerWithContent = (
 
 export const profileItemDivider = (theme: Theme) => ({
   marginTop: theme.spacing(2),
-  marginBottom: theme.spacing(3)
+  marginBottom: theme.spacing(3),
+  backgroundColor: theme.palette.secondary.main
 });
