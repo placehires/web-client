@@ -80,7 +80,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
             <>
               <Divider
                 variant="fullWidth"
-                className={`${classes.divider} ${classes.showMoreDivider}`}
+                className={classes.divider}
               />
               {experienceNodes(expandableExperiences)}
             </>
@@ -123,9 +123,6 @@ export const useStyles = makeStyles()((theme) => ({
   divider: {
     ...profileItemDivider(theme),
     marginLeft: `calc(${PREVIEW_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
-  },
-  showMoreDivider: {
-    marginRight: 48
   }
 }));
 

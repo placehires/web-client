@@ -48,6 +48,7 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPos
           loading={loading}
           options={data?.companies || []}
           getOptionLabel={(c) => c.name}
+          getOptionId={(c) => c._id}
           freeSolo
           getOptionImage={(c) => <Avatar variant="square" src={getCompanyAvatarURL(c.avatarURL)} />}
           defaultOptionImage={<Avatar variant="square" src={getCompanyAvatarURL()} />}
