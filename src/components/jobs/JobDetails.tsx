@@ -4,15 +4,14 @@ import {
   updateCacheAfterRemove,
   useConfirm
 } from "@matchii-dev/react-component-library";
-import { AccessTimeOutlined, LocationOnOutlined, StorefrontOutlined } from "@mui/icons-material";
-import { Avatar, Button, ButtonProps, Divider, Link } from "@mui/material";
+import { Avatar, Button, ButtonProps, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { Box } from "@mui/system";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
 import React from "react";
-import { employmentTypeToReadable, languageLevelTypeToReadable } from "../../constants/general";
+import { getCompanyAvatarURL, languageLevelTypeToReadable } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
 import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
 import {
@@ -30,6 +29,7 @@ import {
   Job
 } from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
+import JobIconDetails from "./JobIconDetails";
 
 type JobDetailsProps = {
   job: Omit<
@@ -124,45 +124,30 @@ const JobDetails: React.FC<JobDetailsProps> = ({
         sx={{
           display: "grid",
           gap: "1.5rem",
-          gridTemplateColumns: {
-            sm: "auto 1fr",
-            xs: "1fr"
-          },
-          justifyItems: {
-            sm: "flex-start",
-            xs: "center"
-          },
+          gridTemplateColumns: "auto 1fr",
+          justifyItems: "flex-start",
           alignItems: "center"
         }}
       >
-        {withCompanyAvatar && company.avatarURL && (
+        {withCompanyAvatar && (
           <Avatar
-            src={company.avatarURL}
+            src={getCompanyAvatarURL(company.avatarURL)}
             className={classes.avatar}
-            variant="square"
+            variant="rounded"
             {...companyLinkProps}
           />
         )}
         <div>
-          <Typography variant="h5" color="primary" fontWeight={800} mb="0.75rem">
+          <Typography variant="h5" color="primary" fontWeight={800} mb={1.5}>
             {job.position.name}
           </Typography>
-          <Box display="flex" alignItems="center" mb="0.5rem">
-            <StorefrontOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
-            <Link color="textSecondary" underline="hover" {...companyLinkProps}>
-              {company.name}
-            </Link>
-          </Box>
-          <Box display="flex" alignItems="center" mb="0.5rem">
-            <AccessTimeOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
-            <Typography color="textSecondary">
-              {employmentTypeToReadable(job.employmentType)}
-            </Typography>
-          </Box>
-          <Box display="flex" alignItems="center" mb="0.5rem">
-            <LocationOnOutlined fontSize="small" sx={{ mr: "0.5rem", color: "text.secondary" }} />
-            <Typography color="textSecondary">{job.location}</Typography>
-          </Box>
+          <JobIconDetails
+            avatarURL={!withCompanyAvatar && company.avatarURL}
+            companyName={company.name}
+            employmentType={job.employmentType}
+            location={job.location}
+            companyId={!disableCompanyLink && company._id}
+          />
           {application &&
             application.applicantId === user.uid &&
             Object.keys(primaryButtonMap).includes(application.status) && (
@@ -230,13 +215,15 @@ const JobDetails: React.FC<JobDetailsProps> = ({
   );
 };
 
-const avatarRatio = 1.5;
-
 const useStyles = makeStyles()((theme) => ({
   avatar: {
-    height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    borderRadius: CARD_BORDER_RADIUS
+    borderRadius: CARD_BORDER_RADIUS,
+    height: 1.25 * PREVIEW_AVATAR_DIMENSION,
+    width: 1.25 * PREVIEW_AVATAR_DIMENSION,
+    [theme.breakpoints.up("sm")]: {
+      height: 1.5 * PREVIEW_AVATAR_DIMENSION,
+      width: 1.5 * PREVIEW_AVATAR_DIMENSION
+    }
   },
   actionArea: {
     marginTop: theme.spacing(1),
