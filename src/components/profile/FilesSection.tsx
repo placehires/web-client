@@ -27,6 +27,7 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
         sx={{
           display: "flex",
           flexWrap: "wrap",
+          mb: -2,
           ".upload-box": {
             display: "flex",
             alignItems: "center",
@@ -65,12 +66,12 @@ const FileSection: React.FC<GeneralUserInfoProps> = ({ resumeUrl, isCurrentUser 
           </div>
         )}
         {isCurrentUser && (
-          <div>
+          <Box mb={2}>
             <Button variant="contained" color="primary" onClick={() => setOpenUploadFile(true)}>
               <CloudUploadOutlined fontSize="small" sx={{ mr: 1 }} />
               Upload
             </Button>
-          </div>
+          </Box>
         )}
       </Box>
       <UploadFilesModal open={openUploadFile} setOpen={setOpenUploadFile} />
