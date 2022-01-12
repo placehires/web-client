@@ -73,7 +73,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
     }
   },
   moreWrapper: {
-    borderTop: `1px solid ${theme.palette.secondary.main}`,
+    borderTop: `1.5px solid ${theme.palette.secondary.main}`,
     margin: props.withoutPadding ? 0 : theme.spacing(padding, -padding, -padding),
     [theme.breakpoints.down("sm")]: {
       margin: props.withoutPadding ? 0 : theme.spacing(paddingXs, -paddingXs, -paddingXs)
