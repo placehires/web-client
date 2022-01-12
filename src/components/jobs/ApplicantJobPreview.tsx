@@ -41,7 +41,6 @@ const ApplicantJobPreview: React.FC<ApplicantJobPreviewProps> = ({
         employmentType={job.employmentType}
         location={job.location}
         applicationInfo={applicationInfo}
-        withCompanyAvatar
       />
     </Card>
   );
