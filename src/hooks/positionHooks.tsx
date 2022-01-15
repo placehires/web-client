@@ -9,7 +9,7 @@ export const useIndustryPositions = (industryId: string, skip?: boolean) => {
       loadPositions({
         variables: { industry: industryId }
       });
-  }, [industryId, loadPositions]);
+  }, [industryId, skip, loadPositions]);
 
   return { ...data, loading: industryId && data.loading };
 };
