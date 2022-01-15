@@ -1,4 +1,4 @@
-import { Box, Grid, useMediaQuery } from "@mui/material";
+import { Box, Grid, Typography, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { navigate } from "gatsby";
 import React, { useEffect } from "react";
@@ -27,7 +27,8 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
   applications,
   loading,
   getNavigationPath,
-  showApplicationInfo
+  showApplicationInfo,
+  emptyDataText
 }) => {
   const [selectedApplicationIndex, setSelectedApplicationIndex] = React.useState(0);
   const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
@@ -49,6 +50,12 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
         <PageTitle title={title} subtitle={subtitle} marginTop />
         {loading ? (
           <LoadingComponent />
+        ) : !applications?.length ? (
+          <BoxLayout>
+            <Typography variant="h6" align="center">
+              {emptyDataText}
+            </Typography>
+          </BoxLayout>
         ) : (
           <Grid container spacing={3}>
             <Grid item sm={4} xs={12}>

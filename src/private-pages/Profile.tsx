@@ -5,7 +5,12 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import { useApplicantQuery, useRecruiterWithoutCompanyQuery } from "../generated/graphqlHooks";
+import { APPLICANT_ROLE } from "../constants/general";
+import {
+  useApplicantQuery,
+  useRecruiterWithoutCompanyQuery,
+  useSkillsQuery
+} from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
@@ -22,6 +27,9 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     variables: { id: uid },
     skip: !uid
   });
+  const { data: skillsData, loading: skillsLoading } = useSkillsQuery({
+    skip: !uid || user.role !== APPLICANT_ROLE
+  });
   const {
     data: recruiterData,
     loading: recruiterLoading,
@@ -30,7 +38,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     variables: { id: uid },
     skip: !uid
   });
-  const loading = applicantLoading || recruiterLoading;
+  const loading = applicantLoading || recruiterLoading || skillsLoading;
   const error = applicantError || recruiterError;
 
   if (!uid) {
@@ -45,7 +53,12 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
       ) : error ? (
         <h1>Oops, something went wrong</h1>
       ) : applicantData?.applicant ? (
-        <ApplicantProfile uid={uid} user={user} applicant={applicantData.applicant} />
+        <ApplicantProfile
+          uid={uid}
+          user={user}
+          applicant={applicantData.applicant}
+          allSkills={skillsData?.skills}
+        />
       ) : recruiterData?.recruiter ? (
         <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
       ) : (

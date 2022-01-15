@@ -33,12 +33,12 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   variant = "elevation",
   sx
 }) => {
-  const { classes } = useStyles({ withoutPadding, withoutMargin, minHeight });
+  const { classes, cx } = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Card className={`${classes.paper} ${className}`} variant={variant} sx={sx}>
+    <Card className={cx(classes.paper, className)} variant={variant} sx={sx}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (

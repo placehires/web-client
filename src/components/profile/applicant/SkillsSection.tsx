@@ -6,12 +6,11 @@ import { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
-import { useSkillsQuery } from "../../../generated/graphqlHooks";
+import { Skill } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
 import { splitArray } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import LoadingComponent from "../../LoadingComponent";
 import SkillsAddModal from "./SkillsAddModal";
 import SkillsEditModal from "./SkillsEditModal";
 
@@ -20,18 +19,25 @@ const visibleSkillsNum = 8;
 
 type SkillsSectionProps = {
   skills: string[];
+  allSkills: Skill[];
   isCurrentUser?: boolean;
   updateSkills: (skills: string[]) => Promise<ExecutionResult<any>>;
+  loadingUpdate: boolean;
 };
 
-const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, updateSkills }) => {
-  const { data: skillsData, loading } = useSkillsQuery();
+const SkillsSection: React.FC<SkillsSectionProps> = ({
+  skills,
+  isCurrentUser,
+  allSkills,
+  updateSkills,
+  loadingUpdate
+}) => {
   const [addOpen, openAdd, closeAdd] = useModalState();
   const [editOpen, openEdit, closeEdit] = useModalState();
 
   const skillsObjs = useMemo(
-    () => findSelectedOptions(skills, skillsData?.skills, "_id"),
-    [skillsData, skills]
+    () => findSelectedOptions(skills, allSkills, "_id"),
+    [allSkills, skills]
   );
   if (!skills) skills = [];
 
@@ -39,8 +45,6 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
   const visibleNum = isXs ? visibleSkillsNum / 2 : visibleSkillsNum;
 
   const [visibleSkills, expandableSkills] = splitArray(skillsObjs, visibleNum);
-
-  if (loading) return <LoadingComponent />;
 
   const skillColumns = (skills: typeof skillsObjs) => (
     <Grid container columnSpacing={3} rowSpacing={1}>
@@ -80,7 +84,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
         open={editOpen}
         onClose={closeEdit}
         onSave={updateSkills}
-        loading={loading}
+        loading={loadingUpdate}
       />
     </>
   );

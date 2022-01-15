@@ -507,7 +507,7 @@ export type Mutation = {
    *         Note: this may update user's custom claims, so refresh firebase token!
    *
    */
-  processSuccessfulCheckoutSession?: Maybe<Scalars['ID']>;
+  processSuccessfulCheckoutSession: Scalars['ID'];
   /** Update the read status of a notification to true */
   readNotification: Notification;
   /** Remove application, used when applicant decides not to send the application */
@@ -1785,7 +1785,7 @@ export type ProcessSuccessfulCheckoutSessionMutationVariables = Exact<{
 }>;
 
 
-export type ProcessSuccessfulCheckoutSessionMutation = { __typename?: 'Mutation', processSuccessfulCheckoutSession?: string };
+export type ProcessSuccessfulCheckoutSessionMutation = { __typename?: 'Mutation', processSuccessfulCheckoutSession: string };
 
 export type CreateBillingPortalSessionMutationVariables = Exact<{ [key: string]: never; }>;
 

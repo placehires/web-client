@@ -1,5 +1,5 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { Button, Hidden, Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { Link } from "gatsby";
 import React from "react";
 import BoxLayout from "../BoxLayout";
@@ -16,53 +16,45 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) =>
     <BoxLayout className={classes.matchingApplicationWrapper}>
       <CircularProgressWithLabel
         value={progressValue}
-        color="inherit"
+        color="primary"
         backgroundColor="default"
-        xsSize={135}
+        thickness={6}
       />
-      <div>
-        <Typography variant="h6" className={classes.matchingApplicationText} gutterBottom>
+      <div className={classes.textWrapper}>
+        <Typography variant="h5" color="primary" gutterBottom>
           Matching Application
         </Typography>
-        <Typography variant="body1">
-          <Hidden lgDown>
-            Complete the application for accurate matching. By fulfilling one <br />
-            application, you can get matched with others.
-          </Hidden>
+        <Typography>
+          Complete the application for accurate matching. By fulfilling one <br />
+          application, you can get matched with others.
         </Typography>
+        <Button
+          component={Link}
+          to="/app/questionnaire"
+          variant="contained"
+          size="large"
+          className={classes.questionnaireButton}
+        >
+          <Typography>{progressValue ? "Resume" : "Start"}</Typography>
+        </Button>
       </div>
-      <Button
-        component={Link}
-        to="/app/questionnaire"
-        variant="contained"
-        className={classes.questionnaireButton}
-      >
-        <Typography noWrap color="primary">
-          {progressValue ? "Resume" : "Start"}
-        </Typography>
-      </Button>
     </BoxLayout>
   );
 };
 
 const useStyles = makeStyles()((theme) => ({
   matchingApplicationWrapper: {
-    backgroundColor: "#513291",
+    height: "100%",
     border: "1px solid #BCBCBC",
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-between",
-    color: "#fff"
+    justifyContent: "space-between"
   },
-  matchingApplicationText: {
-    [theme.breakpoints.only("xs")]: {
-      width: "min-content",
-      textAlign: "center"
-    }
+  textWrapper: {
+    marginLeft: theme.spacing(2)
   },
   questionnaireButton: {
-    backgroundColor: "#fff",
-    textTransform: "none"
+    marginTop: theme.spacing(2)
   }
 }));
 

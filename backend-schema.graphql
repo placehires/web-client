@@ -525,7 +525,7 @@ type Mutation {
           Note: this may update user's custom claims, so refresh firebase token!
         
   """
-  processSuccessfulCheckoutSession(sessionId: ID!): ID
+  processSuccessfulCheckoutSession(sessionId: ID!): ID!
 
   """Update the read status of a notification to true"""
   readNotification(id: ID!): Notification!

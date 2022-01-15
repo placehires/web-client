@@ -1,5 +1,5 @@
 import { makeStyles } from "@matchii-dev/react-component-library";
-import { KeyboardArrowDown } from "@mui/icons-material";
+import { KeyboardArrowDownRounded } from "@mui/icons-material";
 import { Radio, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { QuestionOption } from "../../../generated/graphqlTypes";
@@ -84,11 +84,15 @@ const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNe
       </table>
       {onNext && (
         <div className={classes.arrowDownWrapper}>
-          <KeyboardArrowDown
-            color="primary"
+          <KeyboardArrowDownRounded
             fontSize="large"
-            style={{
-              cursor: completed ? "pointer" : "not-allowed"
+            sx={{
+              cursor: completed ? "pointer" : "not-allowed",
+              opacity: completed ? 1 : 0.5,
+              background: "#4A148C",
+              borderRadius: "50%",
+              color: "white",
+              pt: "3px"
             }}
             onClick={() => {
               if (completed) {
@@ -104,7 +108,9 @@ const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNe
 
 const useStyles = makeStyles()((theme) => ({
   box: {
-    overflowX: "auto"
+    overflowX: "auto",
+    paddingTop: theme.spacing(4),
+    paddingBottom: theme.spacing(4)
   },
   table: {
     width: "100%"

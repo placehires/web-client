@@ -130,7 +130,12 @@ let theme = createTheme({
         root: {
           fontWeight: 500,
           borderRadius: CARD_BORDER_RADIUS,
-          textTransform: "none"
+          textTransform: "none",
+          "&.Mui-disabled": {
+            cursor: "not-allowed"
+            // TODO: figure out color
+            // opacity: 0.5,
+          }
         },
         sizeSmall: {
           padding: "6px 12px"

@@ -15,7 +15,6 @@ type DirectPaymentProps = RouteComponentProps;
 const DirectPayment: React.FC<DirectPaymentProps> = () => {
   const query = useQueryParams();
   const user = useUser();
-  console.log(user);
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
 
