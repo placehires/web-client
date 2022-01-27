@@ -1,6 +1,6 @@
-import { findLabel, makeStyles } from "@matchii-dev/react-component-library";
 import { Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { findLabel, makeStyles } from "@placehires/react-component-library";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";

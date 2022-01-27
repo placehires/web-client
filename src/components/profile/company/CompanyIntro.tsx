@@ -1,8 +1,8 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Edit } from "@mui/icons-material";
 import { Avatar, Button, IconButton, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { Company } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";

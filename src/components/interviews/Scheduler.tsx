@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Event } from "@mui/icons-material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { Calendar, DateLocalizer, SlotInfo, Views } from "react-big-calendar";
 

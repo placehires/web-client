@@ -1,10 +1,10 @@
+import { Box, Checkbox, Grid, Typography } from "@mui/material";
 import {
-  catchAndDisplayFieldError,
+  displayFieldErrorOnMatchingError,
   ExtendedButton,
   FormikTextField,
   makeStyles
-} from "@matchii-dev/react-component-library";
-import { Box, Checkbox, Grid, Typography } from "@mui/material";
+} from "@placehires/react-component-library";
 import { Formik } from "formik";
 import React from "react";
 import * as yup from "yup";
@@ -55,7 +55,12 @@ const BusinessSignupForm = () => {
             }
           }
         });
-        await catchAndDisplayFieldError(signUpPromise, formikHelpers, "email", ErrorCode.CONFLICT);
+        await displayFieldErrorOnMatchingError(
+          signUpPromise,
+          formikHelpers,
+          "email",
+          ErrorCode.CONFLICT
+        );
         logSignUp();
         await login(email, password);
       }}

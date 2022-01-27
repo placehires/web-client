@@ -1,4 +1,3 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import {
   AssignmentTurnedInOutlined,
   DateRange,
@@ -8,6 +7,7 @@ import {
   Schedule
 } from "@mui/icons-material";
 import { Avatar, Card, Hidden, IconButton, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";

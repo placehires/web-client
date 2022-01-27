@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Button, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import { noBackgroundWrapper, TEXT_CAPITALIZE } from "../../constants/styles";

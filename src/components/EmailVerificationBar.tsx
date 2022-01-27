@@ -1,5 +1,5 @@
-import { alertError, alertSuccess, makeStyles } from "@matchii-dev/react-component-library";
 import { AppBar, Button, Typography } from "@mui/material";
+import { alertError, alertSuccess, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { StatusCode } from "../constants/general";
 import { EMAIL_BAR_HEIGHT } from "../constants/styles";

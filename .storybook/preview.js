@@ -7,6 +7,10 @@ import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
+import AdapterDateFns from "@mui/lab/AdapterDateFns";
+import LocalizationProvider from "@mui/lab/LocalizationProvider";
+import { PositionsDocument } from "../src/generated/graphqlTypes";
+import { ALL_POSITIONS } from "../src/stories/data/positions";
 
 // Gatsby config
 global.___loader = {
@@ -27,12 +31,14 @@ export const muiCache = createCache({
 
 const StylesDecorator = (storyFn) => (
   <CacheProvider value={muiCache}>
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
     <ThemeProvider theme={theme}>
       <>
         <CssBaseline />
         {storyFn()}
       </>
     </ThemeProvider>
+    </LocalizationProvider>
   </CacheProvider>
 );
 
@@ -41,6 +47,21 @@ addDecorator(StylesDecorator);
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },
   apolloClient: {
-    MockedProvider
+    MockedProvider,
+    mocks: [
+      {
+        request: {
+          query: PositionsDocument,
+          variables: {
+            industry: "60c112a9f9afc409aeea8233"
+          }
+        },
+        result: {
+          data: {
+            positions: ALL_POSITIONS
+          }
+        }
+      }
+    ]
   }
 };

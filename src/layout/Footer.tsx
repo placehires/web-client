@@ -1,7 +1,7 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { FacebookOutlined, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
-import { Avatar, Container, Grid, Link as MLink, Typography } from "@mui/material";
+import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql, Link, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
@@ -9,9 +9,9 @@ import { PUBLIC_LINKS } from "../constants/general";
 
 const LOGO_QUERY = graphql`
   {
-    logo: file(relativePath: { eq: "logoFillWhite.png" }) {
+    logo: file(relativePath: { eq: "logoWhite.png" }) {
       childImageSharp {
-        gatsbyImageData(width: 35, height: 40, quality: 100, layout: FIXED, placeholder: BLURRED)
+        gatsbyImageData(height: 30, layout: FIXED)
       }
     }
   }
@@ -27,19 +27,9 @@ const Footer: React.FC = () => {
       <Container>
         <Grid container spacing={4}>
           <Grid item md={6} xs={12} sx={{ textAlign: { xs: "center", md: "unset" } }}>
-            <Avatar
-              sx={{
-                height: 80,
-                width: 80,
-                bgcolor: "transparent",
-                mb: 2,
-                display: "inline-flex"
-              }}
-            >
-              <GatsbyImage image={logoFixed} loading="eager" alt="" />
-            </Avatar>
+            <GatsbyImage className={classes.logo} image={logoFixed} loading="eager" alt="" />
             <Typography paragraph>
-              © 2021 Matchii. All Rights Reserved <br /> support@matchii.io
+              © 2021 Placehires. All Rights Reserved <br /> support@placehires.com
             </Typography>
             <MLink
               component={Link}
@@ -90,22 +80,22 @@ const Footer: React.FC = () => {
               <SocialMediaLogo
                 href="https://www.facebook.com/matchii.io/"
                 Icon={FacebookOutlined}
-                titleAccess="Matchii Facebook Link"
+                titleAccess="Placehires Facebook Link"
               />
               <SocialMediaLogo
                 href="https://www.instagram.com/matchii.io/"
                 Icon={Instagram}
-                titleAccess="Matchii Instagram Link"
+                titleAccess="Placehires Instagram Link"
               />
               <SocialMediaLogo
                 href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"
                 Icon={YouTube}
-                titleAccess="Matchii Youtube Link"
+                titleAccess="Placehires Youtube Link"
               />
               <SocialMediaLogo
                 href="https://linkedin.com/company/matchii"
                 Icon={LinkedIn}
-                titleAccess="Matchii LinkedIn Link"
+                titleAccess="Placehires LinkedIn Link"
               />
             </Box>
           </Grid>
@@ -143,6 +133,11 @@ const useStyles = makeStyles()((theme) => ({
     color: "#fff",
     backgroundColor: theme.palette.primary.main,
     padding: theme.spacing(6)
+  },
+  logo: {
+    display: "inline-flex",
+    marginBottom: theme.spacing(2),
+    top: -2
   }
 }));
 

@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { Avatar, Box, Button, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import React from "react";
 import LoginForm from "../../components/auth/LoginForm";

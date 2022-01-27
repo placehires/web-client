@@ -1,4 +1,4 @@
-import { alertError, alertInfo, alertSuccess } from "@matchii-dev/react-component-library";
+import { alertError, alertInfo, alertSuccess } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {

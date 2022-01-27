@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { MDXProvider, MDXProviderProps } from "@mdx-js/react";
 import { Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import classNames from "classnames";
 import React, { useMemo } from "react";
 

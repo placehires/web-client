@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Link as GLink } from "gatsby";
 import React from "react";
 import applicantImage from "../../assets/applicantChoose.png";

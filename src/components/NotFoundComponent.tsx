@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { GlobalStyles, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";

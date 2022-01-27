@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Grid } from "@mui/material";
 import { Theme } from "@mui/material/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { noBackgroundWrapper } from "../../constants/styles";
 import InfoSection from "./InfoSection";

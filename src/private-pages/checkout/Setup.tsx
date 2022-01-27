@@ -1,5 +1,5 @@
-import { alertInfo, alertSuccess } from "@matchii-dev/react-component-library";
 import { Button } from "@mui/material";
+import { alertInfo, alertSuccess } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import { useProcessSuccessfulCheckoutSessionMutation } from "../../generated/graphqlHooks";

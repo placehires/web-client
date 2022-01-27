@@ -1,9 +1,9 @@
+import { Grid } from "@mui/material";
 import {
   findSelectedOption,
   FormikDialog,
   FormikTextField
-} from "@matchii-dev/react-component-library";
-import { Grid } from "@mui/material";
+} from "@placehires/react-component-library";
 import { omit } from "lodash";
 import React from "react";
 import * as yup from "yup";

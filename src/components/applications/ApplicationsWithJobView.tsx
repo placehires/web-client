@@ -42,7 +42,7 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
 
   const maxHeight = smDown
     ? "auto"
-    : `calc(100vh - ${TOOLBAR_HEIGHT}px - ${mdDown ? "76" : "80"}px - 4rem)`;
+    : `calc(100vh - ${TOOLBAR_HEIGHT}px - ${mdDown ? "68" : "76"}px - 4.5rem)`;
 
   return (
     <>

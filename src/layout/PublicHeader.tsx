@@ -1,4 +1,3 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
@@ -15,6 +14,7 @@ import {
   Toolbar,
   useTheme
 } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import classNames from "classnames";
 import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
@@ -58,7 +58,6 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   const mainHeaderSection = (
     <Toolbar>
       <Container
-        disableGutters
         sx={{
           display: "flex",
           justifyContent: "space-between",

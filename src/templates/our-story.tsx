@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Container, Grid, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import React from "react";

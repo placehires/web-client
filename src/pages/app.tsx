@@ -1,7 +1,7 @@
-import { ConfirmProvider } from "@matchii-dev/react-component-library";
 import AdapterDateFns from "@mui/lab/AdapterDateFns";
 import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import { GlobalStyles } from "@mui/material";
+import { ConfirmProvider } from "@placehires/react-component-library";
 import { Router } from "@reach/router";
 import React, { memo } from "react";
 import NotFoundComponent from "../components/NotFoundComponent";

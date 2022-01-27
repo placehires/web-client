@@ -1,5 +1,5 @@
-import { ExtendedButton } from "@matchii-dev/react-component-library";
 import { Box, Typography } from "@mui/material";
+import { ExtendedButton } from "@placehires/react-component-library";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import IntroSection from "../IntroSection";

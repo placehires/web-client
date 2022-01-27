@@ -3,7 +3,7 @@ import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
-import { alertAction, alertError, inBrowser } from "@matchii-dev/react-component-library";
+import { alertAction, alertError, inBrowser } from "@placehires/react-component-library";
 import * as Sentry from "@sentry/gatsby";
 import { withScalars } from "apollo-link-scalars";
 import { createUploadLink } from "apollo-upload-client";

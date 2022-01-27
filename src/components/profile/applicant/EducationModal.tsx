@@ -3,7 +3,7 @@ import {
   getInitialValues,
   updateCacheAfterAdd,
   updateCacheAfterRemove
-} from "@matchii-dev/react-component-library";
+} from "@placehires/react-component-library";
 import React from "react";
 import {
   useAddApplicantEducationMutation,

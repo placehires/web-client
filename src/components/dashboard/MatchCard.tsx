@@ -1,10 +1,4 @@
 import {
-  alertSuccess,
-  ExtendedButton,
-  makeStyles,
-  updateCacheAfterRemove
-} from "@matchii-dev/react-component-library";
-import {
   AssignmentTurnedInOutlined,
   Block,
   ChatBubbleOutline,
@@ -13,6 +7,12 @@ import {
   Help
 } from "@mui/icons-material";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
+import {
+  alertSuccess,
+  ExtendedButton,
+  makeStyles,
+  updateCacheAfterRemove
+} from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";

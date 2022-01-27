@@ -1,4 +1,4 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import { navigate } from "gatsby";
 import { chunk, inRange, pick } from "lodash";
@@ -7,6 +7,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import QuestionnaireCompletedCover from "../components/questionnaire/QuestionnaireCompletedCover";
 import QuestionnaireStartCover from "../components/questionnaire/QuestionnaireStartCover";
 import MatrixQuestion, { MatrixAnswer } from "../components/questionnaire/questions/MatrixQuestion";
+import { PRIVATE_HOME } from "../constants/general";
 import {
   useQuestionnaireResultProgressQuery,
   useQuestionnaireResultQuery,
@@ -68,12 +69,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
       </PrivateLayout>
     );
 
-  const progress = questionnaireProgressData.questionnaireResultProgress;
+  const progress = questionnaireProgressData?.questionnaireResultProgress;
 
   return (
     <PrivateLayout fullHeight className={classes.wrapper}>
       {completed || progress === 100 ? (
-        <QuestionnaireCompletedCover onContinue={() => navigate("/app/dashboard")} />
+        <QuestionnaireCompletedCover onContinue={() => navigate(PRIVATE_HOME)} />
       ) : showCover ? (
         <QuestionnaireStartCover progress={progress} onContinue={() => setShowCover(false)} />
       ) : loadingQuestionnaireResult ? (

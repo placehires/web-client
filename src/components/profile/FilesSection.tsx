@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Close, CloudUploadOutlined } from "@mui/icons-material";
 import { Box, Button, IconButton, Link, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { ReactComponent as PdfSvg } from "../../assets/icons/pdfFile.svg";
 import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";

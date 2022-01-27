@@ -28,7 +28,7 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout seoTitle={seoTitle}>
-      <IntroSection image={headerImage} title="Restaurants" />
+      <IntroSection image={headerImage} title="Restaurants" imageOverlay />
       <Container>
         <InfoWithVideo
           header={header}

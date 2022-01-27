@@ -1,4 +1,4 @@
-import { alertError } from "@matchii-dev/react-component-library";
+import { alertError } from "@placehires/react-component-library";
 import { useCreateSetupCheckoutSessionMutation } from "../generated/graphqlHooks";
 import { useGlobalContext } from "./contextHooks";
 

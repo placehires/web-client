@@ -1,7 +1,7 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
+import { makeStyles } from "@placehires/react-component-library";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";

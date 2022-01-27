@@ -1,10 +1,10 @@
+import { Button } from "@mui/material";
 import {
   alertError,
   alertInfo,
   alertSuccess,
   navigateOut
-} from "@matchii-dev/react-component-library";
-import { Button } from "@mui/material";
+} from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {

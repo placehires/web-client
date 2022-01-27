@@ -1,9 +1,9 @@
+import { Typography } from "@mui/material";
+import { Breakpoint, Theme } from "@mui/material/styles";
 import {
   makeStyles,
   mergeTwoConditionalStylesResponsively
-} from "@matchii-dev/react-component-library";
-import { Typography } from "@mui/material";
-import { Breakpoint, Theme } from "@mui/material/styles";
+} from "@placehires/react-component-library";
 import classNames from "classnames";
 import React from "react";
 

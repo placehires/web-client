@@ -1,4 +1,4 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { LAYOUT_PADDING } from "../constants/styles";
 import Footer from "./Footer";

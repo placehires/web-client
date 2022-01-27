@@ -1,5 +1,5 @@
-import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import Grid from "@mui/material/Grid";
+import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { login } from "../../services/authService";

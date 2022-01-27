@@ -2,7 +2,7 @@ import {
   FormikAutocomplete,
   FormikDialog,
   removeOptions
-} from "@matchii-dev/react-component-library";
+} from "@placehires/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
 import { useSkillsQuery } from "../../../generated/graphqlHooks";

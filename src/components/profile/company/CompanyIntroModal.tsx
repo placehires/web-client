@@ -1,8 +1,5 @@
-import {
-  DialogSaveDeleteActions,
-  DialogTitleWithClose
-} from "@matchii-dev/react-component-library";
 import { Dialog, DialogContent, TextField } from "@mui/material";
+import { DialogSaveDeleteActions, DialogTitleWithClose } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
 import { Company } from "../../../generated/graphqlTypes";

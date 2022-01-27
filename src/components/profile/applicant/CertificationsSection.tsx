@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Divider, Link } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { profileItemDivider } from "../../../constants/styles";

@@ -1,8 +1,8 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Avatar, Chip } from "@mui/material";
 import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import { Box } from "@mui/system";
+import { makeStyles } from "@placehires/react-component-library";
 import { format, isSameYear } from "date-fns";
 import { Link } from "gatsby";
 import { IGatsbyImageData } from "gatsby-plugin-image";

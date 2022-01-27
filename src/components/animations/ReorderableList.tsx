@@ -1,4 +1,4 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
+import { makeStyles } from "@placehires/react-component-library";
 import { motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import { Position, useMeasurePosition, usePositionReorder } from "../../hooks/animationHooks";

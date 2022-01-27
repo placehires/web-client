@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Button, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import questionnaireEnd from "../../assets/questionnaireEnd.png";
 import BoxLayout from "../BoxLayout";

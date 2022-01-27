@@ -23,6 +23,14 @@ module.exports = {
   addons: [
     "@storybook/addon-links",
     "@storybook/addon-essentials",
+    {
+      name: "@storybook/addon-storysource",
+      options: {
+        rule: {
+          test: /\.stories\.tsx?$/
+        }
+      }
+    },
     "storybook-addon-apollo-client"
   ],
   core: {
@@ -68,7 +76,7 @@ module.exports = {
     config.module.rules.push({
       test: /\.svg$/,
       enforce: "pre",
-      use: ["@svgr/webpack"],
+      use: ["@svgr/webpack", "url-loader"],
       exclude: /fonts\/.*\.svg/,
       include: path.resolve(__dirname, "../")
     });

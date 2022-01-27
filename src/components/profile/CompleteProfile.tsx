@@ -1,8 +1,8 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import DescriptionIcon from "@mui/icons-material/Description";
 import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
 import { Button, Grid, Hidden, Theme, Typography } from "@mui/material";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";

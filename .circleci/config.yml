@@ -60,7 +60,7 @@ jobs:
             curl -L "https://github.com/stedolan/jq/releases/download/jq-1.6/jq-osx64" -o jq
             chmod +x jq
             target_branch=$(
-              curl https://api.github.com/repos/matchii-dev/web-client/pulls/${CIRCLE_PR_NUMBER} --header "Authorization: token $GITHUB_TOKEN" | ./jq '.base.ref' | tr -d '"'
+              curl https://api.github.com/repos/placehires/web-client/pulls/${CIRCLE_PR_NUMBER} --header "Authorization: token $GITHUB_TOKEN" | ./jq '.base.ref' | tr -d '"'
             )
             git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
             git push --set-upstream origin ${CIRCLE_BRANCH}

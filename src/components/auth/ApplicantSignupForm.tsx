@@ -1,10 +1,10 @@
+import Grid from "@mui/material/Grid";
 import {
-  catchAndDisplayFieldError,
+  displayFieldErrorOnMatchingError,
   ExtendedButton,
   FormikTextField,
   makeStyles
-} from "@matchii-dev/react-component-library";
-import Grid from "@mui/material/Grid";
+} from "@placehires/react-component-library";
 import { Formik } from "formik";
 import React from "react";
 import * as yup from "yup";
@@ -45,7 +45,12 @@ const ApplicantSignupForm = () => {
             }
           }
         });
-        await catchAndDisplayFieldError(signUpPromise, formikHelpers, "email", ErrorCode.CONFLICT);
+        await displayFieldErrorOnMatchingError(
+          signUpPromise,
+          formikHelpers,
+          "email",
+          ErrorCode.CONFLICT
+        );
         logSignUp();
         await login(email, password);
       }}

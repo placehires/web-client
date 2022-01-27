@@ -1,10 +1,10 @@
+import { TextField, Typography } from "@mui/material";
+import Rating from "@mui/material/Rating";
 import {
   alertSuccess,
   ItemOperationsDialog,
   makeStyles
-} from "@matchii-dev/react-component-library";
-import { TextField, Typography } from "@mui/material";
-import Rating from "@mui/material/Rating";
+} from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
 import { handleInputChangeWithName } from "../../utils/inputUtils";

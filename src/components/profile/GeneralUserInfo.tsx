@@ -1,6 +1,10 @@
 import React, { useState } from "react";
+import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
-import BoxLayout from "../BoxLayout";
+import { useUser } from "../../hooks/authHooks";
+import { useModalState } from "../../hooks/dialogHooks";
+import { useIndustryPositions } from "../../hooks/positionHooks";
+import JobPreferencesModal from "./applicant/JobPreferencesModal";
 import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
 import UserIntroModal from "./UserIntroModal";
@@ -8,47 +12,44 @@ import UserIntroModal from "./UserIntroModal";
 interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
   isCurrentUser?: boolean;
-  education?: any[];
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ isCurrentUser, info, education }) => {
-  const { firstName, lastName, summary, avatarURL, headline } = info;
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info }) => {
+  const { firstName, lastName, summary, avatarURL } = info;
+  const user = useUser();
   const [openIntro, setOpenIntro] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
+  const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
+  const { data: positionsData, loading: loadingPositions } = useIndustryPositions(
+    info.industryId,
+    !("jobPreferences" in info && info.jobPreferences?.seeking)
+  );
   const location = "Toronto, Ontario"; // TODO: LOCATION
+  const modalIntroProps =
+    user.uid === info._id ? { setEditModal: setOpenIntro, setOpenAbout, openJobPref } : {};
 
   return (
-    <BoxLayout
-      withoutMargin
-      sx={{
-        position: "relative",
-        zIndex: 1,
-        ":after": {
-          content: "''",
-          position: "absolute",
-          top: 0,
-          left: 0,
-          height: 115,
-          width: "100%",
-          bgcolor: "secondary.main",
-          zIndex: -1
-        }
-      }}
-    >
+    <>
       <AvatarIntro
         avatarURL={avatarURL}
-        setEditModal={isCurrentUser && setOpenIntro}
-        setOpenAbout={isCurrentUser && setOpenAbout}
         title={`${firstName} ${lastName}`}
         location={location}
-        headline={headline}
-        applicant={"jobPreferences" in info && info}
-        about={summary}
-        education={education}
+        about={user.role === APPLICANT_ROLE ? summary : undefined}
+        jobPreferences={"jobPreferences" in info && info.jobPreferences}
+        positions={positionsData?.positions}
+        email={info.email}
+        {...modalIntroProps}
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
-    </BoxLayout>
+      <JobPreferencesModal
+        defaultJobPreferences={"jobPreferences" in info && info.jobPreferences}
+        open={jobPrefOpen}
+        onClose={closeJobPref}
+        positions={positionsData?.positions}
+        loadingPositions={loadingPositions}
+      />
+    </>
   );
 };
 

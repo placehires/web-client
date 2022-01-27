@@ -1,4 +1,4 @@
-import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
+import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 
 type OauthButtonProps = {

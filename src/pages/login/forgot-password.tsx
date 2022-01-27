@@ -1,11 +1,11 @@
+import { Container, GlobalStyles, Typography } from "@mui/material";
+import TextField from "@mui/material/TextField";
 import {
   alertError,
   alertSuccess,
   ExtendedButton,
   makeStyles
-} from "@matchii-dev/react-component-library";
-import { Container, GlobalStyles, Typography } from "@mui/material";
-import TextField from "@mui/material/TextField";
+} from "@placehires/react-component-library";
 import { navigate } from "gatsby";
 import React, { useState } from "react";
 import { useAuthRedirect } from "../../hooks/authHooks";

@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Avatar } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import { navigate } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";

@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Avatar, Grid, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";

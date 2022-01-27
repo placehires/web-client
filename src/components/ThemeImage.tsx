@@ -1,4 +1,4 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useRef, useState } from "react";
 import { handleImagePreview } from "../utils/inputUtils";
 

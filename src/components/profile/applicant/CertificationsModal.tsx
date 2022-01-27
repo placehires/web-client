@@ -5,7 +5,7 @@ import {
   removeOptions,
   updateCacheAfterAdd,
   updateCacheAfterRemove
-} from "@matchii-dev/react-component-library";
+} from "@placehires/react-component-library";
 import React, { useMemo } from "react";
 import * as yup from "yup";
 import {

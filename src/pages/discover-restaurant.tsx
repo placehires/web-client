@@ -1,7 +1,7 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import CheckIcon from "@mui/icons-material/Check";
 import ClearIcon from "@mui/icons-material/Clear";
 import { Box, Button, Grid, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import PreviewCard from "../components/PreviewCard";
 import { LAYOUT_PADDING } from "../constants/styles";

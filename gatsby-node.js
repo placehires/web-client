@@ -1,7 +1,7 @@
 const path = require("path");
 const fmImagesToRelative = require("./fmImagesToRelative");
 
-exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
+exports.onCreateWebpackConfig = ({ actions, stage, plugins, loaders }) => {
   const additionalPlugins = [plugins.provide({ Buffer: ["buffer", "Buffer"] })];
   if (stage === "build-javascript" || stage === "develop") {
     additionalPlugins.push(plugins.provide({ process: "process/browser" }));
@@ -18,6 +18,19 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins }) => {
     },
     plugins: additionalPlugins
   });
+  // Fix self is not defined webpack error
+  if (stage === "develop-html" || stage === "build-html") {
+    actions.setWebpackConfig({
+      module: {
+        rules: [
+          {
+            test: /react-notifications-component/,
+            use: loaders.null()
+          }
+        ]
+      }
+    });
+  }
 };
 
 exports.createPages = async ({ actions, graphql, reporter }) => {

@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { AddCircle, SvgIconComponent } from "@mui/icons-material";
 import { IconButton, Tooltip, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 
 type PageTitleProps = {
@@ -59,8 +59,7 @@ const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
   },
   action: {
     position: "absolute",
-    right: -48,
-    marginTop: 2
+    right: -48
   }
 }));
 

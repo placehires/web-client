@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Button, Card, SxProps, Typography } from "@mui/material";
+import { Button, Paper, SxProps, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
@@ -38,7 +38,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Card className={cx(classes.paper, className)} variant={variant} sx={sx}>
+    <Paper className={cx(classes.paper, className)} variant={variant} sx={sx}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (
@@ -53,7 +53,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
           </Button>
         </div>
       )}
-    </Card>
+    </Paper>
   );
 };
 

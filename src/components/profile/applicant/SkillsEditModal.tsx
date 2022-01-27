@@ -1,10 +1,10 @@
+import DeleteIcon from "@mui/icons-material/Delete";
+import { IconButton, Typography, useMediaQuery } from "@mui/material";
 import {
   findSelectedOptions,
   ItemOperationsDialog,
   makeStyles
-} from "@matchii-dev/react-component-library";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { IconButton, Typography, useMediaQuery } from "@mui/material";
+} from "@placehires/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
 import { Skill } from "../../../generated/graphqlTypes";

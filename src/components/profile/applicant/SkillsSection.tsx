@@ -1,9 +1,9 @@
-import { findSelectedOptions } from "@matchii-dev/react-component-library";
 import { FiberManualRecord } from "@mui/icons-material";
 import { Box, useMediaQuery } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import { findSelectedOptions } from "@placehires/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
 import { Skill } from "../../../generated/graphqlTypes";

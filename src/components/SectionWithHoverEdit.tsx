@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { EditOutlined } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 
 type SectionWithHoverEditProps = {

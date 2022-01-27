@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import PublicLayout from "../layout/PublicLayout";
 

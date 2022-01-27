@@ -1,7 +1,7 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { CircularProgress, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 
 const defaultBackgroundColor = "#cccccc";

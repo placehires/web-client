@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { useTheme } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";

@@ -1,5 +1,5 @@
-import { withStyles } from "@matchii-dev/react-component-library";
 import { LinearProgress, LinearProgressProps } from "@mui/material";
+import { withStyles } from "@placehires/react-component-library";
 import React from "react";
 
 export type AdditionalLinearProgressProps = {

@@ -1,12 +1,12 @@
+import { Avatar, Button, ButtonProps, Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
+import { Box } from "@mui/system";
 import {
   alertSuccess,
   makeStyles,
   updateCacheAfterRemove,
   useConfirm
-} from "@matchii-dev/react-component-library";
-import { Avatar, Button, ButtonProps, Divider } from "@mui/material";
-import Typography from "@mui/material/Typography";
-import { Box } from "@mui/system";
+} from "@placehires/react-component-library";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";

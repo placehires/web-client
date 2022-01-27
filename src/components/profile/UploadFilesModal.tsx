@@ -1,5 +1,5 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
 import { Grid } from "@mui/material";
+import { ItemOperationsDialog } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useUpdateApplicantResumeMutation } from "../../generated/graphqlHooks";
 

@@ -1,5 +1,5 @@
-import { alertError, makeStyles } from "@matchii-dev/react-component-library";
 import { Box } from "@mui/material";
+import { alertError, makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { dividerWithContent } from "../../constants/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";

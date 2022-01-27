@@ -1,4 +1,3 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@mui/icons-material";
 import {
   Button,
@@ -11,6 +10,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import PreviewCard from "../components/PreviewCard";
 import PublicLayout from "../layout/PublicLayout";

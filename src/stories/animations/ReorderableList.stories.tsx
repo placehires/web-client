@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { IconButton, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 import ReorderableList, { ReorderableListProps } from "../../components/animations/ReorderableList";

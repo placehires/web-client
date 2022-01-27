@@ -65,7 +65,7 @@ Isolate reusable components, and develop them using StoryBook. To run StoryBook,
 $ npm run storybook
 ```
 
-Components (and utils) that can be reused in `admin-client` also can should be developed in a separate package: https://github.com/matchii-dev/react-component-library.
+Components (and utils) that can be reused in `admin-client` also can should be developed in a separate package: https://github.com/placehires/react-component-library.
 
 You can read the guide in the introduction.
 

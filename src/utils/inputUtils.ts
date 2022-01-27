@@ -1,4 +1,4 @@
-import { alertError, keyInObject } from "@matchii-dev/react-component-library";
+import { alertError, keyInObject } from "@placehires/react-component-library";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
 
 export const handleImagePreview = (

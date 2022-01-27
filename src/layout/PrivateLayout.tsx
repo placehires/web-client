@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import Container from "@mui/material/Container";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import EmailVerificationBar from "../components/EmailVerificationBar";
 import { LAYOUT_PADDING } from "../constants/styles";

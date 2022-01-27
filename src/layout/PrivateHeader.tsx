@@ -1,4 +1,3 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import {
   AccountBox,
   ExitToApp,
@@ -25,6 +24,7 @@ import {
 } from "@mui/material";
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { Box } from "@mui/system";
+import { makeStyles } from "@placehires/react-component-library";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
 import React, { useState } from "react";
@@ -152,7 +152,7 @@ const PrivateHeader: React.FC = () => {
 
   return (
     <AppBar position="static" color="primary">
-      <Toolbar disableGutters>
+      <Toolbar>
         <Container
           maxWidth="lg"
           sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
@@ -166,8 +166,8 @@ const PrivateHeader: React.FC = () => {
                   alignItems: "center"
                 }}
               >
-                <HeaderItem href="/app/dashboard" icon={Home}>
-                  Dashboard
+                <HeaderItem href={`/app/${user.uid}`} icon={Home}>
+                  Home
                 </HeaderItem>
                 {user.role === APPLICANT_ROLE && (
                   <HeaderItem href="/app/applications" icon={Note}>

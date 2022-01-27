@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Divider, Link } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { COMPANY_SIZE_OPTIONS } from "../../../constants/general";
 import { Company } from "../../../generated/graphqlTypes";

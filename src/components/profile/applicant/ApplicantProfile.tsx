@@ -3,6 +3,7 @@ import React from "react";
 import { AuthUser } from "../../../contexts/AuthUserContext";
 import { useUpdateApplicantSkillsMutation } from "../../../generated/graphqlHooks";
 import { Applicant, Skill } from "../../../generated/graphqlTypes";
+import QuestionnaireBox from "../../dashboard/QuestionnaireBox";
 import FileSection from "../FilesSection";
 import GeneralUserInfo from "../GeneralUserInfo";
 import CertificationsSection from "./CertificationsSection";
@@ -10,15 +11,20 @@ import EducationSection from "./EducationSection";
 import ExperiencesSection from "./ExperiencesSection";
 import SkillsSection from "./SkillsSection";
 
-type ApplicantProfileProps = {
-  uid: string;
+export type ApplicantProfileProps = {
   user: AuthUser;
   applicant: Applicant;
+  questionnaireProgress: number;
   allSkills: Skill[];
 };
 
-const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applicant, allSkills }) => {
-  const isCurrentUser = user.uid == uid;
+const ApplicantProfile: React.FC<ApplicantProfileProps> = ({
+  user,
+  applicant,
+  allSkills,
+  questionnaireProgress
+}) => {
+  const isCurrentUser = user.uid == applicant._id;
   const [updateSkills, { loading: loadingUpdate }] = useUpdateApplicantSkillsMutation();
 
   const handleSkillsUpdate = (skills: string[]) => {
@@ -32,18 +38,17 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({ uid, user, applican
   return (
     <Grid container spacing={3}>
       <Grid item sm={4} xs={12}>
-        <GeneralUserInfo
-          info={applicant}
-          isCurrentUser={isCurrentUser}
-          education={applicant.education.slice().reverse()}
-        />
+        <GeneralUserInfo info={applicant} isCurrentUser={isCurrentUser} />
       </Grid>
-      <Grid item sm={8} xs={12}>
+      <Grid item xs={12} sm={8}>
+        {isCurrentUser && questionnaireProgress !== 100 && (
+          <QuestionnaireBox progressValue={questionnaireProgress} />
+        )}
         <FileSection isCurrentUser={isCurrentUser} resumeUrl={applicant.resumeURL} />
         <ExperiencesSection experiences={applicant.experience} isCurrentUser={isCurrentUser} />
         {isCurrentUser && (
           <EducationSection
-            education={applicant.education.slice().reverse()}
+            education={(applicant.education || []).slice().reverse()}
             isCurrentUser={isCurrentUser}
           />
         )}

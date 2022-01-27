@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Add, EditOutlined } from "@mui/icons-material";
 import { Button, IconButton, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 
 type ActionOptions = "edit" | "add" | string; // pass string to have a button

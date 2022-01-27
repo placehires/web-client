@@ -1,5 +1,5 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Button, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import BoxLayout from "../BoxLayout";
@@ -7,10 +7,11 @@ import CircularProgressWithLabel from "../progress/CircularProgressWithLabel";
 
 type QuestionnaireBoxProps = {
   progressValue: number;
+  fullHeight?: boolean;
 };
 
-const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) => {
-  const { classes } = useStyles();
+const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue, fullHeight }) => {
+  const { classes } = useStyles({ fullHeight });
 
   return (
     <BoxLayout className={classes.matchingApplicationWrapper}>
@@ -42,9 +43,9 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue }) =>
   );
 };
 
-const useStyles = makeStyles()((theme) => ({
+const useStyles = makeStyles<Partial<QuestionnaireBoxProps>>()((theme, props) => ({
   matchingApplicationWrapper: {
-    height: "100%",
+    height: props.fullHeight ? "100%" : "none",
     border: "1px solid #BCBCBC",
     display: "flex",
     alignItems: "center",

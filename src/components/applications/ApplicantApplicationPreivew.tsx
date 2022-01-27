@@ -1,13 +1,13 @@
+import CloseIcon from "@mui/icons-material/Close";
+import { Avatar, Box, IconButton } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import {
   alertSuccess,
   ExtendedButton,
   findLabel,
   makeStyles,
   updateCacheAfterRemove
-} from "@matchii-dev/react-component-library";
-import CloseIcon from "@mui/icons-material/Close";
-import { Avatar, Box, IconButton } from "@mui/material";
-import Typography from "@mui/material/Typography";
+} from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_APPLICATION_STATUS_OPTIONS } from "../../constants/general";

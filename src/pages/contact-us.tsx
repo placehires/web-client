@@ -1,4 +1,3 @@
-import { ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import {
   Checkbox,
   Container,
@@ -12,6 +11,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
+import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import React, { ChangeEvent, useState } from "react";

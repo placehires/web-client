@@ -1,6 +1,6 @@
-import { makeStyles } from "@matchii-dev/react-component-library";
 import { Box, SxProps } from "@mui/material";
 import { Theme } from "@mui/material/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import classNames from "classnames";
 import { GatsbyImage, GatsbyImageProps } from "gatsby-plugin-image";
 import React from "react";

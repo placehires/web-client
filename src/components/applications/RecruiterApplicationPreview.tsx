@@ -1,4 +1,3 @@
-import { alertSuccess, ExtendedButton, makeStyles } from "@matchii-dev/react-component-library";
 import {
   AssignmentTurnedInOutlined,
   Block,
@@ -6,6 +5,7 @@ import {
   ExpandMore
 } from "@mui/icons-material";
 import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
+import { alertSuccess, ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React, { useState } from "react";
 import { LAYOUT_PADDING, PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";

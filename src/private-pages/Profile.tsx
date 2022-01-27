@@ -8,6 +8,7 @@ import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
 import { APPLICANT_ROLE } from "../constants/general";
 import {
   useApplicantQuery,
+  useQuestionnaireResultProgressQuery,
   useRecruiterWithoutCompanyQuery,
   useSkillsQuery
 } from "../generated/graphqlHooks";
@@ -27,6 +28,8 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     variables: { id: uid },
     skip: !uid
   });
+  const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
+    useQuestionnaireResultProgressQuery();
   const { data: skillsData, loading: skillsLoading } = useSkillsQuery({
     skip: !uid || user.role !== APPLICANT_ROLE
   });
@@ -38,7 +41,8 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     variables: { id: uid },
     skip: !uid
   });
-  const loading = applicantLoading || recruiterLoading || skillsLoading;
+  const loading =
+    applicantLoading || recruiterLoading || skillsLoading || loadingQuestionnaireProgress;
   const error = applicantError || recruiterError;
 
   if (!uid) {
@@ -54,13 +58,17 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
         <h1>Oops, something went wrong</h1>
       ) : applicantData?.applicant ? (
         <ApplicantProfile
-          uid={uid}
           user={user}
           applicant={applicantData.applicant}
+          questionnaireProgress={questionnaireProgressData?.questionnaireResultProgress}
           allSkills={skillsData?.skills}
         />
       ) : recruiterData?.recruiter ? (
-        <RecruiterProfile uid={uid} user={user} recruiter={recruiterData.recruiter} />
+        <RecruiterProfile
+          user={user}
+          recruiter={recruiterData.recruiter}
+          questionnaireProgress={questionnaireProgressData?.questionnaireResultProgress}
+        />
       ) : (
         <NotFoundComponent />
       )}
