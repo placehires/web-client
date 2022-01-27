@@ -3,10 +3,9 @@ import React from "react";
 import ApplicantProfile, {
   ApplicantProfileProps
 } from "../../../components/profile/applicant/ApplicantProfile";
-import { EducationDegree, EmploymentType, PositionsDocument } from "../../../generated/graphqlTypes";
-import { ALL_SKILLS } from "../../data/skills";
 import AuthUserContext from "../../../contexts/AuthUserContext";
-import { ALL_POSITIONS } from "../../data/positions";
+import { EducationDegree, EmploymentType } from "../../../generated/graphqlTypes";
+import { ALL_SKILLS } from "../../data/skills";
 
 export default {
   title: "Page Components/Profile/ApplicantProfile",
@@ -17,9 +16,11 @@ export default {
 } as Meta;
 
 const Template: Story<ApplicantProfileProps> = (args) => {
-  return<AuthUserContext.Provider value={args.user}>
-  <ApplicantProfile {...args} />;
-  </AuthUserContext.Provider>
+  return (
+    <AuthUserContext.Provider value={args.user}>
+      <ApplicantProfile {...args} />;
+    </AuthUserContext.Provider>
+  );
 };
 
 export const Empty = Template.bind({});

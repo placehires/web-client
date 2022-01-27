@@ -1,14 +1,14 @@
 import { MockedProvider } from "@apollo/client/testing";
 import createCache from "@emotion/cache";
 import { CacheProvider } from "@emotion/react";
+import AdapterDateFns from "@mui/lab/AdapterDateFns";
+import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
-import AdapterDateFns from "@mui/lab/AdapterDateFns";
-import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import { PositionsDocument } from "../src/generated/graphqlTypes";
 import { ALL_POSITIONS } from "../src/stories/data/positions";
 
@@ -32,12 +32,12 @@ export const muiCache = createCache({
 const StylesDecorator = (storyFn) => (
   <CacheProvider value={muiCache}>
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-    <ThemeProvider theme={theme}>
-      <>
-        <CssBaseline />
-        {storyFn()}
-      </>
-    </ThemeProvider>
+      <ThemeProvider theme={theme}>
+        <>
+          <CssBaseline />
+          {storyFn()}
+        </>
+      </ThemeProvider>
     </LocalizationProvider>
   </CacheProvider>
 );
