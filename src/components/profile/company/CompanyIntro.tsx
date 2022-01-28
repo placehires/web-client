@@ -1,7 +1,5 @@
 import { EditOutlined } from "@mui/icons-material";
 import { Avatar, IconButton, Typography } from "@mui/material";
-import { Theme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery/useMediaQuery";
 import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { Company } from "../../../generated/graphqlTypes";
@@ -15,13 +13,12 @@ type CompanyTopInfoProps = {
 };
 
 const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify }) => {
-  const { name, avatarURL, industryName } = companyInfo;
+  const { name, avatarURL } = companyInfo;
   const { classes } = useStyles();
   const [introOpen, openIntro, closeIntro] = useModalState();
-  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
 
   return (
-    <BoxLayout>
+    <BoxLayout className={classes.paper} withoutMargin>
       <div className={classes.contentWrapper}>
         <IconButton
           sx={{
@@ -37,36 +34,9 @@ const CompanyIntro: React.FC<CompanyTopInfoProps> = ({ companyInfo, canModify })
         <Avatar className={classes.avatar} src={avatarURL} variant="rounded" />
 
         <div className={classes.infoWrapper}>
-          <Typography variant="h4" gutterBottom>
-            {name}
-          </Typography>
+          <Typography variant="h4">{name}</Typography>
         </div>
       </div>
-      {/*<div className={classes.header}>*/}
-      {/*  <Avatar src={avatarURL} className={classes.avatar} variant="square" />*/}
-      {/*  <div className={classes.infoWrapper}>*/}
-      {/*    <Typography variant="h4">{name}</Typography>*/}
-      {/*    <Typography color="textSecondary">{industryName}</Typography>*/}
-      {/*  </div>*/}
-      {/*  {canModify && (*/}
-      {/*    <div className={classes.actionArea}>*/}
-      {/*      {xsScreen ? (*/}
-      {/*        <IconButton onClick={openIntro} className={classes.editIcon} size="large">*/}
-      {/*          <Edit color="primary" />*/}
-      {/*        </IconButton>*/}
-      {/*      ) : (*/}
-      {/*        <Button*/}
-      {/*          variant="contained"*/}
-      {/*          color="primary"*/}
-      {/*          onClick={() => openIntro()}*/}
-      {/*          className={classes.editButton}*/}
-      {/*        >*/}
-      {/*          Edit Profile*/}
-      {/*        </Button>*/}
-      {/*      )}*/}
-      {/*    </div>*/}
-      {/*  )}*/}
-      {/*</div>*/}
       <CompanyIntroModal open={introOpen} handleClose={closeIntro} defaultValues={companyInfo} />
     </BoxLayout>
   );

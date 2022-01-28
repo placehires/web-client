@@ -36,7 +36,7 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({ avatarURL, setAvatar, varia
 };
 
 const useStyles = makeStyles<Partial<AvatarSelectProps & { isCurrentUser: boolean }>>()(
-  (theme) => ({
+  () => ({
     root: {
       position: "relative",
       display: "flex",

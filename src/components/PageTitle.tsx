@@ -59,7 +59,8 @@ const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
   },
   action: {
     position: "absolute",
-    right: -48
+    right: -48,
+    top: -2
   }
 }));
 

@@ -3,7 +3,7 @@ import { DialogSaveDeleteActions, DialogTitleWithClose } from "@placehires/react
 import React, { useState } from "react";
 import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
 import { Company } from "../../../generated/graphqlTypes";
-import UserIntro from "../UserIntro";
+import AvatarSelect from "../AvatarSelect";
 
 type CompanyIntroModalProps = {
   defaultValues: Company;
@@ -37,7 +37,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Edit Company Intro</DialogTitleWithClose>
-        <UserIntro avatarURL={defaultValues.avatarURL} variant="rounded" />
+        <AvatarSelect setAvatar={setAvatar} avatarURL={defaultValues.avatarURL} variant="rounded" />
         <DialogContent>
           <TextField
             value={name}
