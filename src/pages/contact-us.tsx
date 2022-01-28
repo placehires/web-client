@@ -207,7 +207,7 @@ const ContactUs = () => {
                           color="primary"
                         />
                       }
-                      label="I would like to participate in the testing phase to improve Matchii."
+                      label="I would like to participate in the testing phase to improve Placehires."
                     />
                     <FormControlLabel
                       control={
@@ -218,7 +218,7 @@ const ContactUs = () => {
                           color="primary"
                         />
                       }
-                      label="I would like to receive updates on Matchii."
+                      label="I would like to receive updates on Placehires."
                     />
                   </FormGroup>
                   <ExtendedButton

@@ -133,7 +133,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
             toggled={open}
             toggle={setOpen}
             size={18}
-            label="Matchii Mobile Navigation Drawer Hamburger"
+            label="Placehires Mobile Navigation Drawer Hamburger"
           />
         </Box>
       </Container>

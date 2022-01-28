@@ -33,7 +33,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
         <LockOutlinedIcon />
       </Avatar>
       <Typography variant="h4" className={classes.title}>
-        Sign in to Matchii
+        Sign in to Placehires
       </Typography>
       {!business && <OAuthOptions />}
       <LoginForm business={business} />
