@@ -5,16 +5,16 @@ import { useUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
 import JobPreferencesModal from "./applicant/JobPreferencesModal";
-import AvatarIntro from "./AvatarIntro";
 import UserAboutModal from "./UserAboutModal";
+import UserIntro from "./UserIntro";
 import UserIntroModal from "./UserIntroModal";
 
 interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
-  isCurrentUser?: boolean;
+  questionnaireResultProgress: number;
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info }) => {
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireResultProgress }) => {
   const { firstName, lastName, summary, avatarURL } = info;
   const user = useUser();
   const [openIntro, setOpenIntro] = useState(false);
@@ -30,7 +30,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info }) => {
 
   return (
     <>
-      <AvatarIntro
+      <UserIntro
         avatarURL={avatarURL}
         title={`${firstName} ${lastName}`}
         location={location}
@@ -38,6 +38,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info }) => {
         jobPreferences={"jobPreferences" in info && info.jobPreferences}
         positions={positionsData?.positions}
         email={info.email}
+        questionnaireResultProgress={questionnaireResultProgress}
         {...modalIntroProps}
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />

@@ -5,11 +5,12 @@ import AdapterDateFns from "@mui/lab/AdapterDateFns";
 import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
+import { LocationProvider } from "@reach/router";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
-import { PositionsDocument } from "../src/generated/graphqlTypes";
+import { IndustriesDocument, PositionsDocument } from "../src/generated/graphqlTypes";
 import { ALL_POSITIONS } from "../src/stories/data/positions";
 
 // Gatsby config
@@ -31,14 +32,16 @@ export const muiCache = createCache({
 
 const StylesDecorator = (storyFn) => (
   <CacheProvider value={muiCache}>
-    <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <ThemeProvider theme={theme}>
-        <>
-          <CssBaseline />
-          {storyFn()}
-        </>
-      </ThemeProvider>
-    </LocalizationProvider>
+    <LocationProvider>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <ThemeProvider theme={theme}>
+          <>
+            <CssBaseline />
+            {storyFn()}
+          </>
+        </ThemeProvider>
+      </LocalizationProvider>
+    </LocationProvider>
   </CacheProvider>
 );
 
@@ -49,6 +52,22 @@ export const parameters = {
   apolloClient: {
     MockedProvider,
     mocks: [
+      {
+        request: {
+          query: IndustriesDocument
+        },
+        result: {
+          data: {
+            industries: [
+              {
+                __typename: "Industry",
+                _id: "60c112a9f9afc409aeea8233",
+                name: "Culinary"
+              }
+            ]
+          }
+        }
+      },
       {
         request: {
           query: PositionsDocument,

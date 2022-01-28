@@ -6,7 +6,7 @@ import QuestionnaireBox from "../../dashboard/QuestionnaireBox";
 import CompanyProfile from "../company/CompanyProfile";
 import GeneralUserInfo from "../GeneralUserInfo";
 
-type RecruiterProfileProps = {
+export type RecruiterProfileProps = {
   user: AuthUser;
   recruiter: Recruiter;
   questionnaireProgress: number;
@@ -22,7 +22,7 @@ const RecruiterProfile: React.FC<RecruiterProfileProps> = ({
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} sm={questionnaireProgress !== 100 ? 4 : 12}>
-        <GeneralUserInfo info={recruiter} isCurrentUser={isCurrentUser} />
+        <GeneralUserInfo info={recruiter} questionnaireResultProgress={questionnaireProgress} />
       </Grid>
       {isCurrentUser && (
         <>

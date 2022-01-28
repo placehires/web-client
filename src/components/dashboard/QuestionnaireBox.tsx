@@ -46,7 +46,6 @@ const QuestionnaireBox: React.FC<QuestionnaireBoxProps> = ({ progressValue, full
 const useStyles = makeStyles<Partial<QuestionnaireBoxProps>>()((theme, props) => ({
   matchingApplicationWrapper: {
     height: props.fullHeight ? "100%" : "none",
-    border: "1px solid #BCBCBC",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between"

@@ -31,8 +31,7 @@ Empty.args = {
     uid: "ZM79WVfaHoQH0L823hf6B92g4TG2",
     emailVerified: true,
     displayName: "Minh Hoang Nguyen",
-    photoURL:
-      "https://firebasestorage.googleapis.com/v0/b/machii-dev.appspot.com/o/users%2FZM79WVfaHoQH0L823hf6B92g4TG2%2Fprofile-image.jpg?alt=media&token=cd8c0801-2994-478f-8c00-8a6972a72ec2",
+    photoURL: null,
     role: "applicant"
   },
   applicant: {

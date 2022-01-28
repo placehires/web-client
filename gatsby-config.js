@@ -50,7 +50,7 @@ module.exports = {
         name: `Matchii`,
         short_name: `Matchii`,
         start_url: `/`,
-        icon: `src/assets/logoCircle.png`,
+        icon: `src/assets/logoSquare.png`,
         display: `standalone`
       }
     },
@@ -137,7 +137,7 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoCircle.png",
+        htmlFavicon: "src/assets/logoSquare.png",
         customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,

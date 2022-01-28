@@ -2,8 +2,7 @@ import { EditOutlined, LocationOnOutlined, MailOutline } from "@mui/icons-materi
 import { Avatar, Chip, Divider, IconButton, Tooltip, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { findSelectedOptions, makeStyles } from "@placehires/react-component-library";
-import React, { useRef } from "react";
-import { useQuestionnaireResultProgressQuery } from "../../generated/graphqlHooks";
+import React from "react";
 import { JobPreferences, Position } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import SectionWithHoverEdit from "../SectionWithHoverEdit";
@@ -19,10 +18,11 @@ export type AvatarIntroProps = {
   about?: string;
   email?: string;
   jobPreferences?: JobPreferences;
+  questionnaireResultProgress?: number; // Only needed for jobPreferences
   positions?: Position[];
 };
 
-const AvatarIntro: React.FC<AvatarIntroProps> = ({
+const UserIntro: React.FC<AvatarIntroProps> = ({
   avatarURL,
   variant,
   setEditModal,
@@ -33,17 +33,14 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
   jobPreferences,
   openJobPref,
   email,
-  positions
+  positions,
+  questionnaireResultProgress
 }) => {
   const { classes } = useStyles();
-  const { data: progressData } = useQuestionnaireResultProgressQuery({ skip: !openJobPref });
-  const avatarInput = useRef(null);
-  const canEditJobPreferences = progressData && progressData.questionnaireResultProgress === 100;
-
-  const handleClick = () => setEditModal && avatarInput.current.click();
+  const canEditJobPreferences = questionnaireResultProgress === 100;
 
   return (
-    <BoxLayout className={classes.paper}>
+    <BoxLayout className={classes.paper} withoutMargin>
       <div className={classes.contentWrapper}>
         <IconButton
           sx={{
@@ -56,13 +53,7 @@ const AvatarIntro: React.FC<AvatarIntroProps> = ({
         >
           <EditOutlined sx={{ color: "primary.contrastText" }} />
         </IconButton>
-        <Avatar
-          className={classes.avatar}
-          src={avatarURL}
-          variant={variant}
-          onClick={handleClick}
-        />
-
+        <Avatar className={classes.avatar} src={avatarURL} variant={variant} />
         <div className={classes.infoWrapper}>
           <Typography variant="h4" gutterBottom>
             {title}
@@ -195,4 +186,4 @@ const useStyles = makeStyles()((theme) => ({
   }
 }));
 
-export default AvatarIntro;
+export default UserIntro;
