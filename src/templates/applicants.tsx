@@ -15,10 +15,8 @@ const ForApplicants: React.FC<any> = ({ data }) => {
           seoTitle,
           header,
           contentText,
-          video1Title,
-          // video2Title,
-          video1,
-          // video2,
+          videoTitle,
+          video,
           actionSubtitle,
           actionTitle
         }
@@ -35,7 +33,7 @@ const ForApplicants: React.FC<any> = ({ data }) => {
         <InfoWithVideo
           header={header}
           content={contentText}
-          video={{ src: video1, title: video1Title }}
+          video={{ src: video, title: videoTitle }}
         />
         <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} />
       </Container>

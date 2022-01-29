@@ -35,25 +35,23 @@ const AvatarSelect: React.FC<AvatarSelectProps> = ({ avatarURL, setAvatar, varia
   );
 };
 
-const useStyles = makeStyles<Partial<AvatarSelectProps & { isCurrentUser: boolean }>>()(
-  () => ({
-    root: {
-      position: "relative",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      textAlign: "center",
-      width: "100%"
-    },
-    avatar: {
-      position: "relative",
-      cursor: "pointer",
-      width: 120,
-      height: 120,
-      boxShadow: "0px 4px 14px rgba(0, 0, 0, 0.15)"
-    }
-  })
-);
+const useStyles = makeStyles<Partial<AvatarSelectProps & { isCurrentUser: boolean }>>()(() => ({
+  root: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    width: "100%"
+  },
+  avatar: {
+    position: "relative",
+    cursor: "pointer",
+    width: 120,
+    height: 120,
+    boxShadow: "0px 4px 14px rgba(0, 0, 0, 0.15)"
+  }
+}));
 
 export default AvatarSelect;

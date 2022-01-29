@@ -19,18 +19,18 @@ exports.onCreateWebpackConfig = ({ actions, stage, plugins, loaders }) => {
     plugins: additionalPlugins
   });
   // Fix self is not defined webpack error
-  if (stage === "develop-html" || stage === "build-html") {
-    actions.setWebpackConfig({
-      module: {
-        rules: [
-          {
-            test: /react-notifications-component/,
-            use: loaders.null()
-          }
-        ]
-      }
-    });
-  }
+  // if (stage === "develop-html" || stage === "build-html") {
+  //   actions.setWebpackConfig({
+  //     module: {
+  //       rules: [
+  //         {
+  //           test: /react-notifications-component/,
+  //           use: loaders.null()
+  //         }
+  //       ]
+  //     }
+  //   });
+  // }
 };
 
 exports.createPages = async ({ actions, graphql, reporter }) => {
