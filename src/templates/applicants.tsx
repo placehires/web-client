@@ -49,10 +49,8 @@ export const applicantsPageQuery = graphql`
           seoTitle
           header
           contentText
-          video1Title
-          video2Title
-          video1
-          video2
+          videoTitle
+          video
           actionSubtitle
           actionTitle
         }

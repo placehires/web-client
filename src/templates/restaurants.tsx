@@ -50,8 +50,8 @@ export const restaurantsPageQuery = graphql`
           seoTitle
           header
           contentText
-          video1Title
-          video1
+          videoTitle
+          video
           actionSubtitle
           actionTitle
         }
