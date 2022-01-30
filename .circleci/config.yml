@@ -25,6 +25,9 @@ jobs:
       - image: circleci/node:16.13.1
     resource_class: medium+
     steps:
+      - run:
+          name: Installing git-lfs
+          command: sudo apt-get install git-lfs
       - checkout
       - run:
           name: Checking only 1 PR present
