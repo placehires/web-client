@@ -36,14 +36,22 @@ const RecruiterJobs = () => {
         />
         {loading || loadingProgress ? (
           <LoadingComponent />
-        ) : data && !data.recruiterJobs.length ? (
-          <BoxLayout>
-            <Typography variant="h6" align="center">
-              This is where your jobs would appear
-            </Typography>
-          </BoxLayout>
         ) : (
-          data.recruiterJobs.map((job) => <RecruiterJobPreview job={job} key={job._id} />)
+          <BoxLayout>
+            {data && !data.recruiterJobs.length ? (
+              <Typography variant="h6" align="center">
+                This is where your jobs would appear
+              </Typography>
+            ) : (
+              data.recruiterJobs.map((job, index) => (
+                <RecruiterJobPreview
+                  job={job}
+                  key={job._id}
+                  withDivider={index !== data.recruiterJobs.length - 1}
+                />
+              ))
+            )}
+          </BoxLayout>
         )}
       </>
     </PrivateLayout>

@@ -1,24 +1,25 @@
-import { Avatar } from "@mui/material";
+import { Avatar, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { makeStyles } from "@placehires/react-component-library";
 import { navigate } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
-import { Job } from "../../generated/graphqlTypes";
-import BoxLayout from "../BoxLayout";
+import { Job, JobStatus } from "../../generated/graphqlTypes";
 
 type RecruiterJobPreviewProps = {
   job: Job;
+  withDivider?: boolean;
 };
 
 const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
-  job: { _id, position, location, company, employmentType }
+  job: { _id, position, location, company, employmentType, status },
+  withDivider
 }) => {
   const { classes } = useStyles();
 
   return (
-    <BoxLayout>
+    <>
       <div className={classes.wrapper} onClick={() => navigate(_id)}>
         <Avatar
           src={getCompanyAvatarURL(company.avatarURL)}
@@ -29,9 +30,20 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
           <Typography variant="h6">{position.name}</Typography>
           <Typography color="textSecondary">{location}</Typography>
           <Typography color="textSecondary">{employmentTypeToReadable(employmentType)}</Typography>
+          {status && (
+            <Typography color="textSecondary" className={classes.status} variant="subtitle2">
+              Status:{" "}
+              {status === JobStatus.OPEN || status === JobStatus.MATCHED
+                ? "Open"
+                : status === JobStatus.FILTERED
+                ? "Matched"
+                : "Hired"}
+            </Typography>
+          )}
         </div>
       </div>
-    </BoxLayout>
+      {withDivider && <Divider variant="fullWidth" className={classes.divider} />}
+    </>
   );
 };
 
@@ -48,6 +60,10 @@ const useStyles = makeStyles()((theme) => ({
     display: "flex",
     flexDirection: "column",
     marginLeft: theme.spacing(2)
+  },
+  status: {},
+  divider: {
+    margin: theme.spacing(3, 0)
   }
 }));
 

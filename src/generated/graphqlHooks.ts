@@ -3,7 +3,7 @@
 import type * as Types from "./graphqlTypes";
 import * as Operations from './graphqlTypes';
 import * as Apollo from '@apollo/client';
-const defaultOptions =  {}
+const defaultOptions = {} as const;
 
 
 /**

@@ -1,5 +1,5 @@
 const path = require("path");
-const Dotenv = require('dotenv-webpack');
+const Dotenv = require("dotenv-webpack");
 
 // Location of root node_modules
 const modulesDir = path.join(process.cwd(), "node_modules");
@@ -70,7 +70,7 @@ module.exports = {
       new Dotenv({
         path: path.join(process.cwd(), ".env.development")
       })
-    ]
+    ];
     return updateEmotionAliases(config);
   }
 };
