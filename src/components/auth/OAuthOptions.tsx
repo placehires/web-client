@@ -1,13 +1,12 @@
-import { alertError } from "@matchii-dev/react-component-library";
-import { Box } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Box } from "@mui/material";
+import { alertError, makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { dividerWithContent } from "../../constants/styles";
 import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
 import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   // const [credential, setCredential] = useState();
 
   const onFacebookClick = async () => {
@@ -47,7 +46,7 @@ const OAuthOptions: React.FC = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   divider: {
     margin: theme.spacing(1, 0, 3),
     ...dividerWithContent(theme)

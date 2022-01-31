@@ -1,17 +1,19 @@
+import { Avatar, Button, ButtonProps, Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
+import { Box } from "@mui/system";
 import {
   alertSuccess,
+  makeStyles,
   updateCacheAfterRemove,
   useConfirm
-} from "@matchii-dev/react-component-library";
-import { Avatar, Button, ButtonProps, Divider, Link } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+} from "@placehires/react-component-library";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
 import MUIRichTextEditor from "mui-rte";
 import React from "react";
-import { employmentTypeToReadable, languageLevelTypeToReadable } from "../../constants/general";
+import { getCompanyAvatarURL, languageLevelTypeToReadable } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
+import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
 import {
   useConfirmInterestInJobMutation,
   useRemoveApplicationMutation,
@@ -27,6 +29,7 @@ import {
   Job
 } from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
+import JobIconDetails from "./JobIconDetails";
 
 type JobDetailsProps = {
   job: Omit<
@@ -53,7 +56,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
   disableCompanyLink,
   withCompanyAvatar
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const user = useUser();
   const mutationVariables = {
     variables: {
@@ -117,45 +120,59 @@ const JobDetails: React.FC<JobDetailsProps> = ({
 
   return (
     <div>
-      {withCompanyAvatar && company.avatarURL && (
-        <Avatar
-          src={company.avatarURL}
-          className={classes.avatar}
-          variant="square"
-          {...companyLinkProps}
-        />
-      )}
-      <Typography variant="h5" gutterBottom>
-        {job.position.name}
-      </Typography>
-      <Link color="textSecondary" underline="hover" {...companyLinkProps}>
-        {company.name}
-      </Link>
-      <Typography color="textSecondary">{employmentTypeToReadable(job.employmentType)}</Typography>
-      <Typography color="textSecondary">{job.location}</Typography>
-      {application &&
-        application.applicantId === user.uid &&
-        Object.keys(primaryButtonMap).includes(application.status) && (
-          <div className={classes.actionArea}>
-            <Button
-              color="primary"
-              variant="contained"
-              className={classes.primaryAction}
-              {...primaryButtonMap[application.status]}
-            />
-            {statusesWithDiscardButton.includes(application.status) && (
-              <Button
-                color="primary"
-                variant="outlined"
-                onClick={() => {
-                  confirmDiscard(removeApplication);
-                }}
-              >
-                Discard
-              </Button>
-            )}
-          </div>
+      <Box
+        sx={{
+          display: "grid",
+          gap: "1.5rem",
+          gridTemplateColumns: "auto 1fr",
+          justifyItems: "flex-start",
+          alignItems: "center"
+        }}
+      >
+        {withCompanyAvatar && (
+          <Avatar
+            src={getCompanyAvatarURL(company.avatarURL)}
+            className={classes.avatar}
+            variant="rounded"
+            {...companyLinkProps}
+          />
         )}
+        <div>
+          <Typography variant="h5" color="primary" fontWeight={800} mb={1.5}>
+            {job.position.name}
+          </Typography>
+          <JobIconDetails
+            avatarURL={!withCompanyAvatar && company.avatarURL}
+            companyName={company.name}
+            employmentType={job.employmentType}
+            location={job.location}
+            companyId={!disableCompanyLink && company._id}
+          />
+          {application &&
+            application.applicantId === user.uid &&
+            Object.keys(primaryButtonMap).includes(application.status) && (
+              <div className={classes.actionArea}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  className={classes.primaryAction}
+                  {...primaryButtonMap[application.status]}
+                />
+                {statusesWithDiscardButton.includes(application.status) && (
+                  <Button
+                    color="primary"
+                    variant="outlined"
+                    onClick={() => {
+                      confirmDiscard(removeApplication);
+                    }}
+                  >
+                    Discard
+                  </Button>
+                )}
+              </div>
+            )}
+        </div>
+      </Box>
       <Divider className={classes.headerDivider} />
 
       <Typography variant="h6" gutterBottom>
@@ -198,13 +215,15 @@ const JobDetails: React.FC<JobDetailsProps> = ({
   );
 };
 
-const avatarRatio = 4 / 5;
-
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   avatar: {
-    height: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    width: avatarRatio * PREVIEW_AVATAR_DIMENSION,
-    marginBottom: theme.spacing(2)
+    borderRadius: CARD_BORDER_RADIUS,
+    height: 1.25 * PREVIEW_AVATAR_DIMENSION,
+    width: 1.25 * PREVIEW_AVATAR_DIMENSION,
+    [theme.breakpoints.up("sm")]: {
+      height: 1.5 * PREVIEW_AVATAR_DIMENSION,
+      width: 1.5 * PREVIEW_AVATAR_DIMENSION
+    }
   },
   actionArea: {
     marginTop: theme.spacing(1),

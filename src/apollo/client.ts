@@ -3,12 +3,16 @@ import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
-import { alertAction, alertError, inBrowser } from "@matchii-dev/react-component-library";
+import { alertAction, alertError, inBrowser } from "@placehires/react-component-library";
 import * as Sentry from "@sentry/gatsby";
+import { withScalars } from "apollo-link-scalars";
 import { createUploadLink } from "apollo-upload-client";
+import { buildClientSchema } from "graphql";
+import { IntrospectionQuery } from "graphql/utilities/getIntrospectionQuery";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
 import { SubscriptionClient } from "subscriptions-transport-ws";
+import backendIntrospection from "../generated/backend.schema.json";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
 
@@ -62,6 +66,7 @@ const operationBasedLink = inBrowser()
     )
   : httpLinkWithUpload;
 
+// Creating a link that handles errors
 const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
@@ -96,9 +101,20 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   }
 });
 
+// Creating a link that handles custom client scalar parsing and serialization
+const scalarsLink = withScalars({
+  schema: buildClientSchema(backendIntrospection as unknown as IntrospectionQuery),
+  typesMap: {
+    DateTime: {
+      serialize: (value) => value,
+      parseValue: (value) => new Date(value)
+    }
+  }
+});
+
 // Creating apollo client
 const client = new ApolloClient({
-  link: ApolloLink.from([errorLink, mutationLink, authLink, operationBasedLink]),
+  link: ApolloLink.from([errorLink, mutationLink, authLink, scalarsLink, operationBasedLink]),
   cache: new InMemoryCache()
 });
 

@@ -1,29 +1,31 @@
-import { IconButton } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import EditIcon from "@material-ui/icons/Edit";
+import { EditOutlined } from "@mui/icons-material";
+import { IconButton } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 
 type SectionWithHoverEditProps = {
   children: React.ReactNode;
   onIconClick: () => void;
   hideEdit?: boolean;
+  hoverIconClassName?: string;
 };
 
 const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
   children,
   onIconClick,
-  hideEdit
+  hideEdit,
+  hoverIconClassName
 }) => {
-  const classes = useStyles();
+  const { classes, cx } = useStyles();
 
   return (
     <div className={classes.wrapper}>
       <div className={classes.content}>{children}</div>
 
       {!hideEdit && (
-        <div className={classes.hoverIcon}>
-          <IconButton onClick={onIconClick}>
-            <EditIcon color="primary" />
+        <div className={cx(classes.hoverIcon, hoverIconClassName)}>
+          <IconButton onClick={onIconClick} size="small">
+            <EditOutlined color="primary" fontSize="small" />
           </IconButton>
         </div>
       )}
@@ -31,12 +33,12 @@ const SectionWithHoverEdit: React.FC<SectionWithHoverEditProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles<void, "hoverIcon">()((theme, props, classes) => ({
   wrapper: {
     position: "relative",
     display: "flex",
     "&:hover": {
-      "& $hoverIcon": {
+      [`& .${classes.hoverIcon}`]: {
         opacity: 1
       }
     }
@@ -47,7 +49,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   hoverIcon: {
     position: "relative",
     right: theme.spacing(-1),
-    top: -12,
     opacity: 0
   }
 }));

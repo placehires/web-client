@@ -1,5 +1,5 @@
 import { ApolloProvider } from "@apollo/client";
-import { MaterialNotification } from "@matchii-dev/react-component-library";
+import { MaterialNotification } from "@placehires/react-component-library";
 import * as Sentry from "@sentry/gatsby";
 import { domAnimation, LazyMotion } from "framer-motion";
 import ThemeTopLayout from "gatsby-theme-material-ui-top-layout/src/components/top-layout";

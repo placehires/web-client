@@ -1,10 +1,10 @@
-import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import PublicLayout from "../layout/PublicLayout";
 
 const TypographyPage: React.FC = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <PublicLayout seoTitle="Typography" bodyPadding>
@@ -59,7 +59,7 @@ const TypographyPage: React.FC = () => {
   );
 };
 
-const useStyles = makeStyles({
+const useStyles = makeStyles()({
   root: {
     maxWidth: 600,
     margin: "auto"

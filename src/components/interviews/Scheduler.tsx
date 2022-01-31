@@ -1,5 +1,5 @@
-import { makeStyles } from "@material-ui/core/styles";
-import { Event } from "@material-ui/icons";
+import { Event } from "@mui/icons-material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { Calendar, DateLocalizer, SlotInfo, Views } from "react-big-calendar";
 
@@ -23,7 +23,7 @@ const Scheduler: React.FC<SchedulerProps> = ({
   startHour,
   endHour
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <>
@@ -56,7 +56,7 @@ const Scheduler: React.FC<SchedulerProps> = ({
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   scheduleCalendar: {
     height: "45vh !important",
     fontSize: "16px",

@@ -1,13 +1,18 @@
 import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
+import { SubscriptionPlan } from "../generated/graphqlTypes";
 
-export type AuthUser = {
+export type AuthUserClaims = {
+  role: typeof APPLICANT_ROLE | typeof RECRUITER_ROLE;
+  accessLevel?: SubscriptionPlan;
+};
+
+export type AuthUser = AuthUserClaims & {
   email: string;
   uid: string;
   emailVerified: boolean;
   displayName: string;
   photoURL: string;
-  role: typeof APPLICANT_ROLE | typeof RECRUITER_ROLE;
 };
 
 const AuthUserContext: React.Context<AuthUser> = React.createContext(null);

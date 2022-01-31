@@ -1,5 +1,7 @@
-import { createTheme, responsiveFontSizes } from "@material-ui/core/styles";
+import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { TOOLBAR_HEIGHT } from "../constants/styles";
+
+export const CARD_BORDER_RADIUS = "7px";
 
 const flexFullHeight = {
   display: "flex",
@@ -11,25 +13,21 @@ const headerFontFamily = {
   fontFamily: "Raleway"
 };
 
-const h5FontWeight = 500;
-
-const pickersIndividualSelected = {
-  fontWeight: h5FontWeight,
-  "&:focus": {
-    fontWeight: h5FontWeight
-  }
-};
+const h5FontWeight = 600;
 
 let theme = createTheme({
   palette: {
     primary: {
-      main: "#4a148c"
+      main: "#4A148C"
     },
     secondary: {
-      main: "#8d0982"
+      main: "#ECE2FF"
     },
     error: {
       main: "#d32f2f"
+    },
+    success: {
+      main: "#36B37E"
     },
     background: {
       default: "#fff"
@@ -56,7 +54,7 @@ let theme = createTheme({
       // h4 responsiveness is manually handled below
       // if this value is changed, changed below too
       fontSize: "1.5rem",
-      fontWeight: 800
+      fontWeight: 700
     },
     h5: {
       ...headerFontFamily,
@@ -69,19 +67,18 @@ let theme = createTheme({
       fontWeight: 600
     },
     subtitle1: {
-      ...headerFontFamily,
-      fontWeight: 300
+      ...headerFontFamily
     },
     subtitle2: {
       ...headerFontFamily,
       fontWeight: 600
     }
   },
-  spacing: (factor) => `${0.5 * factor}rem`,
-  overrides: {
-    // global css
+  spacing: (factor: number) => `${0.5 * factor}rem`,
+  components: {
+    // Global css
     MuiCssBaseline: {
-      "@global": {
+      styleOverrides: {
         html: {
           height: "100%"
         },
@@ -101,46 +98,82 @@ let theme = createTheme({
         }
       }
     },
-    // input
     MuiInputBase: {
-      input: {
-        "&$disabled": {
-          cursor: "not-allowed"
+      styleOverrides: {
+        root: {
+          ".Mui-disabled": {
+            cursor: "not-allowed"
+          }
         }
       }
     },
-    // max-width lg of container
     MuiContainer: {
-      maxWidthLg: {
-        "@media (min-width:960px)": {
-          maxWidth: 1128
+      styleOverrides: {
+        maxWidthLg: {
+          "@media (min-width:960px)": {
+            maxWidth: 1128
+          }
         }
       }
     },
-    // header toolbar height
     MuiToolbar: {
-      regular: {
-        minHeight: TOOLBAR_HEIGHT,
-        backgroundColor: "inherit",
-        boxShadow: "inherit"
+      styleOverrides: {
+        root: {
+          minHeight: TOOLBAR_HEIGHT,
+          paddingTop: 0,
+          paddingBottom: 0
+        }
       }
     },
-    // pickers
-    MuiPickersYear: {
-      yearSelected: {
-        ...pickersIndividualSelected
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          fontWeight: 500,
+          borderRadius: CARD_BORDER_RADIUS,
+          textTransform: "none",
+          "&.Mui-disabled": {
+            cursor: "not-allowed"
+            // TODO: figure out color
+            // opacity: 0.5,
+          }
+        },
+        sizeSmall: {
+          padding: "6px 12px"
+        },
+        sizeMedium: {
+          padding: "8px 18px"
+        },
+        sizeLarge: {
+          padding: "10px 24px"
+        }
       }
     },
-    MuiPickersMonth: {
-      monthSelected: {
-        ...pickersIndividualSelected
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: CARD_BORDER_RADIUS
+        }
+      }
+    },
+    MuiAvatar: {
+      styleOverrides: {
+        rounded: {
+          borderRadius: CARD_BORDER_RADIUS
+        }
+      }
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          overflowX: "hidden"
+        }
       }
     }
   }
 });
 
 theme = responsiveFontSizes(theme);
-// manually handle h4 responsiveness
+// Manually handle h4 responsiveness
 theme.typography.h4 = {
   ...theme.typography.h4,
   "@media (min-width:600px)": {
@@ -157,6 +190,21 @@ theme.typography.h4 = {
 export const blogTheme = createTheme(
   {
     typography: {
+      h5: {
+        ...headerFontFamily,
+        fontSize: "1.375rem",
+        fontWeight: h5FontWeight
+      },
+      h6: {
+        ...headerFontFamily,
+        [theme.breakpoints.up("sm")]: {
+          fontSize: "1.125rem"
+        },
+        [theme.breakpoints.up("md")]: {
+          fontSize: "1.25rem"
+        },
+        fontWeight: 600
+      },
       body1: {
         [theme.breakpoints.up("sm")]: {
           fontSize: "1.125rem",

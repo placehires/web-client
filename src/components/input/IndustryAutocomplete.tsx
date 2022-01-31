@@ -1,4 +1,4 @@
-import { FormikAutocomplete, FormikAutocompleteProps } from "@matchii-dev/react-component-library";
+import { FormikAutocomplete, FormikAutocompleteProps } from "@placehires/react-component-library";
 import React from "react";
 import { useIndustriesQuery } from "../../generated/graphqlHooks";
 import { Industry } from "../../generated/graphqlTypes";

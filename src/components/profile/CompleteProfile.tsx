@@ -1,8 +1,8 @@
-import { Button, Grid, Hidden, Theme, Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery";
-import DescriptionIcon from "@material-ui/icons/Description";
-import PhotoLibraryIcon from "@material-ui/icons/PhotoLibrary";
+import DescriptionIcon from "@mui/icons-material/Description";
+import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
+import { Button, Grid, Hidden, Theme, Typography } from "@mui/material";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
@@ -14,7 +14,7 @@ interface CompleteProfileProps extends AuthInjectedProps {
 }
 
 const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, info }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [addProfilePicHidden, setAddProfilePicHidden] = useState(false);
   const [addJobDescriptionHidden, setJobDescriptionHidden] = useState(false);
 
@@ -63,8 +63,8 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
   buttonAction = () => console.log("WA"),
   title
 }) => {
-  const classes = useStyles();
-  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+  const { classes } = useStyles();
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down("md"));
 
   return (
     <Grid
@@ -84,7 +84,7 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
           <Typography variant="subtitle2"> {description}</Typography>
         </Grid>
       </Grid>
-      <Hidden smDown>
+      <Hidden mdDown>
         <Grid item>
           <Button variant="outlined" onClick={buttonAction}>
             {buttonText}
@@ -95,7 +95,7 @@ const IncompleteSection: React.FC<IncompleteSectionProps> = ({
   );
 };
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles()((theme) => ({
   subtitle: {
     color: "grey"
   },
@@ -109,7 +109,7 @@ export const useStyles = makeStyles((theme: Theme) => ({
     "& svg": {
       marginRight: theme.spacing(1)
     },
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       cursor: "pointer"
     }
   }

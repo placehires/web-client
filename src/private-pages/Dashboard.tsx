@@ -7,9 +7,9 @@ import { APPLICANT_ROLE, RECRUITER_ROLE } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import PrivateLayout from "../layout/PrivateLayout";
 
-const Applications: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
+const Dashboard: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   return (
-    <PrivateLayout disableGuttersMobile maxWidth="md">
+    <PrivateLayout disableGuttersMobile>
       {user.role === APPLICANT_ROLE ? (
         <ApplicantDashboard />
       ) : user.role === RECRUITER_ROLE ? (
@@ -21,4 +21,4 @@ const Applications: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user 
   );
 };
 
-export default withAuthentication(Applications);
+export default withAuthentication(Dashboard);

@@ -1,7 +1,6 @@
-import { findLabel } from "@matchii-dev/react-component-library";
-import { Divider } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
+import { findLabel, makeStyles } from "@placehires/react-component-library";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { EDUCATION_DEGREE_OPTIONS } from "../../../constants/general";
@@ -22,7 +21,7 @@ type EducationSectionProps = {
 };
 
 const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurrentUser }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [open, handleOpen, handleClose] = useModalState();
   const [educationToUpdate, setEducationToUpdate] = useState<Education>();
 
@@ -101,7 +100,7 @@ const EducationSection: React.FC<EducationSectionProps> = ({ education, isCurren
 
 const itemMarginRight = 2;
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles()((theme) => ({
   item: {
     display: "flex"
   },

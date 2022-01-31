@@ -1,10 +1,9 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { GlobalStyles, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
-import Helmet from "react-helmet";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -15,14 +14,12 @@ const IMAGE_QUERY = graphql`
 `;
 
 const NotFoundComponent: React.FC<RouteComponentProps> = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const fluidImage = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
   return (
     <>
-      <Helmet>
-        <style>{`body { overflow-y: hidden; }`}</style>
-      </Helmet>
+      <GlobalStyles styles={`body { overflow-y: hidden; }`} />
       <div className={classes.wrapper}>
         <Typography variant="h1" className={classes.title}>
           Page not found
@@ -39,7 +36,7 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   wrapper: {
     display: "flex",
     flexDirection: "column",

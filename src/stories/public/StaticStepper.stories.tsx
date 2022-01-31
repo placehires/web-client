@@ -1,10 +1,10 @@
-import { Typography } from "@material-ui/core";
+import { Typography } from "@mui/material";
 import { Meta, Story } from "@storybook/react";
 import React from "react";
 import StaticStepper, { StaticStepperProps } from "../../components/public/StaticStepper";
-import Flow from "../assets/flow.svg";
-import Plugin from "../assets/plugin.svg";
-import Repo from "../assets/repo.svg";
+import { ReactComponent as Flow } from "../assets/flow.svg";
+import { ReactComponent as Plugin } from "../assets/plugin.svg";
+import { ReactComponent as Repo } from "../assets/repo.svg";
 
 export default {
   title: "Public Components/StaticStepper",

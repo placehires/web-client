@@ -1,3 +1,4 @@
+import { Grid } from "@mui/material";
 import { pick } from "lodash";
 import React from "react";
 import { useCompanyQuery } from "../../../generated/graphqlHooks";
@@ -8,14 +9,24 @@ import CompanyOverview from "./CompanyOverview";
 type CompanyProfileProps = {
   cid: string;
   canModify?: boolean;
+  gridXsSizes?: [number, number];
 };
 
-const CompanyProfile: React.FC<CompanyProfileProps> = ({ cid, canModify }) => {
+const CompanyProfile: React.FC<CompanyProfileProps> = ({
+  cid,
+  canModify,
+  gridXsSizes = [4, 8]
+}) => {
   const { data, loading, error } = useCompanyQuery({
     variables: { id: cid }
   });
 
-  if (loading) return <LoadingComponent />;
+  if (loading)
+    return (
+      <Grid item xs={12}>
+        <LoadingComponent />
+      </Grid>
+    );
   if (error) return <h1>Oops, something went wrong</h1>;
   if (!data.company) return <h1>Company not found</h1>;
   const overviewInfo = pick(data.company, [
@@ -30,8 +41,12 @@ const CompanyProfile: React.FC<CompanyProfileProps> = ({ cid, canModify }) => {
 
   return (
     <>
-      <CompanyIntro companyInfo={data.company} canModify={canModify} />
-      <CompanyOverview overviewInfo={overviewInfo} canModify={canModify} />
+      <Grid item xs={12} sm={gridXsSizes[0]}>
+        <CompanyIntro companyInfo={data.company} canModify={canModify} />
+      </Grid>
+      <Grid item xs={12} sm={gridXsSizes[1]}>
+        <CompanyOverview overviewInfo={overviewInfo} canModify={canModify} />
+      </Grid>
     </>
   );
 };

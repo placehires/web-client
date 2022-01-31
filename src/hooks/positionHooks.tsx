@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import { usePositionsLazyQuery } from "../generated/graphqlHooks";
 
-export const useIndustryPositions = (industryId: string) => {
-  const [loadPositions, data] = usePositionsLazyQuery();
+export const useIndustryPositions = (industryId: string, skip?: boolean) => {
+  const [loadPositions, result] = usePositionsLazyQuery();
 
   useEffect(() => {
-    if (industryId !== undefined && loadPositions)
+    if (!skip && industryId !== undefined && loadPositions)
       loadPositions({
         variables: { industry: industryId }
       });
-  }, [industryId, loadPositions]);
+  }, [industryId, skip, loadPositions]);
 
-  return { ...data, loading: industryId && data.loading };
+  return { ...result, loading: industryId && result.loading };
 };

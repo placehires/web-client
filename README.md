@@ -1,4 +1,4 @@
-# Matchii Web Client
+# Placehires Web Client
 
 #### Build status
 
@@ -27,9 +27,35 @@ $ npm install
 $ npm start
 ```
 
-To view GraphQL schema and docs, go to http://localhost:3999/graphq
+To view GraphQL schema and docs, go to http://localhost:3999/graphql
+
+## Project Structure
+
+- **`src`**: contains the source code written in Typescript.
+  - **`apollo`**: contains Apollo Client related files, including client configuration, queries and operations
+  - **`assets`**: contains media files
+  - **`cms`**: contains CMS related files. See https://www.netlifycms.org/docs/intro/ for more details
+  - **`components`**: contains non-page (reusable) react components
+  - **`constants`**: contains shared constants.
+  - **`gatsby-theme-material-ui-top-layout`**: contains Gatsby theme for Material UI with global layout wrapper
+  - **`generated`**: contains generated files (do not edit them manually).
+  - **`hocs`**: contains higher order components
+  - **`hooks`**: contains react hooks
+  - **`layout`**: contains general page layout components
+  - **`markdown-pages`**: contains markdown files with data that map into template components in `templates` folder to become static pages that Gatsby renders. These are also the files that are edited by the CMS
+  - **`pages`**: contains react page components that are rendered by Gatsby. `app.tsx` is the entry point for client-only routes
+  - **`private-pages`**: contains private pages that are only accessible to authenticated users. These should be imported in `pages/app.tsx` file
+  - **`services`**: contains services
+  - **`stories`**: contains storybook stories
+  - **`templates`**: contains template components that are rendered by Gatsby. They source data from `markdown-pages` to render static pages
+  - **`utils`**: contains application utilities.
+- **`static`**: contains static files controlled by Netlify CMS
 
 ## Developing Components
+
+### Styling solution
+
+We use [tss-react](https://github.com/garronej/tss-react) as a replacement of [@mui/styles](https://mui.com/styles/basics/) after migrating from mui v4 to v5
 
 ### Storybook
 
@@ -39,7 +65,7 @@ Isolate reusable components, and develop them using StoryBook. To run StoryBook,
 $ npm run storybook
 ```
 
-Components (and utils) that can be reused in `admin-client` also can should be developed in a separate package: https://github.com/matchii-dev/react-component-library.
+Components (and utils) that can be reused in `admin-client` also can should be developed in a separate package: https://github.com/placehires/react-component-library.
 
 You can read the guide in the introduction.
 

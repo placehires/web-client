@@ -1,6 +1,6 @@
-import { Avatar, Divider } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { Avatar, Divider } from "@mui/material";
+import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../../constants/general";
@@ -27,12 +27,11 @@ type ExperiencesSectionProps = {
 const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, isCurrentUser }) => {
   const [open, handleOpen, handleClose] = useModalState();
   const [experienceToUpdate, setExperienceToUpdate] = useState<Experience>();
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const sortedExperiences = useMemo(() => {
     return sortByStartEndDates(experiences);
   }, [experiences]);
-
   const [visibleExperiences, expandableExperiences] = splitArray(sortedExperiences, visibleExpNum);
 
   const experienceNodes = (exps: Experience[]) =>
@@ -48,7 +47,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
           <div className={classes.item}>
             <Avatar
               className={classes.avatar}
-              variant="square"
+              variant="rounded"
               src={getCompanyAvatarURL(experience.companyAvatarURL)}
             />
             <div className={classes.itemDetails}>
@@ -79,10 +78,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
         expandableArea={
           !!expandableExperiences.length && (
             <>
-              <Divider
-                variant="fullWidth"
-                className={`${classes.divider} ${classes.showMoreDivider}`}
-              />
+              <Divider variant="fullWidth" className={classes.divider} />
               {experienceNodes(expandableExperiences)}
             </>
           )
@@ -107,7 +103,7 @@ const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences, is
 
 const avatarRightMargin = 2;
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles()((theme) => ({
   avatar: {
     ...PREVIEW_AVATAR_DIMENSIONS
   },
@@ -124,9 +120,6 @@ export const useStyles = makeStyles((theme: Theme) => ({
   divider: {
     ...profileItemDivider(theme),
     marginLeft: `calc(${PREVIEW_AVATAR_DIMENSION}px + ${theme.spacing(avatarRightMargin)})`
-  },
-  showMoreDivider: {
-    marginRight: 48
   }
 }));
 

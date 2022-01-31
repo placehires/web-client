@@ -2,7 +2,7 @@ import {
   FormikDialog,
   FormikTextField,
   getInitialValues
-} from "@matchii-dev/react-component-library";
+} from "@placehires/react-component-library";
 import React from "react";
 import { RECRUITER_ROLE } from "../../constants/general";
 import {

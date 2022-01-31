@@ -1,5 +1,5 @@
-import { ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { Grid } from "@material-ui/core";
+import { Grid } from "@mui/material";
+import { ItemOperationsDialog } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useUpdateApplicantResumeMutation } from "../../generated/graphqlHooks";
 
@@ -10,13 +10,13 @@ interface UploadFilesModalProps {
 
 const UploadFilesModal: React.FC<UploadFilesModalProps> = ({ open, setOpen }) => {
   const [resumeFile, setResumeFile] = useState(null as File);
-  const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation({
-    variables: { resumeFile }
-  });
+  const [updateApplicant, { loading }] = useUpdateApplicantResumeMutation();
   const handleClose = () => setOpen(false);
 
   const handleUpdate = async () => {
-    updateApplicant().then(handleClose);
+    updateApplicant({
+      variables: { resumeFile }
+    }).then(handleClose);
   };
 
   return (

@@ -1,4 +1,4 @@
-import { createNotification } from "@matchii-dev/react-component-library";
+import { createNotification } from "@placehires/react-component-library";
 import { navigate } from "gatsby";
 import React from "react";
 import client from "../apollo/client";

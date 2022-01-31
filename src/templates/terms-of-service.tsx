@@ -1,6 +1,8 @@
+import { Container } from "@mui/material";
 import { graphql } from "gatsby";
 import React from "react";
 import RenderMarkdown from "../cms/RenderMarkdown";
+import IntroSection from "../components/public/IntroSection";
 import PublicLayout from "../layout/PublicLayout";
 
 type TermsOfServiceTemplateProps = {
@@ -21,8 +23,11 @@ type TermsOfServiceProps = {
 
 const TermsOfService: React.FC<TermsOfServiceProps> = ({ data }) => {
   return (
-    <PublicLayout headerPageTitle="Terms of Service" contentHeavy>
-      <TermsOfServiceTemplate content={data.mdx.body} />
+    <PublicLayout seoTitle="Terms of Service">
+      <IntroSection title="Terms of Service" />
+      <Container maxWidth="md">
+        <TermsOfServiceTemplate content={data.mdx.body} />
+      </Container>
     </PublicLayout>
   );
 };

@@ -1,8 +1,9 @@
-import { mergeTwoConditionalStylesResponsively } from "@matchii-dev/react-component-library";
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { Breakpoint } from "@material-ui/core/styles/createBreakpoints";
-import { Styles } from "@material-ui/core/styles/withStyles";
+import { Typography } from "@mui/material";
+import { Breakpoint, Theme } from "@mui/material/styles";
+import {
+  makeStyles,
+  mergeTwoConditionalStylesResponsively
+} from "@placehires/react-component-library";
 import classNames from "classnames";
 import React from "react";
 
@@ -29,7 +30,7 @@ export interface StaticStepperProps extends StepStyleProps {
 }
 
 const StaticStepper: React.FC<StaticStepperProps> = ({ items, ...styleProps }) => {
-  const classes = useStyles({ ...defaultStyleOptions, ...styleProps });
+  const { classes } = useStyles({ ...defaultStyleOptions, ...styleProps });
 
   return (
     <div className={classes.wrapper}>
@@ -48,7 +49,7 @@ interface StepProps extends StepStyleProps {
 }
 
 const Step: React.FC<StepProps> = ({ stepNumber, children, ...styleProps }) => {
-  const classes = useStyles({ ...defaultStyleOptions, ...styleProps });
+  const { classes } = useStyles({ ...defaultStyleOptions, ...styleProps });
 
   return (
     <div className={classes.step}>
@@ -66,86 +67,89 @@ const Step: React.FC<StepProps> = ({ stepNumber, children, ...styleProps }) => {
   );
 };
 
-const commonStyles: Styles<Theme, StepStyleProps> = {
-  wrapper: {
-    display: "flex",
-    alignItems: "flex-start"
-  },
-  step: {
-    flex: 1,
-    position: "relative",
-    display: "flex",
-    alignItems: "center"
-  },
-  labelNumber: (props) => ({
-    border: `1px solid ${props.borderColor}`,
-    width: numberDimensionLength,
-    height: numberDimensionLength,
-    lineHeight: `${numberDimensionLength - 3}px`,
-    borderRadius: "50%",
-    textAlign: "center",
-    color: props.borderColor,
-    userSelect: "none",
-    backgroundColor: "#fff"
-  }),
-  withConnector: (props) => ({
-    "&::after": {
-      content: "''",
-      position: "absolute",
-      backgroundColor: props.borderColor,
-      zIndex: -1
+const commonStyles = (theme: Theme, props: StepStyleProps) =>
+  ({
+    wrapper: {
+      display: "flex",
+      alignItems: "flex-start"
+    },
+    step: {
+      flex: 1,
+      position: "relative",
+      display: "flex",
+      alignItems: "center"
+    },
+    labelNumber: {
+      border: `1px solid ${props.borderColor}`,
+      width: numberDimensionLength,
+      height: numberDimensionLength,
+      lineHeight: `${numberDimensionLength - 3}px`,
+      borderRadius: "50%",
+      textAlign: "center",
+      color: props.borderColor,
+      userSelect: "none",
+      backgroundColor: "#fff"
+    },
+    withConnector: {
+      "&::after": {
+        content: "''",
+        position: "absolute",
+        backgroundColor: props.borderColor,
+        zIndex: -1
+      }
+    },
+    labelInfo: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center"
     }
-  }),
-  labelInfo: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center"
-  }
-};
+  } as const);
 
-const horizontalStyles: Styles<Theme, StepStyleProps> = (theme) => ({
-  step: {
-    flexDirection: "column",
-    padding: theme.spacing(0, 1)
-  },
-  withConnector: {
-    "&::after": {
+const horizontalStyles = (theme: Theme, props: StepStyleProps) =>
+  ({
+    step: {
+      flexDirection: "column",
+      padding: theme.spacing(0, 1)
+    },
+    withConnector: {
+      "&::after": {
+        width: "100%",
+        height: 1,
+        top: numberDimensionLength / 2,
+        left: "-50%"
+      }
+    },
+    labelNumber: {
+      margin: "0 auto 8px auto"
+    },
+    labelInfo: {
+      marginTop: theme.spacing(props.numberLabelSpace)
+    }
+  } as const);
+
+const verticalStyles = (theme: Theme, props: StepStyleProps) =>
+  ({
+    wrapper: {
+      flexDirection: "column",
+      marginLeft: theme.spacing(2)
+    },
+    step: {
       width: "100%",
-      height: 1,
-      top: numberDimensionLength / 2,
-      left: "-50%"
+      padding: theme.spacing(2, 0)
+    },
+    withConnector: {
+      "&::after": {
+        width: 1,
+        left: numberDimensionLength / 2,
+        height: "100%",
+        top: "-50%"
+      }
+    },
+    labelInfo: {
+      margin: theme.spacing(0, props.numberLabelSpace),
+      flex: props.verticalFullWidth ? 1 : 0
     }
-  },
-  labelNumber: {
-    margin: "0 auto 8px auto"
-  },
-  labelInfo: (props) => ({
-    marginTop: theme.spacing(props.numberLabelSpace)
-  })
-});
-
-const verticalStyles: Styles<Theme, StepStyleProps> = (theme) => ({
-  wrapper: {
-    flexDirection: "column",
-    marginLeft: theme.spacing(2)
-  },
-  step: {
-    width: "100%",
-    padding: theme.spacing(2, 0)
-  },
-  withConnector: {
-    "&::after": {
-      width: 1,
-      left: numberDimensionLength / 2,
-      height: "100%",
-      top: "-50%"
-    }
-  },
-  labelInfo: (props) => ({
-    margin: theme.spacing(0, props.numberLabelSpace),
-    flex: props.verticalFullWidth ? 1 : 0
-  })
-});
+  } as const);
 
 const merged = mergeTwoConditionalStylesResponsively(
   commonStyles,
@@ -160,6 +164,6 @@ const merged = mergeTwoConditionalStylesResponsively(
   "responsiveBreakpointOrWidth"
 );
 
-const useStyles = makeStyles(merged);
+const useStyles = makeStyles<StepStyleProps>()(merged);
 
 export default StaticStepper;

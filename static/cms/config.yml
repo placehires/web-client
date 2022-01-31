@@ -83,17 +83,10 @@ collections:
           - { label: "Seo Title", name: "seoTitle", widget: "string" }
           - { label: "Header", name: "header", widget: "string" }
           - { label: "Content Text", name: "contentText", widget: "text" }
-          - { label: "Video1 Title", name: "video1Title", widget: "string" }
-          - { label: "Video2 Title", name: "video2Title", widget: "string" }
+          - { label: "Video Title", name: "videoTitle", widget: "string" }
           - {
-              label: "Video1",
-              name: "video1",
-              widget: "file",
-              pattern: [/.mp4$/, "Must have mp4 format"]
-            }
-          - {
-              label: "Video2",
-              name: "video2",
+              label: "Video",
+              name: "video",
               widget: "file",
               pattern: [/.mp4$/, "Must have mp4 format"]
             }

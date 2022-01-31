@@ -39,6 +39,7 @@ fragment NotificationFields on Notification {
 
 fragment JobBaseFields on Job {
   _id
+  status
   positionId
   employmentType
   recruiterId

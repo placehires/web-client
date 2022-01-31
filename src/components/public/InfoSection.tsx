@@ -1,5 +1,5 @@
-import { Button, Container, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Button, Container, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import { FULL_SCREEN_WIDTH, noBackgroundWrapper } from "../../constants/styles";
@@ -10,7 +10,6 @@ export type InfoSectionProps = {
   header?: string | React.ReactNode;
   content?: string;
   children?: React.ReactNode;
-  headerBorderWidth?: number;
   middleHeader?: boolean;
   buttons?: Array<{
     buttonText: string;
@@ -25,19 +24,21 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   children,
   minHeight,
   header,
-  headerBorderWidth = 96,
   middleHeader,
   buttons,
   backgroundColor,
   content,
   noPadding
 }) => {
-  const classes = useStyles({ headerBorderWidth, header, minHeight, backgroundColor, noPadding });
+  const { classes } = useStyles({
+    header,
+    minHeight,
+    backgroundColor,
+    noPadding
+  });
   const body = (
     <>
-      {header && (
-        <InfoHeader header={header} headerBorderWidth={headerBorderWidth} center={middleHeader} />
-      )}
+      {header && <InfoHeader header={header} center={middleHeader} />}
       <div className={classes.body}>
         {content && <Typography>{content.replace(/(\\n)/g, "\n")}</Typography>}
         {children}
@@ -84,18 +85,17 @@ const InfoSection: React.FC<InfoSectionProps> = ({
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<InfoSectionProps>>((theme: Theme) => ({
-  wrapper: (props) => ({
+const useStyles = makeStyles<Partial<InfoSectionProps>>()((theme, props) => ({
+  wrapper: {
     ...noBackgroundWrapper(props.minHeight, props.noPadding),
     ...(props.backgroundColor && {
       ...FULL_SCREEN_WIDTH,
       backgroundColor: props.backgroundColor
     })
-  }),
-  body: (props) => ({
-    ...(props.header && { marginTop: theme.spacing(4) }),
+  },
+  body: {
     whiteSpace: "pre-line"
-  }),
+  },
   actionButton: {
     marginTop: theme.spacing(4),
     display: "flex",

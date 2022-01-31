@@ -1,10 +1,10 @@
+import { Box, Checkbox, Grid, Typography } from "@mui/material";
 import {
-  catchAndDisplayFieldError,
+  displayFieldErrorOnMatchingError,
   ExtendedButton,
-  FormikTextField
-} from "@matchii-dev/react-component-library";
-import { Box, Checkbox, Grid, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+  FormikTextField,
+  makeStyles
+} from "@placehires/react-component-library";
 import { Formik } from "formik";
 import React from "react";
 import * as yup from "yup";
@@ -17,7 +17,7 @@ import EPForm from "../EPForm";
 import IndustryAutocomplete from "../input/IndustryAutocomplete";
 
 const BusinessSignupForm = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const [signUpRecruiter, { loading }] = useSignUpRecruiterMutation();
 
@@ -55,7 +55,12 @@ const BusinessSignupForm = () => {
             }
           }
         });
-        await catchAndDisplayFieldError(signUpPromise, formikHelpers, "email", ErrorCode.CONFLICT);
+        await displayFieldErrorOnMatchingError(
+          signUpPromise,
+          formikHelpers,
+          "email",
+          ErrorCode.CONFLICT
+        );
         logSignUp();
         await login(email, password);
       }}
@@ -126,7 +131,7 @@ const BusinessSignupForm = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   form: {
     width: "100%"
   },

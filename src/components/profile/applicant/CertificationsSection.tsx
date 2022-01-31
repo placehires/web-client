@@ -1,6 +1,6 @@
-import { Divider, Link } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { Divider, Link } from "@mui/material";
+import Typography from "@mui/material/Typography";
+import { makeStyles } from "@placehires/react-component-library";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { profileItemDivider } from "../../../constants/styles";
@@ -23,7 +23,7 @@ const CertificationSection: React.FC<CertificationSectionProps> = ({
   certifications,
   isCurrentUser
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [open, handleOpen, handleClose] = useModalState();
   const [certificationToUpdate, setCertificationToUpdate] = useState<ApplicantCertification>();
 
@@ -121,7 +121,7 @@ const CertificationSection: React.FC<CertificationSectionProps> = ({
 
 const itemMarginRight = 2;
 
-export const useStyles = makeStyles((theme: Theme) => ({
+export const useStyles = makeStyles()((theme) => ({
   item: {
     display: "flex"
   },

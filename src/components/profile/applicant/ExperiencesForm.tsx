@@ -1,5 +1,5 @@
-import { FormikAutocomplete, FormikTextField } from "@matchii-dev/react-component-library";
-import { Avatar, Checkbox, FormControlLabel, Grid } from "@material-ui/core";
+import { Avatar, Checkbox, FormControlLabel, Grid } from "@mui/material";
+import { FormikAutocomplete, FormikTextField } from "@placehires/react-component-library";
 import { useField } from "formik";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS, getCompanyAvatarURL } from "../../../constants/general";
@@ -48,6 +48,7 @@ const ExperiencesForm: React.FC<ExperiencesFormProps> = ({ positions, loadingPos
           loading={loading}
           options={data?.companies || []}
           getOptionLabel={(c) => c.name}
+          getOptionId={(c) => c._id}
           freeSolo
           getOptionImage={(c) => <Avatar variant="square" src={getCompanyAvatarURL(c.avatarURL)} />}
           defaultOptionImage={<Avatar variant="square" src={getCompanyAvatarURL()} />}

@@ -1,6 +1,8 @@
+import { Container } from "@mui/material";
 import { graphql } from "gatsby";
 import React from "react";
 import RenderMarkdown from "../cms/RenderMarkdown";
+import IntroSection from "../components/public/IntroSection";
 import PublicLayout from "../layout/PublicLayout";
 
 type PrivacyPolicyTemplateProps = {
@@ -21,8 +23,11 @@ type PrivacyPolicyProps = {
 
 const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ data }) => {
   return (
-    <PublicLayout headerPageTitle="Privacy Policy" contentHeavy>
-      <PrivacyPolicyTemplate content={data.mdx.body} />
+    <PublicLayout seoTitle="Privacy Policy">
+      <IntroSection title="Privacy Policy" />
+      <Container maxWidth="md" sx={{ pt: 2 }}>
+        <PrivacyPolicyTemplate content={data.mdx.body} />
+      </Container>
     </PublicLayout>
   );
 };
