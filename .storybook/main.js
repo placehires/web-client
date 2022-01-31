@@ -1,4 +1,5 @@
 const path = require("path");
+const Dotenv = require('dotenv-webpack');
 
 // Location of root node_modules
 const modulesDir = path.join(process.cwd(), "node_modules");
@@ -63,6 +64,13 @@ module.exports = {
     };
     // Enable sourcemaps
     if (configType === "PRODUCTION") config.devtool = "inline-source-map";
+    // Load env variables
+    config.plugins = [
+      ...config.plugins,
+      new Dotenv({
+        path: path.join(process.cwd(), ".env.development")
+      })
+    ]
     return updateEmotionAliases(config);
   }
 };
