@@ -5,7 +5,7 @@ import RecruiterProfile, {
 } from "../../../components/profile/recruiter/RecruiterProfile";
 import AuthUserContext from "../../../contexts/AuthUserContext";
 import { Company, CompanyDocument } from "../../../generated/graphqlTypes";
-import { ALL_SKILLS } from "../../data/skills";
+import { ALL_SKILLS } from "../../data/skillsData";
 
 export default {
   title: "Page Components/Profile/RecruiterProfile",

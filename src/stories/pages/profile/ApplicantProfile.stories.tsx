@@ -5,7 +5,7 @@ import ApplicantProfile, {
 } from "../../../components/profile/applicant/ApplicantProfile";
 import AuthUserContext from "../../../contexts/AuthUserContext";
 import { EducationDegree, EmploymentType } from "../../../generated/graphqlTypes";
-import { ALL_SKILLS } from "../../data/skills";
+import { ALL_SKILLS } from "../../data/skillsData";
 
 export default {
   title: "Page Components/Profile/ApplicantProfile",

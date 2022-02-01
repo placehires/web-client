@@ -4,14 +4,13 @@ import { navigate } from "gatsby";
 import React, { useEffect } from "react";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
 import { ApplicationWithJobFieldsFragment } from "../../generated/graphqlTypes";
-import PrivateLayout from "../../layout/PrivateLayout";
 import BoxLayout from "../BoxLayout";
 import ApplicantJobPreview from "../jobs/ApplicantJobPreview";
 import JobDetails from "../jobs/JobDetails";
 import LoadingComponent from "../LoadingComponent";
 import PageTitle from "../PageTitle";
 
-type ApplicationsWithJobViewProps = {
+export type ApplicationsWithJobViewProps = {
   title: string;
   subtitle: string;
   emptyDataText: string;
@@ -46,68 +45,66 @@ const ApplicationsWithJobView: React.FC<ApplicationsWithJobViewProps> = ({
 
   return (
     <>
-      <PrivateLayout>
-        <PageTitle title={title} subtitle={subtitle} marginTop />
-        {loading ? (
-          <LoadingComponent />
-        ) : !applications?.length ? (
-          <BoxLayout>
-            <Typography variant="h6" align="center">
-              {emptyDataText}
-            </Typography>
-          </BoxLayout>
-        ) : (
-          <Grid container spacing={3}>
-            <Grid item sm={4} xs={12}>
-              <Box
+      <PageTitle title={title} subtitle={subtitle} marginTop />
+      {loading ? (
+        <LoadingComponent />
+      ) : !applications?.length ? (
+        <BoxLayout>
+          <Typography variant="h6" align="center">
+            {emptyDataText}
+          </Typography>
+        </BoxLayout>
+      ) : (
+        <Grid container spacing={3}>
+          <Grid item sm={4} xs={12}>
+            <Box
+              sx={{
+                display: {
+                  sm: "block",
+                  overflow: "auto",
+                  maxHeight
+                }
+              }}
+            >
+              {applications?.map((application, index) => (
+                <ApplicantJobPreview
+                  key={application.job._id}
+                  job={application.job}
+                  applicationInfo={showApplicationInfo ? application : undefined}
+                  isSelected={index === selectedApplicationIndex}
+                  withMb={index !== applications.length - 1}
+                  onClick={() => {
+                    if (smDown) {
+                      navigate(getNavigationPath(application));
+                    } else {
+                      setSelectedApplicationIndex(index);
+                    }
+                  }}
+                />
+              ))}
+            </Box>
+          </Grid>
+          {selectedApplication && !smDown && (
+            <Grid item xs={12} sm={8}>
+              <BoxLayout
+                withoutMargin
                 sx={{
-                  display: {
-                    sm: "block",
-                    overflow: "auto",
-                    maxHeight
-                  }
+                  overflow: "auto",
+                  maxHeight
                 }}
               >
-                {applications?.map((application, index) => (
-                  <ApplicantJobPreview
-                    key={application.job._id}
-                    job={application.job}
-                    applicationInfo={showApplicationInfo ? application : undefined}
-                    isSelected={index === selectedApplicationIndex}
-                    withMb={index !== applications.length - 1}
-                    onClick={() => {
-                      if (smDown) {
-                        navigate(getNavigationPath(application));
-                      } else {
-                        setSelectedApplicationIndex(index);
-                      }
-                    }}
-                  />
-                ))}
-              </Box>
+                <JobDetails
+                  job={selectedApplication.job}
+                  company={selectedApplication.job.company}
+                  application={selectedApplication}
+                  withCompanyAvatar
+                />
+              </BoxLayout>
             </Grid>
-            {selectedApplication && !smDown && (
-              <Grid item xs={12} sm={8}>
-                <BoxLayout
-                  withoutMargin
-                  sx={{
-                    overflow: "auto",
-                    maxHeight
-                  }}
-                >
-                  <JobDetails
-                    job={selectedApplication.job}
-                    company={selectedApplication.job.company}
-                    application={selectedApplication}
-                    withCompanyAvatar
-                  />
-                </BoxLayout>
-              </Grid>
-            )}
-            <Grid />
-          </Grid>
-        )}
-      </PrivateLayout>
+          )}
+          <Grid />
+        </Grid>
+      )}
     </>
   );
 };

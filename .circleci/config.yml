@@ -24,11 +24,27 @@ jobs:
     docker:
       - image: circleci/node:16.13.1
     resource_class: medium+
+    environment:
+      GIT_LFS_SKIP_SMUDGE: 1 # Pull git lfs references instead of files on checkout
     steps:
+      # Checkout with git lfs and assets cache
       - run:
           name: Installing git-lfs
           command: sudo apt-get install git-lfs
       - checkout
+      - run:
+          name: Create LFS file list
+          command: git lfs ls-files -l | cut -d' ' -f1 | sort > .assets-id
+      - restore_cache:
+          key: v1-my-cache-key-{{ checksum ".assets-id" }}
+      - run:
+          name: Pull assets from git lfs
+          command: git lfs pull
+      - save_cache:
+          key: v1-my-cache-key-{{ checksum ".assets-id" }}
+          paths:
+            - .git/lfs
+
       - run:
           name: Checking only 1 PR present
           command: |
