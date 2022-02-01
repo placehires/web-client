@@ -4,9 +4,14 @@ import ApplicantApplications from "../components/applications/ApplicantApplicati
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APPLICANT_ROLE } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import PrivateLayout from "../layout/PrivateLayout";
 
 const Applications: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
-  return user.role !== APPLICANT_ROLE ? <NotFoundComponent /> : <ApplicantApplications />;
+  return (
+    <PrivateLayout>
+      {user.role !== APPLICANT_ROLE ? <NotFoundComponent /> : <ApplicantApplications />}
+    </PrivateLayout>
+  );
 };
 
 export default withAuthentication(Applications);

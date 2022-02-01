@@ -9,9 +9,10 @@ import { LocationProvider } from "@reach/router";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
+import { APP_BACKGROUND } from "../src/constants/styles";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
 import { IndustriesDocument, PositionsDocument } from "../src/generated/graphqlTypes";
-import { ALL_POSITIONS } from "../src/stories/data/positions";
+import { ALL_POSITIONS } from "../src/stories/data/positionsData";
 
 // Gatsby config
 global.___loader = {
@@ -35,10 +36,8 @@ const StylesDecorator = (storyFn) => (
     <LocationProvider>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <ThemeProvider theme={theme}>
-          <>
-            <CssBaseline />
-            {storyFn()}
-          </>
+          <CssBaseline />
+          {storyFn()}
         </ThemeProvider>
       </LocalizationProvider>
     </LocationProvider>
@@ -49,6 +48,10 @@ addDecorator(StylesDecorator);
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },
+  backgrounds: {
+    default: "app",
+    values: [{ name: "app", value: APP_BACKGROUND }]
+  },
   apolloClient: {
     MockedProvider,
     mocks: [

@@ -29,6 +29,6 @@ CenteredHeader.args = {
 export const WithBackground = Template.bind({});
 WithBackground.args = {
   header: "With background",
-  backgroundColor: "#F0F0EF",
-  content: "I can have a gray background that spans full width of screen"
+  backgroundColor: "white",
+  content: "I can have a white background that spans full width of screen"
 };
