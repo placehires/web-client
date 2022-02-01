@@ -60,7 +60,13 @@ const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
   action: {
     position: "absolute",
     right: -48,
-    top: -2
+    top: -8,
+    [theme.breakpoints.up("sm")]: {
+      top: -4
+    },
+    [theme.breakpoints.up("lg")]: {
+      top: -2
+    }
   }
 }));
 
