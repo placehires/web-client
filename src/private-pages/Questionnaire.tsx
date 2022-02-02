@@ -6,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
 import QuestionnaireCompletedCover from "../components/questionnaire/QuestionnaireCompletedCover";
 import QuestionnaireStartCover from "../components/questionnaire/QuestionnaireStartCover";
-import MatrixQuestion, { MatrixAnswer } from "../components/questionnaire/questions/MatrixQuestion";
+import MatrixQuestion from "../components/questionnaire/questions/MatrixQuestion";
 import { PRIVATE_HOME } from "../constants/general";
 import {
   useQuestionnaireResultProgressQuery,
@@ -29,9 +29,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
   } = useQuestionnaireResultProgressQuery();
   const [updateAnswers] = useUpdateQuestionnaireAnswersMutation();
 
-  const [chunkedAnswers, setChunkedAnswers] = useState<MatrixAnswer[][]>([]);
+  const [chunkedAnswers, setChunkedAnswers] = useState<any[][]>([]);
   const [curChunkIndex, setCurChunkIndex] = useState(0);
-  const [curChunk, setCurChunk] = useState<MatrixAnswer[]>();
+  const [curChunk, setCurChunk] = useState<any[]>();
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {

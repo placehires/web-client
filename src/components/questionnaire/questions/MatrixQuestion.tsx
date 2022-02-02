@@ -2,13 +2,21 @@ import { KeyboardArrowDownRounded } from "@mui/icons-material";
 import { Radio, Typography } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
 import React, { useEffect, useState } from "react";
-import { Question } from "../../../generated/graphqlTypes";
+import { QuestionOption } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 
 export type MatrixAnswer = {
   optionId?: string;
   questionId: string;
-  question: Question;
+  question: {
+    _id: string;
+    title: string;
+    optionGroupId?: string;
+    options: QuestionOption[];
+    singleVariableDetails?: {
+      variableName: string;
+    };
+  };
 };
 
 export type MatrixQuestionProps = {
