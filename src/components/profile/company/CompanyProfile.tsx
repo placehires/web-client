@@ -6,7 +6,7 @@ import LoadingComponent from "../../LoadingComponent";
 import CompanyIntro from "./CompanyIntro";
 import CompanyOverview from "./CompanyOverview";
 
-type CompanyProfileProps = {
+export type CompanyProfileProps = {
   cid: string;
   canModify?: boolean;
   gridXsSizes?: [number, number];

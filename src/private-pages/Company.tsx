@@ -1,3 +1,4 @@
+import { Grid } from "@mui/material";
 import { RouteComponentProps } from "@reach/router";
 import React from "react";
 import CompanyProfile from "../components/profile/company/CompanyProfile";
@@ -10,7 +11,9 @@ type CompanyProps = RouteComponentProps<{
 const Company: React.FC<CompanyProps> = ({ cid }) => {
   return (
     <PrivateLayout>
-      <CompanyProfile cid={cid} />
+      <Grid container spacing={3}>
+        <CompanyProfile cid={cid} />
+      </Grid>
     </PrivateLayout>
   );
 };
