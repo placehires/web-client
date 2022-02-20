@@ -22,7 +22,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
   const [jobPrefOpen, openJobPref, closeJobPref] = useModalState();
   const { data: positionsData, loading: loadingPositions } = useIndustryPositions(
     info.industryId,
-    !("jobPreferences" in info && info.jobPreferences?.seeking)
+    !("jobPreferences" in info)
   );
   const location = "Toronto, Ontario"; // TODO: LOCATION
   const modalIntroProps =
