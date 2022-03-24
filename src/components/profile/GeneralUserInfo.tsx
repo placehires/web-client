@@ -1,13 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
 import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
 import { useModalState } from "../../hooks/dialogHooks";
 import { useIndustryPositions } from "../../hooks/positionHooks";
+import { useQueryParams } from "../../hooks/routeHooks";
 import JobPreferencesModal from "./applicant/JobPreferencesModal";
 import UserAboutModal from "./UserAboutModal";
 import UserIntro from "./UserIntro";
 import UserIntroModal from "./UserIntroModal";
+
+const showJobPreferences = "showJobPreferences";
 
 interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
@@ -15,6 +18,7 @@ interface GeneralUserInfoProps {
 }
 
 const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireResultProgress }) => {
+  const queryParams = useQueryParams();
   const { firstName, lastName, summary, avatarURL } = info;
   const user = useUser();
   const [openIntro, setOpenIntro] = useState(false);
@@ -27,6 +31,12 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
   const location = "Toronto, Ontario"; // TODO: LOCATION
   const modalIntroProps =
     user.uid === info._id ? { setEditModal: setOpenIntro, setOpenAbout, openJobPref } : {};
+
+  useEffect(() => {
+    if (queryParams.get(showJobPreferences) === "true" && user.uid === info._id) {
+      openJobPref();
+    }
+  }, []); // eslint-disable-line
 
   return (
     <>
@@ -43,13 +53,15 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />
       <UserAboutModal defaultValues={info} open={openAbout} setOpen={setOpenAbout} />
-      <JobPreferencesModal
-        defaultJobPreferences={"jobPreferences" in info && info.jobPreferences}
-        open={jobPrefOpen}
-        onClose={closeJobPref}
-        positions={positionsData?.positions}
-        loadingPositions={loadingPositions}
-      />
+      {"jobPreferences" in info && (
+        <JobPreferencesModal
+          defaultJobPreferences={info.jobPreferences}
+          open={jobPrefOpen}
+          onClose={closeJobPref}
+          positions={positionsData?.positions}
+          loadingPositions={loadingPositions}
+        />
+      )}
     </>
   );
 };
