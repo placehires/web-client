@@ -31,7 +31,9 @@ jobs:
       # Checkout with git lfs and assets cache
       - run:
           name: Installing git-lfs
-          command: sudo apt-get install git-lfs
+          command: |
+            curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+            sudo apt-get install git-lfs
       - checkout
       - run:
           name: Create LFS file list
