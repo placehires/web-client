@@ -12,6 +12,7 @@ workflows:
               ignore:
                 - master
                 - /cms\/.*/
+                - /dependabot\/.*/
 #      - hold_for_deploy:
 #          type: approval
 #          requires:
