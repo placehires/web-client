@@ -23,7 +23,7 @@ workflows:
 jobs:
   lint_build_test_deploy:
     docker:
-      - image: circleci/node:16.13.1
+      - image: cimg/node:16.13.1
     resource_class: medium+
     environment:
       GIT_LFS_SKIP_SMUDGE: 1 # Pull git lfs references instead of files on checkout
@@ -130,6 +130,6 @@ jobs:
   #          template: basic_fail_1
   integration_testing:
     docker:
-      - image: circleci/node:14.15.1
+      - image: cimg/node:14.15.1
     steps:
       - run: echo "Integration Testing will happen on this workflow"
