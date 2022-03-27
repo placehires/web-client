@@ -13,6 +13,7 @@ import {
   useSkillsQuery
 } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
+import { useQueryParams } from "../hooks/routeHooks";
 import PrivateLayout from "../layout/PrivateLayout";
 
 interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
@@ -20,6 +21,7 @@ interface ProfileProps extends RouteComponentProps, AuthInjectedProps {
 }
 
 const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
+  const queryParams = useQueryParams();
   const {
     data: applicantData,
     loading: applicantLoading,
@@ -46,7 +48,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   const error = applicantError || recruiterError;
 
   if (!uid) {
-    navigate(`/app/${user.uid}`, { replace: true });
+    navigate(`/app/${user.uid}${queryParams ? "?" + queryParams : ""}`, { replace: true });
     return <div />;
   }
 
