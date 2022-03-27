@@ -3,7 +3,7 @@ templateKey: terms-of-service
 ---
 #### Acceptance of Terms
 
-Matchii Inc. has the sole responsibility for the website [www.matchii.io](https://matchii.io/) including associated applications (mobile sites and apps), services and technology accessible by Matchii together with content, tools, information and transactions deemed as “services”. These terms of service govern your access to and the use of the Services. These terms of service can and will include all other operating rules, procedures and policies that are published by Matchii on a routine basis.
+Matchii Inc. has the sole responsibility for the website [www.placehires.com](https://placehires.com/) including associated applications (mobile sites and apps), services and technology accessible by Matchii together with content, tools, information and transactions deemed as “services”. These terms of service govern your access to and the use of the Services. These terms of service can and will include all other operating rules, procedures and policies that are published by Matchii on a routine basis.
 
 Under the purposes of these Terms of Services, any user including you as an individual or entity by which you are accepting these terms of service will take on the rights and terms of these conditions. The user hereby, accepts that he/she/it is authorized to accept these Terms of services.
 
