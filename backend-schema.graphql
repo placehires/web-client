@@ -306,7 +306,7 @@ type Job {
   language: Language
   languageLevel: LanguageProficiencyType
   location: String!
-  maxAppliedApplicants: NonNegativeInt
+  maxAppliedApplicants: NonNegativeInt!
   maxFilteredApplicants: NonNegativeInt!
   position: Position
   positionId: ObjectID!
@@ -325,7 +325,7 @@ input JobFieldsInput {
   language: Language
   languageLevel: LanguageProficiencyType
   location: String!
-  maxAppliedApplicants: NonNegativeInt
+  maxAppliedApplicants: NonNegativeInt!
   maxFilteredApplicants: NonNegativeInt!
   positionId: ObjectID!
   salary: IntRange
@@ -772,17 +772,15 @@ type Query {
   recruiter(id: ID!): Recruiter
 
   """
-  Get all job applications of a job posted by this current recruiter user
-  """
-  recruiterApplications(jobId: ID!): [Application!]
-
-  """
   Get all job applications of all jobs of the given status posted by this current recruiter user
   """
   recruiterApplicationsByStatus(status: ApplicationStatus!): [Application!]
 
   """Get current recruiter's jobs"""
   recruiterJobs: [Job!]
+
+  """Get job's applications that recruiter can view"""
+  recruiterViewableJobApplications(jobId: ID!): [Application!]
 
   """Get resolved issues on the platform. Admin users allowed only"""
   resolvedIssues: [Issue!]

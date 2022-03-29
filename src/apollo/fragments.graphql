@@ -51,6 +51,7 @@ fragment JobBaseFields on Job {
   location
   yearsOfExperience
   filterDeadline
+  maxAppliedApplicants
   maxFilteredApplicants
   skills
   certifications

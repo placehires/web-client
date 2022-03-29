@@ -536,32 +536,32 @@ export type ApplicantViewableApplicationsLazyQueryHookResult = ReturnType<typeof
 export type ApplicantViewableApplicationsQueryResult = Apollo.QueryResult<Types.ApplicantViewableApplicationsQuery, Types.ApplicantViewableApplicationsQueryVariables>;
 
 /**
- * __useRecruiterApplicationsQuery__
+ * __useRecruiterViewableJobApplicationsQuery__
  *
- * To run a query within a React component, call `useRecruiterApplicationsQuery` and pass it any options that fit your needs.
- * When your component renders, `useRecruiterApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * To run a query within a React component, call `useRecruiterViewableJobApplicationsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRecruiterViewableJobApplicationsQuery` returns an object from Apollo Client that contains loading, error, and data properties
  * you can use to render your UI.
  *
  * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
  *
  * @example
- * const { data, loading, error } = useRecruiterApplicationsQuery({
+ * const { data, loading, error } = useRecruiterViewableJobApplicationsQuery({
  *   variables: {
  *      jobId: // value for 'jobId'
  *   },
  * });
  */
-export function useRecruiterApplicationsQuery(baseOptions: Apollo.QueryHookOptions<Types.RecruiterApplicationsQuery, Types.RecruiterApplicationsQueryVariables>) {
+export function useRecruiterViewableJobApplicationsQuery(baseOptions: Apollo.QueryHookOptions<Types.RecruiterViewableJobApplicationsQuery, Types.RecruiterViewableJobApplicationsQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<Types.RecruiterApplicationsQuery, Types.RecruiterApplicationsQueryVariables>(Operations.RecruiterApplicationsDocument, options);
+        return Apollo.useQuery<Types.RecruiterViewableJobApplicationsQuery, Types.RecruiterViewableJobApplicationsQueryVariables>(Operations.RecruiterViewableJobApplicationsDocument, options);
       }
-export function useRecruiterApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterApplicationsQuery, Types.RecruiterApplicationsQueryVariables>) {
+export function useRecruiterViewableJobApplicationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.RecruiterViewableJobApplicationsQuery, Types.RecruiterViewableJobApplicationsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<Types.RecruiterApplicationsQuery, Types.RecruiterApplicationsQueryVariables>(Operations.RecruiterApplicationsDocument, options);
+          return Apollo.useLazyQuery<Types.RecruiterViewableJobApplicationsQuery, Types.RecruiterViewableJobApplicationsQueryVariables>(Operations.RecruiterViewableJobApplicationsDocument, options);
         }
-export type RecruiterApplicationsQueryHookResult = ReturnType<typeof useRecruiterApplicationsQuery>;
-export type RecruiterApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterApplicationsLazyQuery>;
-export type RecruiterApplicationsQueryResult = Apollo.QueryResult<Types.RecruiterApplicationsQuery, Types.RecruiterApplicationsQueryVariables>;
+export type RecruiterViewableJobApplicationsQueryHookResult = ReturnType<typeof useRecruiterViewableJobApplicationsQuery>;
+export type RecruiterViewableJobApplicationsLazyQueryHookResult = ReturnType<typeof useRecruiterViewableJobApplicationsLazyQuery>;
+export type RecruiterViewableJobApplicationsQueryResult = Apollo.QueryResult<Types.RecruiterViewableJobApplicationsQuery, Types.RecruiterViewableJobApplicationsQueryVariables>;
 
 /**
  * __useRecruiterApplicationsByStatusQuery__

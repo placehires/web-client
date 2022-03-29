@@ -3,7 +3,7 @@ import React from "react";
 import ApplicantProfile, {
   ApplicantProfileProps
 } from "../../../components/profile/applicant/ApplicantProfile";
-import AuthUserContext from "../../../contexts/AuthUserContext";
+import AuthUserContext, { AuthUser } from "../../../contexts/AuthUserContext";
 import { EducationDegree, EmploymentType } from "../../../generated/graphqlTypes";
 import { ALL_SKILLS } from "../../data/skillsData";
 
@@ -164,4 +164,12 @@ Filled.args = {
       "61295e3cd61a4b0016acc94e"
     ]
   }
+};
+
+export const FilledRecruiterView = Template.bind({});
+FilledRecruiterView.args = {
+  ...Filled.args,
+  user: {
+    role: "recruiter"
+  } as AuthUser
 };

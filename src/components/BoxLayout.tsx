@@ -19,6 +19,7 @@ export type BoxLayoutProps = StyleProps & {
   className?: string;
   expandableArea?: React.ReactNode;
   variant?: "outlined" | "elevation";
+  elevation?: number;
   sx?: SxProps;
 };
 
@@ -31,6 +32,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   className,
   expandableArea,
   variant = "elevation",
+  elevation = 1,
   sx
 }) => {
   const { classes, cx } = useStyles({ withoutPadding, withoutMargin, minHeight });
@@ -38,7 +40,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Paper className={cx(classes.paper, className)} variant={variant} sx={sx}>
+    <Paper className={cx(classes.paper, className)} variant={variant} sx={sx} elevation={elevation}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (
