@@ -16,8 +16,8 @@ query ApplicantViewableApplications {
   }
 }
 
-query RecruiterApplications($jobId: ID!) {
-  recruiterApplications(jobId: $jobId) {
+query RecruiterViewableJobApplications($jobId: ID!) {
+  recruiterViewableJobApplications(jobId: $jobId) {
     ...ApplicationWithApplicantFields
   }
 }

@@ -44,7 +44,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
           />
           {isJobPoster && (
             <>
-              <Typography variant="h6" className={classes.subtitle} gutterBottom>
+              <Typography variant="h6" className={classes.subtitle} mb={1.5}>
                 <strong>Applications</strong>
               </Typography>
               <JobApplications jobId={jobId} />

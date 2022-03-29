@@ -5,7 +5,7 @@ import { Application, Job } from "../../generated/graphqlTypes";
 import JobIconDetails from "./JobIconDetails";
 
 type ApplicantJobPreviewProps = {
-  job: Job;
+  job: Pick<Job, "company" | "position" | "employmentType" | "location">;
   isSelected?: boolean;
   onClick?: () => void;
   applicationInfo?: Pick<Application, "status" | "updatedAt">;
