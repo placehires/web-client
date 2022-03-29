@@ -31,6 +31,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
   const location = "Toronto, Ontario"; // TODO: LOCATION
   const modalIntroProps =
     user.uid === info._id ? { setEditModal: setOpenIntro, setOpenAbout, openJobPref } : {};
+  const showAbout = user.uid === info._id && user.role === APPLICANT_ROLE;
 
   useEffect(() => {
     if (queryParams.get(showJobPreferences) === "true" && user.uid === info._id) {
@@ -44,7 +45,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
         avatarURL={avatarURL}
         title={`${firstName} ${lastName}`}
         location={location}
-        about={user.role === APPLICANT_ROLE ? summary : undefined}
+        about={summary || (showAbout ? null : undefined)}
         jobPreferences={"jobPreferences" in info && info.jobPreferences}
         positions={positionsData?.positions}
         email={info.email}

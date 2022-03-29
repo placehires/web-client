@@ -1,6 +1,7 @@
+import { Grid } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import React from "react";
-import { useRecruiterApplicationsQuery } from "../../generated/graphqlHooks";
+import { useRecruiterViewableJobApplicationsQuery } from "../../generated/graphqlHooks";
 import BoxLayout from "../BoxLayout";
 import LoadingComponent from "../LoadingComponent";
 import ApplicationPreview from "./RecruiterApplicationPreview";
@@ -10,25 +11,29 @@ type JobApplicationsProps = {
 };
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
-  const { data, loading, error } = useRecruiterApplicationsQuery({
+  const { data, loading } = useRecruiterViewableJobApplicationsQuery({
     variables: { jobId }
   });
 
   if (loading) return <LoadingComponent />;
-  if (error) return <h1>Oops, something went wrong</h1>;
 
   return (
     <>
-      {data && !data.recruiterApplications.length ? (
+      {data && !data.recruiterViewableJobApplications.length ? (
         <BoxLayout>
           <Typography variant="h6" align="center">
             This is where applications would appear
           </Typography>
         </BoxLayout>
       ) : (
-        data.recruiterApplications.map((application) => (
-          <ApplicationPreview application={application} key={application._id} />
-        ))
+        <Grid container spacing={2}>
+          {data.recruiterViewableJobApplications.map((application) => (
+            <ApplicationPreview application={application} key={application._id} />
+          ))}
+          {data.recruiterViewableJobApplications.map((application) => (
+            <ApplicationPreview application={application} key={application._id} />
+          ))}
+        </Grid>
       )}
     </>
   );

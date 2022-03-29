@@ -42,9 +42,10 @@ type JobDetailsProps = {
     | "certifications"
     | "filterDeadline"
     | "maxFilteredApplicants"
+    | "maxAppliedApplicants"
   >;
   company: Company;
-  application?: Application; // TODO: apply actions according to application status
+  application?: Application;
   disableCompanyLink?: boolean;
   withCompanyAvatar?: boolean;
 };
@@ -175,9 +176,6 @@ const JobDetails: React.FC<JobDetailsProps> = ({
       </Box>
       <Divider className={classes.headerDivider} />
 
-      <Typography variant="h6" gutterBottom>
-        <strong>Description</strong>
-      </Typography>
       <MUIRichTextEditor readOnly defaultValue={job.description} controls={[]} />
       {job.yearsOfExperience && (
         <>
