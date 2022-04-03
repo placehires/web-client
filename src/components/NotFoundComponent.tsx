@@ -4,6 +4,7 @@ import { RouteComponentProps } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
+import { LAYOUT_PADDING } from "../constants/styles";
 
 const IMAGE_QUERY = graphql`
   query {
@@ -21,10 +22,10 @@ const NotFoundComponent: React.FC<RouteComponentProps> = () => {
     <>
       <GlobalStyles styles={`body { overflow-y: hidden; }`} />
       <div className={classes.wrapper}>
-        <Typography variant="h1" className={classes.title}>
+        <Typography variant="h1" className={classes.title} mb={1}>
           Page not found
         </Typography>
-        <Typography align="center">
+        <Typography align="center" mb={1}>
           Oops! Something went wrong. <br /> Looks like the link is broken or the page has been
           removed.
         </Typography>
@@ -41,7 +42,7 @@ const useStyles = makeStyles()((theme) => ({
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    marginTop: theme.spacing(4)
+    marginTop: theme.spacing(LAYOUT_PADDING)
   },
   title: {
     fontWeight: 700

@@ -71,11 +71,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;
-      if (
-        extensions &&
-        extensions.code !== ErrorCode.BAD_USER_INPUT &&
-        extensions.code !== ErrorCode.GRAPHQL_VALIDATION_FAILED
-      ) {
+      if (extensions) {
         const { code, actionRequired } = extensions;
         if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
           if (code === ErrorCode.UNAUTHENTICATED) logout();
