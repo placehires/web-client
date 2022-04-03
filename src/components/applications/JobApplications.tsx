@@ -31,9 +31,6 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
           {data.recruiterViewableJobApplications.map((application) => (
             <ApplicationPreview application={application} key={application._id} />
           ))}
-          {data.recruiterViewableJobApplications.map((application) => (
-            <ApplicationPreview application={application} key={application._id} />
-          ))}
         </Grid>
       )}
     </>
