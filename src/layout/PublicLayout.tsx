@@ -50,7 +50,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
       left: 0,
       right: 0,
       display: "flex",
-      flexDirection: "column",
+      flexDirection: "column"
     })
   },
   body: {
