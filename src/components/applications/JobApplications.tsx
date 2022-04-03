@@ -11,11 +11,12 @@ type JobApplicationsProps = {
 };
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
-  const { data, loading } = useRecruiterViewableJobApplicationsQuery({
+  const { data, loading, error } = useRecruiterViewableJobApplicationsQuery({
     variables: { jobId }
   });
 
   if (loading) return <LoadingComponent />;
+  if (error) return <Typography variant="h2">Oops, something went wrong</Typography>;
 
   return (
     <>
@@ -27,9 +28,6 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
         </BoxLayout>
       ) : (
         <Grid container spacing={2}>
-          {data.recruiterViewableJobApplications.map((application) => (
-            <ApplicationPreview application={application} key={application._id} />
-          ))}
           {data.recruiterViewableJobApplications.map((application) => (
             <ApplicationPreview application={application} key={application._id} />
           ))}

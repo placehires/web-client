@@ -1,0 +1,25 @@
+import { globalHistory } from "@reach/router";
+import { ErrorBoundary } from "@sentry/gatsby";
+import type { ErrorBoundaryProps, FallbackRender } from "@sentry/react/dist/errorboundary";
+import React, { useEffect } from "react";
+
+const ErrorBoundaryWithNavigation: React.FC<ErrorBoundaryProps> = ({ fallback, ...rest }) => {
+  return (
+    <ErrorBoundary
+      fallback={(renderProps) => <FallbackWrapper fallback={fallback} {...renderProps} />}
+      {...rest}
+    />
+  );
+};
+
+type FallbackWrapperProps = Parameters<FallbackRender>[0] & Pick<ErrorBoundaryProps, "fallback">;
+
+const FallbackWrapper: React.FC<FallbackWrapperProps> = ({ fallback, ...renderProps }) => {
+  useEffect(() => {
+    return globalHistory.listen(({ location }) => renderProps.resetError());
+  }, []);
+
+  return typeof fallback === "function" ? fallback(renderProps) : fallback;
+};
+
+export default ErrorBoundaryWithNavigation;
