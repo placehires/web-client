@@ -11,11 +11,12 @@ type JobApplicationsProps = {
 };
 
 const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
-  const { data, loading } = useRecruiterViewableJobApplicationsQuery({
+  const { data, loading, error } = useRecruiterViewableJobApplicationsQuery({
     variables: { jobId }
   });
 
   if (loading) return <LoadingComponent />;
+  if (error) return <Typography variant="h2">Oops, something went wrong</Typography>;
 
   return (
     <>
