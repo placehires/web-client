@@ -43,21 +43,26 @@ const getParams = (company: Company) => ({
   }
 });
 
+const baseParams = {
+  __typename: "Company",
+  backgroundURL: null as string,
+  name: "Recruiter Company",
+  industryId: "60c112a9f9afc409aeea8233",
+  industryName: "Culinary"
+} as const;
+
 export const Empty = Template.bind({});
 Empty.parameters = getParams({
-  __typename: "Company",
+  ...baseParams,
   _id: "61e4b2ed0de83ff3e0e8bec0",
-  avatarURL: null,
-  backgroundURL: null,
-  name: "Recruiter Company",
   overview: null,
+  avatarURL: null,
   headquarters: null,
   locations: [],
   website: null,
-  companySize: 1,
-  industryId: "60c112a9f9afc409aeea8233",
-  industryName: "Culinary"
+  companySize: 1
 });
+
 Empty.args = {
   questionnaireProgress: 0,
   user: {
@@ -75,7 +80,6 @@ Empty.args = {
     backgroundURL: null,
     firstName: "Recruiter",
     lastName: "Dude",
-    summary: null,
     headline: null,
     companyId: "61e4b2ed0de83ff3e0e8bec0",
     industryId: "60c112a9f9afc409aeea8233"
@@ -84,7 +88,7 @@ Empty.args = {
 
 export const Filled = Template.bind({});
 Filled.parameters = getParams({
-  __typename: "Company",
+  ...baseParams,
   _id: "5fa741e4f644ac24aee860b6",
   avatarURL:
     "https://storage.googleapis.com/machii-dev.appspot.com/companies/5fa741e4f644ac24aee860b6/images/profile-image.png?alt=media&token=f9d1b893-f66b-4158-9378-2c812152cb7c",
@@ -94,30 +98,24 @@ Filled.parameters = getParams({
   headquarters: "Toronto",
   locations: [],
   website: "https://www.gordonramsay.com/",
-  companySize: 4,
-  industryId: "60c112a9f9afc409aeea8233",
-  industryName: "Culinary"
+  companySize: 4
 });
 Filled.args = {
   user: {
-    email: "deidara007@gmail.com",
-    uid: "Pgay4HqR50YHrJr7hCJ46CtPwgv2",
+    ...Empty.args.user,
     emailVerified: true,
-    displayName: "Nice Recruiter",
     photoURL:
-      "https://firebasestorage.googleapis.com/v0/b/machii-dev.appspot.com/o/users%2FPgay4HqR50YHrJr7hCJ46CtPwgv2%2Fprofile-image.jpg?alt=media&token=23cef0c1-e6dc-4281-ad12-15b9b27ca537",
-    role: "recruiter"
+      "https://firebasestorage.googleapis.com/v0/b/machii-dev.appspot.com/o/users%2FPgay4HqR50YHrJr7hCJ46CtPwgv2%2Fprofile-image.jpg?alt=media&token=23cef0c1-e6dc-4281-ad12-15b9b27ca537"
   },
   questionnaireProgress: 100,
   recruiter: {
     __typename: "Recruiter",
-    _id: "Pgay4HqR50YHrJr7hCJ46CtPwgv2",
+    _id: "CUWZVtUlPAQgOQizsYfqiwWdHKn1",
     avatarURL:
       "https://firebasestorage.googleapis.com/v0/b/machii-dev.appspot.com/o/users%2FPgay4HqR50YHrJr7hCJ46CtPwgv2%2Fprofile-image.jpg?alt=media&token=23cef0c1-e6dc-4281-ad12-15b9b27ca537",
     backgroundURL: null,
     firstName: "Nice",
     lastName: "Recruiter",
-    summary: "Nothing to see here",
     headline: "I recruit only the best",
     companyId: "5fa741e4f644ac24aee860b6",
     industryId: "60c112a9f9afc409aeea8233"
