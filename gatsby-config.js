@@ -60,6 +60,7 @@ module.exports = {
       resolve: `gatsby-plugin-sharp`,
       options: {
         defaults: {
+          formats: [`webp`, `auto`],
           placeholder: `blurred`,
           quality: 100
         }
