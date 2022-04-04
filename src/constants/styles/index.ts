@@ -1,8 +1,6 @@
 import { Theme } from "@mui/material/styles";
 import theme from "../../gatsby-theme-material-ui-top-layout/theme";
 
-export const TOOLBAR_HEIGHT = 64;
-
 export const EMAIL_BAR_HEIGHT = 45.4;
 
 export const LAYOUT_PADDING = 3; // Do not change
