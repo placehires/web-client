@@ -5,6 +5,8 @@ import React, { useEffect, useState } from "react";
 import { QuestionOption } from "../../../generated/graphqlTypes";
 import BoxLayout from "../../BoxLayout";
 
+const isProd = process.env.GATSBY_ACTIVE_ENV === "production";
+
 export type MatrixAnswer = {
   optionId?: string;
   questionId: string;
@@ -13,6 +15,9 @@ export type MatrixAnswer = {
     title: string;
     optionGroupId?: string;
     options: QuestionOption[];
+    singleVariableDetails?: {
+      variableName: string;
+    };
   };
 };
 
@@ -45,7 +50,12 @@ const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNe
     return (
       <tr key={question.title}>
         <th className={classes.titleCell}>
-          <Typography align="left">{question.title}</Typography>
+          <Typography align="left">
+            {!isProd && question?.singleVariableDetails?.variableName
+              ? `[${question?.singleVariableDetails?.variableName}] `
+              : ""}
+            {question.title}
+          </Typography>
         </th>
         {question.options.map((option, index) => (
           <td key={index}>
