@@ -67,6 +67,7 @@
     "gatsby-theme-material-ui-top-layout": "^5.1.0",
     "gatsby-transformer-remark": "^5.11.1",
     "gatsby-transformer-sharp": "^4.11.0",
+    "graphql": "^15.8.0",
     "hamburger-react": "^2.4.1",
     "http-status-codes": "^2.2.0",
     "ink": "^3.2.0",
@@ -172,6 +173,6 @@
     "webpack": "^5.71.0"
   },
   "overrides": {
-    "graphql": "^16.3.0"
+    "graphql": "^15.8.0"
   }
 }
