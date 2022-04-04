@@ -1,11 +1,13 @@
 import { Typography } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
+import ObjectID from "bson-objectid";
 import React from "react";
 import JobApplications from "../components/applications/JobApplications";
 import BoxLayout from "../components/BoxLayout";
 import JobDetails from "../components/jobs/JobDetails";
 import LoadingComponent from "../components/LoadingComponent";
+import NotFoundComponent from "../components/NotFoundComponent";
 import { APPLICANT_ROLE } from "../constants/general";
 import { useApplicantApplicationQuery, useJobWithCompanyQuery } from "../generated/graphqlHooks";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
@@ -22,7 +24,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
     variables: { id: jobId }
   });
   const { data: applicationData, loading: applicationLoading } = useApplicantApplicationQuery({
-    skip: user.role !== APPLICANT_ROLE,
+    skip: user.role !== APPLICANT_ROLE || !ObjectID.isValid(jobId),
     variables: {
       jobId
     }
@@ -34,6 +36,8 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
     <PrivateLayout>
       {loading || applicationLoading ? (
         <LoadingComponent />
+      ) : !data.job ? (
+        <NotFoundComponent />
       ) : (
         <BoxLayout>
           <JobDetails
