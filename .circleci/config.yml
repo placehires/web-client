@@ -23,7 +23,7 @@ workflows:
 jobs:
   lint_build_test_deploy:
     docker:
-      - image: cimg/node:16.13.1
+      - image: cimg/node:16.14.2
     resource_class: medium+
     environment:
       GIT_LFS_SKIP_SMUDGE: 1 # Pull git lfs references instead of files on checkout
