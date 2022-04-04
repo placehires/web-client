@@ -82,15 +82,15 @@ const PrivateHeader: React.FC = () => {
   useEffect(() => {
     if (data) {
       const { notifications } = data;
-      const notiToRead = notifications.find(
+      const notificationToRead = notifications.find(
         (notification) =>
           !notification.read && pathname === notification.redirectLink.split(/[?#]/)[0]
       );
-      if (notiToRead) {
-        readNotification({ variables: { id: notiToRead._id } });
+      if (notificationToRead) {
+        readNotification({ variables: { id: notificationToRead._id } });
       }
     }
-  }, [data]);
+  }, [data, pathname, readNotification]);
 
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },

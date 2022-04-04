@@ -103,7 +103,7 @@ const scalarsLink = withScalars({
   typesMap: {
     DateTime: {
       serialize: (value) => value,
-      parseValue: (value) => new Date(value)
+      parseValue: (value) => new Date(value as string)
     }
   }
 });
