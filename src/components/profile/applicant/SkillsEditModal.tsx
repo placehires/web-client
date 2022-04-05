@@ -1,5 +1,6 @@
 import DeleteIcon from "@mui/icons-material/Delete";
 import { IconButton, Typography, useMediaQuery } from "@mui/material";
+import { Theme } from "@mui/material/styles";
 import {
   findSelectedOptions,
   ItemOperationsDialog,
@@ -48,8 +49,8 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 
   const modalRef = useRef(null);
 
-  const medHeight = useMediaQuery("(min-height:600px)");
-  const largeHeight = useMediaQuery("(min-height:960px)");
+  const medHeight = useMediaQuery<Theme>((theme) => theme.breakpoints.up("sm"));
+  const largeHeight = useMediaQuery<Theme>((theme) => theme.breakpoints.up("md"));
   const modalHeightSubstr = largeHeight ? 384 : medHeight ? 192 : 64;
 
   return (

@@ -1,5 +1,6 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
-import { TOOLBAR_HEIGHT } from "../constants/styles";
+
+export const TOOLBAR_HEIGHT = 64;
 
 export const CARD_BORDER_RADIUS = "7px";
 
@@ -14,6 +15,8 @@ const headerFontFamily = {
 };
 
 const h5FontWeight = 600;
+
+const defaultTheme = createTheme();
 
 let theme = createTheme({
   palette: {
@@ -110,7 +113,7 @@ let theme = createTheme({
     MuiContainer: {
       styleOverrides: {
         maxWidthLg: {
-          "@media (min-width:960px)": {
+          [defaultTheme.breakpoints.up("md")]: {
             maxWidth: 1128
           }
         }
@@ -133,7 +136,7 @@ let theme = createTheme({
           textTransform: "none",
           "&.Mui-disabled": {
             cursor: "not-allowed"
-            // TODO: figure out color
+            // TODO: figure out color https://github.com/mui/material-ui/issues/29644#issuecomment-1029358719
             // opacity: 0.5,
           }
         },
@@ -173,16 +176,18 @@ let theme = createTheme({
 });
 
 theme = responsiveFontSizes(theme);
+
 // Manually handle h4 responsiveness
 theme.typography.h4 = {
   ...theme.typography.h4,
-  "@media (min-width:600px)": {
+
+  [theme.breakpoints.up("sm")]: {
     fontSize: "1.3118rem"
   },
-  "@media (min-width:960px)": {
+  [theme.breakpoints.up("md")]: {
     fontSize: "1.5rem"
   },
-  "@media (min-width:1280px)": {
+  [theme.breakpoints.up("lg")]: {
     fontSize: "1.5rem"
   }
 };

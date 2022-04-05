@@ -15,6 +15,9 @@ fragment QuestionnaireAnswerFields on Answer {
     title
     type
     optionGroupId
+    singleVariableDetails {
+      variableName
+    }
     options {
       ...QuestionOptionFields
     }

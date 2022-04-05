@@ -28,7 +28,7 @@ const Fallback = () => {
   );
 };
 
-const useStyles = makeStyles()((theme) => ({
+const useStyles = makeStyles()(() => ({
   title: {
     fontWeight: 700
   },

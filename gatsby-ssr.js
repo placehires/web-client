@@ -20,6 +20,7 @@ const serverToHeadComponents = (server, html) => {
     ));
 };
 
+// Fixes SSR compatibility of mui and tss
 export const replaceRenderer = ({ bodyComponent, setHeadComponents, replaceBodyHTMLString }) => {
   const tssCache = getTssDefaultEmotionCache({ doReset: true });
   const muiCache = createCache(emotionCacheProps);
