@@ -1,7 +1,6 @@
 import { m as motion, useTransform, useViewportScroll } from "framer-motion";
 import React, { useEffect, useState } from "react";
-import { TOOLBAR_HEIGHT } from "../../constants/styles";
-import theme from "../../gatsby-theme-material-ui-top-layout/theme";
+import theme, { TOOLBAR_HEIGHT } from "../../gatsby-theme-material-ui-top-layout/theme";
 
 const defaultPageProgressProps = {
   background: theme.palette.primary.main,

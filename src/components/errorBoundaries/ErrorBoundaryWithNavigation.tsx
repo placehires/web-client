@@ -16,8 +16,8 @@ type FallbackWrapperProps = Parameters<FallbackRender>[0] & Pick<ErrorBoundaryPr
 
 const FallbackWrapper: React.FC<FallbackWrapperProps> = ({ fallback, ...renderProps }) => {
   useEffect(() => {
-    return globalHistory.listen(({ location }) => renderProps.resetError());
-  }, []);
+    return globalHistory.listen(() => renderProps.resetError());
+  }, []); // eslint-disable-line
 
   return typeof fallback === "function" ? fallback(renderProps) : fallback;
 };

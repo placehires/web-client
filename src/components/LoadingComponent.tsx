@@ -3,7 +3,8 @@ import { makeStyles } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import React from "react";
 import ScaleLoader from "react-spinners/ScaleLoader";
-import { EMAIL_BAR_HEIGHT, LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
+import { EMAIL_BAR_HEIGHT, LAYOUT_PADDING } from "../constants/styles";
+import { TOOLBAR_HEIGHT } from "../gatsby-theme-material-ui-top-layout/theme";
 import { useUser } from "../hooks/authHooks";
 
 type LoadingComponentProps = {

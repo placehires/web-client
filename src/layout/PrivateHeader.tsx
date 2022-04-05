@@ -25,9 +25,10 @@ import {
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
+import { useLocation } from "@reach/router";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
@@ -62,6 +63,7 @@ const PrivateHeader: React.FC = () => {
   const [openIssue, setOpenIssue] = useState(false);
   const [openFeedback, setOpenFeedback] = useState(false);
   const user = useUser();
+  const { pathname } = useLocation();
 
   const { data, loading } = useNotificationsQuery({
     variables: { receiver: user?.uid },
@@ -75,6 +77,20 @@ const PrivateHeader: React.FC = () => {
   const [readNotification] = useReadNotificationsMutation();
   const notificationBadgeCount = computeBadgeCount(data);
   const { classes } = useStyles();
+
+  // Mark unread notification that matches current pathname as read (if exists)
+  useEffect(() => {
+    if (data) {
+      const { notifications } = data;
+      const notificationToRead = notifications.find(
+        (notification) =>
+          !notification.read && pathname === notification.redirectLink.split(/[?#]/)[0]
+      );
+      if (notificationToRead) {
+        readNotification({ variables: { id: notificationToRead._id } });
+      }
+    }
+  }, [data, pathname, readNotification]);
 
   useSubscribeNotificationsSubscription({
     variables: { receiver: user?.uid },

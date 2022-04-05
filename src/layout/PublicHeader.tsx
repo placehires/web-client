@@ -20,7 +20,8 @@ import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
-import { LAYOUT_PADDING, TOOLBAR_HEIGHT } from "../constants/styles";
+import { LAYOUT_PADDING } from "../constants/styles";
+import { TOOLBAR_HEIGHT } from "../gatsby-theme-material-ui-top-layout/theme";
 import SiteTitle from "./SiteTitle";
 
 const OPTIONS = PUBLIC_LINKS.slice(1);

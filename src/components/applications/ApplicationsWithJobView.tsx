@@ -2,7 +2,7 @@ import { Box, Grid, Typography, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { navigate } from "gatsby";
 import React, { useEffect } from "react";
-import { TOOLBAR_HEIGHT } from "../../constants/styles";
+import { TOOLBAR_HEIGHT } from "../../gatsby-theme-material-ui-top-layout/theme";
 import { ApplicationWithJobFieldsFragment } from "../../generated/graphqlTypes";
 import BoxLayout from "../BoxLayout";
 import ApplicantJobPreview from "../jobs/ApplicantJobPreview";
