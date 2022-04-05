@@ -59,13 +59,13 @@ jobs:
             fi
       - restore_cache:
           keys:
-            - v3-dependencies-{{ checksum "package-lock.json" }}
-            - v3-dependencies-
+            - v4-dependencies-{{ checksum "package-lock.json" }}
+            - v4-dependencies-
       - run:
           name: Installing dependencies
           command: npm install
       - save_cache:
-          key: v3-dependencies-{{ checksum "package-lock.json" }}
+          key: v4-dependencies-{{ checksum "package-lock.json" }}
           paths:
             - node_modules
       - run:
