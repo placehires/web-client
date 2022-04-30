@@ -27,8 +27,10 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 
 const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
-    /* TODO: remove */
-    /* @ts-expect-error - Temporary Fix c.f. https://github.com/getsentry/sentry-javascript/issues/4904#issuecomment-1093336029 */
+    /**
+     * TODO: remove
+     * @ts-expect-error - Temporary Fix c.f. https://github.com/getsentry/sentry-javascript/issues/4904#issuecomment-1093336029
+     */
     <ErrorBoundaryWithNavigation fallback={<FullLayoutFallback authenticated />}>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <ConfirmProvider>
