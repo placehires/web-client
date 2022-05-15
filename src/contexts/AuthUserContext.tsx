@@ -4,7 +4,10 @@ import { SubscriptionPlan } from "../generated/graphqlTypes";
 
 export type AuthUserClaims = {
   role: typeof APPLICANT_ROLE | typeof RECRUITER_ROLE;
+  stripeId?: string;
   accessLevel?: SubscriptionPlan;
+  /** True if current (subscription) period ends after now */
+  hasValidAccess?: boolean;
 };
 
 export type AuthUser = AuthUserClaims & {

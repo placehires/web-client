@@ -1,5 +1,5 @@
 import {
-  AccountBox,
+  AccountBox, CreditCard,
   ExitToApp,
   Home,
   Note,
@@ -24,7 +24,7 @@ import {
 } from "@mui/material";
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { Box } from "@mui/system";
-import { makeStyles } from "@placehires/react-component-library";
+import { makeStyles, navigateOut } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
@@ -34,6 +34,7 @@ import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
 import {
+  useCreateBillingPortalSessionMutation,
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
@@ -74,7 +75,9 @@ const PrivateHeader: React.FC = () => {
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
+  const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
   const [readNotification] = useReadNotificationsMutation();
+
   const notificationBadgeCount = computeBadgeCount(data);
   const { classes } = useStyles();
 
@@ -113,6 +116,10 @@ const PrivateHeader: React.FC = () => {
     handleAnchorClose();
     navigate(`/app/${user.uid}`);
   };
+
+  const handleBillingPortalClick = () => createBillingPortalSessionMutation().then(({ data }) => {
+    navigateOut(data.createBillingPortalSession);
+  });
 
   const renderNotifications = () => {
     if (loading)
@@ -225,6 +232,12 @@ const PrivateHeader: React.FC = () => {
                         </ListItemIcon>
                         {user.displayName}
                       </MenuItem>,
+                    user.stripeId && <MenuItem key="billing" onClick={handleBillingPortalClick}>
+                      <ListItemIcon>
+                        <CreditCard />
+                      </ListItemIcon>
+                      Billing Portal
+                    </MenuItem>,
                       <MenuItem key="logout" onClick={() => logout()}>
                         <ListItemIcon>
                           <ExitToApp />

@@ -72,7 +72,7 @@ const Subscription: React.FC<SubscriptionProps> = () => {
         Basic Plan
       </Button>
       <Button
-        onClick={async () => {
+        onClick={() => {
           createBillingPortalSessionMutation().then(({ data }) => {
             navigateOut(data.createBillingPortalSession);
           });

@@ -8,11 +8,15 @@ import { auth } from "../services/firebaseService";
 /** Gets the current user from context */
 export const useUser = () => useContext(AuthUserContext);
 
+/** Gets access level if user has it, and it has not expired yet. Returns null otherwise */
+export const useValidAccessLevel = () => {
+  const user = useUser();
+  return user?.hasValidAccess && user.accessLevel
+}
+
 /** Returns true if given uid is same is current user's uid */
 export const useIsCurrentUser = (uid: string) => {
-  const user = useUser();
-
-  return user?.uid === uid;
+  return useUser()?.uid === uid;
 };
 
 /** Returns true if current user has verified their email */
