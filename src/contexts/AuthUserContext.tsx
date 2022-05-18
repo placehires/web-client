@@ -8,6 +8,8 @@ export type AuthUserClaims = {
   accessLevel?: SubscriptionPlan;
   /** True if current (subscription) period ends after now */
   hasValidAccess?: boolean;
+  /** Date when current (subscription) period ends */
+  currentPeriodEnd?: Date
 };
 
 export type AuthUser = AuthUserClaims & {

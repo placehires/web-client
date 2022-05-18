@@ -4,7 +4,7 @@ import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
 import { auth } from "../../../services/firebaseService";
-import { getUnixTime } from "date-fns";
+import { fromUnixTime, getUnixTime } from "date-fns";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>
@@ -25,7 +25,7 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 displayName,
                 photoURL,
                 ...(claims as AuthUserClaims),
-                isValidAccess: claims.currentPeriodEnd && getUnixTime(new Date()) < claims.currentPeriodEnd,
+                currentPeriodEnd: claims.currentPeriodEnd && fromUnixTime(claims.currentPeriodEnd),
               };
               Sentry.setUser(userInfo);
               setAuthUser(userInfo);
