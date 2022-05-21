@@ -25,7 +25,7 @@ import {
 } from "@mui/material";
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { Box } from "@mui/system";
-import { makeStyles, navigateOut } from "@placehires/react-component-library";
+import { makeStyles, navigateOut, openNewTab } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
@@ -118,13 +118,14 @@ const PrivateHeader: React.FC = () => {
     navigate(`/app/${user.uid}`);
   };
 
-  const handleBillingPortalClick = () =>
+  const handleBillingPortalClick = (newTab?: boolean) =>
     createBillingPortalSessionMutation({
       variables: {
         returnUrl: window.location.href
       }
     }).then(({ data }) => {
-      navigateOut(data.createBillingPortalSession);
+      const redirect = newTab === true ? openNewTab : navigateOut;
+      redirect(data.createBillingPortalSession);
     });
 
   const renderNotifications = () => {
@@ -232,14 +233,21 @@ const PrivateHeader: React.FC = () => {
               >
                 {openMenu == "profile"
                   ? [
-                      <MenuItem key="profile" onClick={handleProfileClick}>
-                        <ListItemIcon>
-                          <AccountBox />
-                        </ListItemIcon>
-                        {user.displayName}
+                      <MenuItem key="profile" onClick={handleAnchorClose}>
+                        <Link to={`/app/${user.uid}`} className={classes.menuLink}>
+                          <ListItemIcon>
+                            <AccountBox />
+                          </ListItemIcon>
+
+                          {user.displayName}
+                        </Link>
                       </MenuItem>,
                       user.stripeId && (
-                        <MenuItem key="billing" onClick={handleBillingPortalClick}>
+                        <MenuItem
+                          key="billing"
+                          onClick={() => handleBillingPortalClick()}
+                          onAuxClick={(e) => e.button === 1 && handleBillingPortalClick(true)}
+                        >
                           <ListItemIcon>
                             <CreditCard />
                           </ListItemIcon>
@@ -344,6 +352,13 @@ const useStyles = makeStyles()(() => ({
     width: 45,
     height: 45,
     marginRight: 6
+  },
+  menuLink: {
+    width: "100%",
+    textDecoration: "none",
+    color: "inherit",
+    display: "flex",
+    alignItems: "center"
   },
   notificationItem: {
     minHeight: 62,

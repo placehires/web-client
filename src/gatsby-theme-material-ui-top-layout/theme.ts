@@ -1,4 +1,5 @@
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
+import LinkWithHref from "./components/LinkWithHref";
 
 export const TOOLBAR_HEIGHT = 64;
 
@@ -126,6 +127,11 @@ let theme = createTheme({
           paddingTop: 0,
           paddingBottom: 0
         }
+      }
+    },
+    MuiButtonBase: {
+      defaultProps: {
+        LinkComponent: LinkWithHref
       }
     },
     MuiButton: {

@@ -1,11 +1,12 @@
-import { Avatar, Divider } from "@mui/material";
+import { Avatar, Divider, Link } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { makeStyles } from "@placehires/react-component-library";
-import { navigate } from "gatsby";
+
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Job, JobStatus } from "../../generated/graphqlTypes";
+import { Link as GLink } from "gatsby";
 
 type RecruiterJobPreviewProps = {
   job: Job;
@@ -20,7 +21,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
 
   return (
     <>
-      <div className={classes.wrapper} onClick={() => navigate(_id)}>
+      <Link className={classes.wrapper} to={_id} component={GLink} underline="none" color="inherit">
         <Avatar
           src={getCompanyAvatarURL(company.avatarURL)}
           className={classes.avatar}
@@ -41,7 +42,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
             </Typography>
           )}
         </div>
-      </div>
+      </Link>
       {withDivider && <Divider variant="fullWidth" className={classes.divider} />}
     </>
   );

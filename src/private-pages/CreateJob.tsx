@@ -17,8 +17,8 @@ const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) 
     <PrivateLayout>
       {user.role !== RECRUITER_ROLE ? (
         <NotFoundComponent />
-        // TODO: handle cancel invalid access case
-      ) : !validAccessLevel ? (
+      ) : // TODO: handle cancel invalid access case
+      !validAccessLevel ? (
         <Pricing title="Select a plan to start creating jobs" />
       ) : (
         <>

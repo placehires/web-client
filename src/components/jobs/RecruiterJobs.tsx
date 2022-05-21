@@ -1,5 +1,4 @@
 import { Typography } from "@mui/material";
-import { navigate } from "gatsby";
 import React from "react";
 import {
   useQuestionnaireResultProgressQuery,
@@ -25,7 +24,7 @@ const RecruiterJobs = () => {
         subtitle="View all your previous and current job postings"
         action={{
           icon: "add",
-          onClick: () => navigate("/app/jobs/create"),
+          link: "/app/jobs/create",
           disabled: !canAddNewJob,
           disabledTooltipText: user.emailVerified
             ? "Please complete the questionnaire first"

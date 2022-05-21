@@ -20,9 +20,12 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   const [loading, setLoading] = useState(false);
 
   const handleClick = async () => {
-    setLoading(true);
-    await onClick();
-    setLoading(false);
+    try {
+      setLoading(true);
+      await onClick();
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
