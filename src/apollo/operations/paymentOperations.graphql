@@ -1,19 +1,15 @@
-mutation CreateSetupCheckoutSession {
-  createSetupCheckoutSession
-}
-
-mutation CreatePaymentCheckoutSession($quantity: PositiveInt) {
-  createPaymentCheckoutSession(quantity: $quantity)
-}
-
-mutation CreateSubscriptionCheckoutSession($plan: SubscriptionPlan!) {
-  createSubscriptionCheckoutSession(plan: $plan)
+mutation CreateSubscriptionCheckoutSession(
+  $plan: SubscriptionPlan!
+  $successUrl: URL!
+  $cancelUrl: URL!
+) {
+  createSubscriptionCheckoutSession(plan: $plan, successUrl: $successUrl, cancelUrl: $cancelUrl)
 }
 
 mutation ProcessSuccessfulCheckoutSession($sessionId: ID!) {
   processSuccessfulCheckoutSession(sessionId: $sessionId)
 }
 
-mutation CreateBillingPortalSession {
-  createBillingPortalSession
+mutation CreateBillingPortalSession($returnUrl: URL!) {
+  createBillingPortalSession(returnUrl: $returnUrl)
 }

@@ -1,5 +1,6 @@
 import {
-  AccountBox, CreditCard,
+  AccountBox,
+  CreditCard,
   ExitToApp,
   Home,
   Note,
@@ -117,9 +118,14 @@ const PrivateHeader: React.FC = () => {
     navigate(`/app/${user.uid}`);
   };
 
-  const handleBillingPortalClick = () => createBillingPortalSessionMutation().then(({ data }) => {
-    navigateOut(data.createBillingPortalSession);
-  });
+  const handleBillingPortalClick = () =>
+    createBillingPortalSessionMutation({
+      variables: {
+        returnUrl: window.location.href
+      }
+    }).then(({ data }) => {
+      navigateOut(data.createBillingPortalSession);
+    });
 
   const renderNotifications = () => {
     if (loading)
@@ -232,12 +238,14 @@ const PrivateHeader: React.FC = () => {
                         </ListItemIcon>
                         {user.displayName}
                       </MenuItem>,
-                    user.stripeId && <MenuItem key="billing" onClick={handleBillingPortalClick}>
-                      <ListItemIcon>
-                        <CreditCard />
-                      </ListItemIcon>
-                      Billing Portal
-                    </MenuItem>,
+                      user.stripeId && (
+                        <MenuItem key="billing" onClick={handleBillingPortalClick}>
+                          <ListItemIcon>
+                            <CreditCard />
+                          </ListItemIcon>
+                          Billing Portal
+                        </MenuItem>
+                      ),
                       <MenuItem key="logout" onClick={() => logout()}>
                         <ListItemIcon>
                           <ExitToApp />
@@ -247,6 +255,8 @@ const PrivateHeader: React.FC = () => {
                       <Tooltip
                         key="feedbackTooltip"
                         title="You can only submit feedback once every 4 months"
+                        placement="top"
+                        arrow
                       >
                         <span>
                           <MenuItem

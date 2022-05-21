@@ -12,6 +12,6 @@ module.exports = {
     "chalk",
     "imagemin-svgo",
     "pngquant-bin",
-    "popmotion",
+    "popmotion"
   ]
 };
