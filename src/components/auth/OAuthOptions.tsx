@@ -19,7 +19,7 @@ const OAuthOptions: React.FC = () => {
     }
   };
 
-  const onGoogleClick = async () => {
+  const onGoogleClick = () => {
     return loginWithGoogle();
   };
 

@@ -1,5 +1,6 @@
 import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
+import { flushSync } from "react-dom";
 
 type OauthButtonProps = {
   backgroundColor: string;
@@ -19,13 +20,9 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   const { classes } = useStyles({ color });
   const [loading, setLoading] = useState(false);
 
-  const handleClick = async () => {
-    try {
-      setLoading(true);
-      await onClick();
-    } finally {
-      setLoading(false);
-    }
+  const handleClick = () => {
+    flushSync(() => setLoading(true))
+    onClick().finally(() => setLoading(false));
   };
 
   return (
