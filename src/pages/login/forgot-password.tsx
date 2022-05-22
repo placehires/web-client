@@ -9,34 +9,35 @@ import {
 import { navigate } from "gatsby";
 import React, { useState } from "react";
 import { useAuthRedirect } from "../../hooks/authHooks";
+import { useLoadingWrapper } from "../../hooks/loadingHooks";
 import PublicLayout from "../../layout/PublicLayout";
 import { sendPasswordResetLink } from "../../services/authService";
 
 const PersonalAuth = () => {
   const { classes } = useStyles();
-  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [errorEmail, setErrorEmail] = useState(false);
+  const [loadWrap, loading] = useLoadingWrapper();
   useAuthRedirect();
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
-    try {
-      await sendPasswordResetLink(email);
-      setErrorEmail(false);
-      await navigate("/login");
-      alertSuccess("Password reset link sent. Please check your mail");
-    } catch (err) {
-      const data = err.response?.data;
-      if (data && (data.code == "auth/user-not-found" || data.code == "auth/invalid-email")) {
-        setErrorEmail(true);
-      } else {
+    return loadWrap(async () => {
+      try {
+        await sendPasswordResetLink(email);
         setErrorEmail(false);
-        alertError("Oops something went wrong");
+        await navigate("/login");
+        alertSuccess("Password reset link sent. Please check your mail");
+      } catch (err) {
+        const data = err.response?.data;
+        if (data && (data.code == "auth/user-not-found" || data.code == "auth/invalid-email")) {
+          setErrorEmail(true);
+        } else {
+          setErrorEmail(false);
+          alertError("Oops something went wrong");
+        }
       }
-    }
-    setLoading(false);
+    });
   };
 
   return (

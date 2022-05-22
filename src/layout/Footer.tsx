@@ -1,4 +1,3 @@
-import { FacebookOutlined, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";

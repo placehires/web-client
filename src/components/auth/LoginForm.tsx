@@ -2,6 +2,7 @@ import Grid from "@mui/material/Grid";
 import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
+import { useLoadingWrapper } from "../../hooks/loadingHooks";
 import { login } from "../../services/authService";
 import EmailPasswordForm from "./EmailPasswordForm";
 
@@ -17,30 +18,30 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
   const [errorPassword, setErrorPassword] = useState(false);
   const [errorEmailText, setErrorEmailText] = useState(null);
   const [errorPasswordText, setErrorPasswordText] = useState(null);
-  const [loading, setLoading] = useState(false);
   const formRef = useEmailPasswordAutofillRef(setEmail, setPassword);
+  const [loadWrap, loading] = useLoadingWrapper();
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    setLoading(true);
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try {
-      await login(email, password);
-    } catch ({ code, message }) {
-      if (
-        code == "auth/invalid-email" ||
-        code == "auth/user-not-found" ||
-        code == "auth/user-disabled"
-      ) {
-        setErrorPassword(false);
-        setErrorEmail(true);
-        setErrorEmailText("Email does not exist");
-      } else if (code == "auth/wrong-password") {
-        setErrorEmail(false);
-        setErrorPassword(true);
-        setErrorPasswordText("Incorrect password");
+    return loadWrap(async () => {
+      try {
+        await login(email, password);
+      } catch ({ code, message }) {
+        if (
+          code == "auth/invalid-email" ||
+          code == "auth/user-not-found" ||
+          code == "auth/user-disabled"
+        ) {
+          setErrorPassword(false);
+          setErrorEmail(true);
+          setErrorEmailText("Email does not exist");
+        } else if (code == "auth/wrong-password") {
+          setErrorEmail(false);
+          setErrorPassword(true);
+          setErrorPasswordText("Incorrect password");
+        }
       }
-    }
-    setLoading(false);
+    });
   };
 
   return (

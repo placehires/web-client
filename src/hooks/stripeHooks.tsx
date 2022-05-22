@@ -1,19 +1,20 @@
 import {
-alertError,
-alertInfo,
-alertSuccess,
-navigateOut,
-openNewTab
+  alertError,
+  alertInfo,
+  alertSuccess,
+  navigateOut,
+  openNewTab
 } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { navigate } from "gatsby";
-import { useEffect,useState } from "react";
+import { useEffect } from "react";
 import {
-useCreateBillingPortalSessionMutation,
-useProcessSuccessfulCheckoutSessionMutation
+  useCreateBillingPortalSessionMutation,
+  useProcessSuccessfulCheckoutSessionMutation
 } from "../generated/graphqlHooks";
 import { auth } from "../services/firebaseService";
 import { useGlobalContext } from "./contextHooks";
+import { useLoadingWrapper } from "./loadingHooks";
 import { useQueryParams } from "./routeHooks";
 
 export const useStripePromise = () => {
@@ -22,19 +23,18 @@ export const useStripePromise = () => {
 
 export const useBillingPortalRedirect = () => {
   const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
-  const [loading, setLoading] = useState(false);
+  const [loadWrap, loading] = useLoadingWrapper();
+
   const handleBillingPortalRedirect = (newTab?: boolean) => {
-    setLoading(true);
-    createBillingPortalSessionMutation({
-      variables: {
-        returnUrl: window.location.href
-      }
-    })
-      .then(({ data }) => {
-        const redirect = newTab === true ? openNewTab : navigateOut;
-        redirect(data.createBillingPortalSession);
-      })
-      .finally(() => setLoading(false));
+    return loadWrap(async () => {
+      const { data } = await createBillingPortalSessionMutation({
+        variables: {
+          returnUrl: window.location.href
+        }
+      });
+      const redirect = newTab === true ? openNewTab : navigateOut;
+      redirect(data.createBillingPortalSession);
+    });
   };
 
   return [handleBillingPortalRedirect, loading] as const;

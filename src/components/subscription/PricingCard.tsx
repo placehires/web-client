@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useCreateSubscriptionCheckoutSessionMutation } from "../../generated/graphqlHooks";
 import { SubscriptionPlan } from "../../generated/graphqlTypes";
 import { useStripePromise } from "../../hooks/stripeHooks";
+import { useLoadingWrapper } from "../../hooks/loadingHooks";
 
 type PricingCardProps = {
   type: SubscriptionPlan;
@@ -27,11 +28,10 @@ const PricingCard: React.FC<PricingCardProps> = ({
 }) => {
   const stripePromise = useStripePromise();
   const [createSubscriptionCheckoutSession] = useCreateSubscriptionCheckoutSessionMutation();
-  const [loading, setLoading] = useState(false);
+  const [loadWrap, loading] = useLoadingWrapper();
 
-  const handleSubscribeRedirect = async () => {
-    setLoading(true);
-    try {
+  const handleSubscribeRedirect = () => {
+    return loadWrap(async () => {
       const stripe = await stripePromise;
       const { data } = await createSubscriptionCheckoutSession({
         variables: {
@@ -46,9 +46,7 @@ const PricingCard: React.FC<PricingCardProps> = ({
       if (result.error) {
         alertError(result.error.message);
       }
-    } finally {
-      setLoading(false);
-    }
+    })
   };
 
   return (

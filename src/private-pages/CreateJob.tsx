@@ -4,12 +4,12 @@ import BoxLayout from "../components/BoxLayout";
 import CreateJobForm from "../components/jobs/CreateJobForm";
 import NotFoundComponent from "../components/NotFoundComponent";
 import PageTitle from "../components/PageTitle";
+import ExpiredSubscription from "../components/subscription/ExpiredSubscription";
 import Pricing from "../components/subscription/Pricing";
 import { RECRUITER_ROLE } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
 import { useAccessInfo } from "../hooks/authHooks";
 import PrivateLayout from "../layout/PrivateLayout";
-import ExpiredSubscription from "../components/subscription/ExpiredSubscription";
 
 const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
   const { accessLevel, expired } = useAccessInfo();
@@ -19,7 +19,7 @@ const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) 
       {user.role !== RECRUITER_ROLE ? (
         <NotFoundComponent />
       ) : expired ? (
-        <ExpiredSubscription/>
+        <ExpiredSubscription />
       ) : !accessLevel ? (
         <Pricing title="Select a plan to start creating jobs" />
       ) : (

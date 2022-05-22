@@ -1,10 +1,10 @@
-import { Typography, Stack } from "@mui/material";
-import React from "react";
 import { LoadingButton } from "@mui/lab";
+import { Stack, Typography } from "@mui/material";
+import React from "react";
 import { useBillingPortalRedirect } from "../../hooks/stripeHooks";
 
 const ExpiredSubscription = () => {
-  const [redirectToBilling, loading] = useBillingPortalRedirect()
+  const [redirectToBilling, loading] = useBillingPortalRedirect();
 
   return (
     <>
@@ -12,12 +12,9 @@ const ExpiredSubscription = () => {
         Your subscription has expired. Renew it through billing portal
       </Typography>
       <Stack alignItems="center">
-      <LoadingButton
-        variant="contained"
-        onClick={() => redirectToBilling()}
-        loading={loading}>
-        Go to billing portal
-      </LoadingButton>
+        <LoadingButton variant="contained" onClick={() => redirectToBilling()} loading={loading}>
+          Go to billing portal
+        </LoadingButton>
       </Stack>
     </>
   );

@@ -112,7 +112,7 @@ const PrivateHeader: React.FC = () => {
     setAnchorEl(e.currentTarget);
   };
 
-  const [handleBillingPortalClick] = useBillingPortalRedirect();
+  const [handleBillingPortalClick, loadingBilling] = useBillingPortalRedirect();
 
   const renderNotifications = () => {
     if (loading)
@@ -230,6 +230,7 @@ const PrivateHeader: React.FC = () => {
                       </MenuItem>,
                       user.stripeId && (
                         <MenuItem
+                          disabled={loadingBilling}
                           key="billing"
                           onClick={() => handleBillingPortalClick()}
                           onAuxClick={(e) => e.button === 1 && handleBillingPortalClick(true)}
