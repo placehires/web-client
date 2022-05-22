@@ -71,6 +71,21 @@ You can read the guide in the introduction.
 
 You can also view the latest live storybook here: https://develop--5fb6ab18c615ca0021de7851.chromatic.com
 
+#### Controlling Date
+
+If you want to a set a specific date for the storybook (i.e. make `new Date()` or `Date.now()` return a specific
+date), to keep the UI the same for stories that are based on current date, you can use params:
+
+```ts
+export default {
+  title: "YourComponent",
+  component: YourComponent,
+  parameters: {
+    date: new Date("March 10, 2021 10:00:00")
+  }
+} as Meta;
+```
+
 ## GraphQL
 
 Define GraphQL fragments and operations in `src/apollo` directory using `.graphql` files.
