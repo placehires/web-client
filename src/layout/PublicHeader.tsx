@@ -41,18 +41,18 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
   const signInSignUpButtons = (
     <>
-      <Button
-        color="primary"
-        component={GLink}
-        to="/signup"
-        variant="outlined"
-        className={classes.signUp}
-      >
-        Sign up
-      </Button>
-      <Button variant="contained" color="primary" component={GLink} to="/login">
-        Sign In
-      </Button>
+      {/*<Button*/}
+      {/*  color="primary"*/}
+      {/*  component={GLink}*/}
+      {/*  to="/signup"*/}
+      {/*  variant="outlined"*/}
+      {/*  className={classes.signUp}*/}
+      {/*>*/}
+      {/*  Sign up*/}
+      {/*</Button>*/}
+      {/*<Button variant="contained" color="primary" component={GLink} to="/login">*/}
+      {/*  Sign In*/}
+      {/*</Button>*/}
     </>
   );
 
