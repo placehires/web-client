@@ -25,7 +25,7 @@ import {
 } from "@mui/material";
 import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
 import { Box } from "@mui/system";
-import { makeStyles, navigateOut, openNewTab } from "@placehires/react-component-library";
+import { makeStyles } from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { differenceInMonths, formatDistanceToNow } from "date-fns";
 import { Link, navigate } from "gatsby";
@@ -35,7 +35,6 @@ import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
 import {
-  useCreateBillingPortalSessionMutation,
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
@@ -43,13 +42,14 @@ import {
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
+import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
-  if (data && data.notifications) {
+  if (data?.notifications) {
     data.notifications.forEach((notification) => {
       if (!notification.read) count++;
     });
@@ -76,7 +76,6 @@ const PrivateHeader: React.FC = () => {
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
-  const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
   const [readNotification] = useReadNotificationsMutation();
 
   const notificationBadgeCount = computeBadgeCount(data);
@@ -113,20 +112,7 @@ const PrivateHeader: React.FC = () => {
     setAnchorEl(e.currentTarget);
   };
 
-  const handleProfileClick = () => {
-    handleAnchorClose();
-    navigate(`/app/${user.uid}`);
-  };
-
-  const handleBillingPortalClick = (newTab?: boolean) =>
-    createBillingPortalSessionMutation({
-      variables: {
-        returnUrl: window.location.href
-      }
-    }).then(({ data }) => {
-      const redirect = newTab === true ? openNewTab : navigateOut;
-      redirect(data.createBillingPortalSession);
-    });
+  const [handleBillingPortalClick] = useBillingPortalRedirect();
 
   const renderNotifications = () => {
     if (loading)
@@ -135,7 +121,7 @@ const PrivateHeader: React.FC = () => {
           <LoadingComponent />
         </MenuItem>
       );
-    return data && !data.notifications.length ? (
+    return !data?.notifications?.length ? (
       <MenuItem className={classes.notificationItem}>
         <ListItemIcon>
           <NotificationsPaused fontSize="large" />

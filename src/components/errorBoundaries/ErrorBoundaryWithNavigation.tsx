@@ -3,6 +3,10 @@ import { ErrorBoundary } from "@sentry/gatsby";
 import type { ErrorBoundaryProps, FallbackRender } from "@sentry/react/dist/errorboundary";
 import React, { useEffect } from "react";
 
+/**
+ * Error boundary where navigation to a different page works as expected by resetting
+ * the error state
+ */
 const ErrorBoundaryWithNavigation: React.FC<ErrorBoundaryProps> = ({ fallback, ...rest }) => {
   return (
     <ErrorBoundary

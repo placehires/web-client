@@ -1,14 +1,43 @@
-import { alertError, alertInfo, alertSuccess } from "@placehires/react-component-library";
+import {
+alertError,
+alertInfo,
+alertSuccess,
+navigateOut,
+openNewTab
+} from "@placehires/react-component-library";
 import { useLocation } from "@reach/router";
 import { navigate } from "gatsby";
-import { useEffect } from "react";
-import { useProcessSuccessfulCheckoutSessionMutation } from "../generated/graphqlHooks";
+import { useEffect,useState } from "react";
+import {
+useCreateBillingPortalSessionMutation,
+useProcessSuccessfulCheckoutSessionMutation
+} from "../generated/graphqlHooks";
 import { auth } from "../services/firebaseService";
 import { useGlobalContext } from "./contextHooks";
 import { useQueryParams } from "./routeHooks";
 
 export const useStripePromise = () => {
   return useGlobalContext().state.stripePromise;
+};
+
+export const useBillingPortalRedirect = () => {
+  const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();
+  const [loading, setLoading] = useState(false);
+  const handleBillingPortalRedirect = (newTab?: boolean) => {
+    setLoading(true);
+    createBillingPortalSessionMutation({
+      variables: {
+        returnUrl: window.location.href
+      }
+    })
+      .then(({ data }) => {
+        const redirect = newTab === true ? openNewTab : navigateOut;
+        redirect(data.createBillingPortalSession);
+      })
+      .finally(() => setLoading(false));
+  };
+
+  return [handleBillingPortalRedirect, loading] as const;
 };
 
 export const useProcessCheckout = () => {

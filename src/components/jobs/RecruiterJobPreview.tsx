@@ -1,12 +1,11 @@
 import { Avatar, Divider, Link } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { makeStyles } from "@placehires/react-component-library";
-
+import { Link as GLink } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Job, JobStatus } from "../../generated/graphqlTypes";
-import { Link as GLink } from "gatsby";
 
 type RecruiterJobPreviewProps = {
   job: Job;

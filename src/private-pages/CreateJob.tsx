@@ -4,21 +4,23 @@ import BoxLayout from "../components/BoxLayout";
 import CreateJobForm from "../components/jobs/CreateJobForm";
 import NotFoundComponent from "../components/NotFoundComponent";
 import PageTitle from "../components/PageTitle";
-import Pricing from "../components/pricing/Pricing";
+import Pricing from "../components/subscription/Pricing";
 import { RECRUITER_ROLE } from "../constants/general";
 import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthentication";
-import { useValidAccessLevel } from "../hooks/authHooks";
+import { useAccessInfo } from "../hooks/authHooks";
 import PrivateLayout from "../layout/PrivateLayout";
+import ExpiredSubscription from "../components/subscription/ExpiredSubscription";
 
 const CreateJob: React.FC<RouteComponentProps & AuthInjectedProps> = ({ user }) => {
-  const validAccessLevel = useValidAccessLevel();
+  const { accessLevel, expired } = useAccessInfo();
 
   return (
     <PrivateLayout>
       {user.role !== RECRUITER_ROLE ? (
         <NotFoundComponent />
-      ) : // TODO: handle cancel invalid access case
-      !validAccessLevel ? (
+      ) : expired ? (
+        <ExpiredSubscription/>
+      ) : !accessLevel ? (
         <Pricing title="Select a plan to start creating jobs" />
       ) : (
         <>
