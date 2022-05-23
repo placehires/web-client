@@ -14,7 +14,8 @@ const Pricing: React.FC<PricingProps> = ({ title }) => {
         {title}
       </Typography>
       <Typography variant="h5" align="center" color="textSecondary" maxWidth={500} margin="auto">
-        You will only be billed at the end of each month, based on number applicants you have received from us
+        You will only be billed at the end of each month, based on number applicants you have
+        received from us
       </Typography>
       <Grid container spacing={2} justifyContent="center" mt={2}>
         <Grid item xs={12} sm={6}>

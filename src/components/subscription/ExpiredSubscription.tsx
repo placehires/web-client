@@ -14,7 +14,7 @@ const ExpiredSubscription = () => {
       <Typography variant="h5" align="center" color="textSecondary" maxWidth={500} margin="auto">
         You subscription hasn't been renewed. Please check if your latest invoice has been paid
       </Typography>
-      <Stack alignItems="center" mt={2} >
+      <Stack alignItems="center" mt={2}>
         <LoadingButton variant="contained" onClick={() => redirectToBilling()} loading={loading}>
           Go to billing portal
         </LoadingButton>

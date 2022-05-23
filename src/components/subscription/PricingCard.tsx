@@ -1,11 +1,11 @@
 import { LoadingButton } from "@mui/lab";
 import { Box, Card, CardActions, CardContent, CardHeader, Typography } from "@mui/material";
 import { alertError } from "@placehires/react-component-library";
-import React, { useState } from "react";
+import React from "react";
 import { useCreateSubscriptionCheckoutSessionMutation } from "../../generated/graphqlHooks";
 import { SubscriptionPlan } from "../../generated/graphqlTypes";
-import { useStripePromise } from "../../hooks/stripeHooks";
 import { useLoadingWrapper } from "../../hooks/loadingHooks";
+import { useStripePromise } from "../../hooks/stripeHooks";
 
 type PricingCardProps = {
   type: SubscriptionPlan;
@@ -46,7 +46,7 @@ const PricingCard: React.FC<PricingCardProps> = ({
       if (result.error) {
         alertError(result.error.message);
       }
-    })
+    });
   };
 
   return (
