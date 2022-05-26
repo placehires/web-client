@@ -36,6 +36,7 @@ export const ALL_STATUS_APPLICATIONS = [
       location: "Toronto",
       yearsOfExperience: [0, 10],
       filterDeadline: "2022-02-04T16:35:12.134Z",
+      maxAppliedApplicants: 10,
       maxFilteredApplicants: 5,
       skills: [
         "612938334c2f8f001626db8b",
@@ -82,6 +83,7 @@ export const ALL_STATUS_APPLICATIONS = [
       location: "Moscow",
       yearsOfExperience: [0, 10],
       filterDeadline: "2021-11-06T00:49:02.742Z",
+      maxAppliedApplicants: 10,
       maxFilteredApplicants: 5,
       skills: [
         "61295e3cd61a4b0016acc944",
@@ -130,6 +132,7 @@ export const ALL_STATUS_APPLICATIONS = [
       location: "Ottawa",
       yearsOfExperience: [0, 10],
       filterDeadline: "2021-10-02T03:53:43.186Z",
+      maxAppliedApplicants: 10,
       maxFilteredApplicants: 5,
       skills: [],
       certifications: []
@@ -169,6 +172,7 @@ export const ALL_STATUS_APPLICATIONS = [
       location: "Toronto",
       yearsOfExperience: [0, 10],
       filterDeadline: "2021-10-18T02:54:28.438Z",
+      maxAppliedApplicants: 10,
       maxFilteredApplicants: 5,
       skills: [
         "61295e3cd61a4b0016acc92c",

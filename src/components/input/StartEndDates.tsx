@@ -1,4 +1,4 @@
-import { DatePickerView } from "@mui/lab/DatePicker/shared";
+import { CalendarPickerView } from "@mui/lab";
 import { Grid } from "@mui/material";
 import { FormikDatePicker } from "@placehires/react-component-library";
 import { useField } from "formik";
@@ -6,7 +6,7 @@ import { capitalize, lowerCase } from "lodash";
 import React from "react";
 
 export type StartEndDatesProps = {
-  views?: DatePickerView[]; // Defaults to ["year", "month"],
+  views?: CalendarPickerView[]; // Defaults to ["year", "month"],
   startDateProps?: {
     name?: string; // Defaults to "startDate"
     required?: boolean; // Defaults to true

@@ -1,5 +1,6 @@
 import { RouteComponentProps } from "@reach/router";
 import * as Sentry from "@sentry/gatsby";
+import { fromUnixTime } from "date-fns";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
@@ -15,6 +16,7 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
       const unsubscribe = auth.onIdTokenChanged((user) => {
         setAuthUser((prev) => {
           if (user) {
+            // Refresh token first time page is loaded to keep up-to-date tokens
             user.getIdTokenResult(!prev).then(({ claims }) => {
               const { email, uid, emailVerified, displayName, photoURL } = user;
               const userInfo = {
@@ -23,7 +25,8 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 emailVerified,
                 displayName,
                 photoURL,
-                ...(claims as AuthUserClaims)
+                ...(claims as AuthUserClaims),
+                currentPeriodEnd: claims.currentPeriodEnd && fromUnixTime(claims.currentPeriodEnd)
               };
               Sentry.setUser(userInfo);
               setAuthUser(userInfo);

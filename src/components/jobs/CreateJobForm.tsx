@@ -52,7 +52,8 @@ const emptyJobDetails = {
   certifications: [] as Certification[]
 };
 
-const emptyForm = {
+// Made into function to be able to mock (new Date()) value during tests
+const emptyForm = () => ({
   position: null as Position,
   employmentType: null as EmploymentType,
   location: "",
@@ -64,7 +65,7 @@ const emptyForm = {
   maxAppliedApplicants: minMaxAppliedApplicants,
   maxFilteredApplicants: minMaxFilteredApplicants,
   ...emptyJobDetails
-};
+});
 
 const salarySliderMarks = [
   {
@@ -88,7 +89,7 @@ const yearsOfExpSliderMarks = [
   }
 ];
 
-type JobForm = typeof emptyForm;
+type JobForm = ReturnType<typeof emptyForm>;
 
 const CreateJobForm = () => {
   const { classes } = useStyles();
@@ -364,7 +365,7 @@ const CreateJobForm = () => {
 
   return (
     <Formik
-      initialValues={emptyForm}
+      initialValues={emptyForm()}
       onSubmit={async (values) => {
         const {
           position,
