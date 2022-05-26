@@ -1,4 +1,3 @@
-import { FacebookOutlined, Instagram, LinkedIn, YouTube } from "@mui/icons-material";
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
@@ -77,26 +76,26 @@ const Footer: React.FC = () => {
               Social
             </Typography>
             <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
-              <SocialMediaLogo
-                href="https://www.facebook.com/matchii.io/"
-                Icon={FacebookOutlined}
-                titleAccess="Placehires Facebook Link"
-              />
-              <SocialMediaLogo
-                href="https://www.instagram.com/matchii.io/"
-                Icon={Instagram}
-                titleAccess="Placehires Instagram Link"
-              />
-              <SocialMediaLogo
-                href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"
-                Icon={YouTube}
-                titleAccess="Placehires Youtube Link"
-              />
-              <SocialMediaLogo
-                href="https://linkedin.com/company/matchii"
-                Icon={LinkedIn}
-                titleAccess="Placehires LinkedIn Link"
-              />
+              {/*<SocialMediaLogo*/}
+              {/*  href="https://www.facebook.com/matchii.io/"*/}
+              {/*  Icon={FacebookOutlined}*/}
+              {/*  titleAccess="Placehires Facebook Link"*/}
+              {/*/>*/}
+              {/*<SocialMediaLogo*/}
+              {/*  href="https://www.instagram.com/matchii.io/"*/}
+              {/*  Icon={Instagram}*/}
+              {/*  titleAccess="Placehires Instagram Link"*/}
+              {/*/>*/}
+              {/*<SocialMediaLogo*/}
+              {/*  href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"*/}
+              {/*  Icon={YouTube}*/}
+              {/*  titleAccess="Placehires Youtube Link"*/}
+              {/*/>*/}
+              {/*<SocialMediaLogo*/}
+              {/*  href="https://linkedin.com/company/matchii"*/}
+              {/*  Icon={LinkedIn}*/}
+              {/*  titleAccess="Placehires LinkedIn Link"*/}
+              {/*/>*/}
             </Box>
           </Grid>
         </Grid>

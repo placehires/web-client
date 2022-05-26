@@ -84,12 +84,18 @@ export const loginWithFacebook = () => {
 };
 
 const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
-  const { user, additionalUserInfo } = await auth.signInWithPopup(provider);
-  await createApplicantProfile(user);
-  if (additionalUserInfo.isNewUser) {
-    analytics.logEvent(EventName.SIGN_UP, { method: additionalUserInfo.providerId });
-  } else {
-    analytics.logEvent(EventName.LOGIN, { method: additionalUserInfo.providerId });
+  try {
+    const { user, additionalUserInfo } = await auth.signInWithPopup(provider);
+    await createApplicantProfile(user);
+    if (additionalUserInfo.isNewUser) {
+      analytics.logEvent(EventName.SIGN_UP, { method: additionalUserInfo.providerId });
+    } else {
+      analytics.logEvent(EventName.LOGIN, { method: additionalUserInfo.providerId });
+    }
+  } catch (e) {
+    if (e.code !== "auth/popup-closed-by-user") {
+      throw e;
+    }
   }
 };
 

@@ -1,5 +1,6 @@
-import { ExtendedButton, makeStyles } from "@placehires/react-component-library";
-import React, { useState } from "react";
+import { alertError, ExtendedButton, makeStyles } from "@placehires/react-component-library";
+import React from "react";
+import { useLoadingWrapper } from "../../hooks/loadingHooks";
 
 type OauthButtonProps = {
   backgroundColor: string;
@@ -17,12 +18,10 @@ const OauthButton: React.FC<OauthButtonProps> = ({
   onClick
 }) => {
   const { classes } = useStyles({ color });
-  const [loading, setLoading] = useState(false);
+  const [loadWrap, loading] = useLoadingWrapper();
 
-  const handleClick = async () => {
-    setLoading(true);
-    await onClick();
-    setLoading(false);
+  const handleClick = () => {
+    return loadWrap(onClick).catch(() => alertError());
   };
 
   return (

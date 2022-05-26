@@ -1,5 +1,6 @@
 import {
   AccountBox,
+  CreditCard,
   ExitToApp,
   Home,
   Note,
@@ -41,13 +42,14 @@ import {
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
+import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
-  if (data && data.notifications) {
+  if (data?.notifications) {
     data.notifications.forEach((notification) => {
       if (!notification.read) count++;
     });
@@ -75,6 +77,7 @@ const PrivateHeader: React.FC = () => {
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
 
   const [readNotification] = useReadNotificationsMutation();
+
   const notificationBadgeCount = computeBadgeCount(data);
   const { classes } = useStyles();
 
@@ -109,10 +112,7 @@ const PrivateHeader: React.FC = () => {
     setAnchorEl(e.currentTarget);
   };
 
-  const handleProfileClick = () => {
-    handleAnchorClose();
-    navigate(`/app/${user.uid}`);
-  };
+  const [handleBillingPortalClick, loadingBilling] = useBillingPortalRedirect();
 
   const renderNotifications = () => {
     if (loading)
@@ -121,7 +121,7 @@ const PrivateHeader: React.FC = () => {
           <LoadingComponent />
         </MenuItem>
       );
-    return data && !data.notifications.length ? (
+    return !data?.notifications?.length ? (
       <MenuItem className={classes.notificationItem}>
         <ListItemIcon>
           <NotificationsPaused fontSize="large" />
@@ -219,12 +219,28 @@ const PrivateHeader: React.FC = () => {
               >
                 {openMenu == "profile"
                   ? [
-                      <MenuItem key="profile" onClick={handleProfileClick}>
-                        <ListItemIcon>
-                          <AccountBox />
-                        </ListItemIcon>
-                        {user.displayName}
+                      <MenuItem key="profile" onClick={handleAnchorClose}>
+                        <Link to={`/app/${user.uid}`} className={classes.menuLink}>
+                          <ListItemIcon>
+                            <AccountBox />
+                          </ListItemIcon>
+
+                          {user.displayName}
+                        </Link>
                       </MenuItem>,
+                      user.stripeId && (
+                        <MenuItem
+                          disabled={loadingBilling}
+                          key="billing"
+                          onClick={() => handleBillingPortalClick()}
+                          onAuxClick={(e) => e.button === 1 && handleBillingPortalClick(true)}
+                        >
+                          <ListItemIcon>
+                            <CreditCard />
+                          </ListItemIcon>
+                          Billing Portal
+                        </MenuItem>
+                      ),
                       <MenuItem key="logout" onClick={() => logout()}>
                         <ListItemIcon>
                           <ExitToApp />
@@ -234,6 +250,8 @@ const PrivateHeader: React.FC = () => {
                       <Tooltip
                         key="feedbackTooltip"
                         title="You can only submit feedback once every 4 months"
+                        placement="top"
+                        arrow
                       >
                         <span>
                           <MenuItem
@@ -321,6 +339,13 @@ const useStyles = makeStyles()(() => ({
     width: 45,
     height: 45,
     marginRight: 6
+  },
+  menuLink: {
+    width: "100%",
+    textDecoration: "none",
+    color: "inherit",
+    display: "flex",
+    alignItems: "center"
   },
   notificationItem: {
     minHeight: 62,

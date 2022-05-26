@@ -1449,57 +1449,6 @@ export function useSubscribeNotificationsSubscription(baseOptions: Apollo.Subscr
       }
 export type SubscribeNotificationsSubscriptionHookResult = ReturnType<typeof useSubscribeNotificationsSubscription>;
 export type SubscribeNotificationsSubscriptionResult = Apollo.SubscriptionResult<Types.SubscribeNotificationsSubscription>;
-export type CreateSetupCheckoutSessionMutationFn = Apollo.MutationFunction<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>;
-
-/**
- * __useCreateSetupCheckoutSessionMutation__
- *
- * To run a mutation, you first call `useCreateSetupCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useCreateSetupCheckoutSessionMutation` returns a tuple that includes:
- * - A mutate function that you can call at any time to execute the mutation
- * - An object with fields that represent the current status of the mutation's execution
- *
- * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
- *
- * @example
- * const [createSetupCheckoutSessionMutation, { data, loading, error }] = useCreateSetupCheckoutSessionMutation({
- *   variables: {
- *   },
- * });
- */
-export function useCreateSetupCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>(Operations.CreateSetupCheckoutSessionDocument, options);
-      }
-export type CreateSetupCheckoutSessionMutationHookResult = ReturnType<typeof useCreateSetupCheckoutSessionMutation>;
-export type CreateSetupCheckoutSessionMutationResult = Apollo.MutationResult<Types.CreateSetupCheckoutSessionMutation>;
-export type CreateSetupCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>;
-export type CreatePaymentCheckoutSessionMutationFn = Apollo.MutationFunction<Types.CreatePaymentCheckoutSessionMutation, Types.CreatePaymentCheckoutSessionMutationVariables>;
-
-/**
- * __useCreatePaymentCheckoutSessionMutation__
- *
- * To run a mutation, you first call `useCreatePaymentCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
- * When your component renders, `useCreatePaymentCheckoutSessionMutation` returns a tuple that includes:
- * - A mutate function that you can call at any time to execute the mutation
- * - An object with fields that represent the current status of the mutation's execution
- *
- * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
- *
- * @example
- * const [createPaymentCheckoutSessionMutation, { data, loading, error }] = useCreatePaymentCheckoutSessionMutation({
- *   variables: {
- *      quantity: // value for 'quantity'
- *   },
- * });
- */
-export function useCreatePaymentCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<Types.CreatePaymentCheckoutSessionMutation, Types.CreatePaymentCheckoutSessionMutationVariables>) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<Types.CreatePaymentCheckoutSessionMutation, Types.CreatePaymentCheckoutSessionMutationVariables>(Operations.CreatePaymentCheckoutSessionDocument, options);
-      }
-export type CreatePaymentCheckoutSessionMutationHookResult = ReturnType<typeof useCreatePaymentCheckoutSessionMutation>;
-export type CreatePaymentCheckoutSessionMutationResult = Apollo.MutationResult<Types.CreatePaymentCheckoutSessionMutation>;
-export type CreatePaymentCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<Types.CreatePaymentCheckoutSessionMutation, Types.CreatePaymentCheckoutSessionMutationVariables>;
 export type CreateSubscriptionCheckoutSessionMutationFn = Apollo.MutationFunction<Types.CreateSubscriptionCheckoutSessionMutation, Types.CreateSubscriptionCheckoutSessionMutationVariables>;
 
 /**
@@ -1516,6 +1465,8 @@ export type CreateSubscriptionCheckoutSessionMutationFn = Apollo.MutationFunctio
  * const [createSubscriptionCheckoutSessionMutation, { data, loading, error }] = useCreateSubscriptionCheckoutSessionMutation({
  *   variables: {
  *      plan: // value for 'plan'
+ *      successUrl: // value for 'successUrl'
+ *      cancelUrl: // value for 'cancelUrl'
  *   },
  * });
  */
@@ -1567,6 +1518,7 @@ export type CreateBillingPortalSessionMutationFn = Apollo.MutationFunction<Types
  * @example
  * const [createBillingPortalSessionMutation, { data, loading, error }] = useCreateBillingPortalSessionMutation({
  *   variables: {
+ *      returnUrl: // value for 'returnUrl'
  *   },
  * });
  */

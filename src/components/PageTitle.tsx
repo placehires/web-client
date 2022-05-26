@@ -8,7 +8,8 @@ type PageTitleProps = {
   subtitle?: string;
   action?: {
     icon: "add" | SvgIconComponent;
-    onClick: () => void;
+    onClick?: () => void;
+    link?: string;
     disabled?: boolean;
     disabledTooltipText?: string;
   };
@@ -27,7 +28,12 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
         {action && (
           <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
             <span className={classes.action}>
-              <IconButton onClick={action.onClick} disabled={action.disabled} size="large">
+              <IconButton
+                onClick={action.onClick}
+                disabled={action.disabled}
+                size="large"
+                href={action.link}
+              >
                 {typeof action.icon === "string" ? (
                   <AddCircle color="primary" />
                 ) : (

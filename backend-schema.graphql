@@ -2,6 +2,7 @@
 """Admin user of the platform"""
 type Admin {
   _id: ID!
+  email: String
   firstName: String!
   fullName: String
   lastName: String!
@@ -409,7 +410,7 @@ type Mutation {
   """
   Create a billing portal session for a customer. Returns url of customer's billing portal. Only users with stripe id allowed
   """
-  createBillingPortalSession: String!
+  createBillingPortalSession(returnUrl: URL!): String!
 
   """Create a new certification"""
   createCertification(name: String!): Certification
@@ -437,11 +438,6 @@ type Mutation {
   """Create a new option group"""
   createOptionGroup(optionGroupFields: OptionGroupInput!): OptionGroup
 
-  """
-  Create Stripe direct payment checkout session. Returns a Stripe session id
-  """
-  createPaymentCheckoutSession(quantity: PositiveInt): ID!
-
   """Create a new position"""
   createPosition(industries: [ID], name: String!): Position
 
@@ -457,9 +453,6 @@ type Mutation {
   """Create new questions"""
   createQuestions(questionsFields: [QuestionInput!]!): [Question]
 
-  """Create Stripe setup checkout session. Returns a Stripe session id"""
-  createSetupCheckoutSession: ID!
-
   """Create a new skill"""
   createSkill(skillFields: SkillFieldsInput!): Skill
 
@@ -471,7 +464,7 @@ type Mutation {
           Throws ConflictError if user already has a subscription.
         
   """
-  createSubscriptionCheckoutSession(plan: SubscriptionPlan!): ID!
+  createSubscriptionCheckoutSession(cancelUrl: URL!, plan: SubscriptionPlan!, successUrl: URL!): ID!
 
   """Delete an existing education record from an applicant"""
   deleteApplicantCertification(id: ID!): ApplicantCertification
@@ -652,6 +645,9 @@ type Project {
 }
 
 type Query {
+  """Get all admin users of the platform"""
+  admins: [Admin]
+
   """Get a specific applicant user of the platform"""
   applicant(id: ID!): Applicant
 

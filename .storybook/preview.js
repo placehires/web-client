@@ -5,13 +5,16 @@ import AdapterDateFns from "@mui/lab/AdapterDateFns";
 import LocalizationProvider from "@mui/lab/LocalizationProvider";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
+import { ConfirmProvider } from "@placehires/react-component-library";
 import { LocationProvider } from "@reach/router";
 import { action } from "@storybook/addon-actions";
 import { addDecorator } from "@storybook/react";
 import React from "react";
+import { mockDateDecorator } from "storybook-mock-date-decorator";
 import { APP_BACKGROUND } from "../src/constants/styles";
 import theme from "../src/gatsby-theme-material-ui-top-layout/theme";
 import { IndustriesDocument, PositionsDocument } from "../src/generated/graphqlTypes";
+import withGlobalContextProvider from "../src/hocs/providers/app/withGlobalContextProvider";
 import { ALL_POSITIONS } from "../src/stories/data/positionsData";
 
 // Gatsby config
@@ -31,20 +34,27 @@ export const muiCache = createCache({
   prepend: true
 });
 
-const StylesDecorator = (storyFn) => (
-  <CacheProvider value={muiCache}>
-    <LocationProvider>
-      <LocalizationProvider dateAdapter={AdapterDateFns}>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          {storyFn()}
-        </ThemeProvider>
-      </LocalizationProvider>
-    </LocationProvider>
-  </CacheProvider>
-);
+const StoryWrapper = withGlobalContextProvider(({ storyFn }) => {
+  return (
+    <CacheProvider value={muiCache}>
+      <LocationProvider>
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <ConfirmProvider>
+            <ThemeProvider theme={theme}>
+              <CssBaseline />
+              {storyFn()}
+            </ThemeProvider>
+          </ConfirmProvider>
+        </LocalizationProvider>
+      </LocationProvider>
+    </CacheProvider>
+  );
+});
 
-addDecorator(StylesDecorator);
+const StylesDecorator = (storyFn) => <StoryWrapper storyFn={storyFn} />;
+
+addDecorator(StylesDecorator); // Add style and context providers
+addDecorator(mockDateDecorator); // Add ability to mock date through params
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },

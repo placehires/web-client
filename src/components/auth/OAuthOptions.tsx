@@ -7,7 +7,6 @@ import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
   const { classes } = useStyles();
-  // const [credential, setCredential] = useState();
 
   const onFacebookClick = async () => {
     try {
@@ -19,7 +18,7 @@ const OAuthOptions: React.FC = () => {
     }
   };
 
-  const onGoogleClick = async () => {
+  const onGoogleClick = () => {
     return loginWithGoogle();
   };
 
