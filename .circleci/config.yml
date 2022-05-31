@@ -116,7 +116,7 @@ jobs:
             {
               "ref": "${CIRCLE_BRANCH}",
               "inputs": {
-                "url": "${deploy_url}"
+                "siteUrl": "${deploy_url}"
               }
             }
             EOF

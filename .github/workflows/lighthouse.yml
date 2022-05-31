@@ -3,7 +3,9 @@ name: Lighthouse
 on:
   workflow_dispatch:
     inputs:
-      smt: "123"
+      siteUrl:
+        description: The URL of the site to run lighthouse against
+        required: false
 
 jobs:
   lighthouse:
@@ -19,6 +21,6 @@ jobs:
         uses: treosh/lighthouse-ci-action@v9
         with:
           urls: |
-            ${{ github.event.inputs.url }}
+            ${{ github.event.inputs.siteUrl }}
           uploadArtifacts: true
           temporaryPublicStorage: true
