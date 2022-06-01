@@ -1,26 +1,59 @@
-name: Lighthouse
+name: Lighthouse workflow
 
 on:
   workflow_dispatch:
     inputs:
       siteUrl:
         description: The URL of the site to run lighthouse against
+        required: true
+      sha:
+        description: The SHA of the commit
+        required: true
+      prNumber:
+        description: Number of PR
         required: false
 
 jobs:
   lighthouse:
+    name: Run lighthouse
     runs-on: ubuntu-latest
     steps:
+      - name: Create commit status
+        uses: Sibz/github-status-action@v1
+        with:
+          authToken: ${{secrets.GITHUB_TOKEN}}
+          context: ${{ github.workflow }} / Run lighthouse
+          state: "pending"
+          sha: ${{ github.event.inputs.sha }}
+          target_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Checkout code
         uses: actions/checkout@v3
       - name: Use Node
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: "16"
       - name: Run Lighthouse
         uses: treosh/lighthouse-ci-action@v9
+        id: lh
         with:
+          configPath: .lighthouserc.js
           urls: |
             ${{ github.event.inputs.siteUrl }}
           uploadArtifacts: true
           temporaryPublicStorage: true
+      - name: Add/update link as PR comment
+        uses: marocchino/sticky-pull-request-comment@v2
+        if: always() && ${{ steps.lh.outputs.links }}
+        with:
+          recreate: true
+          number: ${{ github.event.inputs.prNumber }}
+          message: ${{ steps.lh.outputs.links }}
+      - name: Update commit status
+        uses: Sibz/github-status-action@v1
+        if: always()
+        with:
+          authToken: ${{secrets.GITHUB_TOKEN}}
+          context: ${{ github.workflow }} / Run lighthouse
+          state: ${{ job.status }}
+          sha: ${{ github.event.inputs.sha }}
+          target_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
