@@ -2,6 +2,9 @@
 .cache/
 /public/
 
+# generated files
+bundle-report.html
+
 # storybook build
 storybook-static
 
