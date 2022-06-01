@@ -43,7 +43,7 @@ jobs:
           temporaryPublicStorage: true
       - name: Add/update link as PR comment
         uses: marocchino/sticky-pull-request-comment@v2
-        if: always() && ${{ steps.lh.outputs.links }}
+        if: always() && steps.lh.outputs.links
         with:
           recreate: true
           number: ${{ github.event.inputs.prNumber }}
