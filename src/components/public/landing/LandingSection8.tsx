@@ -42,7 +42,7 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
         }}
         containerSx={{ height: 511, color: "primary.contrastText" }}
       >
-        <Typography variant="h3" align="center" py={2} mb={2}>
+        <Typography component="h2" variant="h3" align="center" py={2} mb={2}>
           {currentTab.title}
         </Typography>
         <Button

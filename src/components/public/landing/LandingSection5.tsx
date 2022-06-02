@@ -36,7 +36,7 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
             maxWidth: 310
           }}
         >
-          <Typography variant="h4" color="primary" mb={2}>
+          <Typography component="h3" variant="h4" color="primary" mb={2}>
             {title}
           </Typography>
           <Typography paragraph mb={0}>

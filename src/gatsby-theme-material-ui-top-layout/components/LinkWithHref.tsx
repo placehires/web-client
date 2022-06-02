@@ -12,7 +12,7 @@ type LinkWithHrefProps = Omit<GatsbyLinkProps<unknown>, "ref"> & {
  */
 const LinkWithHref = React.forwardRef<any, LinkWithHrefProps>((props, ref) => {
   return isValidURL(props.href) ? (
-    <MuiLink ref={ref} href={props.href} />
+    <MuiLink ref={ref} href={props.href} {...props} />
   ) : (
     <div ref={ref}>
       <Link to={props.href} {...props} />
