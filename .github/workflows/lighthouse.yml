@@ -37,17 +37,30 @@ jobs:
         id: lh
         with:
           configPath: .lighthouserc.js
+          # TODO: add other important pages other than index
           urls: |
             ${{ github.event.inputs.siteUrl }}
           uploadArtifacts: true
           temporaryPublicStorage: true
+      - name: Format links
+        id: formatLinks
+        uses: actions/github-script@v6
+        if: always() && steps.lh.outputs.links
+        with:
+          result-encoding: string
+          script: |
+            JSON.parse(${{ steps.lh.outputs.links }});
+            Object.keys(siteLinksToLHLinks).map((siteLink) => {
+              const relativePath = new URL(siteLink).pathname;
+              return `[${relativePath === "/" ? "/index" : relativePath}](${siteLinksToLHLinks[siteLink]}) `
+            }).join("\n");
       - name: Add/update link as PR comment
         uses: marocchino/sticky-pull-request-comment@v2
         if: always() && steps.lh.outputs.links
         with:
           recreate: true
           number: ${{ github.event.inputs.prNumber }}
-          message: ${{ steps.lh.outputs.links }}
+          message: ${{ steps.formatLinks.outputs.result }}
       - name: Update commit status
         uses: Sibz/github-status-action@v1
         if: always()
