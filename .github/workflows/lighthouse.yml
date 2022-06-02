@@ -49,7 +49,7 @@ jobs:
         with:
           result-encoding: string
           script: |
-            JSON.parse(${{ steps.lh.outputs.links }});
+            const siteLinksToLHLinks = ${{ steps.lh.outputs.links }}
             Object.keys(siteLinksToLHLinks).map((siteLink) => {
               const relativePath = new URL(siteLink).pathname;
               return `[${relativePath === "/" ? "/index" : relativePath}](${siteLinksToLHLinks[siteLink]}) `
