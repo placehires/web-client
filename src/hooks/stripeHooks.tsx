@@ -13,13 +13,8 @@ import {
   useProcessSuccessfulCheckoutSessionMutation
 } from "../generated/graphqlHooks";
 import { auth } from "../services/firebaseService";
-import { useGlobalContext } from "./contextHooks";
 import { useLoadingWrapper } from "./loadingHooks";
 import { useQueryParams } from "./routeHooks";
-
-export const useStripePromise = () => {
-  return useGlobalContext().state.stripePromise;
-};
 
 export const useBillingPortalRedirect = () => {
   const [createBillingPortalSessionMutation] = useCreateBillingPortalSessionMutation();

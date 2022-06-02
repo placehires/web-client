@@ -1,16 +1,16 @@
 module.exports = {
-  "ci": {
-    "collect": {
-      "numberOfRuns": 3,
-      "psiStrategy": "desktop",
-      "settings": {
-        "preset": "desktop"
+  ci: {
+    collect: {
+      numberOfRuns: 3,
+      psiStrategy: "desktop",
+      settings: {
+        preset: "desktop"
       }
     },
-    "assert": {
-      "preset": "lighthouse:no-pwa",
-      "assertions": {
-        "csp-xss":  "off", // No policy yet
+    assert: {
+      preset: "lighthouse:no-pwa",
+      assertions: {
+        "csp-xss": "off", // No policy yet
         "is-crawlable": "off", // Off to use with unique deploy urls
 
         // No need, let gatsby take care of it
@@ -19,4 +19,4 @@ module.exports = {
       }
     }
   }
-}
+};
