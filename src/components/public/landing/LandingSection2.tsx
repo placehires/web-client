@@ -26,7 +26,7 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
         }
       }}
     >
-      <Typography variant="h4" color="primary" textAlign="center" mb={4}>
+      <Typography component="h2" variant="h4" color="primary" textAlign="center" mb={4}>
         Organizations That Trust Us
       </Typography>
       <Box

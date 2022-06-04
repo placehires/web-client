@@ -92,6 +92,7 @@ module.exports = {
         analyzerMode: "static",
         openAnalyzer: false,
         reportFilename: "../bundle-report.html",
+        generateStatsFile: true,
         defaultSizes: "gzip"
       }
     },

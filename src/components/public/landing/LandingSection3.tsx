@@ -49,7 +49,7 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
           }}
         >
           {[avatar1, avatar2, avatar3, avatar4].map((src, index) => (
-            <Avatar sx={{ height: 64, width: 64 }} src={src} key={index} />
+            <Avatar sx={{ height: 64, width: 64 }} src={src} key={index} alt="" />
           ))}
         </Box>
         <StaticImage

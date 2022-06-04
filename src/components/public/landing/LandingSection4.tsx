@@ -36,7 +36,7 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
         elevation={0}
       >
         <img src={iconSrc} alt="icon" width={48} height={48} />
-        <Typography variant="h4" color="primary" mb={3}>
+        <Typography component="h3" variant="h4" color="primary" mb={3}>
           {header}
         </Typography>
         <Typography paragraph>{content}</Typography>

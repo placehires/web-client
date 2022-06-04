@@ -20,6 +20,6 @@ export const useLoadingWrapper = () => {
 };
 
 export const useForceRerender = () => {
-  const [_, setValue] = useState(0);
+  const [, setValue] = useState(0);
   return flushSync(() => setValue((value) => value + 1));
 };

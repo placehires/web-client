@@ -77,12 +77,11 @@ jobs:
       - run:
           name: Merging target branch into current branch
           command: |
-            if [[ -n ${CIRCLE_PR_NUMBER} ]]
+            if [[ -n ${CIRCLE_PULL_REQUEST##*/} ]]
             then
-            curl -L "https://github.com/stedolan/jq/releases/download/jq-1.6/jq-osx64" -o jq
-            chmod +x jq
+            sudo apt-get install jq
             target_branch=$(
-              curl https://api.github.com/repos/placehires/web-client/pulls/${CIRCLE_PR_NUMBER} --header "Authorization: token $GITHUB_TOKEN" | ./jq '.base.ref' | tr -d '"'
+              curl -f https://api.github.com/repos/placehires/web-client/pulls/${CIRCLE_PULL_REQUEST##*/} --header "Authorization: token $GITHUB_TOKEN" | jq '.base.ref' | tr -d '"'
             )
             git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
             git push --set-upstream origin ${CIRCLE_BRANCH}
@@ -105,12 +104,32 @@ jobs:
           paths:
             - .cache
             - public
+      - store_artifacts:
+          path: bundle-report.html
       - run:
           name: Uploading storybook to Chromatic and running visual tests
           command: npm run chromatic
       - run:
-          name: Deploying to staging
-          command: npx netlify deploy -p
+          name: Deploying to staging and triggering Lighthouse action
+          command: |
+            deploy_url=$(npx netlify deploy -p | grep -oP "Unique Deploy URL:.*(http.*)" | grep -oP http.*)
+            dispatch_data=$(cat \<<-EOF
+            {
+              "ref": "${CIRCLE_BRANCH}",
+              "inputs": {
+                "siteUrl": "${deploy_url}",
+                "sha": "${CIRCLE_SHA1}",
+                "prNumber": "${CIRCLE_PULL_REQUEST##*/}"
+              }
+            }
+            EOF
+            )
+            curl -f \
+            -X POST \
+            -H "Accept: application/vnd.github.v3+json" \
+            -H "Authorization: token $GITHUB_TOKEN" \
+            -d "$dispatch_data" \
+            https://api.github.com/repos/placehires/web-client/actions/workflows/lighthouse.yml/dispatches
       - when:
           condition:
             equal: [develop, << pipeline.git.branch >>]
@@ -130,6 +149,7 @@ jobs:
   #      - slack/notify:
   #          event: fail
   #          template: basic_fail_1
+
   integration_testing:
     docker:
       - image: cimg/node:14.15.1
