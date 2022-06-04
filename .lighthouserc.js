@@ -1,7 +1,7 @@
 module.exports = {
   ci: {
     collect: {
-      numberOfRuns: 3,
+      numberOfRuns: 5,
       psiStrategy: "desktop",
       settings: {
         preset: "desktop"
@@ -10,6 +10,8 @@ module.exports = {
     assert: {
       preset: "lighthouse:no-pwa",
       assertions: {
+        "categories:performance": ["error", { minScore: 0.9 }],
+
         "csp-xss": "off", // No policy yet
         "is-crawlable": "off", // Off to use with unique deploy urls
         "uses-rel-preconnect": "off", // Not sure which ones to preconnect (yet)
@@ -19,7 +21,7 @@ module.exports = {
         "modern-image-formats": "off",
 
         // TODO: can be reduced to 3 (eliminate jss with mui-rte upgrade, and formik)
-        "unused-javascript": ["error", { minScore: 5 }]
+        "unused-javascript": ["error", { maxLength: 5 }]
       }
     }
   }
