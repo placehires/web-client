@@ -1,6 +1,5 @@
-import Container from "@material-ui/core/Container";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import classNames from "classnames";
+import Container from "@mui/material/Container";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import EmailVerificationBar from "../components/EmailVerificationBar";
 import { LAYOUT_PADDING } from "../constants/styles";
@@ -13,7 +12,6 @@ type PrivateLayoutProps = {
   fullHeight?: boolean;
   disableGuttersMobile?: boolean;
   disableHorizontalGuttersMobile?: boolean;
-  maxWidth?: "md" | "lg"; // default "md",
   className?: string; // Classname applied to "main"
 };
 
@@ -23,10 +21,9 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
   disableGuttersMobile,
   disableHorizontalGuttersMobile,
   fullHeight,
-  maxWidth = "md",
-  className = ""
+  className
 }) => {
-  const classes = useStyles({
+  const { classes, cx } = useStyles({
     fullHeight,
     disableGutters,
     disableGuttersMobile,
@@ -38,23 +35,25 @@ const PrivateLayout: React.FC<PrivateLayoutProps> = ({
       <SEO withoutSiteTitle />
       <EmailVerificationBar />
       <PrivateHeader />
-      <Container component="div" maxWidth={maxWidth} className={classNames(classes.body)}>
-        <main className={`${classes.main} ${className}`}>{children}</main>
+      <Container component="main" className={cx(classes.main, className)}>
+        {children}
       </Container>
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) => ({
+const useStyles = makeStyles<Partial<PrivateLayoutProps>>()((theme, props) => ({
   outer: {
     display: "flex",
     flexFlow: "column",
     flex: 1
   },
-  body: (props) => ({
+  main: {
     display: "flex",
-    flexFlow: "column",
-    flex: 1,
+    flexDirection: "column",
+    ...(props.fullHeight && {
+      flex: 1
+    }),
     ...(props.disableGutters
       ? {
           padding: 0
@@ -63,7 +62,7 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
           paddingTop: theme.spacing(LAYOUT_PADDING),
           paddingBottom: theme.spacing(LAYOUT_PADDING)
         }),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       ...(props.disableGuttersMobile && {
         padding: 0
       }),
@@ -72,14 +71,7 @@ const useStyles = makeStyles<Theme, Partial<PrivateLayoutProps>>((theme: Theme) 
         paddingRight: 0
       })
     }
-  }),
-  main: (props) => ({
-    display: "flex",
-    flexDirection: "column",
-    ...(props.fullHeight && {
-      flex: 1
-    })
-  })
+  }
 }));
 
 export default PrivateLayout;

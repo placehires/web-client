@@ -1,12 +1,9 @@
-import {
-  DialogSaveDeleteActions,
-  DialogTitleWithClose
-} from "@matchii-dev/react-component-library";
-import { Dialog, DialogContent, TextField } from "@material-ui/core";
+import { Dialog, DialogContent, TextField } from "@mui/material";
+import { DialogSaveDeleteActions, DialogTitleWithClose } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useUpdateCompanyMutation } from "../../../generated/graphqlHooks";
 import { Company } from "../../../generated/graphqlTypes";
-import AvatarIntro from "../AvatarIntro";
+import AvatarSelect from "../AvatarSelect";
 
 type CompanyIntroModalProps = {
   defaultValues: Company;
@@ -40,7 +37,7 @@ const CompanyIntroModal: React.FC<CompanyIntroModalProps> = ({
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <form onSubmit={handleUpdate}>
         <DialogTitleWithClose onClose={handleClose}>Edit Company Intro</DialogTitleWithClose>
-        <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} variant="rounded" />
+        <AvatarSelect setAvatar={setAvatar} avatarURL={defaultValues.avatarURL} variant="rounded" />
         <DialogContent>
           <TextField
             value={name}

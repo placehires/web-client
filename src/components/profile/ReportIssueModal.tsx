@@ -1,4 +1,4 @@
-import { alertSuccess, FormikDialog, FormikTextField } from "@matchii-dev/react-component-library";
+import { alertSuccess, FormikDialog, FormikTextField } from "@placehires/react-component-library";
 import React from "react";
 import { useCreateIssueMutation } from "../../generated/graphqlHooks";
 
@@ -37,7 +37,7 @@ const ReportIssueModal: React.FC<ReportIssueModalProps> = ({ open, setOpen }) =>
         fullWidth
         multiline
         rows={4}
-        rowsMax={6}
+        maxRows={6}
         label="Details"
         name="message"
       />

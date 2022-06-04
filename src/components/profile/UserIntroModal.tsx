@@ -1,10 +1,10 @@
+import { Box, Grid } from "@mui/material";
 import {
   DialogTitleWithClose,
   findSelectedOption,
   FormikDialog,
   FormikTextField
-} from "@matchii-dev/react-component-library";
-import { Box, Grid } from "@material-ui/core";
+} from "@placehires/react-component-library";
 import { pick } from "lodash";
 import React, { useState } from "react";
 import { APPLICANT_ROLE } from "../../constants/general";
@@ -17,7 +17,7 @@ import { Applicant, Recruiter } from "../../generated/graphqlTypes";
 import withAuthentication, { AuthInjectedProps } from "../../hocs/withAuthentication";
 import { updateProfileImage } from "../../services/authService";
 import IndustryAutocomplete from "../input/IndustryAutocomplete";
-import AvatarIntro from "./AvatarIntro";
+import AvatarSelect from "./AvatarSelect";
 
 interface UserIntroModalProps extends AuthInjectedProps {
   defaultValues: Applicant | Recruiter;
@@ -62,7 +62,7 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
         <>
           <DialogTitleWithClose onClose={handleClose}>Edit Intro</DialogTitleWithClose>
           <Box mb={2}>
-            <AvatarIntro avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
+            <AvatarSelect avatarURL={defaultValues.avatarURL} setAvatar={setAvatar} />
           </Box>
         </>
       }
@@ -73,15 +73,6 @@ const UserIntroModal: React.FC<UserIntroModalProps> = ({ defaultValues, open, se
         </Grid>
         <Grid item xs={12} sm={6}>
           <FormikTextField required fullWidth name="lastName" />
-        </Grid>
-        <Grid item xs={12}>
-          <FormikTextField
-            fullWidth
-            name="headline"
-            inputProps={{ maxLength: 100 }}
-            multiline
-            rows={2}
-          />
         </Grid>
         <Grid item xs={12}>
           <IndustryAutocomplete required />

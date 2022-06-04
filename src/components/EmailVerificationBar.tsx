@@ -1,6 +1,5 @@
-import { alertError, alertSuccess } from "@matchii-dev/react-component-library";
-import { AppBar, Button, Theme, Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { AppBar, Button, Typography } from "@mui/material";
+import { alertError, alertSuccess, makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { StatusCode } from "../constants/general";
 import { EMAIL_BAR_HEIGHT } from "../constants/styles";
@@ -8,7 +7,7 @@ import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthenticatio
 import { sendEmailVerification } from "../services/authService";
 
 const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [recentlySent, setRecentlySent] = useState(false);
 
   const handleResend = () => {
@@ -45,7 +44,7 @@ const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   emailBar: {
     display: "flex",
     backgroundColor: "#000",

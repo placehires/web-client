@@ -1,9 +1,9 @@
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import SEO from "../layout/SEO";
 
 const SocialPage: React.FC = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <div className={classes.container}>
@@ -20,7 +20,7 @@ const SocialPage: React.FC = () => {
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   container: {
     flex: 1,
     marginTop: 30,

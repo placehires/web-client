@@ -1,4 +1,5 @@
 module.exports = {
+  preset: "ts-jest/presets/js-with-ts",
   transform: {
     "^.+\\.tsx?$": "ts-jest",
     "^.+\\.jsx?$": `<rootDir>/jest-preprocess.js`,

@@ -1,9 +1,9 @@
-import DateFnsUtils from "@date-io/date-fns";
-import { ConfirmProvider } from "@matchii-dev/react-component-library";
-import { MuiPickersUtilsProvider } from "@material-ui/pickers";
+import AdapterDateFns from "@mui/lab/AdapterDateFns";
+import LocalizationProvider from "@mui/lab/LocalizationProvider";
+import { GlobalStyles } from "@mui/material";
+import { ConfirmProvider } from "@placehires/react-component-library";
 import { Router } from "@reach/router";
 import React, { memo } from "react";
-import Helmet from "react-helmet";
 import NotFoundComponent from "../components/NotFoundComponent";
 import { APP_BACKGROUND } from "../constants/styles";
 import withAuthenticationProvider from "../hocs/providers/app/withAuthenticationProvider";
@@ -11,6 +11,7 @@ import withGlobalContextProvider from "../hocs/providers/app/withGlobalContextPr
 import { AuthInjectedProps } from "../hocs/withAuthentication";
 import Application from "../private-pages/Applications";
 import DirectPayment from "../private-pages/checkout/DirectPayment";
+import Setup from "../private-pages/checkout/Setup";
 import Subscription from "../private-pages/checkout/Subscription";
 import Company from "../private-pages/Company";
 import CreateJob from "../private-pages/CreateJob";
@@ -24,11 +25,9 @@ import UpcomingInterviews from "../private-pages/UpcomingInterviews";
 
 const App: React.FC<AuthInjectedProps> = memo(() => {
   return (
-    <MuiPickersUtilsProvider utils={DateFnsUtils}>
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
       <ConfirmProvider>
-        <Helmet>
-          <style>{`body { background-color: ${APP_BACKGROUND};`}</style>
-        </Helmet>
+        <GlobalStyles styles={`body { background-color: ${APP_BACKGROUND};`} />
         <Router basepath="/app">
           <Application path="/applications" />
           <Dashboard path="/dashboard" />
@@ -41,12 +40,13 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
           <Company path="/companies/:cid" />
           <Subscription path="/subscribe" />
           <DirectPayment path="/direct-payment" />
+          <Setup path="/payment-setup" />
           <Profile path="/:uid" />
           <Profile path="/" />
           <NotFoundComponent default />
         </Router>
       </ConfirmProvider>
-    </MuiPickersUtilsProvider>
+    </LocalizationProvider>
   );
 });
 

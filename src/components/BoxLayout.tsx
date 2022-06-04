@@ -1,6 +1,6 @@
-import { Button, Paper, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExpandLess, ExpandMore } from "@material-ui/icons";
+import { ExpandLess, ExpandMore } from "@mui/icons-material";
+import { Button, Paper, SxProps, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
@@ -18,6 +18,8 @@ export type BoxLayoutProps = StyleProps & {
   /** ClassName to be applied to Paper element inside the box */
   className?: string;
   expandableArea?: React.ReactNode;
+  variant?: "outlined" | "elevation";
+  sx?: SxProps;
 };
 
 /** A box layout used throughout application to display */
@@ -27,20 +29,23 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   withoutMargin,
   minHeight,
   className,
-  expandableArea
+  expandableArea,
+  variant = "elevation",
+  sx
 }) => {
-  const classes = useStyles({ withoutPadding, withoutMargin, minHeight });
+  const { classes, cx } = useStyles({ withoutPadding, withoutMargin, minHeight });
   const [expanded, setExpanded] = useState(false);
   const ExpandIcon = expanded ? ExpandLess : ExpandMore;
 
   return (
-    <Paper className={`${classes.paper} ${className}`} variant="outlined">
+    <Paper className={cx(classes.paper, className)} variant={variant} sx={sx}>
       {children}
       {expanded && expandableArea}
       {expandableArea && (
         <div className={classes.moreWrapper}>
           <Button
             className={classes.moreButton}
+            color="inherit"
             onClick={() => setExpanded(!expanded)}
             endIcon={<ExpandIcon fontSize="large" color="inherit" />}
           >
@@ -56,24 +61,24 @@ const borderRadius = 10;
 const padding = 3;
 const paddingXs = 2;
 
-const useStyles = makeStyles<Theme, StyleProps>((theme: Theme) => ({
-  paper: (props) => ({
+const useStyles = makeStyles<StyleProps>()((theme, props) => ({
+  paper: {
     marginBottom: theme.spacing(props.withoutMargin ? 0 : 2),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
     borderRadius: borderRadius,
     padding: props.withoutPadding ? 0 : theme.spacing(padding),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       padding: props.withoutPadding ? 0 : theme.spacing(paddingXs)
     }
-  }),
-  moreWrapper: (props) => ({
-    borderTop: "1px solid rgba(0, 0, 0, 0.12)",
+  },
+  moreWrapper: {
+    borderTop: `1.5px solid ${theme.palette.secondary.main}`,
     margin: props.withoutPadding ? 0 : theme.spacing(padding, -padding, -padding),
-    [theme.breakpoints.down("xs")]: {
+    [theme.breakpoints.down("sm")]: {
       margin: props.withoutPadding ? 0 : theme.spacing(paddingXs, -paddingXs, -paddingXs)
     }
-  }),
+  },
   moreButton: {
     width: "100%",
     textTransform: "none",

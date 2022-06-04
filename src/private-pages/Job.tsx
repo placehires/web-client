@@ -1,5 +1,5 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import { Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React from "react";
 import JobApplications from "../components/applications/JobApplications";
@@ -17,7 +17,7 @@ type JobPostProps = RouteComponentProps<{
   AuthInjectedProps;
 
 const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const { data, loading } = useJobWithCompanyQuery({
     variables: { id: jobId }
   });
@@ -56,7 +56,7 @@ const Job: React.FC<JobPostProps> = ({ jobId, user }) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   subtitle: {
     marginTop: theme.spacing(2)
   }

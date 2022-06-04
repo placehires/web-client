@@ -1,4 +1,4 @@
-import { alertError, alertInfo, alertSuccess } from "@matchii-dev/react-component-library";
+import { alertError, alertInfo, alertSuccess } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect } from "react";
 import {
@@ -6,8 +6,8 @@ import {
   useProcessSuccessfulCheckoutSessionMutation
 } from "../../generated/graphqlHooks";
 import { useUser } from "../../hooks/authHooks";
-import { useStripePromise } from "../../hooks/contextHooks";
 import { useQueryParams } from "../../hooks/routeHooks";
+import { useStripePromise } from "../../hooks/stripeHooks";
 import { auth } from "../../services/firebaseService";
 
 type DirectPaymentProps = RouteComponentProps;
@@ -15,7 +15,6 @@ type DirectPaymentProps = RouteComponentProps;
 const DirectPayment: React.FC<DirectPaymentProps> = () => {
   const query = useQueryParams();
   const user = useUser();
-  console.log(user);
   const sessionId = query.get("session_id");
   const stripePromise = useStripePromise();
 

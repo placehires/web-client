@@ -1,4 +1,4 @@
-import { Typography } from "@material-ui/core";
+import { Typography } from "@mui/material";
 import { navigate } from "gatsby";
 import React from "react";
 import {
@@ -20,7 +20,7 @@ const RecruiterJobs = () => {
     user.emailVerified && progressData && progressData.questionnaireResultProgress === 100;
 
   return (
-    <PrivateLayout maxWidth="md" disableHorizontalGuttersMobile>
+    <PrivateLayout disableHorizontalGuttersMobile>
       <>
         <PageTitle
           title="Your Jobs"
@@ -36,14 +36,22 @@ const RecruiterJobs = () => {
         />
         {loading || loadingProgress ? (
           <LoadingComponent />
-        ) : data && !data.recruiterJobs.length ? (
-          <BoxLayout>
-            <Typography variant="h6" align="center">
-              This is where your jobs would appear
-            </Typography>
-          </BoxLayout>
         ) : (
-          data.recruiterJobs.map((job) => <RecruiterJobPreview job={job} key={job._id} />)
+          <BoxLayout>
+            {data && !data.recruiterJobs.length ? (
+              <Typography variant="h6" align="center">
+                This is where your jobs would appear
+              </Typography>
+            ) : (
+              data.recruiterJobs.map((job, index) => (
+                <RecruiterJobPreview
+                  job={job}
+                  key={job._id}
+                  withDivider={index !== data.recruiterJobs.length - 1}
+                />
+              ))
+            )}
+          </BoxLayout>
         )}
       </>
     </PrivateLayout>

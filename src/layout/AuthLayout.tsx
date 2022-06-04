@@ -1,7 +1,7 @@
-import Container from "@material-ui/core/Container";
-import Grid from "@material-ui/core/Grid";
-import Paper from "@material-ui/core/Paper";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import { makeStyles } from "@placehires/react-component-library";
 import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import BackgroundImage from "../components/BackgroundImage";
@@ -15,7 +15,7 @@ export type AuthLayoutProps = {
 };
 
 const AuthLayout: React.FC<AuthLayoutProps> = ({ children, image, seoTitle }) => {
-  const classes = useStyles({});
+  const { classes } = useStyles();
 
   return (
     <div className={classes.outer}>
@@ -29,7 +29,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, image, seoTitle }) =>
           component={BackgroundImage}
           image={image}
           loading="eager"
-          alt="Matchii Login - Sign Up Image"
+          alt="Placehires Login - Sign Up Image"
         />
         <Grid
           item
@@ -50,7 +50,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, image, seoTitle }) =>
   );
 };
 
-const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
+const useStyles = makeStyles()({
   outer: {
     display: "flex",
     flexFlow: "column",
@@ -59,7 +59,8 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
     height: "100%"
   },
   root: {
-    flex: 1
+    flex: 1,
+    overflowY: "auto"
   },
   paperWrapper: {
     display: "flex",
@@ -70,6 +71,6 @@ const useStyles = makeStyles<Theme, Partial<AuthLayoutProps>>(() => ({
     flexDirection: "column",
     alignItems: "center"
   }
-}));
+});
 
 export default AuthLayout;

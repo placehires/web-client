@@ -1,8 +1,7 @@
-import { IconButton, Tooltip, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { AddCircle, SvgIconComponent } from "@material-ui/icons";
+import { AddCircle, SvgIconComponent } from "@mui/icons-material";
+import { IconButton, Tooltip, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
-import { LAYOUT_PADDING } from "../constants/styles";
 
 type PageTitleProps = {
   title: string;
@@ -17,18 +16,18 @@ type PageTitleProps = {
 };
 
 const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTop }) => {
-  const classes = useStyles({ marginTop });
+  const { classes } = useStyles({ marginTop });
 
   return (
     <div className={classes.wrapper}>
       <div className={classes.titleRow}>
-        <Typography variant="h3" display="inline">
+        <Typography variant="h3" display="inline" color="primary" mb={1}>
           {title}
         </Typography>
         {action && (
           <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
             <span className={classes.action}>
-              <IconButton onClick={action.onClick} disabled={action.disabled}>
+              <IconButton onClick={action.onClick} disabled={action.disabled} size="large">
                 {typeof action.icon === "string" ? (
                   <AddCircle color="primary" />
                 ) : (
@@ -39,17 +38,20 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
           </Tooltip>
         )}
       </div>
-      {subtitle && <Typography variant="subtitle1">{subtitle}</Typography>}
+      {subtitle && (
+        <Typography paragraph mb={0} variant="h5" color="textSecondary">
+          {subtitle}
+        </Typography>
+      )}
     </div>
   );
 };
 
-const useStyles = makeStyles<Theme, Pick<PageTitleProps, "marginTop">>((theme: Theme) => ({
-  wrapper: (props) => ({
-    marginTop: props.marginTop ? theme.spacing(LAYOUT_PADDING) : 0,
-    marginBottom: theme.spacing(2),
+const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
+  wrapper: {
+    marginBottom: theme.spacing(3),
     position: "relative"
-  }),
+  },
   titleRow: {
     display: "inline-flex",
     alignItems: "center",
@@ -58,7 +60,7 @@ const useStyles = makeStyles<Theme, Pick<PageTitleProps, "marginTop">>((theme: T
   action: {
     position: "absolute",
     right: -48,
-    marginTop: 2
+    top: -2
   }
 }));
 

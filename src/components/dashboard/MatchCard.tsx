@@ -1,18 +1,18 @@
 import {
-  alertSuccess,
-  ExtendedButton,
-  updateCacheAfterRemove
-} from "@matchii-dev/react-component-library";
-import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import {
   AssignmentTurnedInOutlined,
   Block,
   ChatBubbleOutline,
   ExitToApp,
   ExpandMore,
   Help
-} from "@material-ui/icons";
+} from "@mui/icons-material";
+import { Avatar, Card, ListItemIcon, Menu, MenuItem, Typography } from "@mui/material";
+import {
+  alertSuccess,
+  ExtendedButton,
+  makeStyles,
+  updateCacheAfterRemove
+} from "@placehires/react-component-library";
 import { Link } from "gatsby";
 import React from "react";
 import { APPLICANT_ROLE, RECRUITER_ROLE } from "../../constants/general";
@@ -56,7 +56,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       ? company.name
       : applicant.firstName.concat(` ${applicant.lastName}`);
   const loading = updateLoading || applyLoading;
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   const handleApply = async () => {
     await applyToJob({ variables: { id: _id } });
@@ -141,7 +141,6 @@ const MatchCard: React.FC<MatchCardProps> = ({
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        getContentAnchorEl={null}
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "center"
@@ -193,7 +192,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   flexCenter: {
     display: "flex",
     alignItems: "center"

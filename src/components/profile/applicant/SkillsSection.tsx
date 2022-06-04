@@ -1,16 +1,16 @@
-import { findSelectedOptions } from "@matchii-dev/react-component-library";
-import { Box, useMediaQuery } from "@material-ui/core";
-import Grid from "@material-ui/core/Grid";
-import { Theme } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
+import { FiberManualRecord } from "@mui/icons-material";
+import { Box, useMediaQuery } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import { Theme } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
+import { findSelectedOptions } from "@placehires/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useMemo } from "react";
-import { useSkillsQuery } from "../../../generated/graphqlHooks";
+import { Skill } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
 import { splitArray } from "../../../utils/utils";
 import BoxLayout from "../../BoxLayout";
 import HeaderWithActions from "../../HeaderWithActions";
-import LoadingComponent from "../../LoadingComponent";
 import SkillsAddModal from "./SkillsAddModal";
 import SkillsEditModal from "./SkillsEditModal";
 
@@ -19,18 +19,25 @@ const visibleSkillsNum = 8;
 
 type SkillsSectionProps = {
   skills: string[];
+  allSkills: Skill[];
   isCurrentUser?: boolean;
   updateSkills: (skills: string[]) => Promise<ExecutionResult<any>>;
+  loadingUpdate: boolean;
 };
 
-const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, updateSkills }) => {
-  const { data: skillsData, loading } = useSkillsQuery();
+const SkillsSection: React.FC<SkillsSectionProps> = ({
+  skills,
+  isCurrentUser,
+  allSkills,
+  updateSkills,
+  loadingUpdate
+}) => {
   const [addOpen, openAdd, closeAdd] = useModalState();
   const [editOpen, openEdit, closeEdit] = useModalState();
 
   const skillsObjs = useMemo(
-    () => findSelectedOptions(skills, skillsData?.skills, "_id"),
-    [skillsData, skills]
+    () => findSelectedOptions(skills, allSkills, "_id"),
+    [allSkills, skills]
   );
   if (!skills) skills = [];
 
@@ -39,13 +46,12 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
 
   const [visibleSkills, expandableSkills] = splitArray(skillsObjs, visibleNum);
 
-  if (loading) return <LoadingComponent />;
-
   const skillColumns = (skills: typeof skillsObjs) => (
-    <Grid container spacing={3}>
+    <Grid container columnSpacing={3} rowSpacing={1}>
       {skills.map(({ _id, name }) => (
-        <Grid key={_id} item xs={12} sm={6}>
-          <Typography variant="h6">{name}</Typography>
+        <Grid key={_id} item xs={12} sm={6} sx={{ display: "flex", alignItems: "center" }}>
+          <FiberManualRecord fontSize="small" color="primary" sx={{ fontSize: 8, mr: 1 }} />
+          <Typography color="textSecondary">{name}</Typography>
         </Grid>
       ))}
     </Grid>
@@ -78,7 +84,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({ skills, isCurrentUser, up
         open={editOpen}
         onClose={closeEdit}
         onSave={updateSkills}
-        loading={loading}
+        loading={loadingUpdate}
       />
     </>
   );

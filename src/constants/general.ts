@@ -1,4 +1,4 @@
-import { SelectOption } from "@matchii-dev/react-component-library";
+import { SelectOption } from "@placehires/react-component-library";
 import { startCase } from "lodash";
 import companyPlaceholder from "../assets/icons/companyPlaceholder.png";
 import {
@@ -51,15 +51,19 @@ export const PUBLIC_LINKS = [
   {
     name: "Blog",
     to: "/blog"
-  },
-  { name: "Social", to: "/social" }
+  }
+  // {
+  //   name: "Contact Us",
+  //   to: "/contact-us"
+  // }
+  // { name: "Social", to: "/social" }
 ];
 
 export const APPLICANT_ROLE = "applicant";
 
 export const RECRUITER_ROLE = "recruiter";
 
-export const PRIVATE_HOME = "/app/dashboard";
+export const PRIVATE_HOME = "/app";
 
 export const COMPANY_SIZE_OPTIONS = [
   {

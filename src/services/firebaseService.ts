@@ -1,4 +1,4 @@
-import { inBrowser } from "@matchii-dev/react-component-library";
+import { inBrowser } from "@placehires/react-component-library";
 import firebase from "firebase/app";
 import "firebase/auth";
 import "firebase/storage";

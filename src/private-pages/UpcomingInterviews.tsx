@@ -1,5 +1,3 @@
-import { Avatar, Card, Hidden, IconButton, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
 import {
   AssignmentTurnedInOutlined,
   DateRange,
@@ -7,7 +5,9 @@ import {
   LocationOn,
   Mood,
   Schedule
-} from "@material-ui/icons";
+} from "@mui/icons-material";
+import { Avatar, Card, Hidden, IconButton, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { RouteComponentProps } from "@reach/router";
 import React, { useEffect, useState } from "react";
 import LoadingComponent from "../components/LoadingComponent";
@@ -23,7 +23,7 @@ import withAuthentication, { AuthInjectedProps } from "../hocs/withAuthenticatio
 type UpcomingInterviewsProps = RouteComponentProps & AuthInjectedProps;
 
 const UpcomingInterviews: React.FC<UpcomingInterviewsProps> = ({ user }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const {
     data: applicantData,
     loading: applicantLoading,
@@ -118,7 +118,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
   useEffect(() => {
     setAtLeastOne(true);
   });
-  const classes = useStyles();
+  const { classes } = useStyles();
   const avatarURL = userRole == APPLICANT_ROLE ? company.avatarURL : applicant.avatarURL;
   const name =
     userRole == APPLICANT_ROLE ? company.name : `${applicant.firstName} ${applicant.lastName}`;
@@ -155,14 +155,14 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
         <div className={classes.optionsContainer}>
           {status === ApplicationStatus.SELECTED_FOR_INTERVIEW ? (
             <div className={classes.details}>
-              <Hidden mdDown>
+              <Hidden lgDown>
                 <Typography color="textSecondary">Selected for Interview</Typography>
               </Hidden>
               <Mood className={`${classes.smallIcon} ${classes.green}`} />
             </div>
           ) : (
             <div className={classes.details}>
-              <Hidden mdDown>
+              <Hidden lgDown>
                 <Typography color="textSecondary">Interviewed</Typography>
               </Hidden>
               <AssignmentTurnedInOutlined className={`${classes.green} ${classes.smallIcon}`} />
@@ -170,7 +170,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
           )}
 
           <div className={classes.details}>
-            <Hidden mdDown>
+            <Hidden lgDown>
               <Typography color="textSecondary">Add to my calendar</Typography>
             </Hidden>
             <IconButton size="small">
@@ -183,7 +183,7 @@ const InterviewCard: React.FC<InterviewCardProps> = ({
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   main: {
     padding: theme.spacing(LAYOUT_PADDING)
   },

@@ -3,7 +3,7 @@
 import type * as Types from "./graphqlTypes";
 import * as Operations from './graphqlTypes';
 import * as Apollo from '@apollo/client';
-const defaultOptions =  {}
+const defaultOptions = {} as const;
 
 
 /**
@@ -163,6 +163,31 @@ export function useUpdateApplicantResumeMutation(baseOptions?: Apollo.MutationHo
 export type UpdateApplicantResumeMutationHookResult = ReturnType<typeof useUpdateApplicantResumeMutation>;
 export type UpdateApplicantResumeMutationResult = Apollo.MutationResult<Types.UpdateApplicantResumeMutation>;
 export type UpdateApplicantResumeMutationOptions = Apollo.BaseMutationOptions<Types.UpdateApplicantResumeMutation, Types.UpdateApplicantResumeMutationVariables>;
+export type RemoveApplicantResumeMutationFn = Apollo.MutationFunction<Types.RemoveApplicantResumeMutation, Types.RemoveApplicantResumeMutationVariables>;
+
+/**
+ * __useRemoveApplicantResumeMutation__
+ *
+ * To run a mutation, you first call `useRemoveApplicantResumeMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRemoveApplicantResumeMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [removeApplicantResumeMutation, { data, loading, error }] = useRemoveApplicantResumeMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useRemoveApplicantResumeMutation(baseOptions?: Apollo.MutationHookOptions<Types.RemoveApplicantResumeMutation, Types.RemoveApplicantResumeMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.RemoveApplicantResumeMutation, Types.RemoveApplicantResumeMutationVariables>(Operations.RemoveApplicantResumeDocument, options);
+      }
+export type RemoveApplicantResumeMutationHookResult = ReturnType<typeof useRemoveApplicantResumeMutation>;
+export type RemoveApplicantResumeMutationResult = Apollo.MutationResult<Types.RemoveApplicantResumeMutation>;
+export type RemoveApplicantResumeMutationOptions = Apollo.BaseMutationOptions<Types.RemoveApplicantResumeMutation, Types.RemoveApplicantResumeMutationVariables>;
 export type AddApplicantExperienceMutationFn = Apollo.MutationFunction<Types.AddApplicantExperienceMutation, Types.AddApplicantExperienceMutationVariables>;
 
 /**
@@ -1424,6 +1449,31 @@ export function useSubscribeNotificationsSubscription(baseOptions: Apollo.Subscr
       }
 export type SubscribeNotificationsSubscriptionHookResult = ReturnType<typeof useSubscribeNotificationsSubscription>;
 export type SubscribeNotificationsSubscriptionResult = Apollo.SubscriptionResult<Types.SubscribeNotificationsSubscription>;
+export type CreateSetupCheckoutSessionMutationFn = Apollo.MutationFunction<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>;
+
+/**
+ * __useCreateSetupCheckoutSessionMutation__
+ *
+ * To run a mutation, you first call `useCreateSetupCheckoutSessionMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateSetupCheckoutSessionMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createSetupCheckoutSessionMutation, { data, loading, error }] = useCreateSetupCheckoutSessionMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useCreateSetupCheckoutSessionMutation(baseOptions?: Apollo.MutationHookOptions<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>(Operations.CreateSetupCheckoutSessionDocument, options);
+      }
+export type CreateSetupCheckoutSessionMutationHookResult = ReturnType<typeof useCreateSetupCheckoutSessionMutation>;
+export type CreateSetupCheckoutSessionMutationResult = Apollo.MutationResult<Types.CreateSetupCheckoutSessionMutation>;
+export type CreateSetupCheckoutSessionMutationOptions = Apollo.BaseMutationOptions<Types.CreateSetupCheckoutSessionMutation, Types.CreateSetupCheckoutSessionMutationVariables>;
 export type CreatePaymentCheckoutSessionMutationFn = Apollo.MutationFunction<Types.CreatePaymentCheckoutSessionMutation, Types.CreatePaymentCheckoutSessionMutationVariables>;
 
 /**

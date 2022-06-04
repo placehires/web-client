@@ -1,11 +1,11 @@
+import { Grid } from "@mui/material";
 import {
   findSelectedOptions,
   FormikAutocomplete,
   FormikCheckbox,
   FormikDialog,
   FormikTextField
-} from "@matchii-dev/react-component-library";
-import { Grid } from "@material-ui/core";
+} from "@placehires/react-component-library";
 import React from "react";
 import { EMPLOYMENT_TYPE_OPTIONS } from "../../../constants/general";
 import { useUpdateApplicantJobPreferencesMutation } from "../../../generated/graphqlHooks";

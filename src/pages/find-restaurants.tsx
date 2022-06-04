@@ -1,3 +1,4 @@
+import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@mui/icons-material";
 import {
   Button,
   Card,
@@ -8,9 +9,8 @@ import {
   InputAdornment,
   TextField,
   Typography
-} from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import { ExpandMore, FavoriteBorder, LocationOn, Search, Whatshot } from "@material-ui/icons";
+} from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import PreviewCard from "../components/PreviewCard";
 import PublicLayout from "../layout/PublicLayout";
@@ -61,9 +61,9 @@ const MORE = [
 ];
 
 const FindRestaurants = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   return (
-    <PublicLayout>
+    <PublicLayout seoTitle="Find Restaurants">
       <Typography variant="h4">Restaurants that you'll love</Typography>
       <Typography variant="body2" className={classes.margin}>
         Browse the restaurants currently open for hire
@@ -134,7 +134,7 @@ const FindRestaurants = () => {
 };
 
 const FilterCard = ({ title, description, icon: Icon }: any) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
     <Grid item xs={12} sm={6} md={4}>
@@ -156,7 +156,7 @@ const FilterCard = ({ title, description, icon: Icon }: any) => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   margin: {
     marginBottom: theme.spacing(3)
   },
@@ -173,6 +173,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     right: 0,
     textAlign: "center",
     "&:hover": {
+      // TODO: update ref
       backgroundColor: theme.palette.primary.main,
       color: "#FFFFFF",
       "& $largeIcon": {
@@ -195,7 +196,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     fill: theme.palette.primary.main
   },
   filterCardDescription: {
-    [theme.breakpoints.down("sm")]: {
+    [theme.breakpoints.down("md")]: {
       display: "none"
     }
   }

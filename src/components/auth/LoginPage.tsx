@@ -1,6 +1,6 @@
-import { Avatar, Box, Button, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import { Avatar, Box, Button, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import React from "react";
 import LoginForm from "../../components/auth/LoginForm";
@@ -22,7 +22,7 @@ type LoginPageProps = {
 };
 
 const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
-  const classes = useStyles({ business });
+  const { classes } = useStyles({ business });
   const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
   const seoTitle = "Login as " + (business ? "Business" : "Applicant");
   useAuthRedirect(redirectLink);
@@ -33,7 +33,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
         <LockOutlinedIcon />
       </Avatar>
       <Typography variant="h4" className={classes.title}>
-        Sign in to Matchii
+        Sign in to Placehires
       </Typography>
       {!business && <OAuthOptions />}
       <LoginForm business={business} />
@@ -61,13 +61,13 @@ const LoginPage: React.FC<LoginPageProps> = ({ business, redirectLink }) => {
   );
 };
 
-const useStyles = makeStyles<Theme, LoginPageProps>((theme: Theme) => ({
-  title: (props) => ({
+const useStyles = makeStyles<LoginPageProps>()((theme, props) => ({
+  title: {
     marginBottom: theme.spacing(props.business ? 3 : 2)
-  }),
+  },
   avatar: {
     margin: theme.spacing(1),
-    backgroundColor: theme.palette.secondary.main
+    backgroundColor: theme.palette.primary.main
   },
   link: {
     textDecoration: "none",

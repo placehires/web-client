@@ -1,5 +1,3 @@
-import { Theme } from "@material-ui/core/styles";
-import useMediaQuery from "@material-ui/core/useMediaQuery";
 import { m as motion, useTransform, useViewportScroll } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { TOOLBAR_HEIGHT } from "../../constants/styles";
@@ -22,8 +20,7 @@ const PageProgress: React.FC<PageProgressProps> = (props) => {
   const [contentHeight, setContentHeight] = useState(0);
   const { scrollY } = useViewportScroll();
   const scaleX = useTransform(scrollY, (y) => contentHeight && y / contentHeight);
-  const xsScreen = useMediaQuery((theme: Theme) => theme.breakpoints.only("xs"));
-  const height = xsScreen ? props.height : props.height + 1;
+  const { height } = props;
 
   useEffect(() => {
     const updateContentHeight = () => {

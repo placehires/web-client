@@ -5,15 +5,14 @@ require("dotenv").config({
 
 module.exports = {
   siteMetadata: {
-    siteUrl: `https://matchii.io`,
-    title: `Matchii`,
-    description: `Matchii is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
+    siteUrl: `https://placehires.com`,
+    title: `Placehires`,
+    description: `Placehires is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
   },
   flags: {
     DEV_SSR: false,
-    PRESERVE_WEBPACK_CACHE: true,
     PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   plugins: [
@@ -21,12 +20,15 @@ module.exports = {
     {
       resolve: `gatsby-theme-material-ui`,
       options: {
+        muiPluginConfig: {
+          pathToEmotionCacheProps: `src/gatsby-theme-material-ui-top-layout/emotion-cache-props`
+        },
         webFontsConfig: {
           fonts: {
             google: [
               {
                 family: "Raleway",
-                variants: ["300", "500", "600", "800"],
+                variants: ["400", "600", "700", "800"],
                 strategy: "cdn"
               },
               {
@@ -45,10 +47,10 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Matchii`,
-        short_name: `Matchii`,
+        name: `Placehires`,
+        short_name: `Placehires`,
         start_url: `/`,
-        icon: `src/assets/logoCircle.png`,
+        icon: `src/assets/logoSquare.png`,
         display: `standalone`
       }
     },
@@ -125,15 +127,7 @@ module.exports = {
     {
       resolve: `gatsby-plugin-mdx`,
       options: {
-        extensions: [`.md`, `.mdx`],
-        gatsbyRemarkPlugins: [
-          {
-            resolve: `gatsby-remark-relative-images`,
-            options: {
-              staticFolderName: "static"
-            }
-          }
-        ]
+        extensions: [`.md`, `.mdx`]
       }
     },
     `gatsby-plugin-lodash`,
@@ -143,7 +137,7 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoCircle.png",
+        htmlFavicon: "src/assets/logoSquare.png",
         customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,

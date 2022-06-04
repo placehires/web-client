@@ -1,4 +1,6 @@
-import { makeStyles } from "@material-ui/core/styles";
+import { Box, SxProps } from "@mui/material";
+import { Theme } from "@mui/material/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import classNames from "classnames";
 import { GatsbyImage, GatsbyImageProps } from "gatsby-plugin-image";
 import React from "react";
@@ -8,34 +10,43 @@ type BackgroundImageProps = GatsbyImageProps & {
   fullHeight?: boolean;
   contentClassName?: string;
   children?: React.ReactNode;
+  sx?: SxProps<Theme>;
 };
 
 const BackgroundImage: React.FC<BackgroundImageProps> = ({
   className,
+  sx,
   contentClassName,
   fullHeight,
   children,
   ...gatsbyImageProps
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
-    <div
+    <Box
       className={classNames(
         classes.backgroundWrapper,
         { [classes.fullHeight]: fullHeight },
         className
       )}
+      sx={sx}
     >
       <div className={classes.imgWrapper}>
         <GatsbyImage className={classes.img} {...gatsbyImageProps} />
       </div>
-      <div className={classNames(classes.content, contentClassName)}>{children}</div>
-    </div>
+      <div
+        className={classNames(classes.content, contentClassName, {
+          [classes.fullHeight]: fullHeight
+        })}
+      >
+        {children}
+      </div>
+    </Box>
   );
 };
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles()(() => ({
   backgroundWrapper: {
     position: "relative"
   },

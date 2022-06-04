@@ -1,61 +1,53 @@
+import { makeStyles } from "@placehires/react-component-library";
 import { motion } from "framer-motion";
-import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Position, useMeasurePosition, usePositionReorder } from "../../hooks/animationHooks";
 
-type Item<K> = { id: K; node: React.ReactNode };
-
-export type ReorderableListProps<K> = {
-  items: Item<K>[];
+export type ReorderableListProps<Item> = {
+  items: Item[];
+  getId: (item: Item) => string | number;
+  renderItem: (item: Item) => React.ReactNode;
   className?: string;
   itemClassName?: string;
-  onOrderChange?: (items: Item<K>[]) => void;
-  constraintRef?: React.MutableRefObject<HTMLDivElement>;
+  onOrderChange?: (items: Item[]) => void;
+  constraintRef?: React.MutableRefObject<HTMLElement>;
 };
 
-const ReorderableList = <K extends string | number>({
+const ReorderableList = <Item,>({
   items,
   itemClassName,
   className,
   onOrderChange,
+  getId,
+  renderItem,
   constraintRef: customConstraintRef
-}: ReorderableListProps<K>) => {
+}: ReorderableListProps<Item>) => {
+  const { classes, cx } = useStyles();
   const [order, updatePosition, updateOrder] = usePositionReorder(items);
-  const constraintRef = useRef(null);
+  const constraintRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (onOrderChange) onOrderChange(order);
   }, [order]); // eslint-disable-line
 
   return (
-    <ul
-      ref={constraintRef}
-      className={className}
-      style={{
-        listStyleType: "none",
-        margin: 0,
-        padding: 0,
-        overflowY: "auto"
-      }}
-    >
+    <ul ref={constraintRef} className={cx(classes.list, className)}>
       {order.map((item, index) => (
         <ReorderableItem
           className={itemClassName}
-          key={item.id}
+          key={getId(item)}
           index={index}
           updatePosition={updatePosition}
           updateOrder={updateOrder}
           constraintRef={customConstraintRef || constraintRef}
           length={order.length}
         >
-          {item.node}
+          {renderItem(item)}
         </ReorderableItem>
       ))}
     </ul>
   );
 };
-
-export default ReorderableList;
 
 type ReorderableItemProps = {
   index: number;
@@ -68,7 +60,7 @@ type ReorderableItemProps = {
     hover: number;
     tap: number;
   };
-  constraintRef: React.MutableRefObject<any>;
+  constraintRef: React.MutableRefObject<HTMLElement>;
   length: number;
 };
 
@@ -124,8 +116,9 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
       onDrag={(event) => {
         if (!("clientY" in event) || !ref.current || !constraintRef.current) return;
         const constraintEl = constraintRef.current;
-        const { scrollTop, scrollTopMax } = constraintEl;
+        const { scrollTop, scrollHeight, clientHeight } = constraintEl;
         const { top, bottom } = constraintEl.getBoundingClientRect();
+        const scrollTopMax = scrollHeight - clientHeight;
         const curY = event.clientY;
         const itemHeight = ref.current.offsetHeight;
 
@@ -162,3 +155,14 @@ const ReorderableItem: React.FC<ReorderableItemProps> = ({
     </motion.li>
   );
 };
+
+const useStyles = makeStyles()(() => ({
+  list: {
+    overflowY: "auto",
+    listStyleType: "none",
+    margin: 0,
+    padding: 0
+  }
+}));
+
+export default ReorderableList;

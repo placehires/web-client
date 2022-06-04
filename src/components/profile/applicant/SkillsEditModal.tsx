@@ -1,7 +1,10 @@
-import { findSelectedOptions, ItemOperationsDialog } from "@matchii-dev/react-component-library";
-import { IconButton, Theme, Typography, useMediaQuery } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
-import DeleteIcon from "@material-ui/icons/Delete";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { IconButton, Typography, useMediaQuery } from "@mui/material";
+import {
+  findSelectedOptions,
+  ItemOperationsDialog,
+  makeStyles
+} from "@placehires/react-component-library";
 import { ExecutionResult } from "graphql";
 import React, { useEffect, useRef, useState } from "react";
 import { Skill } from "../../../generated/graphqlTypes";
@@ -24,7 +27,7 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
 }) => {
   const [skills, setSkills] = useState(defaultSkills);
   const reorderedSkillsRef = useRef(defaultSkills.map((skill) => skill._id));
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   useEffect(() => setSkills(defaultSkills), [defaultSkills]);
 
@@ -62,31 +65,34 @@ const SkillsEditModal: React.FC<SkillsEditModalProps> = ({
     >
       <ReorderableList
         constraintRef={modalRef}
-        items={skills.map((skill) => ({
-          id: skill._id,
-          node: (
-            <>
-              <Typography variant="h6" className={classes.title}>
-                {skill.name}
-              </Typography>
-              <IconButton onClick={() => handleDelete(skill._id)}>
-                <DeleteIcon />
-              </IconButton>
-            </>
-          )
-        }))}
+        className={classes.skills}
+        items={skills}
+        getId={(skill) => skill._id}
+        renderItem={(skill) => (
+          <>
+            <Typography variant="h6" className={classes.title}>
+              {skill.name}
+            </Typography>
+            <IconButton onClick={() => handleDelete(skill._id)} size="large">
+              <DeleteIcon />
+            </IconButton>
+          </>
+        )}
         itemClassName={classes.skill}
         onOrderChange={(reorderedObjs) => {
-          reorderedSkillsRef.current = reorderedObjs.map((item) => item.id);
+          reorderedSkillsRef.current = reorderedObjs.map((item) => item._id);
         }}
       />
     </ItemOperationsDialog>
   );
 };
 
-const useStyles = makeStyles<Theme>((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   title: {
     flex: 1
+  },
+  skills: {
+    overflowY: "initial"
   },
   skill: {
     backgroundColor: "#fff",
@@ -94,7 +100,7 @@ const useStyles = makeStyles<Theme>((theme: Theme) => ({
     display: "flex",
     alignItems: "center",
     padding: theme.spacing(1, 3),
-    "&:not(:first-child)": {
+    ":not(:first-child)": {
       borderTop: "1px solid rgba(0, 0, 0, 0.12)"
     }
   }

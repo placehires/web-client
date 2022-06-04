@@ -1,6 +1,6 @@
-import { Avatar, Typography } from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
-import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import { Avatar, Typography } from "@mui/material";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 import ApplicantSignupForm from "../../components/auth/ApplicantSignupForm";
@@ -21,7 +21,7 @@ type SignUpPageProps = {
 };
 
 const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
-  const classes = useStyles({ business });
+  const { classes } = useStyles({ business });
   const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
   const seoTitle = "Sign Up as " + (business ? "Business" : "Applicant");
   useAuthRedirect();
@@ -32,20 +32,20 @@ const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
         <LockOutlinedIcon />
       </Avatar>
       <Typography variant="h4" className={classes.title}>
-        Sign up to Matchii
+        Sign up to Placehires
       </Typography>
       {business ? <BusinessSignupForm /> : <ApplicantSignupForm />}
     </AuthLayout>
   );
 };
 
-const useStyles = makeStyles<Theme, SignUpPageProps>((theme: Theme) => ({
-  title: (props) => ({
+const useStyles = makeStyles<SignUpPageProps>()((theme, props) => ({
+  title: {
     marginBottom: theme.spacing(props.business ? 3 : 2)
-  }),
+  },
   avatar: {
     margin: theme.spacing(1),
-    backgroundColor: theme.palette.secondary.main
+    backgroundColor: theme.palette.primary.main
   }
 }));
 

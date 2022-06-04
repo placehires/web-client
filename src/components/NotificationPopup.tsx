@@ -1,7 +1,9 @@
-import { Avatar, Paper, Typography } from "@material-ui/core";
-import { AvatarTypeMap } from "@material-ui/core/Avatar/Avatar";
-import { StyleRulesCallback, Theme, withStyles } from "@material-ui/core/styles";
-import { Notifications } from "@material-ui/icons";
+import { Notifications } from "@mui/icons-material";
+import { Avatar, Paper, Typography } from "@mui/material";
+import { AvatarTypeMap } from "@mui/material/Avatar/Avatar";
+import { Theme } from "@mui/material/styles";
+import { StyleRulesCallback } from "@mui/styles";
+import withStyles from "@mui/styles/withStyles";
 import React from "react";
 
 type NotificationPopupProps = {

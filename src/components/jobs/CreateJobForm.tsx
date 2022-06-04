@@ -1,3 +1,4 @@
+import { Button, Grid, Step, StepContent, StepLabel, Stepper, useMediaQuery } from "@mui/material";
 import {
   ExtendedButton,
   findSelectedOptions,
@@ -6,18 +7,9 @@ import {
   FormikRichTextField,
   FormikSlider,
   FormikTextField,
+  makeStyles,
   updateCacheAfterAdd
-} from "@matchii-dev/react-component-library";
-import {
-  Button,
-  Grid,
-  Step,
-  StepContent,
-  StepLabel,
-  Stepper,
-  useMediaQuery
-} from "@material-ui/core";
-import { makeStyles, Theme } from "@material-ui/core/styles";
+} from "@placehires/react-component-library";
 import { addDays } from "date-fns";
 import { convertToRaw, EditorState } from "draft-js";
 import { Form, Formik, FormikProps } from "formik";
@@ -99,7 +91,7 @@ const yearsOfExpSliderMarks = [
 type JobForm = typeof emptyForm;
 
 const CreateJobForm = () => {
-  const classes = useStyles();
+  const { classes } = useStyles();
   const [createJob] = useCreateJobMutation();
   const isVertical = useMediaQuery("(min-width:1000px)");
 
@@ -161,7 +153,7 @@ const CreateJobForm = () => {
               name="language"
               label="Language"
               options={ISO6391.getAllNames()}
-              getOptionSelected={(opt, val) => opt === val}
+              isOptionEqualToValue={(opt, val) => opt === val}
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -319,7 +311,7 @@ const CreateJobForm = () => {
               name="skills"
               loading={certificationLoading}
               options={skillOptions || []}
-              getOptionSelected={(opt, val) => opt._id === val._id}
+              isOptionEqualToValue={(opt, val) => opt._id === val._id}
               getOptionLabel={(option) => {
                 return option.name || "";
               }}
@@ -334,7 +326,7 @@ const CreateJobForm = () => {
               name="certifications"
               loading={skillLoading}
               options={certificationOptions || []}
-              getOptionSelected={(opt, val) => opt._id === val._id}
+              isOptionEqualToValue={(opt, val) => opt._id === val._id}
               getOptionLabel={(option) => option.name || ""}
             />
           </Grid>
@@ -425,7 +417,7 @@ const CreateJobForm = () => {
   );
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   form: {
     padding: theme.spacing(1)
   },

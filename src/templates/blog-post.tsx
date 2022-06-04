@@ -1,9 +1,10 @@
-import { Typography } from "@material-ui/core";
-import { makeStyles, Theme, ThemeProvider } from "@material-ui/core/styles";
+import { Container, Typography } from "@mui/material";
+import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
+import { makeStyles } from "@placehires/react-component-library";
 import { graphql } from "gatsby";
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
-import readingTime from "reading-time";
+import readingTime from "reading-time/lib/reading-time";
 import RenderMarkdown from "../cms/RenderMarkdown";
 import PageProgress from "../components/progress/PageProgress";
 import { blogTheme } from "../gatsby-theme-material-ui-top-layout/theme";
@@ -17,9 +18,9 @@ type BlogPostTemplateProps = {
   title: string;
   date: string;
   preview?: boolean;
-  // used when not in preview
+  // Used when not in preview
   featuredImage?: IGatsbyImageData;
-  // used when in preview
+  // Used when in preview
   imgSrc?: string;
 };
 
@@ -33,41 +34,43 @@ export const BlogPostTemplate: React.FC<BlogPostTemplateProps> = ({
   featuredImage,
   imgSrc
 }) => {
-  const classes = useStyles();
+  const { classes } = useStyles();
 
   return (
-    <ThemeProvider theme={blogTheme}>
-      <div className={classes.intro}>
-        <Typography variant="h2" align="center" className={classes.title}>
-          {title}
-        </Typography>
-        <Typography color="textSecondary" className={classes.summary}>
-          {summary}
-        </Typography>
-        <div className={classes.authorDate}>
-          <Typography color="primary" className={classes.author}>
-            {author}
+    <StyledEngineProvider injectFirst>
+      <ThemeProvider theme={blogTheme}>
+        <div className={classes.intro}>
+          <Typography variant="h2" align="center" className={classes.title} color="primary">
+            {title}
           </Typography>
-          <Typography color="textSecondary">
-            Updated{" "}
-            {formatDistanceToNowWithoutApproximation(new Date(date), {
-              addSuffix: true
-            })}{" "}
-            &middot; {readingTime(content).text}
+          <Typography color="textSecondary" className={classes.summary}>
+            {summary}
           </Typography>
+          <div className={classes.authorDate}>
+            <Typography color="primary" variant="h6" className={classes.author}>
+              {author}
+            </Typography>
+            <Typography color="textSecondary">
+              Updated{" "}
+              {formatDistanceToNowWithoutApproximation(new Date(date), {
+                addSuffix: true
+              })}{" "}
+              &middot; {readingTime(content).text}
+            </Typography>
+          </div>
         </div>
-      </div>
-      <div className={classes.featuredImage}>
-        {!preview ? (
-          <GatsbyImage image={featuredImage} loading="eager" alt="" />
-        ) : (
-          <img src={imgSrc} alt="preview" className={classes.img} />
-        )}
-      </div>
-      <div className={classes.body}>
-        <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
-      </div>
-    </ThemeProvider>
+        <div className={classes.featuredImage}>
+          {!preview ? (
+            <GatsbyImage image={featuredImage} loading="eager" alt="" />
+          ) : (
+            <img src={imgSrc} alt="preview" className={classes.img} />
+          )}
+        </div>
+        <div className={classes.body}>
+          <RenderMarkdown runtime={preview}>{content}</RenderMarkdown>
+        </div>
+      </ThemeProvider>
+    </StyledEngineProvider>
   );
 };
 
@@ -79,20 +82,24 @@ const BlogPost: React.FC<BlogPostProps> = ({ data }) => {
   const {
     mdx: {
       body,
-      frontmatter: { author, title, date, summary, featuredImage }
+      fields: {
+        frontmatter: { author, title, date, summary, featuredImage }
+      }
     }
   } = data;
   return (
     <PublicLayout seoTitle={title} stickyHeader bodyPadding>
-      <PageProgress />
-      <BlogPostTemplate
-        content={body}
-        author={author}
-        title={title}
-        date={date}
-        summary={summary}
-        featuredImage={featuredImage.childImageSharp.gatsbyImageData}
-      />
+      <Container>
+        <PageProgress />
+        <BlogPostTemplate
+          content={body}
+          author={author}
+          title={title}
+          date={date}
+          summary={summary}
+          featuredImage={featuredImage.childImageSharp.gatsbyImageData}
+        />
+      </Container>
     </PublicLayout>
   );
 };
@@ -104,13 +111,15 @@ export const pageQuery = graphql`
     mdx(id: { eq: $id }) {
       body
       slug
-      frontmatter {
-        title
-        author
-        date
-        summary
-        featuredImage {
-          ...fluidImage
+      fields {
+        frontmatter {
+          title
+          author
+          date
+          summary
+          featuredImage {
+            ...fluidImage
+          }
         }
       }
     }
@@ -122,7 +131,7 @@ const postWidth = {
   margin: "auto"
 };
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles()((theme) => ({
   intro: {
     ...postWidth
   },
@@ -135,8 +144,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     margin: theme.spacing(2, 0, 2.5)
   },
   author: {
-    marginRight: theme.spacing(1.5),
-    fontWeight: 400
+    marginRight: theme.spacing(1.5)
   },
   featuredImage: {
     maxWidth: 930,
