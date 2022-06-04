@@ -16,7 +16,10 @@ module.exports = {
 
         // No need, let gatsby take care of it
         "uses-responsive-images": "off",
-        "modern-image-formats": "off"
+        "modern-image-formats": "off",
+
+        // TODO: can be reduced to 3 (eliminate jss with mui-rte upgrade, and formik)
+        "unused-javascript": ["error", { minScore: 5 }]
       }
     }
   }

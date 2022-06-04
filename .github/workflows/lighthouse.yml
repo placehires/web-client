@@ -50,10 +50,11 @@ jobs:
           result-encoding: string
           script: |
             const siteLinksToLHLinks = ${{ steps.lh.outputs.links }}
-            return Object.keys(siteLinksToLHLinks).map((siteLink) => {
+            const links = Object.keys(siteLinksToLHLinks).map((siteLink) => {
               const relativePath = new URL(siteLink).pathname;
               return `[${relativePath === "/" ? "/index" : relativePath}](${siteLinksToLHLinks[siteLink]}) `
-            }).join("\n");
+            }).join("\n"); 
+            return `### Lighthouse report${links.length > 1 ? "s" : ""}\n${links}`
       - name: Add/update link as PR comment
         uses: marocchino/sticky-pull-request-comment@v2
         if: always() && steps.lh.outputs.links
