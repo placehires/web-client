@@ -12,6 +12,7 @@ module.exports = {
       assertions: {
         "csp-xss": "off", // No policy yet
         "is-crawlable": "off", // Off to use with unique deploy urls
+        "uses-rel-preconnect": "off", // Not sure which ones to preconnect (yet)
 
         // No need, let gatsby take care of it
         "uses-responsive-images": "off",
