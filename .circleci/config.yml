@@ -10,7 +10,7 @@ workflows:
           filters:
             branches:
               ignore:
-                - master
+                - main
                 - /cms\/.*/
                 - /dependabot\/.*/
 #      - hold_for_deploy:
@@ -130,13 +130,6 @@ jobs:
             -H "Authorization: token $GITHUB_TOKEN" \
             -d "$dispatch_data" \
             https://api.github.com/repos/placehires/web-client/actions/workflows/lighthouse.yml/dispatches
-      - when:
-          condition:
-            equal: [develop, << pipeline.git.branch >>]
-          steps:
-            - run:
-                name: Reset bundle file if on develop
-                command: git checkout @ -- bundle-report.html
       - run:
           name: Commiting and pushing changes (if any)
           command: |

@@ -11,10 +11,10 @@ CMS.init({
   config: {
     backend: {
       name: ["production", "staging"].includes(env) ? "git-gateway" : "test-repo",
-      branch: baseBranch || (env === "production" ? "master" : "develop")
+      branch: baseBranch || (env === "production" ? "main" : "develop")
     },
     publish_mode:
-      !baseBranch || ["master", "develop"].includes(baseBranch) ? "editorial_workflow" : "simple"
+      !baseBranch || ["main", "develop"].includes(baseBranch) ? "editorial_workflow" : "simple"
   } as CmsConfig
 });
 
