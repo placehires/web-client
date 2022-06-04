@@ -31,7 +31,7 @@
     "@mui/lab": "^5.0.0-alpha.84",
     "@mui/material": "^5.8.2",
     "@mui/styles": "^5.8.0",
-    "@placehires/react-component-library": "^2.0.13",
+    "@placehires/react-component-library": "^2.1.0",
     "@sentry/gatsby": "^7.0.0",
     "@stripe/stripe-js": "^1.31.0",
     "@typescript-eslint/eslint-plugin": "^5.27.0",
