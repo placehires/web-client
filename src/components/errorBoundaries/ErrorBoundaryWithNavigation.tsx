@@ -1,6 +1,6 @@
 import { globalHistory } from "@reach/router";
 import { ErrorBoundary } from "@sentry/gatsby";
-import type { ErrorBoundaryProps, FallbackRender } from "@sentry/react/dist/errorboundary";
+import type { ErrorBoundaryProps, FallbackRender } from "@sentry/react/types/errorboundary";
 import React, { useEffect } from "react";
 
 /**
