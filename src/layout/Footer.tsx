@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
           <Grid item md={6} xs={12} sx={{ textAlign: { xs: "center", md: "unset" } }}>
             <GatsbyImage className={classes.logo} image={logoFixed} loading="eager" alt="" />
             <Typography paragraph>
-              © 2021 Placehires. All Rights Reserved <br /> support@placehires.com
+              © {new Date().getFullYear()} Placehires. All Rights Reserved <br /> support@placehires.com
             </Typography>
             <MLink
               component={Link}
