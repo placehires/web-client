@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
           <Grid item md={6} xs={12} sx={{ textAlign: { xs: "center", md: "unset" } }}>
             <GatsbyImage className={classes.logo} image={logoFixed} loading="eager" alt="" />
             <Typography paragraph>
-              © {new Date().getFullYear()} Placehires. All Rights Reserved <br /> support@placehires.com
+              © {new Date().getFullYear()} PlaceHires. All Rights Reserved <br /> support@placehires.com
             </Typography>
             <MLink
               component={Link}
@@ -79,22 +79,22 @@ const Footer: React.FC = () => {
               {/*<SocialMediaLogo*/}
               {/*  href="https://www.facebook.com/matchii.io/"*/}
               {/*  Icon={FacebookOutlined}*/}
-              {/*  titleAccess="Placehires Facebook Link"*/}
+              {/*  titleAccess="PlaceHires Facebook Link"*/}
               {/*/>*/}
               {/*<SocialMediaLogo*/}
               {/*  href="https://www.instagram.com/matchii.io/"*/}
               {/*  Icon={Instagram}*/}
-              {/*  titleAccess="Placehires Instagram Link"*/}
+              {/*  titleAccess="PlaceHires Instagram Link"*/}
               {/*/>*/}
               {/*<SocialMediaLogo*/}
               {/*  href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"*/}
               {/*  Icon={YouTube}*/}
-              {/*  titleAccess="Placehires Youtube Link"*/}
+              {/*  titleAccess="PlaceHires Youtube Link"*/}
               {/*/>*/}
               {/*<SocialMediaLogo*/}
               {/*  href="https://linkedin.com/company/matchii"*/}
               {/*  Icon={LinkedIn}*/}
-              {/*  titleAccess="Placehires LinkedIn Link"*/}
+              {/*  titleAccess="PlaceHires LinkedIn Link"*/}
               {/*/>*/}
             </Box>
           </Grid>

@@ -35,7 +35,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
       <GLink
         to={signedIn ? PRIVATE_HOME : "/"}
         className={classes.title}
-        aria-label="Placehires Home Link"
+        aria-label="PlaceHires Home Link"
       >
         <GatsbyImage image={signedIn ? privateImage : publicImage} loading="eager" alt="" />
       </GLink>

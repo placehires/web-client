@@ -1,4 +1,4 @@
-# Placehires Web Client
+# PlaceHires Web Client
 
 #### Build status
 

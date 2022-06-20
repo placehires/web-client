@@ -6,8 +6,8 @@ require("dotenv").config({
 module.exports = {
   siteMetadata: {
     siteUrl: `https://placehires.com`,
-    title: `Placehires`,
-    description: `Placehires is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
+    title: `PlaceHires`,
+    description: `PlaceHires is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
   },
@@ -47,8 +47,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Placehires`,
-        short_name: `Placehires`,
+        name: `PlaceHires`,
+        short_name: `PlaceHires`,
         start_url: `/`,
         icon: `src/assets/logoSquare.png`,
         display: `standalone`

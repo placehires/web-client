@@ -59,21 +59,21 @@ const OurStory: React.FC<any> = ({ data }) => {
           <Grid container className={classes.avatarsWrapper}>
             <AvatarItem
               fluid={getImage(seb)}
-              alt="Placehires CEO Sebastian Rosas Avatar"
+              alt="PlaceHires CEO Sebastian Rosas Avatar"
               linkedInUsername="sebastian-gustavo-rosas"
               title="CEO"
               name="Sebastian Rosas"
             />
             <AvatarItem
               fluid={getImage(dylan)}
-              alt="Placehires COO Dylan Koordi Avatar"
+              alt="PlaceHires COO Dylan Koordi Avatar"
               linkedInUsername="dylan-koordi-950576137"
               title="COO"
               name="Dylan Koordi"
             />
             <AvatarItem
               fluid={getImage(hoang)}
-              alt="Placehires CTO Hoang Nguyen Avatar"
+              alt="PlaceHires CTO Hoang Nguyen Avatar"
               linkedInUsername="hoangbn"
               title="CTO"
               name="Hoang Nguyen"

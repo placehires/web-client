@@ -29,7 +29,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, image, seoTitle }) =>
           component={BackgroundImage}
           image={image}
           loading="eager"
-          alt="Placehires Login - Sign Up Image"
+          alt="PlaceHires Login - Sign Up Image"
         />
         <Grid
           item
