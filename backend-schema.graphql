@@ -102,6 +102,7 @@ type Application {
 enum ApplicationStatus {
   CONSIDERED_MATCH
   CREATED
+  DISCARDED
   HIRED
   INTERESTED
   INTERVIEWED
@@ -351,10 +352,13 @@ input JobPreferencesInput {
 
 """Status of a job posting"""
 enum JobStatus {
+  APPROVED
+  DISAPPROVED
   FILTERED
   HIRED
   MATCHED
   OPEN
+  PAUSED
 }
 
 """A job template on the platform"""
@@ -401,6 +405,9 @@ type Mutation {
 
   """Add a new experience record to applicant"""
   addApplicantExperience(experienceFields: ExperienceInput!): Experience
+
+  """Approve the job and make it available to applicants"""
+  approveJob(id: ID!): Job
 
   """
   Create applicant profile for existing firebase user (used with third party sign up)
@@ -508,10 +515,19 @@ type Mutation {
   """Delete a specific skill"""
   deleteSkill(id: ID!): Skill
 
+  """Disapprove the job. The job stays hidden from applicants"""
+  disapproveJob(id: ID!): Job
+
   """
   Update application status to MATCHED and ask applicants to confirm interest
   """
   filterApplications(ids: [ID!]!): [Application]!
+
+  """
+  Paused for manual override. Applications will not be automatically matched. 
+        This should be done when we have insufficient number of applicants for the job and we want to delay matching
+  """
+  pauseJob(id: ID!): Job
 
   """
   Post-process successful checkout . Returns the customer stripe id of the session.
@@ -524,7 +540,8 @@ type Mutation {
   readNotification(id: ID!): Notification!
 
   """
-  Remove application, used when applicant decides not to send the application
+  Remove application, used when applicant decides they are no longer interested in
+         the job (this will set application status to 'discarded', so it can still be searched if needed
   """
   removeApplication(id: ID!): Application
 
@@ -542,6 +559,9 @@ type Mutation {
 
   """Sign up a Recruiter user"""
   signUpRecruiter(companyInput: CompanySignUpInput!, userInput: ApplicantRecruiterSignUpInput!): Recruiter
+
+  """Unpause to continue the matching process"""
+  unpauseJob(id: ID!): Job
 
   """Mark issue as unresolved"""
   unresolveIssue(id: ID!): Issue!
@@ -734,8 +754,16 @@ type Query {
   """
   matchedJobs: [Job!]
 
+  """Get all matched and paused jobs. Only admin users can view them"""
+  matchedOrPausedJobs: [Job!]
+
   """Get all notifications of the current user (limited at 20)"""
   notifications(receiver: ID!): [Notification!]
+
+  """
+  Get all recently posted jobs - jobs that required review to be visible to applicants
+  """
+  openJobs: [Job!]
 
   """Get all option groups"""
   optionGroups: [OptionGroup!]

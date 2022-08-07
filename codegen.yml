@@ -10,8 +10,6 @@ generates:
   ./src/generated/backend.schema.json:
     plugins:
       - introspection
-    config:
-      minify: true
   ./src/generated/graphqlTypes.ts:
     documents: ./src/apollo/**/*.{ts,graphql}
     plugins:
