@@ -11,9 +11,9 @@ const jobStatusToRecruiterText: Record<JobStatus, string> = {
   [JobStatus.OPEN]: "Under review",
   [JobStatus.DISAPPROVED]: "Rejected",
   [JobStatus.APPROVED]: "Open",
-  [JobStatus.FILTERED]: "Open",
   [JobStatus.MATCHED]: "Open",
   [JobStatus.PAUSED]: "Open",
+  [JobStatus.FILTERED]: "Matched",
   [JobStatus.HIRED]: "Hired",
 }
 
