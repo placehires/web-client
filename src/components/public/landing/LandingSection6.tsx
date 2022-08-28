@@ -10,7 +10,7 @@ interface LandingSection6Props {
 
 const LandingSection6: React.FC<LandingSection6Props> = ({ title, description }) => {
   return (
-    <Box sx={{ bgcolor: "secondary.main", ...hiwBoxWrapper }}>
+    <Box sx={{ bgcolor: "darkBackground.default", ...hiwBoxWrapper }}>
       <Container>
         <Box
           sx={{

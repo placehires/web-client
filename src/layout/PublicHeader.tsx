@@ -28,6 +28,8 @@ const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
 
+const HEADER_COLOR = "#F6F6F6";
+
 type PublicHeaderProps = {
   color?: string;
   sticky?: boolean;
@@ -145,9 +147,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
     <>
       <GlobalStyles styles={`body { overflow-y: ${open ? "hidden" : "initial"}; }`} />
       <AppBar
+        color="transparent"
         position={props.sticky ? "sticky" : "static"}
-        color="secondary"
-        className={classNames({
+        className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
         elevation={1}
@@ -185,6 +187,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 };
 
 const useStyles = makeStyles()((theme) => ({
+  appBar: {
+    backgroundColor: HEADER_COLOR
+  },
   drawerWrapper: {
     position: "fixed",
     top: TOOLBAR_HEIGHT,
@@ -195,7 +200,7 @@ const useStyles = makeStyles()((theme) => ({
     color: "inherit",
     height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
     position: "relative",
-    backgroundColor: theme.palette.secondary.main
+    backgroundColor: HEADER_COLOR
   },
   mobileSignUpSignIn: {
     display: "flex",

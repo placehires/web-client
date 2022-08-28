@@ -130,7 +130,7 @@ const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
 const useStyles = makeStyles()((theme) => ({
   wrapper: {
     color: "#fff",
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: theme.palette.darkBackground.default,
     padding: theme.spacing(6)
   },
   logo: {

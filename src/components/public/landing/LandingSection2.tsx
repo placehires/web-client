@@ -14,7 +14,7 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
       sx={{
         position: "relative",
         p: "1.5rem 1.5rem 2rem",
-        bgcolor: "secondary.main",
+        bgcolor: "darkBackground.default",
         zIndex: 1,
         mt: {
           xs: -6,

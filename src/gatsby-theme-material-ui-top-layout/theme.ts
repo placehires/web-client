@@ -22,10 +22,10 @@ const defaultTheme = createTheme();
 let theme = createTheme({
   palette: {
     primary: {
-      main: "#4A148C"
+      main: "#FB8500"
     },
     secondary: {
-      main: "#ECE2FF"
+      main: "#FFB703"
     },
     error: {
       main: "#d32f2f"
@@ -35,6 +35,12 @@ let theme = createTheme({
     },
     background: {
       default: "#fff"
+    },
+    darkBackground: {
+      default: "#ECE8E4"
+    },
+    text: {
+      tertiary: "#053046"
     }
   },
   typography: {
