@@ -11,12 +11,7 @@ interface LandingSection1Props {
   signUpFormUrl: string;
 }
 
-const LandingSection1: React.FC<LandingSection1Props> = ({
-  image,
-  title,
-  description,
-  signUpFormUrl
-}) => {
+const Hero: React.FC<LandingSection1Props> = ({ image, title, description, signUpFormUrl }) => {
   return (
     <IntroSection
       image={image}
@@ -64,4 +59,4 @@ const LandingSection1: React.FC<LandingSection1Props> = ({
   );
 };
 
-export default LandingSection1;
+export default Hero;

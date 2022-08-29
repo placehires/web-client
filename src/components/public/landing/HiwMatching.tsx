@@ -8,9 +8,9 @@ interface LandingSection6Props {
   description: string;
 }
 
-const LandingSection6: React.FC<LandingSection6Props> = ({ title, description }) => {
+const HiwMatching: React.FC<LandingSection6Props> = ({ title, description }) => {
   return (
-    <Box sx={{ bgcolor: "secondary.main", ...hiwBoxWrapper }}>
+    <Box sx={{ bgcolor: "darkBackground.default", ...hiwBoxWrapper }}>
       <Container>
         <Box
           sx={{
@@ -57,4 +57,4 @@ const LandingSection6: React.FC<LandingSection6Props> = ({ title, description })
   );
 };
 
-export default LandingSection6;
+export default HiwMatching;

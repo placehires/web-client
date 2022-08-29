@@ -60,12 +60,15 @@ We use [tss-react](https://github.com/garronej/tss-react) as a replacement of [@
 ### Storybook
 
 Isolate reusable components, and develop them using StoryBook. To run StoryBook, use the following command:
-If ```npm run build``` has never been done, do:
- ```bash
+If `npm run build` has never been done, do:
+
+```bash
 $ npm run build
 $ npm run storybook
 ```
-else: 
+
+else:
+
 ```bash
 $ npm run storybook
 ```

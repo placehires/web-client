@@ -13,7 +13,7 @@ interface LandingSection7Props {
   description: string;
 }
 
-const LandingSection7: React.FC<LandingSection7Props> = ({ title, description }) => {
+const HiwInterviews: React.FC<LandingSection7Props> = ({ title, description }) => {
   return (
     <Container sx={hiwBoxWrapper}>
       <Box
@@ -57,4 +57,4 @@ const LandingSection7: React.FC<LandingSection7Props> = ({ title, description })
   );
 };
 
-export default LandingSection7;
+export default HiwInterviews;

@@ -31,7 +31,7 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
       <Card
         sx={{
           p: 3,
-          bgcolor: "secondary.main"
+          bgcolor: "darkBackground.default"
         }}
         elevation={0}
       >
@@ -45,7 +45,7 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   );
 };
 
-const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
+const Benefits: React.FC<LandingSection4Props> = ({ benefits }) => {
   const cardList = benefits.map((item) => (
     <BoxContent
       iconSrc={item.icon}
@@ -57,7 +57,7 @@ const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
 
   return (
     <Box mb="5rem">
-      <InfoHeader header="Benefits of Matchii Experience" center />
+      <InfoHeader header="Benefits of PlaceHires Experience" center />
       <Grid container spacing={4}>
         {cardList}
       </Grid>
@@ -65,4 +65,4 @@ const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
   );
 };
 
-export default LandingSection4;
+export default Benefits;
