@@ -50,7 +50,7 @@ module.exports = {
         name: `PlaceHires`,
         short_name: `PlaceHires`,
         start_url: `/`,
-        icon: `src/assets/logoSquare.png`,
+        icon: `src/assets/logo.png`,
         display: `standalone`
       }
     },
@@ -139,7 +139,7 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoSquare.png",
+        htmlFavicon: "src/assets/logo.png",
         customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,

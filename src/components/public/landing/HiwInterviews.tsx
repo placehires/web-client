@@ -8,12 +8,12 @@ import {
   hiwBoxWrapper
 } from "../../../constants/styles/landing";
 
-interface LandingSection7Props {
+interface HiwInterviewsProps {
   title: string;
   description: string;
 }
 
-const HiwInterviews: React.FC<LandingSection7Props> = ({ title, description }) => {
+const HiwInterviews: React.FC<HiwInterviewsProps> = ({ title, description }) => {
   return (
     <Container sx={hiwBoxWrapper}>
       <Box
