@@ -61,7 +61,9 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
         <Typography component="h3" variant="h4" color="primary" mb={3}>
           {header}
         </Typography>
-        <Typography paragraph mb={0}>{content}</Typography>
+        <Typography paragraph mb={0}>
+          {content}
+        </Typography>
       </Card>
     </Grid>
   );
