@@ -38,8 +38,7 @@ let theme = createTheme({
       default: "#fff"
     },
     darkBackground: {
-      default: "#ECE8E4",
-      paper: "black"
+      default: "#ECE8E4"
     },
     text: {
       tertiary: "#053046"

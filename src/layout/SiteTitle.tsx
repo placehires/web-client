@@ -1,9 +1,10 @@
 import { Stack, Typography } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
-import { graphql, Link as GLink, useStaticQuery } from "gatsby";
-import { GatsbyImage, getImage } from "gatsby-plugin-image";
+import { graphql,Link as GLink,useStaticQuery } from "gatsby";
+import { GatsbyImage,getImage } from "gatsby-plugin-image";
 import React from "react";
 import { PRIVATE_HOME } from "../constants/general";
+import { Theme } from "@mui/material/styles";
 
 const logoQuery = graphql`
   query {
