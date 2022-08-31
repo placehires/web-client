@@ -2,13 +2,33 @@ import { Box, Card, Grid, Typography, useTheme } from "@mui/material";
 import React from "react";
 import InfoHeader from "../InfoHeader";
 
-interface LandingSection4Props {
+interface BoxContentProps {
   benefits: Array<{
     icon: any;
     title: string;
     description: string;
   }>;
 }
+
+const Benefits: React.FC<BoxContentProps> = ({ benefits }) => {
+  const cardList = benefits.map((item) => (
+    <BoxContent
+      iconSrc={item.icon}
+      header={item.title}
+      content={item.description}
+      key={item.title}
+    />
+  ));
+
+  return (
+    <Box mb="5rem">
+      <InfoHeader header="Benefits of PlaceHires Experience" center />
+      <Grid container spacing={4}>
+        {cardList}
+      </Grid>
+    </Box>
+  );
+};
 
 const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
   const theme = useTheme();
@@ -31,7 +51,9 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
       <Card
         sx={{
           p: 3,
-          bgcolor: "secondary.main"
+          borderWidth: "0.5px",
+          borderStyle: "solid",
+          borderColor: "primary.main"
         }}
         elevation={0}
       >
@@ -39,30 +61,12 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
         <Typography component="h3" variant="h4" color="primary" mb={3}>
           {header}
         </Typography>
-        <Typography paragraph>{content}</Typography>
+        <Typography paragraph mb={0}>
+          {content}
+        </Typography>
       </Card>
     </Grid>
   );
 };
 
-const LandingSection4: React.FC<LandingSection4Props> = ({ benefits }) => {
-  const cardList = benefits.map((item) => (
-    <BoxContent
-      iconSrc={item.icon}
-      header={item.title}
-      content={item.description}
-      key={item.title}
-    />
-  ));
-
-  return (
-    <Box mb="5rem">
-      <InfoHeader header="Benefits of Matchii Experience" center />
-      <Grid container spacing={4}>
-        {cardList}
-      </Grid>
-    </Box>
-  );
-};
-
-export default LandingSection4;
+export default Benefits;

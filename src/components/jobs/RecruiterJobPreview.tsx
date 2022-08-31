@@ -7,6 +7,16 @@ import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/g
 import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
 import { Job, JobStatus } from "../../generated/graphqlTypes";
 
+const jobStatusToRecruiterText: Record<JobStatus, string> = {
+  [JobStatus.OPEN]: "Under review",
+  [JobStatus.DISAPPROVED]: "Rejected",
+  [JobStatus.APPROVED]: "Open",
+  [JobStatus.FILTERED]: "Open",
+  [JobStatus.MATCHED]: "Open",
+  [JobStatus.PAUSED]: "Open",
+  [JobStatus.HIRED]: "Hired"
+};
+
 type RecruiterJobPreviewProps = {
   job: Job;
   withDivider?: boolean;
@@ -32,12 +42,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
           <Typography color="textSecondary">{employmentTypeToReadable(employmentType)}</Typography>
           {status && (
             <Typography color="textSecondary" className={classes.status} variant="subtitle2">
-              Status:{" "}
-              {status === JobStatus.OPEN || status === JobStatus.MATCHED
-                ? "Open"
-                : status === JobStatus.FILTERED
-                ? "Matched"
-                : "Hired"}
+              Status: {jobStatusToRecruiterText[status] || "Open"}
             </Typography>
           )}
         </div>

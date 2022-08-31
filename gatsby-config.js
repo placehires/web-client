@@ -6,8 +6,8 @@ require("dotenv").config({
 module.exports = {
   siteMetadata: {
     siteUrl: `https://placehires.com`,
-    title: `Placehires`,
-    description: `Placehires is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
+    title: `PlaceHires`,
+    description: `PlaceHires is a platform that helps connect applicants with business owners and companies, who are seeking new professionals. The web-app will provide a direct link between what the applicants are seeking for and what the job openings require, eliminating many facets of the preliminary screening process on the employer's side. Applicants will also enjoy a faster process in terms of being matched with the most suitable positions whose values align with theirs.`,
     author: `@hoang-nguyen`,
     lang: `en`
   },
@@ -27,7 +27,7 @@ module.exports = {
           fonts: {
             google: [
               {
-                family: "Raleway",
+                family: "Comfortaa",
                 variants: ["400", "600", "700", "800"],
                 strategy: "cdn"
               },
@@ -47,10 +47,10 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Placehires`,
-        short_name: `Placehires`,
+        name: `PlaceHires`,
+        short_name: `PlaceHires`,
         start_url: `/`,
-        icon: `src/assets/logoSquare.png`,
+        icon: `src/assets/logo.png`,
         display: `standalone`
       }
     },
@@ -139,7 +139,7 @@ module.exports = {
         manualInit: true,
         modulePath: `${__dirname}/src/cms/cms.ts`,
         publicPath: "cms",
-        htmlFavicon: "src/assets/logoSquare.png",
+        htmlFavicon: "src/assets/logo.png",
         customizeWebpackConfig: (config, { stage, plugins }) => {
           config.resolve = {
             ...config.resolve,

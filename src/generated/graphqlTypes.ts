@@ -143,6 +143,7 @@ export type Application = {
 export enum ApplicationStatus {
   CONSIDERED_MATCH = 'CONSIDERED_MATCH',
   CREATED = 'CREATED',
+  DISCARDED = 'DISCARDED',
   HIRED = 'HIRED',
   INTERESTED = 'INTERESTED',
   INTERVIEWED = 'INTERVIEWED',
@@ -385,10 +386,13 @@ export type JobPreferencesInput = {
 
 /** Status of a job posting */
 export enum JobStatus {
+  APPROVED = 'APPROVED',
+  DISAPPROVED = 'DISAPPROVED',
   FILTERED = 'FILTERED',
   HIRED = 'HIRED',
   MATCHED = 'MATCHED',
-  OPEN = 'OPEN'
+  OPEN = 'OPEN',
+  PAUSED = 'PAUSED'
 }
 
 /** A job template on the platform */
@@ -433,6 +437,8 @@ export type Mutation = {
   addApplicantEducation?: Maybe<Education>;
   /** Add a new experience record to applicant */
   addApplicantExperience?: Maybe<Experience>;
+  /** Approve the job and make it available to applicants */
+  approveJob?: Maybe<Job>;
   /** Create applicant profile for existing firebase user (used with third party sign up) */
   createApplicantProfile?: Maybe<Applicant>;
   /** Create a billing portal session for a customer. Returns url of customer's billing portal. Only users with stripe id allowed */
@@ -497,8 +503,15 @@ export type Mutation = {
   deleteQuestionnaireVariable?: Maybe<QuestionnaireVariable>;
   /** Delete a specific skill */
   deleteSkill?: Maybe<Skill>;
+  /** Disapprove the job. The job stays hidden from applicants */
+  disapproveJob?: Maybe<Job>;
   /** Update application status to MATCHED and ask applicants to confirm interest */
   filterApplications: Array<Maybe<Application>>;
+  /**
+   * Paused for manual override. Applications will not be automatically matched.
+   *       This should be done when we have insufficient number of applicants for the job and we want to delay matching
+   */
+  pauseJob?: Maybe<Job>;
   /**
    * Post-process successful checkout . Returns the customer stripe id of the session.
    *         Note: this may update user's custom claims, so refresh firebase token!
@@ -507,7 +520,10 @@ export type Mutation = {
   processSuccessfulCheckoutSession: Scalars['ID'];
   /** Update the read status of a notification to true */
   readNotification: Notification;
-  /** Remove application, used when applicant decides not to send the application */
+  /**
+   * Remove application, used when applicant decides they are no longer interested in
+   *        the job (this will set application status to 'discarded', so it can still be searched if needed
+   */
   removeApplication?: Maybe<Application>;
   /** Mark issue as resolved */
   resolveIssue: Issue;
@@ -519,6 +535,8 @@ export type Mutation = {
   signUpApplicant?: Maybe<Applicant>;
   /** Sign up a Recruiter user */
   signUpRecruiter?: Maybe<Recruiter>;
+  /** Unpause to continue the matching process */
+  unpauseJob?: Maybe<Job>;
   /** Mark issue as unresolved */
   unresolveIssue: Issue;
   /** (Partially) Update a specific applicant user profile details. Only provided fields will be updated */
@@ -565,6 +583,11 @@ export type MutationAddApplicantEducationArgs = {
 
 export type MutationAddApplicantExperienceArgs = {
   experienceFields: ExperienceInput;
+};
+
+
+export type MutationApproveJobArgs = {
+  id: Scalars['ID'];
 };
 
 
@@ -722,8 +745,18 @@ export type MutationDeleteSkillArgs = {
 };
 
 
+export type MutationDisapproveJobArgs = {
+  id: Scalars['ID'];
+};
+
+
 export type MutationFilterApplicationsArgs = {
   ids: Array<Scalars['ID']>;
+};
+
+
+export type MutationPauseJobArgs = {
+  id: Scalars['ID'];
 };
 
 
@@ -765,6 +798,11 @@ export type MutationSignUpApplicantArgs = {
 export type MutationSignUpRecruiterArgs = {
   companyInput: CompanySignUpInput;
   userInput: ApplicantRecruiterSignUpInput;
+};
+
+
+export type MutationUnpauseJobArgs = {
+  id: Scalars['ID'];
 };
 
 
@@ -960,8 +998,12 @@ export type Query = {
   lastFeedback?: Maybe<Feedback>;
   /** Get all matched jobs - jobs that required applicant filtering. Only admin users can view them */
   matchedJobs?: Maybe<Array<Job>>;
+  /** Get all matched and paused jobs. Only admin users can view them */
+  matchedOrPausedJobs?: Maybe<Array<Job>>;
   /** Get all notifications of the current user (limited at 20) */
   notifications?: Maybe<Array<Notification>>;
+  /** Get all recently posted jobs - jobs that required review to be visible to applicants */
+  openJobs?: Maybe<Array<Job>>;
   /** Get all option groups */
   optionGroups?: Maybe<Array<OptionGroup>>;
   /** Get a specific position */

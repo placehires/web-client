@@ -12,7 +12,7 @@ interface LandingSection8Props {
   }>;
 }
 
-const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
+const ForCustomers: React.FC<LandingSection8Props> = ({ data }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const currentTab = data[selectedIndex];
 
@@ -36,6 +36,7 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
       <IntroSection
         image={currentTab.image}
         title={currentTab.title}
+        imageOverlay
         imageSx={{
           borderRadius: "5px",
           overflow: "hidden"
@@ -62,4 +63,4 @@ const LandingSection8: React.FC<LandingSection8Props> = ({ data }) => {
   );
 };
 
-export default LandingSection8;
+export default ForCustomers;

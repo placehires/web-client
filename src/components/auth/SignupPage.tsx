@@ -32,7 +32,7 @@ const SignupPage: React.FC<SignUpPageProps> = ({ business }) => {
         <LockOutlinedIcon />
       </Avatar>
       <Typography variant="h4" className={classes.title}>
-        Sign up to Placehires
+        Sign up to PlaceHires
       </Typography>
       {business ? <BusinessSignupForm /> : <ApplicantSignupForm />}
     </AuthLayout>

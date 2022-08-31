@@ -11,9 +11,9 @@ interface LandingSection3Props {
   experienceContent: string;
 }
 
-const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) => {
+const PlaceHiresExperience: React.FC<LandingSection3Props> = ({ experienceContent }) => {
   return (
-    <HalfHalfInfoSection header="The Matchii Experience" content={experienceContent}>
+    <HalfHalfInfoSection header="The PlaceHires Experience" content={experienceContent}>
       <Box
         sx={{
           display: "flex",
@@ -63,4 +63,4 @@ const LandingSection3: React.FC<LandingSection3Props> = ({ experienceContent }) 
   );
 };
 
-export default LandingSection3;
+export default PlaceHiresExperience;
