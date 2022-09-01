@@ -125,8 +125,13 @@ const useStyles = makeStyles()((theme) => ({
     padding: theme.spacing(6)
   },
   siteLogo: {
+    display: "flex",
     marginTop: -5,
-    marginBottom: theme.spacing(1.5)
+    marginBottom: theme.spacing(1.5),
+    [theme.breakpoints.down("md")]: {
+      justifyContent: "center",
+      marginTop: 0
+    }
   },
   logo: {
     display: "inline-flex",
