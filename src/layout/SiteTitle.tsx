@@ -25,7 +25,6 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
   const logo = getImage(query.logo);
 
   return (
-    <div className={classes.wrapper}>
       <GLink
         to={signedIn ? PRIVATE_HOME : "/"}
         className={classes.title}
@@ -38,15 +37,10 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
           </Typography>
         </Stack>
       </GLink>
-    </div>
   );
 };
 
 const useStyles = makeStyles()((theme) => ({
-  wrapper: {
-    display: "flex",
-    alignItems: "center"
-  },
   title: {
     textDecoration: "none"
   },

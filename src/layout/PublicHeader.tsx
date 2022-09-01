@@ -59,13 +59,14 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   );
 
   const mainHeaderSection = (
-    <Toolbar>
+    <Toolbar disableGutters>
       <Container
         sx={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          color: "text.primary"
+          color: "text.primary",
+          pl: LAYOUT_PADDING
         }}
       >
         <Box
@@ -162,7 +163,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               <Link
                 component={GLink}
                 underline="none"
-                color="tertiary"
+                color="text.tertiary"
                 to={option.to}
                 key={option.to}
               >
@@ -215,7 +216,7 @@ const useStyles = makeStyles()((theme) => ({
   listItem: {
     padding: theme.spacing(2, 0),
     margin: theme.spacing(0, LAYOUT_PADDING),
-    borderBottom: `2px solid ${theme.palette.primary.light}`,
+    borderBottom: `2px solid ${theme.palette.secondary.main}`,
     width: "initial"
   },
   listIcon: {

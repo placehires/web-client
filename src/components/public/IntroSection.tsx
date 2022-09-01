@@ -31,7 +31,7 @@ const IntroSection: React.FC<IntroSectionProps> = ({
       <Box
         sx={{
           position: "absolute",
-          bgcolor: "secondary.main",
+          bgcolor: image ? "unset" : "secondary.main",
           width: "100%",
           height: "100%",
           top: 0,
