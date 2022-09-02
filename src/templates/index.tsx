@@ -145,7 +145,7 @@ export const homePageQuery = graphql`
       ...fluidImage
     }
 
-    applicants: file(relativePath: { eq: "applicantsIntro.png" }) {
+    applicants: file(relativePath: { eq: "applicantsIntro.jpg" }) {
       ...fluidImage
     }
 
