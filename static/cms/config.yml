@@ -71,7 +71,8 @@ collections:
               label: "Video",
               name: "video",
               widget: "file",
-              pattern: [/.mp4$/, "Must have mp4 format"]
+              hint: "Must have mp4 format"
+              #pattern: [/.mp4$/, "Must have mp4 format"] TODO: readd when it's fixed
             }
           - { label: "Action Subtitle", name: "actionSubtitle", widget: "string" }
           - { label: "Action Title", name: "actionTitle", widget: "string" }
@@ -88,7 +89,8 @@ collections:
               label: "Video",
               name: "video",
               widget: "file",
-              pattern: [/.mp4$/, "Must have mp4 format"]
+              hint: "Must have mp4 format"
+              #pattern: [/.mp4$/, "Must have mp4 format"] TODO: readd when it's fixed
             }
           - { label: "Action Subtitle", name: "actionSubtitle", widget: "string" }
           - { label: "Action Title", name: "actionTitle", widget: "string" }
