@@ -2,7 +2,6 @@ import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
   Box,
-  Button,
   Collapse,
   Container,
   GlobalStyles,

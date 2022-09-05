@@ -25,18 +25,18 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
   const logo = getImage(query.logo);
 
   return (
-      <GLink
-        to={signedIn ? PRIVATE_HOME : "/"}
-        className={classes.title}
-        aria-label="PlaceHires Home Link"
-      >
-        <Stack direction="row" alignItems="center" spacing={1}>
-          <GatsbyImage image={logo} loading="eager" alt="" />
-          <Typography display="inline" variant="h5" color="primary">
-            <span className={classes.firstTitleSpan}>Place</span>Hires
-          </Typography>
-        </Stack>
-      </GLink>
+    <GLink
+      to={signedIn ? PRIVATE_HOME : "/"}
+      className={classes.title}
+      aria-label="PlaceHires Home Link"
+    >
+      <Stack direction="row" alignItems="center" spacing={1}>
+        <GatsbyImage image={logo} loading="eager" alt="" />
+        <Typography display="inline" variant="h5" color="primary">
+          <span className={classes.firstTitleSpan}>Place</span>Hires
+        </Typography>
+      </Stack>
+    </GLink>
   );
 };
 

@@ -1,4 +1,4 @@
-import { Container } from "@mui/material";
+import { Container, GlobalStyles } from "@mui/material";
 import { graphql } from "gatsby";
 import { getImage } from "gatsby-plugin-image";
 import React from "react";
@@ -88,6 +88,8 @@ const HomePage: React.FC<any> = ({ data }) => {
   ];
   return (
     <PublicLayout seoTitle={seoTitle}>
+      {/* Workaround for 100vw problem on smaller devices */}
+      <GlobalStyles styles={`html { overflow-x: hidden; }`} />
       <Hero
         image={headerImage}
         title={mastheadTitle}
