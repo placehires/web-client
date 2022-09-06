@@ -1,13 +1,16 @@
 import { AddCircle, SvgIconComponent } from "@mui/icons-material";
-import { IconButton, Tooltip, Typography } from "@mui/material";
+import { Button, Tooltip, Typography, useMediaQuery } from "@mui/material";
+import { Theme } from "@mui/material/styles";
 import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
+import { LAYOUT_PADDING } from "../constants/styles";
 
 type PageTitleProps = {
   title: string;
   subtitle?: string;
   action?: {
-    icon: "add" | SvgIconComponent;
+    text: string;
+    icon?: SvgIconComponent;
     onClick?: () => void;
     link?: string;
     disabled?: boolean;
@@ -19,27 +22,32 @@ type PageTitleProps = {
 const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTop }) => {
   const { classes } = useStyles({ marginTop });
 
+  const smallScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
+
+  const getIcon = () =>
+    smallScreen || !action.icon ? null : (
+      <action.icon />
+    );
+
   return (
     <div className={classes.wrapper}>
       <div className={classes.titleRow}>
-        <Typography variant="h3" display="inline" color="primary" mb={1}>
+        <Typography variant="h3" display="inline" color="primary" mb={0}>
           {title}
         </Typography>
         {action && (
           <Tooltip title={action.disabled ? action.disabledTooltipText : ""}>
             <span className={classes.action}>
-              <IconButton
-                onClick={action.onClick}
+              <Button
+                size={smallScreen ? "medium" : "large"}
+                variant="contained"
+                startIcon={getIcon()}
                 disabled={action.disabled}
-                size="large"
                 href={action.link}
+                onClick={action.onClick}
               >
-                {typeof action.icon === "string" ? (
-                  <AddCircle color="primary" />
-                ) : (
-                  <action.icon color="primary" />
-                )}
-              </IconButton>
+                {action.text}
+              </Button>
             </span>
           </Tooltip>
         )}
@@ -59,20 +67,15 @@ const useStyles = makeStyles<Pick<PageTitleProps, "marginTop">>()((theme) => ({
     position: "relative"
   },
   titleRow: {
-    display: "inline-flex",
+    position: "relative",
+    display: "flex",
     alignItems: "center",
-    position: "relative"
+    justifyContent: "space-between",
+    marginBottom: theme.spacing(1)
   },
   action: {
     position: "absolute",
-    right: -48,
-    top: -8,
-    [theme.breakpoints.up("sm")]: {
-      top: -4
-    },
-    [theme.breakpoints.up("lg")]: {
-      top: -2
-    }
+    right: 0
   }
 }));
 

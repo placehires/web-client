@@ -19,6 +19,7 @@ const ErrorBoundaryWithNavigation: React.FC<ErrorBoundaryProps> = ({ fallback, .
 type FallbackWrapperProps = Parameters<FallbackRender>[0] & Pick<ErrorBoundaryProps, "fallback">;
 
 const FallbackWrapper: React.FC<FallbackWrapperProps> = ({ fallback, ...renderProps }) => {
+  // Reset error every time history changes (event unsubscribed on dismount)
   useEffect(() => {
     return globalHistory.listen(() => renderProps.resetError());
   }, []); // eslint-disable-line

@@ -5,7 +5,7 @@ import { Link as GLink } from "gatsby";
 import React from "react";
 import { employmentTypeToReadable, getCompanyAvatarURL } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSIONS } from "../../constants/styles";
-import { Job, JobStatus, Recruiter } from "../../generated/graphqlTypes";
+import { Job, JobStatus } from "../../generated/graphqlTypes";
 
 const jobStatusToRecruiterText: Record<JobStatus, string> = {
   [JobStatus.OPEN]: "Under review",
@@ -14,8 +14,8 @@ const jobStatusToRecruiterText: Record<JobStatus, string> = {
   [JobStatus.MATCHED]: "Open",
   [JobStatus.PAUSED]: "Open",
   [JobStatus.FILTERED]: "Matched",
-  [JobStatus.HIRED]: "Hired",
-}
+  [JobStatus.HIRED]: "Hired"
+};
 
 type RecruiterJobPreviewProps = {
   job: Job;
@@ -42,8 +42,7 @@ const RecruiterJobPreview: React.FC<RecruiterJobPreviewProps> = ({
           <Typography color="textSecondary">{employmentTypeToReadable(employmentType)}</Typography>
           {status && (
             <Typography color="textSecondary" className={classes.status} variant="subtitle2">
-              Status:{" "}
-              {jobStatusToRecruiterText[status] || "Open"}
+              Status: {jobStatusToRecruiterText[status] || "Open"}
             </Typography>
           )}
         </div>

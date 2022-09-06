@@ -10,7 +10,7 @@ module.exports = {
     assert: {
       preset: "lighthouse:no-pwa",
       assertions: {
-        "categories:performance": ["error", { minScore: 0.9, aggregationMethod: "optimistic" }],
+        "categories:performance": ["error", { minScore: 0.85, aggregationMethod: "optimistic" }],
 
         "csp-xss": "off", // No policy yet
         "is-crawlable": "off", // Off to use with unique deploy urls

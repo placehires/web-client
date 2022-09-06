@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useEmailPasswordAutofillRef } from "../../hooks/authHooks";
 import { useLoadingWrapper } from "../../hooks/loadingHooks";
 import { login } from "../../services/authService";
+import { isValidEmail, isValidPassword } from "../../utils/validate";
 import EmailPasswordForm from "./EmailPasswordForm";
 
 type LoginFormProps = {
@@ -23,25 +24,39 @@ const LoginForm: React.FC<LoginFormProps> = ({ business }) => {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    return loadWrap(async () => {
-      try {
-        await login(email, password);
-      } catch ({ code, message }) {
-        if (
-          code == "auth/invalid-email" ||
-          code == "auth/user-not-found" ||
-          code == "auth/user-disabled"
-        ) {
-          setErrorPassword(false);
-          setErrorEmail(true);
-          setErrorEmailText("Email does not exist");
-        } else if (code == "auth/wrong-password") {
-          setErrorEmail(false);
-          setErrorPassword(true);
-          setErrorPasswordText("Incorrect password");
-        }
-      }
-    });
+    if (!isValidEmail(email)) {
+      onEmailError();
+    } else if (!isValidPassword(password)) {
+      onPasswordError();
+    } else {
+      return loadWrap(() =>
+        login(email, password).catch(({ code, message }) => {
+          if (
+            code == "auth/invalid-email" ||
+            code == "auth/user-not-found" ||
+            code == "auth/user-disabled"
+          ) {
+            onEmailError();
+          } else if (code == "auth/wrong-password") {
+            onPasswordError();
+          } else {
+            alert(message);
+          }
+        })
+      );
+    }
+  };
+
+  const onEmailError = () => {
+    setErrorPassword(false);
+    setErrorEmail(true);
+    setErrorEmailText("Email does not exist");
+  };
+
+  const onPasswordError = () => {
+    setErrorEmail(false);
+    setErrorPassword(true);
+    setErrorPasswordText("Incorrect password");
   };
 
   return (
