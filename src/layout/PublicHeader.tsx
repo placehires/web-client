@@ -2,7 +2,6 @@ import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
   Box,
-  Button,
   Collapse,
   Container,
   GlobalStyles,
@@ -27,6 +26,8 @@ import SiteTitle from "./SiteTitle";
 const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
+
+const HEADER_COLOR = "#F6F6F6";
 
 type PublicHeaderProps = {
   color?: string;
@@ -57,13 +58,14 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
   );
 
   const mainHeaderSection = (
-    <Toolbar>
+    <Toolbar disableGutters>
       <Container
         sx={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          color: "text.primary"
+          color: "text.primary",
+          pl: LAYOUT_PADDING
         }}
       >
         <Box
@@ -94,12 +96,11 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               component={GLink}
               to={option.to}
               underline="none"
-              color="inherit"
               variant="h6"
               key={option.to}
               sx={{
                 px: 2,
-                color: "text.primary",
+                color: "text.tertiary",
                 fontSize: "1rem"
               }}
             >
@@ -145,9 +146,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
     <>
       <GlobalStyles styles={`body { overflow-y: ${open ? "hidden" : "initial"}; }`} />
       <AppBar
+        color="transparent"
         position={props.sticky ? "sticky" : "static"}
-        color="secondary"
-        className={classNames({
+        className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
         elevation={1}
@@ -161,7 +162,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
               <Link
                 component={GLink}
                 underline="none"
-                color="inherit"
+                color="text.tertiary"
                 to={option.to}
                 key={option.to}
               >
@@ -185,6 +186,9 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 };
 
 const useStyles = makeStyles()((theme) => ({
+  appBar: {
+    backgroundColor: HEADER_COLOR
+  },
   drawerWrapper: {
     position: "fixed",
     top: TOOLBAR_HEIGHT,
@@ -195,7 +199,7 @@ const useStyles = makeStyles()((theme) => ({
     color: "inherit",
     height: `calc(100vh - ${TOOLBAR_HEIGHT}px)`,
     position: "relative",
-    backgroundColor: theme.palette.secondary.main
+    backgroundColor: HEADER_COLOR
   },
   mobileSignUpSignIn: {
     display: "flex",
@@ -211,7 +215,7 @@ const useStyles = makeStyles()((theme) => ({
   listItem: {
     padding: theme.spacing(2, 0),
     margin: theme.spacing(0, LAYOUT_PADDING),
-    borderBottom: `2px solid ${theme.palette.primary.light}`,
+    borderBottom: `2px solid ${theme.palette.secondary.main}`,
     width: "initial"
   },
   listIcon: {

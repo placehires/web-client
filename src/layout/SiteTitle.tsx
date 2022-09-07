@@ -1,3 +1,4 @@
+import { Stack, Typography } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
 import { graphql, Link as GLink, useStaticQuery } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
@@ -6,15 +7,9 @@ import { PRIVATE_HOME } from "../constants/general";
 
 const logoQuery = graphql`
   query {
-    logoPurple: file(relativePath: { eq: "logoPurple.png" }) {
+    logo: file(relativePath: { eq: "logo.png" }) {
       childImageSharp {
-        gatsbyImageData(layout: FIXED, height: 25)
-      }
-    }
-
-    logoWhite: file(relativePath: { eq: "logoWhite.png" }) {
-      childImageSharp {
-        gatsbyImageData(layout: FIXED, height: 25)
+        gatsbyImageData(layout: FIXED, height: 41)
       }
     }
   }
@@ -27,30 +22,30 @@ type SiteTitleProps = {
 const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
   const { classes } = useStyles();
   const query = useStaticQuery(logoQuery);
-  const publicImage = getImage(query.logoPurple);
-  const privateImage = getImage(query.logoWhite);
+  const logo = getImage(query.logo);
 
   return (
-    <div className={classes.wrapper}>
-      <GLink
-        to={signedIn ? PRIVATE_HOME : "/"}
-        className={classes.title}
-        aria-label="PlaceHires Home Link"
-      >
-        <GatsbyImage image={signedIn ? privateImage : publicImage} loading="eager" alt="" />
-      </GLink>
-    </div>
+    <GLink
+      to={signedIn ? PRIVATE_HOME : "/"}
+      className={classes.title}
+      aria-label="PlaceHires Home Link"
+    >
+      <Stack direction="row" alignItems="center" spacing={1}>
+        <GatsbyImage image={logo} loading="eager" alt="" />
+        <Typography display="inline" variant="h5" color="primary">
+          <span className={classes.firstTitleSpan}>Place</span>Hires
+        </Typography>
+      </Stack>
+    </GLink>
   );
 };
 
-const useStyles = makeStyles()(() => ({
-  wrapper: {
-    display: "flex",
-    alignItems: "center",
-    marginTop: -3
-  },
+const useStyles = makeStyles()((theme) => ({
   title: {
     textDecoration: "none"
+  },
+  firstTitleSpan: {
+    color: theme.palette.text.tertiary
   }
 }));
 

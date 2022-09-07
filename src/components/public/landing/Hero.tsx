@@ -4,19 +4,14 @@ import { IGatsbyImageData } from "gatsby-plugin-image";
 import React from "react";
 import IntroSection from "../IntroSection";
 
-interface LandingSection1Props {
+interface HeroProps {
   image: IGatsbyImageData;
   title: string;
   description: string;
   signUpFormUrl: string;
 }
 
-const LandingSection1: React.FC<LandingSection1Props> = ({
-  image,
-  title,
-  description,
-  signUpFormUrl
-}) => {
+const Hero: React.FC<HeroProps> = ({ image, title, description, signUpFormUrl }) => {
   return (
     <IntroSection
       image={image}
@@ -64,4 +59,4 @@ const LandingSection1: React.FC<LandingSection1Props> = ({
   );
 };
 
-export default LandingSection1;
+export default Hero;

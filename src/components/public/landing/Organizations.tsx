@@ -8,13 +8,13 @@ interface LandingSection2Props {
   bridgeImage: IGatsbyImageData;
 }
 
-const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage }) => {
+const Organizations: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage }) => {
   return (
     <Card
       sx={{
         position: "relative",
         p: "1.5rem 1.5rem 2rem",
-        bgcolor: "secondary.main",
+        bgcolor: "darkBackground.default",
         zIndex: 1,
         mt: {
           xs: -6,
@@ -51,4 +51,4 @@ const LandingSection2: React.FC<LandingSection2Props> = ({ hubImage, bridgeImage
   );
 };
 
-export default LandingSection2;
+export default Organizations;

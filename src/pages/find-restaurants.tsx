@@ -44,7 +44,7 @@ const MORE = [
     name: "Burrito Bros",
     type: "RESTAURANT",
     caption: "We are burrito bros!",
-    image: require("../assets/present.jpg")
+    image: require("../assets/signin.jpg")
   },
   {
     name: "Dimsum Door",

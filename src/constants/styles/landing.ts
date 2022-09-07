@@ -37,7 +37,7 @@ export const hiwBoxPartialBackground = (side: "left" | "right") =>
         xs: 50
       },
       borderRadius: side === "left" ? "0 7px 7px 0" : "7px 0 0 7px",
-      bgcolor: "secondary.main",
+      bgcolor: "darkBackground.default",
       zIndex: -1
     }
   } as const);

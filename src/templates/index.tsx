@@ -1,15 +1,15 @@
-import { Container } from "@mui/material";
+import { Container, GlobalStyles } from "@mui/material";
 import { graphql } from "gatsby";
 import { getImage } from "gatsby-plugin-image";
 import React from "react";
-import LandingSection1 from "../components/public/landing/LandingSection1";
-import LandingSection2 from "../components/public/landing/LandingSection2";
-import LandingSection3 from "../components/public/landing/LandingSection3";
-import LandingSection4 from "../components/public/landing/LandingSection4";
-import LandingSection5 from "../components/public/landing/LandingSection5";
-import LandingSection6 from "../components/public/landing/LandingSection6";
-import LandingSection7 from "../components/public/landing/LandingSection7";
-import LandingSection8 from "../components/public/landing/LandingSection8";
+import Benefits from "../components/public/landing/Benefits";
+import ForCustomers from "../components/public/landing/ForCustomers";
+import Hero from "../components/public/landing/Hero";
+import HiwInterviews from "../components/public/landing/HiwInterviews";
+import HiwMatching from "../components/public/landing/HiwMatching";
+import HiwQuestionnaire from "../components/public/landing/HiwQuestionnaire";
+import Organizations from "../components/public/landing/Organizations";
+import PlaceHiresExperience from "../components/public/landing/PlaceHiresExperience";
 import { signUpFormUrl } from "../constants/general";
 import PublicLayout from "../layout/PublicLayout";
 
@@ -88,21 +88,23 @@ const HomePage: React.FC<any> = ({ data }) => {
   ];
   return (
     <PublicLayout seoTitle={seoTitle}>
-      <LandingSection1
+      {/* Workaround for 100vw problem on smaller devices */}
+      <GlobalStyles styles={`html { overflow-x: hidden; }`} />
+      <Hero
         image={headerImage}
         title={mastheadTitle}
         description={mastheadContent}
         signUpFormUrl={signUpFormUrl}
       />
       <Container>
-        <LandingSection2 bridgeImage={bridgeImage} hubImage={hubImage} />
-        <LandingSection3 experienceContent={experienceContent} />
-        <LandingSection4 benefits={benefits} />
+        <Organizations bridgeImage={bridgeImage} hubImage={hubImage} />
+        <PlaceHiresExperience experienceContent={experienceContent} />
+        <Benefits benefits={benefits} />
       </Container>
-      <LandingSection5 title={step1Title} description={step1Content} />
-      <LandingSection6 title={step2Title} description={step2Content} />
-      <LandingSection7 title={step3Title} description={step3Content} />
-      <LandingSection8 data={linkList} />
+      <HiwQuestionnaire title={step1Title} description={step1Content} />
+      <HiwMatching title={step2Title} description={step2Content} />
+      <HiwInterviews title={step3Title} description={step3Content} />
+      <ForCustomers data={linkList} />
     </PublicLayout>
   );
 };
@@ -145,7 +147,7 @@ export const homePageQuery = graphql`
       ...fluidImage
     }
 
-    applicants: file(relativePath: { eq: "applicantsIntro.png" }) {
+    applicants: file(relativePath: { eq: "applicantsIntro.jpg" }) {
       ...fluidImage
     }
 
