@@ -2,6 +2,7 @@ import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
   Box,
+  Button,
   Collapse,
   Container,
   GlobalStyles,
@@ -19,15 +20,13 @@ import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
-import { LAYOUT_PADDING } from "../constants/styles";
+import { HEADER_COLOR, LAYOUT_PADDING } from "../constants/styles";
 import { TOOLBAR_HEIGHT } from "../gatsby-theme-material-ui-top-layout/theme";
 import SiteTitle from "./SiteTitle";
 
 const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
-
-const HEADER_COLOR = "#F6F6F6";
 
 type PublicHeaderProps = {
   color?: string;

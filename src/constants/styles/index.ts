@@ -5,6 +5,8 @@ export const EMAIL_BAR_HEIGHT = 45.4;
 
 export const LAYOUT_PADDING = 3; // Do not change
 
+export const HEADER_COLOR = "#F6F6F6";
+
 // Background for the App (/app)
 export const APP_BACKGROUND = "#f3f2ef";
 

@@ -1,9 +1,8 @@
-import { AddCircle, SvgIconComponent } from "@mui/icons-material";
+import { SvgIconComponent } from "@mui/icons-material";
 import { Button, Tooltip, Typography, useMediaQuery } from "@mui/material";
 import { Theme } from "@mui/material/styles";
 import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
-import { LAYOUT_PADDING } from "../constants/styles";
 
 type PageTitleProps = {
   title: string;
@@ -24,10 +23,7 @@ const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle, action, marginTo
 
   const smallScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"));
 
-  const getIcon = () =>
-    smallScreen || !action.icon ? null : (
-      <action.icon />
-    );
+  const getIcon = () => (smallScreen || !action.icon ? null : <action.icon />);
 
   return (
     <div className={classes.wrapper}>

@@ -46,6 +46,7 @@ import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
+import { HEADER_COLOR } from "../constants/styles";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -167,7 +168,7 @@ const PrivateHeader: React.FC = () => {
   };
 
   return (
-    <AppBar position="static" color="primary">
+    <AppBar position="static" className={classes.appBar}>
       <Toolbar>
         <Container
           maxWidth="lg"
@@ -199,7 +200,7 @@ const PrivateHeader: React.FC = () => {
                     color="secondary"
                     className={classes.badge}
                   >
-                    <Notifications sx={{ color: "white" }} />
+                    <Notifications sx={{ color: "text.tertiary" }} />
                   </Badge>
                 </IconButton>
               </Box>
@@ -307,7 +308,6 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         to={href}
         sx={{
           color: "inherit",
-          fontWeight: 600,
           px: {
             xs: 1,
             md: 2
@@ -315,7 +315,7 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         }}
         underline="none"
       >
-        <Typography sx={{ display: { xs: "none", md: "block" } }}>{children}</Typography>
+        <Typography sx={{ display: { xs: "none", md: "block" } }} variant="h6" color="text.tertiary">{children}</Typography>
         <IconButton
           sx={{
             color: "inherit",
@@ -332,6 +332,9 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
 };
 
 const useStyles = makeStyles()(() => ({
+  appBar: {
+    backgroundColor: HEADER_COLOR
+  },
   badge: {
     wordBreak: "keep-all"
   },
