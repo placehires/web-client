@@ -16,6 +16,7 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
           header,
           contentText,
           videoTitle,
+          videoThumbnail,
           video,
           actionSubtitle,
           actionTitle
@@ -33,7 +34,7 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
         <InfoWithVideo
           header={header}
           content={contentText}
-          video={{ src: video, title: videoTitle }}
+          video={{ src: video, title: videoTitle, thumbnail: videoThumbnail }}
         />
         <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} />
       </Container>
@@ -51,6 +52,7 @@ export const restaurantsPageQuery = graphql`
           header
           contentText
           videoTitle
+          videoThumbnail
           video
           actionSubtitle
           actionTitle

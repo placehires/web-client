@@ -1,6 +1,5 @@
 import { Box } from "@mui/system";
 import React, { useRef } from "react";
-import videoThumbnail from "../../assets/videoThumbnail.png";
 import { CARD_BORDER_RADIUS } from "../../gatsby-theme-material-ui-top-layout/theme";
 import { useVideoAnalytics } from "../../hooks/analyticsHooks";
 import HalfHalfInfoSection from "./HalfHalfInfoSection";
@@ -8,16 +7,17 @@ import HalfHalfInfoSection from "./HalfHalfInfoSection";
 type InfoWithVideoProps = {
   header: string;
   content: string;
-  video: { src: string; title: string };
+  video: { src: string; title: string, thumbnail: string };
 };
 
 const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
   header,
   content,
-  video: { src, title }
+  video: { src, title, thumbnail }
 }) => {
   const videoEventProps = useVideoAnalytics(title);
   const videoRef = useRef<HTMLVideoElement>(null);
+  // This is for custom play button commented below. It does not work as expected
   // const isPlaying = videoRef.current ? !videoRef.current.paused : false;
 
   // const handleVideoButtonClick = () => {
@@ -55,7 +55,7 @@ const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
           controls
           width="100%"
           preload="metadata"
-          poster={videoThumbnail}
+          poster={thumbnail}
           {...videoEventProps}
         >
           <source src={src} type="video/mp4" />

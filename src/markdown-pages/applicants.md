@@ -10,6 +10,7 @@ contentText: Job searching can be a very time-consuming process. Gone are the
   \n\n Want to know how it works? Watch a sneak peek of the PlaceHires
   Experience below!
 videoTitle: Recruiting candidates
+videoThumbnail: /uploads/cover_image_1602276038.webp.760x400_q85_crop_upscale.jpg
 video: /uploads/applicantDemo.mp4
 actionSubtitle: LESS TIME ON APPLICATIONS
 actionTitle: More time for you

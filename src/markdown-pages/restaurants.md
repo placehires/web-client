@@ -12,6 +12,7 @@ contentText: Never worry about finding the perfect candidate that fits anymore.
   starts with your support.\n\n Want to know how it works? Watch a sneak peek of
   the PlaceHires Experience below!
 videoTitle: Recruiting Talent that fits
+videoThumbnail: /uploads/cover_image_1602276038.webp.760x400_q85_crop_upscale.jpg
 video: /uploads/restaurantsDemo.mp4
 actionSubtitle: TAKE THE FIRST STEP WITH PLACEHIRES
 actionTitle: To keep doing what you love
