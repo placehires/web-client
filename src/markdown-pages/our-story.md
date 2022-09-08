@@ -3,28 +3,17 @@ templateKey: our-story
 infoSections:
   - header: How PlaceHires was born
     content: >-
-      As university students and future (and current) job seekers ourselves, we
-      have experienced first-hand how the process can be time-consuming,
-      monotonous and overall not efficient for our already-busy lives. On
-      average, we would spend 40 minutes per application, amounting close to 20
-      hours by the time we are done - time that could be spent to further our
-      knowledge, and skill sets, or just simply to unwind (we all deserve
-      breaks!). 
+      You've heard these horror stories: the mean manager or the overworked
+      server. Or perhaps the whole place is understaffed, making it even more
+      stressful to manage. But this doesn't have to be you. Now, there's a new
+      way out with no risk; we'll find you that perfect job.
 
 
-      The most frustrating part, though, is not hearing back from employers. It is anyone’s and everyone’s goal to land interviews for jobs they have applied to, so not getting any responses, whether good news or bad, is very discouraging, and makes us question our abilities and values as candidates. 
-       
-      This is how PlaceHires was born - we want to redefine the job application process to make it the most efficient and convenient while maintaining candidates’ enthusiasm and passion throughout the journey. 
-  - header: Why the restaurant industry?
-    content: >-
-      PlaceHires' vision is to target small to medium-sized restaurants across
-      the GTA. Having done our research, we found that the high turnover rate is
-      most prominent among these restaurants. Without dedicated HR teams,
-      filtering for the ideal candidates becomes problematic. As the process
-      continues, the long-term costs of hiring become very high. In the near
-      future, we will integrate our services into other industries to help more
-      fellow job seekers, make the most of their time. 
+      As students, we wanted to find a fair and rewarding job. But, unfortunately, we weren't the only ones, which is why we built this company: To make finding your next job easier.
 
 
-      Our goal is to create more meaningful and lasting connections with the employees you hire through PlaceHires. We strongly believe that the root of a great culture starts with an efficient recruitment process. Let us help you with that step.
+      We all want to find a job where we can flourish. And be honest, going to an interview is one of the most stressful things. If not for yourself, then for all of us who have had interviews in our life. Emphasizing how our app will make the process less intimidating for you and help you perform better in your future interviews
+
+
+      We've been there. And it sucked. There's nothing we wouldn't do to avoid that situation again. That's why we have created the platform: to save you time, money and effort.
 ---
