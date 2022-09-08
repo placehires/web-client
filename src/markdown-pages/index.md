@@ -1,27 +1,24 @@
 ---
 templateKey: index
 mastheadTitle: Placing you to be hired
-mastheadContent: >-
-  Smart recruiting service to enhance the work culture that is embedded in
-  the&nbsp;PlaceHires&nbsp;Experience. 
-
-  Coming&nbsp;soon.
-experienceContent: "PlaceHires is a selection platform that innovates the
-  recruitment process within the culinary industry. We connect applicants and
-  employers with similar goals and expectations to complement your team and
-  enhance performance. Find the right talents who share your passion and drive,
-  and grow your restaurant to defining new heights. "
+mastheadContent: Our mission is to connect suitable candidates with the proper
+  role so they can impact their careers.
+experienceContent: We have a solution for you if you're looking for a job in the
+  food/hospitality industry. With our innovative technology, you get to just be
+  yourself, and we'll find that perfect match with no cover letter or resume
+  required!
 benefit1Icon: /uploads/watch.png
-benefit1Title: Time Saving
+benefit1Title: Time-Saving
 benefit1Content: >
-  Set up a profile and fill out our crafted questionnaire to create your
-  application package. This allows multiple applications to multiple jobs,
-  without the multiple duplications of effort. 
+  Finding opportunities that perfectly match your skill set and preferences has
+  never been easier. Just fill out our questionnaire once and instantly be
+  matched with jobs according to your preferences. Take your pick!
 benefit2Icon: /uploads/workplace.png
-benefit2Title: Your Ideal Workplace
-benefit2Content: Find the workplace that supports you through every stage of
-  your career! Our algorithm let us match you with employers whose goals and
-  needs align with yours.
+benefit2Title: Placing you to be HIRED
+benefit2Content: At PlaceHires, we believe everyone should enjoy their job.
+  Therefore, our goal is to connect restaurant owners with suitable candidates.
+  We use a unique algorithm that considers your personality and strengths, which
+  match the restaurant's needs.
 benefit3Icon: /uploads/team.png
 benefit3Title: Be More Than A Resume
 benefit3Content: The PlaceHires Experience lets you showcase more than what is
