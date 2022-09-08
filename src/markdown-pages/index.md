@@ -2,7 +2,7 @@
 templateKey: index
 mastheadTitle: Placing you to be hired
 mastheadContent: Our mission is to connect suitable candidates with the proper
-  role so they can impact their careers.
+  role so they can impact their careers. Coming on September 25!
 experienceContent: We have a solution for you if you're looking for a job in the
   food/hospitality industry. With our innovative technology, you get to just be
   yourself, and we'll find that perfect match with no cover letter or resume
@@ -14,31 +14,26 @@ benefit1Content: >
   never been easier. Just fill out our questionnaire once and instantly be
   matched with jobs according to your preferences. Take your pick!
 benefit2Icon: /uploads/workplace.png
-benefit2Title: Placing you to be HIRED
-benefit2Content: At PlaceHires, we believe everyone should enjoy their job.
-  Therefore, our goal is to connect restaurant owners with suitable candidates.
-  We use a unique algorithm that considers your personality and strengths, which
-  match the restaurant's needs.
+benefit2Title: You are more than a resume
+benefit2Content: We know that hiring managers don't want a boring resume from
+  you. Instead, they want to see what makes you different from the other
+  candidates and learn more about your personality and character. And these
+  questions (and your answers!) will show them that.
 benefit3Icon: /uploads/team.png
-benefit3Title: Be More Than A Resume
-benefit3Content: The PlaceHires Experience lets you showcase more than what is
-  on your resume. Through your profile, recruiters are able to have a more
-  well-rounded first impression of you, which increases your chances of getting
-  that dream job.
+benefit3Title: Connecting talent with opportunity
+benefit3Content: We know that not every job is right for you and vice versa. So
+  we've created a technology that ensures the jobs you apply for empower you to
+  thrive in an environment where you are the missing piece.
 step1Title: Questionnaire
-step1Content: "Tell us a little bit about yourself! Fill out our
-  intricately-crafted 15-20 minute questionnaire that is key to determining your
-  future workplace! Be sure to be as honest as possible with your responses! "
+step1Content: Answering a few questions is all it takes to start your work search.
 step2Title: Matching
-step2Content: Our highly effective matching algorithm seeks for similarities in
-  preferences and needs between recruiters and applicants to ensure the best
-  pairings possible.
+step2Content: Our matching algorithm then pairs you with employers looking for a
+  candidate with your characteristics.
 step3Title: Job Interviews
-step3Content: >
-  Review our matches and determine the jobs that you want to proceed with!
-  Connect with the recruiters on our page and you are one step closer to your
-  dream job! Psst! For tips on how to ace your interview, be sure to check out
-  PlaceHires on Youtube!
+step3Content: We know you have been looking for the perfect job, but your
+  options are overflowing. The good news is that we have selected a few roles
+  that may be your ideal match. The algorithm will suggest jobs for which you
+  qualify, then show your interest and wait for your next interview.
 forRestaurantsTitle: Recruiting talent that fits
 seoTitle: Modern Day Recruitment Done Right
 forApplicantsTitle: Applications done the right way
