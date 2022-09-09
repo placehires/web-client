@@ -8,8 +8,8 @@ contentText: You're looking for a job. We're here to help. PlaceHires is a web
   options based on your information. You then can choose which ones fit best for
   you, apply directly through the website and let us take care of the rest.
 videoTitle: Recruiting candidates
-videoThumbnail: /uploads/cover_image_1602276038.webp.760x400_q85_crop_upscale.jpg
-video: /uploads/applicantDemo.mp4
+videoThumbnail: /uploads/whatsapp-image-2022-09-08-at-10.14.26-pm.jpeg
+video: /uploads/place-hires-6-secs.mp4
 actionSubtitle: LESS TIME ON APPLICATIONS
 actionTitle: More time for you
 ---
