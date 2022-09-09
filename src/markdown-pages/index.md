@@ -27,13 +27,9 @@ benefit3Content: We know that not every job is right for you and vice versa. So
 step1Title: Questionnaire
 step1Content: Answering a few questions is all it takes to start your work search.
 step2Title: Matching
-step2Content: Our matching algorithm then pairs you with employers looking for a
-  candidate with your characteristics.
+step2Content: The algorithm will suggest jobs for which you qualify.
 step3Title: Job Interviews
-step3Content: We know you have been looking for the perfect job, but your
-  options are overflowing. The good news is that we have selected a few roles
-  that may be your ideal match. The algorithm will suggest jobs for which you
-  qualify, then show your interest and wait for your next interview.
+step3Content: You're set! Choose 2 or 3 posts that interests you more and apply!
 forRestaurantsTitle: Recruiting talent that fits
 seoTitle: Modern Day Recruitment Done Right
 forApplicantsTitle: Applications done the right way
