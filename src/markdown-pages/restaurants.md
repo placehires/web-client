@@ -10,7 +10,7 @@ contentText: Your restaurant deserves the best to thrive, and we offer a
   business. It will soon diversify into more roles in the future. But, of
   course, all of this starts with your support!
 videoTitle: Recruiting Talent that fits
-videoThumbnail: /uploads/cover_image_1602276038.webp.760x400_q85_crop_upscale.jpg
-video: /uploads/restaurantsDemo.mp4
+videoThumbnail: /uploads/whatsapp-image-2022-09-08-at-10.14.26-pm.jpeg
+video: /uploads/place-hires-6-secs.mp4
 actionSubtitle: TAKE THE FIRST STEP WITH PLACEHIRES
 ---
