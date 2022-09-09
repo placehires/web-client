@@ -29,7 +29,7 @@ step1Content: Answering a few questions is all it takes to start your work searc
 step2Title: Matching
 step2Content: The algorithm will suggest jobs for which you qualify.
 step3Title: Job Interviews
-step3Content: You're set! Choose 2 or 3 posts that interests you more and apply!
+step3Content: You're set! Choose posts that interest you and apply!
 forRestaurantsTitle: Recruiting talent that fits
 seoTitle: Modern Day Recruitment Done Right
 forApplicantsTitle: Applications done the right way
