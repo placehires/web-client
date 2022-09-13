@@ -7,7 +7,7 @@ import HalfHalfInfoSection from "./HalfHalfInfoSection";
 type InfoWithVideoProps = {
   header: string;
   content: string;
-  video: { src: string; title: string, thumbnail: string };
+  video: { src: string; title: string; thumbnail: string };
 };
 
 const InfoWithVideo: React.FC<InfoWithVideoProps> = ({
