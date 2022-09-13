@@ -2,8 +2,8 @@
 templateKey: index
 mastheadTitle: Placing you to be hired
 mastheadContent: >-
-  Our mission is to connect suitable candidates with the proper role so they can
-  impact their careers.
+  Our mission is to connect suitable candidates with the&nbsp;proper role so
+  they can impact their careers.
 
   Coming on September 25!
 experienceContent: We have a solution for you if you're looking for a job in the
