@@ -34,6 +34,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
+import { HEADER_COLOR } from "../constants/styles";
 import {
   useLastFeedbackQuery,
   useNotificationsQuery,
@@ -46,7 +47,6 @@ import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
-import { HEADER_COLOR } from "../constants/styles";
 
 const computeBadgeCount = (data: NotificationsQuery) => {
   let count = 0;
@@ -315,7 +315,13 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         }}
         underline="none"
       >
-        <Typography sx={{ display: { xs: "none", md: "block" } }} variant="h6" color="text.tertiary">{children}</Typography>
+        <Typography
+          sx={{ display: { xs: "none", md: "block" } }}
+          variant="h6"
+          color="text.tertiary"
+        >
+          {children}
+        </Typography>
         <IconButton
           sx={{
             color: "inherit",
