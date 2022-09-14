@@ -52,13 +52,11 @@ collections:
         label: "Our Story"
         name: "our-story"
         fields:
-          - label: "Info Sections"
-            name: "infoSections"
-            widget: "list"
-            summary: "{{fields.header}}"
-            fields:
-              - { label: "Header", name: "header", widget: "string" }
-              - { label: "Content", name: "content", widget: "text" }
+          - { label: "Video Title", name: "videoTitle", widget: "string" }
+          - { label: "Video Thumbnail", name: "videoThumbnail", widget: "image" }
+          - { label: "Video", name: "video", widget: "file", hint:
+                "Must have mp4 format"
+                #pattern: [/.mp4$/, "Must have mp4 format"] TODO: readd when it's fixed }
       - file: "src/markdown-pages/restaurants.md"
         label: "For Restaurants"
         name: "restaurants"

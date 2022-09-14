@@ -186,5 +186,4 @@ export const getProfileImageURL = (uid: string) => `users/${uid}/profile-image.j
 
 export const getCompanyAvatarURL = (url?: string | null) => url || companyPlaceholder;
 
-export const signUpFormUrl =
-  "https://docs.google.com/forms/d/e/1FAIpQLSct95NBo7RaPJphQQqRlFr__WkzCfQVJB8umkP-Yg9QJSJDug/viewform?usp=sf_link";
+export const signUpFormUrl = "https://forms.gle/aNMb2yrhC9TGDsVR6";
