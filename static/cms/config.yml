@@ -28,6 +28,7 @@ collections:
         name: "index"
         fields:
           - { label: "Template Key", name: "templateKey", widget: "hidden", default: "index" }
+          - { label: "Seo Title", name: "seoTitle", widget: "string" }
           - { label: "Masthead Title", name: "mastheadTitle", widget: "string" }
           - { label: "Masthead Content", name: "mastheadContent", widget: "text" }
           - { label: "Experience Content", name: "experienceContent", widget: "text" }
