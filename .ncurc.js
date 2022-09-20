@@ -13,6 +13,7 @@ module.exports = {
     "imagemin-svgo",
     "pngquant-bin",
     "popmotion",
-    "filesize"
+    "filesize",
+    "@mui/lab" // need to migrate date pickers
   ]
 };
