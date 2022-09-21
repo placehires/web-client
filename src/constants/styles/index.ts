@@ -12,9 +12,7 @@ export const APP_BACKGROUND = "#f3f2ef";
 
 export const BOX_BACKGROUND_COLOR = "#fff";
 
-export const GOLDEN_BACKGROUND = "#fdb03f";
-
-export const PUBLIC_GREY_COLOR = "#F0F0EF";
+export const HEADER_ELEVATION = 1;
 
 export const OVERLAY_BACKGROUND = "rgba(0,0,0,0.37)";
 

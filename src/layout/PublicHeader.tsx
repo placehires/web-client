@@ -20,7 +20,7 @@ import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
-import { HEADER_COLOR, LAYOUT_PADDING } from "../constants/styles";
+import { HEADER_COLOR, LAYOUT_PADDING, HEADER_ELEVATION } from "../constants/styles";
 import { TOOLBAR_HEIGHT } from "../gatsby-theme-material-ui-top-layout/theme";
 import SiteTitle from "./SiteTitle";
 
@@ -150,7 +150,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
-        elevation={1}
+        elevation={HEADER_ELEVATION}
       >
         {mainHeaderSection}
       </AppBar>

@@ -34,7 +34,7 @@ import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
-import { HEADER_COLOR } from "../constants/styles";
+import { HEADER_COLOR, HEADER_ELEVATION } from "../constants/styles";
 import {
   useLastFeedbackQuery,
   useNotificationsQuery,
@@ -168,7 +168,7 @@ const PrivateHeader: React.FC = () => {
   };
 
   return (
-    <AppBar position="static" className={classes.appBar}>
+    <AppBar position="static" className={classes.appBar} elevation={HEADER_ELEVATION}>
       <Toolbar>
         <Container
           maxWidth="lg"

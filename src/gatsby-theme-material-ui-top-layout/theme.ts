@@ -26,7 +26,7 @@ let theme = createTheme({
       contrastText: "#fff"
     },
     secondary: {
-      main: "#FFB703"
+      main: "#ffc535"
     },
     error: {
       main: "#d32f2f"
