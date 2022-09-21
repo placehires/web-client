@@ -2,7 +2,7 @@
 templateKey: privacy-policy
 path: /privacy-policy
 ---
-This privacy policy (&quot;Policy&quot;) describes how the personally identifiable information (&quot;Personal Information&quot;) you may provide on the placehires.com website or to Matchii Inc (&quot;Website&quot; or &quot;Service&quot; or &quot;Company&quot;) and any of its related products and services (collectively, &quot;Services&quot;) is collected, protected, and used. It also describes the choices available to you regarding our use of your Personal Information and how you can access and update this information. This Policy is a legally binding agreement between you (&quot;User&quot;, &quot;you&quot; or &quot;your&quot;) and this Website operator (&quot;Operator&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot;). By accessing and using the Website and Services, you acknowledge that you have read, understood, and agree to be bound by the terms of this Agreement. This Policy does not apply to the practices of companies that we do not own or control, or to individuals that we do not employ or manage.
+This privacy policy (&quot;Policy&quot;) describes how the personally identifiable information (&quot;Personal Information&quot;) you may provide on the placehires.com website or to PlaceHires Inc (&quot;Website&quot; or &quot;Service&quot; or &quot;Company&quot;) and any of its related products and services (collectively, &quot;Services&quot;) is collected, protected, and used. It also describes the choices available to you regarding our use of your Personal Information and how you can access and update this information. This Policy is a legally binding agreement between you (&quot;User&quot;, &quot;you&quot; or &quot;your&quot;) and this Website operator (&quot;Operator&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot;). By accessing and using the Website and Services, you acknowledge that you have read, understood, and agree to be bound by the terms of this Agreement. This Policy does not apply to the practices of companies that we do not own or control, or to individuals that we do not employ or manage.
 
 #### Automatic collection of information
 
@@ -39,7 +39,7 @@ Processing your Personal Information depends on how you interact with the Websit
 
 Note that under some legislations we may be allowed to process information until you object to such processing (by opting out), without having to rely on consent or any other of the following legal bases below. In any case, we will be happy to clarify the specific legal basis that applies to the processing, and in particular whether the provision of Personal Information is a statutory or contractual requirement, or a requirement necessary to enter into a contract.
 
-Use of Information from Facebook: Any data and information collected from Facebook via login are only granted when you authorize our Facebook application via login. Matchii will not use any other personal information from your Facebook account.
+Use of Information from Facebook: Any data and information collected from Facebook via login are only granted when you authorize our Facebook application via login. PlaceHires will not use any other personal information from your Facebook account.
 
 #### Disclosure of information
 

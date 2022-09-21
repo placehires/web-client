@@ -27,7 +27,7 @@ module.exports = {
           fonts: {
             google: [
               {
-                family: "Raleway",
+                family: "Comfortaa",
                 variants: ["400", "600", "700", "800"],
                 strategy: "cdn"
               },

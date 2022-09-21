@@ -1,32 +1,22 @@
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
-import { graphql, Link, useStaticQuery } from "gatsby";
-import { GatsbyImage } from "gatsby-plugin-image";
+import { Link } from "gatsby";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
-
-const LOGO_QUERY = graphql`
-  {
-    logo: file(relativePath: { eq: "logoWhite.png" }) {
-      childImageSharp {
-        gatsbyImageData(height: 30, layout: FIXED)
-      }
-    }
-  }
-`;
+import SiteTitle from "./SiteTitle";
 
 const Footer: React.FC = () => {
   const { classes } = useStyles();
-  const imagesQuery = useStaticQuery(LOGO_QUERY);
-  const logoFixed = imagesQuery.logo.childImageSharp.gatsbyImageData;
 
   return (
     <footer className={classes.wrapper}>
       <Container>
         <Grid container spacing={4}>
           <Grid item md={6} xs={12} sx={{ textAlign: { xs: "center", md: "unset" } }}>
-            <GatsbyImage className={classes.logo} image={logoFixed} loading="eager" alt="" />
+            <div className={classes.siteLogo}>
+              <SiteTitle />
+            </div>
             <Typography paragraph>
               © {new Date().getFullYear()} PlaceHires. All Rights Reserved <br />{" "}
               support@placehires.com
@@ -52,7 +42,7 @@ const Footer: React.FC = () => {
             </MLink>
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" mb={1.5}>
+            <Typography variant="h4" component="h3" color="primary" mb={1.5}>
               Quick Links
             </Typography>
             {PUBLIC_LINKS.map(({ name, to }) => (
@@ -63,7 +53,7 @@ const Footer: React.FC = () => {
                 to={to}
                 sx={{
                   textDecoration: "none",
-                  color: "primary.contrastText",
+                  color: "text.tertiary",
                   display: "block",
                   py: 0.5
                 }}
@@ -73,7 +63,7 @@ const Footer: React.FC = () => {
             ))}
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" mb={4} textAlign="center">
+            <Typography variant="h4" component="h3" color="primary" textAlign="center" mb={4}>
               Social
             </Typography>
             <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
@@ -130,9 +120,18 @@ const SocialMediaLogo = ({ href, titleAccess, Icon }: any) => {
 
 const useStyles = makeStyles()((theme) => ({
   wrapper: {
-    color: "#fff",
-    backgroundColor: theme.palette.primary.main,
+    color: theme.palette.text.tertiary,
+    backgroundColor: theme.palette.darkBackground.default,
     padding: theme.spacing(6)
+  },
+  siteLogo: {
+    display: "flex",
+    marginTop: -5,
+    marginBottom: theme.spacing(1.5),
+    [theme.breakpoints.down("md")]: {
+      justifyContent: "center",
+      marginTop: 0
+    }
   },
   logo: {
     display: "inline-flex",

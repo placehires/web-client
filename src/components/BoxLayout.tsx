@@ -4,6 +4,8 @@ import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
+export const BOX_LAYOUT_BORDER_RADIUS = 10;
+
 type StyleProps = {
   /** True to remove padding */
   withoutPadding?: boolean;
@@ -59,7 +61,6 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   );
 };
 
-const borderRadius = 10;
 const padding = 3;
 const paddingXs = 2;
 
@@ -68,7 +69,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
     marginBottom: theme.spacing(props.withoutMargin ? 0 : 2),
     minHeight: props.minHeight ? theme.spacing(props.minHeight) : 0,
     backgroundColor: BOX_BACKGROUND_COLOR,
-    borderRadius: borderRadius,
+    borderRadius: BOX_LAYOUT_BORDER_RADIUS,
     padding: props.withoutPadding ? 0 : theme.spacing(padding),
     [theme.breakpoints.down("sm")]: {
       padding: props.withoutPadding ? 0 : theme.spacing(paddingXs)
@@ -85,7 +86,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
     width: "100%",
     textTransform: "none",
     padding: 8,
-    borderRadius: `0 0 ${borderRadius}px ${borderRadius}px`,
+    borderRadius: `0 0 ${BOX_LAYOUT_BORDER_RADIUS}px ${BOX_LAYOUT_BORDER_RADIUS}px`,
     "& .MuiButton-endIcon": {
       marginLeft: 4,
       marginRight: -2

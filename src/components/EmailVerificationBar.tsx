@@ -47,7 +47,7 @@ const EmailVerificationBar: React.FC<AuthInjectedProps> = ({ user }) => {
 const useStyles = makeStyles()((theme) => ({
   emailBar: {
     display: "flex",
-    backgroundColor: "#000",
+    backgroundColor: theme.palette.text.tertiary,
     flexFlow: "row nowrap",
     justifyContent: "center",
     alignItems: "center",

@@ -12,7 +12,7 @@ const flexFullHeight = {
 };
 
 const headerFontFamily = {
-  fontFamily: "Raleway"
+  fontFamily: "Comfortaa"
 };
 
 const h5FontWeight = 600;
@@ -22,10 +22,11 @@ const defaultTheme = createTheme();
 let theme = createTheme({
   palette: {
     primary: {
-      main: "#4A148C"
+      main: "#FB8500",
+      contrastText: "#fff"
     },
     secondary: {
-      main: "#ECE2FF"
+      main: "#ffc535"
     },
     error: {
       main: "#d32f2f"
@@ -35,6 +36,12 @@ let theme = createTheme({
     },
     background: {
       default: "#fff"
+    },
+    darkBackground: {
+      default: "#ECE8E4"
+    },
+    text: {
+      tertiary: "#053046"
     }
   },
   typography: {
@@ -198,35 +205,32 @@ theme.typography.h4 = {
   }
 };
 
-export const blogTheme = createTheme(
-  {
-    typography: {
-      h5: {
-        ...headerFontFamily,
-        fontSize: "1.375rem",
-        fontWeight: h5FontWeight
+export const blogTheme = createTheme(theme, {
+  typography: {
+    h5: {
+      ...headerFontFamily,
+      fontSize: "1.375rem",
+      fontWeight: h5FontWeight
+    },
+    h6: {
+      ...headerFontFamily,
+      [theme.breakpoints.up("sm")]: {
+        fontSize: "1.125rem"
       },
-      h6: {
-        ...headerFontFamily,
-        [theme.breakpoints.up("sm")]: {
-          fontSize: "1.125rem"
-        },
-        [theme.breakpoints.up("md")]: {
-          fontSize: "1.25rem"
-        },
-        fontWeight: 600
+      [theme.breakpoints.up("md")]: {
+        fontSize: "1.25rem"
       },
-      body1: {
-        [theme.breakpoints.up("sm")]: {
-          fontSize: "1.125rem",
-          fontWeight: 300
-        },
-        [theme.breakpoints.up("md")]: {
-          fontSize: "1.25rem"
-        }
+      fontWeight: 600
+    },
+    body1: {
+      [theme.breakpoints.up("sm")]: {
+        fontSize: "1.125rem",
+        fontWeight: 300
+      },
+      [theme.breakpoints.up("md")]: {
+        fontSize: "1.25rem"
       }
     }
-  },
-  theme
-);
+  }
+});
 export default theme;

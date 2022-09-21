@@ -5,7 +5,7 @@ import ChooseAccount from "../../components/auth/ChooseAccount";
 
 const IMAGE_QUERY = graphql`
   query {
-    file(relativePath: { eq: "present.jpg" }) {
+    file(relativePath: { eq: "signin.jpg" }) {
       ...fluidImage
     }
   }

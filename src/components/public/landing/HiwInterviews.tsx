@@ -7,36 +7,37 @@ import {
   hiwBoxPartialBackground,
   hiwBoxWrapper
 } from "../../../constants/styles/landing";
-import InfoHeader from "../InfoHeader";
 
-interface LandingSection5Props {
+interface HiwInterviewsProps {
   title: string;
   description: string;
 }
 
-const LandingSection5: React.FC<LandingSection5Props> = ({ title, description }) => {
+const HiwInterviews: React.FC<HiwInterviewsProps> = ({ title, description }) => {
   return (
     <Container sx={hiwBoxWrapper}>
-      <InfoHeader header="How It Works" center />
       <Box
         sx={{
           ...hiwBox,
-          ...hiwBoxPartialBackground("left")
+          ...hiwBoxPartialBackground("right")
         }}
       >
         <StaticImage
           className="img"
           imgClassName="innerImage"
-          src="../../../assets/questionnaire.png"
+          src="../../../assets/interviews.png"
           alt=""
         />
         <Box
           sx={{
-            p: 2,
+            padding: {
+              xs: "1rem 0.5rem 1rem",
+              sm: 2
+            },
             maxWidth: 310
           }}
         >
-          <Typography component="h3" variant="h4" color="primary" mb={2}>
+          <Typography variant="h4" color="primary" mb={2}>
             {title}
           </Typography>
           <Typography paragraph mb={0}>
@@ -49,11 +50,11 @@ const LandingSection5: React.FC<LandingSection5Props> = ({ title, description })
             justifySelf: "flex-end"
           }}
         >
-          01
+          03
         </Avatar>
       </Box>
     </Container>
   );
 };
 
-export default LandingSection5;
+export default HiwInterviews;
