@@ -4,7 +4,7 @@ import { makeStyles } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
-export const BOX_LAYOUT_BORDER_RADIUS  = 10;
+export const BOX_LAYOUT_BORDER_RADIUS = 10;
 
 type StyleProps = {
   /** True to remove padding */
