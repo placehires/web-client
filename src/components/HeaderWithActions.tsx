@@ -1,4 +1,4 @@
-import { Add, EditOutlined } from "@mui/icons-material";
+import { Add, EditRounded } from "@mui/icons-material";
 import { Button, IconButton, Typography } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
@@ -31,12 +31,11 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
                 onClick={actionHandlers[index]}
                 key={index}
                 size="small"
-                sx={{ bgcolor: "secondary.main", ml: 1 }}
               >
                 {action == "edit" ? (
-                  <EditOutlined color="primary" fontSize="small" />
+                  <EditRounded color="primary" fontSize="medium" />
                 ) : (
-                  <Add color="primary" fontSize="small" />
+                  <Add color="primary" fontSize="medium" />
                 )}
               </IconButton>
             ) : (
@@ -65,7 +64,7 @@ const useStyles = makeStyles()((theme) => ({
   actionArea: {
     position: "relative",
     right: theme.spacing(-1),
-    top: -4
+    top: -6
   }
 }));
 
