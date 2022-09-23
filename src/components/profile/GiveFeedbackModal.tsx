@@ -1,7 +1,8 @@
-import { TextField, Typography } from "@mui/material";
-import Rating from "@mui/material/Rating";
+import { TextField, Typography, Rating } from "@mui/material";
 import {
   alertSuccess,
+  FormikDialog,
+  FormikTextField,
   ItemOperationsDialog,
   makeStyles
 } from "@placehires/react-component-library";
@@ -17,62 +18,54 @@ interface GiveFeedbackModalProps {
 const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) => {
   const { classes } = useStyles();
 
-  const [formValues, setFormValues] = useState({ rating: 0, message: "" });
-  const [createFeedback, { loading }] = useCreateFeedbackMutation();
+  const [rating, setRating] = useState(0);
+  const [createFeedback] = useCreateFeedbackMutation();
 
-  const handleFormChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-    handleInputChangeWithName(e, formValues, setFormValues);
-  };
-
-  const handleRatingChange = (_: any, value: number) => {
-    setFormValues({ ...formValues, rating: value });
-  };
-
-  const handleClose = () => setOpen(false);
-
-  const handleSubmit = async () => {
-    const { message, rating } = formValues;
-
-    await createFeedback({
-      variables: {
-        message,
-        rating
-      }
-    });
-    alertSuccess("Feedback submitted");
-    handleClose();
-  };
+  const handleClose = () => {
+    setOpen(false);
+    setRating(0);
+  }
 
   return (
-    <ItemOperationsDialog
+    <FormikDialog
       open={open}
       onClose={handleClose}
       title="Leave Feedback"
-      onSave={handleSubmit}
-      loadingSave={loading}
       saveText="Submit"
+      formikConfig={{
+        initialValues: {
+          message: ""
+        },
+        onSaveSubmit: async ({ message }) => {
+          await createFeedback({
+            variables: {
+              message,
+              rating
+            }
+          });
+          alertSuccess("Feedback submitted");
+        }
+      }}
     >
       <Typography align="center"> Please give us your rating!</Typography>
       <div className={classes.ratingContainer}>
         <Rating
           name="feedback-rating"
-          value={formValues.rating}
-          onChange={handleRatingChange}
+          value={rating}
+          onChange={(_, value) => setRating(value)}
           size="large"
         />
       </div>
-      <TextField
+      <FormikTextField
         name="message"
         required
-        variant="outlined"
         multiline
         rows={4}
         maxRows={6}
-        onChange={handleFormChange}
         label="Details"
         fullWidth
       />
-    </ItemOperationsDialog>
+    </FormikDialog>
   );
 };
 

@@ -39,7 +39,7 @@ import {
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
-  useSubscribeNotificationsSubscription
+  useSubscribeNotificationsSubscription, useFeedbackIntervalStringQuery
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
@@ -73,6 +73,7 @@ const PrivateHeader: React.FC = () => {
     skip: !user
   });
 
+  const { data: feedbackIntervalStringData } = useFeedbackIntervalStringQuery();
   const { data: lastFeedbackData } = useLastFeedbackQuery();
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
@@ -250,7 +251,7 @@ const PrivateHeader: React.FC = () => {
                       </MenuItem>,
                       <Tooltip
                         key="feedbackTooltip"
-                        title="You can only submit feedback once every 4 months"
+                        title={`You can only submit feedback once every ${feedbackIntervalStringData?.feedbackIntervalString}`}
                         placement="top"
                         arrow
                       >
