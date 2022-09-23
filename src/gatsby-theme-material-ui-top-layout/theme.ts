@@ -100,6 +100,7 @@ let theme = createTheme({
           overflowWrap: "break-word",
           overflowX: "hidden",
           fontSize: "1rem",
+          whiteSpace: "pre-line",
           // work around for because height:100% on body is not allowed
           "& #___gatsby": flexFullHeight,
           "& #gatsby-focus-wrapper": {

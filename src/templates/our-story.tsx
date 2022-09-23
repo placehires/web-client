@@ -5,41 +5,16 @@ import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import React from "react";
 import InfoHeader from "../components/public/InfoHeader";
-import InfoSection from "../components/public/InfoSection";
 import IntroSection from "../components/public/IntroSection";
+import VideoWithBackground from "../components/public/VideoWithBackground";
 import { noBackgroundWrapper } from "../constants/styles";
 import PublicLayout from "../layout/PublicLayout";
-
-const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }) => {
-  const { classes } = useStyles();
-
-  return (
-    <Grid item xs={3} className={classes.avatarWrapper}>
-      <a
-        className={classes.link}
-        target="_blank"
-        rel="noreferrer"
-        href={`https://www.linkedin.com/in/${linkedInUsername}/`}
-      >
-        <GatsbyImage image={fluid} loading="eager" className={classes.avatar} alt={alt} />
-        <div className={classes.label}>
-          <Typography variant="h6" align="center" color="textSecondary">
-            {title}
-          </Typography>
-          <Typography variant="h6" align="center">
-            {name}
-          </Typography>
-        </div>
-      </a>
-    </Grid>
-  );
-};
 
 const OurStory: React.FC<any> = ({ data }) => {
   const {
     mdx: {
       fields: {
-        frontmatter: { infoSections }
+        frontmatter: { videoTitle, videoThumbnail, video }
       }
     },
     headerImage: headerImageRes,
@@ -79,42 +54,40 @@ const OurStory: React.FC<any> = ({ data }) => {
               name="Hoang Nguyen"
             />
           </Grid>
-          {(infoSections as any[]).map(({ header, content }, index) => (
-            <InfoSection key={index} header={header} minHeight={0} content={content} />
-          ))}
+          <VideoWithBackground
+            video={{ src: video, title: videoTitle, thumbnail: videoThumbnail }}
+          />
         </div>
       </Container>
     </PublicLayout>
   );
 };
 
-export const ourStoryPageQuery = graphql`
-  query OurStoryPage($id: String!) {
-    mdx(id: { eq: $id }) {
-      fields {
-        frontmatter {
-          infoSections {
-            header
-            content
-          }
-        }
-      }
-    }
+const AvatarItem: React.FC<any> = ({ fluid, alt, linkedInUsername, name, title }) => {
+  const { classes } = useStyles();
 
-    headerImage: file(relativePath: { eq: "ourStory.jpg" }) {
-      ...fluidImage
-    }
-    hoang: file(relativePath: { eq: "hoang.png" }) {
-      ...fluidImage
-    }
-    seb: file(relativePath: { eq: "seb.png" }) {
-      ...fluidImage
-    }
-    dylan: file(relativePath: { eq: "dylan.png" }) {
-      ...fluidImage
-    }
-  }
-`;
+  return (
+    <Grid item xs={3} className={classes.avatarWrapper}>
+      <a
+        className={classes.link}
+        target="_blank"
+        rel="noreferrer"
+        href={`https://www.linkedin.com/in/${linkedInUsername}/`}
+      >
+        <GatsbyImage image={fluid} loading="eager" className={classes.avatar} alt={alt} />
+
+        <div className={classes.label}>
+          <Typography variant="h6" align="center" color="textSecondary">
+            {title}
+          </Typography>
+          <Typography variant="h6" align="center">
+            {name}
+          </Typography>
+        </div>
+      </a>
+    </Grid>
+  );
+};
 
 const useStyles = makeStyles<void, "avatarWrapper">()((theme, _, classes) => {
   const gridWidthAndMargin = (theme: Theme, spacing: number) => ({
@@ -131,6 +104,7 @@ const useStyles = makeStyles<void, "avatarWrapper">()((theme, _, classes) => {
     },
     avatarsWrapper: {
       justifyContent: "center",
+      paddingBottom: theme.spacing(4),
       paddingTop: theme.spacing(4),
       [theme.breakpoints.only("sm")]: {
         ...gridWidthAndMargin(theme, 2)
@@ -158,5 +132,32 @@ const useStyles = makeStyles<void, "avatarWrapper">()((theme, _, classes) => {
     }
   };
 });
+
+export const ourStoryPageQuery = graphql`
+  query OurStoryPage($id: String!) {
+    mdx(id: { eq: $id }) {
+      fields {
+        frontmatter {
+          videoTitle
+          videoThumbnail
+          video
+        }
+      }
+    }
+
+    headerImage: file(relativePath: { eq: "ourStory.jpg" }) {
+      ...fluidImage
+    }
+    hoang: file(relativePath: { eq: "hoang.png" }) {
+      ...fluidImage
+    }
+    seb: file(relativePath: { eq: "seb.png" }) {
+      ...fluidImage
+    }
+    dylan: file(relativePath: { eq: "dylan.png" }) {
+      ...fluidImage
+    }
+  }
+`;
 
 export default OurStory;

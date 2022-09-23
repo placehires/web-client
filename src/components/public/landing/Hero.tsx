@@ -27,10 +27,14 @@ const Hero: React.FC<HeroProps> = ({ image, title, description, signUpFormUrl })
     >
       <Box
         sx={{
-          maxWidth: 500,
+          maxWidth: 440,
           textAlign: {
-            sm: "left",
-            xs: "center"
+            xs: "center",
+            sm: "left"
+          },
+          alignSelf: {
+            xs: "center",
+            sm: "unset"
           }
         }}
       >
