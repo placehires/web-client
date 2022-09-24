@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { BOX_BACKGROUND_COLOR } from "../constants/styles";
 
 export const BOX_LAYOUT_BORDER_RADIUS = 10;
+export const BOX_DEFAULT_ELEVATION = 1;
 
 type StyleProps = {
   /** True to remove padding */
@@ -34,7 +35,7 @@ const BoxLayout: React.FC<BoxLayoutProps> = ({
   className,
   expandableArea,
   variant = "elevation",
-  elevation = 1,
+  elevation = BOX_DEFAULT_ELEVATION,
   sx
 }) => {
   const { classes, cx } = useStyles({ withoutPadding, withoutMargin, minHeight });
@@ -76,7 +77,7 @@ const useStyles = makeStyles<StyleProps>()((theme, props) => ({
     }
   },
   moreWrapper: {
-    borderTop: `1.5px solid ${theme.palette.secondary.main}`,
+    borderTop: `1px solid ${theme.palette.secondary.main}`,
     margin: props.withoutPadding ? 0 : theme.spacing(padding, -padding, -padding),
     [theme.breakpoints.down("sm")]: {
       margin: props.withoutPadding ? 0 : theme.spacing(paddingXs, -paddingXs, -paddingXs)

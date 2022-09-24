@@ -27,11 +27,7 @@ const HeaderWithActions: React.FC<HeaderWithActionProps> = ({
         <div className={classes.actionArea}>
           {actions.map((action, index) =>
             action === "add" || action === "edit" ? (
-              <IconButton
-                onClick={actionHandlers[index]}
-                key={index}
-                size="small"
-              >
+              <IconButton onClick={actionHandlers[index]} key={index} size="small">
                 {action == "edit" ? (
                   <EditRounded color="primary" fontSize="medium" />
                 ) : (

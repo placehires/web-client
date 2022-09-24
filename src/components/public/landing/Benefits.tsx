@@ -1,5 +1,6 @@
 import { Box, Card, Grid, Typography, useTheme } from "@mui/material";
 import React from "react";
+import { primaryBoxBorder } from "../../../constants/styles";
 import InfoHeader from "../InfoHeader";
 
 interface BoxContentProps {
@@ -49,12 +50,10 @@ const BoxContent: React.FC<any> = ({ iconSrc, header, content }) => {
       }}
     >
       <Card
-        sx={{
+        sx={(theme) => ({
           p: 3,
-          borderWidth: "0.5px",
-          borderStyle: "solid",
-          borderColor: "primary.main"
-        }}
+          ...primaryBoxBorder(theme)
+        })}
         elevation={0}
       >
         <img src={iconSrc} alt="icon" width={48} height={48} />

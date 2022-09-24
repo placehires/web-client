@@ -1,14 +1,12 @@
-import { TextField, Typography, Rating } from "@mui/material";
+import { Rating, Typography } from "@mui/material";
 import {
   alertSuccess,
   FormikDialog,
   FormikTextField,
-  ItemOperationsDialog,
   makeStyles
 } from "@placehires/react-component-library";
 import React, { useState } from "react";
 import { useCreateFeedbackMutation } from "../../generated/graphqlHooks";
-import { handleInputChangeWithName } from "../../utils/inputUtils";
 
 interface GiveFeedbackModalProps {
   open: boolean;
@@ -24,7 +22,7 @@ const GiveFeedbackModal: React.FC<GiveFeedbackModalProps> = ({ open, setOpen }) 
   const handleClose = () => {
     setOpen(false);
     setRating(0);
-  }
+  };
 
   return (
     <FormikDialog
