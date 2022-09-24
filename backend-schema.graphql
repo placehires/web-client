@@ -425,7 +425,7 @@ type Mutation {
   """
   Create a new feedback. Gives a TOO_MANY_REQUESTS error when last feedback was less than 4 months ago
   """
-  createFeedback(message: String!, rating: PositiveInt!): Feedback
+  createFeedback(message: String!, rating: NonNegativeInt): Feedback
 
   """Create a new industry"""
   createIndustry(name: String!): Industry
@@ -705,6 +705,11 @@ type Query {
 
   """Get user feedback (paginated)"""
   feedback(itemsPerPage: PositiveInt!, page: PositiveInt!): [Feedback!]
+
+  """
+  Get string representing how long until next feedback can be submitted after previous feedback
+  """
+  feedbackIntervalString: String
 
   """Get all industries"""
   industries(active: Boolean): [Industry!]

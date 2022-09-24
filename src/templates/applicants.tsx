@@ -17,6 +17,7 @@ const ForApplicants: React.FC<any> = ({ data }) => {
           contentText,
           videoTitle,
           video,
+          videoThumbnail,
           actionSubtitle,
           actionTitle
         }
@@ -33,7 +34,7 @@ const ForApplicants: React.FC<any> = ({ data }) => {
         <InfoWithVideo
           header={header}
           content={contentText}
-          video={{ src: video, title: videoTitle }}
+          video={{ src: video, title: videoTitle, thumbnail: videoThumbnail }}
         />
         <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} />
       </Container>
@@ -50,6 +51,7 @@ export const applicantsPageQuery = graphql`
           header
           contentText
           videoTitle
+          videoThumbnail
           video
           actionSubtitle
           actionTitle

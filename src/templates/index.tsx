@@ -99,11 +99,13 @@ const HomePage: React.FC<any> = ({ data }) => {
       <Container>
         <Organizations bridgeImage={bridgeImage} hubImage={hubImage} />
         <PlaceHiresExperience experienceContent={experienceContent} />
-        <Benefits benefits={benefits} />
       </Container>
       <HiwQuestionnaire title={step1Title} description={step1Content} />
       <HiwMatching title={step2Title} description={step2Content} />
       <HiwInterviews title={step3Title} description={step3Content} />
+      <Container>
+        <Benefits benefits={benefits} />
+      </Container>
       <ForCustomers data={linkList} />
     </PublicLayout>
   );

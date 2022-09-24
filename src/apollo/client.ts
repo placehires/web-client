@@ -14,7 +14,7 @@ import { SubscriptionClient } from "subscriptions-transport-ws";
 import backendIntrospection from "../generated/backend.schema.json";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
-import { reportError } from "../services/error-service";
+import { reportError } from "../services/errorService";
 
 // Creating a mutation link that removes __typename from requests
 const mutationLink = new ApolloLink((operation, forward) => {

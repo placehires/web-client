@@ -3,7 +3,7 @@ import { fromUnixTime } from "date-fns";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
-import { setUserErrorContext } from "../../../services/error-service";
+import { setUserErrorContext } from "../../../services/errorService";
 import { auth } from "../../../services/firebaseService";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(

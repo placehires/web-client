@@ -1,48 +1,39 @@
 ---
 templateKey: index
-mastheadTitle: A brighter tomorrow starts with&nbsp;you
+mastheadTitle: Placing you to be hired
 mastheadContent: >-
-  Smart recruiting service to enhance the work culture that is embedded in
-  the&nbsp;PlaceHires&nbsp;Experience. 
+  Our mission is to connect suitable candidates with the&nbsp;proper role so
+  they can impact their careers.
 
-  Coming&nbsp;soon.
-experienceContent: "PlaceHires is a selection platform that innovates the
-  recruitment process within the culinary industry. We connect applicants and
-  employers with similar goals and expectations to complement your team and
-  enhance performance. Find the right talents who share your passion and drive,
-  and grow your restaurant to defining new heights. "
+  Coming on September 25!
+experienceContent: We have a solution for you if you're looking for a job in the
+  food/hospitality industry. With our innovative technology, you get to just be
+  yourself, and we'll find that perfect match with no cover letter or resume
+  required!
 benefit1Icon: /uploads/watch.png
 benefit2Icon: /uploads/workplace.png
 benefit3Icon: /uploads/team.png
 step1Title: Questionnaire
-step1Content: "Tell us a little bit about yourself! Fill out our
-  intricately-crafted 15-20 minute questionnaire that is key to determining your
-  future workplace! Be sure to be as honest as possible with your responses! "
+step1Content: Answering a few questions is all it takes to start your work search.
 step2Title: Matching
-step2Content: Our highly effective matching algorithm seeks for similarities in
-  preferences and needs between recruiters and applicants to ensure the best
-  pairings possible.
+step2Content: The algorithm will suggest jobs for which you qualify.
 step3Title: Job Interviews
-step3Content: >
-  Review our matches and determine the jobs that you want to proceed with!
-  Connect with the recruiters on our page and you are one step closer to your
-  dream job! Psst! For tips on how to ace your interview, be sure to check out
-  PlaceHires on Youtube!
+step3Content: You're set! Choose posts that interest you and apply!
 forRestaurantsTitle: Recruiting talent that fits
 seoTitle: Modern Day Recruitment Done Right
-benefit1Title: Time Saving
+benefit1Title: Time-Saving
 benefit1Content: >
-  Set up a profile and fill out our crafted questionnaire to create your
-  application package. This allows multiple applications to multiple jobs,
-  without the multiple duplications of effort. 
-benefit2Title: Your Ideal Workplace
-benefit2Content: Find the workplace that supports you through every stage of
-  your career! Our algorithm let us match you with employers whose goals and
-  needs align with yours.
-benefit3Title: Be More Than A Resume
-benefit3Content: The PlaceHires Experience lets you showcase more than what is
-  on your resume. Through your profile, recruiters are able to have a more
-  well-rounded first impression of you, which increases your chances of getting
-  that dream job.
+  Finding opportunities that perfectly match your skill set and preferences has
+  never been easier. Just fill out our questionnaire once and instantly be
+  matched with jobs according to your preferences. Take your pick!
+benefit2Title: You are more than a resume
+benefit2Content: We know that hiring managers don't want a boring resume from
+  you. Instead, they want to see what makes you different from the other
+  candidates and learn more about your personality and character. And these
+  questions (and your answers!) will show them that.
+benefit3Title: Connecting talent with opportunity
+benefit3Content: We know that not every job is right for you and vice versa. So
+  we've created a technology that ensures the jobs you apply for empower you to
+  thrive in an environment where you are the missing piece.
 forApplicantsTitle: Applications done the right way
 ---

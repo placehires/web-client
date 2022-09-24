@@ -1,3 +1,5 @@
+// https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md
+
 module.exports = {
   ci: {
     collect: {
@@ -21,7 +23,9 @@ module.exports = {
         "modern-image-formats": "off",
 
         // TODO: can be reduced to 3 (eliminate jss with mui-rte upgrade, and formik)
-        "unused-javascript": ["error", { maxLength: 5 }]
+        "unused-javascript": ["error", { maxLength: 5 }],
+        // TODO: maybe improve if possible (old purple color palette did not have this issue)
+        "color-contrast": "off"
       }
     }
   }

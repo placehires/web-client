@@ -67,6 +67,10 @@ export const customButtonColor = (backgroundColor: string) => {
   };
 };
 
+export const primaryBoxBorder = (theme: Theme) => ({
+  border: `0.5px solid ${theme.palette.primary.main}`
+});
+
 const defaultDividerWithContentOptions = {
   borderWidth: 1,
   borderColor: "#b7c9cc",

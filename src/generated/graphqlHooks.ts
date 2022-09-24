@@ -912,6 +912,33 @@ export function useLastFeedbackLazyQuery(baseOptions?: Apollo.LazyQueryHookOptio
 export type LastFeedbackQueryHookResult = ReturnType<typeof useLastFeedbackQuery>;
 export type LastFeedbackLazyQueryHookResult = ReturnType<typeof useLastFeedbackLazyQuery>;
 export type LastFeedbackQueryResult = Apollo.QueryResult<Types.LastFeedbackQuery, Types.LastFeedbackQueryVariables>;
+
+/**
+ * __useFeedbackIntervalStringQuery__
+ *
+ * To run a query within a React component, call `useFeedbackIntervalStringQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFeedbackIntervalStringQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFeedbackIntervalStringQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useFeedbackIntervalStringQuery(baseOptions?: Apollo.QueryHookOptions<Types.FeedbackIntervalStringQuery, Types.FeedbackIntervalStringQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<Types.FeedbackIntervalStringQuery, Types.FeedbackIntervalStringQueryVariables>(Operations.FeedbackIntervalStringDocument, options);
+      }
+export function useFeedbackIntervalStringLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Types.FeedbackIntervalStringQuery, Types.FeedbackIntervalStringQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<Types.FeedbackIntervalStringQuery, Types.FeedbackIntervalStringQueryVariables>(Operations.FeedbackIntervalStringDocument, options);
+        }
+export type FeedbackIntervalStringQueryHookResult = ReturnType<typeof useFeedbackIntervalStringQuery>;
+export type FeedbackIntervalStringLazyQueryHookResult = ReturnType<typeof useFeedbackIntervalStringLazyQuery>;
+export type FeedbackIntervalStringQueryResult = Apollo.QueryResult<Types.FeedbackIntervalStringQuery, Types.FeedbackIntervalStringQueryVariables>;
 export type CreateFeedbackMutationFn = Apollo.MutationFunction<Types.CreateFeedbackMutation, Types.CreateFeedbackMutationVariables>;
 
 /**
