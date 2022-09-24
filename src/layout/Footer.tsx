@@ -1,3 +1,4 @@
+import { Instagram } from "@mui/icons-material";
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
@@ -72,11 +73,11 @@ const Footer: React.FC = () => {
               {/*  Icon={FacebookOutlined}*/}
               {/*  titleAccess="PlaceHires Facebook Link"*/}
               {/*/>*/}
-              {/*<SocialMediaLogo*/}
-              {/*  href="https://www.instagram.com/matchii.io/"*/}
-              {/*  Icon={Instagram}*/}
-              {/*  titleAccess="PlaceHires Instagram Link"*/}
-              {/*/>*/}
+              <SocialMediaLogo
+                href="https://www.instagram.com/placehires/"
+                Icon={Instagram}
+                titleAccess="PlaceHires Instagram Link"
+              />
               {/*<SocialMediaLogo*/}
               {/*  href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"*/}
               {/*  Icon={YouTube}*/}

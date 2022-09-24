@@ -1,6 +1,6 @@
-import { useUser } from "./authHooks";
 import { useNotificationsLazyQuery, useReadNotificationsMutation } from "../generated/graphqlHooks";
 import { getPathname } from "../utils/browserUtils";
+import { useUser } from "./authHooks";
 
 export const useReadNotificationByPath = (defaultReadPath?: string) => {
   const user = useUser();
@@ -19,9 +19,7 @@ export const useReadNotificationByPath = (defaultReadPath?: string) => {
         })
       ).data.notifications || [];
     const notificationToRead = notifications.find(
-      (notification) =>
-        !notification.read &&
-        pathname === getPathname(notification.redirectLink)
+      (notification) => !notification.read && pathname === getPathname(notification.redirectLink)
     );
     if (notificationToRead) {
       return readNotification({ variables: { id: notificationToRead._id } });

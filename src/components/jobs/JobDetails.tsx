@@ -29,8 +29,8 @@ import {
   Job
 } from "../../generated/graphqlTypes";
 import { useUser } from "../../hooks/authHooks";
-import JobIconDetails from "./JobIconDetails";
 import { useReadNotificationByPath } from "../../hooks/notiticationHooks";
+import JobIconDetails from "./JobIconDetails";
 
 type JobDetailsProps = {
   job: Omit<
@@ -81,7 +81,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
     ]
   });
 
-  const readNotificationByPath = useReadNotificationByPath(`/app/jobs/${application?.job?._id}`)
+  const readNotificationByPath = useReadNotificationByPath(`/app/jobs/${application?.job?._id}`);
 
   const confirmDiscard = useConfirm({
     title: "Confirm discard",
@@ -92,19 +92,19 @@ const JobDetails: React.FC<JobDetailsProps> = ({
     [ApplicationStatus.CREATED]: {
       children: "I'm Interested",
       onClick: () => {
-        readNotificationByPath()
+        readNotificationByPath();
         showInterestInJob().then(() => {
           alertSuccess(
             "You've shown interest in this job. This job will appear under applications if you get matched with it"
-          )
-        })
+          );
+        });
       }
     },
     [ApplicationStatus.MATCHED]: {
       children: "Apply",
       onClick: () => {
         readNotificationByPath();
-        confirmInterestInJob().then(() => alertSuccess("You've applied to this job."))
+        confirmInterestInJob().then(() => alertSuccess("You've applied to this job."));
       }
     },
     [ApplicationStatus.INTERESTED]: {
@@ -172,7 +172,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
                     variant="outlined"
                     onClick={() => {
                       confirmDiscard(() => {
-                        readNotificationByPath()
+                        readNotificationByPath();
                         removeApplication();
                       });
                     }}
