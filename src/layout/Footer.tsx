@@ -43,7 +43,7 @@ const Footer: React.FC = () => {
             </MLink>
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" color="primary" mb={1.5}>
+            <Typography variant="h4" component="h2" color="primary" mb={1.5}>
               Quick Links
             </Typography>
             {PUBLIC_LINKS.map(({ name, to }) => (
@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
             ))}
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" color="primary" textAlign="center" mb={4}>
+            <Typography variant="h4" component="h2" color="primary" textAlign="center" mb={4}>
               Social
             </Typography>
             <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
