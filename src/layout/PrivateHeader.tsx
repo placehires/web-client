@@ -36,15 +36,17 @@ import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
 import { HEADER_COLOR, HEADER_ELEVATION } from "../constants/styles";
 import {
+  useFeedbackIntervalStringQuery,
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
-  useSubscribeNotificationsSubscription, useFeedbackIntervalStringQuery
+  useSubscribeNotificationsSubscription
 } from "../generated/graphqlHooks";
 import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
 import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
+import { getPathname } from "../utils/browserUtils";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
 
@@ -88,8 +90,7 @@ const PrivateHeader: React.FC = () => {
     if (data) {
       const { notifications } = data;
       const notificationToRead = notifications.find(
-        (notification) =>
-          !notification.read && pathname === notification.redirectLink.split(/[?#]/)[0]
+        (notification) => !notification.read && pathname === getPathname(notification.redirectLink)
       );
       if (notificationToRead) {
         readNotification({ variables: { id: notificationToRead._id } });
