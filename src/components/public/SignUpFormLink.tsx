@@ -1,14 +1,14 @@
 import { Box, Button, Typography } from "@mui/material";
 import { StaticImage } from "gatsby-plugin-image";
 import React from "react";
-import { signUpFormUrl } from "../../constants/general";
 
 type SignUpFormLinkProps = {
   subtitle: string;
   title: string;
+  type: "business" | "applicant";
 };
 
-const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
+const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title, type }) => {
   return (
     <Box
       sx={{
@@ -44,15 +44,8 @@ const SignUpFormLink: React.FC<SignUpFormLinkProps> = ({ subtitle, title }) => {
         <Typography variant="h3" color="primary" mb={3.5}>
           {title}
         </Typography>
-        <Button
-          href={signUpFormUrl}
-          target="_blank"
-          rel="noreferrer"
-          size="large"
-          variant="contained"
-          color="primary"
-        >
-          Sign Up for Lounch
+        <Button href={`/signup/${type}`} size="large" variant="contained" color="primary">
+          Sign Up
         </Button>
       </div>
       <StaticImage className="bottomAbstract" width={120} src="../../assets/abstract1.png" alt="" />

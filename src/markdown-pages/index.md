@@ -4,8 +4,6 @@ mastheadTitle: Placing you to be hired
 mastheadContent: >-
   Our mission is to connect suitable candidates with the&nbsp;proper role so
   they can impact their careers.
-
-  Coming on September 25!
 experienceContent: We have a solution for you if you're looking for a job in the
   food/hospitality industry. With our innovative technology, you get to just be
   yourself, and we'll find that perfect match with no cover letter or resume
