@@ -4,7 +4,6 @@ import { onError } from "@apollo/client/link/error";
 import { WebSocketLink } from "@apollo/client/link/ws";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { alertAction, alertError, inBrowser } from "@placehires/react-component-library";
-import * as Sentry from "@sentry/gatsby";
 import { withScalars } from "apollo-link-scalars";
 import { createUploadLink } from "apollo-upload-client";
 import { buildClientSchema } from "graphql";
@@ -15,6 +14,7 @@ import { SubscriptionClient } from "subscriptions-transport-ws";
 import backendIntrospection from "../generated/backend.schema.json";
 import { ErrorCode } from "../generated/graphqlTypes";
 import { getUserToken, logout } from "../services/authService";
+import { reportError } from "../services/errorService";
 
 // Creating a mutation link that removes __typename from requests
 const mutationLink = new ApolloLink((operation, forward) => {
@@ -84,7 +84,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
       } else {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);
-        Sentry.captureException(originalError || err);
+        reportError(originalError || err);
       }
     });
   }
@@ -93,7 +93,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
       alertError();
       console.log(`[Network error]: ${networkError}`);
     }
-    Sentry.captureException(networkError);
+    reportError(networkError);
   }
 });
 

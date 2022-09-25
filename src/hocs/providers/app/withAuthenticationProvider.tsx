@@ -1,9 +1,9 @@
 import { RouteComponentProps } from "@reach/router";
-import * as Sentry from "@sentry/gatsby";
 import { fromUnixTime } from "date-fns";
 import { navigate } from "gatsby";
 import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
+import { setUserErrorContext } from "../../../services/errorService";
 import { auth } from "../../../services/firebaseService";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(
@@ -28,11 +28,11 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
                 ...(claims as AuthUserClaims),
                 currentPeriodEnd: claims.currentPeriodEnd && fromUnixTime(claims.currentPeriodEnd)
               };
-              Sentry.setUser(userInfo);
+              setUserErrorContext(userInfo);
               setAuthUser(userInfo);
             });
           } else {
-            Sentry.setUser(null);
+            setUserErrorContext(null);
             if (prev) navigate("/login", { replace: true });
             else
               navigate("/login", {

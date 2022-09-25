@@ -1,3 +1,4 @@
+import { AddCircle } from "@mui/icons-material";
 import { Typography } from "@mui/material";
 import React from "react";
 import {
@@ -23,7 +24,8 @@ const RecruiterJobs = () => {
         title="Your Jobs"
         subtitle="View all your previous and current job postings"
         action={{
-          icon: "add",
+          text: "Post Job",
+          icon: AddCircle,
           link: "/app/jobs/create",
           disabled: !canAddNewJob,
           disabledTooltipText: user.emailVerified

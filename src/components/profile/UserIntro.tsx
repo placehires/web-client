@@ -4,7 +4,7 @@ import { Box } from "@mui/system";
 import { findSelectedOptions, makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { JobPreferences, Position } from "../../generated/graphqlTypes";
-import BoxLayout from "../BoxLayout";
+import BoxLayout, { BOX_LAYOUT_BORDER_RADIUS } from "../BoxLayout";
 import SectionWithHoverEdit from "../SectionWithHoverEdit";
 
 export type AvatarIntroProps = {
@@ -153,6 +153,7 @@ const useStyles = makeStyles()((theme) => ({
       height: 115,
       width: "100%",
       backgroundColor: theme.palette.secondary.main,
+      borderRadius: `${BOX_LAYOUT_BORDER_RADIUS}px ${BOX_LAYOUT_BORDER_RADIUS}px 0 0`,
       zIndex: -1
     }
   },

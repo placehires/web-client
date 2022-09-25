@@ -1,3 +1,4 @@
+import { Instagram } from "@mui/icons-material";
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
@@ -42,7 +43,7 @@ const Footer: React.FC = () => {
             </MLink>
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" color="primary" mb={1.5}>
+            <Typography variant="h4" component="h2" color="primary" mb={1.5}>
               Quick Links
             </Typography>
             {PUBLIC_LINKS.map(({ name, to }) => (
@@ -63,7 +64,7 @@ const Footer: React.FC = () => {
             ))}
           </Grid>
           <Grid item md={3} xs={6}>
-            <Typography variant="h4" component="h3" color="primary" textAlign="center" mb={4}>
+            <Typography variant="h4" component="h2" color="primary" textAlign="center" mb={4}>
               Social
             </Typography>
             <Box display="flex" justifyContent="center" alignItems="center" flexWrap="wrap">
@@ -72,11 +73,11 @@ const Footer: React.FC = () => {
               {/*  Icon={FacebookOutlined}*/}
               {/*  titleAccess="PlaceHires Facebook Link"*/}
               {/*/>*/}
-              {/*<SocialMediaLogo*/}
-              {/*  href="https://www.instagram.com/matchii.io/"*/}
-              {/*  Icon={Instagram}*/}
-              {/*  titleAccess="PlaceHires Instagram Link"*/}
-              {/*/>*/}
+              <SocialMediaLogo
+                href="https://www.instagram.com/placehires/"
+                Icon={Instagram}
+                titleAccess="PlaceHires Instagram Link"
+              />
               {/*<SocialMediaLogo*/}
               {/*  href="https://www.youtube.com/channel/UCG0PhpJTY7x6ostqQcZ5c2g/"*/}
               {/*  Icon={YouTube}*/}

@@ -4,7 +4,11 @@ query LastFeedback {
   }
 }
 
-mutation CreateFeedback($message: String!, $rating: PositiveInt!) {
+query FeedbackIntervalString {
+  feedbackIntervalString
+}
+
+mutation CreateFeedback($message: String!, $rating: NonNegativeInt) {
   createFeedback(message: $message, rating: $rating) {
     ...FeedbackFields
   }

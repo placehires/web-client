@@ -1,4 +1,4 @@
-import { Box, Checkbox, Grid, Typography } from "@mui/material";
+import { Grid } from "@mui/material";
 import {
   displayFieldErrorOnMatchingError,
   ExtendedButton,
@@ -122,10 +122,10 @@ const BusinessSignupForm = () => {
           Sign Up
         </ExtendedButton>
         {/* TODO terms and conditions */}
-        <Box display="flex" alignItems="center">
-          <Checkbox />
-          <Typography>&nbsp;I agree with terms and conditions.</Typography>
-        </Box>
+        {/*<Box display="flex" alignItems="center">*/}
+        {/*  <Checkbox />*/}
+        {/*  <Typography>&nbsp;I agree with terms and conditions.</Typography>*/}
+        {/*</Box>*/}
       </EPForm>
     </Formik>
   );

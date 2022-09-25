@@ -1,5 +1,5 @@
 import { KeyboardArrowDownRounded } from "@mui/icons-material";
-import { Radio, Typography } from "@mui/material";
+import { Radio, Typography, useTheme } from "@mui/material";
 import { makeStyles } from "@placehires/react-component-library";
 import React, { useEffect, useState } from "react";
 import { QuestionOption } from "../../../generated/graphqlTypes";
@@ -29,6 +29,7 @@ export type MatrixQuestionProps = {
 
 const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNext }) => {
   const { classes } = useStyles();
+  const theme = useTheme();
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
@@ -99,7 +100,7 @@ const MatrixQuestion: React.FC<MatrixQuestionProps> = ({ answers, onChange, onNe
             sx={{
               cursor: completed ? "pointer" : "not-allowed",
               opacity: completed ? 1 : 0.5,
-              background: "#4A148C",
+              background: theme.palette.primary.main,
               borderRadius: "50%",
               color: "white",
               pt: "3px"

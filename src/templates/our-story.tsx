@@ -27,7 +27,7 @@ const OurStory: React.FC<any> = ({ data }) => {
 
   return (
     <PublicLayout seoTitle="Our Story">
-      <IntroSection image={headerImage} title="Our Story" />
+      <IntroSection title="Our Story" image={headerImage} imageOverlay />
       <Container>
         <div className={classes.bodyWrapper}>
           <InfoHeader header="Once upon a time it all began with..." maxWidth={700} center />
@@ -145,7 +145,7 @@ export const ourStoryPageQuery = graphql`
       }
     }
 
-    headerImage: file(relativePath: { eq: "ourStory.png" }) {
+    headerImage: file(relativePath: { eq: "ourStory.jpg" }) {
       ...fluidImage
     }
     hoang: file(relativePath: { eq: "hoang.png" }) {

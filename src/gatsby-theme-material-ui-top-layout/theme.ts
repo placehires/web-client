@@ -26,7 +26,7 @@ let theme = createTheme({
       contrastText: "#fff"
     },
     secondary: {
-      main: "#FFB703"
+      main: "#ffc535"
     },
     error: {
       main: "#d32f2f"
@@ -206,35 +206,32 @@ theme.typography.h4 = {
   }
 };
 
-export const blogTheme = createTheme(
-  {
-    typography: {
-      h5: {
-        ...headerFontFamily,
-        fontSize: "1.375rem",
-        fontWeight: h5FontWeight
+export const blogTheme = createTheme(theme, {
+  typography: {
+    h5: {
+      ...headerFontFamily,
+      fontSize: "1.375rem",
+      fontWeight: h5FontWeight
+    },
+    h6: {
+      ...headerFontFamily,
+      [theme.breakpoints.up("sm")]: {
+        fontSize: "1.125rem"
       },
-      h6: {
-        ...headerFontFamily,
-        [theme.breakpoints.up("sm")]: {
-          fontSize: "1.125rem"
-        },
-        [theme.breakpoints.up("md")]: {
-          fontSize: "1.25rem"
-        },
-        fontWeight: 600
+      [theme.breakpoints.up("md")]: {
+        fontSize: "1.25rem"
       },
-      body1: {
-        [theme.breakpoints.up("sm")]: {
-          fontSize: "1.125rem",
-          fontWeight: 300
-        },
-        [theme.breakpoints.up("md")]: {
-          fontSize: "1.25rem"
-        }
+      fontWeight: 600
+    },
+    body1: {
+      [theme.breakpoints.up("sm")]: {
+        fontSize: "1.125rem",
+        fontWeight: 300
+      },
+      [theme.breakpoints.up("md")]: {
+        fontSize: "1.25rem"
       }
     }
-  },
-  theme
-);
+  }
+});
 export default theme;

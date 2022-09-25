@@ -34,7 +34,9 @@ import LoadingComponent from "../components/LoadingComponent";
 import GiveFeedbackModal from "../components/profile/GiveFeedbackModal";
 import ReportIssueModal from "../components/profile/ReportIssueModal";
 import { APPLICANT_ROLE } from "../constants/general";
+import { HEADER_COLOR, HEADER_ELEVATION } from "../constants/styles";
 import {
+  useFeedbackIntervalStringQuery,
   useLastFeedbackQuery,
   useNotificationsQuery,
   useReadNotificationsMutation,
@@ -44,6 +46,7 @@ import { NotificationsQuery } from "../generated/graphqlTypes";
 import { useUser } from "../hooks/authHooks";
 import { useBillingPortalRedirect } from "../hooks/stripeHooks";
 import { logout } from "../services/authService";
+import { getPathname } from "../utils/browserUtils";
 import { addNotification } from "../utils/popupUtils";
 import SiteTitle from "./SiteTitle";
 
@@ -72,6 +75,7 @@ const PrivateHeader: React.FC = () => {
     skip: !user
   });
 
+  const { data: feedbackIntervalStringData } = useFeedbackIntervalStringQuery();
   const { data: lastFeedbackData } = useLastFeedbackQuery();
   const cantSubmitFeedback =
     differenceInMonths(new Date(), new Date(lastFeedbackData?.lastFeedback?.createdAt)) < 4;
@@ -86,8 +90,7 @@ const PrivateHeader: React.FC = () => {
     if (data) {
       const { notifications } = data;
       const notificationToRead = notifications.find(
-        (notification) =>
-          !notification.read && pathname === notification.redirectLink.split(/[?#]/)[0]
+        (notification) => !notification.read && pathname === getPathname(notification.redirectLink)
       );
       if (notificationToRead) {
         readNotification({ variables: { id: notificationToRead._id } });
@@ -167,7 +170,7 @@ const PrivateHeader: React.FC = () => {
   };
 
   return (
-    <AppBar position="static" color="primary">
+    <AppBar position="static" className={classes.appBar} elevation={HEADER_ELEVATION}>
       <Toolbar>
         <Container
           maxWidth="lg"
@@ -199,7 +202,7 @@ const PrivateHeader: React.FC = () => {
                     color="secondary"
                     className={classes.badge}
                   >
-                    <Notifications sx={{ color: "white" }} />
+                    <Notifications sx={{ color: "text.tertiary" }} />
                   </Badge>
                 </IconButton>
               </Box>
@@ -249,7 +252,7 @@ const PrivateHeader: React.FC = () => {
                       </MenuItem>,
                       <Tooltip
                         key="feedbackTooltip"
-                        title="You can only submit feedback once every 4 months"
+                        title={`You can only submit feedback once every ${feedbackIntervalStringData?.feedbackIntervalString}`}
                         placement="top"
                         arrow
                       >
@@ -307,7 +310,6 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         to={href}
         sx={{
           color: "inherit",
-          fontWeight: 600,
           px: {
             xs: 1,
             md: 2
@@ -315,7 +317,13 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         }}
         underline="none"
       >
-        <Typography sx={{ display: { xs: "none", md: "block" } }}>{children}</Typography>
+        <Typography
+          sx={{ display: { xs: "none", md: "block" } }}
+          variant="h6"
+          color="text.tertiary"
+        >
+          {children}
+        </Typography>
         <IconButton
           sx={{
             color: "inherit",
@@ -332,6 +340,9 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
 };
 
 const useStyles = makeStyles()(() => ({
+  appBar: {
+    backgroundColor: HEADER_COLOR
+  },
   badge: {
     wordBreak: "keep-all"
   },

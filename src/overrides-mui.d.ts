@@ -5,7 +5,7 @@ declare module "@mui/material/styles" {
     darkBackground: Palette["background"];
   }
   interface PaletteOptions {
-    darkBackground: PaletteOptions["background"];
+    darkBackground?: PaletteOptions["background"];
   }
   interface TypeText {
     tertiary: string;

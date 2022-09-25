@@ -10,7 +10,6 @@ import HiwMatching from "../components/public/landing/HiwMatching";
 import HiwQuestionnaire from "../components/public/landing/HiwQuestionnaire";
 import Organizations from "../components/public/landing/Organizations";
 import PlaceHiresExperience from "../components/public/landing/PlaceHiresExperience";
-import { signUpFormUrl } from "../constants/general";
 import PublicLayout from "../layout/PublicLayout";
 
 const HomePage: React.FC<any> = ({ data }) => {
@@ -90,12 +89,7 @@ const HomePage: React.FC<any> = ({ data }) => {
     <PublicLayout seoTitle={seoTitle}>
       {/* Workaround for 100vw problem on smaller devices */}
       <GlobalStyles styles={`html { overflow-x: hidden; }`} />
-      <Hero
-        image={headerImage}
-        title={mastheadTitle}
-        description={mastheadContent}
-        signUpFormUrl={signUpFormUrl}
-      />
+      <Hero image={headerImage} title={mastheadTitle} description={mastheadContent} />
       <Container>
         <Organizations bridgeImage={bridgeImage} hubImage={hubImage} />
         <PlaceHiresExperience experienceContent={experienceContent} />

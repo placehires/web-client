@@ -8,10 +8,9 @@ interface HeroProps {
   image: IGatsbyImageData;
   title: string;
   description: string;
-  signUpFormUrl: string;
 }
 
-const Hero: React.FC<HeroProps> = ({ image, title, description, signUpFormUrl }) => {
+const Hero: React.FC<HeroProps> = ({ image, title, description }) => {
   return (
     <IntroSection
       image={image}
@@ -48,15 +47,8 @@ const Hero: React.FC<HeroProps> = ({ image, title, description, signUpFormUrl })
         >
           {description}
         </Typography>
-        <ExtendedButton
-          href={signUpFormUrl}
-          target="_blank"
-          rel="noreferrer"
-          variant="contained"
-          color="primary"
-          size="large"
-        >
-          Sign Up for launch
+        <ExtendedButton href="/signup/" variant="contained" color="primary" size="large">
+          Sign Up
         </ExtendedButton>
       </Box>
     </IntroSection>

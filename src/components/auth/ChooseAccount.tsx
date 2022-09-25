@@ -2,8 +2,8 @@ import { Card, CardActionArea, CardMedia, Grid, Link, Typography } from "@mui/ma
 import { makeStyles } from "@placehires/react-component-library";
 import { Link as GLink } from "gatsby";
 import React from "react";
-import applicantImage from "../../assets/applicantChoose.png";
-import businessImage from "../../assets/businessChoose.png";
+import applicantImage from "../../assets/applicantChoose.svg";
+import businessImage from "../../assets/businessChoose.svg";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
 
@@ -33,7 +33,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                   image={businessImage}
                   title="I am a business"
                 />
-                <Typography className={classes.text}> I am a business </Typography>
+                <Typography className={classes.text}> I am a business</Typography>
               </CardActionArea>
             </Card>
           </Link>
@@ -51,10 +51,13 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
                 <CardMedia
                   component="img"
                   className={classes.media}
+                  sx={{
+                    objectFit: "unset"
+                  }}
                   image={applicantImage}
                   title="I am a student"
                 />
-                <Typography className={classes.text}> I am a student </Typography>
+                <Typography className={classes.text}> I am an applicant</Typography>
               </CardActionArea>
             </Card>
           </Link>

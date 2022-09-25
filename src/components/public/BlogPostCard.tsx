@@ -133,9 +133,6 @@ const useStyles = makeStyles()((theme) => ({
     justifyContent: "flex-start",
     whiteSpace: "nowrap"
   },
-  summary: {
-    ...multiLineTrim(3)
-  },
   date: {
     color: "#959EAD",
     lineHeight: 1,

@@ -2,6 +2,7 @@ import { ArrowForwardIos } from "@mui/icons-material";
 import {
   AppBar,
   Box,
+  Button,
   Collapse,
   Container,
   GlobalStyles,
@@ -19,15 +20,13 @@ import { Link as GLink } from "gatsby";
 import { Squash as Hamburger } from "hamburger-react";
 import React from "react";
 import { PUBLIC_LINKS } from "../constants/general";
-import { LAYOUT_PADDING } from "../constants/styles";
+import { HEADER_COLOR, HEADER_ELEVATION, LAYOUT_PADDING } from "../constants/styles";
 import { TOOLBAR_HEIGHT } from "../gatsby-theme-material-ui-top-layout/theme";
 import SiteTitle from "./SiteTitle";
 
 const OPTIONS = PUBLIC_LINKS.slice(1);
 
 const DRAWER_OPTIONS = PUBLIC_LINKS.slice(1);
-
-const HEADER_COLOR = "#F6F6F6";
 
 type PublicHeaderProps = {
   color?: string;
@@ -42,18 +41,18 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
 
   const signInSignUpButtons = (
     <>
-      {/*<Button*/}
-      {/*  color="primary"*/}
-      {/*  component={GLink}*/}
-      {/*  to="/signup"*/}
-      {/*  variant="outlined"*/}
-      {/*  className={classes.signUp}*/}
-      {/*>*/}
-      {/*  Sign up*/}
-      {/*</Button>*/}
-      {/*<Button variant="contained" color="primary" component={GLink} to="/login">*/}
-      {/*  Sign In*/}
-      {/*</Button>*/}
+      <Button
+        color="primary"
+        component={GLink}
+        to="/signup"
+        variant="outlined"
+        className={classes.signUp}
+      >
+        Sign up
+      </Button>
+      <Button variant="contained" color="primary" component={GLink} to="/login">
+        Sign In
+      </Button>
     </>
   );
 
@@ -151,7 +150,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = (props) => {
         className={classNames(classes.appBar, {
           [classes.hideXl]: props.hideXl
         })}
-        elevation={1}
+        elevation={HEADER_ELEVATION}
       >
         {mainHeaderSection}
       </AppBar>

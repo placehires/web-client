@@ -34,7 +34,7 @@ const App: React.FC<AuthInjectedProps> = memo(() => {
     <ErrorBoundaryWithNavigation fallback={<FullLayoutFallback authenticated />}>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <ConfirmProvider>
-          <GlobalStyles styles={`body { background-color: ${APP_BACKGROUND};`} />
+          <GlobalStyles styles={`body { background-color: ${APP_BACKGROUND} !important;`} />
           <Router basepath="/app">
             <Application path="/applications" />
             <Dashboard path="/dashboard" />

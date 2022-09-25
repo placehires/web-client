@@ -4,7 +4,7 @@ import { makeStyles } from "@placehires/react-component-library";
 import React from "react";
 import { Company } from "../../../generated/graphqlTypes";
 import { useModalState } from "../../../hooks/dialogHooks";
-import BoxLayout from "../../BoxLayout";
+import BoxLayout, { BOX_LAYOUT_BORDER_RADIUS } from "../../BoxLayout";
 import CompanyIntroModal from "./CompanyIntroModal";
 
 type CompanyTopInfoProps = {
@@ -54,6 +54,7 @@ const useStyles = makeStyles()((theme) => ({
       height: 115,
       width: "100%",
       backgroundColor: theme.palette.secondary.main,
+      borderRadius: `${BOX_LAYOUT_BORDER_RADIUS}px ${BOX_LAYOUT_BORDER_RADIUS}px 0 0`,
       zIndex: -1
     }
   },

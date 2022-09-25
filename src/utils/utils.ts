@@ -81,7 +81,7 @@ export const splitArray = <T>(arr: T[], splitIndex: number) => {
   return [arr.slice(0, splitIndex), arr.slice(splitIndex)];
 };
 
-/** Converts array to human readable string that lists items */
+/** Converts array to human-readable string that lists items */
 export const convertListToReadable = (arr: string[]) => {
   if (!arr || !arr.length) return "";
   if (arr.length === 1) return arr[0];

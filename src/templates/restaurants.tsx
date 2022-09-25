@@ -36,7 +36,7 @@ const ForRestaurants: React.FC<any> = ({ data }) => {
           content={contentText}
           video={{ src: video, title: videoTitle, thumbnail: videoThumbnail }}
         />
-        <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} />
+        <SignUpFormLink subtitle={actionSubtitle} title={actionTitle} type="business" />
       </Container>
       {/*<ContactUsSection userType="recruiter" minHeight={325} />*/}
     </PublicLayout>

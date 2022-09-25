@@ -32,7 +32,7 @@ const SiteTitle: React.FC<SiteTitleProps> = ({ signedIn }) => {
     >
       <Stack direction="row" alignItems="center" spacing={1}>
         <GatsbyImage image={logo} loading="eager" alt="" />
-        <Typography display="inline" variant="h5" color="primary">
+        <Typography display="inline" variant="h5" component="h1" color="primary">
           <span className={classes.firstTitleSpan}>Place</span>Hires
         </Typography>
       </Stack>
