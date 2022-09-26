@@ -85,7 +85,7 @@ jobs:
             )
             git config --global user.email "minh.hoang1297@gmail.com"
             git config --global user.name "Hoang Nguyen"
-            git merge origin $target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
+            git merge origin/$target_branch -m "Merging $target_branch into $CIRCLE_BRANCH"
             git push --set-upstream origin ${CIRCLE_BRANCH}
             fi
       #      - run:

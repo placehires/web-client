@@ -73,7 +73,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = () => {
 
   return (
     <PrivateLayout fullHeight className={classes.wrapper}>
-      {completed || progress === 100 ? (
+      {completed && progress !== 100 ? (
+        <LoadingComponent />
+      ) : completed && progress === 100 ? (
         <QuestionnaireCompletedCover onContinue={() => navigate(PRIVATE_HOME)} />
       ) : showCover ? (
         <QuestionnaireStartCover progress={progress} onContinue={() => setShowCover(false)} />
