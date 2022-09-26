@@ -2,7 +2,6 @@ import {
   AccountBox,
   CreditCard,
   ExitToApp,
-  Home,
   Note,
   Notifications,
   NotificationsPaused,
@@ -185,9 +184,7 @@ const PrivateHeader: React.FC = () => {
                   alignItems: "center"
                 }}
               >
-                <HeaderItem href={`/app/${user.uid}`} icon={Home}>
-                  Home
-                </HeaderItem>
+                <HeaderItem href={`/app/${user.uid}`}>Home</HeaderItem>
                 {user.role === APPLICANT_ROLE && (
                   <HeaderItem href="/app/applications" icon={Note}>
                     Applications
@@ -299,7 +296,7 @@ const PrivateHeader: React.FC = () => {
 type HeaderProps = {
   children: React.ReactNode;
   href: string;
-  icon: SvgIconComponent;
+  icon?: SvgIconComponent;
 };
 
 const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
@@ -324,16 +321,18 @@ const HeaderItem: React.FC<HeaderProps> = ({ href, children, icon: Icon }) => {
         >
           {children}
         </Typography>
-        <IconButton
-          sx={{
-            color: "inherit",
-            display: { xs: "flex", md: "none" },
-            justifyContent: "center",
-            alignItems: "center"
-          }}
-        >
-          <Icon />
-        </IconButton>
+        {Icon && (
+          <IconButton
+            sx={{
+              color: "inherit",
+              display: { xs: "flex", md: "none" },
+              justifyContent: "center",
+              alignItems: "center"
+            }}
+          >
+            <Icon sx={{ color: "text.tertiary" }} />
+          </IconButton>
+        )}
       </MuiLink>
     </>
   );
