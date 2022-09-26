@@ -24,13 +24,13 @@ const OAuthOptions: React.FC = () => {
 
   return (
     <Box width="100%">
-      <OauthButton
-        backgroundColor="#3b5998"
-        providerName="Facebook"
-        iconSrc="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/facebook.svg"
-        color="#fff"
-        onClick={onFacebookClick}
-      />
+      {/*<OauthButton*/}
+      {/*  backgroundColor="#3b5998"*/}
+      {/*  providerName="Facebook"*/}
+      {/*  iconSrc="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/facebook.svg"*/}
+      {/*  color="#fff"*/}
+      {/*  onClick={onFacebookClick}*/}
+      {/*/>*/}
       <OauthButton
         backgroundColor="#ffffff"
         providerName="Google"
