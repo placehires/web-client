@@ -33,7 +33,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   const { data: questionnaireProgressData, loading: loadingQuestionnaireProgress } =
     useQuestionnaireResultProgressQuery();
   const { data: skillsData, loading: skillsLoading } = useSkillsQuery({
-    skip: !uid || user.role !== APPLICANT_ROLE
+    skip: !uid
   });
   const {
     data: recruiterData,
