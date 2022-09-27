@@ -16,7 +16,7 @@ const Login = () => {
 
   const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
-  return <ChooseAccount image={image} seoTitle="Login" redirectLink={redirectPath} />;
+  return <ChooseAccount image={image} seoTitle="Login"  />;
 };
 
 export default Login;

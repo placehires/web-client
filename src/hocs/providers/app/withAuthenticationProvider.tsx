@@ -5,6 +5,8 @@ import React, { useEffect, useState } from "react";
 import AuthUserContext, { AuthUser, AuthUserClaims } from "../../../contexts/AuthUserContext";
 import { setUserErrorContext } from "../../../services/errorService";
 import { auth } from "../../../services/firebaseService";
+import { handleSignInResult } from "../../../services/authService";
+import { trimStart } from "lodash";
 
 const withAuthenticationProvider = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>
@@ -13,7 +15,7 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
     const [authUser, setAuthUser] = useState<AuthUser>(null);
 
     useEffect(() => {
-      const unsubscribe = auth.onIdTokenChanged((user) => {
+      return auth.onIdTokenChanged((user) => {
         setAuthUser((prev) => {
           if (user) {
             // Refresh token first time page is loaded to keep up-to-date tokens
@@ -34,17 +36,21 @@ const withAuthenticationProvider = <P extends RouteComponentProps>(
           } else {
             setUserErrorContext(null);
             if (prev) navigate("/login", { replace: true });
-            else
-              navigate("/login", {
-                state: { redirectPath: props.location.pathname },
+            else {
+              // Redirect to login with current pathname and query param, so we can redirect back
+              // here on login
+              const curUrl = new URL(window.location.href)
+              const newParams = new URLSearchParams();
+              newParams.append("redirect", "/" + trimStart(`${curUrl.pathname}?${curUrl.searchParams.toString()}`, "/"));
+              navigate(`/login?${newParams.toString()}`, {
                 replace: true
               });
+            }
           }
           return prev;
         });
       });
-      return () => unsubscribe();
-    }, [props.location.pathname]);
+    }, []);
 
     return (
       <AuthUserContext.Provider value={authUser}>

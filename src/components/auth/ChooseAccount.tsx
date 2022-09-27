@@ -6,15 +6,14 @@ import applicantImage from "../../assets/applicantChoose.svg";
 import businessImage from "../../assets/businessChoose.svg";
 import { useAuthRedirect } from "../../hooks/authHooks";
 import AuthLayout, { AuthLayoutProps } from "../../layout/AuthLayout";
+import { toPathWithOldQueryParams } from "../../utils/browserUtils";
 
 interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
-  redirectLink?: string;
   signUp?: boolean;
 }
 
 const ChooseAccount: React.FC<ChooseAccountProps> = ({
   signUp,
-  redirectLink,
   ...authLayoutProps
 }) => {
   const { classes } = useStyles();
@@ -24,7 +23,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
     <AuthLayout {...authLayoutProps}>
       <Grid container justifyContent="center" spacing={6}>
         <Grid item>
-          <Link underline="none" component={GLink} to={`/${signUp ? "signup" : "login"}/business`}>
+          <Link underline="none" component={GLink} to={toPathWithOldQueryParams(`/${signUp ? "signup" : "login"}/business`)}>
             <Card>
               <CardActionArea className={classes.cardAction}>
                 <CardMedia
@@ -43,8 +42,7 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
           <Link
             underline="none"
             component={GLink}
-            to={`/${signUp ? "signup" : "login"}/applicant`}
-            state={{ redirectLink }}
+            to={toPathWithOldQueryParams(`/${signUp ? "signup" : "login"}/applicant`)}
           >
             <Card>
               <CardActionArea className={classes.cardAction}>
