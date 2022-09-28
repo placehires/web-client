@@ -1,12 +1,21 @@
 import { Box } from "@mui/material";
 import { alertError, makeStyles } from "@placehires/react-component-library";
-import React from "react";
+import React, { useEffect } from "react";
 import { dividerWithContent } from "../../constants/styles";
-import { loginWithFacebook, loginWithGoogle } from "../../services/authService";
+import { handleSignInResult, loginWithFacebook, loginWithGoogle } from "../../services/authService";
+import { auth } from "../../services/firebaseService";
+import { redirectOnLogin } from "../../utils/browserUtils";
 import OauthButton from "./OauthButton";
 
 const OAuthOptions: React.FC = () => {
   const { classes } = useStyles();
+
+  useEffect(() => {
+    auth.getRedirectResult().then(async (userCredentials) => {
+      await handleSignInResult(userCredentials);
+      await redirectOnLogin(userCredentials.user);
+    });
+  }, []);
 
   const onFacebookClick = async () => {
     try {

@@ -1,8 +1,10 @@
-// https://developer.mozilla.org/en-US/docs/Web/HTTP/Browser_detection_using_the_user_agent#avoiding_user_agent_detection
-import { NavigateOptions } from "@reach/router";
+import { inBrowser } from "@placehires/react-component-library";
+import firebase from "firebase";
 import { navigate } from "gatsby";
+import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
 
 export const isMobile = () => {
+  // https://developer.mozilla.org/en-US/docs/Web/HTTP/Browser_detection_using_the_user_agent#avoiding_user_agent_detection
   let hasTouchScreen: boolean;
   if ("maxTouchPoints" in navigator) {
     hasTouchScreen = navigator.maxTouchPoints > 0;
@@ -21,7 +23,7 @@ export const isMobile = () => {
     }
   }
   return hasTouchScreen;
-}
+};
 
 export const getQueryParams = () => new URLSearchParams(window.location.search);
 
@@ -30,12 +32,15 @@ export const getPathname = (url: string) => {
 };
 
 export const toPathWithOldQueryParams = (pathname: string) => {
-  return `${pathname}${window.location.search}`;
-}
+  return `${pathname}${inBrowser() && window?.location?.search || ""}`;
+};
 
-/**
- * Navigation that keeps current query params in redirected page
- */
-export const navigateWithOldParams = (pathname: string, options?: NavigateOptions<{}>) => {
-  return navigate(toPathWithOldQueryParams(pathname), options)
-}
+export const redirectOnLogin = (user: firebase.User) => {
+  if (!user) return;
+  user.getIdTokenResult().then(({ claims }) => {
+    if (claims.role && (claims.role === APPLICANT_ROLE || claims.role === RECRUITER_ROLE))
+      navigate(getQueryParams().get("redirect") || PRIVATE_HOME, {
+        replace: true
+      });
+  });
+};

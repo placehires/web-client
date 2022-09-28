@@ -12,10 +12,7 @@ interface ChooseAccountProps extends Omit<AuthLayoutProps, "children"> {
   signUp?: boolean;
 }
 
-const ChooseAccount: React.FC<ChooseAccountProps> = ({
-  signUp,
-  ...authLayoutProps
-}) => {
+const ChooseAccount: React.FC<ChooseAccountProps> = ({ signUp, ...authLayoutProps }) => {
   const { classes } = useStyles();
   useAuthRedirect();
 
@@ -23,7 +20,11 @@ const ChooseAccount: React.FC<ChooseAccountProps> = ({
     <AuthLayout {...authLayoutProps}>
       <Grid container justifyContent="center" spacing={6}>
         <Grid item>
-          <Link underline="none" component={GLink} to={toPathWithOldQueryParams(`/${signUp ? "signup" : "login"}/business`)}>
+          <Link
+            underline="none"
+            component={GLink}
+            to={toPathWithOldQueryParams(`/${signUp ? "signup" : "login"}/business`)}
+          >
             <Card>
               <CardActionArea className={classes.cardAction}>
                 <CardMedia

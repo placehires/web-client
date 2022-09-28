@@ -5,7 +5,6 @@ import LoadingComponent from "../components/LoadingComponent";
 import NotFoundComponent from "../components/NotFoundComponent";
 import ApplicantProfile from "../components/profile/applicant/ApplicantProfile";
 import RecruiterProfile from "../components/profile/recruiter/RecruiterProfile";
-import { APPLICANT_ROLE } from "../constants/general";
 import {
   useApplicantQuery,
   useQuestionnaireResultProgressQuery,

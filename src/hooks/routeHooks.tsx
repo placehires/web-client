@@ -1,5 +1,4 @@
-import { NavigateFn, NavigateOptions, useLocation } from "@reach/router";
-import { navigate } from "gatsby";
+import { useLocation } from "@reach/router";
 import { useMemo } from "react";
 
 /** Hook that gets page's query parameters */

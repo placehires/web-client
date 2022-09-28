@@ -2,6 +2,7 @@ import axios from "axios";
 import client, { logoutApollo } from "../apollo/client";
 import { getProfileImageURL } from "../constants/general";
 import { CreateApplicantProfileDocument } from "../generated/graphqlTypes";
+import { isMobile } from "../utils/browserUtils";
 import firebase, { analytics, auth, storageRef } from "./firebaseService";
 
 const EventName = firebase.analytics?.EventName;
@@ -84,18 +85,28 @@ export const loginWithFacebook = () => {
 };
 
 const loginWithProvider = async (provider: firebase.auth.AuthProvider) => {
+  if (isMobile()) return auth.signInWithRedirect(provider);
   try {
-    const { user, additionalUserInfo } = await auth.signInWithPopup(provider);
-    await createApplicantProfile(user);
-    if (additionalUserInfo.isNewUser) {
-      analytics.logEvent(EventName.SIGN_UP, { method: additionalUserInfo.providerId });
-    } else {
-      analytics.logEvent(EventName.LOGIN, { method: additionalUserInfo.providerId });
-    }
+    const userCredential = await auth.signInWithPopup(provider);
+    return handleSignInResult(userCredential);
   } catch (e) {
     if (e.code !== "auth/popup-closed-by-user") {
       throw e;
     }
+  }
+};
+
+export const handleSignInResult = async ({
+  user,
+  additionalUserInfo
+}: firebase.auth.UserCredential) => {
+  if (!user) return;
+  await createApplicantProfile(user);
+  await user.getIdToken(true); // Refresh token
+  if (additionalUserInfo?.isNewUser) {
+    analytics.logEvent(EventName.SIGN_UP, { method: additionalUserInfo.providerId });
+  } else {
+    analytics.logEvent(EventName.LOGIN, { method: additionalUserInfo.providerId });
   }
 };
 
@@ -109,5 +120,4 @@ export const createApplicantProfile = async (user: firebase.User) => {
       uid: user.uid
     }
   });
-  await user.getIdToken(true);
 };

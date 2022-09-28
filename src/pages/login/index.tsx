@@ -1,4 +1,3 @@
-import { useLocation } from "@reach/router";
 import { graphql, useStaticQuery } from "gatsby";
 import React from "react";
 import ChooseAccount from "../../components/auth/ChooseAccount";
@@ -12,11 +11,9 @@ const IMAGE_QUERY = graphql`
 `;
 
 const Login = () => {
-  const { redirectPath } = (useLocation().state as any) || {};
-
   const image = useStaticQuery(IMAGE_QUERY).file.childImageSharp.gatsbyImageData;
 
-  return <ChooseAccount image={image} seoTitle="Login"  />;
+  return <ChooseAccount image={image} seoTitle="Login" />;
 };
 
 export default Login;

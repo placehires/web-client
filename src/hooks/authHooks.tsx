@@ -1,9 +1,7 @@
-import { useLocation } from "@reach/router";
-import { navigate } from "gatsby";
 import { useContext, useEffect, useRef } from "react";
-import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
 import AuthUserContext from "../contexts/AuthUserContext";
 import { auth } from "../services/firebaseService";
+import { redirectOnLogin } from "../utils/browserUtils";
 
 /** Gets the current user from context */
 export const useUser = () => useContext(AuthUserContext);
@@ -34,22 +32,10 @@ export const useIsUserEmailVerified = () => {
 };
 
 /** Redirects user to redirectedPath (or private home path) if user is logged in */
-export const useAuthRedirect = (redirectPath?: string) => {
-  const location = useLocation() as any;
-
+export const useAuthRedirect = () => {
   useEffect(() => {
-    const unsubscribe = auth.onIdTokenChanged((user) => {
-      if (user) {
-        user.getIdTokenResult().then(({ claims }) => {
-          if (claims.role && (claims.role === APPLICANT_ROLE || claims.role === RECRUITER_ROLE))
-            navigate(redirectPath || location.state?.redirectPath || PRIVATE_HOME, {
-              replace: true
-            });
-        });
-      }
-    });
-    return () => unsubscribe();
-  }, [redirectPath, location.state?.redirectPath]);
+    return auth.onIdTokenChanged(redirectOnLogin);
+  }, []);
 };
 
 /**
