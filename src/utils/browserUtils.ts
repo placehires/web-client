@@ -1,4 +1,4 @@
-import { inBrowser } from "@placehires/react-component-library";
+import { alertSuccess, inBrowser } from "@placehires/react-component-library";
 import firebase from "firebase";
 import { navigate } from "gatsby";
 import { APPLICANT_ROLE, PRIVATE_HOME, RECRUITER_ROLE } from "../constants/general";
@@ -32,15 +32,21 @@ export const getPathname = (url: string) => {
 };
 
 export const toPathWithOldQueryParams = (pathname: string) => {
-  return `${pathname}${inBrowser() && window?.location?.search || ""}`;
+  return `${pathname}${(inBrowser() && window?.location?.search) || ""}`;
 };
 
 export const redirectOnLogin = (user: firebase.User) => {
   if (!user) return;
   user.getIdTokenResult().then(({ claims }) => {
-    if (claims.role && (claims.role === APPLICANT_ROLE || claims.role === RECRUITER_ROLE))
-      navigate(getQueryParams().get("redirect") || PRIVATE_HOME, {
-        replace: true
-      });
+    if (!claims.role) return;
+    const customRedirect = getQueryParams().get("redirect");
+    navigate(customRedirect || PRIVATE_HOME, {
+      replace: true
+    });
+    if (claims.role !== APPLICANT_ROLE && claims.role !== RECRUITER_ROLE && !customRedirect) {
+      alertSuccess(
+        `You logged with ${claims.role} account, which does not have a home page on this website`
+      );
+    }
   });
 };
