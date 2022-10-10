@@ -265,7 +265,7 @@ export type Feedback = {
   _id: Scalars['ObjectID'];
   createdAt?: Maybe<Scalars['DateTime']>;
   message?: Maybe<Scalars['String']>;
-  rating?: Maybe<Scalars['PositiveInt']>;
+  rating?: Maybe<Scalars['NonNegativeInt']>;
   sender?: Maybe<Scalars['String']>;
 };
 
@@ -1384,7 +1384,7 @@ export type JobFieldsFragment = { __typename?: 'Job', _id: string, status?: JobS
 
 export type JobFieldsWithInterviewFragment = { __typename?: 'Job', _id: string, status?: JobStatus, positionId: string, employmentType: EmploymentType, recruiterId: string, companyId: string, description: string, language?: any, languageLevel?: LanguageProficiencyType, salary?: any, location: string, yearsOfExperience?: any, filterDeadline: Date, maxAppliedApplicants: any, maxFilteredApplicants: any, skills?: Array<string>, certifications?: Array<string>, interviewDetails?: { __typename?: 'InterviewDetails', location?: string, minimumNotice?: number, description?: string }, position?: { __typename?: 'Position', _id: string, name?: string }, company?: { __typename?: 'Company', _id: string, name?: string, avatarURL?: string } };
 
-export type FeedbackFieldsFragment = { __typename?: 'Feedback', _id: string, sender?: string, message?: string, rating?: number };
+export type FeedbackFieldsFragment = { __typename?: 'Feedback', _id: string, sender?: string, message?: string, rating?: any };
 
 export type IssueFieldsFragment = { __typename?: 'Issue', _id: string, sender?: string, message?: string };
 
@@ -1673,7 +1673,7 @@ export type CreateFeedbackMutationVariables = Exact<{
 }>;
 
 
-export type CreateFeedbackMutation = { __typename?: 'Mutation', createFeedback?: { __typename?: 'Feedback', _id: string, sender?: string, message?: string, rating?: number } };
+export type CreateFeedbackMutation = { __typename?: 'Mutation', createFeedback?: { __typename?: 'Feedback', _id: string, sender?: string, message?: string, rating?: any } };
 
 export type IndustriesQueryVariables = Exact<{ [key: string]: never; }>;
 

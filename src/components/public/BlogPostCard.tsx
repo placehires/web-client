@@ -128,11 +128,6 @@ const useStyles = makeStyles()((theme) => ({
       padding: theme.spacing(4)
     }
   },
-  author: {
-    display: "flex",
-    justifyContent: "flex-start",
-    whiteSpace: "nowrap"
-  },
   date: {
     color: "#959EAD",
     lineHeight: 1,
