@@ -39,7 +39,7 @@ jobs:
         with:
           publish-dir: './public'
           production-deploy: true
-          deploy-message: "Deploy from GitHub Actions"
+          deploy-message: ${{ github.event.head_commit.message }}
           enable-commit-comment: true
           overwrites-pull-request-comment: true
         env:
