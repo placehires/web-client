@@ -20,7 +20,7 @@ module.exports = {
     "plugin:@typescript-eslint/recommended",
     "prettier"
   ],
-  plugins: ["@typescript-eslint", "react", "mui-unused-classes"],
+  plugins: ["@typescript-eslint", "react", "tss-unused-classes"],
   settings: {
     react: {
       version: "detect"
@@ -50,6 +50,6 @@ module.exports = {
     "react/display-name": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-explicit-any": "off",
-    "mui-unused-classes/unused-classes": "warn"
+    "tss-unused-classes/unused-classes": "warn"
   }
 };

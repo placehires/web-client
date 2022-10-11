@@ -27,6 +27,7 @@ generates:
         DateTime: Date
         Upload: File
         PositiveInt: number
+        NonNegativeInt: number
         URL: string
         EmailAddress: string
         ObjectID: string

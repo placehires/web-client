@@ -133,11 +133,6 @@ const useStyles = makeStyles()((theme) => ({
       justifyContent: "center",
       marginTop: 0
     }
-  },
-  logo: {
-    display: "inline-flex",
-    marginBottom: theme.spacing(2),
-    top: -2
   }
 }));
 
