@@ -177,10 +177,6 @@ const useStyles = makeStyles()((theme) => ({
     width: "100%",
     marginTop: theme.spacing(2)
   },
-  jobPreferencesWrapper: {
-    padding: theme.spacing(2),
-    backgroundColor: "#4A148B0A"
-  },
   editIcon: {
     position: "absolute",
     right: -11

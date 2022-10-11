@@ -67,12 +67,6 @@ const useStyles = makeStyles()((theme) => ({
     textAlign: "center",
     width: "100%"
   },
-  header: {
-    position: "relative",
-    display: "flex",
-    width: "100%",
-    justifyContent: "center"
-  },
   avatar: {
     width: 150,
     height: 150

@@ -224,16 +224,6 @@ const useStyles = makeStyles()((theme) => ({
   signUp: {
     margin: theme.spacing(0, 2)
   },
-  pageTitleWrapper: {
-    height: `calc(100% - ${TOOLBAR_HEIGHT}px)`,
-    flex: 1,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  pageTitle: {
-    marginTop: theme.spacing(-2)
-  },
   hideXl: {
     [theme.breakpoints.up(theme.breakpoints.values.lg + 1)]: {
       display: "none"

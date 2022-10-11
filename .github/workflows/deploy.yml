@@ -13,7 +13,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v3
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: ".nvmrc"
       - name: Cache
         id: cache-npm
         uses: actions/cache@v3
@@ -37,7 +37,7 @@ jobs:
       - name: Deploy to Netlify
         uses: nwtgck/actions-netlify@v1.2
         with:
-          publish-dir: './public'
+          publish-dir: "./public"
           production-deploy: true
           deploy-message: ${{ github.event.head_commit.message }}
           enable-commit-comment: true
