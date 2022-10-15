@@ -6,7 +6,7 @@ import { getMainDefinition } from "@apollo/client/utilities";
 import { alertAction, alertError, inBrowser } from "@placehires/react-component-library";
 import { withScalars } from "apollo-link-scalars";
 import { createUploadLink } from "apollo-upload-client";
-import { buildClientSchema } from "graphql";
+import { buildClientSchema, GraphQLError } from "graphql";
 import { IntrospectionQuery } from "graphql/utilities/getIntrospectionQuery";
 import fetch from "isomorphic-fetch";
 import omitDeep from "omit-deep-lodash";
@@ -66,21 +66,32 @@ const operationBasedLink = inBrowser()
     )
   : httpLinkWithUpload;
 
+const handleErrorsWithExtensions = (err: GraphQLError) => {
+  const { message, extensions: { code, actionRequired }, originalError } = err;
+  if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
+    if (code === ErrorCode.UNAUTHENTICATED) {
+      logout();
+    } else if (!message) {
+      alertError("You are not authorized to perform that operation");
+    } else if (actionRequired) {
+      alertAction(message);
+    } else {
+      alertError(message);
+    }
+  } else if (code === ErrorCode.BAD_USER_INPUT) {
+    reportError(originalError || err);
+  } else {
+    console.error(err);
+  }
+}
+
 // Creating a link that handles errors
 const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.map((err) => {
       const { message, extensions, originalError } = err;
       if (extensions) {
-        const { code, actionRequired } = extensions;
-        if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
-          if (code === ErrorCode.UNAUTHENTICATED) logout();
-          else if (!message) alertError("You are not authorized to perform that operation");
-          else if (actionRequired) {
-            alertAction(message);
-          } else alertError(message);
-        }
-        console.error(err);
+        handleErrorsWithExtensions(err);
       } else {
         alertError();
         console.log(`[GraphQL error]: Message: ${message}`);
@@ -111,7 +122,12 @@ const scalarsLink = withScalars({
 // Creating apollo client
 const client = new ApolloClient({
   link: ApolloLink.from([errorLink, mutationLink, authLink, scalarsLink, operationBasedLink]),
-  cache: new InMemoryCache()
+  cache: new InMemoryCache(),
+  defaultOptions: {
+    watchQuery: { errorPolicy: "all" },
+    mutate: { errorPolicy: "all" },
+    query: { errorPolicy: "all" },
+  }
 });
 
 /** Closes websocket connection and clears cache. Used for logout */

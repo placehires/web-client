@@ -16,7 +16,7 @@ const JobApplications: React.FC<JobApplicationsProps> = ({ jobId }) => {
   });
 
   if (loading) return <LoadingComponent />;
-  if (error) return <Typography variant="h2">Oops, something went wrong</Typography>;
+  if (error && !data) return <Typography variant="h2">Oops, something went wrong</Typography>;
 
   return (
     <>

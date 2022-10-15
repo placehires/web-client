@@ -45,6 +45,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
   const loading =
     applicantLoading || recruiterLoading || skillsLoading || loadingQuestionnaireProgress;
   const error = applicantError || recruiterError;
+  const data = applicantData || recruiterData;
 
   if (!uid) {
     navigate(`/app/${user.uid}${queryParams ? "?" + queryParams : ""}`, { replace: true });
@@ -55,7 +56,7 @@ const Profile: React.FC<ProfileProps> = ({ uid, user }) => {
     <PrivateLayout disableGuttersMobile>
       {loading ? (
         <LoadingComponent fixed />
-      ) : error ? (
+      ) : error && !data ? (
         <h1>Oops, something went wrong</h1>
       ) : applicantData?.applicant ? (
         <ApplicantProfile
