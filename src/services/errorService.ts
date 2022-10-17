@@ -27,7 +27,7 @@ export const reportError = (
     [Severity.Error]: "error",
     [Severity.Fatal]: "error"
   } as const;
-  console.log("Reporting")
+  console.log("Reporting");
   console[consoleMethodMap[level]](err);
   Sentry.captureException(err, {
     level,

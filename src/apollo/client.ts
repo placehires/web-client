@@ -67,7 +67,11 @@ const operationBasedLink = inBrowser()
   : httpLinkWithUpload;
 
 const handleErrorsWithExtensions = (err: GraphQLError) => {
-  const { message, extensions: { code, actionRequired }, originalError } = err;
+  const {
+    message,
+    extensions: { code, actionRequired },
+    originalError
+  } = err;
   if (code === ErrorCode.UNAUTHENTICATED || code === ErrorCode.FORBIDDEN) {
     if (code === ErrorCode.UNAUTHENTICATED) {
       logout();
@@ -83,7 +87,7 @@ const handleErrorsWithExtensions = (err: GraphQLError) => {
   } else {
     console.error(err);
   }
-}
+};
 
 // Creating a link that handles errors
 const errorLink = onError(({ graphQLErrors, networkError }) => {
@@ -126,7 +130,7 @@ const client = new ApolloClient({
   defaultOptions: {
     watchQuery: { errorPolicy: "all" },
     mutate: { errorPolicy: "all" },
-    query: { errorPolicy: "all" },
+    query: { errorPolicy: "all" }
   }
 });
 

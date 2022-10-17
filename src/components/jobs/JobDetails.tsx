@@ -4,12 +4,12 @@ import { Box } from "@mui/system";
 import {
   alertSuccess,
   makeStyles,
+  RichTextViewer,
   updateCacheAfterRemove,
   useConfirm
 } from "@placehires/react-component-library";
 import { Link as GLink } from "gatsby";
 import ISO6391 from "iso-639-1";
-import MUIRichTextEditor from "mui-rte";
 import React from "react";
 import { getCompanyAvatarURL, languageLevelTypeToReadable } from "../../constants/general";
 import { PREVIEW_AVATAR_DIMENSION } from "../../constants/styles";
@@ -186,7 +186,7 @@ const JobDetails: React.FC<JobDetailsProps> = ({
       </Box>
       <Divider className={classes.headerDivider} />
 
-      <MUIRichTextEditor readOnly defaultValue={job.description} controls={[]} />
+      <RichTextViewer value={job.description} />
       {job.yearsOfExperience && (
         <>
           <Typography variant="h6" gutterBottom>
