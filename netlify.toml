@@ -25,7 +25,7 @@
     checkExternal = true
     followSourceMaps = true
     skipPatterns = ["public/sw.js", "https://fonts.googleapis.com"]
-    todoPatterns = [" --> 302 "]
+    todoPatterns = [" --> 302 ", "429"]
 
 [[plugins]]
   package = "@netlify/plugin-sitemap"

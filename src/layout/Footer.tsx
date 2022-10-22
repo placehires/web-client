@@ -1,4 +1,4 @@
-import { Instagram } from "@mui/icons-material";
+import { Instagram, LinkedIn } from "@mui/icons-material";
 import { Container, Grid, Link as MLink, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import { makeStyles } from "@placehires/react-component-library";
@@ -83,11 +83,11 @@ const Footer: React.FC = () => {
               {/*  Icon={YouTube}*/}
               {/*  titleAccess="PlaceHires Youtube Link"*/}
               {/*/>*/}
-              {/*<SocialMediaLogo*/}
-              {/*  href="https://linkedin.com/company/matchii"*/}
-              {/*  Icon={LinkedIn}*/}
-              {/*  titleAccess="PlaceHires LinkedIn Link"*/}
-              {/*/>*/}
+              <SocialMediaLogo
+                href="https://www.linkedin.com/company/placehires/"
+                Icon={LinkedIn}
+                titleAccess="PlaceHires LinkedIn Link"
+              />
             </Box>
           </Grid>
         </Grid>
