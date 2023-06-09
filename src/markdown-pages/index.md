@@ -1,37 +1,41 @@
 ---
 templateKey: index
-mastheadTitle: Placing you to be hired
-mastheadContent: >-
-  Our mission is to connect suitable candidates with the&nbsp;proper role so
-  they can impact their careers.
-experienceContent: We have a solution for you if you're looking for a job in the
-  food/hospitality industry. With our innovative technology, you get to just be
-  yourself, and we'll find that perfect match with no cover letter or resume
-  required!
+seoTitle: "PlaceHires: Streamlined Job Matching"
+mastheadTitle: Empowering Your Job Search with AI
+mastheadContent: At PlaceHires, our mission is to revolutionize your job search
+  process. Leveraging AI and machine learning, we connect you with roles that
+  not only suit your skills but also align with your career aspirations
+experienceContent: Seeking a job in the food/hospitality industry? PlaceHires
+  uses advanced AI to understand you beyond your resume. Be yourself and let our
+  intelligent matching technology find the perfect role for you—no cover letter
+  needed!
 benefit1Icon: /uploads/watch.png
+benefit1Title: Effortless Job Search
+benefit1Content: Our platform streamlines your job search. Fill out a single
+  questionnaire, and let our technology instantly match you with jobs that align
+  with your skills and preferences. It's as easy as that!
 benefit2Icon: /uploads/workplace.png
+benefit2Title: More than a Resume
+benefit2Content: At PlaceHires, we understand that you bring more to the table
+  than what's on your resume. Our questionnaire is designed to capture your
+  unique personality and character, showcasing you as a holistic candidate
 benefit3Icon: /uploads/team.png
-step1Title: Questionnaire
-step1Content: Answering a few questions is all it takes to start your work search.
-step2Title: Matching
-step2Content: The algorithm will suggest jobs for which you qualify.
-step3Title: Job Interviews
-step3Content: You're set! Choose posts that interest you and apply!
+benefit3Title: Perfect Match
+benefit3Content: We believe in the right fit—not just any fit. Our technology
+  ensures that the jobs you apply for are not just compatible with your skills,
+  but also with your aspirations and personality, setting you up for success and
+  satisfaction
+step1Title: AI-Assisted Questionnaire
+step1Content: Get started with a simple questionnaire. We use your responses to
+  understand your job preferences and career goals
+step2Title: Intelligent Job Matching
+step2Content: Our AI algorithm gets to work, analyzing your responses to suggest
+  jobs for which you are best suited. The more data it receives, the better the
+  suggestions.
+step3Title: Secure Your Interviews
+step3Content: With the perfect matches in hand, all that's left is for you to
+  choose the opportunities that interest you and apply. Begin your new career
+  journey with PlaceHires today.
 forRestaurantsTitle: Recruiting talent that fits
-seoTitle: Modern Day Recruitment Done Right
-benefit1Title: Time-Saving
-benefit1Content: >
-  Finding opportunities that perfectly match your skill set and preferences has
-  never been easier. Just fill out our questionnaire once and instantly be
-  matched with jobs according to your preferences. Take your pick!
-benefit2Title: You are more than a resume
-benefit2Content: We know that hiring managers don't want a boring resume from
-  you. Instead, they want to see what makes you different from the other
-  candidates and learn more about your personality and character. And these
-  questions (and your answers!) will show them that.
-benefit3Title: Connecting talent with opportunity
-benefit3Content: We know that not every job is right for you and vice versa. So
-  we've created a technology that ensures the jobs you apply for empower you to
-  thrive in an environment where you are the missing piece.
 forApplicantsTitle: Applications done the right way
 ---
