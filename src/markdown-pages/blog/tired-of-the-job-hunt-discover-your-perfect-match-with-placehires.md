@@ -10,8 +10,6 @@ summary: Ever felt like finding the right job is like finding a needle in a
   tailor-made for you? You're in the right place. At PlaceHires, we're here to
   revolutionize your job search.
 ---
-Ever felt like finding the right job is like finding a needle in a haystack? Wonder if there's a better way to land the role that’s genuinely tailor-made for you? You're in the right place. At PlaceHires, we're here to revolutionize your job search.
-
 ## Say Goodbye to Endless Applications
 
 We get it, as a young professional or a busy university student, you’ve got more important things to do than waste countless hours on job applications that lead nowhere. It's not just about landing a job; it's about landing the right job - one that matches your skills, passion, and personality. Here's where we come in.
