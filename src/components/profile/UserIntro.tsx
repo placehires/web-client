@@ -19,6 +19,7 @@ export type AvatarIntroProps = {
   email?: string;
   jobPreferences?: JobPreferences;
   questionnaireResultProgress?: number; // Only needed for jobPreferences
+  emailVerified?: boolean;
   positions?: Position[];
 };
 
@@ -34,10 +35,21 @@ const UserIntro: React.FC<AvatarIntroProps> = ({
   openJobPref,
   email,
   positions,
-  questionnaireResultProgress
+  questionnaireResultProgress,
+  emailVerified
 }) => {
   const { classes } = useStyles();
-  const canEditJobPreferences = questionnaireResultProgress === 100;
+  const canEditJobPreferences = questionnaireResultProgress === 100 && emailVerified;
+
+  const handleSeekingJobTooltip = () => {
+    if (!openJobPref || canEditJobPreferences) {
+      return "";
+    }
+
+    return questionnaireResultProgress !== 100
+      ? "Complete the questionnaire first before updating job preferences"
+      : "Verify your email address before updating job preferences";
+  };
 
   return (
     <BoxLayout className={classes.paper} withoutMargin>
@@ -90,13 +102,7 @@ const UserIntro: React.FC<AvatarIntroProps> = ({
                 hideEdit={!openJobPref || !canEditJobPreferences}
                 hoverIconClassName={classes.editIcon}
               >
-                <Tooltip
-                  title={
-                    !openJobPref || canEditJobPreferences
-                      ? ""
-                      : "Complete the questionnaire first before updating job preferences"
-                  }
-                >
+                <Tooltip title={handleSeekingJobTooltip()}>
                   <Typography variant="h4" color="primary" mb={jobPreferences?.seeking ? 2 : 3}>
                     {jobPreferences?.seeking ? "Currently Seeking" : "Not Seeking"}
                   </Typography>
