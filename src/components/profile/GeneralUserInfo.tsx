@@ -15,9 +15,14 @@ const showJobPreferences = "showJobPreferences";
 interface GeneralUserInfoProps {
   info: Applicant | Recruiter;
   questionnaireResultProgress: number;
+  emailVerified?: boolean;
 }
 
-const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireResultProgress }) => {
+const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({
+  info,
+  questionnaireResultProgress,
+  emailVerified
+}) => {
   const queryParams = useQueryParams();
   const { firstName, lastName, summary, avatarURL } = info;
   const user = useUser();
@@ -50,6 +55,7 @@ const GeneralUserInfo: React.FC<GeneralUserInfoProps> = ({ info, questionnaireRe
         positions={positionsData?.positions}
         email={info.email}
         questionnaireResultProgress={questionnaireResultProgress}
+        emailVerified={emailVerified}
         {...modalIntroProps}
       />
       <UserIntroModal defaultValues={info} open={openIntro} setOpen={setOpenIntro} />

@@ -38,7 +38,11 @@ const ApplicantProfile: React.FC<ApplicantProfileProps> = ({
   return (
     <Grid container spacing={3}>
       <Grid item sm={4} xs={12}>
-        <GeneralUserInfo info={applicant} questionnaireResultProgress={questionnaireProgress} />
+        <GeneralUserInfo
+          info={applicant}
+          emailVerified={user.emailVerified}
+          questionnaireResultProgress={questionnaireProgress}
+        />
       </Grid>
       <Grid item xs={12} sm={8}>
         {isCurrentUser && questionnaireProgress !== 100 && (
