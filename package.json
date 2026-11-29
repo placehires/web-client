@@ -63,7 +63,7 @@
     "gatsby-plugin-typescript": "^4.22.0",
     "gatsby-plugin-webpack-bundle-analyser-v2": "^1.1.27",
     "gatsby-source-filesystem": "^4.22.0",
-    "gatsby-telemetry": "^3.22.0",
+    "gatsby-telemetry": "^3.24.0",
     "gatsby-theme-material-ui": "^5.3.0",
     "gatsby-theme-material-ui-top-layout": "^5.2.0",
     "gatsby-transformer-remark": "^5.22.0",
